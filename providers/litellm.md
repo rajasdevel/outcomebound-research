@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.20 (read 2026-11-29)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.21 (read 2026-11-29)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.111.1 (read 2026-11-29)
   - https://docs.litellm.ai/docs/
   - https://docs.litellm.ai/docs/completion/drop_params
   - https://docs.litellm.ai/docs/proxy/forward_client_headers
@@ -64,6 +67,12 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 - **Releases.** On 2026-10-03 the repository's newest stable tag was v1.103.2 (published 2026-10-01), with v1.104.0-rc.2 and v1.105.0-dev.2 (2026-10-02) also out; patch releases of older lines (v1.101.4, v1.102.2) appear the same days. The notes say the project is moving to Rust, and v1.95.0 lists a Rust `/v1/messages`. [releases, notes]
 
 ## Notes for agents and harnesses
+
+- **Spend records [as-of 2026-11-29].** The v1.108.20 LTS notes say that when clients
+  cancel OpenAI or Azure Responses streams, the proxy now uses provider-reported usage
+  for cost tracking. The v1.108.21 LTS and v1.111.1 notes report a separate fix for
+  failed requests appearing as zero-cost rows in spend logs and daily usage.
+  Runtime behavior is UNVERIFIED. L [refresh-nov29-10, refresh-nov29-11].
 
 - **Headers do not pass by default.** Client headers are not forwarded to the provider. `forward_client_headers_to_llm_api` (in `general_settings` for all models, or per model group under `litellm_settings: model_group_settings`) forwards headers beginning `x-` (but not `x-stainless-*`) and `anthropic-beta`; headers prefixed `x-pass-` are always forwarded with the prefix removed. Without either, a client's `anthropic-beta` header does not reach the provider. [hdr]
 - **`max_tokens` is filled in.** The Anthropic page says LiteLLM sends 4,096 when the client gives none, so a request that relies on a provider default reaches the provider with a different cap. [anth]

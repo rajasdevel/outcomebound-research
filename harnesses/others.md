@@ -2,6 +2,10 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://kiro.dev/changelog/cli/3-6/ (read 2026-11-29)
+  - https://kiro.dev/docs/hooks/types/ (read 2026-11-29)
+  - https://github.com/cline/cline/releases/tag/v4.1.28 (read 2026-11-29)
+  - https://github.com/cline/cline/releases/tag/cli-v3.0.76 (read 2026-11-29)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.117 (read 2026-11-28)
   - https://github.com/aaif-goose/goose/releases/tag/v1.61.1 (read 2026-11-27)
   - https://github.com/anomalyco/opencode/releases/tag/v2.4.2 (read 2026-11-26)
@@ -353,6 +357,11 @@ behaviour was not checked.
   rules over global ones. "Rules consume context tokens. Avoid lengthy explanations or pasting
   entire style guides". Skills directory not documented.
 
+**Model pickers [as-of 2026-11-29].** The release notes for the extension (4.1.28) and CLI
+(3.0.76) say that the OpenAI lists omit several deprecated IDs, including `gpt-4o`,
+`gpt-5`, and `gpt-5.3-codex`. Both also omit `gpt-5.3-codex-spark` from their ChatGPT
+subscription lists. Use of a previously saved ID is UNVERIFIED. L [refresh-nov29-1].
+
 ## Mistral Vibe
 
 Apache-2.0; read 2026-09-25 [chk-vibe, chk-mistral-devstral2].
@@ -395,6 +404,17 @@ IDE 1.4.62 (2026-10-28) fixes hook toggles that failed without an error, and add
 diagrams that stay readable on dark themes. These are changelog notes (L), read 2026-10-31; on an
 earlier version, a hook that was toggled may not be in the state shown (inference)
 [as-of 2026-10-31].
+
+**CLI 3.6 V3 sessions [as-of 2026-11-29].** The `SubagentStop` hook runs after a subagent
+dispatched with `invoke_sub_agent` finishes a turn and before the parent gets the result.
+The hook can give the subagent another instruction if it has a turn left. Timeouts, failures,
+and cancellations skip the hook. When a hook that sends output to the agent emits more than
+3,000 characters, Kiro saves the full output and gives the agent the start of the output and
+the file path. Session End output is outside this rule. L [refresh-nov29-2].
+
+Text after `/compact` guides the summary for that request only. Later compactions use their
+usual summary instructions unless given new guidance. Runtime behavior is UNVERIFIED.
+L [refresh-nov29-3].
 
 ## Junie
 

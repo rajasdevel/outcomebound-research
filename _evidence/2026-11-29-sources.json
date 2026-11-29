@@ -1,0 +1,336 @@
+{
+  "scope": {
+    "read_date": "2026-11-29",
+    "repository_commit": "ddda29e37c2cd09a580d8141e030c002d45bba19",
+    "read_scope": "Recent public releases, model and provider catalogs, harness and platform changelogs, and selected primary research. The stale report guided the focus on model access, tool behavior, routing, retention, costs, and review.",
+    "coverage_limit": "Whole-document dates on existing pages remain as before. Vendor documentation covers listed behavior only. Live account access, runtime and performance, and releases outside the inspected entries remain UNVERIFIED."
+  },
+  "coverage_sources": [
+    {
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/models",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://openai.com/news/rss.xml",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/release-notes/overview",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/models/overview",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://www.anthropic.com/news",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "effective_url": "https://aistudio.google.com/docs/changelog",
+      "read_scope": "Current rendered Markdown release notes, including the November 19 entries"
+    },
+    {
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "effective_url": "https://aistudio.google.com/docs/models",
+      "read_scope": "Current rendered Markdown model catalog"
+    },
+    {
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://github.blog/changelog/",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://cursor.com/changelog",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://ampcode.com/chronicle",
+      "read_scope": "Recent Chronicle entries"
+    },
+    {
+      "url": "https://vercel.com/changelog",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://openrouter.ai/docs/changelog",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://elevenlabs.io/docs/changelog",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://docs.x.ai/developers/release-notes",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://docs.z.ai/release-notes/new-released",
+      "read_scope": "Public release-note overview. The latest dated entry shown was August 26, 2026."
+    },
+    {
+      "url": "https://docs.mistral.ai/resources/release-notes",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api-docs.deepseek.com/",
+      "read_scope": "Current first-call documentation and endpoint names"
+    },
+    {
+      "url": "https://arxiv.org/list/cs.SE/recent",
+      "read_scope": "Recent software engineering titles and the submission for the reviewer-effort preprint"
+    },
+    {
+      "url": "https://arxiv.org/list/cs.AI/recent",
+      "read_scope": "First page of recent AI submissions, including cross-lists"
+    },
+    {
+      "url": "https://metr.org/blog/",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://kiro.dev/changelog/",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://developers.cloudflare.com/changelog/",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://factory.ai/news",
+      "effective_url": "https://factory.com/news",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://aider.chat/HISTORY.html",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/openai/codex/releases?per_page=12",
+      "read_scope": "Latest release entries, with stable 0.172.0 checked separately"
+    },
+    {
+      "url": "https://api.github.com/repos/anthropics/claude-code/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/earendil-works/pi/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=12",
+      "read_scope": "Recent release entries through stable 0.71.1 and 0.72.0 preview. Coverage of all intervening changes remains UNVERIFIED."
+    },
+    {
+      "url": "https://api.github.com/repos/aaif-goose/goose/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/anomalyco/opencode/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/github/copilot-cli/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=5",
+      "read_scope": "Recent pre-release entries and stable 1.1.0 checked separately"
+    },
+    {
+      "url": "https://api.github.com/repos/vllm-project/vllm/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/ollama/ollama/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/cline/cline/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/sgl-project/sglang/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    },
+    {
+      "url": "https://api.github.com/repos/BerriAI/litellm/releases?per_page=5",
+      "read_scope": "Recent entries or current catalog"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://thinkingmachines.ai/inkling/",
+      "read_scope": "Thinking Machines Lab model family and model cards"
+    },
+    {
+      "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "read_scope": "Thinking Machines Lab model family and model cards"
+    },
+    {
+      "url": "https://thinkingmachines.ai/model-card/inkling-2-small/",
+      "read_scope": "Thinking Machines Lab model family and model cards"
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "read_scope": "Model launch and weights"
+    },
+    {
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "read_scope": "Model launch and weights"
+    },
+    {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "read_scope": "Model launch and weights"
+    },
+    {
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+      "read_scope": "Model launch and weights"
+    },
+    {
+      "url": "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/",
+      "read_scope": "Tinker renderer, effort and paid sampling price"
+    },
+    {
+      "url": "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/",
+      "read_scope": "Tinker renderer, effort and paid sampling price"
+    },
+    {
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+      "read_scope": "Tinker renderer, effort and paid sampling price"
+    },
+    {
+      "url": "https://vercel.com/changelog/inkling-2-mini-now-available-on-ai-gateway",
+      "read_scope": "Model catalog and local serving documentation"
+    },
+    {
+      "url": "https://ollama.com/library/inkling-2-mini",
+      "read_scope": "Model catalog and local serving documentation"
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/inkling-2-mini",
+      "read_scope": "Model benchmark coverage"
+    },
+    {
+      "url": "https://artificialanalysis.ai/models/inkling-2-small",
+      "read_scope": "Model benchmark coverage"
+    },
+    {
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read_scope": "Model benchmark coverage"
+    },
+    {
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read_scope": "Model benchmark coverage"
+    },
+    {
+      "url": "https://www.tbench.ai/",
+      "read_scope": "Model benchmark coverage"
+    },
+    {
+      "url": "https://metr.org/time-horizons/",
+      "read_scope": "Model benchmark coverage"
+    },
+    {
+      "url": "https://kiro.dev/changelog/cli/3-6/",
+      "read_scope": "Versioned harness notes and associated hook behavior"
+    },
+    {
+      "url": "https://kiro.dev/docs/hooks/types/",
+      "read_scope": "Versioned harness notes and associated hook behavior"
+    },
+    {
+      "url": "https://github.com/cline/cline/releases/tag/v4.1.28",
+      "read_scope": "Versioned harness notes and associated hook behavior"
+    },
+    {
+      "url": "https://github.com/cline/cline/releases/tag/cli-v3.0.76",
+      "read_scope": "Versioned harness notes and associated hook behavior"
+    },
+    {
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.20",
+      "read_scope": "Versioned provider release notes"
+    },
+    {
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.108.21",
+      "read_scope": "Versioned provider release notes"
+    },
+    {
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.111.1",
+      "read_scope": "Versioned provider release notes"
+    },
+    {
+      "url": "https://openrouter.ai/docs/api/api-reference/responses/create-a-response",
+      "read_scope": "Current Responses and BYOK field documentation"
+    },
+    {
+      "url": "https://openrouter.ai/docs/guides/overview/auth/byok",
+      "read_scope": "Current Responses and BYOK field documentation"
+    },
+    {
+      "url": "https://vercel.com/changelog/delete-run-data-workflow-sdk",
+      "read_scope": "Workflow deletion announcement and API reference"
+    },
+    {
+      "url": "https://workflow-sdk.dev/docs/api-reference/workflow-api/delete-runs",
+      "read_scope": "Workflow deletion announcement and API reference"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.33639",
+      "read_scope": "Preprint submission history, methods, results and sensitivity analysis"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.33639v1",
+      "read_scope": "Preprint submission history, methods, results and sensitivity analysis"
+    },
+    {
+      "url": "https://arxiv.org/html/2611.33943v1",
+      "read_scope": "Primary source audit and reanalysis of SkillsBench, screened for a later pass"
+    },
+    {
+      "url": "https://api.github.com/repos/openai/codex/releases/latest",
+      "read_scope": "Latest stable release listings"
+    },
+    {
+      "url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+      "read_scope": "Latest stable release listings"
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://qwen.ai/blog",
+      "reason": "The response displayed only the site shell and did not expose the release list.",
+      "read_instead": "https://huggingface.co/Qwen"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "The page showed an access notice and the August 2026 update. November coverage is UNVERIFIED.",
+      "read_instead": "https://azure.microsoft.com/en-us/blog/product/microsoft-foundry/"
+    },
+    {
+      "url": "https://jules.google/docs/changelog/",
+      "reason": "The response displayed only older 2025 entries. Current access and wind-down status are UNVERIFIED."
+    },
+    {
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "reason": "The requested 4.0 leaderboard redirected to the Terminal-Bench 4.1 leaderboard.",
+      "read_instead": "https://www.tbench.ai/"
+    }
+  ]
+}

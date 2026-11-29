@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: router or gateway
 sources:
+  - https://openrouter.ai/docs/api/api-reference/responses/create-a-response (read 2026-11-29)
+  - https://openrouter.ai/docs/guides/overview/auth/byok (read 2026-11-29)
   - https://openrouter.ai/docs/quickstart
   - https://openrouter.ai/docs/features/provider-routing
   - https://openrouter.ai/docs/api-reference/limits
@@ -48,6 +50,10 @@ Catalogue entries carry the fields an integrator needs to select a route: `conte
 
 OpenRouter's pages describe features it normalises; the maker's own API is the reference for what each one means. Support is per endpoint, not per model, so the same model can differ between providers behind OpenRouter. [routing, tools, so]
 
+- **Responses compaction [as-of 2026-11-29].** For OpenAI models served by OpenAI or Azure,
+  the Responses API documents `context_management` and returns compaction items for the
+  client to replay in later `input`. Routes translated to another API format drop the
+  setting. This API still rejects a non-null `previous_response_id`. L [refresh-nov29-4].
 - **Reasoning and effort [as-of 2026-11-03].** A unified `reasoning` object expresses reasoning controls on Chat Completions and Responses; the Messages API also accepts native `thinking` and `output_config.effort` fields. It takes `effort` (`max`, `xhigh`, `high`, `medium`, `low`, `minimal`, `none`), `max_tokens` (a token budget), `exclude` (Chat Completions only: reason but do not return the reasoning; the tokens are still billed) and `enabled`. For OpenAI models the effort level passes through; for Claude, the reasoning budget is a share of `max_tokens` (about 95 percent for `max` and `xhigh`, 80 for `high`, 50 for `medium`, 20 for `low` and 10 for `minimal`), with a floor of 1,024 and a ceiling of 128,000 tokens; for Gemini 3 the effort becomes a `thinkingLevel` of the same name, except that `xhigh` becomes `high`. `enabled: true` alone uses default parameters; the model catalogue may give the default effort. [reason-nov03] The response's `reasoning_details` array holds summaries, encrypted content or raw text; for tool use the page says to pass back either `message.reasoning` or the whole `reasoning_details` array, with the sequence of reasoning blocks unchanged. [reason]
 - **Tools.** OpenAI-style function calling for models whose endpoints support it; `tool_choice` accepts `auto`, `none` or a named function, and `parallel_tool_calls` defaults to true for most models and can be set false. Support depends on the endpoint (`supported_parameters=tools` filters the catalogue). Each provider shows a tool-call error rate on its model page, which also feeds an "Auto Exacto" routing option. [tools]
 - **Structured output.** `response_format` with `type: "json_schema"` and `strict`. Enforcement varies: some providers constrain decoding, others treat the schema as a hint. Setting `require_parameters: true` routes only to endpoints that support every parameter in the request. A response-healing plugin repairs malformed JSON in non-streaming requests. [so]
@@ -63,6 +69,16 @@ OpenRouter's pages describe features it normalises; the maker's own API is the r
 OpenRouter states that it passes through each provider's price with no markup on inference. The pricing page lists platform fees on credit purchases of 5.5 percent for Standard, 8 percent for Business and custom rates for Enterprise. [pricing-nov03] Bring-your-own-key use is free up to a monthly allowance and then costs 5 percent of the standard price; the FAQ gives the allowance as $25,000 for pay-as-you-go accounts. New accounts get a small free allowance, and `:free` model variants cost nothing but are rate-limited and described as not suited to production. Price differs per endpoint, and a routing sort (`price`, `throughput`, `latency`) or `max_price` constrains it. Default routing compares price, throughput, latency and reliability using recent traffic. [faq, routing-nov03]
 
 ## Limits and data
+
+- **Exclusive BYOK routing [as-of 2026-11-29].** OpenRouter documents a mode that restricts
+  covered model requests to matching keys set to this mode. If those keys cannot serve a
+  request, OpenRouter returns HTTP 404 without falling back, even if the request sets
+  `provider.only` or `provider.order`. In the management API, the mode uses
+  `is_exclusive: true`, `is_required: true`, and `is_byok_only: false`. It requires a
+  model allowlist or a supported lab credential. An allowlist also covers variants of the
+  base models it names. With a supported lab credential and no list, the mode covers the
+  lab's closed-weight models across hosts. The mode cannot be combined with
+  `is_fallback: true`. L [refresh-nov29-5].
 
 - **Rate limits [as-of 2026-11-03].** Free variants: 20 requests a minute and 50 a day, rising to 1,000 a day after buying $10 in credits; the higher cap starts at $9 to account for fees, and failed attempts count. [free-nov03] For paid models the limit is the account's credit balance, an optional per-key cap and an in-flight hold on the estimated cost of running requests; a negative balance blocks everything, including free models. A 402 credit error can carry a reason: `in_flight_budget_exhausted` (retry after `Retry-After`), `weight_exceeds_budget` (the single request's estimated cost exceeds the whole budget; the page suggests a lower `max_tokens` or more credits). The limits page gives HTTP 403 for an exhausted key, workspace or guardrail budget, with `openrouter_key_limit` identifying a key limit. [limits-nov03] A 429 can come from OpenRouter, in which case it carries `X-RateLimit-*` headers, or from the upstream provider. `GET /api/v1/key` reports remaining credit and the free-model day counter. [limits]
 - **Retention and training.** OpenRouter shows each provider's retention and training policy and lets an account or a request filter by them; it does not itself apply the policy by default, and says provider policies do not bind what OpenRouter does with prompts. Account settings control routing to providers that may train on data, separately for paid and free models. `data_collection: "deny"` restricts a request to providers that do not store or train. [privacy, routing]

@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://thinkingmachines.ai/news/inkling-2-small/ (read 2026-11-29)
   - https://thinkingmachines.ai/model-card/inkling/
   - https://thinkingmachines.ai/inkling/
   - https://huggingface.co/thinkingmachines/Inkling
@@ -33,8 +34,8 @@ sources:
 
 Inkling is the first model of Thinking Machines Lab, released on 2026-07-15 as open weights under Apache-2.0. It is a
 975B-parameter sparse mixture-of-experts transformer with 41B active parameters that takes text, image and audio and
-writes text, with a continuous effort control (a float with named presets) and a stated 1M-token context. The lab numbers no earlier generation of
-the class, so nothing came before it; its smaller sibling is [Inkling-Small](inkling-small.md). The maker is covered in [the maker README](README.md).
+writes text, with a continuous effort control (a float with named presets) and a stated 1M-token context.
+Its smaller sibling is [Inkling-Small](inkling-small.md). The maker is covered in [the maker README](README.md).
 
 ## At a glance
 
@@ -61,7 +62,7 @@ the class, so nothing came before it; its smaller sibling is [Inkling-Small](ink
 | System card | [thinkingmachines.ai/model-card/inkling/](https://thinkingmachines.ai/model-card/inkling/) |
 | Model page | [thinkingmachines.ai/inkling/](https://thinkingmachines.ai/inkling/) |
 | Card checked | 2026-10-03 |
-| Not found | Terminal-Bench 4.0: no standalone score; Artificial Analysis counts it inside the v4.3.2 index and the tbench.ai rows did not render; Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text); max_output: not stated on the model card, Tinker's pages or Artificial Analysis; context_window: the model card says up to 1M tokens and Unsloth gives 1,048,576; 1000000 is used; hosted options are smaller (Tinker 64K and 256K, Cloudflare 64,000); release date: 2026-07-15 per Artificial Analysis and a launch relay (the Hugging Face repo was created 2026-07-14; Baseten's post is dated 07-16); generation: the maker does not number generations of this class; Thinking Machines' announcement blog post: not found; the lab's overview page, model card and Tinker documentation were read instead; reasoning.default: high (0.9) is Tinker's renderer default when effort is omitted; the model card and other hosts do not state a default |
+| Not found | Terminal-Bench 4.0: no standalone score; Artificial Analysis counts it inside the v4.3.2 index and the tbench.ai rows did not render; Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text); max_output: not stated on the model card, Tinker's pages or Artificial Analysis; context_window: the model card says up to 1M tokens and Unsloth gives 1,048,576; 1000000 is used; hosted options are smaller (Tinker 64K and 256K, Cloudflare 64,000); release date: 2026-07-15 per Artificial Analysis and a launch relay (the Hugging Face repo was created 2026-07-14; Baseten's post is dated 07-16); generation: the original release name carries no generation number. The maker calls it part of its first generation in the Inkling 2 Small announcement, read 2026-11-29.; Thinking Machines' announcement blog post: not found; the lab's overview page, model card and Tinker documentation were read instead; reasoning.default: high (0.9) is Tinker's renderer default when effort is omitted; the model card and other hosts do not state a default |
 <!-- card:end -->
 
 ## How to instruct it
@@ -172,7 +173,8 @@ supported there (A) [cloudflare-inkling].
 
 ### Migrating from the previous generation
 
-There is none: the lab numbers no generation for this class and Inkling is its first model. The one sibling difference is in the
+Inkling is the lab's first model. The Inkling 2 Small announcement identifies this earlier
+release as the first generation [as-of 2026-11-29]. L [refresh-nov29-8]. The sibling differences are in the
 [Inkling-Small file](inkling-small.md). From another maker's model the differences are that effort is a float rather
 than a named set, that the renderer inserts the control block, and that thinking comes back as separate blocks.
 
@@ -233,6 +235,8 @@ SWE-bench Verified 77.6, Terminal-Bench 2.1 63.8 (best harness). Third-party-lab
   at 64K during a discount) differ, and no third-party host's list was read.
 
 ## Sources
+
+- [inkling-2-announcement] https://thinkingmachines.ai/news/inkling-2-small/ (kind L, read 2026-11-29)
 
 - [tml-model-card] https://thinkingmachines.ai/model-card/inkling/ (kind L, read 2026-10-03)
 - [tml-inkling-page] https://thinkingmachines.ai/inkling/ (kind L, read 2026-10-03)

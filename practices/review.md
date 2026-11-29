@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: MONITOR (lab guidance on verifiers and code review changes with model releases; the measured studies and the recorded runs do not) / VOLATILE (§8, which AI reviewers can count as a required approval)
 sources:
+  - https://arxiv.org/html/2611.33639v1 (read 2026-11-29)
   - https://arxiv.org/abs/2502.04313
   - https://arxiv.org/abs/2604.03196 (read 2026-10-04)
   - https://github.blog/changelog/2026-09-01-copilot-code-review-can-now-approve-pull-requests (read 2026-10-04)
@@ -193,6 +194,21 @@ maximum effort and briefed with named lenses; the same-family reviews were task 
 package each. No run held the task text and the effort equal and changed only the family, so how much
 of the difference the family explains is `UNVERIFIED`. The pair is Claude authors and OpenAI
 reviewers; the reverse direction was not run.
+
+**Effort and missed defects [as-of 2026-11-29].** In a preprint, Claude Code 2.1.311 used
+each of Claude Opus, Sonnet, and Haiku 5.5 at low, medium, and high effort to review the
+same 90 agent-written Django patches that passed SWE-bench Verified. The authors used
+SWE-ABS and a label audit to classify 55 as wrong and 35 as correct. On these labels, Opus
+accepted 37, 26, and 25 of the 55 wrong patches at low, medium, and high effort. The
+medium-to-high difference met the preregistered 15-percentage-point non-inferiority margin.
+The geometric mean cost at medium was 20% less, below the planned 30% threshold. Sonnet and
+Haiku results were exploratory. All nine settings accepted at least 25 of the 55 wrong
+patches. The authors ran a sensitivity analysis after excluding 32 wrong patches. A
+single Claude Opus 5.5 coder judged after the reviews that the issues did not require
+the behavior checked by those patches' failing tests. On the remaining 23 patches,
+the data did not establish either the advantage of high over low
+or the non-inferiority of medium to high for any of the three models.
+M [refresh-nov29-7].
 
 ## 3. Reading what a review returns (STABLE)
 
