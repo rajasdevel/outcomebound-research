@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://thinkingmachines.ai/news/inkling-2-small/ (read 2026-11-29)
   - https://thinkingmachines.ai/model-card/inkling-small/
   - https://thinkingmachines.ai/inkling/
   - https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md
@@ -49,7 +50,7 @@ file says what differs.
 | System card | [thinkingmachines.ai/model-card/inkling-small/](https://thinkingmachines.ai/model-card/inkling-small/) |
 | Model page | [thinkingmachines.ai/inkling/](https://thinkingmachines.ai/inkling/) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model); Terminal-Bench 4.0: no standalone score; Artificial Analysis counts Terminal-Bench 4.0 inside its v4.3.2 index without per-model numbers, and the tbench.ai leaderboard rows did not render for the fetcher; Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08); max_output: not stated on the model card, Tinker's pages or Artificial Analysis; context_window: the model card says up to 1M tokens and Artificial Analysis says 1M; 1000000 is used; Tinker sells 64K and 256K options; parameters: the card says 276B total and 12B active; Artificial Analysis says 266B total; generation: the maker does not number generations of this class; Thinking Machines' announcement blog post: not found; the lab's overview page, model card and Tinker documentation were read instead; released: 2026-07-30 per the maker's model card; the model was announced in preview with Inkling on 2026-07-15 or 16; reasoning.levels and default: Tinker's effort page is written for Inkling (its text and code name only thinkingmachines/Inkling), and the Inkling-Small card names no levels; none is recorded for this model |
+| Not found | SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model); Terminal-Bench 4.0: no standalone score; Artificial Analysis counts Terminal-Bench 4.0 inside its v4.3.2 index without per-model numbers, and the tbench.ai leaderboard rows did not render for the fetcher; Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08); max_output: not stated on the model card, Tinker's pages or Artificial Analysis; context_window: the model card says up to 1M tokens and Artificial Analysis says 1M; 1000000 is used; Tinker sells 64K and 256K options; parameters: the card says 276B total and 12B active; Artificial Analysis says 266B total; generation: the original release name carries no generation number. The maker calls it part of its first generation in the Inkling 2 Small announcement, read 2026-11-29.; Thinking Machines' announcement blog post: not found; the lab's overview page, model card and Tinker documentation were read instead; released: 2026-07-30 per the maker's model card; the model was announced in preview with Inkling on 2026-07-15 or 16; reasoning.levels and default: Tinker's effort page is written for Inkling (its text and code name only thinkingmachines/Inkling), and the Inkling-Small card names no levels; none is recorded for this model |
 <!-- card:end -->
 
 ## How to instruct it
@@ -111,7 +112,8 @@ fine-tuning table lists sampling at 64K as 1.16 prefill and 2.88 sample before a
 
 ### Migrating from the previous generation
 
-None: the class has one generation. Moving from Inkling to Inkling-Small changes the audio-length guidance, the active-parameter count
+Inkling-Small belongs to the first generation, which preceded [Inkling 2 Small](inkling-2-small.md)
+[as-of 2026-11-29]. L [refresh-nov29-8]. Moving from Inkling to Inkling-Small changes the audio-length guidance, the active-parameter count
 (12B against 41B), and the price. On the maker's table Small is higher on most reasoning and coding rows (GPQA Diamond, HLE, HMMT,
 CritPt, ARC-AGI, SWE-bench Verified, SWE-bench Pro, Terminal-Bench 2.1), lower on AIME 2026, and much lower on factuality (SimpleQA
 Verified 20.6 against 43.9; AA-Omniscience index -9.0 against 2.1) [hf-inkling-small]. At the preview, a report gave Small GPQA Diamond
@@ -152,6 +154,8 @@ different tests [hf-inkling-small]. No Scale V2, Terminal-Bench 4.0, Coding Agen
 - Which price applies on third-party hosts; only Tinker's two price tables were read.
 
 ## Sources
+
+- [inkling-2-announcement] https://thinkingmachines.ai/news/inkling-2-small/ (kind L, read 2026-11-29)
 
 - [hf-inkling-small] https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md (kind L, read 2026-10-03)
 - [tml-model-card-small] https://thinkingmachines.ai/model-card/inkling-small/ (kind L, read 2026-10-03)

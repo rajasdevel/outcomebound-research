@@ -1,0 +1,200 @@
+{
+  "id": "inkling-2-mini",
+  "name": "Inkling 2 Mini",
+  "maker": "Thinking Machines Lab",
+  "family": "Inkling",
+  "class": "Inkling",
+  "generation": "2",
+  "released": "2026-11-20",
+  "status": "ga",
+  "retires": null,
+  "weights": "open (Apache-2.0)",
+  "access": [
+    "Hugging Face weights (thinkingmachines/Inkling-2-Mini)",
+    "Tinker API and Playground",
+    "Vercel AI Gateway",
+    "Ollama"
+  ],
+  "context_window": 1000000,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "none",
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "high"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.15,
+    "output": 0.5,
+    "cached_input": 0.015,
+    "notes": "Tinker paid sampling prices, including cached prefill. Both paid training options list a 1M-token sampling limit. The free option has a 64K limit and is subject to rate limits."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index",
+      "score": 20,
+      "setting": "rounded score displayed on the model page",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-11-29"
+    },
+    {
+      "name": "SWE-Bench Pro v2 Hard",
+      "score": 77.9,
+      "setting": "maker result on the Hard subset. No Mini row found on Scale's leaderboard",
+      "harness": "mini-swe-agent 2.4.6",
+      "measured_by": "maker",
+      "source": "card",
+      "read": "2026-11-29"
+    },
+    {
+      "name": "Terminal-Bench 4.0",
+      "score": 5.6,
+      "setting": "maker model-card result",
+      "harness": "mini-swe-agent 2.4.6",
+      "measured_by": "maker",
+      "source": "card",
+      "read": "2026-11-29"
+    },
+    {
+      "name": "Terminal-Bench 2.1",
+      "score": 71.6,
+      "setting": "maker model-card result",
+      "harness": "Pi 0.83.0",
+      "measured_by": "maker",
+      "source": "card",
+      "read": "2026-11-29"
+    }
+  ],
+  "prompting_guides": [
+    "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/",
+    "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/"
+  ],
+  "system_card": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+  "model_page": "https://thinkingmachines.ai/news/inkling-2-mini/",
+  "sources": [
+    {
+      "id": "card",
+      "url": "https://thinkingmachines.ai/model-card/inkling-2-mini/",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "release",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "weights",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "vercel",
+      "url": "https://vercel.com/changelog/inkling-2-mini-now-available-on-ai-gateway",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ollama",
+      "url": "https://ollama.com/library/inkling-2-mini",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-model",
+      "url": "https://artificialanalysis.ai/models/inkling-2-mini",
+      "read": "2026-11-29",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "overview",
+      "url": "https://thinkingmachines.ai/inkling/",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cookbook",
+      "url": "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "effort",
+      "url": "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+      "read": "2026-11-29",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-11-29",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "terminal-leaderboard",
+      "url": "https://www.tbench.ai/",
+      "read": "2026-11-29",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "coding-index",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-11-29",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-11-29",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-11-29",
+  "unknown": [
+    "max_output: the maker gives a context limit but no separate maximum output length in the sources read.",
+    "Artificial Analysis Coding Agent Index: no row found on the index page read.",
+    "METR 50% time horizon: no result found on the public time-horizons page read.",
+    "SWE-Bench Pro (Scale, public V2): no independent Mini row found. The maker publishes a Hard-subset result.",
+    "Terminal-Bench 4.0 independent result: the requested leaderboard redirected to 4.1."
+  ]
+}

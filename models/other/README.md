@@ -2,6 +2,8 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://thinkingmachines.ai/model-card/inkling-2-mini/ (read 2026-11-29)
+  - https://thinkingmachines.ai/news/inkling-2-small/ (read 2026-11-29)
   - https://huggingface.co/tencent/Hy4-preview
   - https://huggingface.co/tencent/Hy3/raw/main/README.md
   - https://huggingface.co/tencent/Hy3-preview/raw/main/README.md
@@ -107,6 +109,8 @@ This folder holds the models of makers that have no folder of their own. Six mak
 | Tencent | Tencent Hy | 4 | [Hy4 preview](hy4-preview.md) | preview, open weights | 770B total, 49B active, 1M context, text only; follows Hy3 |
 | Thinking Machines Lab | Inkling | none numbered | [Inkling](inkling.md) | GA, open weights | 975B total, 41B active; text, image and audio in |
 | Thinking Machines Lab | Inkling | none numbered | [Inkling-Small](inkling-small.md) | GA, open weights | 276B total, 12B active; same inputs |
+| Thinking Machines Lab | Inkling | 2 | [Inkling 2 Small](inkling-2-small.md) | GA, open weights | 594B total, 17B active; text and image in [as-of 2026-11-29] [refresh-nov29-8] |
+| Thinking Machines Lab | Inkling | 2 | [Inkling 2 Mini](inkling-2-mini.md) | GA, open weights | 26.4B total, 3.4B active, 5.4B effective active after looping; text and image in [as-of 2026-11-29] [refresh-nov29-9] |
 | Institute of Foundation Models (MBZUAI) | K2 Horizon | none numbered | [K2 Horizon 375B-A23B](k2-horizon-375b-a23b.md) | GA, open weights | 512K context, text only; fully open data and code |
 | Xiaomi | MiMo Pro | 2.6 | [MiMo-V2.6-Pro](mimo-v2.6-pro.md) | GA, open weights | 1.02T total, 42B active; text, image, video and audio in |
 | Xiaomi | MiMo Flash | 2.6 | [MiMo-V2.6-Flash](mimo-v2.6-flash.md) | GA, open weights | 309B total, 15B active |
@@ -136,7 +140,10 @@ Xiaomi's MiMo-V2.5-Pro and MiMo-V2.5, the previous generation, which Xiaomi's AP
 
 - **Tencent.** Hy3-preview was released on 2026-04-23 as a 295B model with 21B active, 256K context and the maker's community licence, with direct answers as the default [hf-hy3-preview]. Hy3 replaced it on 2026-07-06 under Apache-2.0; Tencent's
   Hy3 card says hallucination on an internal test fell from 12.5% to 5.4% and the multi-turn issue rate from 17.4% to 7.9% [nyu-hy3] [hf-hy3]. Hy4 preview followed on 2026-08-28 with 770B total, 49B active, 1M context and thinking as the default [hf-hy4].
-- **Thinking Machines Lab.** Inkling is the lab's first model (2026-07-15); Inkling-Small was previewed alongside it and its model card dates its release 2026-07-30 [tml-model-card] [tml-model-card-small] [the-decoder-inkling]. The lab numbers no generation.
+- **Thinking Machines Lab.** Inkling is the lab's first model (2026-07-15); Inkling-Small was previewed alongside it and its model card dates its release 2026-07-30 [tml-model-card] [tml-model-card-small] [the-decoder-inkling]. The initial releases used unnumbered names.
+  The lab announced generation 2 with Inkling 2 Small on November 5, released its weights
+  on November 12, and released Inkling 2 Mini on November 20. L [as-of 2026-11-29]
+  [refresh-nov29-8, refresh-nov29-9].
 - **IFM (MBZUAI).** The K2 line began with open foundation models and reasoning systems: K2-V2, a foundation model of late 2025 (not read on a page), and the 70B reasoning system K2 Think V2 built on it, released on 2026-01-28 [kyodo-k2-think]. K2 Horizon followed on 2026-09-03 as six Apache-2.0 models from
   0.9B to 375B with data, code, logs and intermediate checkpoints [mbzuai-k2-nyu].
 - **Xiaomi.** MiMo-V2-Pro (2026-03-18) and MiMo-V2.5-Pro (2026-04-22, with MiMo-V2.5) came before MiMo-V2.6, released on 2026-09-21; Xiaomi's API retired MiMo-V2.5 and MiMo-V2.5-Pro at 10:00 Beijing time on 2026-10-21, and their model ids no longer work [as-of 2026-10-31] [mimo-docs-models-1031] [datanorth-mimo]. The two earlier dates are the release dates in Artificial Analysis's model list, which marks both models deprecated [aa-coding-agents].
@@ -222,7 +229,7 @@ reward-hacking audit; Tencent restated some Hy3 numbers after harness and anti-h
 - **Xiaomi (both models).** While thinking is on, the API ignores custom `temperature` and `top_p` (fixed at 1.0 and 0.95). With thinking on and tool calls in the history, each assistant message with tool calls must carry its full `reasoning_content` or the call fails with a 400. `max_completion_tokens` caps thinking and answer together. JSON mode is
   `json_object`, which guarantees syntax only. Media: image URL or base64 up to 50 MB (JPEG, PNG, GIF, WebP, BMP); video with `fps` 0.1 to 10 (default 2) and `media_resolution` default or max, up to 300 MB by URL; audio (MP3, WAV, FLAC, M4A, OGG) at about 6.25 tokens per second, up to 100 MB by URL; no local file upload [mimo-docs-thinking]
   [mimo-docs-thinking-zh] [mimo-docs-structured] [mimo-docs-image] [mimo-docs-video] [mimo-docs-audio]. LiteLLM needs `thinking` passed explicitly [litellm-mimo]. An Alibaba Model Studio page documents only the previous `mimo-v2.5-pro`, with different parameter ranges and no multimodal input [aliyun-mimo].
-- **Thinking Machines Lab (both models).** The renderer, not the caller, inserts the effort control; hosted context options are 64K and 256K; the safety wording is shared; audio length guidance differs (20 minutes for Inkling, 2 for Small) [tinker-thinking-effort] [tinker-pricing].
+- **Thinking Machines Lab (first generation).** The renderer, not the caller, inserts the effort control; hosted context options are 64K and 256K; the safety wording is shared; audio length guidance differs (20 minutes for Inkling, 2 for Small) [tinker-thinking-effort] [tinker-pricing].
 - **Speech models (NVIDIA).** Both are full-duplex and have no turn-detection setting. Artificial Analysis lists PersonaPlex at 91.0% and VoiceChat at 52.9% on conversational dynamics, and 19.1% and 27.0% on speech reasoning (read 2026-10-03); NVIDIA's own VoiceChat interruption result is far higher than the independent one, and the pages do not explain the gap [aa-s2s] [nvidia-card-voicechat].
 - **Self-hosting.** Each model has its own parser names (`hy_v4`, `inkling`, `k2_horizon`, `mimo`, and `qwen3_coder` with `nemotron_v3` for NVIDIA) and needs a tensor-parallel multi-GPU setup; Nemotron's Dynamo recipe notes that, with the vLLM bundled in Dynamo 1.4.0, JSON-constrained output with reasoning on can return malformed JSON and forced tool choice can
   return plain content [dynamo-nemotron].
