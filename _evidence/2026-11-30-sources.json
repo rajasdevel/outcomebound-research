@@ -1,0 +1,103 @@
+{
+  "scope": {
+    "read_date": "2026-11-30",
+    "repository_commit": "c8317dfff161ffbfbf23b5eab431232280c24f80",
+    "read_scope": "Recent entries in public model catalogs, API and harness release notes, platform changelogs, and primary research. The stale report guided attention to approval rules, tool loading, pricing, and evaluation claims.",
+    "coverage_limit": "Existing whole-document dates still apply. Live account access, provider-specific behavior, prereleases, and releases outside the entries read are UNVERIFIED."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models",
+        "https://openai.com/news/rss.xml",
+        "https://platform.claude.com/docs/en/release-notes/overview",
+        "https://platform.claude.com/docs/en/models/overview",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models",
+        "https://aistudio.google.com/docs/pricing"
+      ],
+      "read_scope": "Lead model families, recent API changes, and the announced Gemini 4 Carbon price transition."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://openrouter.ai/docs/changelog",
+        "https://openrouter.ai/docs/api/api-reference/responses/create-a-response",
+        "https://docs.x.ai/developers/release-notes",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://www.alibabacloud.com/help/en/model-studio/model-release-notes",
+        "https://api-docs.deepseek.com/news/news251201/"
+      ],
+      "read_scope": "Visible provider entries and model release links. Read the OpenRouter Responses request schema for the deferred-tool fields."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/openai/codex/releases/latest",
+        "https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/core/config.schema.json",
+        "https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/core/src/connectors.rs",
+        "https://api.github.com/repos/anthropics/claude-code/releases/latest",
+        "https://code.claude.com/docs/en/hooks",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases",
+        "https://api.github.com/repos/earendil-works/pi/releases",
+        "https://api.github.com/repos/github/copilot-cli/releases",
+        "https://api.github.com/repos/aaif-goose/goose/releases",
+        "https://api.github.com/repos/cline/cline/releases",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.3",
+        "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/skill.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/plugin/mcp-skill.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/permission.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/config/plugin/agent.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.4.3/packages/schema/src/agent.ts"
+      ],
+      "read_scope": "Stable harness releases or recent release listings. Read tagged code for Codex reviewer selection and OpenCode MCP skill approvals and agent IDs. OpenCode tool-to-tool dispatch behavior was outside this pass."
+    },
+    {
+      "urls": [
+        "https://github.blog/changelog/feed/",
+        "https://cursor.com/changelog",
+        "https://ampcode.com/chronicle",
+        "https://factory.com/news",
+        "https://vercel.com/changelog",
+        "https://kiro.dev/changelog/cli/",
+        "https://api.github.com/repos/vercel/workflow/releases",
+        "https://api.github.com/repos/ollama/ollama/releases/latest",
+        "https://api.github.com/repos/vllm-project/vllm/releases",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        "https://api.github.com/repos/sgl-project/sglang/releases",
+        "https://api.github.com/repos/BerriAI/litellm/releases",
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "read_scope": "Visible entries in platform, runtime, gateway and voice release listings."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/abs/2611.33943",
+        "https://arxiv.org/html/2611.33943v1",
+        "https://arxiv.org/html/2602.12670v4",
+        "https://www.skillsbench.ai/"
+      ],
+      "read_scope": "Screened recent preprint titles and read the SkillsBench audit methods and results. Read the benchmark site for context."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "Metadata indicated a November 24 update. The sweep could not verify the current release entries from the returned content."
+    },
+    {
+      "url": "https://jules.google/docs/changelog/",
+      "reason": "The available changelog did not establish current access or wind-down status."
+    },
+    {
+      "url": "https://qwen.ai/blog",
+      "reason": "The returned site shell did not provide a readable release list.",
+      "read_instead": "https://www.alibabacloud.com/help/en/model-studio/model-release-notes"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 last_checked: 2026-10-01
 volatility: MONITOR (the evidence on what helps and the supply-chain risks change at a model generation) / VOLATILE (§1 listing caps, §6 public sets)
 sources:
+  - https://arxiv.org/html/2611.33943v1 (read 2026-11-30)
+  - https://arxiv.org/html/2602.12670v4 (read 2026-11-30)
   - https://agentskills.io
   - https://github.com/langchain-ai/langchain-skills/blob/16a992f09ab3ccfb642dd4f08d350d833d1990bf/config/skills/eval-engineering/SKILL.md
   - https://github.com/langchain-ai/langchain-skills/blob/16a992f09ab3ccfb642dd4f08d350d833d1990bf/config/skills/eval-engineering/references/environment-building.md
@@ -59,12 +61,15 @@ write, sharpen, borrow or cut. Where harnesses find and list skills is in
 
 ## Key findings
 
-1. **Compact, curated skills help; comprehensive documentation does not; self-generated skills do
-   harm.** Curated skills raised the average pass rate from 33.9% to 50.5% (+16.6 points), compact
+1. **In SkillsBench, compact curated skills helped more than comprehensive documentation [as-of 2026-11-30].**
+   Curated skills raised the average pass rate from 33.9% to 50.5% (+16.6 points), compact
    (+19.0) and standard-length (+21.5) skills against +0.7 for comprehensive documentation; focused skills of at most three modules beat
    exhaustive bundles, and smaller models with skills can match larger ones without them.
    Self-generated skills landed below the no-skill baseline on Opus 4.7, GPT-5.5 and Gemini 3.1 Pro.
    Measured [research-8, research-9, agent-files-7].
+   A later preprint found three grader or task-specification gaps. Those three tasks had a mean
+   gain of 74.6 percentage points in its snapshot. The audit and its limits are in §2
+   [as-of 2026-11-30] (M) [refresh-nov30-5].
 2. **The description is the trigger, and the model sees only a truncated listing until it invokes
    the skill.** Guidance says to write it as the condition for use, with the key use case first: Claude Code cuts it
    at 1,536 characters in the model's listing, Codex shortens it to fit 2% of context or 8,000
@@ -140,6 +145,22 @@ write, sharpen, borrow or cut. Where harnesses find and list skills is in
   written with Anthropic's skill-creator, scored 8.1–11.5 points below no skill where curated ones
   added 18.2–24.8 on the same three configurations [research-8, research-9, agent-files-7; v1 and
   v4 re-read 2026-10-01] (M).
+- **SkillsBench audit [as-of 2026-11-30].** A preprint analyzed 7,554 public trials in 1,421
+  cells. Each cell covers one model and harness configuration on one task, with trials both
+  with and without curated skills. The snapshot covers 28 configurations, compared with 18 in
+  SkillsBench v4. In the two public exports used by the audit, 11% of raw rows had no finite score.
+  Two controlled grader tests found requirements missing from the task instructions. A source
+  audit found one further gap in how a task defined success. The mean gain with equal weight
+  per cell fell from 18.7 to 16.1 percentage points when the audit excluded these three tasks.
+  That calculation describes the change in this snapshot. The audit did not estimate the
+  causal effect of the missing requirements.
+  Of 83 tasks, 26 had significant gains and none had a significant loss at a 10% false
+  discovery rate. The audit counted 169 cells with a loss, compared with 327.7 expected under
+  a zero-effect permutation test. With at most three trials per condition in each cell, the
+  test had low power to detect losses. The audit also found the same 48 built-in skills in
+  155 of 184 sampled OpenHands trials with task skills and 4 of 6 sampled trials without task
+  skills. The authors caution that the harnesses exposed different skill sets in the control
+  condition, which limits comparisons across harnesses. M [refresh-nov30-5].
 - **Organisation changes behaviour before outcomes.** In one study of 82 SkillsBench tasks,
   rewriting skills so that only their organisation changed (progressive disclosure, scope and
   thresholds held fixed) raised the distinct resources touched per trajectory from 1.18 to 3.85 and

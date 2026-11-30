@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Codex CLI releases weekly; loader, hooks, sandbox and app-server change between them)
 sources:
+  - https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/core/src/connectors.rs (read 2026-11-30)
+  - https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/core/config.schema.json (read 2026-11-30)
   - https://openai.com/index/inside-the-codex-sandbox/ (read 2026-11-24)
   - https://github.com/openai/codex/releases/tag/rust-v0.166.0 (read 2026-10-31)
   - https://raw.githubusercontent.com/openai/codex/rust-v0.166.0/codex-rs/models-manager/models.json (read 2026-10-31)
@@ -281,6 +283,12 @@ reader cannot settle; a lexical scan reports those as `UNVERIFIED`.
 - **Automatic approval review.** `approvals_reviewer = "auto_review"` sends eligible approval
   requests to a reviewer agent instead of the person; how it decides, its circuit breaker and how
   often it approves are in [agent-authorization.md §3](../practices/agent-authorization.md#3-codexs-automatic-approval-review-volatile-a3).
+- **Connected-app approvals in 0.172.0 [as-of 2026-11-30].** A connected app tool can set its own
+  `approvals_reviewer` in the configuration. If managed requirements mandate auto-review for the
+  current model, Codex uses auto-review first. Otherwise, it selects the first configured reviewer
+  from the tool, the app link, the app and the shared app defaults, in that order. If managed
+  requirements reject that selection, Codex tries the thread default and then uses the reviewer
+  set by the requirements. L [refresh-nov30-3].
 - **As a read-only reviewer.** `codex exec -s read-only` against an isolated worktree reviews
   without writing; set the model with `-m` and the effort with `-c model_reasoning_effort=<level>`,
   since `-p` is `--profile`, a named configuration profile (CLI reference, read 2026-10-01). In that

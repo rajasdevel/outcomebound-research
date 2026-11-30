@@ -2,6 +2,12 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/anomalyco/opencode/releases/tag/v2.4.3 (read 2026-11-30)
+  - https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/skill.ts (read 2026-11-30)
+  - https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/plugin/mcp-skill.ts (read 2026-11-30)
+  - https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/permission.ts (read 2026-11-30)
+  - https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/config/plugin/agent.ts (read 2026-11-30)
+  - https://github.com/anomalyco/opencode/blob/v2.4.3/packages/schema/src/agent.ts (read 2026-11-30)
   - https://kiro.dev/changelog/cli/3-6/ (read 2026-11-29)
   - https://kiro.dev/docs/hooks/types/ (read 2026-11-29)
   - https://github.com/cline/cline/releases/tag/v4.1.28 (read 2026-11-29)
@@ -347,6 +353,19 @@ the next automation run after a failed run. It still pauses an automation if its
 session or directory is gone, or its setup is invalid. An automation shell command that
 times out now stops and fails the call. These are documented changes (L). Runtime
 behaviour was not checked.
+
+### OpenCode 2.4.3 [as-of 2026-11-30]
+
+- **MCP skills.** The default permission asks before loading a versioned MCP skill. An
+  `always` reply saves approval for the project, skill ID and version. The version hash
+  includes the server, the skill URI and the listed resource URIs and digests. Changing a
+  resource URI or digest requires another approval under the default permission. L [refresh-nov30-1].
+- **Desktop automations.** The sidebar and Home can open a view of schedules and event-driven
+  automations across servers. The view shows which session each automation wakes and has controls
+  to pause, resume or delete it. L [refresh-nov30-2].
+- **Markdown agent IDs.** Agent files can set their IDs with a string `name` in frontmatter.
+  The loader falls back to an ID derived from the relative file path when the field has no
+  string value. L [refresh-nov30-6].
 
 ## Cline
 
