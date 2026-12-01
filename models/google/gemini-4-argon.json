@@ -43,10 +43,10 @@
     "default": "medium"
   },
   "pricing_usd_per_mtok": {
-    "input": 2.0,
-    "output": 10.0,
-    "cached_input": 0.1,
-    "notes": "introductory rate through 2026-11-30; from 2026-12-01 input 4.00, output 20.00, cached 0.20 [gemini-pricing-argon] [gemini-latest-model-argon]. Batch and Flex are half price; Priority is $3.60 input and $18.00 output through 2026-11-30, then $7.20 and $36.00. Implicit caching only. Not on the free tier. An invite-only Contributor tier ($1 input, $5 output) lets Google use the data [gemini-pricing-argon]."
+    "input": 4.0,
+    "output": 20.0,
+    "cached_input": 0.2,
+    "notes": "Gemini API paid tier, USD per million tokens from 2026-12-01. Earlier Standard rates were $2 input, $10 output and $0.10 cached input. Batch and Flex are $2/$10/$0.10 each. Priority is $7.20/$36/$0.36. Output includes thinking. Implicit caching only. The invite-only Contributor tier lists $1/$5/$0.05 and lets Google use the data to improve its products. [api-pricing-dec1]"
   },
   "benchmarks": [
     {
@@ -254,6 +254,13 @@
   "system_card": "https://deepmind.google/models/model-cards/gemini-4-argon/",
   "model_page": "https://ai.google.dev/gemini-api/docs/models/gemini-4-argon",
   "sources": [
+    {
+      "id": "api-pricing-dec1",
+      "url": "https://aistudio.google.com/docs/pricing#gemini-4-argon",
+      "read": "2026-12-01",
+      "kind": "L",
+      "quote": null
+    },
     {
       "id": "google-gemini-4-argon",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",

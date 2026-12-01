@@ -2,6 +2,7 @@
 last_checked: 2026-11-24
 volatility: VOLATILE (API availability, prices and independent results can change)
 sources:
+  - https://aistudio.google.com/docs/pricing#gemini-4-carbon (read 2026-12-01)
   - https://aistudio.google.com/docs/models/gemini-4-carbon
   - https://aistudio.google.com/docs/whats-new-gemini-4-carbon
   - https://aistudio.google.com/docs/changelog#11-10-2026
@@ -39,7 +40,7 @@ Google announced Carbon on 2026-10-28 and released the stable Gemini API model o
 | Max output | 1,048,576 tokens |
 | Modalities | input text, image, video, audio, pdf; output text |
 | Reasoning control | effort: low, medium, high (default medium) |
-| Price | $2 in / $10 out per Mtok; cached input $0.1; Paid tier only. Introductory rates through 2026-11-30; from 2026-12-01, $4 input, $20 output and $0.20 cached input. Batch and Flex are half the Standard rates. Priority is $3.60/$18/$0.18 through 2026-11-30 and $7.20/$36/$0.36 from 2026-12-01. Gemini API USD per million tokens. Output includes thinking. Implicit caching only. [api-model] |
+| Price | $4 in / $20 out per Mtok; cached input $0.2; Gemini API paid tier, USD per million tokens from 2026-12-01. Earlier Standard rates were $2 input, $10 output and $0.10 cached input. Batch and Flex are $2/$10/$0.10 each. Priority is $7.20/$36/$0.36, up from $3.60/$18/$0.18. Output includes thinking. Implicit caching only. [api-pricing-dec1] |
 | Key benchmarks | Terminal-Bench 4.0: 65.2 (high; pass@1, averaged over three repeats per task across all 66 tasks, mini-swe-agent, independent) [aa-terminal](https://artificialanalysis.ai/evaluations/terminalbench-4-0); Terminal-Bench 4.1: 64.6 (high; component of Coding Agent Index v2.1, Antigravity CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Terminal-Bench 4.1: 64.5 (high; public leaderboard; 95% CI ±3.2 percentage points, Antigravity CLI, independent) [terminal-board](https://www.tbench.ai/); Artificial Analysis Intelligence Index: 60 (high; v5.0.1, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Artificial Analysis Intelligence Index: 58 (medium; v5.0.1, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Artificial Analysis Intelligence Index: 54 (low; v5.0.1, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Artificial Analysis Coding Agent Index: 55.5 (high; v2.1, Antigravity CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | none recorded |
 | Prompting guides | [aistudio.google.com/docs/whats-new-gemini-4-carbon](https://aistudio.google.com/docs/whats-new-gemini-4-carbon); [aistudio.google.com/docs/choosing-a-model](https://aistudio.google.com/docs/choosing-a-model) |
@@ -112,6 +113,7 @@ The sources read did not give a verified Scale SWE-Bench Pro public V2 result or
 
 ## Sources
 
+- api-pricing-dec1 (L, read 2026-12-01) https://aistudio.google.com/docs/pricing#gemini-4-carbon
 - api-model (L, read 2026-11-24) https://aistudio.google.com/docs/models/gemini-4-carbon
 - api-guide (L, read 2026-11-24) https://aistudio.google.com/docs/whats-new-gemini-4-carbon
 - api-release (L, read 2026-11-24) https://aistudio.google.com/docs/changelog#11-10-2026

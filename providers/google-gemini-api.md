@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://aistudio.google.com/docs/pricing#gemini-4-argon (read 2026-12-01)
+  - https://aistudio.google.com/docs/pricing#gemini-4-carbon (read 2026-12-01)
+  - https://aistudio.google.com/docs/deprecations (read 2026-12-01)
   - https://ai.google.dev/gemini-api/docs/models
   - https://ai.google.dev/gemini-api/docs/openai
   - https://ai.google.dev/gemini-api/docs/rate-limits
@@ -67,7 +70,20 @@ The page also lists 3.6 Flash as stable and 3 Flash as a preview ([as-of 2026-10
 | [Gemini 4 Carbon](../models/google/gemini-4-carbon.md) | 2026-11-10 | Paid | low, medium (default), high |
 | [Gemini 4 Argon](../models/google/gemini-4-argon.md) | 2026-10-13 | Paid | low, medium (default), high |
 
-The lifecycle table lists all four with no announced shutdown date. Neon, Carbon and Hydrogen each have a 1,048,576-token window shared by input and output, a 65,536-token synchronous limit on this route, long decode up to the unused part of the window, and implicit context caching only. Standard rates per million tokens for input, output and cached input are $3/$15/$0.15 for Neon, $1.50/$7.50/$0.075 for Hydrogen, and $2/$10/$0.10 for Carbon through 2026-11-30. Carbon rises to $4/$20/$0.20 on 2026-12-01. The Hydrogen model page also lists an invite-only Contributor tier [g4-release, g4-lifecycle, g4-choice, g4-neon, g4-carbon, g4-hydrogen].
+The lifecycle table lists all four with no announced shutdown date. Neon, Carbon and Hydrogen each have a 1,048,576-token window shared by input and output, a 65,536-token synchronous limit on this route, long decode up to the unused part of the window, and implicit context caching only. Standard rates per million tokens for input, output and cached input are $3/$15/$0.15 for Neon and $1.50/$7.50/$0.075 for Hydrogen. The Hydrogen model page also lists an invite-only Contributor tier [g4-release, g4-lifecycle, g4-choice, g4-neon, g4-carbon, g4-hydrogen].
+
+**Argon and Carbon pricing [as-of 2026-12-01].** Google lists Standard rates of $4/$20/$0.20
+for input, output and cached input per million tokens on each model. The introductory rates
+were $2/$10/$0.10 through 2026-11-30. For each model, the current Batch and Flex rates are
+$2/$10/$0.10 each and Priority is $7.20/$36/$0.36. The invite-only Argon Contributor tier
+lists $1/$5/$0.05 and allows Google to use the data to improve its products. (L)
+[refresh-dec1-1, refresh-dec1-9]
+
+**Gemini 2.5 routing [as-of 2026-12-01].** Google's deprecation page says that, effective
+2026-12-01, the Developer API routes `gemini-2.5-pro` to `gemini-3.8-flash` and
+`gemini-2.5-flash` to `gemini-3.5-flash-lite`, at the replacement models' rates.
+Access through the old IDs is limited to users who used them before. Live routing is
+UNVERIFIED. (L) [refresh-dec1-2]
 
 ### Dedicated speech inventory [as-of 2026-10-09]
 

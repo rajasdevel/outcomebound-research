@@ -2,6 +2,9 @@
 last_checked: 2026-10-01
 volatility: MONITOR (lab guidance on verifiers and code review changes with model releases; the measured studies and the recorded runs do not) / VOLATILE (§8, which AI reviewers can count as a required approval)
 sources:
+  - https://code.claude.com/docs/en/code-review-customize (read 2026-12-01)
+  - https://code.claude.com/docs/en/code-review-local (read 2026-12-01)
+  - https://github.com/anthropics/claude-code/releases/tag/v2.1.333 (read 2026-12-01)
   - https://arxiv.org/html/2611.33639v1 (read 2026-11-29)
   - https://arxiv.org/abs/2502.04313
   - https://arxiv.org/abs/2604.03196 (read 2026-10-04)
@@ -372,8 +375,20 @@ instructions, agent instructions and skills from the pull request's head branch,
 branch (L). So a pull request can change the instructions that its own reviewer follows, and an
 approval that counts is then shaped by the change it approves (inference). File-path globs that
 leave out the instruction and gate files keep those changes for a human approver (inference).
-Claude's page does not say from which branch it reads `CLAUDE.md` and `REVIEW.md`; for Codex the
-branch is `UNVERIFIED`.
+The branch used by Codex is UNVERIFIED.
+
+**Claude Code [as-of 2026-12-01].** For managed GitHub reviews, Anthropic documents four
+cases. If the default branch is protected, the service uses its `REVIEW.md` for a pull request
+that targets it or targets a branch without a ruleset. For a different base branch
+protected by a ruleset, it uses that base branch. For an unprotected default branch and an
+unprotected base, it reads only the default branch's root file. If the service cannot confirm
+the protection settings, it applies no `REVIEW.md`. The guide gives the paths it reads for
+`CLAUDE.md`. Its branch for that file is UNVERIFIED. (L) [refresh-dec1-6]
+
+The 2.1.333 release notes say local `/code-review` follows the default branch's root
+`REVIEW.md`. The local review guide and the managed review customization guide both
+say the local command skips that file. Runtime behavior in 2.1.333 is UNVERIFIED.
+(L) [refresh-dec1-5]
 
 A pull request's author cannot approve it on GitHub, which bears on who else can approve when
 agents work under the maintainer's account: see

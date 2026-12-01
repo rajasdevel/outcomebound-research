@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (suite method, statistics, error analysis, SQL correctness) / VOLATILE (§8 what evaluation tools ship)
 sources:
+  - https://arxiv.org/html/2611.34875v1 (read 2026-12-01)
   - https://arxiv.org/html/2611.32946v1 (read 2026-11-28)
   - https://aclanthology.org/2026.emnlp-main.2035.pdf (read 2026-11-03)
   - https://arxiv.org/html/2607.22585v1 (read 2026-10-28)
@@ -403,6 +404,22 @@ human agreement is UNVERIFIED. M [refresh-nov28-shellbench].
 
 Inference: a harness average over models with a wide range of scores can hide
 differences that matter when the choice is among a few models with similar scores.
+
+### 10.7 Patch size and edits that task tests can detect [as-of 2026-12-01]
+
+A preprint studies 7,660 resolved GitHub Copilot CLI runs with 18 models. It covers
+6,728 patches on SWE-bench Verified and 932 on DeepSWE. The authors revert blocks of
+changed lines one at a time and run the task tests. On SWE-bench Verified, 61% of the
+blocks they count as extra are ungraded test edits and 13% are documentation. On
+DeepSWE, 58% are code. On SWE-bench Verified, the authors used model-written probes
+on 3,559 code blocks that could be reverted with the task tests still passing. The
+probes detected a behavior change after reversion in 3,151 of those blocks. The study
+covers resolved runs, and a one-block removal can miss dependencies between blocks.
+(M) [refresh-dec1-10]
+
+Inference: patch size and a passing task suite can answer different questions from a
+review of preserved behavior. Separate counts for test additions and production
+changes show which part of the diff accounts for its size.
 
 ## What the evidence supports (inference)
 

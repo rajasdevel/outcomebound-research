@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: VOLATILE (most features are in preview or beta, limits and prices change at each release, and products were renamed or sold in October 2026)
 sources:
+  - https://github.com/vercel/workflow/releases/tag/workflow%405.8.1 (read 2026-12-01)
   - https://vercel.com/changelog/delete-run-data-workflow-sdk (read 2026-11-29)
   - https://vercel.com/changelog/all-sandbox-runtimes-now-use-vercel-managed-images (read 2026-11-27)
   - https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/ (read 2026-11-26)
@@ -326,6 +327,11 @@ Sources: [GitHub risks](https://docs.github.com/en/copilot/concepts/agents/cloud
   for finished runs. Run metadata stays visible, including attributes, hook tokens, and
   step and event timings. A running workflow keeps running and the deletion skips it.
   Runtime behavior is UNVERIFIED. L [refresh-nov29-6].
+
+- **Vercel Workflow event delivery [as-of 2026-12-01].** The Workflow 5.8.1 release notes
+  report a fix that delivers events such as hook resumes to a run whose inline step is
+  still running after the invocation's inline budget. Runtime behavior is UNVERIFIED.
+  (L) [refresh-dec1-11]
 
 ## 4. Open orchestrators and techniques
 

@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://platform.claude.com/docs/en/release-notes/overview#november-30-2026 (read 2026-12-01)
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-01)
   - https://www.anthropic.com/claude/mythos
   - https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide
   - https://www.anthropic.com/claude-haiku-5-5
@@ -84,6 +86,12 @@ output limit. It uses always-on adaptive thinking with API effort defaulting to 
 `claude-fable-5-2` on the Claude API and `global.anthropic.claude-fable-5-2` on Bedrock's
 `bedrock-runtime` route. [as-of 2026-11-24] (L) [fable52-nov24, effort-nov24]
 
+**Sonnet 4.5 retirement [as-of 2026-12-01].** Anthropic retired `claude-sonnet-4-5-20250929`
+and its `claude-sonnet-4-5` alias on Anthropic-operated platforms on 2026-11-30. Requests
+to either ID now return an error on the Claude API. Anthropic recommends
+`claude-sonnet-5-5`. Amazon Bedrock `bedrock-runtime` offers Sonnet 4.5 as a deprecated
+model under Amazon's schedule. (L) [refresh-dec1-3]
+
 ## API surface
 
 - **Protocol.** Its own: `POST /v1/messages`, with content blocks, a separate top-level `system`, and tool use as `tool_use` and `tool_result` blocks. Other endpoints are Message Batches, Token Counting, Models, Files and Skills; Agents, Sessions and Environments (for Claude Managed Agents) are in beta. [ov] **Request size [as-of 2026-10-31].** On the first-party API, the limit for Messages and Token Counting rose from 32 MB to 128 MB on 2026-10-28. Batches stay at 256 MB, Files at 500 MB, and Sessions, Agents and Environments at 32 MB. A larger request gets a 413 `request_too_large` error. On 2026-10-31 the reported limit was 32 MB for Messages and Token Counting on Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry. The current limit on those routes is UNVERIFIED. Google-managed Google Cloud lists a 30 MB request limit, and Bedrock lists 20 MB for the legacy integration. [as-of 2026-11-03] (L) [vtx-nov3, bed-legacy-nov3] L [ov-oct31, relnotes-oct31]
@@ -140,7 +148,15 @@ $16 per million input tokens and $80 per million output tokens on the Claude API
 
 Per token. Accounts are funded by card or, for enterprise, by invoice, and new accounts get a small free credit. Input and output are priced per million tokens by model. A 5-minute cache write costs 1.25 times the input price, a 1-hour write 2 times, and a cache read 0.1 times, except 0.025 times on Fable 5.2 and Fable 5.1 and 0.05 times on Opus 5.5 and Sonnet 5.5. [as-of 2026-11-24] (L) [price-nov24] Sonnet 5.5's
 cache reads fell to $0.10 per Mtok on 2026-10-07 [as-of 2026-10-09] (L) [haiku-release]. The Batch API takes 50 percent off input and output. The 1M window carries no long-context surcharge except on Haiku 5.5: prompts over 100,000 tokens
-pay the higher tier for the entire request, including cached input. [as-of 2026-10-09] (L) [price-current] `inference_geo: "us"` adds a factor of 1.1 to every category on Claude 4.6 and later models. Fast mode costs more per token and cannot be batched. On Opus 5.5 it costs $8 / $40 per million input / output tokens; on Opus 5 and Opus 4.8 it costs $10 / $50. Cache and data residency multipliers also apply. [as-of 2026-11-03] (L) [fast-nov3] **[as-of 2026-10-31]** On Opus 5.5 it left research preview on 2026-10-15 and needs no beta header; it runs on the Claude API, on Claude Models on Google Cloud (Anthropic managed) and on Microsoft Foundry for deployments hosted on Azure. On the Claude API, Evaluation-tier organisations need to move to Start, Build or Scale to use it. [as-of 2026-11-03] (L) [fast-nov3] On Opus 5 and Opus 4.8 it stays a research preview on the Claude API only, with the `fast-mode-2026-02-01` header. Fast mode on Opus 4.8 is deprecated and is removed on 2026-11-30; after that date, `speed: "fast"` on `claude-opus-4-8` returns an error. L [fast-oct31, relnotes-oct31] Server tools add their own charges: web search is $10 per 1,000 searches, web fetch has no fee beyond tokens, and code execution is free when the request includes `web_search_20260209` or later, or `web_fetch_20260209` or later, and otherwise billed by container time [as-of 2026-11-03] (L) [price-nov3] ($0.05 per container-hour after 1,550 free hours a month per organisation, with a 5-minute minimum). When files are included, container time is billed even if the tool is not called. [as-of 2026-11-03] (L) [price-nov3] Claude Managed Agents adds $0.08 per running session-hour. On Claude Platform on AWS and Foundry, usage is metered hourly to the cloud marketplace in Claude Consumption Units at $0.01 each, with no prepaid balance. Anthropic notes that Claude 4.7 and later models use a tokenizer that yields about 30 percent more tokens for the same text, so a price per token does not compare across that boundary. The model files also list per-model prices. [price]
+pay the higher tier for the entire request, including cached input. [as-of 2026-10-09] (L) [price-current] `inference_geo: "us"` adds a factor of 1.1 to every category on Claude 4.6 and later models. Fast mode costs more per token and cannot be batched. On Opus 5.5 it costs $8 / $40 per million input / output tokens. On 2026-11-03 the price on Opus 5 and Opus 4.8 was $10 / $50. Cache and data residency multipliers also apply. [as-of 2026-11-03] (L) [fast-nov3] **[as-of 2026-10-31]** On Opus 5.5 it left research preview on 2026-10-15 and needs no beta header; it runs on the Claude API, on Claude Models on Google Cloud (Anthropic managed) and on Microsoft Foundry for deployments hosted on Azure. On the Claude API, Evaluation-tier organisations need to move to Start, Build or Scale to use it. [as-of 2026-11-03] (L) [fast-nov3] On Opus 5 it was a research preview on the Claude API on 2026-10-31, with the `fast-mode-2026-02-01` header. L [fast-oct31, relnotes-oct31]
+
+**Opus 4.8 fast mode [as-of 2026-12-01].** Anthropic removed it on 2026-11-30. A request to
+`claude-opus-4-8` with `speed: "fast"` now returns an error. The model still accepts standard-speed
+requests. Anthropic recommends omitting `speed` to stay on Opus 4.8, or moving to Opus 5.5 to keep
+fast mode. Anthropic also says to update Managed Agents configurations and check fallback entries
+that use Opus 4.8 fast mode. (L) [refresh-dec1-4]
+
+Server tools add their own charges: web search is $10 per 1,000 searches, web fetch has no fee beyond tokens, and code execution is free when the request includes `web_search_20260209` or later, or `web_fetch_20260209` or later, and otherwise billed by container time [as-of 2026-11-03] (L) [price-nov3] ($0.05 per container-hour after 1,550 free hours a month per organisation, with a 5-minute minimum). When files are included, container time is billed even if the tool is not called. [as-of 2026-11-03] (L) [price-nov3] Claude Managed Agents adds $0.08 per running session-hour. On Claude Platform on AWS and Foundry, usage is metered hourly to the cloud marketplace in Claude Consumption Units at $0.01 each, with no prepaid balance. Anthropic notes that Claude 4.7 and later models use a tokenizer that yields about 30 percent more tokens for the same text, so a price per token does not compare across that boundary. The model files also list per-model prices. [price]
 
 ## Limits and data
 

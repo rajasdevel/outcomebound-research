@@ -1,0 +1,105 @@
+{
+  "scope": {
+    "read_date": "2026-12-01",
+    "repository_commit": "148f16bbf90e08c00736983d19af861dc34ea1f2",
+    "read_scope": "Reviewed recent public model and provider releases, harness and platform changelogs, and recent software engineering and language research. The stale report guided attention to API prices and routing, reviewer instructions, tool loading, and evaluation validity.",
+    "coverage_limit": "The pass covers the release entries and claims listed here. Previous whole-document and whole-card dates still apply. Live account access, routing and billing, runtime behavior, prereleases, and entries outside the sample are UNVERIFIED."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models",
+        "https://openai.com/news/rss.xml",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/build-with-claude/fast-mode.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models",
+        "https://aistudio.google.com/docs/pricing",
+        "https://aistudio.google.com/docs/deprecations",
+        "https://aistudio.google.com/docs/models/gemini-4-carbon"
+      ],
+      "read_scope": "Read recent OpenAI, Claude and Gemini public listings. Checked Claude retirement and fast mode, and December 1 Gemini prices and routing."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://openrouter.ai/docs/changelog",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.grok.com/developers/release-notes",
+        "https://api-docs.deepseek.com/updates",
+        "https://www.alibabacloud.com/help/en/model-studio/model-release-notes",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon"
+      ],
+      "read_scope": "Screened provider announcements, release notes and cloud model coverage. The Gemini price records cover the Developer API."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/openai/codex/releases/latest",
+        "https://api.github.com/repos/openai/codex/releases?per_page=10",
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=6",
+        "https://raw.githubusercontent.com/anthropics/claude-code/v2.1.333/CHANGELOG.md",
+        "https://code.claude.com/docs/en/code-review.md",
+        "https://code.claude.com/docs/en/code-review-local.md",
+        "https://code.claude.com/docs/en/code-review-customize.md",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=15",
+        "https://cursor.com/changelog",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=12",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=10",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=6",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=6",
+        "https://api.github.com/repos/cline/cline/releases?per_page=6",
+        "https://ampcode.com/chronicle",
+        "https://kiro.dev/changelog/cli/3-7/",
+        "https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/"
+      ],
+      "read_scope": "Read or screened recent harness releases. The versioned Claude Code notes and local review guide disagree about local REVIEW.md loading. Also read the managed review guide and the Kiro CLI 3.7 and 3.8 release pages."
+    },
+    {
+      "urls": [
+        "https://github.blog/changelog/feed/",
+        "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026",
+        "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+        "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+        "https://factory.com/news",
+        "https://jules.google/docs/changelog/",
+        "https://vercel.com/changelog",
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=8",
+        "https://github.com/vercel/workflow/releases/tag/workflow%405.8.1",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=8",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=8",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=8",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=8",
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "read_scope": "Screened current platform, gateway, runtime and voice release entries. Read Vercel Workflow 5.8.1 and the Jules wind-down notice."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/html/2611.34875v1",
+        "https://arxiv.org/html/2611.37465v1",
+        "https://arxiv.org/html/2611.37474v1"
+      ],
+      "read_scope": "Screened recent arXiv listings. Read selected methods and results for patch necessity and issue-to-fix linkage, and screened a preprint on decision-model evaluation."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "The accessible article describes August 2026. It did not establish the latest Foundry release entries."
+    },
+    {
+      "url": "https://qwen.ai/blog",
+      "reason": "The blog response contained a site shell with no readable release entries.",
+      "read_instead": "https://www.alibabacloud.com/help/en/model-studio/model-release-notes"
+    }
+  ]
+}
