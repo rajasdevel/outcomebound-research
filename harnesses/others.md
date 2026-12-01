@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://kiro.dev/changelog/cli/3-7/ (read 2026-12-01)
+  - https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/ (read 2026-12-01)
   - https://github.com/anomalyco/opencode/releases/tag/v2.4.3 (read 2026-11-30)
   - https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/skill.ts (read 2026-11-30)
   - https://github.com/anomalyco/opencode/blob/v2.4.3/packages/core/src/plugin/mcp-skill.ts (read 2026-11-30)
@@ -434,6 +436,18 @@ the file path. Session End output is outside this rule. L [refresh-nov29-2].
 Text after `/compact` guides the summary for that request only. Later compactions use their
 usual summary instructions unless given new guidance. Runtime behavior is UNVERIFIED.
 L [refresh-nov29-3].
+
+**CLI 3.7.0 prompt hooks and skills [as-of 2026-12-01].** In a V3 session,
+`UserPromptSubmit` can block a prompt before it reaches the model. Kiro documents exit
+code 2 or exit code 0 with `{"decision":"block"}` on standard output. A different exit code
+sends the prompt. MCP skills appear under names that include the server. The CLI asks
+before loading a server's skill, and a local skill with the same handle takes precedence.
+(L) [refresh-dec1-7]
+
+**CLI 3.8.0 memory sync [as-of 2026-12-01].** A local V3 session can turn on account-wide
+sync through `/memories`. Kiro stores synced memories in the account and makes them
+available on signed-in devices and in Kiro Web. An administrator must allow the feature
+for profiles in IAM Identity Center or an external identity provider. (L) [refresh-dec1-8]
 
 ## Junie
 

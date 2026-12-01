@@ -2,6 +2,9 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Claude Code ships several releases a week; loading, hooks and settings keys change between them)
 sources:
+  - https://github.com/anthropics/claude-code/releases/tag/v2.1.333 (read 2026-12-01)
+  - https://code.claude.com/docs/en/code-review-local (read 2026-12-01)
+  - https://code.claude.com/docs/en/code-review-customize (read 2026-12-01)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.331 (read 2026-11-24)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.314 (read 2026-10-31)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.316 (read 2026-10-31)
@@ -639,8 +642,9 @@ pages did not name `CLAUDE_CODE_SUBAGENT_EFFORT` or `CLAUDE_CODE_DISABLE_ULTRATH
 - **Fast mode on Opus 4.8.** 2.1.316 deprecates fast mode for Opus 4.8 as of 2026-10-30 and says it
   will be removed on 2026-11-30. After removal, a fast-mode request on Opus 4.8 returns an error and
   does not fall back to standard speed; the note points to Opus 5.5. The fast-mode page, read
-  2026-10-31, still listed Opus 4.8 as a research-preview fast-mode model with no deprecation. Check
-  again after 2026-11-30.
+  2026-10-31, listed Opus 4.8 as a research-preview fast-mode model with no deprecation.
+  [as-of 2026-12-01] Anthropic confirmed the removal on 2026-11-30. Standard-speed
+  requests remain available. (L) [refresh-dec1-4]
 - **Ultrathink.** 2.1.316 adds `CLAUDE_CODE_DISABLE_ULTRATHINK`, which turns the `ultrathink`
   keyword off. In VS Code, `ultrathink` now runs its turn at `xhigh` effort, as in the terminal.
 
@@ -665,6 +669,14 @@ read 2026-11-25, describe these changes (L):
 - The slash menu shows skills from MCP servers in beta, using the name `server:skill`.
 - After three compaction replies hit the output limit, the final attempt requests a shorter
   summary.
+
+## 15. Local code review instructions in 2.1.333 [as-of 2026-12-01]
+
+The 2.1.333 release notes say local `/code-review` follows the root `REVIEW.md` on the
+repository's default branch. The local review guide and the managed review customization
+guide both say the local command reads `CLAUDE.md` and skips `REVIEW.md`. Runtime
+behavior in 2.1.333 is UNVERIFIED.
+(L) [refresh-dec1-5]
 
 ## Sources
 

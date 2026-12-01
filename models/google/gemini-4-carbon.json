@@ -40,10 +40,10 @@
     "default": "medium"
   },
   "pricing_usd_per_mtok": {
-    "input": 2,
-    "output": 10,
-    "cached_input": 0.1,
-    "notes": "Paid tier only. Introductory rates through 2026-11-30; from 2026-12-01, $4 input, $20 output and $0.20 cached input. Batch and Flex are half the Standard rates. Priority is $3.60/$18/$0.18 through 2026-11-30 and $7.20/$36/$0.36 from 2026-12-01. Gemini API USD per million tokens. Output includes thinking. Implicit caching only. [api-model]"
+    "input": 4,
+    "output": 20,
+    "cached_input": 0.2,
+    "notes": "Gemini API paid tier, USD per million tokens from 2026-12-01. Earlier Standard rates were $2 input, $10 output and $0.10 cached input. Batch and Flex are $2/$10/$0.10 each. Priority is $7.20/$36/$0.36, up from $3.60/$18/$0.18. Output includes thinking. Implicit caching only. [api-pricing-dec1]"
   },
   "benchmarks": [
     {
@@ -117,6 +117,13 @@
   "system_card": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
   "model_page": "https://aistudio.google.com/docs/models/gemini-4-carbon",
   "sources": [
+    {
+      "id": "api-pricing-dec1",
+      "url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
+      "read": "2026-12-01",
+      "kind": "L",
+      "quote": null
+    },
     {
       "id": "api-model",
       "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",

@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release; prices, defaults and beta headers are VOLATILE)
 sources:
+  - https://platform.claude.com/docs/en/release-notes/overview#november-30-2026 (read 2026-12-01)
   - https://platform.claude.com/docs/en/models/overview
   - https://www.anthropic.com/claude-haiku-5-5
   - https://platform.claude.com/docs/en/models/haiku-5-5/overview
@@ -128,7 +129,8 @@ deprecations]:
   folder. [as-of 2026-10-09] (L) [ann-haiku55, page-haiku55]
 
 Older Claude models (Opus 4.5 to 4.8, Sonnet 4.5 and 4.6, Mythos Preview) are outside this folder's scope.
-Sonnet 4.5 was deprecated on 2026-09-30, with retirement set for 2026-11-30. [deprecations]
+Anthropic deprecated Sonnet 4.5 on 2026-09-30 and retired it on the Claude API on 2026-11-30.
+Both its dated ID and its alias now return errors there. [as-of 2026-12-01] (L) [refresh-dec1-3]
 Anthropic deprecated Opus 4.5 on 2026-11-23 and schedules its Claude API retirement for
 2027-01-22, including both the dated ID and `claude-opus-4-5`. Anthropic recommends Opus 5.5.
 [as-of 2026-11-25] L, [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations),
@@ -251,7 +253,8 @@ tokens of definition overhead); on the Claude API and Google Cloud, Opus 5.5 and
 **[as-of 2026-10-31]** On Opus 5.5 it is out of research preview since 2026-10-15, needs no beta header and
 runs on the Claude API, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry (hosted on
 Azure). On Opus 5 it stays a research preview on the Claude API only, behind the `fast-mode-2026-02-01` header.
-Fast mode on Opus 4.8 (outside this folder) is removed on 2026-11-30. L [fast-oct31, relnotes-oct31] Server-side web search costs $10 per 1,000
+Anthropic removed fast mode on Opus 4.8 on 2026-11-30. Standard-speed requests remain available.
+[as-of 2026-12-01] (L) [refresh-dec1-4] Server-side web search costs $10 per 1,000
 searches; web fetch has no fee beyond tokens; code execution is free when it accompanies the 2026-02-09 versions
 of web search or web fetch. [whats-new-opus55, pricing, relnotes]
 
