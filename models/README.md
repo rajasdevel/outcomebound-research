@@ -161,7 +161,7 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | Folder | Holds |
 | --- | --- |
 | [alibaba/](alibaba/README.md) | The Qwen models of Alibaba, with the Qwen Omni and Qwen-Audio realtime voice models, the hosted Qwen-Audio 3.1 TTS voice actor models [as-of 2026-10-31] and the open Qwen3-TTS and CosyVoice voice actor models |
-| [amazon/](amazon/README.md) | The Nova Sonic voice models of Amazon |
+| [amazon/](amazon/README.md) | Amazon Ergo and Nova Sonic models |
 | [anthropic/](anthropic/README.md) | The Claude models of Anthropic |
 | [boson/](boson/README.md) | The Higgs Realtime voice model and the Higgs TTS 3 voice actor model of Boson AI |
 | [cambai/](cambai/README.md) | The MARS-Instruct voice actor model of CAMB.AI |
@@ -224,6 +224,7 @@ and run `make render`.
 | Qwen3-Coder-Next | Alibaba (Qwen) | Qwen Coder | 3 | retiring (retires 2026-10-10) | 2026-02-03 | - | [alibaba/qwen3-coder-next.md](alibaba/qwen3-coder-next.md) |
 | Qwen3-TTS-12Hz-1.7B-CustomVoice | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-customvoice.md](alibaba/qwen3-tts-12hz-1.7b-customvoice.md) |
 | Qwen3-TTS-12Hz-1.7B-VoiceDesign | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-voicedesign.md](alibaba/qwen3-tts-12hz-1.7b-voicedesign.md) |
+| Amazon Ergo 1.0 | Amazon | Ergo | 1.0 | ga | 2026-12-01 | - | [amazon/amazon.ergo-1.0.md](amazon/amazon.ergo-1.0.md) |
 | Amazon Nova 2 Sonic | Amazon | Nova Sonic | 2 | ga | 2025-12-02 | full-duplex voice | [amazon/nova-2-sonic.md](amazon/nova-2-sonic.md) |
 | Amazon Nova Sonic | Amazon | Nova Sonic | 1 | retired 2026-09-14 | 2025-04-08 | full-duplex voice | [amazon/nova-sonic.md](amazon/nova-sonic.md) |
 | Claude Fable 5.2 | Anthropic | Claude Fable | 5.2 | ga | 2026-11-09 | - | [anthropic/claude-fable-5-2.md](anthropic/claude-fable-5-2.md) |
