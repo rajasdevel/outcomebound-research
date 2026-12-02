@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.112.0 (read 2026-12-02)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.20 (read 2026-11-29)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.21 (read 2026-11-29)
   - https://github.com/BerriAI/litellm/releases/tag/v1.111.1 (read 2026-11-29)
@@ -67,6 +68,12 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 - **Releases.** On 2026-10-03 the repository's newest stable tag was v1.103.2 (published 2026-10-01), with v1.104.0-rc.2 and v1.105.0-dev.2 (2026-10-02) also out; patch releases of older lines (v1.101.4, v1.102.2) appear the same days. The notes say the project is moving to Rust, and v1.95.0 lists a Rust `/v1/messages`. [releases, notes]
 
 ## Notes for agents and harnesses
+
+- **Request changes in v1.112.0 [as-of 2026-12-02].** The release notes
+  say that Chat Completions and Messages requests with `previous_response_id`
+  now return HTTP 400. They also say Anthropic client fallbacks sent in
+  `extra_body` now require an administrator to opt in. Runtime behavior is
+  UNVERIFIED. L [refresh-dec2-13].
 
 - **Spend records [as-of 2026-11-29].** The v1.108.20 LTS notes say that when clients
   cancel OpenAI or Azure Responses streams, the proxy now uses provider-reported usage

@@ -3,6 +3,15 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often; the retention rules and the endpoint split are new in 2026 and still moving)
 kind: cloud platform
 sources:
+  - https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md (read 2026-12-02)
+  - https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md (read 2026-12-02)
+  - https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md (read 2026-12-02)
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/ (read 2026-12-02)
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/ (read 2026-12-02)
+  - https://platform.claude.com/docs/en/managed-agents/amazon-bedrock.md (read 2026-12-02)
+  - https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock.md (read 2026-12-02)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html (read 2026-12-02)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html (read 2026-12-02)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html (read 2026-11-26)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.md (read 2026-11-26)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.md (read 2026-11-26)
@@ -56,6 +65,21 @@ Claude Platform on AWS is a different route. Anthropic operates it on AWS infras
 
 **Bedrock Managed Agents [as-of 2026-11-03].** OpenAI describes this as an AWS adaptation of its Agents API: the agent harness and model inference run in Bedrock, and AgentCore Runtime or self-hosted compute runs commands and tools. It uses a Bedrock service endpoint and AWS IAM with SigV4. By contrast, a self-hosted sandbox on the OpenAI Agents API changes where commands and tools run, while the harness and inference remain on OpenAI. Shared concepts do not establish API or feature parity; supported models, Regions, prices and account access need separate checks. L [managed-agents-nov03].
 
+**AgentCore and Claude Managed Agents [as-of 2026-12-02].** AWS says its
+AgentCore managed harness supports Amazon Ergo 1.0 over Bedrock Converse using
+`us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. Claude Managed Agents for
+Amazon Bedrock is also in preview and has its own client and setup. AWS operates
+it and charges for the Claude models and AWS resources used, with no separate
+service fee. An agent or MCP toolset supplied without a permission policy gets
+`auto` or, where unavailable, `always_ask`. Under `auto`, calls can run without
+approval. This includes calls to tools an MCP server adds later. A per-tool
+`configs` entry with an explicit policy overrides the toolset default. An entry
+without a policy takes the default when saved. Changing only `default_config`
+leaves that saved policy in place.
+Clients must handle confirmation requests on this route. Runtime behavior
+and account access are UNVERIFIED.
+L [refresh-dec2-8, refresh-dec2-9, refresh-dec2-10, refresh-dec2-16].
+
 ## API surface
 
 AWS describes five API patterns on two regional endpoints (L).
@@ -75,8 +99,14 @@ AWS describes five API patterns on two regional endpoints (L).
 Against each maker's own API. The Claude items come from Anthropic's features overview and its Bedrock page; the rest from AWS pages and model cards (L).
 
 - **Reasoning and effort.** Claude's thinking, adaptive thinking and effort are listed as available on Bedrock. For OpenAI and xAI models the Responses API carries a `reasoning` object. Grok 4.6 accepts effort `low` (default), `medium`, `high` and `xhigh`. Its encrypted reasoning comes back only when the request lists `reasoning.encrypted_content` in `include`, and Chat Completions returns no reasoning tokens for it. Kimi K3 called through `Converse` fails with an internal error when reasoning blocks from earlier turns are sent back, and Converse also rejects attached PDF and HTML documents for it; AWS says the first problem affects LangChain and Strands Agents in their default settings.
-- **Tools.** Client-side tool calling works on both endpoints. Server-side and pre-configured tools exist on Mantle only. The one AWS documents is its own Web Search tool, through the Responses API, for GPT-5.6 Sol, Terra and Luna, GPT-5.5 and GPT-5.4 in US East (N. Virginia), US East (Ohio) and US West (Oregon), and for a subset in GovCloud; the page names no GPT-6 model for it. For Claude, these are not available on Bedrock: code execution, web search, web fetch, the advisor tool, Agent Skills, the MCP connector, programmatic tool calling, the Files API and URL sources, Message Batches, the Models, Admin, Compliance and Usage and Cost APIs, Claude Managed Agents and server-side fallback. The `computer_toolset_20260801` and `browser_toolset_20260801` toolsets are not available either, while the beta computer-use versions are (Anthropic's page).
-- **Structured output.** AWS supports JSON-schema output on `Converse` (`outputConfig.textFormat`) and on `InvokeModel` (`output_config.format` for Claude, `response_format` for open-weight models), plus strict tool use (`strict: true`). It accepts a subset of JSON Schema 2020-12: no recursion, no `minimum` or `maximum`, no string-length limits, `additionalProperties` only `false`, `minItems` only 0 or 1. A new schema is compiled first, which AWS says can take up to a few minutes, and compiled grammars are cached for 24 hours. The Anthropic Messages API on Mantle rejects `output_config.format` with HTTP 400. On Claude it does not combine with citations (HTTP 400), and some geographic profiles lack it for some models (AWS names Claude Haiku 4.5 through the India profile). For Claude the sources fit together once the integration is named: Anthropic's Bedrock page lists structured outputs as unsupported on the Messages integration, its features overview says they exist on Bedrock only through the legacy `InvokeModel` integration and only for Opus 4.6, Sonnet 4.6, Sonnet 4.5, Opus 4.5 and Haiku 4.5, and AWS describes them for Claude on `Converse` and `InvokeModel` without a model list. No source read confirms them for the 5.x Claude models on Bedrock. The Grok 4.6 card lists structured outputs as unsupported on `bedrock-runtime` and supported on Mantle, the reverse of the Claude case. The GPT-6 Astra card documents JSON schema on `bedrock-runtime` and says the Converse call also needs `additionalModelRequestFields.text.format.strict` set to true.
+- **Tools.** Client-side tool calling works on both endpoints. Server-side and pre-configured tools exist on Mantle only. The one AWS documents is its own Web Search tool, through the Responses API, for GPT-5.6 Sol, Terra and Luna, GPT-5.5 and GPT-5.4 in US East (N. Virginia), US East (Ohio) and US West (Oregon), and for a subset in GovCloud; the page names no GPT-6 model for it. For Claude [as-of 2026-12-02], Anthropic lists these as unavailable through the Bedrock Messages integration: code execution, web search, web fetch, the advisor tool, Agent Skills, the MCP connector, programmatic tool calling, the Files API and URL sources, Message Batches, the Models, Admin, Compliance and Usage and Cost APIs, and server-side fallback. Anthropic lists the `computer_toolset_20260801` and `browser_toolset_20260801` client toolsets as stable on Bedrock and unavailable in Claude Managed Agents. Runtime behavior is UNVERIFIED. L [refresh-dec2-16, refresh-dec2-17, refresh-dec2-18].
+- **Structured output.** AWS supports JSON-schema output on `Converse` (`outputConfig.textFormat`) and on `InvokeModel` (`output_config.format` for Claude, `response_format` for open-weight models), plus strict tool use (`strict: true`). It accepts a subset of JSON Schema 2020-12: no recursion, no `minimum` or `maximum`, no string-length limits, `additionalProperties` only `false`, `minItems` only 0 or 1. A new schema is compiled first, which AWS says can take up to a few minutes, and compiled grammars are cached for 24 hours. The Grok 4.6 card lists structured outputs as unsupported on `bedrock-runtime` and supported on Mantle. The GPT-6 Astra card documents JSON schema on `bedrock-runtime` and says the Converse call also needs `additionalModelRequestFields.text.format.strict` set to true.
+- **Claude structured output [as-of 2026-12-02].** Anthropic now lists structured
+  outputs for the Bedrock Messages integration. Its feature page lists Bedrock
+  as stable and includes Claude Opus 5.5 in its supported models. Anthropic says
+  combining citations with `output_config.format` returns HTTP 400. The
+  per-model and Region combinations and runtime behavior are UNVERIFIED.
+  L [refresh-dec2-16, refresh-dec2-19].
 - **Prompt caching.** Two kinds: implicit (best effort, no request change) and explicit (checkpoints or breakpoints). Minimum prefix per checkpoint for Claude is 512 tokens for Opus 5.5, Opus 5, Sonnet 5.5 and the Fable models, 1,024 for Sonnet 5 and Opus 4.8, and 4,096 for Opus 4.7 and Haiku 4.5. At most four checkpoints, in `tools`, `system` and `messages`, with a TTL of 5 minutes or 1 hour. GPT-5.6 models take `prompt_cache_breakpoint` blocks with a minimum 30-minute lifetime, cache writes at 1.25 times the input rate and reads at a 90 percent discount; `cache_write_tokens` is a usage field. Caching does not work with batch inference. Cached tokens read from the cache do not count against the input-token quota. Anthropic's caching page says caches on Bedrock are isolated per organization, not per workspace as on Anthropic's own API.
 - **Batch.** Bedrock batch inference reads JSONL from S3 and writes to S3, in InvokeModel or Converse format; the pricing page states a 50 percent lower price than on-demand for select models, and an OpenAI Batch API page exists as well. AWS's batch page says tool calling and structured output are not supported in batch, while its structured-output page says batch works without setup. The two were not reconciled. Anthropic's Message Batches API is not available on Bedrock.
 - **Long context.** Anthropic's features overview lists context windows as available on Bedrock; the pages read give no Bedrock-specific Claude limit, so each model file's window is the reference. GPT-6 Astra is listed at 1,050,000 tokens with 128,000 output, Grok 4.6 at 500K and Kimi K3 at 1M. Astra's long-context price applies to the whole request once input passes 272,000 tokens.
@@ -102,6 +132,22 @@ Against each maker's own API. The Claude items come from Anthropic's features ov
   Eligible customers can ask their AWS account team for full zero data retention. L,
   [abuse detection](https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.md),
   read 2026-11-26.
+- **OpenAI Private Safety Processing (PSP) preview [as-of 2026-12-02].**
+  The preview applies to `bedrock-runtime` in commercial Regions. GPT-6 Cyber
+  (`openai.gpt-6-cyber`) is the only model in the supported models table and
+  requires Daybreak Red approval. Existing zero data retention (ZDR) approvals
+  still apply to the approved models. Without ZDR approval, PSP applies to all
+  OpenAI models in the enrolled scope. The AWS account team enrolls an organization,
+  account, or project.
+  AWS documents 30-day retention of flagged inputs and outputs for automated
+  review only. OpenAI receives safety labels and identifiers for flagged activity.
+  Customers can choose their own S3 bucket and KMS key or AWS-managed storage.
+  For a customer bucket, a lifecycle rule handles deletion. During the preview,
+  IAM conditions and service control policies cannot require customer storage,
+  and requests still succeed if Bedrock temporarily cannot use the customer's bucket or key.
+  PSP leaves the storage location for Responses API state with `store=true`
+  unchanged. Account enrollment and retention behavior are UNVERIFIED.
+  L [refresh-dec2-11, refresh-dec2-12].
 - **Claude retention [as-of 2026-11-26].** Under standard abuse detection, AWS keeps all
   traffic for Claude Fable 5, 5.1 and 5.2 for up to 30 days. AWS may review flagged
   traffic. Its retention guide requires `aws_review` or legacy `provider_data_share`

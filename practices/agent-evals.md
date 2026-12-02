@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (suite method, statistics, error analysis, SQL correctness) / VOLATILE (§8 what evaluation tools ship)
 sources:
+  - https://arxiv.org/html/2611.41883v1 (read 2026-12-02)
   - https://arxiv.org/html/2611.34875v1 (read 2026-12-01)
   - https://arxiv.org/html/2611.32946v1 (read 2026-11-28)
   - https://aclanthology.org/2026.emnlp-main.2035.pdf (read 2026-11-03)
@@ -420,6 +421,22 @@ covers resolved runs, and a one-block removal can miss dependencies between bloc
 Inference: patch size and a passing task suite can answer different questions from a
 review of preserved behavior. Separate counts for test additions and production
 changes show which part of the diff accounts for its size.
+
+### 10.8 When a read changes what an agent can do [as-of 2026-12-02]
+
+A preprint compares rules in 60 synthetic worlds. Under one rule, reading a
+record can prevent a later change needed for success. In the 30 worlds used
+to measure whether the models avoided that record, DeepSeek Flash reads it
+in 14 of 360 episodes under that rule. Claude Haiku 5.5, GPT-6 Luna, Claude
+Sonnet 5.5 and GPT-4o-mini read it in about a quarter to three quarters of
+episodes. A reworded rule changes the rates, and the effect still appears.
+The author used Claude Opus 5.5 to draft and audit the worlds, tested two
+other Claude models, and changed the audit's stopping rule three times after
+seeing results. The worlds had no human validation at publication.
+(M) [refresh-dec2-14]
+
+Inference: an evaluation of tools with read side effects can score which
+operations the agent used alongside whether it completed the task.
 
 ## What the evidence supports (inference)
 

@@ -2,8 +2,10 @@
 last_checked: 2026-10-01
 volatility: MONITOR (lab guidance on verifiers and code review changes with model releases; the measured studies and the recorded runs do not) / VOLATILE (§8, which AI reviewers can count as a required approval)
 sources:
-  - https://code.claude.com/docs/en/code-review-customize (read 2026-12-01)
-  - https://code.claude.com/docs/en/code-review-local (read 2026-12-01)
+  - https://github.com/anthropics/claude-code/releases/tag/v2.1.334 (read 2026-12-02)
+  - https://kiro.dev/changelog/cli/introducing-kiro-reviewer-preview-cli/ (read 2026-12-02)
+  - https://code.claude.com/docs/en/code-review-customize (read 2026-12-01 and 2026-12-02)
+  - https://code.claude.com/docs/en/code-review-local (read 2026-12-01 and 2026-12-02)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.333 (read 2026-12-01)
   - https://arxiv.org/html/2611.33639v1 (read 2026-11-29)
   - https://arxiv.org/abs/2502.04313
@@ -385,10 +387,20 @@ unprotected base, it reads only the default branch's root file. If the service c
 the protection settings, it applies no `REVIEW.md`. The guide gives the paths it reads for
 `CLAUDE.md`. Its branch for that file is UNVERIFIED. (L) [refresh-dec1-6]
 
-The 2.1.333 release notes say local `/code-review` follows the default branch's root
-`REVIEW.md`. The local review guide and the managed review customization guide both
-say the local command skips that file. Runtime behavior in 2.1.333 is UNVERIFIED.
-(L) [refresh-dec1-5]
+For local `/code-review`, the release notes and guides disagree about which
+`REVIEW.md` files apply in 2.1.333 and 2.1.334 [as-of 2026-12-02]. See
+[the version details](../harnesses/claude-code.md#15-local-code-review-instructions-in-21333-and-21334-as-of-2026-12-02).
+(L) [refresh-dec1-5, refresh-dec2-4]
+
+**Kiro CLI reviewer [as-of 2026-12-02].** In public preview, Kiro documents that
+local `/review` reads root `REVIEW.md` and `REVIEW_RULES.yaml` from the commit
+where the working branch split from the selected base. A branch cannot change
+these instructions for its own review under the documented behavior (inference).
+The preview uses Claude Sonnet 5.5 and requires a paid plan and a local session
+with the default agent. Administrators cannot turn it off for the organization
+during the preview. Each review is limited to 50 files, 8,000 changed lines,
+200 KB of diff, and 1 MB of context. Runtime behavior is UNVERIFIED.
+(L) [refresh-dec2-5]
 
 A pull request's author cannot approve it on GitHub, which bears on who else can approve when
 agents work under the maintainer's account: see

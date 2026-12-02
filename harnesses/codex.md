@@ -2,6 +2,9 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Codex CLI releases weekly; loader, hooks, sandbox and app-server change between them)
 sources:
+  - https://github.com/openai/codex/releases/tag/rust-v0.173.0 (read 2026-12-02)
+  - https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/core/config.schema.json (read 2026-12-02)
+  - https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/hooks/src/engine/failure_policy_tests.rs (read 2026-12-02)
   - https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/core/src/connectors.rs (read 2026-11-30)
   - https://github.com/openai/codex/blob/rust-v0.172.0/codex-rs/core/config.schema.json (read 2026-11-30)
   - https://openai.com/index/inside-the-codex-sandbox/ (read 2026-11-24)
@@ -229,6 +232,12 @@ Hooks page, read 2026-09-24, 2026-09-29 and 2026-10-01. Lab-guidance.
   `stopReason` and `suppressOutput`, report a hook error and let the tool continue. Supported denial
   forms are `hookSpecificOutput.permissionDecision: "deny"`, legacy `decision: "block"`, or exit
   2 with stderr. This claim concerns `PreToolUse`, not every hook event. L.
+- **Pre-tool checks can stop a call on error in 0.173.0 [as-of 2026-12-02].**
+  For supported synchronous command and MCP tool hooks, the schema defaults
+  `onFailure` to `continue`. The `block` setting stops a covered tool call
+  when its `PreToolUse` hook fails. The tagged source includes tests for command
+  timeouts and malformed output, and for failures in MCP hook calls. Runtime
+  behavior is UNVERIFIED. L [refresh-dec2-1, refresh-dec2-2, refresh-dec2-3].
 - **Existing shell sessions** [as-of 2026-10-09]. The same page says `exec_command` runs shell
   hooks, but `write_stdin` input or polling on its existing session does not run `PreToolUse`
   again. A pre-tool check therefore does not inspect each later input to that process (inference).

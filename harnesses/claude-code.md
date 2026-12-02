@@ -2,9 +2,10 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Claude Code ships several releases a week; loading, hooks and settings keys change between them)
 sources:
+  - https://github.com/anthropics/claude-code/releases/tag/v2.1.334 (read 2026-12-02)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.333 (read 2026-12-01)
-  - https://code.claude.com/docs/en/code-review-local (read 2026-12-01)
-  - https://code.claude.com/docs/en/code-review-customize (read 2026-12-01)
+  - https://code.claude.com/docs/en/code-review-local (read 2026-12-01 and 2026-12-02)
+  - https://code.claude.com/docs/en/code-review-customize (read 2026-12-01 and 2026-12-02)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.331 (read 2026-11-24)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.314 (read 2026-10-31)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.316 (read 2026-10-31)
@@ -670,13 +671,14 @@ read 2026-11-25, describe these changes (L):
 - After three compaction replies hit the output limit, the final attempt requests a shorter
   summary.
 
-## 15. Local code review instructions in 2.1.333 [as-of 2026-12-01]
+## 15. Local code review instructions in 2.1.333 and 2.1.334 [as-of 2026-12-02]
 
 The 2.1.333 release notes say local `/code-review` follows the root `REVIEW.md` on the
-repository's default branch. The local review guide and the managed review customization
-guide both say the local command reads `CLAUDE.md` and skips `REVIEW.md`. Runtime
-behavior in 2.1.333 is UNVERIFIED.
-(L) [refresh-dec1-5]
+repository's default branch. The 2.1.334 notes also describe reading `REVIEW.md`
+in folders above a committed change. On 2026-12-02, the local review guide and the
+managed review customization guide still say that the local command skips `REVIEW.md`
+and reads `CLAUDE.md`. Runtime behavior in both versions is UNVERIFIED.
+(L) [refresh-dec1-5, refresh-dec2-4]
 
 ## Sources
 
