@@ -1,0 +1,115 @@
+{
+  "scope": {
+    "read_date": "2026-12-02",
+    "repository_commit": "f7dbf361231e3a4980e8360b5b56572999eb930b",
+    "read_scope": "The stale report guided the sample toward changes to hook failures, review instructions, model policy, tool permissions, data retention and evaluation methods.",
+    "coverage_limit": "This is a sample of recent public releases and research. Whole-document and whole-card dates retain their earlier meaning. Live availability, account settings, pricing and billing, runtime behavior, prereleases and entries outside the sample are UNVERIFIED."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models",
+        "https://aistudio.google.com/docs/deprecations"
+      ],
+      "read_scope": "Screened recent release entries and model catalogues for the first-party OpenAI, Claude and Gemini APIs. The visible December 1 Gemini changes were covered on December 1."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/",
+        "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock.md",
+        "https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock.md",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md",
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+        "https://openrouter.ai/docs/changelog",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.grok.com/developers/release-notes",
+        "https://api-docs.deepseek.com/updates",
+        "https://www.alibabacloud.com/help/en/model-studio/model-release-notes",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "read_scope": "Screened public provider, cloud, gateway and voice updates. Read AWS and Anthropic for the Bedrock preview, Ergo, data controls, client toolsets and structured outputs."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/openai/codex/releases?per_page=7",
+        "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+        "https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/core/config.schema.json",
+        "https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/hooks/src/engine/failure_policy_tests.rs",
+        "https://raw.githubusercontent.com/openai/codex/rust-v0.173.0/codex-rs/hooks/src/events/pre_tool_use.rs",
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=6",
+        "https://github.com/anthropics/claude-code/releases/tag/v2.1.334",
+        "https://raw.githubusercontent.com/anthropics/claude-code/v2.1.334/CHANGELOG.md",
+        "https://code.claude.com/docs/en/code-review-local.md",
+        "https://code.claude.com/docs/en/code-review-customize.md",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=12",
+        "https://cursor.com/changelog",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=8",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=8",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.118",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=6",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=6",
+        "https://api.github.com/repos/cline/cline/releases?per_page=6",
+        "https://ampcode.com/chronicle",
+        "https://kiro.dev/changelog/cli/",
+        "https://kiro.dev/changelog/cli/introducing-kiro-reviewer-preview-cli/"
+      ],
+      "read_scope": "Screened recent harness releases. Read the Codex 0.173.0 notes, tagged schema and hook source, Claude Code 2.1.334 notes and both review guides, and the Copilot CLI and Kiro changes."
+    },
+    {
+      "urls": [
+        "https://github.blog/changelog/feed/",
+        "https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+        "https://factory.com/news",
+        "https://jules.google/docs/changelog/",
+        "https://vercel.com/changelog",
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=8",
+        "https://github.com/vercel/workflow/releases/tag/workflow%405.8.2",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=8",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=8",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=8",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=8",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.112.0"
+      ],
+      "read_scope": "Screened platform, workflow, local inference and gateway releases. Read the Copilot model policy notice and the Vercel Workflow and LiteLLM release notes."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/html/2611.41883v1"
+      ],
+      "read_scope": "Screened recent software engineering and computation and language listings. Read the setup, results and limitations of the preprint on reads that affect later actions."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "The public response shows an authorization notice and an August 2026 article. The latest Foundry entries are UNVERIFIED."
+    },
+    {
+      "url": "https://qwen.ai/blog",
+      "reason": "The response contains no readable blog entries. The Model Studio notes cover a different surface.",
+      "read_instead": "https://www.alibabacloud.com/help/en/model-studio/model-release-notes"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
+      "reason": "This path did not return a usable model list. The product and harness announcements establish the specific Ergo coverage in this pass.",
+      "read_instead": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/"
+    }
+  ]
+}

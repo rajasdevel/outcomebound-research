@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/github/copilot-cli/releases/tag/v1.0.118 (read 2026-12-02)
+  - https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/ (read 2026-12-02)
   - https://kiro.dev/changelog/cli/3-7/ (read 2026-12-01)
   - https://kiro.dev/changelog/cli/memory-sync-in-kiro-cli/ (read 2026-12-01)
   - https://github.com/anomalyco/opencode/releases/tag/v2.4.3 (read 2026-11-30)
@@ -142,6 +144,25 @@ permission type. The approval still applies to that server's tools after session
 The release also makes subagents follow the tool list in their custom agent file even
 when it has no prompt. These release notes cover the CLI. Runtime behavior is UNVERIFIED.
 L [refresh-nov28-copilot-approvals].
+
+### Copilot CLI process launch in 1.0.118 [as-of 2026-12-02]
+
+GitHub says starting Copilot CLI with `COPILOT_ALLOW_PROCESS_SPAWN=0`
+prevents its runtime from launching child processes, including shell commands
+and Git. Runtime behavior and the effect on other tool capabilities are
+UNVERIFIED. L [refresh-dec2-6].
+
+### Copilot organization model policy [as-of 2026-12-02]
+
+GitHub plans to end the targeted organization model rules preview for Copilot
+Business and Enterprise on github.com and GHE.com on 2027-01-12. Enterprises
+that did not use targeted rules by 2026-12-01 cannot start using them. For each
+enabling rule, GitHub will enable the model in the named organizations. If the
+enterprise disables the model, GitHub will set its policy to let organizations
+decide and disable the model in all other organizations. GitHub will then remove
+all targeted rules, including rules that made a model optional. In the
+enterprise teams mode preview, targeted rules already have no effect.
+L [refresh-dec2-7].
 
 ## Antigravity (Google's consumer harness)
 

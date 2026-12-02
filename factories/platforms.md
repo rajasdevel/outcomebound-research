@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: VOLATILE (most features are in preview or beta, limits and prices change at each release, and products were renamed or sold in October 2026)
 sources:
+  - https://github.com/vercel/workflow/releases/tag/workflow%405.8.2 (read 2026-12-02)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.8.1 (read 2026-12-01)
   - https://vercel.com/changelog/delete-run-data-workflow-sdk (read 2026-11-29)
   - https://vercel.com/changelog/all-sandbox-runtimes-now-use-vercel-managed-images (read 2026-11-27)
@@ -332,6 +333,12 @@ Sources: [GitHub risks](https://docs.github.com/en/copilot/concepts/agents/cloud
   report a fix that delivers events such as hook resumes to a run whose inline step is
   still running after the invocation's inline budget. Runtime behavior is UNVERIFIED.
   (L) [refresh-dec1-11]
+
+- **Vercel Workflow numeric precision [as-of 2026-12-02].** The Workflow 5.8.2
+  notes say the QuickJS runtime now preserves distinct double-precision values
+  and keeps big integers outside the signed 64-bit range exact across workflow
+  and step boundaries when `WORKFLOW_VM=quickjs`. Runtime behavior is
+  UNVERIFIED. L [refresh-dec2-15].
 
 ## 4. Open orchestrators and techniques
 
