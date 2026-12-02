@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/ (read 2026-12-02)
   - https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-system-prompts.html
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html
@@ -43,13 +44,18 @@ sources:
 
 # Amazon
 
-Amazon makes the Nova line of foundation models and sells them through Amazon Bedrock. This library holds the voice models of the line: Nova Sonic, the speech-to-speech models. This page holds what is true across them. It covers the lineage, the Bedrock bidirectional streaming API, what Amazon's prompting guides say, how Amazon reports safety, and behaviour that shows up across the generations. Each model file says only what differs for that model and links back here: [Nova 2 Sonic](nova-2-sonic.md) and [Nova Sonic](nova-sonic.md).
+Amazon makes the Nova line of foundation models and sells them through Amazon Bedrock. This page covers the two speech-to-speech generations, [Nova 2 Sonic](nova-2-sonic.md) and [Nova Sonic](nova-sonic.md). The library also covers Amazon's open-weight [Ergo 1.0](amazon.ergo-1.0.md). Its model file covers the text APIs and the published weights.
 
 Evidence classes in this folder: L is Amazon's own documentation or announcement, M is an independent measurement, A is one practitioner's or one outlet's account. A tag such as [L: nova2-sonic-prompts] names the class and the source id. The ids are listed in the Sources section of this file. Facts are as of 2026-10-03 unless a date is given.
 
 ## Models and lineage
 
 ### Classes in this library
+
+**Ergo [as-of 2026-12-02].** [Amazon Ergo 1.0](amazon.ergo-1.0.md) is the first Ergo
+generation in the library. Amazon launched it on 2026-12-01 for software engineering
+and agent workflows. L, [AWS launch announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/),
+read 2026-12-02.
 
 The library keeps two generations of each class: the current one and the one before it. Amazon calls the two models Amazon Nova Sonic and Amazon Nova 2 Sonic, and the cards record them as generations 1 and 2 of the class Nova Sonic.
 

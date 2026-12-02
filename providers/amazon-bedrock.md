@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often; the retention rules and the endpoint split are new in 2026 and still moving)
 kind: cloud platform
 sources:
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html (read 2026-12-02)
   - https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md (read 2026-12-02)
   - https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md (read 2026-12-02)
   - https://platform.claude.com/docs/en/build-with-claude/structured-outputs.md (read 2026-12-02)
@@ -58,6 +59,10 @@ AWS's overview page says Bedrock supports more than 100 foundation models. The t
 - **Mistral.** [Mistral Large 3](../models/mistral/mistral-large-3.md), plus Devstral 2, Magistral Small, Ministral and Pixtral.
 - **Google.** Gemma 4 [31B](../models/google/gemma-4-31b-it.md), [26B-A4B](../models/google/gemma-4-26b-a4b-it.md) and [E2B](../models/google/gemma-4-e2b-it.md).
 - **Alibaba.** [Qwen3-Coder-Next](../models/alibaba/qwen3-coder-next.md) and several earlier Qwen3 models.
+- **Amazon Ergo [as-of 2026-12-02].** [Ergo 1.0](../models/amazon/amazon.ergo-1.0.md) launched
+  on 2026-12-01. Bedrock serves it through the US and Global cross-Region inference profiles
+  on `bedrock-runtime`. L, [AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html),
+  read 2026-12-02.
 - **Listed without a file here.** DeepSeek V3.2, V3.1 and R1; MiniMax M2.5, M2.1 and M2; Z.ai GLM 5, 4.7 and 4.7 Flash; NVIDIA Nemotron 3 Super and Nano; Meta Llama 3 and 4; Cohere Command R and R+, Embed and Rerank; Amazon Nova 2 Lite, Nova Premier, Pro, Lite, Micro, Canvas, Reel and Sonic; AI21 Jamba 1.5; Writer Palmyra; image, video and embedding models.
 - **Not in the catalogue page on this date:** Gemini models, DeepSeek V4, MiniMax M3, Kimi K2.7 Code, GLM 5.2 and later, and Meta's Muse models.
 
@@ -66,7 +71,7 @@ Claude Platform on AWS is a different route. Anthropic operates it on AWS infras
 **Bedrock Managed Agents [as-of 2026-11-03].** OpenAI describes this as an AWS adaptation of its Agents API: the agent harness and model inference run in Bedrock, and AgentCore Runtime or self-hosted compute runs commands and tools. It uses a Bedrock service endpoint and AWS IAM with SigV4. By contrast, a self-hosted sandbox on the OpenAI Agents API changes where commands and tools run, while the harness and inference remain on OpenAI. Shared concepts do not establish API or feature parity; supported models, Regions, prices and account access need separate checks. L [managed-agents-nov03].
 
 **AgentCore and Claude Managed Agents [as-of 2026-12-02].** AWS says its
-AgentCore managed harness supports Amazon Ergo 1.0 over Bedrock Converse using
+AgentCore managed harness supports [Amazon Ergo 1.0](../models/amazon/amazon.ergo-1.0.md) over Bedrock Converse using
 `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. Claude Managed Agents for
 Amazon Bedrock is also in preview and has its own client and setup. AWS operates
 it and charges for the Claude models and AWS resources used, with no separate
@@ -99,7 +104,13 @@ AWS describes five API patterns on two regional endpoints (L).
 Against each maker's own API. The Claude items come from Anthropic's features overview and its Bedrock page; the rest from AWS pages and model cards (L).
 
 - **Reasoning and effort.** Claude's thinking, adaptive thinking and effort are listed as available on Bedrock. For OpenAI and xAI models the Responses API carries a `reasoning` object. Grok 4.6 accepts effort `low` (default), `medium`, `high` and `xhigh`. Its encrypted reasoning comes back only when the request lists `reasoning.encrypted_content` in `include`, and Chat Completions returns no reasoning tokens for it. Kimi K3 called through `Converse` fails with an internal error when reasoning blocks from earlier turns are sent back, and Converse also rejects attached PDF and HTML documents for it; AWS says the first problem affects LangChain and Strands Agents in their default settings.
-- **Tools.** Client-side tool calling works on both endpoints. Server-side and pre-configured tools exist on Mantle only. The one AWS documents is its own Web Search tool, through the Responses API, for GPT-5.6 Sol, Terra and Luna, GPT-5.5 and GPT-5.4 in US East (N. Virginia), US East (Ohio) and US West (Oregon), and for a subset in GovCloud; the page names no GPT-6 model for it. For Claude [as-of 2026-12-02], Anthropic lists these as unavailable through the Bedrock Messages integration: code execution, web search, web fetch, the advisor tool, Agent Skills, the MCP connector, programmatic tool calling, the Files API and URL sources, Message Batches, the Models, Admin, Compliance and Usage and Cost APIs, and server-side fallback. Anthropic lists the `computer_toolset_20260801` and `browser_toolset_20260801` client toolsets as stable on Bedrock and unavailable in Claude Managed Agents. Runtime behavior is UNVERIFIED. L [refresh-dec2-16, refresh-dec2-17, refresh-dec2-18].
+- **Tools.** Client-side tool calling works on both endpoints. [as-of 2026-12-02] AWS documents
+  its server-side Web Search through Responses on both endpoints for supported OpenAI models,
+  including GPT-6.2 Astra and Sol. It also documents Web Search for Amazon Ergo on
+  `bedrock-runtime` through US and Global cross-Region inference. The Runtime source Regions
+  for the tool are US East (N. Virginia), US East (Ohio) and US West (Oregon). AWS lists a
+  separate model subset for GovCloud. L, [AWS Web Search guide](https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.md),
+  read 2026-12-02. For Claude [as-of 2026-12-02], Anthropic lists these as unavailable through the Bedrock Messages integration: code execution, web search, web fetch, the advisor tool, Agent Skills, the MCP connector, programmatic tool calling, the Files API and URL sources, Message Batches, the Models, Admin, Compliance and Usage and Cost APIs, and server-side fallback. Anthropic lists the `computer_toolset_20260801` and `browser_toolset_20260801` client toolsets as stable on Bedrock and unavailable in Claude Managed Agents. Runtime behavior is UNVERIFIED. L [refresh-dec2-16, refresh-dec2-17, refresh-dec2-18].
 - **Structured output.** AWS supports JSON-schema output on `Converse` (`outputConfig.textFormat`) and on `InvokeModel` (`output_config.format` for Claude, `response_format` for open-weight models), plus strict tool use (`strict: true`). It accepts a subset of JSON Schema 2020-12: no recursion, no `minimum` or `maximum`, no string-length limits, `additionalProperties` only `false`, `minItems` only 0 or 1. A new schema is compiled first, which AWS says can take up to a few minutes, and compiled grammars are cached for 24 hours. The Grok 4.6 card lists structured outputs as unsupported on `bedrock-runtime` and supported on Mantle. The GPT-6 Astra card documents JSON schema on `bedrock-runtime` and says the Converse call also needs `additionalModelRequestFields.text.format.strict` set to true.
 - **Claude structured output [as-of 2026-12-02].** Anthropic now lists structured
   outputs for the Bedrock Messages integration. Its feature page lists Bedrock
