@@ -1,0 +1,136 @@
+{
+  "scope": {
+    "read_date": "2026-12-03",
+    "repository_commit": "d97009306ac156067e5c706d4cfea3fe80d4aa4f",
+    "read_scope": "The stale report guided the public release and research sample toward API and harness behavior, workflow controls, and what checks and judges measure.",
+    "coverage_limit": "These are results for the sources and sections sampled. Earlier whole-document and whole-card dates still apply. Runtime behavior, live account access, billing, and releases outside the sample are UNVERIFIED."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models",
+        "https://developers.openai.com/api/docs/guides/health-alerts",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models",
+        "https://aistudio.google.com/docs/models/gemini-4-live",
+        "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+        "https://aistudio.google.com/docs/live-api/thinking",
+        "https://aistudio.google.com/docs/live-api/session-management#context-updates",
+        "https://aistudio.google.com/docs/deprecations"
+      ],
+      "read_scope": "Screened recent first-party API release notes and catalogues. Read the OpenAI health guide and the Gemini Developer Live API model, thinking, session, and deprecation documentation."
+    },
+    {
+      "urls": [
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/",
+        "https://openrouter.ai/docs/changelog",
+        "https://openrouter.ai/docs/batch-quickstart#cancel-the-batch",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.grok.com/developers/release-notes",
+        "https://api-docs.deepseek.com/updates",
+        "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://vercel.com/changelog/vercel-mcp-can-now-run-ai-gateway-models",
+        "https://elevenlabs.io/docs/changelog#2026-12-02-workspaces",
+        "https://docs.together.ai/docs/changelog",
+        "https://docs.fireworks.ai/updates/changelog",
+        "https://fish.audio/blog/fish-audio-s3-pro/",
+        "https://fish.audio/blog/fish-audio-transcribe-2/",
+        "https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1",
+        "https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1"
+      ],
+      "read_scope": "Screened provider, cloud, gateway, and speech releases. Used the AWS Gateway announcement and OpenRouter cancellation guide for the provider changes in this pass."
+    },
+    {
+      "urls": [
+        "https://github.com/openai/codex/releases/latest",
+        "https://raw.githubusercontent.com/anthropics/claude-code/v2.1.335/CHANGELOG.md",
+        "https://code.claude.com/docs/en/code-review-local.md",
+        "https://code.claude.com/docs/en/code-review-customize.md",
+        "https://code.claude.com/docs/en/cloud-environments.md",
+        "https://code.claude.com/docs/en/hooks.md",
+        "https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0",
+        "https://raw.githubusercontent.com/google-gemini/gemini-cli/v0.72.0/packages/a2a-server/README.md",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.119",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+        "https://github.com/anomalyco/opencode/blob/v2.4.4/packages/schema/src/agent.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.4.4/packages/core/test/mcp/skills.test.ts",
+        "https://cursor.com/changelog",
+        "https://github.com/aaif-goose/goose/releases",
+        "https://github.com/earendil-works/pi/releases",
+        "https://github.com/cline/cline/releases",
+        "https://kiro.dev/changelog/cli/",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.3",
+        "https://github.com/MoonshotAI/kimi-code/releases",
+        "https://github.com/mistralai/mistral-vibe/releases",
+        "https://antigravity.google/docs/changelog",
+        "https://docs.devin.ai/release-notes/2026",
+        "https://jules.google/docs/changelog/"
+      ],
+      "read_scope": "Screened recent harness releases. Read tagged Claude Code, Gemini CLI, Copilot CLI, and OpenCode material for cloud loading and permissions. The Claude Code local review documentation disagreement remains UNVERIFIED in a running session."
+    },
+    {
+      "urls": [
+        "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+        "https://vercel.com/changelog/vercel-ci-now-supports-public-github-repositories",
+        "https://ampcode.com/news/thread-creation-api",
+        "https://ampcode.com/api/external#threads-create",
+        "https://docs.factory.ai/changelog#v1.26.0",
+        "https://github.com/OpenHands/OpenHands/releases/tag/v1.48.0",
+        "https://docs.openhands.dev/openhands/usage/use-cases/software-factory"
+      ],
+      "read_scope": "Screened platform and automation updates. Used GitHub's Actions policy notice for the platform change in this pass."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=7",
+        "https://github.com/ggml-org/llama.cpp/releases/latest",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=7",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=7",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=7",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=7",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.112.1",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.23",
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=7"
+      ],
+      "read_scope": "Screened recent local runtime, workflow, and gateway releases. Read the tagged LiteLLM release notes for MCP OAuth recovery, Messages streaming, and the LTS effort defaults. Runtime behavior remains UNVERIFIED."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/html/2612.02421v1",
+        "https://arxiv.org/html/2612.04322v1",
+        "https://arxiv.org/html/2612.04274v1",
+        "https://arxiv.org/html/2612.02506v1",
+        "https://arxiv.org/abs/2612.04314v1",
+        "https://arxiv.org/abs/2612.04234v1",
+        "https://arxiv.org/abs/2612.04118v1",
+        "https://arxiv.org/abs/2612.02507v1",
+        "https://arxiv.org/abs/2612.02273v1"
+      ],
+      "read_scope": "Screened current arXiv listings and selected abstracts. Read the methods, results and limits of the papers on CI exception repairs, financial QA judge inputs, conditional handoffs, and merge readiness."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "The public page did not expose current Microsoft Foundry release entries."
+    },
+    {
+      "url": "https://docs.portkey.ai/changelog",
+      "reason": "The changelog request returned HTTP 526."
+    },
+    {
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api",
+      "reason": "The material read did not establish Google Cloud availability of either Gemini 4 Live ID.",
+      "read_instead": "https://aistudio.google.com/docs/changelog#12-02-2026"
+    }
+  ]
+}

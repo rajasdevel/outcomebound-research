@@ -2,6 +2,7 @@
 last_checked: 2026-09-26
 volatility: STABLE (measured studies, the §3 ledger observations and the §4 slicing runs) / VOLATILE (F1 horizons by model, F6 vendors' published sizes, newest-model claims in F5 and F13)
 sources:
+  - https://arxiv.org/html/2612.04274v1 (read 2026-12-03)
   - https://arxiv.org/html/2503.14499v1
   - https://metr.org/time-horizons/
   - https://metr.org/notes/2026-01-22-time-horizon-limitations/
@@ -474,6 +475,18 @@ takes are in [review.md](review.md).
 - Claude Code agent teams name two failure modes of a shared task list: a task never marked
   complete blocks its dependents, and a lead decides the team is finished early (docs
   [as-of 2026-09-20]) (L).
+
+**Conditional requirements across parallel handoffs [as-of 2026-12-03].** A preprint used exact
+scoring over more than 8,000 workflows with nine models. Seven layers had plans frozen by hash
+before their first test-model call, with departures reported in the paper. Across task sets, the
+effects of giving workers the full request, using structured handoffs, or rereading at merge did
+not hold up. A single agent given the full request was the cheapest arm for every model. Some
+parallel arms conformed to the requirements more often on specific task sets. The study used
+bounded tasks with conditional requirements and left the latency tradeoff open
+(M, [refresh-dec3-3], arXiv v1).
+
+For split work with linked constraints, an evaluation can score the combined result against the
+original requirements and compare it with a single-agent baseline (inference).
 
 ### F10. Charting far ahead bakes guesses in; a living plan revises them — moderate
 

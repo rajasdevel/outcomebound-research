@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (bias, validity and consistency findings are structural) / MONITOR (§4 reasoning effort for judges is active research; vendor rules on sampling parameters change with releases)
 sources:
+  - https://arxiv.org/html/2612.04322v1 (read 2026-12-03)
   - https://arxiv.org/html/2610.11050v1 (read 2026-10-09)
   - https://arxiv.org/abs/2606.19544
   - https://arxiv.org/abs/2606.13685
@@ -79,6 +80,21 @@ Calibration can include plausible completed workflows that violate one constrain
 unwanted action (inference). The study uses English screenshots and action logs, covers constructed
 near misses rather than general agent failures, and has no independent human inter-annotator
 agreement. Its results do not establish current model rankings.
+
+### 1.2 What a judge sees can change what it measures [as-of 2026-12-03]
+
+A preprint checked reference answers for 19,269 FinQA and TAT-QA training items by executing
+their derivations. In a comparison with constructed wrong answers, five judges scored answer
+support and whether the question had a unique answer. When the judges saw the proposed answer,
+the determinacy score for the two larger open-weight judges and Jev reproduced 94–99% of the
+wrong-answer discrimination of their own support score, using the paper's normalized measure.
+The answer-free version gives the judge the same input for each pair, which removes that
+pairwise signal by design. The authors kept the answer-free version after it missed a pilot
+criterion and reported both versions. The constructed errors and small human audit limit the
+evidence about natural disagreements (M, [refresh-dec3-2], arXiv v1).
+
+Calibration can check which inputs a judge needs to grade each criterion and use controlled pairs
+to test for unwanted influence (inference).
 
 ## 2. Biases
 

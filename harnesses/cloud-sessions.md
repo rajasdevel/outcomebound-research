@@ -2,6 +2,7 @@
 last_checked: 2026-10-19
 volatility: VOLATILE (cloud surfaces are in preview or change monthly; limits, defaults and file names move between releases)
 sources:
+  - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.335/CHANGELOG.md (read 2026-12-03)
   - https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall (read 2026-11-03)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.314 (read 2026-10-31)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.316 (read 2026-10-31)
@@ -88,6 +89,13 @@ self-hosted sessions use the organization’s runners [as-of 2026-11-03].
     secrets on their own cloud environments, not only view them. Cloud sessions and cloud scheduled
     tasks are now marked as failed when auto mode stopped a turn because the server returned no
     safety verdict.
+
+- **Repository skills and permission prompts in 2.1.335 [as-of 2026-12-03].** The tagged
+  changelog says cloud sessions can load plugins and mods from the repository's `.claude/skills`.
+  A hook that reaches outside its plugin folder with `../` fails there and can block shell commands.
+  The release also reports a fix for a turn stopped at a permission prompt running again after
+  a cloud, self-hosted runner, or Remote Control session restarted. Runtime behavior is
+  UNVERIFIED. L [refresh-dec3-11].
 
 ## 2. Codex (cloud tasks) (partly checked 2026-11-03)
 

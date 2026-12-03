@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Gemini CLI releases weekly; context loading, hooks and settings keys change between them)
 sources:
+  - https://github.com/google-gemini/gemini-cli/releases/tag/v0.72.0 (read 2026-12-03)
+  - https://raw.githubusercontent.com/google-gemini/gemini-cli/v0.72.0/packages/a2a-server/README.md (read 2026-12-03)
   - https://github.com/google-gemini/gemini-cli/releases/tag/v0.66.0 (read 2026-10-28)
   - https://github.com/google-gemini/gemini-cli/releases/tag/v0.67.0-preview.0 (read 2026-10-31)
   - https://github.com/google-gemini/gemini-cli/pull/29833 (read 2026-10-31)
@@ -167,6 +169,14 @@ requests they link, not a runtime check. L, read 2026-10-31.
 
 A preview can change before the stable 0.67.0 release. The installed version and runtime behavior
 were not checked.
+
+## 11. A2A server access in 0.72.0 [as-of 2026-12-03]
+
+The release notes list bearer authentication and request validation for the A2A server.
+The tagged README says every HTTP request requires a token.
+`GEMINI_IPC_SECRET` takes precedence over `CODER_AGENT_AUTH_TOKEN`. The `Host` header must
+name a loopback address. If the request has an `Origin` header, it must also be a loopback
+origin. Runtime behavior is UNVERIFIED. L [refresh-dec3-15].
 
 ## Sources
 
