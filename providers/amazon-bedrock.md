@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often; the retention rules and the endpoint split are new in 2026 and still moving)
 kind: cloud platform
 sources:
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/ (read 2026-12-03)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html (read 2026-12-02)
   - https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md (read 2026-12-02)
   - https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool.md (read 2026-12-02)
@@ -200,6 +201,15 @@ some resources need a manual restart. Optional earlier controls can stop resourc
 idle resources or pause high-cost active resources before the limit. L, same source and read date.
 Whether this feature is available for a specific account and project is `UNVERIFIED` here.
 The spending-control distinction is in [releasing.md](../practices/releasing.md#10-evidence-after-deployment-and-paid-service-bounds-volatile-as-of-2026-10-09).
+
+### Bedrock Gateway and smart routing [as-of 2026-12-03]
+
+AWS announced a gated preview on 2026-12-01. The announcement says the Gateway serves Bedrock
+and supported external providers using the customer's credentials, restricts model access by user
+and group, and enforces daily, weekly, or monthly spending limits. Administrators can configure
+fallback models. AWS says it records each request in the customer's S3 bucket and offers shadow
+mode for smart routing. Preview access, request record contents, and routing quality are
+UNVERIFIED. L [refresh-dec3-17].
 
 ## Notes for agents and harnesses
 

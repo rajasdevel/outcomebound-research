@@ -24,6 +24,7 @@ sources:
   - https://openrouter.ai/pricing
   - https://openrouter.ai/collections/free-models/
   - https://openrouter.ai/blog/announcements/batch-api/
+  - https://openrouter.ai/docs/batch-quickstart#cancel-the-batch (read 2026-12-03)
 ---
 
 # OpenRouter
@@ -67,6 +68,11 @@ OpenRouter's pages describe features it normalises; the maker's own API is the r
 - **Structured output.** `response_format` with `type: "json_schema"` and `strict`. Enforcement varies: some providers constrain decoding, others treat the schema as a hint. Setting `require_parameters: true` routes only to endpoints that support every parameter in the request. A response-healing plugin repairs malformed JSON in non-streaming requests. [so]
 - **Prompt caching.** Automatic for OpenAI, Grok, Moonshot, Groq, DeepSeek, Z.AI and Google Gemini 2.5; explicit `cache_control` for Anthropic Claude, Alibaba Qwen and other Gemini models. Anthropic's default life is five minutes, with a one-hour option (`"ttl": "1h"`) at a higher write price. OpenRouter uses sticky routing, sending later requests to the endpoint that holds the cache, but only where that provider's cache-read price is below its normal prompt price; a sticky session ends after 10 minutes without a request. A `session_id` (up to 256 characters, in the body or an `x-session-id` header) turns sticky routing on from the first successful request. Usage reports `cached_tokens`, `cache_write_tokens` and `cache_discount` under `prompt_tokens_details`. [cache]
 - **Batch [as-of 2026-11-03].** The asynchronous Batch API accepts chat completions, Responses, Messages and embeddings request shapes. Each batch uses one provider, selected by default from eligible batch endpoints by price. Batch inputs and results are kept for 30 days or until the batch is deleted. Images and files must be public URLs; audio, video and OpenRouter web-search plugin requests are not supported. [batch-nov03]
+- **Batch cancellation [as-of 2026-12-03].** OpenRouter enables cancellation per organization
+  for OpenAI batches and Google Vertex batches that run as Vertex batch jobs. Status stays
+  `in_progress` until cancellation is confirmed. OpenAI can return completed results. Cancelled
+  Vertex jobs return no results. Vertex still charges for completed work. Account access and
+  billing are UNVERIFIED. L [refresh-dec3-9].
 - **Long context, vision, streaming.** Context limits are per endpoint in the catalogue. Text, images and PDFs (as URLs or base64) are accepted as input on models that support them. Streaming is supported on the chat endpoint, including with structured output. [faq, so, models]
 - **Not passed through as the maker defines it.** Reasoning is expressed in OpenRouter's schema, not the maker's, and the Claude Code guide itself says the tool is built for Anthropic models and may not work correctly with others; its fast mode applies only to specific Opus versions on Anthropic's own provider. [reason, cc]
 

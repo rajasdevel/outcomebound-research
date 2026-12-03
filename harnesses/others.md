@@ -2,6 +2,10 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/github/copilot-cli/releases/tag/v1.0.119 (read 2026-12-03)
+  - https://github.com/anomalyco/opencode/releases/tag/v2.4.4 (read 2026-12-03)
+  - https://github.com/anomalyco/opencode/blob/v2.4.4/packages/schema/src/agent.ts (read 2026-12-03)
+  - https://github.com/anomalyco/opencode/blob/v2.4.4/packages/core/test/mcp/skills.test.ts (read 2026-12-03)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.118 (read 2026-12-02)
   - https://blog.github.com/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/ (read 2026-12-02)
   - https://kiro.dev/changelog/cli/3-7/ (read 2026-12-01)
@@ -151,6 +155,15 @@ GitHub says starting Copilot CLI with `COPILOT_ALLOW_PROCESS_SPAWN=0`
 prevents its runtime from launching child processes, including shell commands
 and Git. Runtime behavior and the effect on other tool capabilities are
 UNVERIFIED. L [refresh-dec2-6].
+
+### Copilot CLI approvals and working directory in 1.0.119 [as-of 2026-12-03]
+
+GitHub says Assisted Permissions requires human approval for actions that match an explicit
+enterprise `permissions.ask` rule. Hooks from installed plugins and `--plugin-dir` plugins
+run again in untrusted folders. Repository hooks still require folder trust. The optional
+Change session directory tool lets the agent move the session's tools to an existing
+directory without reloading project configuration.
+Runtime behavior is UNVERIFIED. L [refresh-dec3-12].
 
 ### Copilot organization model policy [as-of 2026-12-02]
 
@@ -389,6 +402,14 @@ behaviour was not checked.
 - **Markdown agent IDs.** Agent files can set their IDs with a string `name` in frontmatter.
   The loader falls back to an ID derived from the relative file path when the field has no
   string value. L [refresh-nov30-6].
+
+### OpenCode 2.4.4 [as-of 2026-12-03]
+
+The release changes the default for loading versioned MCP skills from `ask` to `allow`.
+The tagged agent schema has no version-specific `ask` entry in its defaults. The tagged
+test expects an explicit `ask` rule for versioned skills to request approval. The tests
+also cover digest verification. They were read as source. Runtime behavior is UNVERIFIED.
+L [refresh-dec3-13, refresh-dec3-14] and [tagged schema](https://github.com/anomalyco/opencode/blob/v2.4.4/packages/schema/src/agent.ts).
 
 ## Cline
 

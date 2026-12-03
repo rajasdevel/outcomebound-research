@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (the audit, the profiles and the studies are measurements) / VOLATILE (§4 tool defaults and versions)
 sources:
+  - https://arxiv.org/html/2612.02421v1 (read 2026-12-03)
   - https://arxiv.org/html/2609.37315v1 (read 2026-10-09)
   - https://docs.pytest.org/en/stable/how-to/tmp_path.html
   - https://github.com/pytest-dev/pytest/blob/main/src/_pytest/tmpdir.py
@@ -518,6 +519,21 @@ A test that trusts a success message can share the tool's wrong assumption about
 finding supports checking the state change separately from the response when that effect is the
 claim under test (inference). The sample, checker failures and limits are in
 [agent-evals.md](agent-evals.md#102-a-tool-response-can-stand-in-for-an-effect-it-did-not-produce).
+
+### 6.2 CI repairs and documented exceptions [as-of 2026-12-03]
+
+A preprint tested coding agents on flagged Python handlers that swallowed an exception the
+docstring required to propagate. In the synthetic study that compared acceptance rules, plain CI
+accepted 85.8% of the wrong repairs. CI with exception rules from ruff or pylint accepted 50.0%.
+In a later experiment with traps inserted in functions from real code, a docstring review turn
+reduced the rate of swallowed exceptions for all seven agents. The review turn also increased the
+tool budget. Adding an executable check for the documented exception reduced the rate for four
+of the five agents tested for that effect. The generator produced a check for 50.4% of the units
+(M, [refresh-dec3-1], arXiv v1). The experiment used extracted functions and a small shared
+harness. It gives no estimate of how often agents make this error in production changes.
+
+An error-path test can check the documented behavior directly when a lint repair touches it
+(inference).
 
 ## 7. Fast, quiet feedback
 

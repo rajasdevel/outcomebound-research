@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.112.1 (read 2026-12-03)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.23 (read 2026-12-03)
   - https://github.com/BerriAI/litellm/releases/tag/v1.112.0 (read 2026-12-02)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.20 (read 2026-11-29)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.21 (read 2026-11-29)
@@ -68,6 +70,16 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 - **Releases.** On 2026-10-03 the repository's newest stable tag was v1.103.2 (published 2026-10-01), with v1.104.0-rc.2 and v1.105.0-dev.2 (2026-10-02) also out; patch releases of older lines (v1.101.4, v1.102.2) appear the same days. The notes say the project is moving to Rust, and v1.95.0 lists a Rust `/v1/messages`. [releases, notes]
 
 ## Notes for agents and harnesses
+
+- **MCP OAuth recovery and Messages changes [as-of 2026-12-03].** The v1.112.1
+  and v1.108.23 LTS notes report a fix for MCP OAuth sessions that get stuck after
+  concurrent token refreshes, provider outages, or an unusable refresh grant. The
+  v1.108.23 LTS notes also report restoring early `message_start` delivery on streamed
+  `/v1/messages` when retries are on. They say the endpoint sends the client's effort
+  alongside a thinking budget and defaults adaptive thinking to `high`. The upgrade note
+  tells operators to set a default `reasoning_effort` on non-Claude deployments to keep
+  `medium`. Runtime behavior is UNVERIFIED.
+  L [refresh-dec3-4, refresh-dec3-5].
 
 - **Request changes in v1.112.0 [as-of 2026-12-02].** The release notes
   say that Chat Completions and Messages requests with `previous_response_id`

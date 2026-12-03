@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: VOLATILE (most features are in preview or beta, limits and prices change at each release, and products were renamed or sold in October 2026)
 sources:
+  - https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/ (read 2026-12-03)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.8.2 (read 2026-12-02)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.8.1 (read 2026-12-01)
   - https://vercel.com/changelog/delete-run-data-workflow-sdk (read 2026-11-29)
@@ -210,6 +211,14 @@ Sources: [GitHub risks](https://docs.github.com/en/copilot/concepts/agents/cloud
   ([Claude Code scheduled tasks](https://code.claude.com/docs/en/routines)) (L).
   [practices/agent-authorization.md](../practices/agent-authorization.md) A9 holds the related rule
   that an agent working under its person's account cannot give that person a second approval.
+
+### GitHub Actions event policy [as-of 2026-12-03]
+
+GitHub says it began blocking `pull_request_target` by default in affected public repositories
+on 2026-12-02. An applicable Actions event policy can allow it. Existing applicable policies
+still apply. The change covers affected GitHub Free, Team, and Enterprise Cloud repositories
+and excludes private and internal repositories. Repository-specific enforcement is UNVERIFIED.
+L [refresh-dec3-16].
 
 ## 2. AI approval of a pull request (VOLATILE) [as-of 2026-10-23]
 
