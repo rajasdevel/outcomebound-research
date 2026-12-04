@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Pi's documentation lives on its main branch and changes without versioned releases of the pages)
 sources:
+  - https://raw.githubusercontent.com/earendil-works/pi/v1.8.0/packages/coding-agent/docs/mcp.md (read 2026-12-04)
   - https://github.com/earendil-works/pi/releases/tag/v1.7.0 (read 2026-11-28)
   - https://raw.githubusercontent.com/earendil-works/pi/v1.7.0/packages/coding-agent/docs/terminal-setup.md (read 2026-11-28)
   - https://raw.githubusercontent.com/earendil-works/pi/v1.7.0/packages/coding-agent/docs/settings.md (read 2026-11-28)
@@ -296,6 +297,14 @@ OpenAI Codex WebSocket connection expired (L).
   runs. Pi requires a declared cache lifetime and estimated savings of at least
   $0.05. Refresh usage counts toward session totals. Actual cache hits
   and cost are UNVERIFIED. L [refresh-nov28-pi-warming].
+
+## 15. Stateless MCP in Pi 1.8.0 [as-of 2026-12-04]
+
+The tagged guide says Pi tries `initialize` by default and switches to stateless
+MCP 2026-07-28 if the server rejects it. A server that accepts `initialize` stays
+on the earlier protocol unless its configuration sets `"protocol": "2026-07-28"`.
+On the stateless route, Pi follows tool-list changes through `subscriptions/listen`
+and reopens that stream when it ends. Runtime behavior is UNVERIFIED. L [refresh-dec4-3].
 
 ## Sources
 

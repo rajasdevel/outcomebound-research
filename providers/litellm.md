@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.24 (read 2026-12-04)
   - https://github.com/BerriAI/litellm/releases/tag/v1.112.1 (read 2026-12-03)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.23 (read 2026-12-03)
   - https://github.com/BerriAI/litellm/releases/tag/v1.112.0 (read 2026-12-02)
@@ -70,6 +71,13 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 - **Releases.** On 2026-10-03 the repository's newest stable tag was v1.103.2 (published 2026-10-01), with v1.104.0-rc.2 and v1.105.0-dev.2 (2026-10-02) also out; patch releases of older lines (v1.101.4, v1.102.2) appear the same days. The notes say the project is moving to Rust, and v1.95.0 lists a Rust `/v1/messages`. [releases, notes]
 
 ## Notes for agents and harnesses
+
+- **Claude reasoning effort in v1.108.24 LTS [as-of 2026-12-04].** The release notes
+  say that `reasoning_effort: "none"` turns off thinking on Claude 5. Before
+  this change, thinking stayed on and was billed. The upgrade instructions give
+  a separate rule for Opus 5.5, Fable and Mythos. They say to set
+  `drop_params: true` on deployments that receive `"none"` to avoid an HTTP 400.
+  Runtime behavior is UNVERIFIED. L [refresh-dec4-12].
 
 - **MCP OAuth recovery and Messages changes [as-of 2026-12-03].** The v1.112.1
   and v1.108.23 LTS notes report a fix for MCP OAuth sessions that get stuck after

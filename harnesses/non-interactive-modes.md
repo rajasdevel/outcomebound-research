@@ -2,6 +2,8 @@
 last_checked: 2026-10-19
 volatility: VOLATILE (flags, output fields and exit codes change between releases; Gemini CLI availability changed on 2026-06-18)
 sources:
+  - https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/exec/src/approval_warning.rs (read 2026-12-04)
+  - https://github.com/openai/codex/releases/tag/rust-v0.174.0 (read 2026-12-04)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.314 (read 2026-10-31)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.316 (read 2026-10-31)
   - https://code.claude.com/docs/en/cli-reference
@@ -88,6 +90,14 @@ Source: the [non-interactive page](https://learn.chatgpt.com/docs/non-interactiv
 - Authentication in CI: set `CODEX_API_KEY` for a single invocation. The page warns against a
   job-level variable in workflows that run repository code; ChatGPT-managed authentication is
   offered for trusted runners.
+
+### Approval behavior in Codex 0.174.0 [as-of 2026-12-04]
+
+The release notes say that `codex exec` uses the configured approval policy for a new
+chat and inherits the saved policy and reviewer when it resumes or forks a chat. The
+tagged implementation warns when the policy can require human approval and the
+reviewer is the user. The warning says exec immediately rejects the approval requests
+it receives in that case. Runtime behavior is UNVERIFIED. L [refresh-dec4-1].
 
 ## 4. Cursor CLI
 

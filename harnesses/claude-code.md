@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Claude Code ships several releases a week; loading, hooks and settings keys change between them)
 sources:
+  - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.336/CHANGELOG.md (read 2026-12-04)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.334 (read 2026-12-02)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.333 (read 2026-12-01)
   - https://code.claude.com/docs/en/code-review-local (read 2026-12-01 and 2026-12-02)
@@ -679,6 +680,13 @@ in folders above a committed change. On 2026-12-02, the local review guide and t
 managed review customization guide still say that the local command skips `REVIEW.md`
 and reads `CLAUDE.md`. Runtime behavior in both versions is UNVERIFIED.
 (L) [refresh-dec1-5, refresh-dec2-4]
+
+## 16. Managed settings in Claude Code 2.1.336 [as-of 2026-12-04]
+
+The tagged changelog says Claude Code applies hooks and the status line from the
+Enterprise Admin Console. This includes existing console hooks.
+It adds `allowedAdminConsoleOrgUUIDs` to apply the organization's settings after sign-in
+while still allowing API keys and tokens. Runtime behavior is UNVERIFIED. L [refresh-dec4-4].
 
 ## Sources
 

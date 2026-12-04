@@ -1,0 +1,116 @@
+{
+  "scope": {
+    "read_date": "2026-12-04",
+    "repository_commit": "6bf5b4fa93209616ec4605afb6f472f079badfc3",
+    "read_scope": "The stale report guided the sample toward instructions, permissions, workflow controls, provider settings and the evidence for code selection.",
+    "coverage_limit": "This is a sample of recent public releases and research. Live account access, billing, runtime behavior, releases outside the sample and model-card updates are UNVERIFIED. Whole-document and whole-card dates keep their earlier meaning."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models",
+        "https://aistudio.google.com/docs/mid-conversation-instructions.md",
+        "https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior.md"
+      ],
+      "read_scope": "Screened recent first-party API release notes and model catalogues. Read the Gemini guide for mid-conversation instructions and the Anthropic Terraform resource and deletion rules."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://openrouter.ai/docs/changelog",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.grok.com/developers/release-notes",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://elevenlabs.io/docs/changelog",
+        "https://docs.together.ai/docs/changelog",
+        "https://docs.fireworks.ai/updates/changelog",
+        "https://docs.together.ai/docs/billing-spend-alerts"
+      ],
+      "read_scope": "Screened product, model, gateway and cloud entries. Read the Together AI spend alert rules."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/openai/codex/releases?per_page=12",
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=12",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=12",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=12",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=12",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=12",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=12",
+        "https://api.github.com/repos/cline/cline/releases?per_page=12",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=12",
+        "https://api.github.com/repos/OpenHands/OpenHands/releases?per_page=12",
+        "https://cursor.com/changelog",
+        "https://ampcode.com/chronicle",
+        "https://kiro.dev/changelog/cli/",
+        "https://antigravity.google/docs/changelog",
+        "https://jules.google/docs/changelog/",
+        "https://docs.devin.ai/release-notes/2026",
+        "https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/exec/src/lib.rs",
+        "https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/exec/src/approval_warning.rs",
+        "https://raw.githubusercontent.com/anthropics/claude-code/v2.1.336/CHANGELOG.md",
+        "https://raw.githubusercontent.com/earendil-works/pi/v1.8.0/packages/coding-agent/docs/mcp.md",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.4/docs/users/features/hooks.md",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.4/packages/core/src/hooks/hook-on-failure.ts"
+      ],
+      "read_scope": "Screened recent harness releases. Read the tagged Codex approval path, Claude Code managed settings, Pi MCP guide and Qwen Code hook guide and source. Read the Antigravity scheduled-run entry."
+    },
+    {
+      "urls": [
+        "https://github.blog/changelog/feed/",
+        "https://vercel.com/changelog",
+        "https://docs.factory.ai/changelog",
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=12",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=12",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=12",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=12",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=12",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=12",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=12",
+        "https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.24",
+        "https://github.com/vercel/workflow/releases/tag/workflow%405.9.0",
+        "https://github.com/ollama/ollama/releases/tag/v0.40.21"
+      ],
+      "read_scope": "Screened platform, workflow, gateway and local runtime changes. Read the GitHub Copilot authentication notice and tagged Workflow and LiteLLM release notes. The Ollama v0.40.21 release lists Qwen4-35B-A3B for Ollama."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/html/2612.05399v1",
+        "https://arxiv.org/html/2612.06202v1",
+        "https://arxiv.org/html/2612.06258v1"
+      ],
+      "read_scope": "Screened these arXiv listings and the abstracts on code migration and instruction following. Read the study design, results and limitations of the code selection paper."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "The page was last updated 2026-10-30 and did not give current Microsoft Foundry release entries."
+    },
+    {
+      "url": "https://docs.portkey.ai/changelog",
+      "reason": "The changelog request returned HTTP 526."
+    },
+    {
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api",
+      "reason": "The Cloud Live API guide read in this pass did not establish availability of the two Gemini 4 Live model IDs on Google Cloud.",
+      "read_instead": "https://aistudio.google.com/docs/changelog#12-02-2026"
+    },
+    {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-release-notes",
+      "reason": "The public release list did not establish Alibaba Model Studio availability for Qwen4-35B-A3B.",
+      "read_instead": "https://github.com/ollama/ollama/releases/tag/v0.40.21"
+    }
+  ]
+}

@@ -2,6 +2,10 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.4/docs/users/features/hooks.md (read 2026-12-04)
+  - https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.4/packages/core/src/hooks/hook-on-failure.ts (read 2026-12-04)
+  - https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/ (read 2026-12-04)
+  - https://antigravity.google/docs/changelog (read 2026-12-04)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.119 (read 2026-12-03)
   - https://github.com/anomalyco/opencode/releases/tag/v2.4.4 (read 2026-12-03)
   - https://github.com/anomalyco/opencode/blob/v2.4.4/packages/schema/src/agent.ts (read 2026-12-03)
@@ -165,6 +169,15 @@ Change session directory tool lets the agent move the session's tools to an exis
 directory without reloading project configuration.
 Runtime behavior is UNVERIFIED. L [refresh-dec3-12].
 
+### Copilot SDK authentication [as-of 2026-12-04]
+
+GitHub made server-to-server authentication generally available for the Copilot SDK.
+A service can use short-lived GitHub App installation tokens to make requests on
+behalf of the organization where the app is installed. GitHub bills that organization
+and applies its model policies, budgets and spending controls. Organization owners can
+stop access by suspending or uninstalling the app. Live account behavior is
+UNVERIFIED. L [refresh-dec4-5].
+
 ### Copilot organization model policy [as-of 2026-12-02]
 
 GitHub plans to end the targeted organization model rules preview for Copilot
@@ -206,6 +219,12 @@ gemini-f22, harness-loading-coverage-21, other-labs-7].
   Google's docs tell coding agents to install the `gemini-api-dev` skill and the Gemini Docs MCP
   server to stay current.
 - **Adoption.** 6% at work in May–July 2026, in one vendor-run survey.
+
+### Antigravity App scheduled runs [as-of 2026-12-04]
+
+Version 2.38.0 adds a choice to continue in the same conversation or start a new one
+for each scheduled run on the local computer. The release notes say versions roll out
+gradually. Whether a given installation has the option is UNVERIFIED. L [refresh-dec4-6].
 
 ## Grok Build (xAI)
 
@@ -300,6 +319,15 @@ qwen-f16, harness-loading-coverage-26].
   1,000,000-token context window by default, as do invite-only `qwen-latest-series-` aliases. A
   wrong window moves the point at which compaction starts (inference). Daemon-managed channels now
   honour `approvalMode` even when no webhooks are configured, as standalone startup does.
+
+### Qwen Code 0.29.4 hook failures [as-of 2026-12-04]
+
+The tagged guide says that an operator can set `onFailure: "block"` on a synchronous
+command or HTTP hook for supported events. A failed hook denies the tool call at
+`PreToolUse`, blocks prompt submission at `UserPromptSubmit` and denies the request
+at `PermissionRequest`. Without the setting, these hook failures let execution
+continue. The guide lists startup failures, timeouts, malformed JSON and non-2xx HTTP
+responses as examples. Runtime behavior is UNVERIFIED. L [refresh-dec4-2].
 
 ## Kimi Code (Moonshot)
 
