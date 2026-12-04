@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (bias, validity and consistency findings are structural) / MONITOR (§4 reasoning effort for judges is active research; vendor rules on sampling parameters change with releases)
 sources:
+  - https://arxiv.org/html/2612.05399v1 (read 2026-12-04)
   - https://arxiv.org/html/2612.04322v1 (read 2026-12-03)
   - https://arxiv.org/html/2610.11050v1 (read 2026-10-09)
   - https://arxiv.org/abs/2606.19544
@@ -95,6 +96,25 @@ evidence about natural disagreements (M, [refresh-dec3-2], arXiv v1).
 
 Calibration can check which inputs a judge needs to grade each criterion and use controlled pairs
 to test for unwanted influence (inference).
+
+### 1.3 Code selection after public tests [as-of 2026-12-04]
+
+A preprint held candidate pools fixed and used hidden tests to score each selection.
+On 1,057 contest problems with a program that passed the public tests, a DeepSeek
+judge raised hidden-test acceptance from about 74% with uniform choice among public
+passers to about 78%. Part of the gain depended on the execution deadline. With
+deadline-only failures left unresolved, the gain across all tasks was 0.36–4.91
+percentage points, with a 95% interval of −0.48 to 5.77. On 1,275 of the 1,450
+prospective problems, no chooser could improve on the baseline. Both predeclared
+gain criteria passed. The joint test failed because the pools offered less room
+to improve than the test required. In retrospective
+pools with multiple generators, a rule based on each generator's public-test pass
+rate on separate tasks recovered 61–75% of the judge gain. The judges kept an
+advantage of about 3–4 percentage points over that rule (M, [refresh-dec4-14], arXiv v1).
+
+A judge evaluation can compare its gain with uniform choice among public-test
+passers, the maximum gain possible with that pool and, when the pool has multiple
+generators, a rule based on generator identity (inference).
 
 ## 2. Biases
 

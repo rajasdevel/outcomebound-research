@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://aistudio.google.com/docs/changelog#12-03-2026 (read 2026-12-04)
+  - https://aistudio.google.com/docs/mid-conversation-instructions.md (read 2026-12-04)
   - https://aistudio.google.com/docs/changelog#12-02-2026 (read 2026-12-03)
   - https://aistudio.google.com/docs/models/gemini-4-live (read 2026-12-03)
   - https://aistudio.google.com/docs/models/gemini-4-live-translate (read 2026-12-03)
@@ -165,6 +167,20 @@ supplies matching schemas. Server-side deferral works for functions and remote M
 Google lists the feature for Interactions only. L,
 [release notes](https://aistudio.google.com/docs/changelog#11-19-2026) and
 [tool retrieval guide](https://aistudio.google.com/docs/tool-retrieval), read 2026-11-25.
+
+### Mid-conversation system instructions [as-of 2026-12-04]
+
+Google lists public preview support in the `v1beta` Interactions API for Gemini 4 Carbon,
+Neon and Hydrogen. This feature applies to `model` interactions. A turn can include
+one `system_input` step immediately before `user_input`. Its content accepts text.
+A tool-only update can omit the text. A step sent alone or during a function-result
+loop returns HTTP 400.
+
+Use `added_tools` and `removed_tools` only for custom function tools. Every turn
+chained with `previous_interaction_id` must send the original top-level `tools` list
+to preserve the cache and pass validation. Dropping a removed tool from that list
+or adding a definition for an active added tool to it returns HTTP 400. Cache
+behavior in a running request is UNVERIFIED. L [refresh-dec4-7, refresh-dec4-8].
 
 ## Pricing
 

@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://platform.claude.com/docs/en/release-notes/overview.md (read 2026-12-04)
+  - https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior.md (read 2026-12-04)
   - https://platform.claude.com/docs/en/release-notes/overview#november-30-2026 (read 2026-12-01)
   - https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-01)
   - https://www.anthropic.com/claude/mythos
@@ -138,6 +140,18 @@ Haiku 5.5. [as-of 2026-10-09] (L) [haiku-page, price-current]
 Vision and documents. Image and PDF input on every current model; no model produces images, audio or video. Other routes vary on URL and Files API sources; see the feature-specific pages above. [models, feat]
 
 Streaming [as-of 2026-11-03]. The Messages API uses server-sent events. Anthropic lists fine-grained tool streaming on the Claude API, Claude Platform on AWS, Bedrock, Google-managed Google Cloud and Foundry; its availability list does not name Anthropic-managed Google Cloud. (L) [stream-nov3]
+
+### Terraform provider beta [as-of 2026-12-04]
+
+Anthropic launched `anthropics/anthropic` in beta for organization and Managed Agents
+resources. The resource set depends on the platform. For Claude Platform on AWS and
+Anthropic-managed Claude Models on Google Cloud, `workspace_id` names an existing
+workspace and cloud IAM controls access. For Claude Managed Agents on Amazon Bedrock,
+it names a Bedrock project and the provider supports agents, memory stores and memories.
+The guide says a destroy archives an agent permanently or deletes a memory store or
+memory. Agents and memory stores have deletion protection. The guide says the
+provider's deletion protection setting defaults to on. Runtime and
+account behavior are UNVERIFIED. L [refresh-dec4-9, refresh-dec4-10].
 
 ## Pricing
 

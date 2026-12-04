@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (catalogue, prices, limits and feature support change often)
 kind: inference host
 sources:
+  - https://docs.together.ai/docs/billing-spend-alerts (read 2026-12-04)
   - https://docs.together.ai/docs/quickstart
   - https://docs.together.ai/docs/rate-limits
   - https://docs.together.ai/docs/inference-models
@@ -53,6 +54,16 @@ Serverless is per token, from about $0.0015 to $4.50 per million tokens dependin
 - **Retention and training.** By default Together stores prompts and responses and may use them for product improvement; it does not share them with third parties, and they can be deleted. Sharing data for training other models is opt-in and off by default. Turning off the "Store prompts and model responses" setting (on by default) enables zero data retention, under which request content is not persisted or used for any secondary purpose. [priv]
 - **Regions.** Serverless endpoints have no region selection. Dedicated endpoints and EU-region deployments for enterprise customers are the route for residency. The page says third-party models hosted on Together run in its North American data centres. [priv]
 - **Compliance.** The privacy page read does not state certifications. [priv]
+
+### Spend alerts [as-of 2026-12-04]
+
+Together AI documents one monthly spend alert per organization and per project.
+It emails admins at selected thresholds of the configured amount. The 100% threshold
+is always on, 85% is on by default and 50% is off by default. Metering is delayed.
+Charges that Together AI cannot attribute to a project count only toward the
+organization alert. Usage continues after an alert. The guide directs users to the
+balance cut-offs in spend controls to stop API access. Live account behavior is
+UNVERIFIED. L [refresh-dec4-11].
 
 ## Notes for agents and harnesses
 

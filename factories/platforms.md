@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: VOLATILE (most features are in preview or beta, limits and prices change at each release, and products were renamed or sold in October 2026)
 sources:
+  - https://github.com/vercel/workflow/releases/tag/workflow%405.9.0 (read 2026-12-04)
   - https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/ (read 2026-12-03)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.8.2 (read 2026-12-02)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.8.1 (read 2026-12-01)
@@ -348,6 +349,12 @@ L [refresh-dec3-16].
   and keeps big integers outside the signed 64-bit range exact across workflow
   and step boundaries when `WORKFLOW_VM=quickjs`. Runtime behavior is
   UNVERIFIED. L [refresh-dec2-15].
+
+- **Vercel Workflow 5.9.0 [as-of 2026-12-04].** The release notes mark hook
+  retention and idempotent start settings as stable. The `experimental_hook` and
+  `experimental_minRetention` names remain deprecated aliases for `hook` and
+  `minRetention`. The API rejects a call that gives both names different values.
+  Runtime behavior is UNVERIFIED. L [refresh-dec4-13].
 
 ## 4. Open orchestrators and techniques
 
