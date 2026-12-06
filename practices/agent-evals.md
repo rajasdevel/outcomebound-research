@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (suite method, statistics, error analysis, SQL correctness) / VOLATILE (§8 what evaluation tools ship)
 sources:
+  - https://arxiv.org/html/2612.05657v1 (read 2026-12-06)
   - https://arxiv.org/html/2611.41883v1 (read 2026-12-02)
   - https://arxiv.org/html/2611.34875v1 (read 2026-12-01)
   - https://arxiv.org/html/2611.32946v1 (read 2026-11-28)
@@ -437,6 +438,19 @@ seeing results. The worlds had no human validation at publication.
 
 Inference: an evaluation of tools with read side effects can score which
 operations the agent used alongside whether it completed the task.
+
+### 10.9 Harness cost and success in public benchmarks [as-of 2026-12-06]
+
+The HarnessTax preprint compares eight models in Claude Code, Codex CLI and Pi
+across four public benchmarks. On Terminal-Bench 4.0, a run with Claude Fable 5
+cost 2.1 times as much on average in Claude Code as in Pi. The study detected no
+statistically significant difference in success rate for that pair. The
+authors report that accumulated context accounted for 51% of Claude Code's
+extra cost for that comparison. The study did not measure safety, user
+experience or live user sessions. M [refresh-dec6-10].
+
+Inference: an evaluation that fixes the model can still show a cost difference
+between harnesses. Cost per run and task success measure different effects.
 
 ## What the evidence supports (inference)
 

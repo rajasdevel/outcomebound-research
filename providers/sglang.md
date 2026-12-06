@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: local runtime
 sources:
+  - https://github.com/sgl-project/sglang/releases/tag/v1.0.0 (read 2026-12-06)
+  - https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx (read 2026-12-06)
   - https://docs.sglang.io/
   - https://github.com/sgl-project/sglang
   - https://github.com/sgl-project/sglang/releases
@@ -16,7 +18,7 @@ sources:
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/structured_outputs_for_reasoning_models.mdx
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/tool_parser.mdx
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/separate_reasoning.mdx
-  - https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/sgl_model_gateway.mdx
+  - https://github.com/sgl-project/sglang/blob/v0.5.23/docs/docs/advanced_features/sgl_model_gateway.mdx (read 2026-12-06)
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/hardware-platforms/apple_metal.mdx
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/references/faq.mdx
   - https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/entrypoints/openai/protocol.py
@@ -57,8 +59,9 @@ Models in this library that SGLang's release notes or parser lists name:
 - **OpenAI-compatible routes.** Chat completions, completions, embeddings and vision input are documented; the protocol source also defines request models for responses, classification, reranking, scoring, tokenisation, transcription and decision models, which the pages read did not describe. The server applies the chat template from the Hugging Face tokenizer unless `--chat-template` names another. [sg-oai, sg-args, sg-proto]
 - **Anthropic-compatible route.** `POST /v1/messages` and `/v1/messages/count_tokens` are registered on every server with no flag; they reuse the model, chat template and the same reasoning and tool-call parsers, with streaming and tool use. The server does not check the request's `model` field and serves the model it loaded, so a client can send any name. [sg-ant]
 - **Ollama-compatible route.** `/api/chat`, `/api/generate`, `/api/tags`, `/api/show` and a health check at `/`, so the Ollama CLI and Python library can use SGLang as the backend; the model name must match the launch name exactly. [sg-ollama]
-- **Native routes.** A native generate API with its own sampling parameters, an offline engine API in Python, Prometheus metrics (`--enable-metrics`), and a model gateway ("SMG") that balances traffic across workers over HTTP, gRPC and OpenAI-compatible protocols, with its own rate limiting, TLS and mutual TLS to workers. [sg-overview, sg-args, sg-gateway]
-- **Auth.** `--api-key` sets a key for the server and the OpenAI-compatible routes, and `--admin-api-key` guards administrative routes (weight updates, cache flush, `/server_info`). Default none. `--host` and `--port` set the bind address (defaults 127.0.0.1 and 30000). `--allowed-media-domains` restricts remote image, video and audio URLs for a multimodal server that takes untrusted input. [sg-args]
+- **Native routes.** A native generate API with its own sampling parameters, an offline engine API in Python, and Prometheus metrics (`--enable-metrics`). [sg-overview, sg-args]
+- **Authentication in 1.0.0 [as-of 2026-12-06].** The tagged argument guide says sensitive controls, such as weight updates, require an admin key and return HTTP 403 when it is unset. Cache flush and request abort use the admin key when set and otherwise use `--api-key` if set. Inference and `/server_info` check only `--api-key`. The admin key can come from `--admin-api-key` or, when that flag is absent, `SGLANG_ADMIN_API_KEY`. Runtime behavior is UNVERIFIED. L [refresh-dec6-3].
+- **Bind and media controls.** `--host` and `--port` set the bind address (defaults 127.0.0.1 and 30000). `--allowed-media-domains` restricts remote image, video and audio URLs for a multimodal server that takes untrusted input. [sg-args]
 - **SDKs.** The Python package and an offline `Engine`; no client SDK beyond the OpenAI and Anthropic SDKs. [sg-overview, sg-readme]
 - **Model ids.** The path used at start; `--served-model-name` overrides what `/v1/models` returns. [sg-args]
 - **Install.** Docker (`lmsysorg/sglang`, CUDA 13 images; the last CUDA 12 tag is v0.5.19-cu129), `uv pip install --prerelease=allow sglang` with Python 3.10 or newer and CUDA 13, or source. [sg-install, sg-readme]
@@ -87,14 +90,23 @@ Free, open-source software; no charge, plans or cloud. Cost is hardware and oper
 
 ## Limits and data
 
-- **Rate limits.** None from the server by default. Capacity is set by `--max-running-requests`, `--max-queued-requests`, the KV memory pool (`--mem-fraction-static`, computed from GPU memory when unset, or 0.88 when it cannot be detected) and chunked-prefill size; requests beyond capacity queue. The gateway adds optional concurrency and token-rate limits with a FIFO queue, returning 429 when the queue is full and 408 when a queued request times out. [sg-args, sg-faq, sg-gateway]
+- **Rate limits.** None from the server by default. Capacity is set by `--max-running-requests`, `--max-queued-requests`, the KV memory pool (`--mem-fraction-static`, computed from GPU memory when unset, or 0.88 when it cannot be detected) and chunked-prefill size; requests beyond capacity queue. [sg-args, sg-faq]
+- **Gateway limits in 0.5 [as-of 2026-12-06].** The gateway supported optional concurrency and token-rate limits. When the concurrency limit was reached, requests waited in a FIFO queue. The gateway returned HTTP 429 if the queue was full and HTTP 408 if the wait timed out. L [sg-gateway].
 - **Regions.** Wherever the machine runs. [sg-readme]
-- **Retention and training.** Prompts stay in the operator's deployment. The pages read describe no usage reporting, and the source was not audited for network calls. The gateway's "Storage and Privacy" section says conversation and response history for `/v1/responses`, MCP sessions and the conversation APIs is kept at the router tier, in memory, nowhere, Oracle ATP or PostgreSQL, so it need not be sent to upstream vendors. [sg-gateway]
+- **Retention and training.** Prompts stay in the operator's deployment. The pages read describe no usage reporting, and the source was not audited for network calls.
+- **Gateway storage in 0.5 [as-of 2026-12-06].** The tagged guide said the router stored conversation and response history in memory, Oracle ATP or PostgreSQL, or kept no history. The router could reuse stored history across models or MCP loops without sending it to upstream vendors. L [sg-gateway].
 - **Hardware.** NVIDIA (A100, H100/H200/H800/H20, B200/B300/GB200/GB300, some RTX parts, DGX Spark and Jetson Orin), AMD Instinct (MI300X to MI355X), Google TPU (v6e, v7), Intel Arc GPUs and Xeon CPUs, Apple silicon through MLX on macOS 14 or newer with MLX 0.32.0 or newer (with `SGLANG_USE_MLX=1`; without it SGLang falls back to `torch.mps`), Huawei Ascend and Moore Threads; others are in progress. [sg-readme, sg-apple]
 - **Formats and quantisation.** Hugging Face checkpoints, with `--quantization` choices that include awq, fp8, mxfp8, gptq, gguf, bitsandbytes, modelopt variants, mxfp4, NVFP4 variants, compressed-tensors, quark and MLX 4-bit and 8-bit; `--modelopt-quant` quantises with NVIDIA Model Optimizer at launch (fp8, int4_awq, w4a8_awq, nvfp4, nvfp4_awq). [sg-args]
 
 ## Notes for agents and harnesses
 
+- **Upgrade from 0.5 to 1.0 [as-of 2026-12-06].** The 1.0.0 release notes say
+  `sgl-router` 0.1.0 replaces the removed `sgl-model-gateway`. Deprecated
+  flags, choice values and environment variables from the 0.5 series now fail
+  startup. Some unsupported settings that the 0.5 series adjusted or ignored now
+  fail at startup or return a 4xx response. Equivalent settings and behavior in
+  the new router are UNVERIFIED.
+  L [refresh-dec6-4].
 - **Parsers decide structure.** Reasoning and tool calls come back structured only when `--reasoning-parser` and `--tool-call-parser` suit the model; `auto` detects them from the chat template. The Anthropic guide says that without a tool-call parser the tool schemas are still accepted but tool calls come back as raw text, which a client such as Claude Code cannot execute. [sg-args, sg-tools, sg-reason, sg-ant]
 - **gpt-oss tool parser drops the analysis channel.** The tool parser filters out analysis-channel events and keeps only normal text, which can leave `content` empty when the model's explanation went to the analysis channel; the docs describe a workaround on the same page. [sg-tools]
 - **Reasoning effort is two mechanisms.** `reasoning_effort` and `chat_template_kwargs` are separate paths, and the docs say to set `reasoning_effort` in either the server defaults or the request, not both. [sg-oai]
@@ -122,7 +134,7 @@ Free, open-source software; no charge, plans or cloud. Cost is hardware and oper
 | sg-structr | https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/structured_outputs_for_reasoning_models.mdx | L | 2026-10-03 |
 | sg-tools | https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/tool_parser.mdx | L | 2026-10-03 |
 | sg-reason | https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/separate_reasoning.mdx | L | 2026-10-03 |
-| sg-gateway | https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/sgl_model_gateway.mdx | L | 2026-10-03 |
+| sg-gateway | https://github.com/sgl-project/sglang/blob/v0.5.23/docs/docs/advanced_features/sgl_model_gateway.mdx | L | 2026-12-06 |
 | sg-apple | https://github.com/sgl-project/sglang/blob/main/docs/docs/hardware-platforms/apple_metal.mdx | L | 2026-10-03 |
 | sg-faq | https://github.com/sgl-project/sglang/blob/main/docs/docs/references/faq.mdx | L | 2026-10-03 |
 | sg-proto | https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/entrypoints/openai/protocol.py | L | 2026-10-03 |

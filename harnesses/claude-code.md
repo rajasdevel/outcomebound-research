@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Claude Code ships several releases a week; loading, hooks and settings keys change between them)
 sources:
+  - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.337/CHANGELOG.md (read 2026-12-06)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.336/CHANGELOG.md (read 2026-12-04)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.334 (read 2026-12-02)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.333 (read 2026-12-01)
@@ -687,6 +688,15 @@ The tagged changelog says Claude Code applies hooks and the status line from the
 Enterprise Admin Console. This includes existing console hooks.
 It adds `allowedAdminConsoleOrgUUIDs` to apply the organization's settings after sign-in
 while still allowing API keys and tokens. Runtime behavior is UNVERIFIED. L [refresh-dec4-4].
+
+## 17. Session scheduling and local review in 2.1.337 [as-of 2026-12-06]
+
+The tagged changelog reports a fix for session-only scheduled tasks, including
+`/loop`, that ran twice after a still-open session was forked. It also reports
+fixes for local `/code-review` skipping some `REVIEW.md` rules, including rules
+past 150,000 bytes and rules in folders whose names contain brackets or
+parentheses. In some large repositories, local review skipped `REVIEW.md` rules
+in every folder. Runtime behavior is UNVERIFIED. L [refresh-dec6-7].
 
 ## Sources
 
