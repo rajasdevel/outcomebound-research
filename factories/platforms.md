@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: VOLATILE (most features are in preview or beta, limits and prices change at each release, and products were renamed or sold in October 2026)
 sources:
+  - https://docs.factory.com/changelog/release-notes (read 2026-12-06)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.9.0 (read 2026-12-04)
   - https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/ (read 2026-12-03)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.8.2 (read 2026-12-02)
@@ -264,6 +265,11 @@ L [refresh-dec3-16].
   command rules; OpenCompute (private preview, 2026-10-14) runs those sandboxes on the customer's own
   infrastructure ([Factory sandboxes](https://factory.com/news/droids-now-have-a-fleet-of-sandboxes),
   [OpenCompute](https://factory.com/news/opencompute)) (L).
+- **Factory SDK in 1.28.0 [as-of 2026-12-06].** Factory says a caller can name a
+  streamed turn so that repeating the step after restart reuses the result.
+  The release notes also say an SDK session now applies subagent instruction
+  inheritance or fails, and that subagents start or resume with the session's
+  current tool limits. Runtime behavior is UNVERIFIED. L [refresh-dec6-9].
 - **Devin.** A session can coordinate "managed Devins", child sessions each in its own VM with its
   own limits; by default the coordinator starts child sessions without asking, and a setting can turn
   that off ([Devin](https://docs.devin.ai/work-with-devin/advanced-capabilities)) (L). The 2026

@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://aistudio.google.com/docs/caching.md (read 2026-12-06)
+  - https://aistudio.google.com/docs/zdr.md (read 2026-12-06)
   - https://aistudio.google.com/docs/changelog#12-03-2026 (read 2026-12-04)
   - https://aistudio.google.com/docs/mid-conversation-instructions.md (read 2026-12-04)
   - https://aistudio.google.com/docs/changelog#12-02-2026 (read 2026-12-03)
@@ -152,6 +154,16 @@ This is the maker's own API, so parity means what each interface and route does.
 - **Streaming.** Supported on chat completions and in the native interfaces. [openai]
 - **What the Cloud route changes.** The README records different image and PDF limits, fixed sampling values, Provisioned Throughput and regional endpoints on the Cloud platform, and a preview status for the Interactions API there.
 
+### Gemini 4 implicit caching [as-of 2026-12-06]
+
+Google says evicted prompt prefixes on Gemini 4 can stay on encrypted SSD for up to
+12 hours from creation. This is a best-effort limit. Google applies the same 95% cached
+input discount to RAM and SSD hits and charges no storage fee for implicit caching.
+Projects with an approved zero data retention exception keep RAM-only caching.
+Setting `store=false` on an Interactions request stops conversation storage but
+still permits implicit caching, including SSD storage where eligible.
+L [refresh-dec6-1, refresh-dec6-2].
+
 ### Dedicated speech controls [as-of 2026-10-09]
 
 Live Translate uses a Live WebSocket with translation configuration instead of system instructions or tools. Its endpoint accepts only speech audio. Transcribe Live uses the same connection type for text transcript events; its ten-minute limit, VAD controls and lack of diarization or word timestamps are specific to transcription. Neither dedicated guide establishes the tool or reasoning parity of a conversational Live model [L: translate-october, transcribe-live-october, transcribe-model-october].
@@ -190,7 +202,7 @@ Per token, with a free tier that exchanges data use for no charge, and a paid ti
 
 - **Rate limits.** Counted in requests per minute, input tokens per minute and requests per day, per project and not per key; any one limit trips the error; daily quotas reset at midnight Pacific time. Tiers: Free (an active project), Tier 1 (active billing, $250 spend cap), Tier 2 ($100 spent and 3 days, $2,000 cap), Tier 3 ($1,000 spent and 30 days, $20,000 to $100,000 or more). Tiers 1 to 3 also have rolling 10-minute spend limits of $10, $50 and $200. Batch has 100 concurrent requests, a 2 GB input file and 20 GB storage, plus per-model enqueued-token limits. The exact per-model numbers are shown in AI Studio, not in the documentation. [rate]
 - **Regions.** The regions page lists the countries and territories where the Developer API and AI Studio are offered, without a total, and points users elsewhere to the Gemini API on Google's cloud platform. It also says users must be 18 or over. It gives no regional endpoints or data-residency controls for the Developer API. [regions]
-- **Retention and training.** On the free tier Google may use content to improve its products and humans may review it; on paid services it does not, and processes data under its Data Processing Addendum, keeping data only for a limited time to detect violations of its prohibited-use policy. Search and Maps grounding keep data 30 days. Users in the EEA, UK and Switzerland must use paid services when they make an API client available to others. The terms page describes no zero-data-retention option. [terms] [as-of 2026-10-31] Request storage is separate from this: the Interactions API stores requests by default, and from 2026-10-26 new paid-tier projects also store generateContent, streamGenerateContent and batchGenerateContent requests by default. Projects created before that date keep their setting, which is off unless it was turned on. A request opts out with `store=false`; a project can turn logging off in the AI Studio Logs and Datasets settings. Stored logs expire after 55 days by default (7, 14, 28 or 55 can be set), and logs saved to a dataset do not expire. The invite-only Contributor tier (4 Argon, 3.1 Pro Preview, 3.8 Flash and 3.5 Flash-Lite) puts a project's data on those models under the unpaid-services terms, so Google can use it to improve its products [changelog-oct31, logs-oct31, logs-policy-oct31].
+- **Retention and training.** On the free tier Google may use content to improve its products and humans may review it; on paid services it does not, and processes data under its Data Processing Addendum, keeping data only for a limited time to detect violations of its prohibited-use policy. Search and Maps grounding keep data 30 days. Users in the EEA, UK and Switzerland must use paid services when they make an API client available to others. [terms] [as-of 2026-10-31] Request storage is separate from this: the Interactions API stores requests by default, and from 2026-10-26 new paid-tier projects also store generateContent, streamGenerateContent and batchGenerateContent requests by default. Projects created before that date keep their setting, which is off unless it was turned on. A request opts out with `store=false`; a project can turn logging off in the AI Studio Logs and Datasets settings. Stored logs expire after 55 days by default (7, 14, 28 or 55 can be set), and logs saved to a dataset do not expire. The invite-only Contributor tier (4 Argon, 3.1 Pro Preview, 3.8 Flash and 3.5 Flash-Lite) puts a project's data on those models under the unpaid-services terms, so Google can use it to improve its products [changelog-oct31, logs-oct31, logs-policy-oct31].
 
 ## Notes for agents and harnesses
 

@@ -2,6 +2,8 @@
 last_checked: 2026-10-01
 volatility: VOLATILE (minimums, lifetimes, prices and invalidation rules change with each model release) / STABLE (the prefix mechanism and the design rules that follow from it)
 sources:
+  - https://aistudio.google.com/docs/caching.md (read 2026-12-06)
+  - https://aistudio.google.com/docs/zdr.md (read 2026-12-06)
   - https://platform.claude.com/docs/en/release-notes/overview (read 2026-11-24)
   - https://platform.claude.com/docs/en/build-with-claude/prompt-caching
   - https://platform.claude.com/docs/en/build-with-claude/effort
@@ -228,6 +230,11 @@ rest of the Foundry route is in [`../providers/microsoft-foundry.md`](../provide
   Interactions API supports implicit caching only [chk-gemini-caching]. L.
   The dedicated Gemini 3.5 Transcribe endpoints and Live Translate Preview do not support caching
   [as-of 2026-10-09] [transcribe-oct9, translate-oct9]. L.
+- **Gemini 4 [as-of 2026-12-06].** Google lists a 4,096-token minimum and a 95% discount
+  for implicit cache hits in RAM or on SSD. Evicted prefixes can stay on encrypted SSD for up
+  to 12 hours from creation, with no storage fee. Projects with an approved zero data retention
+  exception use RAM only. The Interactions API's `store=false` selects conversation storage
+  behavior. Implicit caching continues on that request. L [refresh-dec6-1, refresh-dec6-2].
 
 ## 6. What breaks a cache in an agent loop (STABLE)
 

@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/anomalyco/opencode/releases/tag/v2.4.5 (read 2026-12-06)
+  - https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/mcp/index.ts (read 2026-12-06)
   - https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.4/docs/users/features/hooks.md (read 2026-12-04)
   - https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.4/packages/core/src/hooks/hook-on-failure.ts (read 2026-12-04)
   - https://github.blog/changelog/2026-12-03-github-copilot-server-to-server-authentication-is-now-generally-available/ (read 2026-12-04)
@@ -438,6 +440,16 @@ The tagged agent schema has no version-specific `ask` entry in its defaults. The
 test expects an explicit `ask` rule for versioned skills to request approval. The tests
 also cover digest verification. They were read as source. Runtime behavior is UNVERIFIED.
 L [refresh-dec3-13, refresh-dec3-14] and [tagged schema](https://github.com/anomalyco/opencode/blob/v2.4.4/packages/schema/src/agent.ts).
+
+### OpenCode 2.4.5 MCP reconnects [as-of 2026-12-06]
+
+The release notes say OpenCode can keep the tool list after an MCP connection
+drops and can start a new session with a saved list before the server connects.
+The next tool call can reconnect. A missing local command or a remote server
+that returns HTTP 404 or 410 is dropped. The tagged source also describes a case
+where a request already sent to the server fails when OpenCode's own reconnect
+cuts it off. OpenCode does not send that call again. The release removes the
+`mcp_resilience` flag. Runtime behavior is UNVERIFIED. L [refresh-dec6-8].
 
 ## Cline
 

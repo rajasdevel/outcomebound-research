@@ -1,0 +1,134 @@
+{
+  "scope": {
+    "read_date": "2026-12-06",
+    "repository_commit": "aa93a7f57995327c11a7213c90017d5b588f4fa0",
+    "read_scope": "The stale report prioritized retention and cost, harness behavior, runtime upgrades, and hosted workflow controls. The sweep focused on changes since the December 4 refresh.",
+    "coverage_limit": "The sample does not cover every release or stale claim. Live account access, billing, runtime behavior, and whole-document or whole-card verification are UNVERIFIED."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://docs.grok.com/developers/release-notes",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://elevenlabs.io/docs/changelog",
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.kimi.ai/docs/models",
+        "https://aistudio.google.com/docs/caching.md",
+        "https://aistudio.google.com/docs/zdr.md",
+        "https://platform.claude.com/docs/en/manage-claude/inference-hooks-file-checks.md"
+      ],
+      "read_scope": "Screened first-party changelogs and selected model catalogs. Read the Gemini caching and retention guides and the Claude Enterprise file-check guide."
+    },
+    {
+      "urls": [
+        "https://openrouter.ai/docs/changelog",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.together.ai/docs/changelog",
+        "https://docs.fireworks.ai/updates/changelog",
+        "https://www.alibabacloud.com/help/en/model-studio/model-release-notes"
+      ],
+      "read_scope": "Screened cloud, gateway, and inference service announcements for availability and operational changes."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/openai/codex/releases?per_page=8",
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=8",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=8",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=8",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=8",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=8",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=8",
+        "https://api.github.com/repos/cline/cline/releases?per_page=8",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=8",
+        "https://api.github.com/repos/OpenHands/OpenHands/releases?per_page=8",
+        "https://cursor.com/changelog",
+        "https://ampcode.com/chronicle",
+        "https://kiro.dev/changelog/cli/",
+        "https://antigravity.google/docs/changelog",
+        "https://jules.google/docs/changelog/",
+        "https://docs.devin.ai/release-notes/2026",
+        "https://api.github.com/repos/openai/codex/releases/latest",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases/latest",
+        "https://raw.githubusercontent.com/anthropics/claude-code/v2.1.337/CHANGELOG.md",
+        "https://raw.githubusercontent.com/anomalyco/opencode/v2.4.5/packages/core/src/mcp/index.ts",
+        "https://raw.githubusercontent.com/anomalyco/opencode/v2.4.5/packages/core/src/session/runner/model.ts",
+        "https://github.com/aaif-goose/goose/compare/v1.61.1...v1.62.0"
+      ],
+      "read_scope": "Screened harness releases and selected tagged sources. Compared the stable release endpoints for Codex and Gemini CLI with their prerelease listings."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=8",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=8",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=8",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=8",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=8",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=8",
+        "https://github.blog/changelog/feed/",
+        "https://vercel.com/changelog",
+        "https://docs.factory.com/changelog/release-notes",
+        "https://api.github.com/repos/sgl-project/sglang/releases/tags/v1.0.0",
+        "https://raw.githubusercontent.com/sgl-project/sglang/v1.0.0/docs/docs/advanced_features/server_arguments.mdx",
+        "https://raw.githubusercontent.com/sgl-project/sglang/v0.5.23/docs/docs/advanced_features/sgl_model_gateway.mdx",
+        "https://api.github.com/repos/BerriAI/litellm/releases/tags/v1.108.26",
+        "https://api.github.com/repos/BerriAI/litellm/releases/tags/v1.112.2",
+        "https://api.github.com/repos/OpenHands/OpenHands/pulls/19462"
+      ],
+      "read_scope": "Read recent factory, workflow, gateway, and local runtime entries. Checked the Factory SDK release, SGLang upgrade notes and argument guide, the tagged SGLang 0.5 gateway guide, LiteLLM patches, and OpenHands event selection."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/html/2612.05657v1",
+        "https://arxiv.org/html/2612.06202v1",
+        "https://arxiv.org/html/2612.06258v1"
+      ],
+      "read_scope": "Screened recent arXiv entries and read abstracts on migration and instruction following. Read the HarnessTax study design, cost comparison, and limitations."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://docs.portkey.ai/changelog",
+      "reason": "The changelog returned HTTP 526."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "This page did not establish the current Microsoft Foundry release state."
+    },
+    {
+      "url": "https://platform.minimax.io/docs/guides/changelog",
+      "reason": "The changelog URL returned HTTP 404.",
+      "read_instead": "https://platform.minimax.io/docs/guides/models-intro"
+    },
+    {
+      "url": "https://platform.kimi.ai/docs/changelog",
+      "reason": "The URL redirected to API key setup.",
+      "read_instead": "https://platform.kimi.ai/docs/models"
+    },
+    {
+      "url": "https://docs.grok.com/developers/grok-build/changelog",
+      "reason": "The attempted Grok Build changelog URL returned HTTP 404. The API release notes do not establish the current harness release.",
+      "read_instead": "https://docs.grok.com/developers/release-notes"
+    },
+    {
+      "url": "https://aistudio.google.com/docs/changelog#12-02-2026",
+      "reason": "The two Gemini 4 Live IDs are in the December 3 provider notes. Their complete cards and the effect on the two-generation inventory were outside this section refresh."
+    },
+    {
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+      "reason": "The Ollama entry alone does not establish a first-party Qwen4 model card or Alibaba Model Studio availability."
+    }
+  ]
+}

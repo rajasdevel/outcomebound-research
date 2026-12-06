@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.26 (read 2026-12-06)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.25 (read 2026-12-06)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.112.2 (read 2026-12-06)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.24 (read 2026-12-04)
   - https://github.com/BerriAI/litellm/releases/tag/v1.112.1 (read 2026-12-03)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.23 (read 2026-12-03)
@@ -71,6 +74,16 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 - **Releases.** On 2026-10-03 the repository's newest stable tag was v1.103.2 (published 2026-10-01), with v1.104.0-rc.2 and v1.105.0-dev.2 (2026-10-02) also out; patch releases of older lines (v1.101.4, v1.102.2) appear the same days. The notes say the project is moving to Rust, and v1.95.0 lists a Rust `/v1/messages`. [releases, notes]
 
 ## Notes for agents and harnesses
+
+- **Bedrock Invoke service tier [as-of 2026-12-06].** The v1.108.26 LTS notes report
+  a fix for Invoke requests that ignored the requested service tier and for cost
+  calculation that used the default rate in place of the rate for the served tier.
+  Runtime behavior and the provider bill are UNVERIFIED. L [refresh-dec6-5].
+- **Gemini Agents endpoint setting [as-of 2026-12-06].** The v1.108.25 LTS
+  and v1.112.2 notes direct proxy operators to set `GEMINI_API_BASE` on the proxy
+  in place of a per-request `api_base` on `/v1beta/agents`. The route returns HTTP
+  400 when a request sets the Gemini endpoint in `litellm_params_template`.
+  Runtime behavior is UNVERIFIED. L [refresh-dec6-6].
 
 - **Claude reasoning effort in v1.108.24 LTS [as-of 2026-12-04].** The release notes
   say that `reasoning_effort: "none"` turns off thinking on Claude 5. Before
