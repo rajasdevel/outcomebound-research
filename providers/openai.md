@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://developers.openai.com/api/reference/resources/admin/subresources/organization (read 2026-12-07)
   - https://developers.openai.com/api/docs/guides/health-alerts (read 2026-12-03)
   - https://developers.openai.com/api/docs/models
   - https://developers.openai.com/api/docs/models/gpt-6-astra
@@ -131,6 +132,15 @@ Per token with five pricing modes on one pricing page: Standard; Batch and Flex 
   operational source for a caller. L [rate-oct09, changelog-oct09, ultrafast-oct09].
 - **Regions and residency [as-of 2026-11-03].** The data guide lists storage in the US, Europe, Australia, Canada, Japan, India, Singapore, South Korea, the UK and the UAE. It lists regional processing in the US and Europe, and in the UAE for selected endpoints and models. Non-US regions need approved abuse-monitoring controls and a Modified Retention amendment; the UAE requires additional approval. L [data-nov03]. Fast mode supports EU data residency on GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Luna, and not on Astra or GPT-6 Sol. Ultrafast supports US residency or global processing on Astra, and US/EU residency or global processing on GPT-6.1 Sol. Eligibility and contractual requirements still apply. L [fast-oct09, ultrafast-oct09]
 - **Retention and training [as-of 2026-11-03].** API data is not used for training unless the customer opts in. Default abuse-monitoring logs are retained up to 30 days, with stated exceptions. Responses application state is retained for at least 30 days by default or with `store: true`; it is distinct from abuse logs. The Batch guide says output files are deleted 30 days after completion. The upload reference says `purpose=batch` files expire after 30 days by default and other uploaded files persist until deleted, unless an expiration policy is set. Zero Data Retention and Modified Abuse Monitoring need prior approval; ZDR forces `store` to false, but endpoint and feature exceptions apply. Data sent to an MCP server follows that server's retention policy. L [data-nov03, batch-nov03, uploads-nov03]. The retention table still has entries for Assistants logs and state, but that API is retired [as-of 2026-10-09] L [deprecations-oct09, changelog-oct09].
+
+### Organization API settings [as-of 2026-12-07]
+
+OpenAI documents Admin API controls for the organization profile, optional service tiers,
+and creation of user-owned project keys and service-account keys. The service-tier setting
+accepts a list of `flex`, `fast`, and `ultrafast`. An empty list allows only Standard.
+`all` includes future tiers. Project settings and tier eligibility still apply. Key settings
+control creation of new keys. Account access and live enforcement are UNVERIFIED.
+L [refresh-dec7-1].
 
 ### Custom API health alerts [as-of 2026-12-03]
 

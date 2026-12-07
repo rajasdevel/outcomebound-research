@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: VOLATILE (most features are in preview or beta, limits and prices change at each release, and products were renamed or sold in October 2026)
 sources:
+  - https://docs.devin.ai/release-notes/2026 (read 2026-12-07)
   - https://docs.factory.com/changelog/release-notes (read 2026-12-06)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.9.0 (read 2026-12-04)
   - https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/ (read 2026-12-03)
@@ -277,6 +278,11 @@ L [refresh-dec3-16].
   sessions that start child sessions, and merge-queue state on pull requests
   ([Devin release notes](https://docs.devin.ai/release-notes/2026)) (L; only the entries from
   2026-08-21 to 2026-10-21 were read).
+- **Devin enterprise plugins [as-of 2026-12-07].** Devin's December 4 release notes
+  say enterprise admins can assign a plugin to all organizations, a selection, or
+  all except a selection. Excluded organizations do not load the plugin's skills,
+  hooks, rules, agents, or MCP servers. Live account behavior is UNVERIFIED.
+  L [refresh-dec7-9].
 - **GitHub.** Copilot automations run the cloud agent hourly, daily or weekly, on issue or pull
   request events and, since 2026-08-03, on comments. They act in one repository, are billed to and
   attributed to the user who created them, ignore events from users without write access by default,

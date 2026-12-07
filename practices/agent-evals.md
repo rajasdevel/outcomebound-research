@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (suite method, statistics, error analysis, SQL correctness) / VOLATILE (§8 what evaluation tools ship)
 sources:
+  - https://arxiv.org/html/2612.06816v1 (read 2026-12-07)
   - https://arxiv.org/html/2612.05657v1 (read 2026-12-06)
   - https://arxiv.org/html/2611.41883v1 (read 2026-12-02)
   - https://arxiv.org/html/2611.34875v1 (read 2026-12-01)
@@ -451,6 +452,22 @@ experience or live user sessions. M [refresh-dec6-10].
 
 Inference: an evaluation that fixes the model can still show a cost difference
 between harnesses. Cost per run and task success measure different effects.
+
+### 10.10 Scoring the work left at a step limit [as-of 2026-12-07]
+
+A preprint scored the same GPT-5.4-mini and MiniMax-M3 runs in two ways on 150 held-out
+SWE-bench Verified tasks at a real 30-step limit. Counting only passing submissions
+before the limit put GPT-5.4-mini ahead by 22 percentage points in terminus-2 and 32 in
+mini-swe-agent. Grading the repositories as they stood when the runs stopped put
+MiniMax-M3 ahead by 13 and 20 points respectively. All four 95% intervals excluded zero.
+The registered comparison used one model pair, one benchmark, two harnesses, and
+provider-default reasoning settings. The reversal also held in a post hoc check that
+removed the 93 tasks in which MiniMax-M3 read outside copies of the code, leaving 57.
+The preprint scopes the result to short step limits. M [refresh-dec7-10].
+
+Inference: when a deployment uses the work left by a timed-out run, an evaluation of
+that deployment can score the stopped state and report submission before the limit
+as a separate outcome.
 
 ## What the evidence supports (inference)
 

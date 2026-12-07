@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: local runtime
 sources:
+  - https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1 (read 2026-12-07)
   - https://github.com/ggml-org/llama.cpp/blob/v1.1.0/include/llama.h (read 2026-11-27)
   - https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0 (read 2026-11-27)
   - https://github.com/ggml-org/llama.cpp
@@ -22,6 +23,12 @@ llama.cpp is an MIT-licensed C and C++ inference engine, built on the ggml tenso
 ## Models offered
 
 llama.cpp serves any model whose architecture it implements and whose weights are in GGUF. `-hf <user>/<model>[:quant]` downloads a GGUF from Hugging Face (the quant defaults to `Q4_K_M`, or the first file in the repository if that quant is absent, and a multimodal projector is fetched automatically when one exists). `-m` loads a local file, and `convert_hf_to_gguf.py` makes a GGUF from a Hugging Face checkpoint. The documentation's own examples use Qwen3.5 (README), Gemma 3 (multimodal page) and Gemma 4 (quantisation page). Function-calling documentation lists native handlers for Llama 3.1, 3.2 and 3.3, Functionary v3.1 and v3.2, Hermes 2 and 3, Qwen 2.5 and Qwen 2.5 Coder, Mistral Nemo, Firefunction v2, Command R7B, DeepSeek R1 (marked work in progress) and gpt-oss (Harmony format), with a generic handler for every other template. [lc-server, lc-readme, lc-mm, lc-quant, lc-fc]
+
+**Model support in v1.1.1 [as-of 2026-12-07].** The versioned release reports support
+for Amazon Ergo with MXFP4 conversion and for Qwen4-35B-A3B on the Qwen4-Exp graph.
+The release establishes runtime support as reported by the project. Maker API
+availability for that Qwen model and runtime behavior are UNVERIFIED.
+L [refresh-dec7-5].
 
 Models in this library whose files name llama.cpp as a route:
 

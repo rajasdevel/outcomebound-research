@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often; the retention rules and the endpoint split are new in 2026 and still moving)
 kind: cloud platform
 sources:
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/ (read 2026-12-07)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html (read 2026-12-07)
   - https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/ (read 2026-12-03)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html (read 2026-12-02)
   - https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool.md (read 2026-12-02)
@@ -64,8 +66,13 @@ AWS's overview page says Bedrock supports more than 100 foundation models. The t
   on 2026-12-01. Bedrock serves it through the US and Global cross-Region inference profiles
   on `bedrock-runtime`. L, [AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html),
   read 2026-12-02.
+- **GLM 5.4 [as-of 2026-12-07].** AWS announced general availability on 2026-12-04 for
+  eligible enterprise customers. Calls use the `us.zai.glm-5.4` or `global.zai.glm-5.4`
+  cross-Region inference profile. The AWS card lists `low`, `high`, and `highest` for
+  reasoning effort, with `highest` as the default. Unsupported values cause a validation
+  error. Account eligibility and runtime behavior are UNVERIFIED. L [refresh-dec7-3].
 - **Listed without a file here.** DeepSeek V3.2, V3.1 and R1; MiniMax M2.5, M2.1 and M2; Z.ai GLM 5, 4.7 and 4.7 Flash; NVIDIA Nemotron 3 Super and Nano; Meta Llama 3 and 4; Cohere Command R and R+, Embed and Rerank; Amazon Nova 2 Lite, Nova Premier, Pro, Lite, Micro, Canvas, Reel and Sonic; AI21 Jamba 1.5; Writer Palmyra; image, video and embedding models.
-- **Not in the catalogue page on this date:** Gemini models, DeepSeek V4, MiniMax M3, Kimi K2.7 Code, GLM 5.2 and later, and Meta's Muse models.
+- **Not on the October 3 catalogue page:** Gemini models, DeepSeek V4, MiniMax M3, Kimi K2.7 Code, GLM 5.2 and later, and Meta's Muse models.
 
 Claude Platform on AWS is a different route. Anthropic operates it on AWS infrastructure and bills through AWS Marketplace, and it exposes the Claude API unchanged. On Bedrock, AWS operates the inference. Workspaces on Claude Platform on AWS created before 2026-09-18 may run outside AWS (Anthropic's page, L).
 

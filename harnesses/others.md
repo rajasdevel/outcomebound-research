@@ -2,6 +2,10 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/github/copilot-cli/releases/tag/v1.0.121 (read 2026-12-07)
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5 (read 2026-12-07)
+  - https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.5/docs/users/managed-agent-configuration-reference.md (read 2026-12-07)
+  - https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.5/packages/managed-agent-server/control-plane/src/main/java/com/alibaba/qwen/code/managedagent/extensions/DefaultManagedExtensionPermissionPolicy.java (read 2026-12-07)
   - https://github.com/anomalyco/opencode/releases/tag/v2.4.5 (read 2026-12-06)
   - https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/mcp/index.ts (read 2026-12-06)
   - https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.4/docs/users/features/hooks.md (read 2026-12-04)
@@ -171,6 +175,15 @@ Change session directory tool lets the agent move the session's tools to an exis
 directory without reloading project configuration.
 Runtime behavior is UNVERIFIED. L [refresh-dec3-12].
 
+### Copilot CLI approvals in 1.0.121 [as-of 2026-12-07]
+
+GitHub says commands that create, modify, or delete Git branches or tags now follow
+normal shell approval rules. In plan mode, a request to make a change no longer counts
+as approval under Assisted Permissions. The release gives branch creation as an example.
+Saved MCP tool approvals also no longer cover
+MCP sampling. The CLI asks before unapproved sampling and declines it in Autopilot.
+Runtime behavior is UNVERIFIED. L [refresh-dec7-7].
+
 ### Copilot SDK authentication [as-of 2026-12-04]
 
 GitHub made server-to-server authentication generally available for the Copilot SDK.
@@ -330,6 +343,16 @@ command or HTTP hook for supported events. A failed hook denies the tool call at
 at `PermissionRequest`. Without the setting, these hook failures let execution
 continue. The guide lists startup failures, timeouts, malformed JSON and non-2xx HTTP
 responses as examples. Runtime behavior is UNVERIFIED. L [refresh-dec4-2].
+
+### Qwen Code 0.29.5 managed MCP trust [as-of 2026-12-07]
+
+The tagged Managed Agent reference says `mcp-trust-enabled` defaults to false. The
+operator must authorize the publisher or package source and the named MCP server
+before an extension server's `trust: true` request can give its tools automatic
+approval. If the policy refuses trust, normal tool approval applies. The tagged
+implementation checks the enable flag, publisher authorization, and server name in
+that order. This applies to Managed Agent extensions. Runtime behavior is UNVERIFIED.
+L [refresh-dec7-8].
 
 ## Kimi Code (Moonshot)
 
