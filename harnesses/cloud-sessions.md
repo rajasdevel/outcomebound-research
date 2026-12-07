@@ -2,6 +2,9 @@
 last_checked: 2026-10-19
 volatility: VOLATILE (cloud surfaces are in preview or change monthly; limits, defaults and file names move between releases)
 sources:
+  - https://cursor.com/changelog/multiplayer-slack (read 2026-12-07)
+  - https://docs.grok.com/build/agents-window/cloud-agent/settings (read 2026-12-07)
+  - https://docs.grok.com/build/agents-window/integrations/slack (read 2026-12-07)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.335/CHANGELOG.md (read 2026-12-03)
   - https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-the-firewall (read 2026-11-03)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.314 (read 2026-10-31)
@@ -184,8 +187,25 @@ Source: the [setup page](https://cursor.com/docs/cloud-agent/setup).
   from cloud agents with an explicit publish action and security checks. See
   [factory platforms §3](../factories/platforms.md#3-intake-and-orchestration-volatile).
 
+### Shared Cursor cloud sessions [as-of 2026-12-07]
+
+The December 7 release uses the product name Grok Build, and the Cursor site says
+Cursor is now Grok Build. The Cursor Slack docs URL redirects to the Grok Build docs.
+The release lists Slack, Microsoft Teams, Linear, GitHub, and Jira as shared surfaces
+and uses the `@Build` mention. Sessions started in shared surfaces use team-owned service
+accounts by default and leave personal secrets, files, and skills outside the cloud
+machine. Each turn uses the sender's MCP connections, approval routing, PR and commit
+credit, and billing. Teammates need membership in the same team and access to the
+repository to steer the session. Team Followups settings can restrict steering. The
+Slack guide says a session falls back to the starter's personal account on a personal
+self-hosted machine, in a personal environment, in a team that restricts Cloud Agent access, or for a repository whose GitHub App is unlinked from the team. Live
+enforcement is UNVERIFIED. L [refresh-dec7-6].
+
 ## Limits
 
+- **Naming [as-of 2026-12-07].** The relationship between the renamed shared cloud product,
+  the [Cursor local harness](cursor.md), and the [Grok Build CLI](others.md#grok-build-xai)
+  is UNVERIFIED in this pass. L [refresh-dec7-6].
 - Pages were read through a fetch tool that summarises. Re-read the source before relying on a
   value.
 - Not read, so not recorded: Google Jules, the Codex and Copilot skills and hooks behaviour in the

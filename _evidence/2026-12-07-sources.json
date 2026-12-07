@@ -1,0 +1,134 @@
+{
+  "scope": {
+    "read_date": "2026-12-07",
+    "repository_commit": "b62bca7f0026bdb24811b0401fdec87590ffd6eb",
+    "read_scope": "Screened recent model and API releases, harnesses, hosted platforms, local inference and primary research. The stale report gave priority to controls that change account access, costs, approvals, routing or evaluation results.",
+    "coverage_limit": "The sweep sampled public sources and selected sections. Account access, live behavior, realized billing, prerelease behavior, and whole-document and whole-card verification are UNVERIFIED."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models",
+        "https://developers.openai.com/api/reference/resources/admin/subresources/organization",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://docs.z.ai/guides/llm/glm-5.4",
+        "https://docs.z.ai/guides/overview/migrate-to-glm-new.md",
+        "https://docs.grok.com/developers/release-notes",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://www.alibabacloud.com/help/en/model-studio/model-release-notes",
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.kimi.ai/docs/models",
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "read_scope": "Screened first-party changelogs and model pages. Read the OpenAI organization settings reference and the Z.ai GLM-5.4 model and migration guides."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
+        "https://openrouter.ai/docs/changelog",
+        "https://docs.together.ai/docs/changelog",
+        "https://docs.fireworks.ai/updates/changelog"
+      ],
+      "read_scope": "Screened cloud and inference-provider updates and read AWS's GLM 5.4 release notice and Bedrock model card."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/openai/codex/releases?per_page=7",
+        "https://api.github.com/repos/openai/codex/releases/latest",
+        "https://developers.openai.com/codex/changelog",
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=7",
+        "https://code.claude.com/docs/en/changelog.md",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=7",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases/latest",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=7",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=7",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.121",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=7",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=7",
+        "https://api.github.com/repos/cline/cline/releases?per_page=7",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=7",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.5/docs/users/managed-agent-configuration-reference.md",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.5/packages/managed-agent-server/control-plane/src/main/java/com/alibaba/qwen/code/managedagent/extensions/DefaultManagedExtensionPermissionPolicy.java",
+        "https://api.github.com/repos/OpenHands/OpenHands/releases?per_page=7",
+        "https://cursor.com/changelog",
+        "https://cursor.com/changelog/multiplayer-slack",
+        "https://docs.grok.com/build/agents-window/cloud-agent/settings",
+        "https://docs.grok.com/build/agents-window/integrations/slack",
+        "https://ampcode.com/chronicle",
+        "https://kiro.dev/changelog/cli/",
+        "https://antigravity.google/docs/changelog",
+        "https://jules.google/docs/changelog/"
+      ],
+      "read_scope": "Screened coding harness releases and compared the separate stable Codex and Gemini CLI feeds with their prereleases. Read Copilot CLI 1.0.121, the Qwen Code 0.29.5 reference and policy source, and the December 7 Cursor release and its linked settings and Slack docs."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=7",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=7",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=7",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=7",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=7",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=7",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=7",
+        "https://github.blog/changelog/feed/",
+        "https://docs.devin.ai/release-notes/2026",
+        "https://docs.factory.com/changelog/release-notes",
+        "https://vercel.com/changelog",
+        "https://vercel.com/changelog/amazon-ergo-1-0-is-now-available-in-token-pass",
+        "https://vercel.com/ai-gateway/models/amazon/ergo-1.0",
+        "https://vercel.com/docs/ai-gateway/token-pass",
+        "https://vercel.com/docs/ai-gateway/token-pass/models-and-routing"
+      ],
+      "read_scope": "Screened cloud platforms, workflow tools, gateways, and runtimes. Read Devin enterprise plugin scope, Vercel's Ergo routes and Token Pass routing, and the llama.cpp v1.1.1 release."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/html/2612.06816v1",
+        "https://arxiv.org/html/2612.07398v1"
+      ],
+      "read_scope": "Screened recent arXiv entries. Read the method, results and scope of the step-limit scoring preprint and the abstract of the skill orchestration preprint."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://docs.portkey.ai/changelog",
+      "reason": "The changelog returned HTTP 526."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "This public page did not establish the current Microsoft Foundry release state. The Azure Updates page did not fill the gap."
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/assisted-permissions",
+      "reason": "This attempted guide path returned HTTP 404. The 1.0.121 release notes establish the specific CLI changes.",
+      "read_instead": "https://github.com/github/copilot-cli/releases/tag/v1.0.121"
+    },
+    {
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "reason": "The GLM-5.4 provider entries cover selected API controls. A full card, a generation rollover, and an implementer tier judgment are outside this pass."
+    },
+    {
+      "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+      "reason": "The llama.cpp release does not establish availability of Qwen4-35B-A3B on Alibaba's first-party API."
+    },
+    {
+      "url": "https://cursor.com/changelog/multiplayer-slack",
+      "reason": "The shared cloud announcement does not establish how the rename applies to the separately documented local Cursor and Grok Build CLI harnesses."
+    }
+  ]
+}

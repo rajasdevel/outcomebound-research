@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://docs.z.ai/guides/llm/glm-5.4 (read 2026-12-07)
+  - https://docs.z.ai/guides/overview/migrate-to-glm-new.md (read 2026-12-07)
   - https://docs.z.ai/guides/overview/overview
   - https://docs.z.ai/guides/overview/pricing
   - https://docs.z.ai/guides/llm/glm-5.3.md
@@ -20,14 +22,21 @@ Zhipu AI, trading under the name Z.ai, trains the GLM models and sells them thro
 
 ## Models offered
 
-The overview page names GLM-5.3 as the flagship (1M-token context, 128K output) and GLM-5.3-Flash (a native multimodal model) with a faster GLM-5.3-FlashX at about 200 tokens a second. It also lists GLM-5.2 (1M), GLM-5.1, GLM-5, GLM-4.7 and GLM-4.6 (200K), GLM-4.5 (128K), free GLM-4.7-Flash and GLM-4.5-Flash, the GLM-4.6V vision model, GLM-OCR, the GLM-ASR-2512 speech model, and image and video generators (GLM-Image, CogView-4, CogVideoX-3). [models]
+The October 3 overview named GLM-5.3 as the flagship (1M-token context, 128K output) and GLM-5.3-Flash (a native multimodal model) with a faster GLM-5.3-FlashX at about 200 tokens a second. It also listed GLM-5.2 (1M), GLM-5.1, GLM-5, GLM-4.7 and GLM-4.6 (200K), GLM-4.5 (128K), free GLM-4.7-Flash and GLM-4.5-Flash, the GLM-4.6V vision model, GLM-OCR, the GLM-ASR-2512 speech model, and image and video generators (GLM-Image, CogView-4, CogVideoX-3). [models]
+
+**GLM-5.4 [as-of 2026-12-07].** Z.ai now names `glm-5.4` as its flagship. Its model
+guide lists video, image, text, and file input, a 1M-token context, and up to 128K output
+tokens. The Chat Completions description shows how to specify image input blocks.
+Z.ai also lists it on the Coding Plan. Its migration guide says thinking stays enabled,
+with `low`, `high`, or `max` effort and `max` as the default. Bedrock uses a different
+highest-effort value. Live access is UNVERIFIED. L [refresh-dec7-2, refresh-dec7-3].
 
 | Model file | API id | Note |
 | --- | --- | --- |
 | [GLM-5.3](../models/zai/glm-5.3.md) | `glm-5.3` | 1M context, 128K output, reasoning always on |
 | [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md) | `glm-5.3-flash` | native multimodal |
 | [GLM-5.3-FlashX](../models/zai/glm-5.3-flashx.md) | `glm-5.3-flashx` | faster serving tier |
-| [GLM-5.2](../models/zai/glm-5.2.md) | `glm-5.2` | previous generation, 1M context; on the overview and in the chat reference |
+| [GLM-5.2](../models/zai/glm-5.2.md) | `glm-5.2` | earlier generation, 1M context; on the overview and in the chat reference |
 
 The maker README says the Coding Plan routes requests for GLM-5.2 and GLM-5.1 to GLM-5.3. The lineage and licences are in the [maker README](../models/zai/README.md). Model ids are lower case. [models, chat-ref]
 
