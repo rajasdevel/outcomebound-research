@@ -60,9 +60,11 @@ agent application and in third-party coding tools, and (for M2.7, M3 and M3.1 Fl
 of every MiniMax model in this library: the lineage, the API surface, the guidance MiniMax publishes, what it publishes
 instead of a system card, and behaviour that carries across models. The model files say what differs for each:
 [MiniMax M3.1 Flash](MiniMax-M3.1-Flash.md), [MiniMax M3](MiniMax-M3.md) and
-[MiniMax M2.7](MiniMax-M2.7.md). MiniMax also sells speech synthesis models (Speech 2.8 and Speech 2.6) through the same platform. Two of them, Speech 2.8 HD and Speech 2.8 Turbo, are in this library as voice actor models, and their files are [MiniMax Speech 2.8 HD](speech-2.8-hd.md) and [MiniMax Speech 2.8 Turbo](speech-2.8-turbo.md).
+[Archived MiniMax M2.7](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/minimax/MiniMax-M2.7.md). MiniMax also sells speech synthesis models (Speech 2.8 and Speech 2.6) through the same platform. Two of them, Speech 2.8 HD and Speech 2.8 Turbo, are in this library as voice actor models, and their files are [MiniMax Speech 2.8 HD](speech-2.8-hd.md) and [MiniMax Speech 2.8 Turbo](speech-2.8-turbo.md).
 
 ## Models and lineage
+
+**Card coverage [as-of 2026-12-20].** [MiniMax M4](MiniMax-M4.md), [MiniMax M4 Highspeed](MiniMax-M4-Highspeed.md). The release and API details in each file have their own sources. Earlier comparisons below retain their original dates. Both M4 routes share one generation. Their prices differ.
 
 Dates are from MiniMax's release notes unless a row says otherwise. [minimax-release-notes]
 
@@ -82,9 +84,10 @@ Other facts about the line:
 
 - A dialogue model, MiniMax-M2-her (64K context, replies of up to 2,048 tokens, role-play and character chat), has no
   file here. [as-of 2026-10-31] MiniMax's model list marks it retired. [minimax-model-list, openrouter-models]
-- Classes in this library [as-of 2026-10-31]: MiniMax M (M3 and M2.7) and MiniMax M Flash (M3.1 Flash). MiniMax's pages
-  call M3.1 Flash "the latest M-series language model", so it could be read as the 3.1 generation of the M class, which
-  would leave M2.7 outside the two-generation scope. It stays a separate Flash class here because its id says Flash, the
+- Classes in this library [as-of 2026-12-20]: MiniMax M (M4 and M3) and MiniMax M Flash (M3.1 Flash).
+  At the October 31 review, MiniMax's pages
+  called M3.1 Flash "the latest M-series language model", so it could be read as the 3.1 generation of the M class, which
+  would have put M2.7 outside the two-generation scope at that time. Flash stays separate because its id says Flash, the
   launch post calls it a next-generation Flash model and says a Pro model will follow, and no non-Flash M3.1 exists. The
   M3.1 Flash card replaced the preview card, because MiniMax retired the preview. [minimax-text-generation,
   minimax-m31-blog, minimax-m-plan]

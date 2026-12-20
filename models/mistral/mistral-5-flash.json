@@ -1,0 +1,129 @@
+{
+  "id": "mistral-5-flash",
+  "name": "Mistral 5 Flash",
+  "maker": "Mistral",
+  "family": "Mistral 5",
+  "class": "Mistral Flash",
+  "generation": "5",
+  "released": "2026-12-17",
+  "status": "preview",
+  "retires": null,
+  "weights": "open (Mistral 5 Ecosystem Open-Weight License)",
+  "access": [
+    "Mistral API",
+    "Self-hosted preview weights"
+  ],
+  "context_window": 1000000,
+  "max_output": 256000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "high"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.21,
+    "output": 0.6,
+    "cached_input": 0.025,
+    "notes": "Mistral hosted USD list prices. The weights have separate licence conditions."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 37,
+      "setting": "max effort, rounded leaderboard score",
+      "harness": "Artificial Analysis model leaderboard",
+      "measured_by": "independent",
+      "source": "amf",
+      "read": "2026-12-20"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1",
+      "score": 43.1,
+      "setting": "Max effort, maker-reported result. The card does not identify the operator",
+      "harness": "Mistral Vibe",
+      "measured_by": "maker",
+      "source": "mfh",
+      "read": "2026-12-20"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 47,
+      "setting": "Max effort, maker-reported result. The card does not identify the operator",
+      "harness": "Mistral Vibe",
+      "measured_by": "maker",
+      "source": "mfh",
+      "read": "2026-12-20"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 44.4,
+      "setting": "Percent, max effort",
+      "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
+      "measured_by": "independent",
+      "source": "amf",
+      "read": "2026-12-20"
+    }
+  ],
+  "prompting_guides": [
+    "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md"
+  ],
+  "system_card": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md",
+  "model_page": "https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt",
+  "sources": [
+    {
+      "id": "mf",
+      "url": "https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mr",
+      "url": "https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mfh",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "amf",
+      "url": "https://artificialanalysis.ai/models/mistral-5-0-flash",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
+    "METR: no matching result verified for this exact ID and evaluation",
+    "Terminal-Bench 4.0: the cited 4.1 result uses another version"
+  ]
+}

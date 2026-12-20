@@ -2,6 +2,9 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://developers.openai.com/api/docs/models/gpt-6.3-astra.md (read 2026-12-20)
+  - https://developers.openai.com/api/docs/models/gpt-live-1.2.md (read 2026-12-20)
+  - https://developers.openai.com/api/docs/changelog.md (read 2026-12-20)
   - https://developers.openai.com/api/docs/guides/latest-model
   - https://developers.openai.com/api/docs/guides/latest-model/gpt-5.6
   - https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6
@@ -132,6 +135,8 @@ behaviour that holds across them. Each model's own file says what differs for th
 
 ## Models and lineage
 
+**Card coverage [as-of 2026-12-20].** [GPT-6.3 Astra](gpt-6.3-astra.md), [GPT-Live-1.2](gpt-live-1.2.md). The release and API details in each file have their own sources. Earlier comparisons below retain their original dates.
+
 OpenAI's class names changed meaning between generations, so read a class together with its generation.
 
 - **Sol** was the flagship of GPT-5.6. GPT-5.6 Sol's guidance remains on this page. The two retained Sol generations are GPT-6.2 Sol and GPT-6.1 Sol [as-of 2026-11-24] [gpt62-catalogue, gpt62-launch]. From GPT-6 it is the middle choice: OpenAI's GPT-6 guide describes
@@ -140,7 +145,8 @@ OpenAI's class names changed meaning between generations, so read a class togeth
 - **Terra** was the middle model of GPT-5.6. GPT-6.1 Terra was released on 2026-10-26 for visual reasoning, computer use and writing. L [openai-terra-oct27] [openai-changelog-oct27].
 - **Luna** is the small, cheap, fast class: nano-class in GPT-5.6 [openai-model-gpt-5.6-luna], and the most
   efficient model for focused, high-volume work in GPT-6 [openai-model-gpt-6-luna].
-- **Astra** has two published general-purpose generations in the API catalogue, GPT-6.2 Astra and
+- **Astra** [as-of 2026-12-20]. The active cards are [6.3](gpt-6.3-astra.md) and [6.2](gpt-6.2-astra.md).
+  The November catalogue listed GPT-6.2 Astra and
   GPT-6 Astra. OpenAI compares the new Astra with GPT-6 Astra and the new Sol with GPT-6.1 Sol.
   The catalogue and changelog have no GPT-6.1 Astra, GPT-6.2 Terra or GPT-6.2 Luna
   [as-of 2026-11-24] [gpt62-catalogue, gpt62-launch, gpt62-changelog].
@@ -149,9 +155,10 @@ OpenAI's class names changed meaning between generations, so read a class togeth
 
 | Model | Id | Released | Effort levels | Price in / out per Mtok | OpenAI's positioning |
 | --- | --- | --- | --- | --- | --- |
+| [GPT-6.3 Astra](gpt-6.3-astra.md) | `gpt-6.3-astra` | 2026-12-11 | low, medium, high, xhigh, max | $8 / $40 short context | Coding, design and research [as-of 2026-12-20] (L, [model](https://developers.openai.com/api/docs/models/gpt-6.3-astra.md), [changelog](https://developers.openai.com/api/docs/changelog.md)) |
 | [GPT-6.2 Astra](gpt-6.2-astra.md) | `gpt-6.2-astra` | 2026-11-17 | low, medium, high, xhigh, max | $8 / $40 | demanding work [gpt62-launch, gpt62-guide, gpt62-pricing] |
 | [GPT-6.2 Sol](gpt-6.2-sol.md) | `gpt-6.2-sol` | 2026-11-17 | low, medium, high, xhigh, max | $2 / $10 | everyday coding and agent workflows [gpt62-launch, gpt62-guide, gpt62-pricing] |
-| GPT-6 Astra | `gpt-6-astra` | 2026-09-03 | low to max (no none) | $10 / $50 | previous Astra generation [gpt62-catalogue, gpt62-pricing] |
+| GPT-6 Astra | `gpt-6-astra` | 2026-09-03 | low to max (no none) | $10 / $50 | previous Astra generation on 2026-11-24 [gpt62-catalogue, gpt62-pricing] |
 | GPT-6.1 Sol | `gpt-6.1-sol` | 2026-09-29 | low to max (no none, no minimal) | $2 / $10 | near-Astra performance at lower cost |
 | GPT-6.1 Terra | `gpt-6.1-terra` | 2026-10-26 | none to max | $1 / $5 | visual reasoning, computer use and writing [openai-terra-oct27] |
 | GPT-6 Sol | `gpt-6-sol` | 2026-09-22 | none to max | $2 / $10 | historical Sol generation. Its API page points to GPT-6.1 Sol as successor |
@@ -249,8 +256,9 @@ OpenAI also sells voice models. Speech-to-speech models take speech in and give 
 
 | Model | Id | Released | What it is | Price | File |
 | --- | --- | --- | --- | --- | --- |
+| GPT-Live-1.2 | `gpt-live-1.2` | 2026-12-18 [as-of 2026-12-20] | Live video over WebRTC (L, [model](https://developers.openai.com/api/docs/models/gpt-live-1.2.md), [changelog](https://developers.openai.com/api/docs/changelog.md)) | $0.05/min active audio, $0.07 with video, $0.02 standby, backend extra | [file](gpt-live-1.2.md) |
 | GPT-Live 1.1 | `gpt-live-1.1` | 2026-11-19 in the API [as-of 2026-11-24] | full-duplex voice model. The API changelog reports clearer pronunciation and more consistent accents. | $0.05/min active, $0.02/min WebRTC standby, backend charged separately | [file](gpt-live-1.1.md) · [changelog](https://developers.openai.com/api/docs/changelog#nov-19) · [price](https://developers.openai.com/api/docs/pricing#live-session-duration) |
-| GPT-Live 1 | `gpt-live-1` | 2026-09-10 in the API; in ChatGPT 2026-07-08 | full-duplex voice model that hands reasoning to a backend | $0.05 per minute of session, backend billed apart | [file](gpt-live-1.md) |
+| GPT-Live 1 | `gpt-live-1` | 2026-09-10 in the API; in ChatGPT 2026-07-08 | full-duplex voice model that hands reasoning to a backend | $0.05 per minute of session, backend billed apart | [file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-live-1.md) |
 | GPT-Realtime-2.1 | `gpt-realtime-2.1` | 2026-07-06 | reasoning speech-to-speech, 128,000-token window | audio $32 in, $64 out per Mtok; text $4 in, $24 out | [file](gpt-realtime-2.1.md) |
 | GPT-Realtime-2.1 Mini | `gpt-realtime-2.1-mini` | 2026-07-06 | smaller, cheaper reasoning speech-to-speech | audio $10 in, $20 out; text $0.60 in, $2.40 out | [file](gpt-realtime-2.1-mini.md) |
 | GPT-Realtime-2 | `gpt-realtime-2` | 2026-05-07 | the generation before 2.1, same price | as 2.1 | [file](gpt-realtime-2.md) |
@@ -270,7 +278,7 @@ OpenAI also sells voice models. Speech-to-speech models take speech in and give 
 - *Speech synthesis.* [as-of 2026-10-04] The Audio API got `gpt-4o-mini-tts` on 2025-03-20. OpenAI said it was the first of its text-to-speech models that developers could instruct on how to speak, and not only on what to say [openai-blog-audio-models-2025]. The `gpt-4o-mini-tts` name moved to the 2025-12-15 snapshot on 2026-01-13, and the 2025-03-20 snapshot stays under its dated id [openai-changelog]. OpenAI announced on 2026-10-01 that it removes `tts-1`, `tts-1-hd` and both `gpt-4o-mini-tts` snapshots on 2027-01-06, and names GPT-Realtime-2.1 Mini as the replacement for all four. The page does not say how to move a text-to-speech call to that speech-to-speech model [openai-deprecations]. Its pricing page lists `gpt-4o-mini-tts` at $0.60 per Mtok of text in and $12 of audio out, `tts-1` at $15 per million characters and `tts-1-hd` at $30 [openai-pricing]. Only `gpt-4o-mini-tts` has a file here, because only it takes instructions for delivery. `tts-1` and `tts-1-hd` ignore the `instructions` field and have no file [openai-ref-speech].
 - *Chat Completions audio.* `gpt-audio-1.5` (2026-02-23) and `gpt-audio-mini` take and give audio through Chat Completions, without a realtime session. They have no file here. OpenAI removes `gpt-audio`, `gpt-4o-audio` and `gpt-audio-mini` on 2027-01-20 and names `gpt-audio-1.5` as the replacement [openai-changelog] [openai-deprecations].
 
-Classes in this library: *GPT Realtime* (2.1 and 2), *GPT Realtime Mini* (2.1 and 1), *GPT Live* (1), *GPT Realtime Translate* (1), *GPT Realtime Transcribe* (GPT-Live-Transcribe as 2 and GPT-Realtime-Whisper as 1) and *GPT Transcribe* (GPT-Transcribe as 2 and GPT-4o Transcribe as 1). The grouping and the numbering of the two transcription classes are this library's and not OpenAI's. *GPT-4o mini TTS* is a class of one model with two dated snapshots and no generation number from OpenAI. Artificial Analysis rates the speech models on its own Speech to Speech Index, which averages Big Bench Audio, tau-Voice agent tasks, an arena preference score and task success [aa-speech-to-speech]. Its streaming and file speech-to-text results are on the pages for each transcription model.
+Classes in this library: *GPT Realtime* (2.1 and 2), *GPT Realtime Mini* (2.1 and 1), *GPT Live* (1.2 and 1.1 [as-of 2026-12-20]), *GPT Realtime Translate* (1), *GPT Realtime Transcribe* (GPT-Live-Transcribe as 2 and GPT-Realtime-Whisper as 1) and *GPT Transcribe* (GPT-Transcribe as 2 and GPT-4o Transcribe as 1). The grouping and the numbering of the two transcription classes are this library's and not OpenAI's. *GPT-4o mini TTS* is a class of one model with two dated snapshots and no generation number from OpenAI. Artificial Analysis rates the speech models on its own Speech to Speech Index, which averages Big Bench Audio, tau-Voice agent tasks, an arena preference score and task success [aa-speech-to-speech]. Its streaming and file speech-to-text results are on the pages for each transcription model.
 
 ## API surface
 
@@ -406,6 +414,7 @@ OpenAI's rule is to choose the audio architecture first and then design the agen
 | API | Endpoint | Models | Connections |
 | --- | --- | --- | --- |
 | Realtime | `/v1/realtime` | GPT-Realtime-2.1, 2.1 Mini, 2, 1.5, Mini | WebRTC, WebSocket, SIP |
+| Live | `/v1/live/sessions` | [GPT-Live-1.2](gpt-live-1.2.md) [as-of 2026-12-20] | WebRTC for video (L, [model](https://developers.openai.com/api/docs/models/gpt-live-1.2.md)) |
 | Live | `/v1/live/sessions` | [GPT-Live 1.1](gpt-live-1.1.md) and GPT-Live 1 [as-of 2026-11-24] | WebRTC, WebSocket, SIP |
 | Realtime translation | `/v1/realtime/translations` | GPT-Realtime-Translate | WebRTC, WebSocket |
 | Realtime transcription | `/v1/realtime/transcription_sessions` | GPT-Live-Transcribe, GPT-Realtime-Whisper, GPT-Transcribe (committed turns, WebSocket) | WebRTC, WebSocket |

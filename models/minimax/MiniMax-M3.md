@@ -43,7 +43,7 @@ tokens of context through a sparse-attention design, and is aimed at coding, lon
 tasks. Its weights are open under a community licence that grants non-commercial use and attaches conditions to
 commercial use (an attribution notice, and MiniMax's written authorization above US$20 million in yearly revenue). It
 replaced
-[MiniMax M2.7](MiniMax-M2.7.md), whose thinking could not be switched off; M3's can. Rules that hold across MiniMax
+[MiniMax M2.7](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/minimax/MiniMax-M2.7.md), whose thinking could not be switched off; M3's can. Rules that hold across MiniMax
 models are in the [MiniMax README](README.md); this file says what is specific to M3.
 
 ## At a glance

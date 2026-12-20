@@ -39,7 +39,7 @@ Models in this library whose architecture module or tool parser is named in the 
 | [DeepSeek V4.1-Flash](../models/deepseek/deepseek-flash.md) | module `deepseek_v41`, added on the main branch on 2026-09-29; a 2026-10-01 commit credits DeepSeek for the V4.1 support; whether the 0.32.0 package includes it was not checked |
 | [MiniMax M3](../models/minimax/MiniMax-M3.md) | module `minimax_m3_vl`; a `minimax_m2` tool parser |
 | [Muse Glimmer 30B](../models/meta/muse-glimmer-30b.md) | module `muse_glimmer` |
-| [GLM-5.2](../models/zai/glm-5.2.md) | module `glm_moe_dsa` and a `glm47` tool parser; whether that module is the one GLM-5.2 uses was not checked against the model's configuration |
+| [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | module `glm_moe_dsa` and a `glm47` tool parser; whether that module is the one GLM-5.2 uses was not checked against the model's configuration |
 | [MiMo-V2.6-Flash](../models/other/mimo-v2.6-flash.md) | module `mimo_v2_flash`; the version match was not checked |
 | [Qwen3.8](../models/alibaba/qwen3.8-27b.md) | the repository has `qwen3_5`, `qwen3_next` and `qwen3_vl` modules and a `qwen3_coder` tool parser; no Qwen3.8 module name was found, and whether Qwen3.8 loads through one of these was not verified |
 

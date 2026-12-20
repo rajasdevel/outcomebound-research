@@ -47,10 +47,12 @@ Z.ai (the company behind the GLM models, also known as Zhipu) sells GLM through 
 subscription called the GLM Coding Plan, and as open weights. This page holds what is true of every GLM model
 in this library: how the line developed, what the API accepts, what Z.ai's guides say, what Z.ai publishes
 instead of a system card, and the behaviour that carries from one GLM model to the next. The model files say
-what differs for each model: [GLM-5.3](glm-5.3.md), [GLM-5.2](glm-5.2.md), [GLM-5.3-Flash](glm-5.3-flash.md) and
+what differs for each model: [GLM-5.3](glm-5.3.md), [archived GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md), [GLM-5.3-Flash](glm-5.3-flash.md) and
 [GLM-5.3-FlashX](glm-5.3-flashx.md), plus [GLM-4.7-Flash](glm-4.7-flash.md), the earlier Flash generation.
 
 ## Models and lineage
+
+**Card coverage [as-of 2026-12-20].** [GLM-5.4](glm-5.4.md). The release and API details in each file have their own sources. Earlier comparisons below retain their original dates.
 
 Dates are from Z.ai's release notes unless a row says otherwise. [zai-release-notes]
 
@@ -83,7 +85,7 @@ Other facts about the line:
 - On the Coding Plan, requests for GLM-5.2 and 5.1 are routed to GLM-5.3, and requests for GLM-4.7 to
   GLM-5.3-Flash. FlashX was not on the plan when read. [zai-coding-plan]
 
-Classes in this library: GLM (5.2, 5.3), GLM Flash (4.7, 5.3) and GLM FlashX (5.3).
+Classes in this library: GLM (5.3 and 5.4 [as-of 2026-12-20]), GLM Flash (4.7, 5.3) and GLM FlashX (5.3).
 
 ## API surface
 

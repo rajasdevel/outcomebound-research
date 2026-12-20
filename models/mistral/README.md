@@ -74,6 +74,8 @@ what Mistral says once; each model file says what differs. Mistral's provider pa
 
 ## Models and lineage
 
+**Card coverage [as-of 2026-12-20].** [Mistral 5 Nano](mistral-5-nano.md), [Mistral 5 Flash](mistral-5-flash.md). The release and API details in each file have their own sources. Earlier comparisons below retain their original dates.
+
 | Model | Released | API id (Mistral's docs) | Licence | What it replaced |
 | --- | --- | --- | --- | --- |
 | Mistral Large 3 (v25.12) | 2025-12-02 | `mistral-large-2512` | Apache-2.0 | Large 2.0, whose listed alternative is Large 3; Large 2.1 (retired 2026-05-31) lists Medium 3.5 |
@@ -98,6 +100,7 @@ Sources: [mistral-models-overview], [mistral-changelog], [mistral-deprecations],
   alternative for both. The same table deprecates Voxtral TTS (`voxtral-mini-tts-2603`), Voxtral Mini Transcribe 2
   (`voxtral-mini-2602`) and Voxtral Mini Transcribe Realtime (`voxtral-mini-transcribe-realtime-2602`) on the same dates in favour of their Voxtral 3 versions
   [mistral-deprecations-2026-10-31]. Both deprecated general models keep their files until they retire.
+- **Scope [as-of 2026-12-20].** The [Nano](mistral-5-nano.md) and [Flash](mistral-5-flash.md) classes each start here at generation 5.
 - **Scope [as-of 2026-10-31].** Large 4 is the current generation of the Large class and Large 3 the one before it, so the
   class holds two generations. Small 4 and Medium 3.5 are each the current generation of their class. Other current
   Mistral models have no file: Ministral 3 in 3B, 8B and 14B sizes (v25.12, Apache-2.0, with base, instruct and

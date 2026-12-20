@@ -24,7 +24,7 @@ DeepInfra hosts hundreds of open-weight models (its documentation says more than
 
 ## Models offered
 
-Open-weight models from many makers. The reasoning page lists five reasoning models: DeepSeek-V4-Flash-0731, DeepSeek-V4-Pro-0813, GLM-5.2, Kimi-K3 and Ling-3.0-flash; the tool-calling page highlights DeepSeek-V4-Flash and Kimi-K3. Model files in scope: [DeepSeek Flash](../models/deepseek/deepseek-flash.md), [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md), [Kimi K3](../models/moonshot/kimi-k3.md) and [GLM 5.2](../models/zai/glm-5.2.md); other makers' files may also be available, and the live list is in the catalogue at deepinfra.com/models, which was not read here. Private deployments run on A100, H100, H200, B200 and B300 GPUs with autoscaling. [docs, reason, tools]
+Open-weight models from many makers. The reasoning page lists five reasoning models: DeepSeek-V4-Flash-0731, DeepSeek-V4-Pro-0813, GLM-5.2, Kimi-K3 and Ling-3.0-flash; the tool-calling page highlights DeepSeek-V4-Flash and Kimi-K3. Model files in scope: [DeepSeek Flash](../models/deepseek/deepseek-flash.md), [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md), [Kimi K3](../models/moonshot/kimi-k3.md) and [GLM 5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md); other makers' files may also be available, and the live list is in the catalogue at deepinfra.com/models, which was not read here. Private deployments run on A100, H100, H200, B200 and B300 GPUs with autoscaling. [docs, reason, tools]
 
 ## API surface
 

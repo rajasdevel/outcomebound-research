@@ -2,6 +2,10 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-4-live (read 2026-12-20)
+  - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
+  - https://aistudio.google.com/docs/live-api.md (read 2026-12-20)
   - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-12-20)
   - https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon (read 2026-12-20)
   - https://ai.google.dev/gemini-api/docs/prompting-strategies
@@ -144,18 +148,25 @@ Evidence classes in this folder: L is Google's own documentation or announcement
 
 The library targets two generations of each class: the current one and the one before it. Google numbers Gemini generations 3, 3.1, 3.5, 3.6, 3.7 and 3.8 inside the Gemini 3 family, and 4 for Argon, Carbon, Hydrogen and Neon [as-of 2026-11-24; L: g4-release, g4-lifecycle].
 
-| Class | Current generation | Previous generation | Status on 2026-10-03 |
+The December rows use Google's [release notes](https://aistudio.google.com/docs/changelog.md),
+[Live API guide](https://aistudio.google.com/docs/live-api.md) and
+[deprecation table](https://aistudio.google.com/docs/deprecations.md) (L, read 2026-12-20).
+The order follows release dates when Google restarts the numbering.
+
+| Class | Current at the date shown | Previous at that date | Status on 2026-10-03 unless dated separately |
 | --- | --- | --- | --- |
 | Gemini Flash | [3.8 Flash](gemini-3.8-flash.md), generally available 2026-09-02 | [3.7 Flash](gemini-3.7-flash.md), generally available 2026-08-13 | [as-of 2026-10-31] 3.8 is stable. On the Gemini API, 3.7 Flash is deprecated since 2026-10-08: AI Studio no longer offers it, and requests to `gemini-3.7-flash` are routed to `gemini-3.8-flash`; the endpoint does not shut down. Agent Platform still lists 3.7 Flash as GA, with retirement on 2027-01-28 [L: google-changelog-oct31, google-deprecations-oct31, google-cloud-3-7-oct31] |
 | Gemini Flash-Lite | [3.5 Flash-Lite](gemini-3.5-flash-lite.md), generally available 2026-07-21 | [3.1 Flash-Lite](gemini-3.1-flash-lite.md), generally available 2026-05-07 | Both stable. The deprecations page lists 2027-05-07 as the earliest shutdown for 3.1 Flash-Lite and names 3.5 Flash-Lite as its replacement [L: gemini-deprecations] |
-| Gemini Live (voice) | [3.8 Live](gemini-3.8-live.md), generally available on the Gemini API 2026-09-15; with it [3.8 Live Extended Thinking](gemini-3.8-live-extended-thinking.md), a separate id that adds background reasoning | [3.1 Flash Live Preview](gemini-3.1-flash-live-preview.md), released 2026-03-26 | The Live API guides still carry a preview banner. [as-of 2026-10-09] Google lists 2026-11-17 as the earliest shutdown for 3.1 Flash Live Preview, with 3.8 Live as replacement. No shutdown date is listed for 3.8 Live [L: google-deprecations-october]. Details in the [Live API guide](#live-api-guide) |
+| Gemini Live (voice) | [Live 1](gemini-live-1.md) | [4 Live](gemini-4-live.md) | [as-of 2026-12-20] Google recommends Live 1 for production. Existing BidiGenerateContent clients can keep 4 Live. |
+| Gemini Live Duplex | [Live Duplex 1](gemini-live-duplex-1.md) | none | [as-of 2026-12-20] Full-duplex audio and video on Live Interactions v1beta. |
+| Gemini Helium | [Helium](gemini-helium.md) | none in this class | [as-of 2026-12-20] Succeeds Hydrogen, which has no announced shutdown date. |
 | Gemini Flash TTS (speech synthesis) | [3.8 Flash TTS](gemini-3.8-flash-tts.md), generally available 2026-09-22 | [3.1 Flash TTS Preview](gemini-3.1-flash-tts-preview.md), launched 2026-04-15 | [as-of 2026-10-09] 3.8 is stable. The earliest shutdown for 3.1 Flash TTS Preview is 2026-11-17, with either 3.8 TTS model as replacement [L: google-deprecations-october] |
 | Gemini Flash-Lite TTS (speech synthesis) | [3.8 Flash-Lite TTS](gemini-3.8-flash-lite-tts.md), generally available 2026-09-22 | [2.5 Flash-Lite Preview TTS](gemini-2.5-flash-lite-preview-tts.md), a preview served only by Google Cloud | 3.8 is stable. The 2.5 model is a Cloud preview with no announced end [L: gemini-changelog, gemini-tts-cloud] |
 | Gemini Pro TTS (speech synthesis) | [2.5 Pro TTS](gemini-2.5-pro-tts.md), generally available on Google Cloud since 2025-09-30 | none | [as-of 2026-10-09] The Gemini API preview id has an earliest shutdown of 2026-11-17; either 3.8 TTS model is its replacement. This date is not a shutdown notice for the Cloud GA id [L: google-deprecations-october] |
 | Gemini Pro | [3.1 Pro (preview)](gemini-3.1-pro-preview.md), first public 2026-02-19 | none in scope (3 Pro Preview was shut down 2026-03-09) | Still preview; no generally available Pro exists [L: gemini-models-page, gemini-deprecations] |
-| Gemini Live Translate (voice translation) | [3.5 Live Translate Preview](gemini-3.5-live-translate-preview.md), available by June 2026 on the API | none found in the official inventory | [as-of 2026-10-09] Public preview, with its own selectable id and audio-to-audio output. It fits voice scope; translation configuration replaces agent instructions [L: google-inventory-october, google-35-translate-model, google-35-translate-guide] |
-| Gemini Transcribe (speech recognition) | [3.5 Transcribe](gemini-3.5-transcribe.md), GA 2026-08-26 | none found in the official inventory | [as-of 2026-10-09] Dedicated file transcription fits the format's transcription scope [L: google-inventory-october, google-releases-october] |
-| Gemini Transcribe Live (speech recognition) | [3.5 Transcribe Live](gemini-3.5-transcribe-live.md), GA 2026-08-26 | none found in the official inventory | [as-of 2026-10-09] A distinct selectable streaming model; same generation number does not make it a reasoning level of file Transcribe [L: google-inventory-october, google-releases-october] |
+| Gemini Live Translate (voice translation) | [4 Live Translate](gemini-4-live-translate.md) | [3.5 Live Translate Preview](gemini-3.5-live-translate-preview.md) | [as-of 2026-12-20] Speech translation over WebSocket. |
+| Gemini Transcribe (speech recognition) | [Transcribe 1](gemini-transcribe-1.md) | [3.5 Transcribe](gemini-3.5-transcribe.md) | [as-of 2026-12-20] File transcription with optional speaker labels. |
+| Gemini Transcribe Live (speech recognition) | [Transcribe Live 1](gemini-transcribe-live-1.md) | [3.5 Transcribe Live](gemini-3.5-transcribe-live.md) | [as-of 2026-12-20] Streaming recognition. |
 | Gemini Argon | [4 Argon](gemini-4-argon.md), announced 2026-09-30, generally available 2026-10-13 | none | [as-of 2026-10-31] Originally stable as `gemini-4-argon` on the Gemini API (paid tier only) and GA on Agent Platform. Introductory price $2 input and $10 output per million tokens through 2026-11-30, then $4 and $20. Agent Platform also offers `gemini-4-argon-cyber-permissive`, a defensive-cyber version, behind the Fairwind allowlist [L: google-changelog-oct31, google-argon-spec-oct31, google-latest-model-oct31, google-cloud-release-notes-oct31]. [as-of 2026-12-20] The Gemini API routes existing projects to Carbon from December 15 and does not accept the ID from new projects. The Agent Platform still lists Argon as GA [refresh-dec20-1, refresh-dec20-2]. |
 | Gemini Carbon | [4 Carbon](gemini-4-carbon.md), announced 2026-10-28, API GA 2026-11-10 | none | [as-of 2026-11-24] Stable as `gemini-4-carbon` on the paid API tier. Google recommends it for its most difficult reasoning and debugging tasks [L: g4-release, g4-choice] |
 | Gemini Hydrogen | [4 Hydrogen](gemini-4-hydrogen.md), API GA 2026-11-12 | none | [as-of 2026-11-24] Stable as `gemini-4-hydrogen` on the free and paid API tiers. Google recommends it for everyday coding and as an upgrade from 3.8 Flash [L: g4-release, g4-choice] |
@@ -168,7 +179,7 @@ Gemini 3.5 Pro was announced in May 2026 with a rollout promised for the followi
 
 ### Recent coverage decisions [as-of 2026-10-09]
 
-The current and previous language and voice generations remain the scope. The three dedicated 3.5 speech endpoints above are covered. No previous dedicated Gemini Translate or Transcribe generation was found in Google's official inventory; older general Gemini models with audio understanding and Cloud Chirp are different classes [L: google-inventory-october].
+The current and previous language and voice generations remain the scope. The three dedicated 3.5 speech endpoints above are covered. At the October review, no generation before 3.5 was found for dedicated Gemini Translate or Transcribe in Google's official inventory; older general Gemini models with audio understanding and Cloud Chirp are different classes [L: google-inventory-october].
 
 | Selectable model or family | Disposition and checked fact |
 | --- | --- |
@@ -438,7 +449,14 @@ A May 2026 preprint measured models acting as monitors over coding-agent transcr
 
 ## Live API guide
 
-The Live API is the interface of the Gemini API for voice and video conversations. This section covers the conversational Gemini Live models; dedicated translation and transcription have separate model files. Each model file says what differs: [3.8 Live](gemini-3.8-live.md), [3.8 Live Extended Thinking](gemini-3.8-live-extended-thinking.md) and [3.1 Flash Live Preview](gemini-3.1-flash-live-preview.md). The facts come from the Live pages of the Gemini API and of Gemini Enterprise Agent Platform, read on 2026-10-03. Where a fact is true on one surface only, the text says so. Where Google's pages disagree, the last subsection lists the points.
+**Current routes [as-of 2026-12-20].** Google recommends [Live 1](gemini-live-1.md) for
+turn-based agents and [Duplex 1](gemini-live-duplex-1.md) for simultaneous listening and
+speaking. [4 Live](gemini-4-live.md) remains available for existing integrations.
+L, [Live API guide](https://aistudio.google.com/docs/live-api.md), read 2026-12-20.
+
+### Earlier Live interfaces [as-of 2026-10-03]
+
+The Live API is the interface of the Gemini API for voice and video conversations. This section covers the conversational Gemini Live models; dedicated translation and transcription have separate model files. Each model file says what differs: [3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md), [3.8 Live Extended Thinking](gemini-3.8-live-extended-thinking.md) and [3.1 Flash Live Preview](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.1-flash-live-preview.md). The facts come from the Live pages of the Gemini API and of Gemini Enterprise Agent Platform, read on 2026-10-03. Where a fact is true on one surface only, the text says so. Where Google's pages disagree, the last subsection lists the points.
 
 ### Models and ids
 
@@ -507,7 +525,7 @@ Google's best-practices page gives the advice below for all Live models [L: gemi
 - The model detects the language of the user. To fix the language, the system instruction says "RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}." Gemini Enterprise Agent Platform also advises language_code in speech_config.
 - Google's worked example is a career-coach persona with five numbered rules, a rule to keep replies short and to add something new in each reply, and guardrails against encouraging self-criticism.
 
-For 3.8 Live on Gemini Enterprise Agent Platform, Google adds rules for tool results (never an empty result; return status, retryable and a message), a retry limit in the system instruction, exact call ids, and no legacy settings. The details are in the [3.8 Live file](gemini-3.8-live.md#setting-up-the-prompt) [L: gemini-cloud-live-guide].
+For 3.8 Live on Gemini Enterprise Agent Platform, Google adds rules for tool results (never an empty result; return status, retryable and a message), a retry limit in the system instruction, exact call ids, and no legacy settings. The details are in the [3.8 Live file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md#setting-up-the-prompt) [L: gemini-cloud-live-guide].
 
 ### Known limits and failure modes
 
@@ -524,7 +542,7 @@ Practitioner reports (A) are in the model files: an interrupted BLOCKING call th
 
 ### Pricing and billing
 
-The Live API bills by tokens. One table covers 3.8 Live, 3.8 Live Extended Thinking and 3.1 Flash Live Preview: input $0.75 for text, $3.00 for audio and $1.00 for image or video per million tokens, and output $4.50 for text and $12.00 for audio, with thinking tokens included in the output price [L: gemini-pricing]. Each turn bills the whole session context again, so cost per turn grows as the session grows. Audio transcription adds text output tokens. With proactive audio (always on in 3.8), input tokens are billed for the whole listening time, and output tokens only when the model answers. 3.1 Flash Live does not support proactive audio, and Google says the API bills audio only while the client streams input [L: gemini-live-best-practices].
+The older Live routes below bill by tokens. One table covers 3.8 Live, 3.8 Live Extended Thinking and 3.1 Flash Live Preview: input $0.75 for text, $3.00 for audio and $1.00 for image or video per million tokens, and output $4.50 for text and $12.00 for audio, with thinking tokens included in the output price [L: gemini-pricing]. Each turn bills the whole session context again, so cost per turn grows as the session grows. Audio transcription adds text output tokens. With proactive audio (always on in 3.8), input tokens are billed for the whole listening time, and output tokens only when the model answers. 3.1 Flash Live does not support proactive audio, and Google says the API bills audio only while the client streams input [L: gemini-live-best-practices].
 
 ### Where Google's pages disagree
 

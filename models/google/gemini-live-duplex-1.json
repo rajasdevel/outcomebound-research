@@ -1,0 +1,118 @@
+{
+  "id": "gemini-live-duplex-1",
+  "name": "Gemini Live Duplex 1",
+  "maker": "Google",
+  "family": "Gemini Live Duplex",
+  "class": "Gemini Live Duplex",
+  "generation": "1",
+  "released": "2026-12-16",
+  "status": "preview",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Live Interactions v1beta over WebRTC or WebSocket"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "audio",
+      "video"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ]
+  },
+  "voice": {
+    "duplex": "full",
+    "input_audio": "16 kHz PCM or WebRTC Opus",
+    "output_audio": "24 kHz PCM or WebRTC Opus",
+    "voices": "Preset voices",
+    "languages": [
+      "Optimized for English"
+    ],
+    "turn_detection": "Continuous audio",
+    "interruption": "Voice barge-in",
+    "latency": null,
+    "session_limit": "Active state up to 24 hours. Idle or detached sessions expire after 60 seconds."
+  },
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "medium"
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "USD per minute billed by second. Audio $0.09 or $0.105 with video. Background thinking adds $1.50 input, $7.50 output and $0.075 implicit cache read per million tokens. Standby pricing is announced only."
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://aistudio.google.com/docs/live-api/duplex.md"
+  ],
+  "system_card": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-live-duplex-1",
+  "sources": [
+    {
+      "id": "gemini-live-duplex-1",
+      "url": "https://aistudio.google.com/docs/models/gemini-live-duplex-1",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gc",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gl",
+      "url": "https://aistudio.google.com/docs/live-api.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gs",
+      "url": "https://aistudio.google.com/docs/live-api/session-management.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gdu",
+      "url": "https://aistudio.google.com/docs/live-api/duplex.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ds",
+      "url": "https://deepmind.google/models/model-cards/gemini-live-duplex-1/",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "context_window: automatic compaction without a verified token ceiling",
+    "max_output: no fixed speech token cap verified",
+    "pricing_usd_per_mtok: session billing, no equivalent token rate for the call",
+    "voice.latency: not established in the cited session or model documentation",
+    "SWE-Bench Pro: no comparable result verified for this voice task",
+    "Terminal-Bench: no comparable result verified for this voice task",
+    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
+    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
+    "METR: no comparable result verified for this voice task",
+    "benchmarks: no verified result for this variant in the comparison set"
+  ]
+}

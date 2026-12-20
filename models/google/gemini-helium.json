@@ -1,0 +1,118 @@
+{
+  "id": "gemini-helium",
+  "name": "Gemini Helium",
+  "maker": "Google",
+  "family": "Gemini Helium",
+  "class": "Gemini Helium",
+  "generation": null,
+  "released": "2026-12-18",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Gemini API",
+    "Google AI Studio"
+  ],
+  "context_window": 1048576,
+  "max_output": 1048576,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video",
+      "audio",
+      "document"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "high"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 1.5,
+    "output": 7.5,
+    "cached_input": 0.075,
+    "notes": "Standard tier. Output includes thinking. Only implicit caching is priced. The shared window includes input. Synchronous output stops at 65,536 tokens. A larger output budget requires background execution."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 55,
+      "setting": "xhigh effort, rounded leaderboard score",
+      "harness": "Artificial Analysis model leaderboard",
+      "measured_by": "independent",
+      "source": "ahe",
+      "read": "2026-12-20"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 61.6,
+      "setting": "Percent, xhigh effort",
+      "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
+      "measured_by": "independent",
+      "source": "ahe",
+      "read": "2026-12-20"
+    }
+  ],
+  "prompting_guides": [
+    "https://aistudio.google.com/docs/whats-new-gemini-helium.md"
+  ],
+  "system_card": "https://deepmind.google/models/model-cards/gemini-helium/",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-helium",
+  "sources": [
+    {
+      "id": "gemini-helium",
+      "url": "https://aistudio.google.com/docs/models/gemini-helium",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gc",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "he",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-helium.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hs",
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ahe",
+      "url": "https://artificialanalysis.ai/models/gemini-helium",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "generation: Google gives a name without a generation number",
+    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
+    "Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation",
+    "METR: no matching result verified for this exact ID and evaluation",
+    "Terminal-Bench 4.0: the cited 4.1 result uses another version"
+  ]
+}

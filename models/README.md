@@ -42,32 +42,12 @@ A judgement that is built on these files for one use is an application. It lives
 The target for each language or voice model class is the current generation and the one before it.
 A provider page can cover a release before it has a standalone card.
 
-**Coverage gaps [as-of 2026-12-20].** These models have provider notes but no card. The list is
-partial. The linked model guides identify the models (L, read 2026-12-20).
-
-- [GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4) — see [Z.ai](../providers/zai.md).
-- [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live) and
-  [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate) —
-  see the [Gemini API](../providers/google-gemini-api.md).
-
-The [December 20 inventory](../_evidence/2026-12-20-sources.json) also names these models
-without cards. The links identify the vendor sources (L, read 2026-12-20). Access, independent
-results and tier placements remain UNVERIFIED.
-
-- OpenAI — [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra.md)
-  and [GPT-Live-1.2](https://developers.openai.com/api/docs/models/gpt-live-1.2.md).
-- [Google](https://aistudio.google.com/docs/changelog.md) — Gemini Helium, Gemini Live 1,
-  Gemini Live Duplex 1, Gemini Transcribe 1 and Gemini Transcribe Live 1.
-- [Mistral](https://docs.mistral.ai/resources/release-notes) — Mistral 5 Nano and Mistral 5 Flash
-  in public preview.
-- [MiniMax](https://platform.minimax.io/docs/guides/models-intro) — MiniMax-M4 and MiniMax-M4-Highspeed.
-
 **What counts as a model.**
 
 - A model class is a maker's line of models, for example Claude Opus or Gemini Flash. The `class` and
   `generation` of each card name them.
 - Size variants of an open-weight family are separate models. Each has its own card and file.
-- A voice model is one of two kinds, from any maker, hosted or open-weight:
+- Conversational and voice actor models fall into two groups, from any maker, hosted or open-weight:
   - A full-duplex or realtime speech-to-speech model, for example the realtime models of OpenAI,
     the Live models of Google, Amazon Nova Sonic, the Qwen realtime models and the open full-duplex
     models. Its card has a `voice` object, and its file has a section on turn-taking, interruption
@@ -125,7 +105,6 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | ElevenLabs | `turn_v2`, `turn_v3` (agent turn-taking settings) | Only the setting names are published; no description, no price |
 | ElevenLabs | Multilingual v1, Monolingual v1, Scribe v1 | Removal date passed or set; removal not confirmed with a key |
 | Fish Audio | S1, S1 mini (OpenAudio S1 mini), Drama 3 (`drama-3`, formerly `drama-3-preview`) | S1 and S1 mini take parenthesis cues and are older than the two generations of their class (S2.1 Pro and S2 Pro have files in `fishaudio/`); Drama 3 (`drama-3`) has no file yet: its weights are on Hugging Face, and the OpenAPI schema now lists `drama-3` in place of `drama-3-preview` [as-of 2026-10-31] ([fishaudio/README.md](fishaudio/README.md)) |
-| Google | Gemini 3.5 Live Translate (preview) | Speech-to-speech translation; a candidate if translation models count as voice models |
 | Google | Gemini 2.5 Flash native audio preview | Older generation of the Live class |
 | Google | Gemini 2.5 Flash TTS (`gemini-2.5-flash-tts`, `gemini-2.5-flash-preview-tts`) | A third generation of the Flash TTS class (3.8, 3.1, then 2.5) |
 | Google | Chirp 3: HD voices (Cloud Text-to-Speech) | Pace, pause and pronunciation controls; no emotion or style direction |
@@ -286,13 +265,19 @@ and run `make render`.
 | Fish Audio S2 Pro | Fish Audio | Fish Audio S Pro | 2 | ga | 2026-03-09 | voice, no duplex | [fishaudio/s2-pro.md](fishaudio/s2-pro.md) |
 | Gemini 2.5 Flash-Lite Preview TTS | Google | Gemini Flash-Lite TTS | 2.5 | preview | unknown | voice, no duplex | [google/gemini-2.5-flash-lite-preview-tts.md](google/gemini-2.5-flash-lite-preview-tts.md) |
 | Gemini 3.5 Live Translate Preview | Google | Gemini Live Translate | 3.5 | preview | unknown | voice | [google/gemini-3.5-live-translate-preview.md](google/gemini-3.5-live-translate-preview.md) |
+| Gemini Helium | Google | Gemini Helium | unknown | ga | 2026-12-18 | - | [google/gemini-helium.md](google/gemini-helium.md) |
+| Gemini Live 1 | Google | Gemini Live | 1 | ga | 2026-12-16 | half-duplex voice | [google/gemini-live-1.md](google/gemini-live-1.md) |
+| Gemini Live Duplex 1 | Google | Gemini Live Duplex | 1 | preview | 2026-12-16 | full-duplex voice | [google/gemini-live-duplex-1.md](google/gemini-live-duplex-1.md) |
+| Gemini Transcribe 1 | Google | Gemini Transcribe | 1 | ga | 2026-12-10 | voice, no duplex | [google/gemini-transcribe-1.md](google/gemini-transcribe-1.md) |
+| Gemini Transcribe Live 1 | Google | Gemini Transcribe Live | 1 | ga | 2026-12-10 | voice, no duplex | [google/gemini-transcribe-live-1.md](google/gemini-transcribe-live-1.md) |
+| Gemini 4 Live | Google | Gemini Live | 4 | ga | 2026-12-02 | half-duplex voice | [google/gemini-4-live.md](google/gemini-4-live.md) |
+| Gemini 4 Live Translate | Google | Gemini Live Translate | 4 | ga | 2026-12-02 | voice | [google/gemini-4-live-translate.md](google/gemini-4-live-translate.md) |
 | Gemini 4 Neon | Google | Gemini Neon | 4 | ga | 2026-11-18 | - | [google/gemini-4-neon.md](google/gemini-4-neon.md) |
 | Gemini 4 Hydrogen | Google | Gemini Hydrogen | 4 | ga | 2026-11-12 | - | [google/gemini-4-hydrogen.md](google/gemini-4-hydrogen.md) |
 | Gemini 4 Carbon | Google | Gemini Carbon | 4 | ga | 2026-11-10 | - | [google/gemini-4-carbon.md](google/gemini-4-carbon.md) |
 | Gemini 4 Argon | Google | Gemini Argon | 4 | ga (retires 2027-10-13) | 2026-10-13 | - | [google/gemini-4-argon.md](google/gemini-4-argon.md) |
 | Gemini 3.8 Flash-Lite TTS | Google | Gemini Flash-Lite TTS | 3.8 | ga | 2026-09-22 | voice, no duplex | [google/gemini-3.8-flash-lite-tts.md](google/gemini-3.8-flash-lite-tts.md) |
 | Gemini 3.8 Flash TTS | Google | Gemini Flash TTS | 3.8 | ga | 2026-09-22 | voice, no duplex | [google/gemini-3.8-flash-tts.md](google/gemini-3.8-flash-tts.md) |
-| Gemini 3.8 Live | Google | Gemini Live | 3.8 | ga | 2026-09-15 | full-duplex voice | [google/gemini-3.8-live.md](google/gemini-3.8-live.md) |
 | Gemini 3.8 Live Extended Thinking | Google | Gemini Live Extended Thinking | 3.8 | ga | 2026-09-15 | full-duplex voice | [google/gemini-3.8-live-extended-thinking.md](google/gemini-3.8-live-extended-thinking.md) |
 | Gemini 3.8 Flash | Google | Gemini Flash | 3.8 | ga | 2026-09-02 | - | [google/gemini-3.8-flash.md](google/gemini-3.8-flash.md) |
 | Gemini 3.5 Transcribe | Google | Gemini Transcribe | 3.5 | ga | 2026-08-26 | voice, no duplex | [google/gemini-3.5-transcribe.md](google/gemini-3.5-transcribe.md) |
@@ -305,7 +290,6 @@ and run `make render`.
 | Gemma 4 31B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-31b-it.md](google/gemma-4-31b-it.md) |
 | Gemma 4 E2B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-e2b-it.md](google/gemma-4-e2b-it.md) |
 | Gemma 4 E4B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-e4b-it.md](google/gemma-4-e4b-it.md) |
-| Gemini 3.1 Flash Live Preview | Google | Gemini Live | 3.1 | retiring (retires 2026-11-17) | 2026-03-26 | full-duplex voice | [google/gemini-3.1-flash-live-preview.md](google/gemini-3.1-flash-live-preview.md) |
 | Gemini 3.1 Flash-Lite | Google | Gemini Flash-Lite | 3.1 | ga (retires 2027-05-07) | 2026-03-03 | - | [google/gemini-3.1-flash-lite.md](google/gemini-3.1-flash-lite.md) |
 | Gemini 3.1 Pro (Preview) | Google | Gemini Pro | 3.1 | preview | 2026-02-19 | - | [google/gemini-3.1-pro-preview.md](google/gemini-3.1-pro-preview.md) |
 | Gemma 3 270M (instruction-tuned) | Google | Gemma | 3 | ga | 2025-08-14 | - | [google/gemma-3-270m-it.md](google/gemma-3-270m-it.md) |
@@ -336,11 +320,14 @@ and run `make render`.
 | Muse Spark 1.2 | Meta | Muse Spark | 1.2 | ga | 2026-08-05 | - | [meta/muse-spark-1.2.md](meta/muse-spark-1.2.md) |
 | Dragon HD | Microsoft | Dragon HD | unknown | ga | unknown | voice, no duplex | [microsoft/dragon-hd.md](microsoft/dragon-hd.md) |
 | Dragon HD Omni | Microsoft | Dragon HD Omni | unknown | preview | unknown | voice, no duplex | [microsoft/dragon-hd-omni.md](microsoft/dragon-hd-omni.md) |
+| MiniMax M4 Highspeed | MiniMax | MiniMax M | 4 | ga | unknown | - | [minimax/MiniMax-M4-Highspeed.md](minimax/MiniMax-M4-Highspeed.md) |
+| MiniMax M4 | MiniMax | MiniMax M | 4 | ga | 2026-12-03 | - | [minimax/MiniMax-M4.md](minimax/MiniMax-M4.md) |
 | MiniMax M3.1 Flash | MiniMax | MiniMax M Flash | 3.1 | ga | 2026-10-19 | - | [minimax/MiniMax-M3.1-Flash.md](minimax/MiniMax-M3.1-Flash.md) |
 | MiniMax M3 | MiniMax | MiniMax M | 3 | ga | 2026-06-01 | - | [minimax/MiniMax-M3.md](minimax/MiniMax-M3.md) |
-| MiniMax M2.7 | MiniMax | MiniMax M | 2.7 | retiring (retires 2026-11-18) | 2026-03-18 | - | [minimax/MiniMax-M2.7.md](minimax/MiniMax-M2.7.md) |
 | MiniMax Speech 2.8 HD | MiniMax | MiniMax Speech HD | 2.8 | ga | 2026-01-23 | voice, no duplex | [minimax/speech-2.8-hd.md](minimax/speech-2.8-hd.md) |
 | MiniMax Speech 2.8 Turbo | MiniMax | MiniMax Speech Turbo | 2.8 | ga | 2026-01-23 | voice, no duplex | [minimax/speech-2.8-turbo.md](minimax/speech-2.8-turbo.md) |
+| Mistral 5 Flash | Mistral | Mistral Flash | 5 | preview | 2026-12-17 | - | [mistral/mistral-5-flash.md](mistral/mistral-5-flash.md) |
+| Mistral 5 Nano | Mistral | Mistral Nano | 5 | preview | 2026-12-17 | - | [mistral/mistral-5-nano.md](mistral/mistral-5-nano.md) |
 | Voxtral TTS 3 | Mistral | Voxtral TTS | 3 | preview | 2026-10-20 | voice, no duplex | [mistral/voxtral-mini-tts-3-0.md](mistral/voxtral-mini-tts-3-0.md) |
 | Mistral Large 4 | Mistral | Mistral Large | 4 | preview | 2026-10-06 | - | [mistral/mistral-large-4.md](mistral/mistral-large-4.md) |
 | Mistral Medium 3.5 | Mistral | Mistral Medium | 3.5 | deprecated (retires 2027-04-30) | 2026-04-28 | - | [mistral/mistral-medium-3-5.md](mistral/mistral-medium-3-5.md) |
@@ -356,14 +343,14 @@ and run `make render`.
 | NVIDIA Nemotron 3 Ultra | NVIDIA | Nemotron Ultra | 3 | ga | 2026-06-04 | - | [other/nemotron-3-ultra.md](other/nemotron-3-ultra.md) |
 | PersonaPlex-7B-v1 | NVIDIA | PersonaPlex | 1 | ga | 2026-01-15 | full-duplex voice | [other/personaplex-7b-v1.md](other/personaplex-7b-v1.md) |
 | Chat Latest | OpenAI | ChatGPT Instant alias | unknown | ga | unknown | - | [openai/chat-latest.md](openai/chat-latest.md) |
+| GPT-Live-1.2 | OpenAI | GPT Live | 1.2 | ga | 2026-12-18 | full-duplex voice | [openai/gpt-live-1.2.md](openai/gpt-live-1.2.md) |
+| GPT-6.3 Astra | OpenAI | GPT Astra | 6.3 | ga | 2026-12-11 | - | [openai/gpt-6.3-astra.md](openai/gpt-6.3-astra.md) |
 | GPT-Live 1.1 | OpenAI | GPT Live | 1.1 | ga | 2026-11-19 | full-duplex voice | [openai/gpt-live-1.1.md](openai/gpt-live-1.1.md) |
 | GPT-6.2 Astra | OpenAI | GPT Astra | 6.2 | ga | 2026-11-17 | - | [openai/gpt-6.2-astra.md](openai/gpt-6.2-astra.md) |
 | GPT-6.2 Sol | OpenAI | GPT Sol | 6.2 | ga | 2026-11-17 | - | [openai/gpt-6.2-sol.md](openai/gpt-6.2-sol.md) |
 | GPT-6.1 Terra | OpenAI | GPT Terra | 6.1 | ga | 2026-10-26 | - | [openai/gpt-6.1-terra.md](openai/gpt-6.1-terra.md) |
 | GPT-6.1 Sol | OpenAI | GPT Sol | 6.1 | ga | 2026-09-29 | - | [openai/gpt-6.1-sol.md](openai/gpt-6.1-sol.md) |
 | GPT-6 Luna | OpenAI | GPT Luna | 6 | ga | 2026-09-22 | - | [openai/gpt-6-luna.md](openai/gpt-6-luna.md) |
-| GPT-Live 1 | OpenAI | GPT Live | 1 | ga | 2026-09-10 | full-duplex voice | [openai/gpt-live-1.md](openai/gpt-live-1.md) |
-| GPT-6 Astra | OpenAI | GPT Astra | 6 | ga | 2026-09-03 | - | [openai/gpt-6-astra.md](openai/gpt-6-astra.md) |
 | GPT-Live-Transcribe | OpenAI | GPT Realtime Transcribe | 2 | ga | 2026-07-28 | voice, no duplex | [openai/gpt-live-transcribe.md](openai/gpt-live-transcribe.md) |
 | GPT-Transcribe | OpenAI | GPT Transcribe | 2 | ga | 2026-07-28 | voice, no duplex | [openai/gpt-transcribe.md](openai/gpt-transcribe.md) |
 | GPT-5.6 Luna | OpenAI | GPT Luna | 5.6 | ga | 2026-07-09 | - | [openai/gpt-5.6-luna.md](openai/gpt-5.6-luna.md) |
@@ -408,9 +395,9 @@ and run `make render`.
 | Jev 1.13 | TypeSafe AI | Jev | 1.13 | preview | 2026-09-15 | - | [typesafe/jev-1.13.0.md](typesafe/jev-1.13.0.md) |
 | MiMo-V2.6-Flash | Xiaomi | MiMo Flash | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-flash.md](other/mimo-v2.6-flash.md) |
 | MiMo-V2.6-Pro | Xiaomi | MiMo Pro | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-pro.md](other/mimo-v2.6-pro.md) |
+| GLM-5.4 | Zhipu (GLM) | GLM | 5.4 | ga | unknown | - | [zai/glm-5.4.md](zai/glm-5.4.md) |
 | GLM-5.3-FlashX | Zhipu (GLM) | GLM FlashX | 5.3 | ga | 2026-09-18 | - | [zai/glm-5.3-flashx.md](zai/glm-5.3-flashx.md) |
 | GLM-5.3-Flash | Zhipu (GLM) | GLM Flash | 5.3 | ga | 2026-08-26 | - | [zai/glm-5.3-flash.md](zai/glm-5.3-flash.md) |
 | GLM-5.3 | Zhipu (GLM) | GLM | 5.3 | ga | 2026-08-18 | - | [zai/glm-5.3.md](zai/glm-5.3.md) |
-| GLM-5.2 | Zhipu (GLM) | GLM | 5.2 | ga | 2026-06-16 | - | [zai/glm-5.2.md](zai/glm-5.2.md) |
 | GLM-4.7-Flash | Zhipu (GLM) | GLM Flash | 4.7 | ga | 2026-01-19 | - | [zai/glm-4.7-flash.md](zai/glm-4.7-flash.md) |
 <!-- models:end -->

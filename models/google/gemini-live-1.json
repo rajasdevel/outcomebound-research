@@ -1,0 +1,120 @@
+{
+  "id": "gemini-live-1",
+  "name": "Gemini Live 1",
+  "maker": "Google",
+  "family": "Gemini Live",
+  "class": "Gemini Live",
+  "generation": "1",
+  "released": "2026-12-16",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Gemini Live API (BidiGenerateContent)",
+    "Live Interactions"
+  ],
+  "context_window": 131072,
+  "max_output": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text",
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "half",
+    "input_audio": "BidiGenerateContent PCM16 at 16 kHz",
+    "output_audio": "BidiGenerateContent PCM16 at 24 kHz",
+    "voices": "More than 2,000 presets",
+    "languages": [
+      "More than 70 languages"
+    ],
+    "turn_detection": "Turn-based voice activity detection",
+    "interruption": "Barge-in supported",
+    "latency": null,
+    "session_limit": "Without compression on BidiGenerateContent, 15 min audio or 2 min with video [gs]"
+  },
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "minimal"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.75,
+    "output": 4.5,
+    "cached_input": 0.0375,
+    "notes": "Text rates. Audio costs $3 input and $12 output per million. Image and video input cost $1. Implicit cache reads cost $0.15 for audio and $0.05 for image or video."
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://aistudio.google.com/docs/live-api.md",
+    "https://aistudio.google.com/docs/live-api/thinking.md"
+  ],
+  "system_card": "https://deepmind.google/models/model-cards/gemini-live-1/",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-live-1",
+  "sources": [
+    {
+      "id": "gemini-live-1",
+      "url": "https://aistudio.google.com/docs/models/gemini-live-1",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gl",
+      "url": "https://aistudio.google.com/docs/live-api.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gc",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gs",
+      "url": "https://aistudio.google.com/docs/live-api/session-management.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gos",
+      "url": "https://aistudio.google.com/docs/live-api/thinking.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ls",
+      "url": "https://deepmind.google/models/model-cards/gemini-live-1/",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "voice.latency: not established in the cited session or model documentation",
+    "SWE-Bench Pro: no comparable result verified for this voice task",
+    "Terminal-Bench: no comparable result verified for this voice task",
+    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
+    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
+    "METR: no comparable result verified for this voice task",
+    "benchmarks: no verified result for this variant in the comparison set"
+  ]
+}

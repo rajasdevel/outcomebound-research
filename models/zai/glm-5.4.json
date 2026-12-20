@@ -1,0 +1,127 @@
+{
+  "id": "glm-5.4",
+  "name": "GLM-5.4",
+  "maker": "Zhipu (GLM)",
+  "family": "GLM-5.4",
+  "class": "GLM",
+  "generation": "5.4",
+  "released": null,
+  "status": "ga",
+  "retires": null,
+  "weights": null,
+  "access": [
+    "Z.ai API",
+    "GLM Coding Plan",
+    "Amazon Bedrock for eligible customers"
+  ],
+  "context_window": 1000000,
+  "max_output": 128000,
+  "modalities": {
+    "input": [
+      "video",
+      "image",
+      "text",
+      "file"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "high",
+      "max"
+    ],
+    "default": "max"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 1.4,
+    "output": 4.4,
+    "cached_input": 0.26,
+    "notes": "Z.ai list prices. Cached storage is temporarily free. Bedrock billing is separate."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 37,
+      "setting": "max effort, rounded leaderboard score",
+      "harness": "Artificial Analysis model leaderboard",
+      "measured_by": "independent",
+      "source": "az",
+      "read": "2026-12-20"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 46.5,
+      "setting": "Percent, max effort",
+      "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
+      "measured_by": "independent",
+      "source": "az",
+      "read": "2026-12-20"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.z.ai/guides/overview/migrate-to-glm-new.md",
+    "https://docs.z.ai/guides/llm/glm-5.4"
+  ],
+  "system_card": null,
+  "model_page": "https://docs.z.ai/guides/llm/glm-5.4",
+  "sources": [
+    {
+      "id": "z",
+      "url": "https://docs.z.ai/guides/llm/glm-5.4",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zm",
+      "url": "https://docs.z.ai/guides/overview/migrate-to-glm-new.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zp",
+      "url": "https://docs.z.ai/guides/overview/pricing",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zb",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "az",
+      "url": "https://artificialanalysis.ai/models/glm-5-4",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "released: the verified Bedrock date does not establish first availability",
+    "weights: no released 5.4 checkpoint and final licence verified",
+    "system_card: no separate assessment for this exact model verified in the sources below",
+    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
+    "Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation",
+    "METR: no matching result verified for this exact ID and evaluation",
+    "max_output: decimal conversion of the published K limit. Exact token count unverified.",
+    "Terminal-Bench 4.0: the cited 4.1 result uses another version"
+  ]
+}
