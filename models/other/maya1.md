@@ -1,18 +1,20 @@
 ---
-last_checked: 2026-10-04
+last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://huggingface.co/api/models/maya-research/veena
+  - https://huggingface.co/api/models/maya-research/maya2-native
+  - https://huggingface.co/maya-research/maya1/raw/main/generation_config.json
   - https://huggingface.co/maya-research/maya1
   - https://huggingface.co/api/models/maya-research/maya1
   - https://huggingface.co/maya-research/maya1/raw/main/emotions.txt
   - https://www.mayaresearch.ai
-  - https://huggingface.co/maya-research/maya2-native (read 2026-10-31)
   - https://artificialanalysis.ai/text-to-speech/models/maya-1
 ---
 
 # Maya1
 
-Maya1 is an open-weight speech synthesis model of the speech start-up Maya Research, class Maya, generation 1. It has about 3B parameters, speaks English, makes a voice from a written description and adds 17 inline emotion and sound tags. It is a voice actor model. Maya Research released it on 2025-10-18 under Apache-2.0 and updated the weights page in July 2026. The company's newer Maya 2 models are hosted only; its site lists them as hosted and lists Maya1 and Veena as the open models. Maker-specific facts are in this file.
+Maya1 is a voice synthesis model from Maya Research. It uses a written description and inline tags. The Apache-2.0 weights repository was created on 2025-10-18 and last modified on 2026-10-13 [hf-maya1-api]. The examples use English. Language coverage is UNVERIFIED [hf-maya1].
 
 ## At a glance
 
@@ -27,28 +29,28 @@ Maya1 is an open-weight speech synthesis model of the speech start-up Maya Resea
 | Released | 2025-10-18 |
 | Status | ga |
 | Weights | open (Apache-2.0) |
-| Access | Hugging Face weights maya-research/maya1 (about 3.30B parameters in the file listing); vLLM streaming script in the repository; Maya Research Studio playground |
+| Access | Hugging Face weights maya-research/maya1 (about 3.30B parameters in the file listing); vLLM streaming script in the repository |
 | Context window | unknown |
 | Max output | unknown |
 | Modalities | input text; output audio |
 | Voice duplex | none |
 | Voice input audio | Text with inline emotion tags, preceded by a voice description inside a description wrapper in the prompt [hf-maya1] |
-| Voice output audio | 24 kHz audio decoded from SNAC codes at about 0.98 kbps; streaming with vLLM [hf-maya1] |
+| Voice output audio | 24 kHz mono 16-bit PCM decoded from SNAC codes. The example streams with vLLM [hf-maya1]. |
 | Voices | voice design from a description; no preset voices and no cloning documented [hf-maya1] |
-| Voice languages | English [hf-maya1] |
+| Voice languages | Examples in English. Language coverage is UNVERIFIED [hf-maya1]. |
 | Turn detection | none: a synthesis model |
 | Interruption | Not a conversation model: the client stops playback |
 | Voice latency | Maya Research states sub-100 ms latency for real-time use with vLLM; the page gives no test set or hardware for it [hf-maya1] |
-| Session limit | unknown |
+| Session limit | No fixed text limit verified. The streaming example sets model length to 8,192 tokens. The generation example allows 2,048 new tokens [hf-maya1]. |
 | Reasoning control | none |
 | Price | unknown per Mtok; Open weights, free under Apache-2.0. A single GPU with 16 GB or more is advised: A100, H100 or RTX 4090 [hf-maya1] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1046.47 (blind pairwise listener votes; open weights; the model page headline gives 1046.47 and the leaderboard data in the same page gives 1048.58, Artificial Analysis Speech Arena, independent) [aa-maya1](https://artificialanalysis.ai/text-to-speech/models/maya-1) |
+| Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1047.38 (Artificial Analysis provider voice data for maya-1. Headline Elo 1047, qualityElo 1047.38., Artificial Analysis Speech Arena, independent) [aa-maya1](https://artificialanalysis.ai/text-to-speech/models/maya-1) |
 | Prompting guides | [huggingface.co/maya-research/maya1](https://huggingface.co/maya-research/maya1) |
 | System card | unknown |
 | Model page | [huggingface.co/maya-research/maya1](https://huggingface.co/maya-research/maya1) |
-| Card checked | 2026-10-04 |
-| Not found | released: the Hugging Face repository was created 2025-10-18; the files were last changed 2026-07-11 [hf-maya1-api]; voice.session_limit: the card states no maximum; tag count: the card names eight tags and says there are 12 or more besides, and its comparison table says 20+; the emotions file in the repository lists 17 [hf-maya1] [hf-maya1-emotions]; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model |
+| Card checked | 2026-12-20 |
+| Not found | released: the Hugging Face repository was created 2025-10-18; last modified 2026-10-13 [hf-maya1-api]; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; tag count: emotions.txt lists 17 tags and the tokenizer lists 20. Support for other tags is UNVERIFIED [hf-maya1-emotions, hf-maya1]. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -57,7 +59,7 @@ Maya1 is an open-weight speech synthesis model of the speech start-up Maya Resea
 
 - **Description plus text.** The prompt builder puts a description wrapper in front of the text: the wrapper holds the voice description, then comes the line to speak. The description is natural language [hf-maya1].
 - **What a description holds.** The card's examples give gender, age, accent, role, pitch, timbre, pacing, tone and intensity. One is a woman in her 30s with an American accent, an event host, energetic, with clear diction. Another is a dark villain: a man in his 40s with a British accent, low pitch, gravelly timbre, slow pacing and an angry tone at high intensity. A third is a demon with a screaming tone at high intensity [hf-maya1].
-- **Inline tags.** A tag in angle brackets goes at the point where it should sound. The emotions file lists 17: laugh, laugh_harder, sigh, chuckle, gasp, angry, excited, whisper, cry, scream, sing, snort, exhale, gulp, giggle, sarcastic and curious. The card names eight and says there are 12 or more besides; its comparison table says 20+ [hf-maya1] [hf-maya1-emotions].
+- **Inline tags.** A tag in angle brackets goes at the point where it should sound. The emotions file lists 17: laugh, laugh_harder, sigh, chuckle, gasp, angry, excited, whisper, cry, scream, sing, snort, exhale, gulp, giggle, sarcastic and curious. The tokenizer lists three more, for a total of 20. They are appalled, disappointed and mischievous [hf-maya1] [hf-maya1-emotions].
 - **Sampling that the example uses.** Temperature 0.4, top-p 0.9, repetition penalty 1.1 and up to 2,048 new tokens, with generation ending at the speech-end token [hf-maya1].
 
 ### Reasoning and effort
@@ -96,51 +98,54 @@ Turn-taking does not apply.
 
 **How to direct delivery.** Two levers. The description sets the voice and its general manner (accent, pitch, timbre, pace, tone and intensity). Inline tags set events and emotions at a place in the sentence [hf-maya1].
 
-**Strength.** The card's comparison table is a feature list against ElevenLabs, OpenAI TTS and Coqui TTS, with no measured scores. Artificial Analysis lists it at Elo 1046.47 (page headline; 1048.58 in the page data) in its open-weight set [hf-maya1] [aa-maya1].
+**Strength.** The maker compares features with Coqui XTTS-v2, Kokoro v1.0, Parler-TTS Mini v1 and two ElevenLabs products. This comparison gives no scores [hf-maya1].
 
-**What fails.** The card lists none.
+**What fails.** Accent, language, sampling and tag placement affect delivery. Complex descriptions can fail. Test representative passages and check for omissions or repetitions [hf-maya1].
 
 **Voice design and cloning.** Voice design is the main feature. Cloning is not documented.
 
 **Multi-speaker dialogue.** Not documented.
 
-**Long-form consistency.** Not documented. Without cloning, the same description may not give an identical voice on each run (inferred; the card does not say).
+**Long-form consistency.** Generate short passages and check speaker identity, pace and clarity across them [hf-maya1].
 
-**Pronunciation and normalisation.** Not documented.
+**Pronunciation and normalisation.** Check names, numbers, abbreviations and unusual text [hf-maya1].
 
 **Latency.** Maya Research claims sub-100 ms with vLLM and no source test [hf-maya1].
 
 ### Sampling and API parameters
 
-The card's example uses `temperature` 0.4, `top_p` 0.9, `repetition_penalty` 1.1, `max_new_tokens` 2048 and `min_new_tokens` 28 [hf-maya1].
+The generation configuration sets temperature to 0.6 [maya-config]. The card's example uses `temperature` 0.4, `top_p` 0.9, `repetition_penalty` 1.1, `max_new_tokens` 2048 and `min_new_tokens` 28 [hf-maya1].
 
 ### Migrating from the previous generation
 
-Maya Research's earlier open model, Veena (2025-06-24), is a Hindi and English voice model that the company calls its first. The pages read give it no tags or description control, so it has no file. Maya 2 Native, Global and Flash are hosted models. The company's site lists three hosted models and two open ones, Maya1 and Veena [maya-site]. [as-of 2026-10-31] Maya 2 Native now also has open weights under Apache-2.0 on Hugging Face (repository created 2026-10-26), <https://huggingface.co/maya-research/maya2-native>, read 2026-10-31; see [README.md](README.md).
+The Veena repository dates from 2025-06-24 and lists Hindi and English [veena-api]. Maya Research lists Veena and Maya1 as open on its site [maya-site]. The Maya 2 Native repository also contains Apache-2.0 weights. Its creation date is 2026-10-26 [native-api].
 
 ## What the system card reports
 
-Maya Research publishes no system card for Maya1.
+No separate system card was verified. The maker documents deployment and evaluation limits [hf-maya1].
 
 ## Behaviour observed in practice
 
-- **Rank (M).** Artificial Analysis gives Elo 1046.47 on its page headline and 1048.58 in the page data. It is seventh of the open-weight models in that data [aa-maya1].
+- **Speech Arena (M).** Artificial Analysis shows 1047 in the headline and 1047.38 in the page data [aa-maya1]. The 2026-10-04 reading was 1046.47 in the headline and 1048.58 in the data.
 - No practitioner report was read.
 
 ## Benchmarks
 
-Independent: Artificial Analysis Elo 1046.47 (page headline; 1048.58 in the page data) [aa-maya1]. The card says the model outperforms top proprietary models, and gives a feature table but no measured figures [hf-maya1].
+Artificial Analysis reports Elo 1047.38 [aa-maya1]. This measures listener preference.
 
 ## Open questions
 
-- The full tag list: the card says 20 or more and the repository file lists 17.
+- Which tags beyond the 20 in the tokenizer work reliably.
 - Cloning support.
-- Whether the maker will open its other hosted Maya 2 models, Global and Flash; Maya 2 Native has open weights (Hugging Face repository created 2026-10-26) [as-of 2026-10-31].
+- Whether Maya 2 Global or Flash weights are available.
 
 ## Sources
 
-- [hf-maya1] https://huggingface.co/maya-research/maya1 (kind L, read 2026-10-04)
-- [hf-maya1-api] https://huggingface.co/api/models/maya-research/maya1 (kind L, read 2026-10-04)
-- [hf-maya1-emotions] https://huggingface.co/maya-research/maya1/raw/main/emotions.txt (kind L, read 2026-10-04)
-- [maya-site] https://www.mayaresearch.ai (kind L, read 2026-10-04)
-- [aa-maya1] https://artificialanalysis.ai/text-to-speech/models/maya-1 (kind M, read 2026-10-04)
+- [hf-maya1] https://huggingface.co/maya-research/maya1 (kind L, read 2026-12-20)
+- [hf-maya1-api] https://huggingface.co/api/models/maya-research/maya1 (kind L, read 2026-12-20)
+- [hf-maya1-emotions] https://huggingface.co/maya-research/maya1/raw/main/emotions.txt (kind L, read 2026-12-20)
+- [maya-site] https://www.mayaresearch.ai (kind L, read 2026-12-20)
+- [aa-maya1] https://artificialanalysis.ai/text-to-speech/models/maya-1 (kind M, read 2026-12-20)
+- [maya-config] https://huggingface.co/maya-research/maya1/raw/main/generation_config.json (kind L, read 2026-12-20)
+- [native-api] https://huggingface.co/api/models/maya-research/maya2-native (kind L, read 2026-12-20)
+- [veena-api] https://huggingface.co/api/models/maya-research/veena (kind L, read 2026-12-20)

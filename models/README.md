@@ -91,7 +91,7 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | Bilibili | IndexTTS 1.0 and 1.5 | Older than two generations; the README names no emotion input |
 | Bland | Bland Speech (`BTTS_V3`, `BTTS_V2`) | The API pages document two scalar controls; the dashboard guide shows bracket performance tags in two examples and gives no tag list; revisit when a list is published |
 | Boson AI | Higgs TTS 2 (`bosonai/higgs-tts-2-3b-base`) | The card documents no delivery tags or instruction; a `scene` message sets only the recording setting and each speaker's gender; the generation before Higgs TTS 3 |
-| BreezeBlue | Breeze TTS 1 | The generation before Breeze TTS 2: a hosted instruction-following service with no open weights. Its pages were not read in depth; a candidate |
+| BreezeBlue | Breeze TTS 1 | The generation before Breeze TTS 2: the launch post describes a hosted service. Weight availability is UNVERIFIED. See [Breeze TTS 2](other/breeze-tts-2.md) |
 | ByteDance | SeedRealtime, Doubao end-to-end realtime dialogue | No public API at launch per secondary sources; the maker page could not be read |
 | ByteDance | Doubao Seed-TTS 2.0 (Volcano Engine) | Secondary pages say it takes natural-language directives and inline descriptors; no primary page could be read on 2026-10-04; a candidate |
 | CAMB.AI | `mars-8.1-flash-beta`, `mars-8.1-pro-beta` | Six non-verbal tags and English phoneme overrides only; no emotion control |
