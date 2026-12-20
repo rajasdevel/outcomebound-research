@@ -36,7 +36,7 @@
     ],
     "turn_detection": "None to configure; the model listens and speaks at once and does its own turn-taking [nvidia-card-voicechat]",
     "interruption": "Built into the model: the user can barge in and the agent yields; NVIDIA reports a takeover rate of 1.0 with a latency of 480 ms on Full-Duplex-Bench 1.0 [nvidia-card-voicechat]",
-    "latency": "NVIDIA: about 450 ms turn-taking latency; Full-Duplex-Bench 1.0 smooth turn-taking latency 448 ms and user-interruption latency 480 ms, tested on an H100 [nvidia-card-voicechat]",
+    "latency": "NVIDIA: about 450 ms turn-taking latency; Full-Duplex-Bench 1.0 smooth turn-taking latency 448 ms and user-interruption latency 480 ms. The inference guide lists H100 as test hardware. Benchmark hardware is UNVERIFIED [nvidia-card-voicechat]",
     "session_limit": null
   },
   "reasoning": {
@@ -54,7 +54,7 @@
     {
       "name": "Full-Duplex-Bench 1.0 user-interruption takeover rate",
       "score": 1.0,
-      "setting": "NVIDIA's own run on an H100; GPT-4o rating of the answer 4.33; latency 480 ms",
+      "setting": "NVIDIA's own run, benchmark hardware UNVERIFIED; GPT-4o rating of the answer 4.33; latency 480 ms",
       "harness": "NVIDIA harness",
       "measured_by": "maker",
       "source": "nvidia-card-voicechat",
@@ -63,7 +63,7 @@
     {
       "name": "Full-Duplex-Bench 1.0 smooth turn-taking takeover rate",
       "score": 0.82,
-      "setting": "NVIDIA's own run on an H100; latency 448 ms",
+      "setting": "NVIDIA's own run, benchmark hardware UNVERIFIED; latency 448 ms",
       "harness": "NVIDIA harness",
       "measured_by": "maker",
       "source": "nvidia-card-voicechat",

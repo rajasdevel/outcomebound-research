@@ -218,7 +218,7 @@ Apart from Reflection (below, added 2026-10-31), no maker here publishes a syste
 - **Reflection [as-of 2026-10-31]** a Beam Safety Technical Report as a web page, with refusal and over-refusal rates on its own suite, prompt-injection attack success rates in its Mirror harness, loss-of-control audits, reward-hacking results from Gray Swan and cyber results from Irregular; all are Reflection's or its contractors' runs. Details are in the [Beam file](Beam-1.0-501B-A23B.md) [beam-safety].
 - **Tencent, IFM and Xiaomi** a Hugging Face model card with benchmarks and serving settings; Tencent adds a known-limitations paragraph, and Xiaomi a 44-page technical report whose
   reward-hacking section reports a confirmed-hack share below 2% during RL. No refusal, jailbreak or injection evaluation in any [hf-hy4] [hf-k2-horizon] [hf-mimo-pro] [mimo-tech-report].
-- **Voice actor makers (BreezeBlue, OpenBMB, Maya Research, Bilibili, Canopy Labs, Nari Labs, k2-fsa, inclusionAI, ASLP-lab, OpenMOSS, Soul AI Lab).** None publishes a system card. Each publishes a README or model card; most add a use-restriction paragraph that bans impersonation, fraud and cloning without consent. Bilibili and OpenBMB also publish papers or benchmark tables. Comparison tables come from the makers themselves; the only independent measure read is the Artificial Analysis Speech Arena Elo for [Breeze TTS 2](breeze-tts-2.md) (1232.31) and [Maya1](maya1.md) (1047.38) [as-of 2026-12-20]. See each card for its source.
+- **Voice actor makers (BreezeBlue, OpenBMB, Maya Research, Bilibili, Canopy Labs, Nari Labs, k2-fsa, inclusionAI, ASLP-lab, OpenMOSS, Soul AI Lab).** None publishes a system card. Each publishes a README or model card; most add a use-restriction paragraph that bans impersonation, fraud and cloning without consent. Bilibili and OpenBMB also publish papers or benchmark tables. Comparison tables come from the makers themselves; the only independent measure read is the Artificial Analysis Speech Arena Elo for [Breeze TTS 2](breeze-tts-2.md) (1232.31) and [Maya1](maya1.md) (1047.38) [as-of 2026-12-20] [aa-breeze2] [aa-maya1].
 
 How to read the benchmark tables the makers publish: comparison models are usually the maker's own runs; settings, harnesses and turn limits are in footnotes (Tencent's appendix is the fullest, naming harness, turn budget and timeout per benchmark); two makers have corrected their own scores (IFM lowered Terminal-Bench 2.1 from 70.2 to 66.9 after a
 reward-hacking audit; Tencent restated some Hy3 numbers after harness and anti-hacking changes) [mbzuai-k2-nyu] [hf-hy4-page]. Terminal-Bench's own notice says its leaderboard now runs an agent judge over passing trials and zeroes trials judged to be reward hacking [tbench-integrity].
@@ -321,8 +321,8 @@ reward-hacking audit; Tencent restated some Hy3 numbers after harness and anti-h
 - [hf-vs] https://huggingface.co/ASLP-lab/VoiceSculptor-VD (kind L, read 2026-10-04)
 - [hf-mossvg] https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator (kind L, read 2026-10-04)
 - [hf-soulx] https://huggingface.co/Soul-AILab/SoulX-Podcast-1.7B (kind L, read 2026-10-04)
-- [aa-breeze2] https://artificialanalysis.ai/text-to-speech/models/breeze-tts-2 (kind M, read 2026-10-04)
-- [aa-maya1] https://artificialanalysis.ai/text-to-speech/models/maya-1 (kind M, read 2026-10-04)
+- [aa-breeze2] https://artificialanalysis.ai/text-to-speech/models/breeze-tts-2 (kind M, read 2026-12-20)
+- [aa-maya1] https://artificialanalysis.ai/text-to-speech/models/maya-1 (kind M, read 2026-12-20)
 - [reflection-beam] https://reflection.ai/blog/introducing-beam (kind L, read 2026-10-09)
 - [reflection-api] https://developers.reflection.ai/introduction (kind L, read 2026-10-09)
 - [reflection-api-1031] https://developers.reflection.ai/introduction (kind L, read 2026-10-31)

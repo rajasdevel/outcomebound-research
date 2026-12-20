@@ -51,7 +51,7 @@
     {
       "name": "Artificial Analysis Speech Arena Elo (provider voice leaderboard)",
       "score": 1047.38,
-      "setting": "Artificial Analysis provider voice data for maya-1. Headline Elo 1047, qualityElo 1047.38.",
+      "setting": "Artificial Analysis provider voice data for maya-1. Headline Elo 1047, qualityElo 1047.38. The 95% interval is 1036.38 to 1058.38.",
       "harness": "Artificial Analysis Speech Arena",
       "measured_by": "independent",
       "source": "aa-maya1",
@@ -123,7 +123,7 @@
   ],
   "checked": "2026-12-20",
   "unknown": [
-    "released: the Hugging Face repository was created 2025-10-18; last modified 2026-10-13 [hf-maya1-api]",
+    "released: the maker dates checkpoint and tokenizer uploads to 2025-10-18 [hf-maya1]. The repository was created that day and last modified on 2026-10-13 [hf-maya1-api]. Artificial Analysis lists 2025-06-25 [aa-maya1]. The discrepancy is unresolved.",
     "context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit",
     "max_output: not applicable to a synthesis model",
     "pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes",

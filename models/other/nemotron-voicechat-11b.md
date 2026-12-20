@@ -35,12 +35,12 @@ NemotronLabs VoiceChat is NVIDIA's open full-duplex speech-to-speech model with 
 | Voice languages | English |
 | Turn detection | None to configure; the model listens and speaks at once and does its own turn-taking [nvidia-card-voicechat] |
 | Interruption | Built into the model: the user can barge in and the agent yields; NVIDIA reports a takeover rate of 1.0 with a latency of 480 ms on Full-Duplex-Bench 1.0 [nvidia-card-voicechat] |
-| Voice latency | NVIDIA: about 450 ms turn-taking latency; Full-Duplex-Bench 1.0 smooth turn-taking latency 448 ms and user-interruption latency 480 ms, tested on an H100 [nvidia-card-voicechat] |
+| Voice latency | NVIDIA: about 450 ms turn-taking latency; Full-Duplex-Bench 1.0 smooth turn-taking latency 448 ms and user-interruption latency 480 ms. The inference guide lists H100 as test hardware. Benchmark hardware is UNVERIFIED [nvidia-card-voicechat] |
 | Session limit | unknown |
 | Reasoning control | none |
 | Price | unknown per Mtok; Open weights with no hosted price. The card lists A100, H100, H200, B100, B200 and RTX 6000 GPUs on Linux, with vLLM as the runtime [nvidia-card-voicechat] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Full-Duplex-Bench 1.0 user-interruption takeover rate: 1.0 (NVIDIA's own run on an H100; GPT-4o rating of the answer 4.33; latency 480 ms, NVIDIA harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); Full-Duplex-Bench 1.0 smooth turn-taking takeover rate: 0.82 (NVIDIA's own run on an H100; latency 448 ms, NVIDIA harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); AU Harness BFCL-v3 spoken tool calling (average): 56.1 (NVIDIA's own run; simple 58.5, multiple 62.5, parallel 42.5, parallel multiple 27.5, irrelevance 89.6, AU Harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); Full-Duplex-Bench v3 tool selection (percent): 82.5 (NVIDIA's own run; argument accuracy 42.2 and Pass@1 33%, Full-Duplex-Bench v3, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); VoiceBench (normalized average): 55.1 (NVIDIA's paper abstract; the card says this ranks second among open full-duplex models, VoiceBench, maker) [nvidia-paper-voicechat](https://arxiv.org/abs/2609.21967) |
+| Other benchmarks | Full-Duplex-Bench 1.0 user-interruption takeover rate: 1.0 (NVIDIA's own run, benchmark hardware UNVERIFIED; GPT-4o rating of the answer 4.33; latency 480 ms, NVIDIA harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); Full-Duplex-Bench 1.0 smooth turn-taking takeover rate: 0.82 (NVIDIA's own run, benchmark hardware UNVERIFIED; latency 448 ms, NVIDIA harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); AU Harness BFCL-v3 spoken tool calling (average): 56.1 (NVIDIA's own run; simple 58.5, multiple 62.5, parallel 42.5, parallel multiple 27.5, irrelevance 89.6, AU Harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); Full-Duplex-Bench v3 tool selection (percent): 82.5 (NVIDIA's own run; argument accuracy 42.2 and Pass@1 33%, Full-Duplex-Bench v3, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); VoiceBench (normalized average): 55.1 (NVIDIA's paper abstract; the card says this ranks second among open full-duplex models, VoiceBench, maker) [nvidia-paper-voicechat](https://arxiv.org/abs/2609.21967) |
 | Prompting guides | [huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); [github.com/NVIDIA-NeMo/Speech/tree/nemotron-labs-voicechat](https://github.com/NVIDIA-NeMo/Speech/tree/nemotron-labs-voicechat) |
 | System card | [huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B) |
 | Model page | [huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B) |
@@ -63,7 +63,7 @@ System prompts and tool responses must contain ASCII only. The card lists em das
 
 ### Reasoning and effort
 
-The model has no reasoning mode or effort control. The identity of the independent test entry is uncertain. See Behaviour below [aa-s2s].
+The model card documents no reasoning mode or effort control [nvidia-card-voicechat].
 
 ### Output: format, length, tone
 
@@ -97,7 +97,7 @@ Input is 16 kHz audio (WAV or WebAudio) and a text prompt. The model is English 
 
 **Interruption.** NVIDIA's own Full-Duplex-Bench 1.0 run reports a takeover rate of 1.0 when the user interrupts, with a latency of 480 ms and a GPT-4o rating of 4.33. See the separate Artificial Analysis entry below [nvidia-card-voicechat, aa-s2s].
 
-**Pauses and turn-taking numbers.** NVIDIA reports pause-handling takeover rates of 0.153 (synthetic) and 0.255 (Candor), where lower is better, and a smooth turn-taking takeover rate of 0.82 with a latency of 448 ms. It says turn-taking latency is about 450 ms. The test hardware was an H100 [nvidia-card-voicechat].
+**Pauses and turn-taking numbers.** NVIDIA reports pause-handling takeover rates of 0.153 (synthetic) and 0.255 (Candor), where lower is better, and a smooth turn-taking takeover rate of 0.82 with a latency of 448 ms. It says turn-taking latency is about 450 ms. The inference section lists H100 as test hardware. It does not specify the hardware for these benchmarks [nvidia-card-voicechat].
 
 **Speech while a tool runs.** The on-hold message per tool lets the agent keep talking while the call and response complete [nvidia-card-voicechat].
 

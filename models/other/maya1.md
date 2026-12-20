@@ -14,7 +14,7 @@ sources:
 
 # Maya1
 
-Maya1 is a voice synthesis model from Maya Research. It uses a written description and inline tags. The Apache-2.0 weights repository was created on 2025-10-18 and last modified on 2026-10-13 [hf-maya1-api]. The examples use English. Language coverage is UNVERIFIED [hf-maya1].
+Maya1 is a voice synthesis model from Maya Research. It uses a written description and inline tags. The maker dates the checkpoint and tokenizer uploads to 2025-10-18 [hf-maya1]. This matches the repository creation date [hf-maya1-api]. Artificial Analysis lists 2025-06-25 [aa-maya1]. The reason for the difference is UNVERIFIED. The examples use English. Language coverage is UNVERIFIED [hf-maya1].
 
 ## At a glance
 
@@ -45,12 +45,12 @@ Maya1 is a voice synthesis model from Maya Research. It uses a written descripti
 | Reasoning control | none |
 | Price | unknown per Mtok; Open weights, free under Apache-2.0. A single GPU with 16 GB or more is advised: A100, H100 or RTX 4090 [hf-maya1] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1047.38 (Artificial Analysis provider voice data for maya-1. Headline Elo 1047, qualityElo 1047.38., Artificial Analysis Speech Arena, independent) [aa-maya1](https://artificialanalysis.ai/text-to-speech/models/maya-1) |
+| Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1047.38 (Artificial Analysis provider voice data for maya-1. Headline Elo 1047, qualityElo 1047.38. The 95% interval is 1036.38 to 1058.38., Artificial Analysis Speech Arena, independent) [aa-maya1](https://artificialanalysis.ai/text-to-speech/models/maya-1) |
 | Prompting guides | [huggingface.co/maya-research/maya1](https://huggingface.co/maya-research/maya1) |
 | System card | unknown |
 | Model page | [huggingface.co/maya-research/maya1](https://huggingface.co/maya-research/maya1) |
 | Card checked | 2026-12-20 |
-| Not found | released: the Hugging Face repository was created 2025-10-18; last modified 2026-10-13 [hf-maya1-api]; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; tag count: emotions.txt lists 17 tags and the tokenizer lists 20. Support for other tags is UNVERIFIED [hf-maya1-emotions, hf-maya1]. |
+| Not found | released: the maker dates checkpoint and tokenizer uploads to 2025-10-18 [hf-maya1]. The repository was created that day and last modified on 2026-10-13 [hf-maya1-api]. Artificial Analysis lists 2025-06-25 [aa-maya1]. The discrepancy is unresolved.; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; tag count: emotions.txt lists 17 tags and the tokenizer lists 20. Support for other tags is UNVERIFIED [hf-maya1-emotions, hf-maya1]. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -58,8 +58,8 @@ Maya1 is a voice synthesis model from Maya Research. It uses a written descripti
 ### Setting up the prompt
 
 - **Description plus text.** The prompt builder puts a description wrapper in front of the text: the wrapper holds the voice description, then comes the line to speak. The description is natural language [hf-maya1].
-- **What a description holds.** The card's examples give gender, age, accent, role, pitch, timbre, pacing, tone and intensity. One is a woman in her 30s with an American accent, an event host, energetic, with clear diction. Another is a dark villain: a man in his 40s with a British accent, low pitch, gravelly timbre, slow pacing and an angry tone at high intensity. A third is a demon with a screaming tone at high intensity [hf-maya1].
-- **Inline tags.** A tag in angle brackets goes at the point where it should sound. The emotions file lists 17: laugh, laugh_harder, sigh, chuckle, gasp, angry, excited, whisper, cry, scream, sing, snort, exhale, gulp, giggle, sarcastic and curious. The tokenizer lists three more, for a total of 20. They are appalled, disappointed and mischievous [hf-maya1] [hf-maya1-emotions].
+- **What a description holds.** The card's examples give gender, age, accent, role, pitch, timbre, pacing, tone and intensity. One is a woman in her 30s with an American accent, an event host, energetic, with clear diction. Another is a dark villain: a man in his 40s with a British accent, low pitch, gravelly timbre, slow pacing and an angry tone at high intensity. A third is a demon with a Middle Eastern accent and a screaming tone at high intensity [hf-maya1].
+- **Inline tags.** A tag in angle brackets goes at the point where it should sound. The emotions file lists 17: laugh, laugh_harder, sigh, chuckle, gasp, angry, excited, whisper, cry, scream, sing, snort, exhale, gulp, giggle, sarcastic and curious. The release describes more than 20 emotions and vocal styles. The tokenizer lists three more tags than the file, for a total of 20. They are appalled, disappointed and mischievous [hf-maya1] [hf-maya1-emotions].
 - **Sampling that the example uses.** Temperature 0.4, top-p 0.9, repetition penalty 1.1 and up to 2,048 new tokens, with generation ending at the speech-end token [hf-maya1].
 
 ### Reasoning and effort
@@ -100,7 +100,7 @@ Turn-taking does not apply.
 
 **Strength.** The maker compares features with Coqui XTTS-v2, Kokoro v1.0, Parler-TTS Mini v1 and two ElevenLabs products. This comparison gives no scores [hf-maya1].
 
-**What fails.** Accent, language, sampling and tag placement affect delivery. Complex descriptions can fail. Test representative passages and check for omissions or repetitions [hf-maya1].
+**What fails.** Accent, language, sampling and tag placement affect delivery. The model can follow conflicting or unusually detailed descriptions inconsistently. Test representative passages and check for omissions or repetitions [hf-maya1].
 
 **Voice design and cloning.** Voice design is the main feature. Cloning is not documented.
 
@@ -126,7 +126,7 @@ No separate system card was verified. The maker documents deployment and evaluat
 
 ## Behaviour observed in practice
 
-- **Speech Arena (M).** Artificial Analysis shows 1047 in the headline and 1047.38 in the page data [aa-maya1]. The 2026-10-04 reading was 1046.47 in the headline and 1048.58 in the data.
+- **Speech Arena (M).** Artificial Analysis shows 1047 in the headline and 1047.38 in the page data, with a 95% interval of 1036.38 to 1058.38 [aa-maya1]. The 2026-10-04 reading was 1046.47 in the headline and 1048.58 in the data.
 - No practitioner report was read.
 
 ## Benchmarks
