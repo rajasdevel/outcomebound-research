@@ -12,7 +12,7 @@
   "access": [
     "Hugging Face weights (thinkingmachines/Inkling)",
     "Tinker API (Thinking Machines)",
-    "Together AI",
+    "Together AI on-demand dedicated endpoints. Serverless access ended 2026-12-09 [as-of 2026-12-20] [together-inkling-dec20]",
     "Fireworks",
     "Modal",
     "Databricks",
@@ -371,6 +371,13 @@
       "url": "https://artificialanalysis.ai/agents/coding-agents",
       "read": "2026-10-03",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "together-inkling-dec20",
+      "url": "https://docs.together.ai/docs/changelog",
+      "read": "2026-12-20",
+      "kind": "L",
       "quote": null
     }
   ],

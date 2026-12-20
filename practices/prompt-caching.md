@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: VOLATILE (minimums, lifetimes, prices and invalidation rules change with each model release) / STABLE (the prefix mechanism and the design rules that follow from it)
 sources:
+  - https://aistudio.google.com/docs/caching.md (read 2026-12-20)
   - https://aistudio.google.com/docs/caching.md (read 2026-12-06)
   - https://aistudio.google.com/docs/zdr.md (read 2026-12-06)
   - https://platform.claude.com/docs/en/release-notes/overview (read 2026-11-24)
@@ -235,6 +236,12 @@ rest of the Foundry route is in [`../providers/microsoft-foundry.md`](../provide
   to 12 hours from creation, with no storage fee. Projects with an approved zero data retention
   exception use RAM only. The Interactions API's `store=false` selects conversation storage
   behavior. Implicit caching continues on that request. L [refresh-dec6-1, refresh-dec6-2].
+
+- **Gemini 4 writes [as-of 2026-12-20].** Google plans to start charging
+  1.25 times the service tier's base input rate for cache writes on January 12,
+  2027. The 95% read discount has a default minimum window of five minutes.
+  A per-request control disables new writes while preserving reads of existing
+  entries. Batch keeps free writes for now. L [refresh-dec20-4].
 
 ## 6. What breaks a cache in an agent loop (STABLE)
 

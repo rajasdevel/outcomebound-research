@@ -3,6 +3,10 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://platform.claude.com/docs/en/release-notes/overview.md (read 2026-12-20)
+  - https://raw.githubusercontent.com/anthropics/terraform-provider-anthropic/v0.2.0/CHANGELOG.md (read 2026-12-20)
+  - https://platform.claude.com/docs/en/api/errors.md (read 2026-12-20)
+  - https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls.md (read 2026-12-20)
   - https://platform.claude.com/docs/en/release-notes/overview.md (read 2026-12-04)
   - https://platform.claude.com/docs/en/cli-sdks-libraries/sdks/terraform/behavior.md (read 2026-12-04)
   - https://platform.claude.com/docs/en/release-notes/overview#november-30-2026 (read 2026-12-01)
@@ -153,6 +157,20 @@ memory. Agents and memory stores have deletion protection. The guide says the
 provider's deletion protection setting defaults to on. Runtime and
 account behavior are UNVERIFIED. L [refresh-dec4-9, refresh-dec4-10].
 
+### Terraform provider 0.2.0 migration [as-of 2026-12-20]
+
+In version 0.2.0, Anthropic changed some string arguments and attributes to
+objects. Terraform rejects a string assignment when the schema requires
+an object. Old string comparisons can still pass validation and planning
+and cause unintended resource changes.
+
+On `anthropic_beta_agent`, an omitted toolset permission policy now takes the
+toolset default. This can loosen an existing policy to `always_allow` on
+`agent_toolset_20260401`. The `mcp_toolset` default is `always_ask`. A root output
+that passes through an organization webhook URL must mark it sensitive.
+After the first apply with the new provider, that state cannot be read by
+version 0.1.0. L [refresh-dec20-17].
+
 ## Pricing
 
 Fable 5.2 costs $8 per million input tokens, $40 per million output tokens and $0.20 per million cache
@@ -194,6 +212,25 @@ Server tools add their own charges: web search is $10 per 1,000 searches, web fe
 - **Regions.** A published list of supported countries and territories (over 150; Ukraine excludes Crimea, Donetsk and Luhansk; the list changes, so read it before relying on it). Inference runs globally by default. `inference_geo: "us"` pins it to US infrastructure on Claude 4.6 and later models, and a workspace can fix `allowed_inference_geos` and `default_inference_geo`. Workspace geo, which sets where data at rest and some tool processing sit, offers only `us`. [reg, dr]
 - **Retention and training.** Conversation content is not retained by default, and Anthropic states that it does not train on commercial inputs and outputs unless the customer explicitly sends feedback or otherwise permits that use. [as-of 2026-11-03] (L) [train-nov3] Content flagged by its safety systems may be kept up to 2 years even under zero retention. Zero data retention is an agreement made per organisation through sales; it does not cover the Console, Managed Agents, the Batch API, the Files API, code execution, Agent Skills or the MCP connector, among others. Fable 5.1, Fable 5, Mythos 5.1 and Mythos 5 are "Covered Models" that need 30-day retention and are not available under ZDR unless Anthropic authorises it; an organisation under ZDR can turn on 30-day retention for a single workspace. A HIPAA-ready arrangement with a signed Anthropic BAA covers eligible direct API features and Foundry deployments hosted on Anthropic or Azure when the Azure subscription has the required HIPAA configuration; Claude Platform on AWS is not covered. The API generally rejects ineligible features with a 400, but the eligibility table names client-side tool exceptions that are accepted outside HIPAA readiness. [as-of 2026-11-03] (L) [ret-nov3] JSON schemas used for structured outputs are cached for up to 24 hours and must not hold health information. [ret, train, feat]
 - **Other routes.** On Bedrock and Google-managed Google Cloud the cloud operator is the data processor, and retention and ZDR follow that operator's terms. Anthropic is the data processor on Claude Platform on AWS, Anthropic-managed Google Cloud and Foundry. Claude Platform on AWS and Anthropic-managed Google Cloud follow the direct API's retention policy, with ZDR on request. The present source does not state the previously listed Azure-hosted prompt and metadata exceptions; those details are UNVERIFIED. [as-of 2026-11-03] (L) [ret-nov3, fdy-nov3]
+
+### Claude API access from limited cloud sandboxes [as-of 2026-12-20]
+
+Anthropic's December 15 release notes say Claude Managed Agents began to reject
+more Claude API calls from cloud sandboxes with `limited` networking. The
+change reaches sandboxes in stages. The guide distinguishes calls that fail
+with credentials from any organization from calls that fail only with another
+organization's credentials. An allowed API hostname alone does not grant access
+to these calls. The guide warns against replacing another organization's
+credentials with credentials from the session's organization.
+L [refresh-dec20-6].
+
+### TLS certificate change [as-of 2026-12-20]
+
+Anthropic announced P-384 certificate keys for the Claude API, Claude
+Console, and claude.ai. The guide tells clients or proxies on TLS 1.2
+without P-384 to enable P-384 or TLS 1.3. It advises removing leaf or
+intermediate certificate pins and says the Claude API will require TLS 1.3
+in the future. L [refresh-dec20-18].
 
 ## Notes for agents and harnesses
 

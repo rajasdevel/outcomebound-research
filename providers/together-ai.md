@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (catalogue, prices, limits and feature support change often)
 kind: inference host
 sources:
+  - https://docs.together.ai/docs/changelog (read 2026-12-20)
+  - https://docs.together.ai/docs/deprecations (read 2026-12-20)
   - https://docs.together.ai/docs/billing-spend-alerts (read 2026-12-04)
   - https://docs.together.ai/docs/quickstart
   - https://docs.together.ai/docs/rate-limits
@@ -24,7 +26,38 @@ Together AI runs open-weight and some partner models for API use on its own GPU 
 
 ## Models offered
 
-Serverless chat, vision, image, video and audio models. The serverless catalogue read on 2026-10-03 lists, among others, DeepSeek (`deepseek-ai/DeepSeek-V4-Flash-0731`, `deepseek-ai/DeepSeek-V4-Pro-0813`, `deepseek-ai/DeepSeek-V4.1-Flash`), Moonshot (`moonshotai/Kimi-K3`), Z.ai (`zai-org/GLM-5.2`, `zai-org/GLM-5.3`, `zai-org/GLM-5.3-Flash`), MiniMax (`MiniMaxAI/MiniMax-M3`), OpenAI's open-weight `openai/gpt-oss-120b` (gpt-oss-20b is not listed), Meta (`meta-llama/Llama-3.3-70B-Instruct-Turbo`) and five Qwen models, among them `Qwen/Qwen3.8-2.4T-A95B` and `Qwen/Qwen3.8-Flash`. Model files in scope: [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md), [DeepSeek Flash](../models/deepseek/deepseek-flash.md), [Kimi K3](../models/moonshot/kimi-k3.md), [GLM 5.3](../models/zai/glm-5.3.md), [GLM 5.2](../models/zai/glm-5.2.md), [MiniMax M3](../models/minimax/MiniMax-M3.md), [gpt-oss-120b](../models/openai/gpt-oss-120b.md), [Qwen3.8 2.4T A95B](../models/alibaba/qwen3.8-2.4t-a95b.md) and [Qwen3.8 Flash](../models/alibaba/qwen3.8-flash.md). The catalogue lists Qwen3.5 9B, MiniMax M3 and Kimi K3 as vision models. Embedding, rerank and moderation models are described as not offered serverless. Quantisation is stated per model and varies (for example FP4 for DeepSeek V4 Flash, NVFP4 for V4 Pro, MXFP4 for gpt-oss-120b, FP8 for Llama 3.3 70B). Chat context windows in the catalogue run from 32,768 tokens to 1,048,576 (DeepSeek V4 Flash and Pro, Kimi K3; GLM-5.3 is listed at 1,048,575 and MiniMax M3 at 524,288). The catalogue gives no retirement policy. [models, reason, price]
+Serverless chat, vision, image, video and audio models. The serverless catalogue read on 2026-10-03 lists, among others, DeepSeek (`deepseek-ai/DeepSeek-V4-Flash-0731`, `deepseek-ai/DeepSeek-V4-Pro-0813`, `deepseek-ai/DeepSeek-V4.1-Flash`), Moonshot (`moonshotai/Kimi-K3`), Z.ai (`zai-org/GLM-5.2`, `zai-org/GLM-5.3`, `zai-org/GLM-5.3-Flash`), MiniMax (`MiniMaxAI/MiniMax-M3`), OpenAI's open-weight `openai/gpt-oss-120b` (gpt-oss-20b is not listed), Meta (`meta-llama/Llama-3.3-70B-Instruct-Turbo`) and five Qwen models, among them `Qwen/Qwen3.8-2.4T-A95B` and `Qwen/Qwen3.8-Flash`. Model files in scope: [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md), [DeepSeek Flash](../models/deepseek/deepseek-flash.md), [Kimi K3](../models/moonshot/kimi-k3.md), [GLM 5.3](../models/zai/glm-5.3.md), [GLM 5.2](../models/zai/glm-5.2.md), [MiniMax M3](../models/minimax/MiniMax-M3.md), [gpt-oss-120b](../models/openai/gpt-oss-120b.md), [Qwen3.8 2.4T A95B](../models/alibaba/qwen3.8-2.4t-a95b.md) and [Qwen3.8 Flash](../models/alibaba/qwen3.8-flash.md). The catalogue lists Qwen3.5 9B, MiniMax M3 and Kimi K3 as vision models. Embedding, rerank and moderation models are described as not offered serverless. Quantisation is stated per model and varies (for example FP4 for DeepSeek V4 Flash, NVFP4 for V4 Pro, MXFP4 for gpt-oss-120b, FP8 for Llama 3.3 70B). Chat context windows in the catalogue run from 32,768 tokens to 1,048,576 (DeepSeek V4 Flash and Pro, Kimi K3; GLM-5.3 is listed at 1,048,575 and MiniMax M3 at 524,288). The October catalogue read did not establish a retirement policy. [models, reason, price]
+
+### Serverless lifecycle [as-of 2026-12-20]
+
+Together publishes removal dates and, where available, a replacement and a
+dedicated endpoint option. It gives two or three weeks' notice for serverless and
+on-demand dedicated removals, depending on use and whether a newer version exists.
+It gives previews less than 24 hours' notice after 30 days. An upgrade can redirect
+after three days' notice. A replacement it classifies as a new model has a
+two-week overlap and requires a model ID change. L [refresh-dec20-20].
+
+The October catalogue above is a historical snapshot. The table shows selected
+changes. A date marked scheduled comes from the scheduled list. Completion of
+those removals is UNVERIFIED as of December 20.
+
+| Serverless ID | Removal date | On-demand dedicated endpoint |
+| --- | --- | --- |
+| `reflection/Beam-1.0-501B-A23B` | 2026-12-18 | Yes |
+| `Qwen/Qwen3.8-Flash` | 2026-12-18 (scheduled) | No option listed |
+| `Qwen/Qwen3.7-Max` | 2026-12-18 (scheduled) | No option listed |
+| `Qwen/Qwen3.7-Plus` | 2026-12-18 (scheduled) | No option listed |
+| `Qwen/Qwen3.6-Plus` | 2026-12-18 (scheduled) | No option listed |
+| `thinkingmachines/Inkling` | 2026-12-09 | Yes |
+| `openai/gpt-oss-120b` | 2026-12-09 | Yes |
+| `deepseek-ai/DeepSeek-V4-Pro-0813` | 2026-12-09 | UNVERIFIED. The changelog says yes. The lifecycle table says no. |
+| `MiniMaxAI/MiniMax-M3` | 2026-11-07 | Yes |
+| `Qwen/Qwen3.8-2.4T-A95B` | 2026-11-04 | No |
+| `deepseek-ai/DeepSeek-V4-Flash-0731` | 2026-10-22 | UNVERIFIED. The changelog says yes. The lifecycle table says no. |
+| `meta-llama/Llama-3.3-70B-Instruct-Turbo` | 2026-10-22 | Yes |
+
+Together recommends `thinkingmachines/Inkling-2-Small` for Beam and Inkling.
+L [refresh-dec20-8, refresh-dec20-15, refresh-dec20-16].
 
 ## API surface
 

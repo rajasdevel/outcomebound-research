@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Codex CLI releases weekly; loader, hooks, sandbox and app-server change between them)
 sources:
+  - https://github.com/openai/codex/releases/tag/rust-v0.179.0 (read 2026-12-20)
   - https://github.com/openai/codex/releases/tag/rust-v0.173.0 (read 2026-12-02)
   - https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/core/config.schema.json (read 2026-12-02)
   - https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/hooks/src/engine/failure_policy_tests.rs (read 2026-12-02)
@@ -425,6 +426,12 @@ requests, not from a run.
   reuse the previous run's sandbox permissions, directory and workspace roots by default.
   With a cached tool list, an optional stdio MCP server now waits for a tool call before
   it starts. L, read 2026-11-25.
+
+## 16. Sandbox retry approval in Codex CLI 0.179.0 [as-of 2026-12-20]
+
+The release notes say a retry outside the sandbox requires separate approval.
+They also say directory access through a symbolic link keeps the read-only
+sandbox restrictions. L [refresh-dec20-10].
 
 ## Sources
 

@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (the long-context studies change only with new research) / VOLATILE (§1 windows, §3 countdown behaviour and the compaction APIs in §5)
 sources:
+  - https://arxiv.org/html/2612.29384v1 (read 2026-12-20)
   - https://www.glean.com/blog/waldo-launch (read 2026-11-24)
   - https://platform.claude.com/docs/en/build-with-claude/context-windows
   - https://platform.claude.com/docs/en/about-claude/models/overview
@@ -217,6 +218,17 @@ data or hide failures. What must survive compaction is written to files. L, M.
   re-injects, are in [cross-harness.md](../harnesses/cross-harness.md#7-compaction-and-long-sessions) §7 and [§9](../harnesses/cross-harness.md#9-hooks); the rule that follows, state that must
   survive kept in files and not in the conversation, is W8 in [agent-workspace.md](agent-workspace.md).
 
+### Compaction loops in selected harness configurations [as-of 2026-12-20]
+
+A preprint used a scripted model substitute that read missing files and acted
+only when all required files were present. The authors reproduced loops at
+selected settings in six released harnesses. In separate trials with
+GPT-5-mini below each harness's reference size from the scripted run,
+11 of 40 pi runs looped, 2 of 40 opencode runs looped, and none of 40 Hermes
+runs looped. None of the 120 runs above the reference sizes looped. The test
+measures behavior at selected settings. Deployment prevalence remains
+UNVERIFIED. M [refresh-dec20-14].
+
 ## What the evidence supports (inference)
 
 These points are this reference's reading of the findings above. They are not orders.
@@ -237,7 +249,9 @@ These points are this reference's reading of the findings above. They are not or
 - Window sizes and compaction APIs are provider documentation that changes monthly; cloud routes
   (Bedrock, Google Cloud, Microsoft Foundry) can differ from the provider's own API
   ([`../providers/`](../providers/)).
-- No study compares compaction strategies on coding-agent outcomes beyond vendor A/B tests.
+- The reading found no comparison of compaction strategies on representative coding-agent
+  outcomes beyond vendor A/B tests. The livelock preprint tests compaction thresholds
+  on a constructed task.
 
 ## Sources
 

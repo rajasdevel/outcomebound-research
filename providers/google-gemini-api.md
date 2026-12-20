@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-12-20)
+  - https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon (read 2026-12-20)
+  - https://aistudio.google.com/docs/caching.md (read 2026-12-20)
   - https://aistudio.google.com/docs/caching.md (read 2026-12-06)
   - https://aistudio.google.com/docs/zdr.md (read 2026-12-06)
   - https://aistudio.google.com/docs/changelog#12-03-2026 (read 2026-12-04)
@@ -57,7 +60,7 @@ Google DeepMind's models are sold to developers through the Gemini API (the Gemi
 
 ## Models offered
 
-On 2026-10-03 the models page lists text and multimodal Gemini models, live audio models, text-to-speech models, a transcription model, image-generation models, a video model (Veo 3.1), a music model, a deep-research agent and an embeddings model. Gemma open-weight models do not appear on that page. [models] [as-of 2026-10-31] Gemini 4 Argon is now on the page as a stable model. At that reading, Carbon had only been announced for a restricted group on 2026-10-28 [models-oct31, carbon]. The November Gemini 4 inventory is below.
+On 2026-10-03 the models page lists text and multimodal Gemini models, live audio models, text-to-speech models, a transcription model, image-generation models, a video model (Veo 3.1), a music model, a deep-research agent and an embeddings model. Gemma open-weight models do not appear on that page. [models] [as-of 2026-10-31] Gemini 4 Argon is now on the page as a stable model. At that reading, Carbon had only been announced for a restricted group on 2026-10-28 [models-oct31, carbon]. The November Gemini 4 inventory and subsequent Argon change are below.
 
 | Model file | API id | Status on the models page |
 | --- | --- | --- |
@@ -66,7 +69,7 @@ On 2026-10-03 the models page lists text and multimodal Gemini models, live audi
 | [Gemini 3.5 Flash-Lite](../models/google/gemini-3.5-flash-lite.md) | `gemini-3.5-flash-lite` | stable |
 | [Gemini 3.1 Flash-Lite](../models/google/gemini-3.1-flash-lite.md) | `gemini-3.1-flash-lite` | stable |
 | [Gemini 3.1 Pro](../models/google/gemini-3.1-pro-preview.md) | `gemini-3.1-pro-preview` | preview |
-| [Gemini 4 Argon](../models/google/gemini-4-argon.md) | `gemini-4-argon` | [as-of 2026-10-31] stable, GA 2026-10-13; paid tier only [changelog-oct31, argon-oct31] |
+| [Gemini 4 Argon](../models/google/gemini-4-argon.md) | `gemini-4-argon` | [as-of 2026-10-31] GA 2026-10-13 on the paid tier [changelog-oct31, argon-oct31]; [as-of 2026-12-20] deprecated and routes existing projects to Carbon [refresh-dec20-1] |
 
 The page also lists 3.6 Flash as stable and 3 Flash as a preview ([as-of 2026-10-31] 3.5 Flash is deprecated since 2026-10-08, and its requests are routed to 3.6 Flash [changelog-oct31]); they are older than the two generations the model files cover. The Gemma 4 files ([12B](../models/google/gemma-4-12b-it.md), [31B](../models/google/gemma-4-31b-it.md) and the other sizes) are open weights and are not served through this API according to the models page; the [maker README](../models/google/README.md) covers them. Google marks each id as stable, preview, latest (a moving alias) or experimental; the README gives the notice periods. [models]
 
@@ -79,7 +82,7 @@ The page also lists 3.6 Flash as stable and 3 Flash as a preview ([as-of 2026-10
 | [Gemini 4 Carbon](../models/google/gemini-4-carbon.md) | 2026-11-10 | Paid | low, medium (default), high |
 | [Gemini 4 Argon](../models/google/gemini-4-argon.md) | 2026-10-13 | Paid | low, medium (default), high |
 
-The lifecycle table lists all four with no announced shutdown date. Neon, Carbon and Hydrogen each have a 1,048,576-token window shared by input and output, a 65,536-token synchronous limit on this route, long decode up to the unused part of the window, and implicit context caching only. Standard rates per million tokens for input, output and cached input are $3/$15/$0.15 for Neon and $1.50/$7.50/$0.075 for Hydrogen. The Hydrogen model page also lists an invite-only Contributor tier [g4-release, g4-lifecycle, g4-choice, g4-neon, g4-carbon, g4-hydrogen].
+On November 24, 2026 the lifecycle table listed all four with no announced shutdown date. Neon, Carbon and Hydrogen each have a 1,048,576-token window shared by input and output, a 65,536-token synchronous limit on this route, long decode up to the unused part of the window, and implicit context caching only. Standard rates per million tokens for input, output and cached input are $3/$15/$0.15 for Neon and $1.50/$7.50/$0.075 for Hydrogen. The Hydrogen model page also lists an invite-only Contributor tier [g4-release, g4-lifecycle, g4-choice, g4-neon, g4-carbon, g4-hydrogen].
 
 **Argon and Carbon pricing [as-of 2026-12-01].** Google lists Standard rates of $4/$20/$0.20
 for input, output and cached input per million tokens on each model. The introductory rates
@@ -131,6 +134,16 @@ The October 9 table listed 2026-11-17 as the earliest shutdown for the API previ
 either 3.8 TTS model for the synthesis routes. That table covered the Gemini API previews
 [L: deprecations-october].
 
+### Gemini 4 Argon lifecycle and billing [as-of 2026-12-20]
+
+The Gemini Developer API lists December 15, 2026 as the shutdown date for
+Argon. Existing projects that send `gemini-4-argon` now receive Carbon at
+Carbon rates. New projects cannot send that ID. Google AI Studio removed
+Argon from its model selection. Standard, Batch, Flex and Priority rates are
+the same, and invoices now show Carbon SKUs. Google advises an explicit
+output cap of at least 32,768 tokens because Carbon can use more of it for
+thinking. L [refresh-dec20-1, refresh-dec20-3].
+
 ## API surface
 
 - **Protocols.** Two native interfaces, generateContent and the newer Interactions API, which the [maker README](../models/google/README.md) records as storing conversation state on the server by default; the README describes both. [as-of 2026-10-31] From 2026-10-26, new paid-tier projects also store generateContent requests by default (`store=true`) [changelog-oct31, logs-oct31]. Native endpoints sit on `generativelanguage.googleapis.com`. [openai]
@@ -163,6 +176,16 @@ Projects with an approved zero data retention exception keep RAM-only caching.
 Setting `store=false` on an Interactions request stops conversation storage but
 still permits implicit caching, including SSD storage where eligible.
 L [refresh-dec6-1, refresh-dec6-2].
+
+### Gemini 4 cache pricing from January 12, 2027 [as-of 2026-12-20]
+
+Google says eligible Gemini 4 context will write to the cache by default at
+1.25 times the service tier's base input rate. The default minimum window
+for the 95% cached-read discount is five minutes. Gemini 3 and older models
+keep their prior rules. Batch keeps free implicit caching for now.
+A request can disable new writes and still read existing cache entries. On
+Interactions, `cache_control` applies to one turn and is not inherited through
+`previous_interaction_id`. L [refresh-dec20-4].
 
 ### Dedicated speech controls [as-of 2026-10-09]
 
