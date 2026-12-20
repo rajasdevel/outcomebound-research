@@ -11,7 +11,7 @@
   "weights": "open (Apache-2.0)",
   "access": [
     "Hugging Face weights openbmb/VoxCPM2 (about 2.29B parameters in the file listing)",
-    "voxcpm Python package, OpenBMB/VoxCPM repository, Nano-vLLM production serving, llama.cpp-omni for on-device inference",
+    "voxcpm Python package, OpenBMB/VoxCPM repository, Nano-vLLM and vLLM-Omni serving [gh-voxcpm], llama.cpp-omni for on-device inference",
     "Live playground on Hugging Face Spaces"
   ],
   "context_window": null,
@@ -26,7 +26,7 @@
   },
   "voice": {
     "duplex": "none",
-    "input_audio": "Text, with an optional description or style note in parentheses at the start; optional reference audio (16 kHz accepted) with its transcript [hf-voxcpm2]",
+    "input_audio": "Text, with an optional description or style note in parentheses at the start; optional reference audio (16 kHz accepted) with an optional exact transcript for Ultimate Cloning [hf-voxcpm2]",
     "output_audio": "48 kHz audio through the AudioVAE V2 with built-in super-resolution; a streaming generator is available [hf-voxcpm2]",
     "voices": "voice design from a description; custom cloning in three modes (basic, controllable with style notes, and reference plus transcript) [hf-voxcpm2]",
     "languages": [
@@ -46,7 +46,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "Open weights, free for commercial use under Apache-2.0. About 8 GB of GPU memory, with Python 3.10 or later, PyTorch 2.5 or later and CUDA 12 or later [hf-voxcpm2]. No hosted API price read"
+    "notes": "Open weights, free for commercial use under Apache-2.0. About 8 GB of GPU memory, with Python 3.10 or later (below 3.13 per the repository [gh-voxcpm]), PyTorch 2.5 or later and CUDA 12 or later [hf-voxcpm2]. No hosted API price read"
   },
   "benchmarks": [
     {
@@ -56,7 +56,7 @@
       "harness": "InstructTTSEval",
       "measured_by": "maker",
       "source": "gh-voxcpm",
-      "read": "2026-10-04"
+      "read": "2026-12-20"
     },
     {
       "name": "InstructTTSEval-ZH, APS (instruction-guided voice design)",
@@ -65,7 +65,7 @@
       "harness": "InstructTTSEval",
       "measured_by": "maker",
       "source": "gh-voxcpm",
-      "read": "2026-10-04"
+      "read": "2026-12-20"
     },
     {
       "name": "BreezeBlue Voice Design Benchmark, Role Fit",
@@ -74,16 +74,16 @@
       "harness": "BreezeBlue Voice Design Benchmark",
       "measured_by": "third-party-vendor",
       "source": "bb-blog2v",
-      "read": "2026-10-04"
+      "read": "2026-12-20"
     },
     {
-      "name": "BreezeBlue Voice Direction Benchmark, direction score (maximum 5)",
+      "name": "BreezeBlue Voice Direction Benchmark, direction score",
       "score": 2.49,
       "setting": "run by BreezeBlue; rank 6 of 6; speaker similarity 0.70",
       "harness": "BreezeBlue Voice Direction Benchmark",
       "measured_by": "third-party-vendor",
       "source": "bb-blog2v",
-      "read": "2026-10-04"
+      "read": "2026-12-20"
     }
   ],
   "prompting_guides": [
@@ -96,45 +96,46 @@
     {
       "id": "hf-voxcpm2",
       "url": "https://huggingface.co/openbmb/VoxCPM2",
-      "read": "2026-10-04",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     },
     {
       "id": "hf-voxcpm2-api",
       "url": "https://huggingface.co/api/models/openbmb/VoxCPM2",
-      "read": "2026-10-04",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     },
     {
       "id": "gh-voxcpm",
       "url": "https://github.com/OpenBMB/VoxCPM",
-      "read": "2026-10-04",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     },
     {
       "id": "bb-blog2v",
       "url": "https://breezeblue.ai/breeze-tts-2",
-      "read": "2026-10-04",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     }
   ],
-  "checked": "2026-10-04",
+  "checked": "2026-12-20",
   "unknown": [
     "released: the Hugging Face repository was created 2026-04-03 and the GitHub news entry says 2026.04 [hf-voxcpm2-api] [gh-voxcpm]",
-    "Artificial Analysis Speech Arena Elo: the model was not found in the Artificial Analysis list read",
     "hosted API: none named on the pages read",
-    "context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit",
-    "max_output: not applicable to a synthesis model",
     "pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes",
-    "system_card: the maker publishes no system card; the model card on the weights page is the nearest document",
     "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
     "Terminal-Bench 4.0: not applicable to a speech model",
     "Artificial Analysis Intelligence Index: not applicable to a speech model",
     "Artificial Analysis Coding Agent Index: not applicable to a speech model",
-    "METR 50% time horizon: not applicable to a speech model"
+    "METR 50% time horizon: not applicable to a speech model",
+    "Artificial Analysis Speech Arena Elo: no score verified for this checkpoint",
+    "context_window: see voice.session_limit for the combined sequence limit. No separate text budget verified",
+    "max_output: no fixed output limit verified",
+    "system_card: no separate system card verified in the sources read",
+    "status: ga is the library classification for released weights. It does not imply a hosted service commitment."
   ]
 }

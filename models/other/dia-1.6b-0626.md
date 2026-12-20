@@ -1,5 +1,5 @@
 ---
-last_checked: 2026-10-04
+last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
   - https://github.com/nari-labs/dia
@@ -9,7 +9,7 @@ sources:
 
 # Dia 1.6B (0626)
 
-Dia 1.6B (0626) is an open-weight dialogue speech model of Nari Labs, class Dia, generation 1, with 1.6B parameters. It speaks English from a script with two speaker tags and adds 21 non-verbal sounds through inline tags such as laughs and coughs. Emotion and tone come from an audio prompt, not from a written instruction. This makes it a weak voice actor model: it directs non-verbal sounds by tag and delivery only by example audio. It is in this folder because Nari Labs' Dia is a widely used open model and the sounds fall inside the definition. The newer Dia2 (November 2025) documents no tags and no delivery control, so it has no file; it streams and limits output to 2 minutes [gh-dia2]. Maker-specific facts are in this file.
+Dia 1.6B (0626) is an open-weight dialogue speech model of Nari Labs, classified here as Dia generation 1, with 1.6B parameters. It speaks English from a script with two speaker tags and adds 21 non-verbal sounds through inline tags such as laughs and coughs. Emotion and tone come from an audio prompt, not from a written instruction. This makes it a weak voice actor model: it directs non-verbal sounds by tag and delivery only by example audio. It is in this folder because Nari Labs' Dia is a widely used open model and the sounds fall inside the definition. Dia2 documents speaker tags and audio conditioning. Its README does not document the non-verbal tags used here, so it has no file. It streams and limits output to 2 minutes [gh-dia2]. Maker-specific facts are in this file.
 
 ## At a glance
 
@@ -35,7 +35,7 @@ Dia 1.6B (0626) is an open-weight dialogue speech model of Nari Labs, class Dia,
 | Voice languages | English [gh-dia] |
 | Turn detection | none: a synthesis model; the two speaker tags mark turns inside the script [gh-dia] |
 | Interruption | Not a conversation model |
-| Voice latency | The README table gives realtime factors of x2.1 with compile and x1.5 without, in bfloat16 (generation speed relative to real time, on an unnamed GPU); no time-to-first-audio figure [gh-dia] |
+| Voice latency | The README table gives realtime factors of x2.1 with compile and x1.5 without, in bfloat16 (generation speed relative to real time, on an RTX 4090); no time-to-first-audio figure [gh-dia] |
 | Session limit | The README advises input that gives 5 to 20 seconds of audio; shorter sounds unnatural and longer speeds up unnaturally [gh-dia] |
 | Reasoning control | none |
 | Price | unknown per Mtok; Open weights, free under Apache-2.0. About 4.4 GB of GPU memory in bfloat16 per the README table [gh-dia]. A larger hosted version had a waitlist at the time of the README [gh-dia] |
@@ -44,8 +44,8 @@ Dia 1.6B (0626) is an open-weight dialogue speech model of Nari Labs, class Dia,
 | Prompting guides | [github.com/nari-labs/dia](https://github.com/nari-labs/dia) |
 | System card | unknown |
 | Model page | [github.com/nari-labs/dia](https://github.com/nari-labs/dia) |
-| Card checked | 2026-10-04 |
-| Not found | released: the revision named 0626 was uploaded 2025-06-26; the original Dia-1.6B dates from 2025-04-20 [hf-dia-api]; voice.output_audio: no sample rate is stated; benchmarks: no independent or maker measurement of tag control was read; Artificial Analysis Speech Arena Elo: no Dia entry was found in the Artificial Analysis list read; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model |
+| Card checked | 2026-12-20 |
+| Not found | released: repository creation on 2025-06-26 is a proxy for this revision. The upload date is UNVERIFIED [hf-dia-api]; voice.output_audio: no sample rate is stated; benchmarks: no independent or maker measurement of tag control was read; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; Artificial Analysis Speech Arena Elo: no score verified for this checkpoint; context_window: no fixed context limit verified for this checkpoint; max_output: no fixed output limit verified; system_card: no separate system card verified in the sources read; status: ga is the library classification for released weights. It does not imply a hosted service commitment. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -56,7 +56,7 @@ Dia 1.6B (0626) is an open-weight dialogue speech model of Nari Labs, class Dia,
 - **Non-verbal tags.** Parenthesis tags: laughs, clears throat, sighs, gasps, coughs, singing, sings, mumbles, beep, groans, sniffs, claps, screams, inhales, exhales, applause, burps, humming, sneezes, chuckle and whistles. The README says these listed tags are recognised but may still give unexpected output. It says to use tags sparingly and only from the list, because overused or unlisted tags may cause artifacts [gh-dia].
 - **Emotion and tone.** Condition on an audio prompt. The README says audio conditioning gives emotion and tone control [gh-dia].
 - **Audio prompt rules.** An audio prompt needs the transcript of the clip before the script, marked with the speaker tags. The README advises a clip of 5 to 10 seconds (about 86 tokens per second). It also advises ending the prompt text with the second-to-last speaker's tag, which improves the end of the audio [gh-dia].
-- **Length.** The README advises input that gives 5 to 20 seconds of audio [gh-dia].
+- **Length.** The README advises input that gives 5 to 20 seconds of audio. Its example uses `max_new_tokens=3072`. Neither establishes a hard limit [gh-dia].
 
 ### Reasoning and effort
 
@@ -108,11 +108,11 @@ Example: `guidance_scale` 3.0, `temperature` 1.8, `top_p` 0.90, `top_k` 45, `max
 
 ### Migrating from the previous generation
 
-The original Dia-1.6B (2025-04-20) is the earlier revision of the same model. Dia2 (1B and 2B, 2025-11-19) is a streaming model that conditions on audio. It limits output to 2 minutes. The pages read document `[S1]` and `[S2]` tags and no non-verbal tags [gh-dia2].
+Dia2 (1B and 2B) is a streaming model that conditions on audio. It limits output to 2 minutes. The pages read document `[S1]` and `[S2]` tags and no non-verbal tags [gh-dia2].
 
 ## What the system card reports
 
-Nari Labs publishes no system card. The README forbids identity misuse, deceptive content and illegal use [gh-dia].
+No separate system card was found in the sources read. The README forbids identity misuse, deceptive content and illegal use [gh-dia].
 
 ## Behaviour observed in practice
 
@@ -129,6 +129,6 @@ None read. The README table lists speed and memory only [gh-dia].
 
 ## Sources
 
-- [gh-dia] https://github.com/nari-labs/dia (kind L, read 2026-10-04)
-- [hf-dia-api] https://huggingface.co/api/models/nari-labs/Dia-1.6B-0626 (kind L, read 2026-10-04)
-- [gh-dia2] https://github.com/nari-labs/dia2 (kind L, read 2026-10-04)
+- [gh-dia] https://github.com/nari-labs/dia (kind L, read 2026-12-20)
+- [hf-dia-api] https://huggingface.co/api/models/nari-labs/Dia-1.6B-0626 (kind L, read 2026-12-20)
+- [gh-dia2] https://github.com/nari-labs/dia2 (kind L, read 2026-12-20)

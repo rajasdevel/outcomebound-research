@@ -363,7 +363,7 @@ and run `make render`.
 | GPT-4o mini TTS | OpenAI | GPT-4o mini TTS | unknown | deprecated (retires 2027-01-06) | 2025-03-20 | voice, no duplex | [openai/gpt-4o-mini-tts.md](openai/gpt-4o-mini-tts.md) |
 | GPT-4o Transcribe | OpenAI | GPT Transcribe | 1 | deprecated (retires 2027-02-26) | 2025-03-20 | voice, no duplex | [openai/gpt-4o-transcribe.md](openai/gpt-4o-transcribe.md) |
 | VoxCPM2 | OpenBMB | VoxCPM | 2 | ga | 2026-04-03 | voice, no duplex | [other/voxcpm2.md](other/voxcpm2.md) |
-| MOSS-VoiceGenerator | OpenMOSS (MOSI.AI) | MOSS-VoiceGenerator | unknown | ga | 2026-02-08 | voice, no duplex | [other/moss-voicegenerator.md](other/moss-voicegenerator.md) |
+| MOSS-VoiceGenerator | OpenMOSS (MOSS AI) | MOSS-VoiceGenerator | unknown | ga | 2026-02-08 | voice, no duplex | [other/moss-voicegenerator.md](other/moss-voicegenerator.md) |
 | Reflection Beam 1.0 (501B-A23B) | Reflection | Beam | 1.0 | ga | 2026-10-16 | - | [other/Beam-1.0-501B-A23B.md](other/Beam-1.0-501B-A23B.md) |
 | Dramabox | Resemble AI | Dramabox | 1 | ga | 2026-04-17 | voice, no duplex | [resemble-ai/dramabox.md](resemble-ai/dramabox.md) |
 | Chatterbox-Nano | Resemble AI | Chatterbox Turbo | 1 | ga | 2026-04-14 | voice, no duplex | [resemble-ai/chatterbox-nano.md](resemble-ai/chatterbox-nano.md) |

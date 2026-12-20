@@ -1,5 +1,5 @@
 ---
-last_checked: 2026-10-04
+last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
   - https://huggingface.co/openbmb/VoxCPM2
@@ -25,12 +25,12 @@ VoxCPM2 is an open-weight speech synthesis model of OpenBMB, class VoxCPM, gener
 | Released | 2026-04-03 |
 | Status | ga |
 | Weights | open (Apache-2.0) |
-| Access | Hugging Face weights openbmb/VoxCPM2 (about 2.29B parameters in the file listing); voxcpm Python package, OpenBMB/VoxCPM repository, Nano-vLLM production serving, llama.cpp-omni for on-device inference; Live playground on Hugging Face Spaces |
+| Access | Hugging Face weights openbmb/VoxCPM2 (about 2.29B parameters in the file listing); voxcpm Python package, OpenBMB/VoxCPM repository, Nano-vLLM and vLLM-Omni serving [gh-voxcpm], llama.cpp-omni for on-device inference; Live playground on Hugging Face Spaces |
 | Context window | unknown |
 | Max output | unknown |
 | Modalities | input text; output audio |
 | Voice duplex | none |
-| Voice input audio | Text, with an optional description or style note in parentheses at the start; optional reference audio (16 kHz accepted) with its transcript [hf-voxcpm2] |
+| Voice input audio | Text, with an optional description or style note in parentheses at the start; optional reference audio (16 kHz accepted) with an optional exact transcript for Ultimate Cloning [hf-voxcpm2] |
 | Voice output audio | 48 kHz audio through the AudioVAE V2 with built-in super-resolution; a streaming generator is available [hf-voxcpm2] |
 | Voices | voice design from a description; custom cloning in three modes (basic, controllable with style notes, and reference plus transcript) [hf-voxcpm2] |
 | Voice languages | 30 languages (Arabic, Burmese, Chinese, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Indonesian, Italian, Japanese, Khmer, Korean, Lao, Malay, Norwegian, Polish, Portuguese, Russian, Spanish, Swahili, Swedish, Tagalog, Thai, Turkish, Vietnamese) and 9 Chinese dialects; no language tag needed [hf-voxcpm2] |
@@ -39,14 +39,14 @@ VoxCPM2 is an open-weight speech synthesis model of OpenBMB, class VoxCPM, gener
 | Voice latency | OpenBMB: real-time factor about 0.30 on an RTX 4090, about 0.13 with Nano-vLLM; no time-to-first-audio figure on the pages read [hf-voxcpm2] |
 | Session limit | The model has a maximum sequence length of 8,192 tokens at a 6.25 Hz language-model token rate [hf-voxcpm2] |
 | Reasoning control | none |
-| Price | unknown per Mtok; Open weights, free for commercial use under Apache-2.0. About 8 GB of GPU memory, with Python 3.10 or later, PyTorch 2.5 or later and CUDA 12 or later [hf-voxcpm2]. No hosted API price read |
+| Price | unknown per Mtok; Open weights, free for commercial use under Apache-2.0. About 8 GB of GPU memory, with Python 3.10 or later (below 3.13 per the repository [gh-voxcpm]), PyTorch 2.5 or later and CUDA 12 or later [hf-voxcpm2]. No hosted API price read |
 | Key benchmarks | none recorded |
-| Other benchmarks | InstructTTSEval-EN, APS (instruction-guided voice design): 84.2 (OpenBMB's table; DSD 83.2 and RP 71.4; Qwen3TTS-12Hz-1.7B-VD scores 82.9, 82.4 and 68.4 in the same table, InstructTTSEval, maker) [gh-voxcpm](https://github.com/OpenBMB/VoxCPM); InstructTTSEval-ZH, APS (instruction-guided voice design): 85.2 (OpenBMB's table; DSD 71.5 and RP 60.8; Qwen3TTS-12Hz-1.7B-VD scores 85.2, 81.1 and 65.1, InstructTTSEval, maker) [gh-voxcpm](https://github.com/OpenBMB/VoxCPM); BreezeBlue Voice Design Benchmark, Role Fit: 55.28 (run by BreezeBlue, a competing maker; rank 7 of 7; voice diversity 509, BreezeBlue Voice Design Benchmark, third-party-vendor) [bb-blog2v](https://breezeblue.ai/breeze-tts-2); BreezeBlue Voice Direction Benchmark, direction score (maximum 5): 2.49 (run by BreezeBlue; rank 6 of 6; speaker similarity 0.70, BreezeBlue Voice Direction Benchmark, third-party-vendor) [bb-blog2v](https://breezeblue.ai/breeze-tts-2) |
+| Other benchmarks | InstructTTSEval-EN, APS (instruction-guided voice design): 84.2 (OpenBMB's table; DSD 83.2 and RP 71.4; Qwen3TTS-12Hz-1.7B-VD scores 82.9, 82.4 and 68.4 in the same table, InstructTTSEval, maker) [gh-voxcpm](https://github.com/OpenBMB/VoxCPM); InstructTTSEval-ZH, APS (instruction-guided voice design): 85.2 (OpenBMB's table; DSD 71.5 and RP 60.8; Qwen3TTS-12Hz-1.7B-VD scores 85.2, 81.1 and 65.1, InstructTTSEval, maker) [gh-voxcpm](https://github.com/OpenBMB/VoxCPM); BreezeBlue Voice Design Benchmark, Role Fit: 55.28 (run by BreezeBlue, a competing maker; rank 7 of 7; voice diversity 509, BreezeBlue Voice Design Benchmark, third-party-vendor) [bb-blog2v](https://breezeblue.ai/breeze-tts-2); BreezeBlue Voice Direction Benchmark, direction score: 2.49 (run by BreezeBlue; rank 6 of 6; speaker similarity 0.70, BreezeBlue Voice Direction Benchmark, third-party-vendor) [bb-blog2v](https://breezeblue.ai/breeze-tts-2) |
 | Prompting guides | [huggingface.co/openbmb/VoxCPM2](https://huggingface.co/openbmb/VoxCPM2); [voxcpm.readthedocs.io/en/latest/](https://voxcpm.readthedocs.io/en/latest/) |
 | System card | unknown |
 | Model page | [github.com/OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM) |
-| Card checked | 2026-10-04 |
-| Not found | released: the Hugging Face repository was created 2026-04-03 and the GitHub news entry says 2026.04 [hf-voxcpm2-api] [gh-voxcpm]; Artificial Analysis Speech Arena Elo: the model was not found in the Artificial Analysis list read; hosted API: none named on the pages read; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model |
+| Card checked | 2026-12-20 |
+| Not found | released: the Hugging Face repository was created 2026-04-03 and the GitHub news entry says 2026.04 [hf-voxcpm2-api] [gh-voxcpm]; hosted API: none named on the pages read; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; Artificial Analysis Speech Arena Elo: no score verified for this checkpoint; context_window: see voice.session_limit for the combined sequence limit. No separate text budget verified; max_output: no fixed output limit verified; system_card: no separate system card verified in the sources read; status: ga is the library classification for released weights. It does not imply a hosted service commitment. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -95,7 +95,7 @@ Turn-taking does not apply.
 
 **How to direct delivery.** The direction is a short description or style note in parentheses at the head of the text. The card gives three kinds of note: a voice description (gender, age, tone, emotion, pace), a style note for a cloned voice (emotion, pace, expression) and none, where the model infers delivery from the text. The notes are free text; the card lists no closed vocabulary [hf-voxcpm2].
 
-**Strength.** On InstructTTSEval (voice design), OpenBMB reports attribute scores of 85.2 (Chinese) and 84.2 (English). It is ahead of Qwen3-TTS-1.7B-VD on all three English scores. It is level with it on Chinese attribute perception and behind it on the Chinese description and response scores. BreezeBlue runs benchmarks as a competing maker. They rank the model last of six on voice direction (2.49 of 5) and last of seven on voice design role fit [gh-voxcpm] [bb-blog2v].
+**Strength.** On InstructTTSEval (voice design), OpenBMB reports APS scores of 85.2 (Chinese) and 84.2 (English). It is ahead of Qwen3-TTS-1.7B-VD on all three English scores. It is level with it on Chinese APS and behind it on the Chinese DSD and RP scores. BreezeBlue runs benchmarks as a competing maker. They rank the model last of six on voice direction (2.49) and last of seven on voice design role fit [gh-voxcpm] [bb-blog2v].
 
 **What fails.** Results vary between runs for design and style control; very long or highly expressive input can be unstable; performance differs by language with training data [hf-voxcpm2].
 
@@ -111,7 +111,7 @@ Turn-taking does not apply.
 
 ### Sampling and API parameters
 
-Python: `cfg_value`, `inference_timesteps`, `reference_wav_path`, `prompt_wav_path`, `prompt_text`, and a `load_denoiser` flag [hf-voxcpm2].
+The repository specifies Python 3.10 to 3.12 and documents vLLM-Omni serving [gh-voxcpm]. Python options include `cfg_value`, `inference_timesteps`, `reference_wav_path`, `prompt_wav_path`, `prompt_text`, and a `load_denoiser` flag [hf-voxcpm2].
 
 ### Migrating from the previous generation
 
@@ -119,7 +119,7 @@ VoxCPM1.5 (0.6B, 44.1 kHz, Chinese and English) uses continuation cloning only. 
 
 ## What the system card reports
 
-OpenBMB publishes no system card. The card's limitations section forbids impersonation, fraud and disinformation, and asks that AI-generated content be labelled [hf-voxcpm2].
+No separate system card was found in the sources read. The card's limitations section forbids impersonation, fraud and disinformation, and asks that AI-generated content be labelled [hf-voxcpm2].
 
 ## Behaviour observed in practice
 
@@ -138,7 +138,7 @@ Maker (OpenBMB): InstructTTSEval-EN APS 84.2, DSD 83.2, RP 71.4; ZH APS 85.2, DS
 
 ## Sources
 
-- [hf-voxcpm2] https://huggingface.co/openbmb/VoxCPM2 (kind L, read 2026-10-04)
-- [hf-voxcpm2-api] https://huggingface.co/api/models/openbmb/VoxCPM2 (kind L, read 2026-10-04)
-- [gh-voxcpm] https://github.com/OpenBMB/VoxCPM (kind L, read 2026-10-04)
-- [bb-blog2v] https://breezeblue.ai/breeze-tts-2 (kind L, read 2026-10-04)
+- [hf-voxcpm2] https://huggingface.co/openbmb/VoxCPM2 (kind L, read 2026-12-20)
+- [hf-voxcpm2-api] https://huggingface.co/api/models/openbmb/VoxCPM2 (kind L, read 2026-12-20)
+- [gh-voxcpm] https://github.com/OpenBMB/VoxCPM (kind L, read 2026-12-20)
+- [bb-blog2v] https://breezeblue.ai/breeze-tts-2 (kind L, read 2026-12-20)
