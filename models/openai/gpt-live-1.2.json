@@ -12,7 +12,7 @@
   "access": [
     "OpenAI Live sessions over WebRTC"
   ],
-  "context_window": null,
+  "context_window": 128000,
   "max_output": null,
   "modalities": {
     "input": [
@@ -29,9 +29,9 @@
     "duplex": "full",
     "input_audio": "WebRTC microphone",
     "output_audio": "WebRTC speech",
-    "voices": "Built-in voices selected at startup",
+    "voices": "38 options in the GPT-Live guide, selected at startup [ol]",
     "languages": [
-      "Voice options include Mandarin Chinese, Spanish, Turkish, Korean, Indian English and Egyptian Arabic"
+      "Voice table: Arabic, English, French, German, Hindi, Japanese, Korean, Mandarin Chinese, Portuguese, Spanish and Turkish [ol]"
     ],
     "turn_detection": "Speech eagerness controls pauses",
     "interruption": "Can listen while speaking. Backend work continues independently.",
@@ -95,7 +95,7 @@
   ],
   "checked": "2026-12-20",
   "unknown": [
-    "context_window: not stated for Live sessions",
+    "context_window: GPT-Live family default [ol]. A separate limit for 1.2 was not verified.",
     "max_output: no per-reply ceiling verified",
     "pricing_usd_per_mtok: session billing, no equivalent token rate for the call",
     "voice.latency: not established in the cited session or model documentation",

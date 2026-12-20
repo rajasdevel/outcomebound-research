@@ -34,7 +34,7 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Modalities | input text, image; output text |
 | Reasoning control | effort: low, high, max (default high) |
 | Price | $0.105 in / $0.3 out per Mtok; cached input $0.0125; Mistral hosted USD list prices. The weights have separate licence conditions. |
-| Key benchmarks | Terminal-Bench 4.1: 25.8 (Max, Artificial Analysis evaluation as reported in the Mistral card, Mistral Vibe, independent) [mnh](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md); Terminal-Bench 4.1: 32.8 (Percent, model evaluation. Individual effort not specified in the result, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [amn](https://artificialanalysis.ai/models/mistral-5-0-nano); Artificial Analysis Intelligence Index v5.1: 33 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [amn](https://artificialanalysis.ai/models/mistral-5-0-nano); Artificial Analysis Coding Agent Index v2.1: 31.1 (Max, Artificial Analysis evaluation as reported in the Mistral card, Mistral Vibe, independent) [mnh](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md) |
+| Key benchmarks | Terminal-Bench 4.1: 25.8 (Max effort, maker-reported result. The card does not identify the operator, Mistral Vibe, maker) [mnh](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md); Terminal-Bench 4.1: 32.8 (Percent, max effort, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [amn](https://artificialanalysis.ai/models/mistral-5-0-nano); Artificial Analysis Intelligence Index v5.1: 33 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [amn](https://artificialanalysis.ai/models/mistral-5-0-nano); Artificial Analysis Coding Agent Index v2.1: 31.1 (Max effort, maker-reported result. The card does not identify the operator, Mistral Vibe, maker) [mnh](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md) |
 | Other benchmarks | none recorded |
 | Prompting guides | [huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md) |
 | System card | [huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md) |
@@ -59,7 +59,7 @@ The API lists text and reasoning output with a 256K output ceiling. The card use
 
 ### Tools and agents
 
-Function calls, connectors and the Agents and Conversations interface are listed. Mistral suggests naming the tools for each step.
+Function calls, connectors and the Agents and Conversations interface are listed. Mistral recommends defining the tools the model can call.
 
 ### Coding
 
@@ -95,7 +95,7 @@ The public Artificial Analysis table shows 33 at max (M, [aa]). The weights card
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [amn]). The separate Terminal-Bench score is a percentage. The weights card also reports a separate Artificial Analysis agent run in Mistral Vibe. Its Terminal-Bench 4.1 result does not answer the 4.0 comparison.
+The independent index uses v5.1 (M, [amn]). Artificial Analysis reports the model result at max effort. The separate Mistral Vibe results come from the weights card (L). The table labels them as maker reports because the operator is unverified. Both Terminal-Bench results use 4.1, not 4.0.
 
 ## Open questions
 

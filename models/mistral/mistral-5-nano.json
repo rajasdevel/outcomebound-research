@@ -53,25 +53,25 @@
     {
       "name": "Artificial Analysis Coding Agent Index v2.1",
       "score": 31.1,
-      "setting": "Max, Artificial Analysis evaluation as reported in the Mistral card",
+      "setting": "Max effort, maker-reported result. The card does not identify the operator",
       "harness": "Mistral Vibe",
-      "measured_by": "independent",
+      "measured_by": "maker",
       "source": "mnh",
       "read": "2026-12-20"
     },
     {
       "name": "Terminal-Bench 4.1",
       "score": 25.8,
-      "setting": "Max, Artificial Analysis evaluation as reported in the Mistral card",
+      "setting": "Max effort, maker-reported result. The card does not identify the operator",
       "harness": "Mistral Vibe",
-      "measured_by": "independent",
+      "measured_by": "maker",
       "source": "mnh",
       "read": "2026-12-20"
     },
     {
       "name": "Terminal-Bench 4.1",
       "score": 32.8,
-      "setting": "Percent, model evaluation. Individual effort not specified in the result",
+      "setting": "Percent, max effort",
       "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
       "measured_by": "independent",
       "source": "amn",

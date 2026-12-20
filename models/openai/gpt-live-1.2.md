@@ -29,14 +29,14 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Status | ga |
 | Weights | closed |
 | Access | OpenAI Live sessions over WebRTC |
-| Context window | unknown |
+| Context window | 128k tokens |
 | Max output | unknown |
 | Modalities | input audio, text, video; output audio, text |
 | Voice duplex | full |
 | Voice input audio | WebRTC microphone |
 | Voice output audio | WebRTC speech |
-| Voices | Built-in voices selected at startup |
-| Voice languages | Voice options include Mandarin Chinese, Spanish, Turkish, Korean, Indian English and Egyptian Arabic |
+| Voices | 38 options in the GPT-Live guide, selected at startup [ol] |
+| Voice languages | Voice table: Arabic, English, French, German, Hindi, Japanese, Korean, Mandarin Chinese, Portuguese, Spanish and Turkish [ol] |
 | Turn detection | Speech eagerness controls pauses |
 | Interruption | Can listen while speaking. Backend work continues independently. |
 | Voice latency | unknown |
@@ -49,7 +49,7 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | System card | unknown |
 | Model page | [developers.openai.com/api/docs/models/gpt-live-1.2.md](https://developers.openai.com/api/docs/models/gpt-live-1.2.md) |
 | Card checked | 2026-12-20 |
-| Not found | context_window: not stated for Live sessions; max_output: no per-reply ceiling verified; pricing_usd_per_mtok: session billing, no equivalent token rate for the call; voice.latency: not established in the cited session or model documentation; voice.session_limit: not established in the cited session or model documentation; system_card: no separate assessment for this exact model verified in the sources below; reasoning: no separate effort levels or default documented for this task; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
+| Not found | context_window: GPT-Live family default [ol]. A separate limit for 1.2 was not verified.; max_output: no per-reply ceiling verified; pricing_usd_per_mtok: session billing, no equivalent token rate for the call; voice.latency: not established in the cited session or model documentation; voice.session_limit: not established in the cited session or model documentation; system_card: no separate assessment for this exact model verified in the sources below; reasoning: no separate effort levels or default documented for this task; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
 <!-- card:end -->
 
 ## How to instruct it
@@ -72,11 +72,11 @@ A backend handles actions such as changing an order. Stopping speech does not ca
 
 ### Coding
 
-The SDK integration keeps permission checks and confirmations in application code.
+OpenAI assigns permission checks and confirmations to the application [otl].
 
 ### Long context and retrieval
 
-The session accepts earlier text messages. The model page does not state a token ceiling.
+OpenAI gives a default of 128,000 tokens for GPT-Live, including instructions, conversation text and audio outside the transcript. The guide does not give a separate limit for 1.2. Older details can drop out when the service summarizes history [ol].
 
 ### Structured output
 

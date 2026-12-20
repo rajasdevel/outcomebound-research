@@ -35,7 +35,7 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Modalities | input video, image, text, file; output text |
 | Reasoning control | effort: low, high, max (default max) |
 | Price | $1.4 in / $4.4 out per Mtok; cached input $0.26; Z.ai list prices. Cached storage is temporarily free. Bedrock billing is separate. |
-| Key benchmarks | Terminal-Bench 4.1: 46.5 (Percent, model evaluation. Individual effort not specified in the result, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Artificial Analysis Intelligence Index v5.1: 37 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [az](https://artificialanalysis.ai/models/glm-5-4) |
+| Key benchmarks | Terminal-Bench 4.1: 46.5 (Percent, max effort, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Artificial Analysis Intelligence Index v5.1: 37 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [az](https://artificialanalysis.ai/models/glm-5-4) |
 | Other benchmarks | none recorded |
 | Prompting guides | [docs.z.ai/guides/overview/migrate-to-glm-new.md](https://docs.z.ai/guides/overview/migrate-to-glm-new.md); [docs.z.ai/guides/llm/glm-5.4](https://docs.z.ai/guides/llm/glm-5.4) |
 | System card | unknown |
@@ -96,7 +96,7 @@ The independent index row covers one effort setting (M, [az]). Latency and cost 
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [az]). The separate Terminal-Bench score is a percentage. No matching Terminal-Bench 4.0 result was verified.
+The independent index uses v5.1 (M, [az]). The Terminal-Bench 4.1 percentage and the index score both use max effort. No matching Terminal-Bench 4.0 result was verified.
 
 ## Open questions
 

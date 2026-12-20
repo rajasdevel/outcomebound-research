@@ -36,7 +36,7 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Modalities | input text, image, audio; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max |
 | Price | $8 in / $40 out per Mtok; cached input $0.4; Standard short text requests. Above 272,000 input tokens the entire request costs $16 input, $0.80 cached and $60 output per million. Short cache writes cost $10 for 30 minutes or $20 for 12 hours. |
-| Key benchmarks | Terminal-Bench 4.1: 63.6 (Percent, model evaluation. Individual effort not specified in the result, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [ao](https://artificialanalysis.ai/models/gpt-6-3-astra); Artificial Analysis Intelligence Index v5.1: 61 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [ao](https://artificialanalysis.ai/models/gpt-6-3-astra) |
+| Key benchmarks | Terminal-Bench 4.1: 63.6 (Percent, persistent reasoning, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [ao](https://artificialanalysis.ai/models/gpt-6-3-astra); Artificial Analysis Intelligence Index v5.1: 61 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [ao](https://artificialanalysis.ai/models/gpt-6-3-astra) |
 | Other benchmarks | none recorded |
 | Prompting guides | [developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra](https://developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra); [developers.openai.com/api/docs/guides/persistent-reasoning.md](https://developers.openai.com/api/docs/guides/persistent-reasoning.md) |
 | System card | [deploymentsafety.openai.com/gpt-6-3-astra](https://deploymentsafety.openai.com/gpt-6-3-astra) |
@@ -49,7 +49,7 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 
 ### Setting up the prompt
 
-OpenAI suggests starting with the previous prompt and testing the removal of broad style rules one at a time. Keep explicit acceptance checks.
+OpenAI suggests starting with the previous prompt and testing the removal of broad style rules one at a time. The guide retains the conventions and formats the application depends on [om].
 
 ### Reasoning and effort
 
@@ -97,7 +97,7 @@ The independent index row covers one effort setting (M, [ao]). Latency and cost 
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [ao]). The separate Terminal-Bench score is a percentage. No matching Terminal-Bench 4.0 result was verified.
+The independent index uses v5.1 (M, [ao]). The index score uses max effort. The Terminal-Bench 4.1 percentage uses persistent reasoning. No matching Terminal-Bench 4.0 result was verified.
 
 ## Open questions
 

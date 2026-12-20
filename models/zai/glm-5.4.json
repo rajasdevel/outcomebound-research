@@ -56,7 +56,7 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 46.5,
-      "setting": "Percent, model evaluation. Individual effort not specified in the result",
+      "setting": "Percent, max effort",
       "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
       "measured_by": "independent",
       "source": "az",

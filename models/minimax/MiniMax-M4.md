@@ -37,7 +37,7 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default max) |
 | Price | $0.8 in / $3.1 out per Mtok; cached input $0.05; Default endpoint. US partner hosting costs $1.20 input, $4.65 output and $0.075 cached. Per million tokens. |
-| Key benchmarks | Terminal-Bench 4.1: 56.1 (Percent, model evaluation. Individual effort not specified in the result, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [ax](https://artificialanalysis.ai/models/minimax-m4); Artificial Analysis Intelligence Index v5.1: 43 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [ax](https://artificialanalysis.ai/models/minimax-m4) |
+| Key benchmarks | Terminal-Bench 4.1: 56.1 (Percent, max effort, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [ax](https://artificialanalysis.ai/models/minimax-m4); Artificial Analysis Intelligence Index v5.1: 43 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [ax](https://artificialanalysis.ai/models/minimax-m4) |
 | Other benchmarks | none recorded |
 | Prompting guides | [platform.minimax.io/docs/guides/text-generation.md](https://platform.minimax.io/docs/guides/text-generation.md); [platform.minimax.io/docs/guides/text-models-matrix.md](https://platform.minimax.io/docs/guides/text-models-matrix.md) |
 | System card | unknown |
@@ -98,7 +98,7 @@ The independent index row covers one effort setting (M, [ax]). Latency and cost 
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [ax]). The separate Terminal-Bench score is a percentage. No matching Terminal-Bench 4.0 result was verified.
+The independent index uses v5.1 (M, [ax]). The Terminal-Bench 4.1 percentage and the index score both use max effort. No matching Terminal-Bench 4.0 result was verified.
 
 ## Open questions
 

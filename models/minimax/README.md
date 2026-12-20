@@ -84,9 +84,10 @@ Other facts about the line:
 
 - A dialogue model, MiniMax-M2-her (64K context, replies of up to 2,048 tokens, role-play and character chat), has no
   file here. [as-of 2026-10-31] MiniMax's model list marks it retired. [minimax-model-list, openrouter-models]
-- Classes in this library [as-of 2026-10-31]: MiniMax M (M3 and M2.7) and MiniMax M Flash (M3.1 Flash). MiniMax's pages
-  call M3.1 Flash "the latest M-series language model", so it could be read as the 3.1 generation of the M class, which
-  would leave M2.7 outside the two-generation scope. It stays a separate Flash class here because its id says Flash, the
+- Classes in this library [as-of 2026-12-20]: MiniMax M (M4 and M3) and MiniMax M Flash (M3.1 Flash).
+  At the October 31 review, MiniMax's pages
+  called M3.1 Flash "the latest M-series language model", so it could be read as the 3.1 generation of the M class, which
+  would have put M2.7 outside the two-generation scope at that time. Flash stays separate because its id says Flash, the
   launch post calls it a next-generation Flash model and says a Pro model will follow, and no non-Flash M3.1 exists. The
   M3.1 Flash card replaced the preview card, because MiniMax retired the preview. [minimax-text-generation,
   minimax-m31-blog, minimax-m-plan]

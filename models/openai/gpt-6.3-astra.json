@@ -57,7 +57,7 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 63.6,
-      "setting": "Percent, model evaluation. Individual effort not specified in the result",
+      "setting": "Percent, persistent reasoning",
       "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
       "measured_by": "independent",
       "source": "ao",

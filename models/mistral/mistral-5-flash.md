@@ -34,7 +34,7 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Modalities | input text, image; output text |
 | Reasoning control | effort: low, high, max (default high) |
 | Price | $0.21 in / $0.6 out per Mtok; cached input $0.025; Mistral hosted USD list prices. The weights have separate licence conditions. |
-| Key benchmarks | Terminal-Bench 4.1: 47 (Max, Artificial Analysis evaluation as reported in the Mistral card, Mistral Vibe, independent) [mfh](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md); Terminal-Bench 4.1: 44.4 (Percent, model evaluation. Individual effort not specified in the result, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [amf](https://artificialanalysis.ai/models/mistral-5-0-flash); Artificial Analysis Intelligence Index v5.1: 37 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [amf](https://artificialanalysis.ai/models/mistral-5-0-flash); Artificial Analysis Coding Agent Index v2.1: 43.1 (Max, Artificial Analysis evaluation as reported in the Mistral card, Mistral Vibe, independent) [mfh](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md) |
+| Key benchmarks | Terminal-Bench 4.1: 47 (Max effort, maker-reported result. The card does not identify the operator, Mistral Vibe, maker) [mfh](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md); Terminal-Bench 4.1: 44.4 (Percent, max effort, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [amf](https://artificialanalysis.ai/models/mistral-5-0-flash); Artificial Analysis Intelligence Index v5.1: 37 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [amf](https://artificialanalysis.ai/models/mistral-5-0-flash); Artificial Analysis Coding Agent Index v2.1: 43.1 (Max effort, maker-reported result. The card does not identify the operator, Mistral Vibe, maker) [mfh](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md) |
 | Other benchmarks | none recorded |
 | Prompting guides | [huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md) |
 | System card | [huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md) |
@@ -59,7 +59,7 @@ The API lists text and reasoning output with a 256K output ceiling. The card use
 
 ### Tools and agents
 
-Function calls, connectors and the Agents and Conversations interface are listed. Mistral suggests naming the tools for each step.
+Function calls, connectors and the Agents and Conversations interface are listed. Mistral recommends defining the tools the model can call.
 
 ### Coding
 
@@ -95,7 +95,7 @@ The public Artificial Analysis table shows 37 at max (M, [aa]). The weights card
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [amf]). The separate Terminal-Bench score is a percentage. The weights card also reports a separate Artificial Analysis agent run in Mistral Vibe. Its Terminal-Bench 4.1 result does not answer the 4.0 comparison.
+The independent index uses v5.1 (M, [amf]). Artificial Analysis reports the model result at max effort. The separate Mistral Vibe results come from the weights card (L). The table labels them as maker reports because the operator is unverified. Both Terminal-Bench results use 4.1, not 4.0.
 
 ## Open questions
 
