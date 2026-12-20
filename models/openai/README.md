@@ -261,7 +261,7 @@ OpenAI also sells voice models. Speech-to-speech models take speech in and give 
 | GPT-Live 1 | `gpt-live-1` | 2026-09-10 in the API; in ChatGPT 2026-07-08 | full-duplex voice model that hands reasoning to a backend | $0.05 per minute of session, backend billed apart | [file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-live-1.md) |
 | GPT-Realtime-2.1 | `gpt-realtime-2.1` | 2026-07-06 | reasoning speech-to-speech, 128,000-token window | audio $32 in, $64 out per Mtok; text $4 in, $24 out | [file](gpt-realtime-2.1.md) |
 | GPT-Realtime-2.1 Mini | `gpt-realtime-2.1-mini` | 2026-07-06 | smaller, cheaper reasoning speech-to-speech | audio $10 in, $20 out; text $0.60 in, $2.40 out | [file](gpt-realtime-2.1-mini.md) |
-| GPT-Realtime-2 | `gpt-realtime-2` | 2026-05-07 | the generation before 2.1, same price | as 2.1 | [file](gpt-realtime-2.md) |
+| GPT-Realtime-2 | `gpt-realtime-2` | 2026-05-07 | deprecated. Shutdown 2027-06-01 [as-of 2026-12-20], see the card | as 2.1 | [file](gpt-realtime-2.md) |
 | GPT-Realtime Mini | `gpt-realtime-mini` | 2025-10-06 | earlier small model; removal 2027-01-20 | as 2.1 Mini | [file](gpt-realtime-mini.md) |
 | GPT-Realtime-Translate | `gpt-realtime-translate` | 2026-05-07 | streaming speech-to-speech translation | $0.034 per minute | [file](gpt-realtime-translate.md) |
 | GPT-Live-Transcribe | `gpt-live-transcribe` | 2026-07-28 | streaming speech-to-text for live audio | $0.017 per minute | [file](gpt-live-transcribe.md) |

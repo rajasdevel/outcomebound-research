@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://developers.openai.com/api/docs/models/gpt-oss-20b.md (read 2026-12-20)
   - https://huggingface.co/openai/gpt-oss-20b
   - https://arxiv.org/html/2508.10925
   - https://developers.openai.com/cookbook/articles/openai-harmony
@@ -18,6 +19,10 @@ sources:
 ---
 
 # gpt-oss-20b
+
+**Output limit [as-of 2026-12-20].** OpenAI lists 131,072 tokens for both the context
+window and maximum output [oss-dec20]. The two limits are not additive. A host can
+set a lower cap.
 
 gpt-oss-20b is the smaller of the two open-weight reasoning models OpenAI released on 2025-08-05 under the
 Apache 2.0 licence: 20.9 billion parameters in a mixture-of-experts text model, 3.6 billion active per token,
@@ -42,7 +47,7 @@ maker.
 | Weights | open (Apache-2.0) |
 | Access | Hugging Face (weights); Amazon Bedrock; Microsoft Foundry (preview); third-party inference hosts listed by Artificial Analysis (Groq, Google Vertex, CoreWeave, Novita, DeepInfra and others) |
 | Context window | 131,072 tokens |
-| Max output | unknown |
+| Max output | 131,072 tokens |
 | Modalities | input text; output text |
 | Reasoning control | effort: low, medium, high (default medium) |
 | Price | $0.075 in / $0.3 out per Mtok; cached input $0.037; no maker price (open weights); Groq's list price; Artificial Analysis's providers page lists the lowest blended price across hosts at 0.04 per million tokens (CoreWeave and DeepInfra), then Novita 0.05 |
@@ -52,7 +57,7 @@ maker.
 | System card | [arxiv.org/abs/2508.10925](https://arxiv.org/abs/2508.10925) |
 | Model page | [huggingface.co/openai/gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b) |
 | Card checked | 2026-10-03 |
-| Not found | max_output: not published by the maker (Groq's cap and Foundry's listing differ by host); METR 50% time horizon: METR's time-horizon page says gpt-oss-120b was added on 2025-08-06 but its current results file has no gpt-oss entry, so no value could be read; Terminal-Bench 4.0: Artificial Analysis shows 0 inside its Intelligence Index; no tbench.ai leaderboard entry; Artificial Analysis Coding Agent Index: no entry; SWE-Bench Pro (Scale, public V2): not on Scale's V2 table on 2026-10-03; generation: the maker does not number generations of this class; sampling recommendation: none published by the maker; its vLLM example uses temperature 1 |
+| Not found | METR 50% time horizon: METR's time-horizon page says gpt-oss-120b was added on 2025-08-06 but its current results file has no gpt-oss entry, so no value could be read; Terminal-Bench 4.0: Artificial Analysis shows 0 inside its Intelligence Index; no tbench.ai leaderboard entry; Artificial Analysis Coding Agent Index: no entry; SWE-Bench Pro (Scale, public V2): not on Scale's V2 table on 2026-10-03; generation: the maker does not number generations of this class; sampling recommendation: none published by the maker; its vLLM example uses temperature 1 |
 <!-- card:end -->
 
 ## How to instruct it
@@ -111,8 +116,7 @@ maker.
 
 ### Long context and retrieval
 
-- 131,072-token context by YaRN extension; Amazon Bedrock lists 128,000 tokens; no maximum output length is
-  published [arxiv-gpt-oss] [aws-gpt-oss-params].
+- 131,072-token context by YaRN extension; Amazon Bedrock lists 128,000 tokens [arxiv-gpt-oss] [aws-gpt-oss-params].
 - Artificial Analysis's AA-LCR long-context reasoning: 34.7% at high, well below the 120b's 52.0%
   [aa-model-gpt-oss-20b].
 
@@ -188,7 +192,7 @@ below High capability in all three tracked categories; the 20b numbers below are
 ## Open questions
 
 - Why the Intelligence Index score is lower at high than at low.
-- A published sampling recommendation and maximum output length; none was found.
+- A published sampling recommendation.
 - Whether OpenAI will release a successor to gpt-oss.
 
 ## Sources
@@ -207,3 +211,4 @@ Read 2026-10-03. Kinds: L lab or vendor, M independent measurement.
 - [groq-gpt-oss-20b] <https://console.groq.com/docs/model/openai/gpt-oss-20b> (L)
 - [aws-gpt-oss-params] <https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-openai.html> (L)
 - [ms-foundry-models] <https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure> (L)
+- [oss-dec20] <https://developers.openai.com/api/docs/models/gpt-oss-20b.md> (L, read 2026-12-20).

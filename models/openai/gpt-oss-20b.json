@@ -16,7 +16,7 @@
     "third-party inference hosts listed by Artificial Analysis (Groq, Google Vertex, CoreWeave, Novita, DeepInfra and others)"
   ],
   "context_window": 131072,
-  "max_output": null,
+  "max_output": 131072,
   "modalities": {
     "input": [
       "text"
@@ -250,11 +250,17 @@
       "read": "2026-10-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "oss-dec20",
+      "url": "https://developers.openai.com/api/docs/models/gpt-oss-20b.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "max_output: not published by the maker (Groq's cap and Foundry's listing differ by host)",
     "METR 50% time horizon: METR's time-horizon page says gpt-oss-120b was added on 2025-08-06 but its current results file has no gpt-oss entry, so no value could be read",
     "Terminal-Bench 4.0: Artificial Analysis shows 0 inside its Intelligence Index; no tbench.ai leaderboard entry",
     "Artificial Analysis Coding Agent Index: no entry",

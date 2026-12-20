@@ -2,6 +2,8 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://developers.openai.com/api/docs/models/gpt-realtime-2.md (read 2026-12-20)
+  - https://developers.openai.com/api/docs/deprecations.md (read 2026-12-20)
   - https://developers.openai.com/api/docs/guides/realtime
   - https://developers.openai.com/api/docs/guides/realtime-conversations
   - https://developers.openai.com/api/docs/guides/realtime-vad
@@ -31,6 +33,10 @@ sources:
 
 # GPT-Realtime-2
 
+**Shutdown [as-of 2026-12-20].** OpenAI deprecated `gpt-realtime-2` on
+2026-12-01. It schedules shutdown for 2027-06-01 and names `gpt-realtime-2.1`
+as the replacement [rt-dec20, shutdown-dec20].
+
 GPT-Realtime-2 (`gpt-realtime-2`) is OpenAI's reasoning speech-to-speech model for the Realtime API. OpenAI released it on 2026-05-07, with GPT-Realtime-Translate and GPT-Realtime-Whisper. It is generation 2 of the GPT Realtime class. It takes text, audio and image in, gives text and audio out, and has a 128,000-token window and configurable reasoning effort. It replaced GPT-Realtime-1.5 as the model that OpenAI's prompting guide names. GPT-Realtime-2.1 updated it on 2026-07-06 at the same price [openai-changelog] [openai-model-gpt-realtime-2] [openai-model-gpt-realtime-2.1]. The [OpenAI README](README.md) holds the Realtime API guide that applies to every voice model.
 
 ## At a glance
@@ -44,7 +50,7 @@ GPT-Realtime-2 (`gpt-realtime-2`) is OpenAI's reasoning speech-to-speech model f
 | Class | GPT Realtime |
 | Generation | 2 |
 | Released | 2026-05-07 |
-| Status | ga |
+| Status | deprecated (retires 2027-06-01) |
 | Weights | closed |
 | Access | OpenAI API (Realtime: WebRTC, WebSocket, SIP); Microsoft Foundry |
 | Context window | 128k tokens |
@@ -230,3 +236,5 @@ Read 2026-10-03. Kinds: L lab or vendor, M independent measurement, A practition
 - [openai-guide-your-data] <https://developers.openai.com/api/docs/guides/your-data> (L)
 - [scale-audiomc] <https://labs.scale.com/leaderboard/audiomc> (M)
 - [ms-foundry-models] <https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure> (L)
+- [rt-dec20] <https://developers.openai.com/api/docs/models/gpt-realtime-2.md> (L, read 2026-12-20).
+- [shutdown-dec20] <https://developers.openai.com/api/docs/deprecations.md> (L, read 2026-12-20).

@@ -354,7 +354,7 @@ and run `make render`.
 | GPT-5.6 Terra | OpenAI | GPT Terra | 5.6 | ga | 2026-07-09 | - | [openai/gpt-5.6-terra.md](openai/gpt-5.6-terra.md) |
 | GPT-Realtime-2.1 | OpenAI | GPT Realtime | 2.1 | ga | 2026-07-06 | half-duplex voice | [openai/gpt-realtime-2.1.md](openai/gpt-realtime-2.1.md) |
 | GPT-Realtime-2.1 Mini | OpenAI | GPT Realtime Mini | 2.1 | ga | 2026-07-06 | half-duplex voice | [openai/gpt-realtime-2.1-mini.md](openai/gpt-realtime-2.1-mini.md) |
-| GPT-Realtime-2 | OpenAI | GPT Realtime | 2 | ga | 2026-05-07 | half-duplex voice | [openai/gpt-realtime-2.md](openai/gpt-realtime-2.md) |
+| GPT-Realtime-2 | OpenAI | GPT Realtime | 2 | deprecated (retires 2027-06-01) | 2026-05-07 | half-duplex voice | [openai/gpt-realtime-2.md](openai/gpt-realtime-2.md) |
 | GPT-Realtime-Translate | OpenAI | GPT Realtime Translate | 1 | ga | 2026-05-07 | voice, no duplex | [openai/gpt-realtime-translate.md](openai/gpt-realtime-translate.md) |
 | GPT-Realtime-Whisper | OpenAI | GPT Realtime Transcribe | 1 | ga | 2026-05-07 | voice, no duplex | [openai/gpt-realtime-whisper.md](openai/gpt-realtime-whisper.md) |
 | GPT-Realtime Mini | OpenAI | GPT Realtime Mini | 1 | deprecated (retires 2027-01-20) | 2025-10-06 | half-duplex voice | [openai/gpt-realtime-mini.md](openai/gpt-realtime-mini.md) |

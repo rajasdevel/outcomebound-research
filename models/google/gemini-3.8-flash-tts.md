@@ -2,6 +2,9 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md (read 2026-12-20)
+  - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
+  - https://aistudio.google.com/docs/pricing.md (read 2026-12-20)
   - https://ai.google.dev/gemini-api/docs/speech-generation
   - https://ai.google.dev/gemini-api/docs/voice-design
   - https://ai.google.dev/gemini-api/docs/voice-replication
@@ -24,6 +27,12 @@ sources:
 
 # Gemini 3.8 Flash TTS
 
+**Access and pricing [as-of 2026-12-20].** Agent Platform API and Agent Studio
+offer this model in general availability. Voice design and voice replication are in
+preview. Cloud Text-to-Speech does not offer this model [cloud-dec20]. The Gemini API
+model page rules out context caching [tts-dec20]. Standard text input and audio
+output rates double on 2027-01-01 [rates-dec20].
+
 Gemini 3.8 Flash TTS is a speech synthesis model of the Gemini Flash TTS class, generation 3.8. It reads a transcript aloud. A per-turn style string and inline angle-bracket tags direct the delivery. It is a voice actor model in this library's sense: you direct emotion, pace, accent and non-speech sounds in words, beyond choosing a voice. Google released it with Flash-Lite TTS on 2026-09-22, and Google calls it the model for fidelity, acting nuance and dialect range. It follows Gemini 3.1 Flash TTS Preview, which Google now calls a legacy preview [g-changelog] [g-model-flash-page]. Family-wide rules are in the [Google README](README.md).
 
 ## At a glance
@@ -39,7 +48,7 @@ Gemini 3.8 Flash TTS is a speech synthesis model of the Gemini Flash TTS class, 
 | Released | 2026-09-22 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini API (Interactions API and generateContent; REST and SDKs); Google AI Studio; Gemini Enterprise Agent Platform (the model card lists it and the launch post said coming soon; Google Cloud's Text-to-Speech page says the 3.8 models are in Preview through the Gemini Enterprise API only, and not through the Cloud Text-to-Speech API); Gemini Notebook |
+| Access | Gemini API (Interactions API and generateContent; REST and SDKs); Google AI Studio; Agent Platform API and Agent Studio (GA). Voice design and replication are in preview [cloud-dec20]; Gemini Notebook |
 | Context window | 8,192 tokens |
 | Max output | 16,384 tokens |
 | Modalities | input text; output audio |
@@ -53,7 +62,7 @@ Gemini 3.8 Flash TTS is a speech synthesis model of the Gemini Flash TTS class, 
 | Voice latency | Google publishes no time-to-first-audio figure. Artificial Analysis reports a median of 48.8 characters generated per second (throughput, not latency) [aa-g38]. Google calls Flash-Lite the low-latency choice and Flash the fidelity choice [g-model-flash-page] |
 | Session limit | Input up to 8,192 tokens and output up to 16,384 tokens per request on the Gemini API; the model card gives 8K text in and 64K tokens of audio out [g-model-flash-page] [g-card-38]. At 25 audio tokens a second, 16,384 tokens is about 11 minutes of speech (computed; Google's Cloud Text-to-Speech page gives about 655 seconds as the output cap of its 16,384-token Gemini-TTS models) [g-cloud-tts]. A single request takes at most 2 speakers, and they must use prebuilt voices [g-tts-guide] |
 | Reasoning control | none |
-| Price | $0.5 in / $9 out per Mtok; cached input $0.125; Per token, Gemini API Standard tier, paid plan [g-pricing]. The input field is the text rate and the output field is the audio rate. Both rates are promotional until 2026-12-31 and double on 2027-01-01: text in US$0.50 then US$1.00, audio out US$9.00 then US$18.00 per Mtok. Audio counts 25 tokens a second, so the audio rate is about US$0.00225 per 10 seconds of speech until the change. Cached input is US$0.125 then US$0.25. Batch and Flex cost half of Standard, and a Priority tier exists. The free tier costs nothing and Google can use its data to improve products; the paid tier is not used for that. Artificial Analysis converts the price to US$16.5 per 1M characters [aa-pv]. |
+| Price | $0.5 in / $9 out per Mtok; Per token, Gemini API Standard tier, paid plan [g-pricing]. The input field is the text rate and the output field is the audio rate. Both rates are promotional until 2026-12-31 and double on 2027-01-01: text in US$0.50 then US$1.00, audio out US$9.00 then US$18.00 per Mtok. Audio counts 25 tokens a second, so the audio rate is about US$0.00225 per 10 seconds of speech until the change. Standard rates checked on 2026-12-20 [rates-dec20]. Context caching is unsupported [tts-dec20]. Batch and Flex cost half of Standard, and a Priority tier exists. The free tier costs nothing and Google can use its data to improve products; the paid tier is not used for that. Artificial Analysis converts the price to US$16.5 per 1M characters [aa-pv]. |
 | Key benchmarks | none recorded |
 | Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1275.16 (blind pairwise listener votes on each provider's own voices; rank 4 of 93 (range 3 to 5), 2,446 votes, 8 voices; the model page data gives 1275.16 and the leaderboard table gives 1275; the header of the model page shows 1272.3, Artificial Analysis Speech Arena, independent) [aa-g38](https://artificialanalysis.ai/text-to-speech/models/gemini-3-8-flash-tts); Artificial Analysis Controlled Voice Arena Elo (English, US and UK): 1050 (blind votes on the same 8 cloned voices for every model, so the board compares models and not voices; rank 13 (range 10 to 14), 2,458 samples; the board fixes OpenAudio S1 at 1000, Artificial Analysis Speech Arena, independent) [aa-cv](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice); Artificial Analysis text-to-speech median characters per second: 48.84 (median generation speed in the benchmark run; read from the data on the model page, Artificial Analysis, independent) [aa-g38](https://artificialanalysis.ai/text-to-speech/models/gemini-3-8-flash-tts); Hume AI Voice Design Benchmark, overall: 71.4 (Hume AI's benchmark, reported by Google in its launch post; Google also reports 60.8 for accent modelling and first place on Hume's Overall Quality Index. The benchmark page was not read, Hume AI benchmark, maker) [g-blog-38](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/) |
 | Prompting guides | [ai.google.dev/gemini-api/docs/speech-generation](https://ai.google.dev/gemini-api/docs/speech-generation); [ai.google.dev/gemini-api/docs/voice-design](https://ai.google.dev/gemini-api/docs/voice-design); [ai.google.dev/gemini-api/docs/voice-replication](https://ai.google.dev/gemini-api/docs/voice-replication) |
@@ -137,7 +146,7 @@ Not a tool-calling model. For a voice agent, Google advises one TTS call per tur
 
 ### Coding
 
-The Cloud Text-to-Speech API does not serve the 3.8 models, by Google's Cloud page: it says they are in Preview through the Gemini Enterprise API only [g-cloud-tts]. The 3.8 guide uses the Interactions API (`POST /v1beta/interactions`) with `google-genai` 2.25.0 or later (Python) or `@google/genai` 2.24.0 or later. generateContent also works: it takes `speech_metadata` on each part and `AUDIO_WAV`, `AUDIO_L16`, `AUDIO_MULAW` or `AUDIO_ALAW` as formats [g-tts-guide] [g-model-flash-page]. Batch, Flex and Priority inference and context caching are supported [g-model-flash-page].
+The 3.8 guide uses the Interactions API (`POST /v1beta/interactions`) with `google-genai` 2.25.0 or later (Python) or `@google/genai` 2.24.0 or later. generateContent also works: it takes `speech_metadata` on each part and `AUDIO_WAV`, `AUDIO_L16`, `AUDIO_MULAW` or `AUDIO_ALAW` as formats [g-tts-guide] [g-model-flash-page]. Batch, Flex and Priority inference and context caching are supported [g-model-flash-page].
 
 ### Long context and retrieval
 
@@ -218,7 +227,6 @@ Independent: Artificial Analysis provider-voice Elo 1275.16, controlled-voice El
 - Whether tags beyond the 35 listed work. The 3.1 guide said no list was exhaustive; the 3.8 guide lists the tags it recommends.
 - A time-to-first-audio figure. Google gives none for the TTS models.
 - Which voice count is right: 30 prebuilt voices, hundreds in the guide, 150+ in the changelog and 2,000+ in the launch post.
-- Whether Enterprise availability is current: the card lists Gemini Enterprise Agent Platform, the launch post said coming soon, and Google's Cloud pricing page lists both 3.8 models as Preview while its Gemini-TTS page says the Cloud Text-to-Speech API does not serve them [g-cloud-tts] [g-cloud-pricing].
 - Which output cap applies: 16,384 tokens on the model page and 64K tokens on the card.
 - The results behind Google's Hume and Voice Arena claims.
 
@@ -243,3 +251,6 @@ Independent: Artificial Analysis provider-voice Elo 1275.16, controlled-voice El
 - [aa-method] https://artificialanalysis.ai/text-to-speech/methodology (kind M, read 2026-10-04)
 - [eesel-g38] https://www.eesel.ai/blog/gemini-3-8-flash-tts-review (kind A, read 2026-10-04)
 - [hume-rwveq] https://arxiv.org/abs/2607.14846 (kind P, read 2026-10-04)
+- [tts-dec20] <https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md> (L, read 2026-12-20).
+- [cloud-dec20] <https://docs.cloud.google.com/text-to-speech/docs/gemini-tts> (L, read 2026-12-20).
+- [rates-dec20] <https://aistudio.google.com/docs/pricing.md> (L, read 2026-12-20).

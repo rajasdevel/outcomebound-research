@@ -6,8 +6,8 @@
   "class": "GPT Realtime",
   "generation": "2",
   "released": "2026-05-07",
-  "status": "ga",
-  "retires": null,
+  "status": "deprecated",
+  "retires": "2027-06-01",
   "weights": "closed",
   "access": [
     "OpenAI API (Realtime: WebRTC, WebSocket, SIP)",
@@ -369,6 +369,20 @@
       "url": "https://labs.scale.com/leaderboard/audiomc",
       "read": "2026-10-03",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "rt-dec20",
+      "url": "https://developers.openai.com/api/docs/models/gpt-realtime-2.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "shutdown-dec20",
+      "url": "https://developers.openai.com/api/docs/deprecations.md",
+      "read": "2026-12-20",
+      "kind": "L",
       "quote": null
     }
   ],
