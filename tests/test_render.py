@@ -263,6 +263,14 @@ class ProvidersTableTest(unittest.TestCase):
 
 
 class RenderTiersTest(unittest.TestCase):
+    def test_unplaced_text_models_are_distinct_from_placements(self) -> None:
+        cards = [card(), card(id="missing", name="Unrated"), voice_card()]
+        text = render.render_tiers(cards, TIERS)
+        summary = text.split("## Text models without a placement")[-1]
+        self.assertIn("Unrated (`missing`)", summary)
+        self.assertNotIn("Example Model 1", summary)
+        self.assertNotIn("Example Voice 1", summary)
+
     def test_no_placements_gives_the_rules_and_no_rows(self) -> None:
         text = render.render_tiers([], {"version": 1, "placements": {}})
         self.assertIn("last_checked: none\n", text)

@@ -1022,9 +1022,16 @@ def check_scrub(root: Path, denylist: Path | None) -> Problems | None:
         return None
     problems = []
     for path, text in published_texts(root):
-        for number, line in enumerate(text.split("\n"), 1):
-            if collect.matches_denylist(line, patterns):
-                problems.append(f"{rel(root, path)}:{number}: matches the local scrub list")
+        text = unicodedata.normalize("NFC", text)
+        starts = sorted({hit.start() for pattern in patterns for hit in pattern.finditer(text)})
+        previous = 0
+        line = 1
+        for start in starts:
+            breaks = text.count("\n", previous, start)
+            line += breaks
+            if start == starts[0] or breaks:
+                problems.append(f"{rel(root, path)}:{line}: matches the local scrub list")
+            previous = start
     return problems
 
 
@@ -1068,21 +1075,27 @@ def stale_list(root: Path, today: dt.date) -> list[str]:
         klass = volatility_class(str(parsed[0].get("volatility", "")))
         if klass is None:
             continue
-        rows.append(_stale_row(rel(root, path), str(parsed[0]["last_checked"]), klass, today))
+        sources = parsed[0].get("sources", [])
+        reads = [date for source in sources for date in re.findall(r"\bread (\d{4}-\d{2}-\d{2})\b", source)]
+        rows.append(_stale_row(rel(root, path), str(parsed[0]["last_checked"]), klass, today, reads))
     for path in sorted((root / layout.MODELS_DIR).glob("*/*.json")):
         try:
             card = json.loads(path.read_text(encoding="utf-8"))
         except ValueError:
             continue
         if isinstance(card, dict) and is_date(card.get("checked")):
-            rows.append(_stale_row(rel(root, path), card["checked"], "VOLATILE", today))
+            sources = card.get("sources")
+            reads = [s.get("read") for s in sources if isinstance(s, dict)] if isinstance(sources, list) else []
+            rows.append(_stale_row(rel(root, path), card["checked"], "VOLATILE", today, reads))
     return [text for over, text in sorted(rows, reverse=True) if over > 0]
 
 
-def _stale_row(name: str, checked: str, klass: str, today: dt.date) -> tuple[int, str]:
+def _stale_row(name: str, checked: str, klass: str, today: dt.date, reads: list[Any]) -> tuple[int, str]:
     age = (today - dt.date.fromisoformat(checked)).days
     over = age - VOLATILITY_WINDOWS[klass]
-    return over, f"{name}: checked {checked} ({age} days ago), {klass} window {VOLATILITY_WINDOWS[klass]} days, {over} over"
+    latest = max((d for d in reads if is_date(d) and d <= today.isoformat()), default="")
+    partial = f", latest source read {latest}" if latest > checked else ""
+    return over, f"{name}: checked {checked} ({age} days ago), {klass} window {VOLATILITY_WINDOWS[klass]} days, {over} over{partial}"
 
 
 # ---------------------------------------------------------------------------------------------

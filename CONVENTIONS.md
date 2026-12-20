@@ -64,6 +64,9 @@ sources:
 
 `make check` prints every document whose `last_checked` is older than the window of its class. It
 does the same for every card, which has a 14-day window like VOLATILE. It does not fail on them.
+Where a source list records a later read, the report shows the latest such date separately.
+It uses `(read YYYY-MM-DD)` in frontmatter and `sources[].read` in cards. A later date does
+not change the order or remove an item from the report.
 
 ## Claims, evidence classes and dates
 

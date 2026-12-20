@@ -90,9 +90,17 @@ make test
 - the placeholder that a new stub keeps in each section that nobody has written.
 
 Then it prints the documents that are past their window. CI runs `make check` and `make test` on
-every pull request. CI has no local scrub list, so the scrub reads UNVERIFIED there. A maintainer runs
-`make check` on the head of an outside pull request before merging it, and merges only when the scrub
-reads PASS.
+every pull request. CI has no local scrub list, so the scrub reads UNVERIFIED there. For an outside pull request, keep the private list in the trusted environment.
+Run the following command from a clean, up-to-date checkout of trusted `main`. Set `PR_TREE` to the
+absolute path of a separate, clean checkout of the exact head under review. Verify the head SHA and
+reject symbolic links before the check. Keep the result private.
+
+```bash
+python3 -I scripts/check.py --root "${PR_TREE:?}" --denylist "${OBR_SCRUB_LIST:-$HOME/.outcomebound/scrub-denylist.txt}"
+```
+
+Require exit status zero and `PASS scrub`. Repeat for each new head. Never run a contributor's
+Makefile, scripts or tests with access to the list. Use isolated CI for the contributor's tests.
 
 While you fill a stub, run `python3 scripts/check.py --allow-pending`, or
 `make check CHECK_FLAGS=--allow-pending`. It reports the placeholder as UNVERIFIED, so the other checks

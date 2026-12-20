@@ -2,6 +2,9 @@
 last_checked: 2026-09-25
 volatility: MONITOR (trends and method change at a model generation; divergences, release watch and forecasts are VOLATILE)
 sources:
+  - https://developers.openai.com/codex/changelog/ (read 2026-12-20)
+  - https://docs.x.ai/developers/release-notes (read 2026-12-20)
+  - https://aistudio.google.com/docs/changelog#11-10-2026 (read 2026-12-20)
   - https://metr.org/time-horizons/
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://arxiv.org/abs/2608.17719
@@ -92,9 +95,8 @@ other dated surveys remain historical evidence; this was not a new survey of eve
     research), each with a falsifier. The releases of Sonnet 5.5 (2026-09-28) and GPT-6.1 Sol
     (09-29) settled five early: A1a, A2, A4a and O3 held, and the Sonnet half of A3 was falsified
     in effect. Haiku 5.5's 2026-10-07 release settles A1b as held and the Haiku half of A3 as
-    falsified [as-of 2026-10-09] (L) [chk-haiku55-release, chk-haiku55-new]. The next remaining
-    dated horizons pass on 2026-11-30 (Astra's cross-context notes in Codex and Grok 4.8 on the
-    API) (§8).
+    falsified [as-of 2026-10-09] (L) [chk-haiku55-release, chk-haiku55-new]. Section 8 records the November outcomes and the early
+    result for Gemini 4 [as-of 2026-12-20].
 
 ## 1. Scope, method and evidence
 
@@ -799,6 +801,18 @@ below stay unchanged.
   this meets the original falsifier (L) [chk-haiku55-new]. Both halves are now falsified.
 - **A4b remains unscored (`UNVERIFIED`) in this partial pass.** A dedicated guide exists, but whether its advice
   meets the forecast's removal criterion has not been established here [chk-haiku55-guide].
+
+**Forecast review [as-of 2026-12-20].** The original forecasts and falsifiers follow unchanged.
+
+- **O1 unscored.** The [Codex changelog](https://developers.openai.com/codex/changelog/)
+  did not establish whether cross-context notes were the default for GPT-6 Astra by 2026-11-30.
+- **X1a unscored.** The [xAI release notes](https://docs.x.ai/developers/release-notes)
+  did not establish whether Grok 4.8 was available on the API by 2026-11-30.
+  A missing entry alone cannot settle either forecast.
+- **Gm2 held.** Google announced general availability of `gemini-4-carbon` on 2026-11-10,
+  before the 2026-12-31 deadline ([Google changelog](https://aistudio.google.com/docs/changelog#11-10-2026)).
+
+All three sources are L, read 2026-12-20. The verdicts are our inferences.
 
 **From the family research.**
 

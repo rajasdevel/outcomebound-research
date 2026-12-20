@@ -100,3 +100,46 @@ its own file under [models/](../models/README.md).
 | GLM-5.3-Flash | any | spec | medium | Inferred from the default rule (a model with no placement of its own takes the spec tier). Evidence agrees: Flash trails GLM-5.3 (itself only design at low-medium confidence) by 3 Intelligence Index points and 9 Terminal-Bench 4.0 points on Artificial Analysis, and no independent SWE-Bench Pro or tbench.ai row exists [aa-flash-vs-53]. No source tests a hand-off package on it. | none recorded |
 | GLM-5.3 | max | design | low | Max is placed at design: Scale 84.3 (independent, mini-swe-agent, hard-set table) and Terminal-Bench 4.0 41.8 (tbench.ai, Claude Code), against out-of-scope changes and unauthorized commits in Z.ai's own guidance [scale-swe-pro-v2, tbench-4, glm-f11]. Nothing measures the tiers themselves, so this is inferred. High and low take the next tier down by the matching rule for efforts below the lowest named row; the only measured gap is low against max (about 10 Intelligence Index points) [aa-glm-5-3-low]. No source tests an outcome, design or spec package on GLM. | ZCode loads only the user-global and workspace AGENTS.md: no nested files, no @imports, no per-task rule selection, so anything a hand-off needs must be in those files or the ticket [zcode-agents]. |
 | GLM-5.2 | any | spec | medium | Inferred from the default rule (a model with no placement of its own takes the spec tier). Evidence agrees and is stronger than for most: Artificial Analysis Terminal-Bench 4.0 is 1.0 against 41.9 for its successor, and the Intelligence Index is 33.7 against 44.8 [aa-glm-5-2, aa-glm-5-3]. | none recorded |
+
+## Text models without a placement
+
+These models use the spec tier by default. No placement was recorded.
+
+- Qwen3.7-Flash (`qwen3.7-flash`)
+- Qwen3.7-Max (`qwen3.7-max`)
+- Qwen3.6-27B (`qwen3.6-27b`)
+- Qwen3.6-35B-A3B (`qwen3.6-35b-a3b`)
+- Qwen3.6-Plus (`qwen3.6-plus`)
+- Amazon Ergo 1.0 (`amazon.ergo-1.0`)
+- Claude Fable 5.2 (`claude-fable-5-2`)
+- Claude Haiku 5.5 (`claude-haiku-5-5`)
+- DeepSeek V4-Flash (0731) (`deepseek-v4-flash`)
+- Gemini 4 Neon (`gemini-4-neon`)
+- Gemini 4 Hydrogen (`gemini-4-hydrogen`)
+- Gemini 4 Carbon (`gemini-4-carbon`)
+- Gemma 3 270M (instruction-tuned) (`gemma-3-270m-it`)
+- Gemma 3n E2B (instruction-tuned) (`gemma-3n-e2b-it`)
+- Gemma 3n E4B (instruction-tuned) (`gemma-3n-e4b-it`)
+- Gemma 3 12B (instruction-tuned) (`gemma-3-12b-it`)
+- Gemma 3 1B (instruction-tuned) (`gemma-3-1b-it`)
+- Gemma 3 27B (instruction-tuned) (`gemma-3-27b-it`)
+- Gemma 3 4B (instruction-tuned) (`gemma-3-4b-it`)
+- Muse Spark Open (`muse-spark-open`)
+- Muse Wonder (`muse-wonder-1.0`)
+- Muse Wonder Full (`muse-wonder-full-1.0`)
+- MiniMax M3.1 Flash (`MiniMax-M3.1-Flash`)
+- Mistral Large 4 (`mistral-large-4`)
+- Kimi K3.1 Pro (`kimi-k3.1-pro`)
+- Kimi K3.1 Pro Highspeed (`kimi-k3.1-pro-highspeed`)
+- NVIDIA Nemotron 3.5 Bolt E4B 4GB (`nemotron-3.5-bolt-e4b-4gb`)
+- Chat Latest (`chat-latest`)
+- GPT-6.2 Astra (`gpt-6.2-astra`)
+- GPT-6.2 Sol (`gpt-6.2-sol`)
+- GPT-6.1 Terra (`gpt-6.1-terra`)
+- Reflection Beam 1.0 (501B-A23B) (`Beam-1.0-501B-A23B`)
+- Tencent Hy3 (`hy3`)
+- Inkling 2 Mini (`inkling-2-mini`)
+- Inkling 2 Small (`inkling-2-small`)
+- Jev 1.14 (`jev-1.14.0`)
+- Jev 1.13 (`jev-1.13.0`)
+- GLM-4.7-Flash (`glm-4.7-flash`)

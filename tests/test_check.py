@@ -1144,6 +1144,12 @@ class QueueTest(RepoCase):
 
 
 class ScrubTest(RepoCase):
+    def test_wrapped_name_reports_the_first_line_only(self) -> None:
+        deny = self.root.parent / "deny.txt"
+        deny.write_text("Example Private Client\n", encoding="utf-8")
+        write(self.root, "notes.md", "Heading\nExample\n  PRIVATE\nClient and Example Private Clients\n")
+        self.assertEqual(check.check_scrub(self.root, deny), ["notes.md:2: matches the local scrub list"])
+
     def test_a_hit_names_the_place_and_never_the_term(self) -> None:
         deny = self.root.parent / "deny.txt"
         deny.write_text("# private\nSecretClient\n", encoding="utf-8")
@@ -1241,6 +1247,16 @@ class InvisibleTest(RepoCase):
 
 
 class StaleListTest(RepoCase):
+    def test_partial_reads_do_not_reset_the_review_window(self) -> None:
+        self.set_card(checked="2026-09-01", sources=[{"read": "2026-10-01"}, {"read": "2026-09-10"}])
+        write(self.root, "practices/a.md", doc_text(checked="2026-08-01", volatility="MONITOR").replace(
+            "sources:", "sources:\n  - https://example.org (read 2026-09-30)"))
+        rows = check.stale_list(self.root, TODAY)
+        self.assertIn("latest source read 2026-09-30", rows[0])
+        row = next(line for line in rows if line.startswith(CARD_PATH))
+        self.assertIn("checked 2026-09-01", row)
+        self.assertIn("latest source read 2026-10-01", row)
+
     def test_stale_documents_and_cards_are_printed_and_do_not_fail(self) -> None:
         write(self.root, "practices/example.md", doc_text(checked="2026-01-01", volatility="VOLATILE (prices)"))
         refresh(self.root)

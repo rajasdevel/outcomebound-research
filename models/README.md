@@ -39,9 +39,16 @@ A judgement that is built on these files for one use is an application. It lives
 
 ## Scope
 
-This library covers language models and voice models. It keeps two generations of each model class.
-It has a file for the current generation and a file for the generation before it. A model that is
-older has no file.
+The target for each language or voice model class is the current generation and the one before it.
+A provider page can cover a release before it has a standalone card.
+
+**Coverage gaps [as-of 2026-12-20].** These models have provider notes but no card. The list is
+partial. The linked model guides identify the models (L, read 2026-12-20).
+
+- [GLM-5.4](https://docs.z.ai/guides/llm/glm-5.4) — see [Z.ai](../providers/zai.md).
+- [Gemini 4 Live](https://aistudio.google.com/docs/models/gemini-4-live) and
+  [Gemini 4 Live Translate](https://aistudio.google.com/docs/models/gemini-4-live-translate) —
+  see the [Gemini API](../providers/google-gemini-api.md).
 
 - A model class is a maker's line of models, for example Claude Opus or Gemini Flash. The `class` and
   `generation` of each card name them.
