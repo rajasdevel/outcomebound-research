@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning (read 2026-12-20)
   - https://developers.openai.com/api/reference/resources/admin/subresources/organization (read 2026-12-07)
   - https://developers.openai.com/api/docs/guides/health-alerts (read 2026-12-03)
   - https://developers.openai.com/api/docs/models
@@ -90,6 +91,14 @@ The lineage, knowledge cutoffs and the effort levels each model accepts are in t
 - **Auth [as-of 2026-11-03].** The API accepts a bearer API key or a short-lived workload identity federation token. The API reference documents `OpenAI-Organization` and `OpenAI-Project` headers for users with multiple organisations or legacy user keys that access projects. Federation tokens use a mapped service account and cannot call Admin API endpoints. L [api-overview-nov03, federation-nov03].
 - **SDKs.** Official clients for JavaScript, Python, .NET, Java, Go and Ruby. Microsoft publishes separate Azure OpenAI client libraries for .NET, JavaScript, Java and Go. [libraries]
 - **Model ids.** Plain names with no vendor prefix (`gpt-6-astra`, `gpt-6.1-sol`). The Astra page lists one snapshot and no dated id. [astra, models]
+
+### Self-serve fine-tuning shutdown [as-of 2026-12-20]
+
+OpenAI shut down the self-serve fine-tuning API and its dashboard tab on December
+15, 2026. The listed endpoints return HTTP 410, including endpoints for jobs
+and checkpoint permission management. Existing checkpoint permissions remain
+in place. Existing fine-tuned models remain usable for inference until their
+base models shut down. L [refresh-dec20-5].
 
 ## Feature parity
 

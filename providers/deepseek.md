@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://api-docs.deepseek.com/updates/ (read 2026-12-20)
   - https://api-docs.deepseek.com/updates/ (read 2026-11-24)
   - https://api-docs.deepseek.com/quick_start/pricing
   - https://api-docs.deepseek.com/quick_start/rate_limit
@@ -24,7 +25,7 @@ DeepSeek, a Chinese lab, trains the DeepSeek models and sells them through a pay
 
 ## Models offered
 
-Two ids on the pricing page: `deepseek-flash` (DeepSeek-V4.1-Flash, with vision, tool calls and JSON output; [as-of 2026-10-31] since 2026-10-17 the version is DeepSeek-V4.1-Flash-1017, with the calling method and prices unchanged [pricing-1031, updates-1031]) and `deepseek-v4-pro` (DeepSeek-V4-Pro-0813, no vision). Both have a 1M-token context and 384K maximum output. The older names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted and routed to Flash at Flash prices. [pricing]
+Two ids on the pricing page: `deepseek-flash` (DeepSeek-V4.1-Flash, with vision, tool calls and JSON output; [as-of 2026-10-31] from 2026-10-17 the version was DeepSeek-V4.1-Flash-1017, with the calling method and prices unchanged [pricing-1031, updates-1031]) and `deepseek-v4-pro` (DeepSeek-V4-Pro-0813, no vision). Both have a 1M-token context and 384K maximum output. The older names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted and routed to Flash at Flash prices. [pricing]
 
 | Model file | API id |
 | --- | --- |
@@ -32,6 +33,11 @@ Two ids on the pricing page: `deepseek-flash` (DeepSeek-V4.1-Flash, with vision,
 | [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md) | `deepseek-v4-pro` |
 
 The maker README records that `deepseek-chat` and `deepseek-reasoner` were announced for retirement after 2026-07-24 and are not on the pricing page, and that `deepseek-v4-flash` still resolves to the Flash model. The [maker README](../models/deepseek/README.md) has the lineage. [pricing]
+
+### DeepSeek Flash API revision [as-of 2026-12-20]
+
+DeepSeek says that `deepseek-flash` began serving V4.1-Flash-1214 on December 14.
+The API calling method and prices stayed the same. L [refresh-dec20-7].
 
 ## API surface
 

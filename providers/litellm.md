@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.114.2 (read 2026-12-20)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.26 (read 2026-12-06)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.25 (read 2026-12-06)
   - https://github.com/BerriAI/litellm/releases/tag/v1.112.2 (read 2026-12-06)
@@ -120,6 +121,12 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 - **The native route for Anthropic-only features.** Claude features with no chat-completions equivalent need `/v1/messages`; the chat route cannot carry a block type the OpenAI shape lacks (an inference from the two formats). [msgs, anth]
 - **Guardrails differ for streaming.** For a streamed response a guardrail can only stop the output; edits to the text, such as masking, take effect only when the response is not streamed. [msgs]
 - **Behaviour is per release.** Releases come several times a week, and support for a parameter or model can change between them; the release notes record such changes, and the bundled price map can differ from a provider's bill. [notes, releases]
+
+### Experimental cost controls in LiteLLM 1.114.2 [as-of 2026-12-20]
+
+Spend reconciliation and prompt cache alerts are off by default. Each has
+its own opt-in flag: `LITELLM_ENABLE_EXPERIMENTAL_SPEND_RECONCILIATION` or
+`LITELLM_ENABLE_EXPERIMENTAL_PROMPT_CACHE_ALERTS`. L [refresh-dec20-9].
 
 ## Sources
 

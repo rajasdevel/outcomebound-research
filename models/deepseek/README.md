@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://api-docs.deepseek.com/updates/ (read 2026-12-20)
   - https://api-docs.deepseek.com/updates
   - https://api-docs.deepseek.com/quick_start/pricing
   - https://api-docs.deepseek.com/news/news260424
@@ -54,11 +55,12 @@ What the change log and the news posts record, oldest first ([deepseek-changelog
 | 2026-08-21 | V4-Flash-Vision-Exp | Experimental vision variant of V4-Flash. |
 | 2026-09-10 | V4.1-Flash | A 552B-parameter backbone that uses 8B parameters per token while reading a prompt and 16B while writing; reads images. Replaced V4-Flash and V4-Flash-Vision-Exp, which DeepSeek calls retired. Lower prices. |
 | 2026-10-17 | V4.1-Flash-1017 [as-of 2026-10-31] | An upgrade of V4.1-Flash, served under the same `deepseek-flash` id and also in DeepSeek's web and app; DeepSeek says the API calling method and the prices did not change. DeepSeek's own figures include Terminal-Bench 4.0 42.3 in Claude Code, against 31.2 at the 2026-09-10 release, and it says task runtime and output length fell. The same entry opened DeepSeek's search engine as the Search and Fetch APIs ([deepseek-changelog-1031]). |
+| 2026-12-14 | V4.1-Flash-1214 [as-of 2026-12-20] | The same API id now serves this revision. DeepSeek reports no change to the calling method or prices. L [refresh-dec20-7]. |
 
 How the models are classed here:
 
 - **DeepSeek Pro, generation 4.** V4-Pro (0813) is the only model of the class. The 2026-09-10 news post says DeepSeek is phasing V4-Pro out and routing its requests to V4.1-Flash at Flash prices from 2026-09-14 until a V4.1-Pro launches. The change log entry of the same date says that, because of user demand, V4-Pro stays available after 2026-09-14 at unchanged billing, and the pricing page read on 2026-10-03 still lists `deepseek-v4-pro` as DeepSeek-V4-Pro-0813 at its own prices. The statements disagree; this library follows the pricing page and the change log and marks the point as open. No V4.1-Pro has been announced with a date, a size or a price.
-- **DeepSeek Flash, generation 4.1.** V4.1-Flash is the current model; [as-of 2026-10-31] since 2026-10-17 the pricing page names its version DeepSeek-V4.1-Flash-1017 ([deepseek-pricing-1031]). This is a revision of generation 4.1, not a new generation. The generation before it, V4-Flash (generation 4), is retired from the API; its weights remain on Hugging Face as V4-Flash-0731 and stay in scope for local use, so [it has a file](deepseek-v4-flash.md).
+- **DeepSeek Flash, generation 4.1.** V4.1-Flash is the current model; [as-of 2026-10-31] the pricing page named its version DeepSeek-V4.1-Flash-1017 from 2026-10-17 ([deepseek-pricing-1031]). This is a revision of generation 4.1, not a new generation. The generation before it, V4-Flash (generation 4), is retired from the API; its weights remain on Hugging Face as V4-Flash-0731 and stay in scope for local use, so [it has a file](deepseek-v4-flash.md).
 - Both current models are mixture-of-experts models with a 1M-token window. Parameter counts come from DeepSeek's posts and reports: 1.6T total and 49B active for V4-Pro (Hugging Face counts about 1.65T in the 0813 repository's weight files), and a 552B backbone plus 196B conditional-memory parameters for V4.1-Flash (Hugging Face counts 763B in the repository's weight files; the model card does not break that total down).
 - Older lines (V3.x, R1) are out of scope.
 
@@ -69,7 +71,7 @@ One API serves both models. This section is from DeepSeek's documentation read o
 **Endpoints and ids**
 
 - Chat Completions at `https://api.deepseek.com`; the OpenAI Responses format at the same base URL (stateless, built for Codex); the Anthropic Messages format at `https://api.deepseek.com/anthropic`. Beta features (strict tool schemas, assistant-prefix completion, fill-in-the-middle) need the base URL `https://api.deepseek.com/beta`.
-- Ids: `deepseek-flash` (V4.1-Flash; [as-of 2026-10-31] version DeepSeek-V4.1-Flash-1017 from 2026-10-17) and `deepseek-v4-pro` (V4-Pro-0813). The retired names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted and are served by V4.1-Flash at Flash prices. `deepseek-chat` and `deepseek-reasoner` were announced for retirement after 2026-07-24 15:59 UTC and are not on the pricing page.
+- Ids: `deepseek-flash` (V4.1-Flash; [as-of 2026-12-20] version DeepSeek-V4.1-Flash-1214 from 2026-12-14, L [refresh-dec20-7]) and `deepseek-v4-pro` (V4-Pro-0813). The retired names `deepseek-v4-flash` and `deepseek-v4-flash-vision-exp` are still accepted and are served by V4.1-Flash at Flash prices. `deepseek-chat` and `deepseek-reasoner` were announced for retirement after 2026-07-24 15:59 UTC and are not on the pricing page.
 - On the Anthropic endpoint, model names that start with `claude-opus` map to `deepseek-v4-pro` (billed at Pro prices), names that start with `claude-sonnet` or `claude-haiku` map to `deepseek-flash`, and any other unknown name also falls back to `deepseek-flash`.
 
 **Limits and defaults**

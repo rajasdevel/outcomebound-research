@@ -2,6 +2,7 @@
 last_checked: 2026-10-31
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://docs.together.ai/docs/changelog (read 2026-12-20)
   - https://huggingface.co/reflection/Beam-1.0-501B-A23B (read 2026-10-31)
   - https://huggingface.co/reflection/Beam-1.0-501B-A23B/raw/main/README.md (read 2026-10-31)
   - https://huggingface.co/api/models/reflection/Beam-1.0-501B-A23B/commits/main (read 2026-10-31)
@@ -52,7 +53,7 @@ in [the maker README](README.md).
 | Released | 2026-10-16 |
 | Status | ga |
 | Weights | open (Apache-2.0) |
-| Access | Hugging Face weights (reflection/Beam-1.0-501B-A23B in BF16; FP8 and NVFP4 in separate repositories; DFlash2 drafter for speculative decoding); Reflection API (public beta; OpenAI-compatible Chat Completions at api.reflection.ai/openai/v1); Mirror CLI (Reflection's coding agent); SGLang, vLLM, TokenSpeed and Transformers; Amazon SageMaker AI and Google Cloud Model Garden (the developer docs list Microsoft Foundry and Oracle as coming soon; the availability post lists both at launch); OpenRouter (five providers listed); other inference providers named by Reflection, including Baseten, Cloudflare, CoreWeave, Databricks, Fireworks AI, Modal, Nebius, Ollama, Together AI and Vercel |
+| Access | Hugging Face weights (reflection/Beam-1.0-501B-A23B in BF16; FP8 and NVFP4 in separate repositories; DFlash2 drafter for speculative decoding); Reflection API (public beta; OpenAI-compatible Chat Completions at api.reflection.ai/openai/v1); Mirror CLI (Reflection's coding agent); SGLang, vLLM, TokenSpeed and Transformers; Amazon SageMaker AI and Google Cloud Model Garden (the developer docs list Microsoft Foundry and Oracle as coming soon; the availability post lists both at launch); OpenRouter (five providers listed); other inference providers named by Reflection, including Baseten, Cloudflare, CoreWeave, Databricks, Fireworks AI, Modal, Nebius, Ollama and Vercel; Together AI on-demand dedicated endpoints. Serverless access ended 2026-12-18 [as-of 2026-12-20] [together-beam-dec20] |
 | Context window | 1,048,576 tokens |
 | Max output | 131,072 tokens |
 | Modalities | input text; output text |
@@ -219,6 +220,7 @@ or its contractors' [beam-safety].
 - **Gap to the maker's scores (M against L).** Reflection reports 80.1 on Terminal-Bench 2.1; Artificial Analysis measured 3.0 on
   Terminal-Bench 4.0. These are different benchmark versions, so the gap is not a direct contradiction, but no independent run
   confirms the maker's coding numbers [hf-beam] [aa-tb4].
+- **Together AI [as-of 2026-12-20].** On December 18, Together removed Beam from serverless and kept it on on-demand dedicated endpoints. L [refresh-dec20-8].
 - **Hosting (A).** OpenRouter lists five providers (Nebius, CoreWeave, DigitalOcean, Baseten, Together), all with a 1,048,576-token
   context; three serve 4-bit weights, and their maximum output and supported parameters differ. Their prices run from 0.25 to
   0.40 USD input and 1.00 to 1.20 USD output per million tokens. Reflection publishes no list price; its own API is a public beta that

@@ -7,13 +7,12 @@
   "generation": "4",
   "released": "2026-10-13",
   "status": "ga",
-  "retires": null,
+  "retires": "2027-10-13",
   "weights": "closed",
   "access": [
-    "Gemini API (paid tier only; not on the free tier)",
-    "Google AI Studio",
-    "Gemini Enterprise Agent Platform (GA 2026-10-13; global, us and eu endpoints) [gemini-cloud-release-notes-argon] [gemini-cloud-argon-page]",
-    "Antigravity agent in Gemini Managed Agents (selectable model)",
+    "Gemini Developer API: existing projects route to Carbon at Carbon rates from 2026-12-15. New projects cannot call Argon. Google AI Studio removed Argon [as-of 2026-12-20] [gemini-argon-api-dec20]",
+    "Gemini Enterprise Agent Platform: GA, retirement on 2027-10-13 or later. Model locations are global, us, eu, europe-west2 and asia-southeast1, with availability by feature [as-of 2026-12-20] [gemini-argon-cloud-dec20]",
+    "Historical Managed Agents access through Antigravity. On 2026-12-20 Google's migration guide says to change Argon agent_config overrides to Carbon [gemini-argon-migration-dec20]",
     "CodeMender on Agent Platform (preview, selectable model)",
     "Fairwind Program (vetted cyber defenders), as a managed model on Gemini Enterprise or inside CodeMender",
     "Gemini app and Google AI Mode (Google AI Pro and Ultra); Google Antigravity (Google AI Ultra) [gemini-argon-ga]"
@@ -46,7 +45,7 @@
     "input": 4.0,
     "output": 20.0,
     "cached_input": 0.2,
-    "notes": "Gemini API paid tier, USD per million tokens from 2026-12-01. Earlier Standard rates were $2 input, $10 output and $0.10 cached input. Batch and Flex are $2/$10/$0.10 each. Priority is $7.20/$36/$0.36. Output includes thinking. Implicit caching only. The invite-only Contributor tier lists $1/$5/$0.05 and lets Google use the data to improve its products. [api-pricing-dec1]"
+    "notes": "Historical Gemini API paid-tier rates for Argon, USD per million tokens from 2026-12-01 until routing changed on 2026-12-15. Calls that now route to Carbon use Carbon rates [gemini-argon-api-dec20]. Earlier Standard rates were $2 input, $10 output and $0.10 cached input. Batch and Flex are $2/$10/$0.10 each. Priority is $7.20/$36/$0.36. Output includes thinking. Implicit caching only. The invite-only Contributor tier lists $1/$5/$0.05 and lets Google use the data to improve its products. [api-pricing-dec1]"
   },
   "benchmarks": [
     {
@@ -428,6 +427,27 @@
       "read": "2026-11-24",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "gemini-argon-api-dec20",
+      "url": "https://aistudio.google.com/docs/deprecations#gemini-4-models",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gemini-argon-cloud-dec20",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gemini-argon-migration-dec20",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -437,6 +457,7 @@
     "max_output: 1,048,576 needs long decode (background execution, or continuation on GenerateContent); the default synchronous limit is 65,536 [gemini-spec-argon] [gemini-latest-model-argon]",
     "maker benchmark results table: the historical Google Gemini page no longer shows these results; the Argon model card shows the same numbers as of October 2026 [gemini-argon-card] (read 2026-11-03). The historical read dates and settings are retained.",
     "METR 50% time horizon: the METR source was inaccessible on 2026-11-03; no current absence claim is established.",
-    "checked: kept at 2026-10-03; this is a partial update on 2026-11-03. The historical archive, METR page and separate safety report were inaccessible, and other historical claims remain unverified."
+    "checked: kept at 2026-10-03; this is a partial update on 2026-11-03. The historical archive, METR page and separate safety report were inaccessible, and other historical claims remain unverified.",
+    "Route-specific dates: status reflects the GA Cloud route. The retires field is its earliest announced retirement date. Developer API access ended on 2026-12-15, after which existing calls route to Carbon [gemini-argon-api-dec20] [gemini-argon-cloud-dec20]."
   ]
 }

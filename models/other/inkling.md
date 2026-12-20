@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://docs.together.ai/docs/changelog (read 2026-12-20)
   - https://thinkingmachines.ai/news/inkling-2-small/ (read 2026-11-29)
   - https://thinkingmachines.ai/model-card/inkling/
   - https://thinkingmachines.ai/inkling/
@@ -50,7 +51,7 @@ Its smaller sibling is [Inkling-Small](inkling-small.md). The maker is covered i
 | Released | 2026-07-15 |
 | Status | ga |
 | Weights | open (Apache-2.0) |
-| Access | Hugging Face weights (thinkingmachines/Inkling); Tinker API (Thinking Machines); Together AI; Fireworks; Modal; Databricks; Baseten; SGLang; vLLM; llama.cpp; Transformers; Cloudflare Workers AI |
+| Access | Hugging Face weights (thinkingmachines/Inkling); Tinker API (Thinking Machines); Together AI on-demand dedicated endpoints. Serverless access ended 2026-12-09 [as-of 2026-12-20] [together-inkling-dec20]; Fireworks; Modal; Databricks; Baseten; SGLang; vLLM; llama.cpp; Transformers; Cloudflare Workers AI |
 | Context window | 1M tokens |
 | Max output | unknown |
 | Modalities | input text, image, audio; output text |

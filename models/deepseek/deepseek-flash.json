@@ -1,17 +1,17 @@
 {
   "id": "deepseek-flash",
-  "name": "DeepSeek V4.1-Flash-1017",
+  "name": "DeepSeek V4.1-Flash-1214",
   "maker": "DeepSeek",
   "family": "DeepSeek V4.1",
   "class": "DeepSeek Flash",
   "generation": "4.1",
-  "released": "2026-10-17",
+  "released": "2026-12-14",
   "status": "ga",
   "retires": null,
   "weights": "open (MIT)",
   "access": [
-    "DeepSeek API: deepseek-flash serves V4.1-Flash-1017 (OpenAI Chat Completions, Responses and Anthropic formats) [as-of 2026-11-03]",
-    "Hugging Face weights (deepseek-ai/DeepSeek-V4.1-Flash-1017)",
+    "DeepSeek API: deepseek-flash serves V4.1-Flash-1214 from 2026-12-14 (OpenAI Chat Completions, Responses and Anthropic formats) [as-of 2026-12-20] [deepseek-flash-dec20]",
+    "Hugging Face weights for V4.1-Flash-1214 and the historical V4.1-Flash-1017 revision [deepseek-1214-model] [deepseek-1017-model]",
     "Claude Code",
     "Codex",
     "OpenCode",
@@ -43,7 +43,7 @@
     "input": 0.3,
     "output": 1.2,
     "cached_input": 0.006,
-    "notes": "peak-hour list price (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri, not Chinese holidays); off-peak is half: 0.15 / 0.60 / 0.003. Thinking is on by default and can be switched off. The 1017 API revision keeps the same calling method and price [as-of 2026-11-03]."
+    "notes": "peak-hour list price (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri, not Chinese holidays); off-peak is half: 0.15 / 0.60 / 0.003. Thinking is on by default and can be switched off. DeepSeek reports unchanged calling methods and prices for 1017 and 1214 [as-of 2026-12-20] [deepseek-1017-update] [deepseek-flash-dec20]."
   },
   "benchmarks": [
     {
@@ -354,7 +354,7 @@
     "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/blob/main/encoding/README.md"
   ],
   "system_card": "https://arxiv.org/html/2609.19969",
-  "model_page": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "model_page": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
   "sources": [
     {
       "id": "deepseek-pricing",
@@ -586,6 +586,20 @@
       "read": "2026-11-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "deepseek-flash-dec20",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deepseek-1214-model",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/raw/main/README.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -600,6 +614,7 @@
     "benchmarks: the Hugging Face card names no harness for its CyberGym and HLE-with-tools rows, and ExploitGym is not entered; the entered rows are marked not stated",
     "prompting_guides: DeepSeek publishes no prompt-writing guide for V4.x; the listed pages are API usage guides and the prompt-format reference",
     "system_card: DeepSeek publishes no system card; the linked V4.1 technical report has no safety or alignment section",
-    "1017 revision: the earlier benchmark rows and the rest of this card were checked for the September release, not re-verified for 1017; independent 1017 results are UNVERIFIED."
+    "1017 revision: the earlier benchmark rows and the rest of this card were checked for the September release, not re-verified for 1017; independent 1017 results are UNVERIFIED.",
+    "1214 revision: the December 20 update verified routing, unchanged pricing and the weights release. Other specifications and benchmark results for 1214 are UNVERIFIED."
   ]
 }

@@ -182,7 +182,7 @@
           "confidence": "low"
         }
       ],
-      "basis": "Inferred: no independent agentic row exists (Scale's SWE-Bench Pro V2 table has no DeepSeek model, read 2026-10-03), so the default rule gives spec. The maker's numbers (DeepSWE v1.1 74.2, Terminal-Bench 4.0 31.2) are strong but vendor-run, harness-dependent [scale-swe-pro-v2]. Promote only after an independent run. This evidence concerns the September 2026 revision, not the 1017 revision now served by the API; the placement is retained pending revision-specific independent evidence. L, https://api-docs.deepseek.com/updates/, read 2026-11-03.",
+      "basis": "Inferred: no independent agentic row exists (Scale's SWE-Bench Pro V2 table has no DeepSeek model, read 2026-10-03), so the default rule gives spec. The maker's numbers (DeepSWE v1.1 74.2, Terminal-Bench 4.0 31.2) are strong but vendor-run, harness-dependent [scale-swe-pro-v2]. Promote only after an independent run. This evidence concerns the September 2026 revision. As of 2026-12-20 the API serves 1214. Independent tier evidence for 1214 is UNVERIFIED. The placement stays at spec. L [refresh-dec20-7].",
       "notes": []
     },
     "deepseek-v4-pro": {

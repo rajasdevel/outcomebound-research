@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often; the retention rules and the endpoint split are new in 2026 and still moving)
 kind: cloud platform
 sources:
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/ (read 2026-12-20)
   - https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/ (read 2026-12-07)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html (read 2026-12-07)
   - https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/ (read 2026-12-03)
@@ -139,6 +140,14 @@ Against each maker's own API. The Claude items come from Anthropic's features ov
 - **Service tiers**, set with `service_tier`: Standard (default); Priority (a 75 percent premium over Standard, stated on the pricing page and on the Grok 4.6 and Kimi K3 cards); Flex (a 50 percent discount, stated in the same places); and Reserved (capacity bought for 1 or 3 months at a fixed price per 1K tokens per minute, billed monthly, overflowing into Standard, with a minimum of 100,000 input and 10,000 output tokens per minute, arranged through the AWS account team). Not every model has every tier; the Kimi K3 card says only its Responses and Chat Completions APIs accept a tier. GPT-6 Astra has Standard and a speed tier called Ultrafast that AWS prices at six times Standard, and has no Priority, Flex or Reserved.
 - **Regional premium.** For Claude, global endpoints carry no premium and regional endpoints cost 10 percent more. For GPT-6 Astra, in-Region and geographic profiles include a 10 percent premium over OpenAI's rates and the global profile matches them. AWS's cross-Region page says global profiles cost roughly 10 percent less than geographic ones and that routing adds no charge.
 - **Other meters.** Batch at a discount; Provisioned Throughput with no commitment or on 1-month or 6-month terms (not available through inference profiles); Guardrails per 1,000 text units; intelligent prompt routing per 1,000 requests; web search per query; customization by training tokens plus storage.
+
+### AWS Cost Categories [as-of 2026-12-20]
+
+AWS Cost Categories can assign Bedrock costs by model, model provider,
+inference type and feature. AWS lists the feature at no additional charge.
+It is available in all AWS Regions except AWS GovCloud (US), China (Beijing),
+and China (Ningxia).
+L [refresh-dec20-19].
 
 ## Limits and data
 

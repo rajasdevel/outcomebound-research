@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: VOLATILE (most features are in preview or beta, limits and prices change at each release, and products were renamed or sold in October 2026)
 sources:
+  - https://docs.devin.ai/release-notes/2026.md (read 2026-12-20)
   - https://docs.devin.ai/release-notes/2026 (read 2026-12-07)
   - https://docs.factory.com/changelog/release-notes (read 2026-12-06)
   - https://github.com/vercel/workflow/releases/tag/workflow%405.9.0 (read 2026-12-04)
@@ -367,6 +368,12 @@ L [refresh-dec3-16].
   `experimental_minRetention` names remain deprecated aliases for `hook` and
   `minRetention`. The API rejects a call that gives both names different values.
   Runtime behavior is UNVERIFIED. L [refresh-dec4-13].
+
+### Devin identity headers for MCP [as-of 2026-12-20]
+
+Devin says organization and enterprise administrators can enable outgoing
+session, bot and automation identity headers on HTTP and SSE MCP server
+installations. The setting is off by default. L [refresh-dec20-13].
 
 ## 4. Open orchestrators and techniques
 

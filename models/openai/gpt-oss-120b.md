@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://docs.together.ai/docs/changelog (read 2026-12-20)
   - https://huggingface.co/openai/gpt-oss-120b
   - https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json
   - https://arxiv.org/html/2508.10925
@@ -43,7 +44,7 @@ harmony format.
 | Released | 2025-08-05 |
 | Status | ga |
 | Weights | open (Apache-2.0) |
-| Access | Hugging Face (weights); Amazon Bedrock; Microsoft Foundry (preview); third-party inference hosts listed by Artificial Analysis (Groq, Cerebras, SambaNova, DeepInfra, CoreWeave, Google Vertex, Together AI and others) |
+| Access | Hugging Face (weights); Amazon Bedrock; Microsoft Foundry (preview); third-party inference hosts listed by Artificial Analysis (Groq, Cerebras, SambaNova, DeepInfra, CoreWeave, Google Vertex and others); Together AI on-demand dedicated endpoints. Serverless access ended 2026-12-09 [as-of 2026-12-20] [together-oss-dec20] |
 | Context window | 131,072 tokens |
 | Max output | unknown |
 | Modalities | input text; output text |

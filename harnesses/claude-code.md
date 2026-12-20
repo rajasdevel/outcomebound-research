@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Claude Code ships several releases a week; loading, hooks and settings keys change between them)
 sources:
+  - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.353/CHANGELOG.md (read 2026-12-20)
+  - https://code.claude.com/docs/en/mcp.md (read 2026-12-20)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.337/CHANGELOG.md (read 2026-12-06)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.336/CHANGELOG.md (read 2026-12-04)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.334 (read 2026-12-02)
@@ -697,6 +699,19 @@ fixes for local `/code-review` skipping some `REVIEW.md` rules, including rules
 past 150,000 bytes and rules in folders whose names contain brackets or
 parentheses. In some large repositories, local review skipped `REVIEW.md` rules
 in every folder. Runtime behavior is UNVERIFIED. L [refresh-dec6-7].
+
+## 18. Skills from MCP servers in Claude Code 2.1.353 [as-of 2026-12-20]
+
+The tagged changelog says MCP server skills are generally available. The MCP
+guide says they turn on by default on January 21, 2027 for Team and Enterprise
+members who sign in with `/login`. The default stays off for organizations
+with compliance settings such as HIPAA, zero data retention or customer-managed
+encryption keys. An Owner controls skills from claude.ai connectors in the
+organization's connector settings. Managed `disableDirectMcpSkills` controls
+skills from other servers, including plugin servers. The guide says to set
+both controls before January 21 to keep both types off. If the direct-server
+setting stays unset, these skills turn on in terminal, VS Code, and local
+Desktop app sessions on Claude Code 2.1.347 or later. L [refresh-dec20-11].
 
 ## Sources
 

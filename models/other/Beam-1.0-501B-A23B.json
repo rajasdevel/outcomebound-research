@@ -16,7 +16,8 @@
     "SGLang, vLLM, TokenSpeed and Transformers",
     "Amazon SageMaker AI and Google Cloud Model Garden (the developer docs list Microsoft Foundry and Oracle as coming soon; the availability post lists both at launch)",
     "OpenRouter (five providers listed)",
-    "other inference providers named by Reflection, including Baseten, Cloudflare, CoreWeave, Databricks, Fireworks AI, Modal, Nebius, Ollama, Together AI and Vercel"
+    "other inference providers named by Reflection, including Baseten, Cloudflare, CoreWeave, Databricks, Fireworks AI, Modal, Nebius, Ollama and Vercel",
+    "Together AI on-demand dedicated endpoints. Serverless access ended 2026-12-18 [as-of 2026-12-20] [together-beam-dec20]"
   ],
   "context_window": 1048576,
   "max_output": 131072,
@@ -391,6 +392,13 @@
       "url": "https://openrouter.ai/api/v1/models/reflection/beam-1.0-501b-a23b/endpoints",
       "read": "2026-10-31",
       "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "together-beam-dec20",
+      "url": "https://docs.together.ai/docs/changelog",
+      "read": "2026-12-20",
+      "kind": "L",
       "quote": null
     }
   ],

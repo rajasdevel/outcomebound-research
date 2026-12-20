@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/github/copilot-cli/releases/tag/v1.0.129 (read 2026-12-20)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.121 (read 2026-12-07)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5 (read 2026-12-07)
   - https://raw.githubusercontent.com/QwenLM/qwen-code/v0.29.5/docs/users/managed-agent-configuration-reference.md (read 2026-12-07)
@@ -204,6 +205,16 @@ decide and disable the model in all other organizations. GitHub will then remove
 all targeted rules, including rules that made a model optional. In the
 enterprise teams mode preview, targeted rules already have no effect.
 L [refresh-dec2-7].
+
+### Saved folders in Copilot CLI 1.0.129 [as-of 2026-12-20]
+
+`/add-dir <dir> --save` and eligible permission prompts can save folder access
+for later sessions in the same repository. `/list-dirs` shows saved folders.
+`/remove-dir` removes access. In trusted workspaces the CLI also loads project
+skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
+With MCP sandboxing enabled, built-in Computer Use is off by default.
+`sandbox.computerUseBypass` opts in to unsandboxed Computer Use.
+L [refresh-dec20-12].
 
 ## Antigravity (Google's consumer harness)
 
