@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the research repository. Exit 1 on any failure.
 
-    python3 scripts/check.py [--root DIR] [--today YYYY-MM-DD] [--denylist FILE] [--allow-pending]
+    python3 scripts/check.py [--root DIR] [--today YYYY-MM-DD] [--denylist FILE] [--allow-pending] [--scrub-only]
 
 `--denylist` names the optional local scrub list, a file of names that are not public, one per line,
 kept outside this repository; without it, the file that the OBR_SCRUB_LIST environment variable
@@ -1014,17 +1014,55 @@ def check_invisible(root: Path) -> Problems:
     ]
 
 
-def check_scrub(root: Path, denylist: Path | None) -> Problems | None:
+def outside_texts(root: Path):
+    """A clean outside checkout has no local workspace exclusions. Fail on incomplete reads."""
+    def failed(error: OSError) -> None:
+        raise error
+
+    if not (root / ".git").exists():
+        raise ValueError("expected a separate Git checkout")
+    for folder, dirs, files in os.walk(root, onerror=failed):
+        base = Path(folder)
+        if base == root:
+            if ".git" in dirs:
+                dirs.remove(".git")
+            if ".git" in files:
+                files.remove(".git")
+        if any((base / name).is_symlink() for name in dirs):
+            raise ValueError("linked directory")
+        for name in files:
+            path = base / name
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("linked or non-regular file")
+            if path.relative_to(root).parts[:2] == ("ingest", "queue"):
+                if name == ".gitkeep" and path.stat().st_size == 0:
+                    continue
+                raise ValueError("unexpected queue content")
+            yield path, path.read_text(encoding="utf-8")
+
+
+def check_scrub(root: Path, denylist: Path | None, *, outside: bool = False) -> Problems | None:
     """None when there is no local scrub list to apply; the hits otherwise (file and line, never the
     term)."""
     patterns = collect.load_denylist(denylist)
     if not patterns:
         return None
     problems = []
-    for path, text in published_texts(root):
-        for number, line in enumerate(text.split("\n"), 1):
-            if collect.matches_denylist(line, patterns):
-                problems.append(f"{rel(root, path)}:{number}: matches the local scrub list")
+    for path, text in outside_texts(root) if outside else published_texts(root):
+        text = unicodedata.normalize("NFC", text)
+        views = [text]
+        if path.suffix.lower() == ".md":
+            # Keep line offsets and match both literal names and common Markdown separators.
+            views.append(text.translate(str.maketrans({c: " " for c in "*>|-_`"})))
+        starts = sorted({hit.start() for view in views for pattern in patterns for hit in pattern.finditer(view)})
+        previous = 0
+        line = 1
+        for start in starts:
+            breaks = text.count("\n", previous, start)
+            line += breaks
+            if start == starts[0] or breaks:
+                problems.append(f"{rel(root, path)}:{line}: matches the local scrub list")
+            previous = start
     return problems
 
 
@@ -1068,21 +1106,27 @@ def stale_list(root: Path, today: dt.date) -> list[str]:
         klass = volatility_class(str(parsed[0].get("volatility", "")))
         if klass is None:
             continue
-        rows.append(_stale_row(rel(root, path), str(parsed[0]["last_checked"]), klass, today))
+        sources = parsed[0].get("sources", [])
+        reads = [date for source in sources for date in re.findall(r"\bread (\d{4}-\d{2}-\d{2})\b", source)]
+        rows.append(_stale_row(rel(root, path), str(parsed[0]["last_checked"]), klass, today, reads))
     for path in sorted((root / layout.MODELS_DIR).glob("*/*.json")):
         try:
             card = json.loads(path.read_text(encoding="utf-8"))
         except ValueError:
             continue
         if isinstance(card, dict) and is_date(card.get("checked")):
-            rows.append(_stale_row(rel(root, path), card["checked"], "VOLATILE", today))
+            sources = card.get("sources")
+            reads = [s.get("read") for s in sources if isinstance(s, dict)] if isinstance(sources, list) else []
+            rows.append(_stale_row(rel(root, path), card["checked"], "VOLATILE", today, reads))
     return [text for over, text in sorted(rows, reverse=True) if over > 0]
 
 
-def _stale_row(name: str, checked: str, klass: str, today: dt.date) -> tuple[int, str]:
+def _stale_row(name: str, checked: str, klass: str, today: dt.date, reads: list[Any]) -> tuple[int, str]:
     age = (today - dt.date.fromisoformat(checked)).days
     over = age - VOLATILITY_WINDOWS[klass]
-    return over, f"{name}: checked {checked} ({age} days ago), {klass} window {VOLATILITY_WINDOWS[klass]} days, {over} over"
+    latest = max((d for d in reads if is_date(d) and d <= today.isoformat()), default="")
+    partial = f", latest source read {latest}" if latest > checked else ""
+    return over, f"{name}: checked {checked} ({age} days ago), {klass} window {VOLATILITY_WINDOWS[klass]} days, {over} over{partial}"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -1158,8 +1202,23 @@ def main(argv: list[str] | None = None) -> int:
         "--allow-pending", action="store_true",
         help="report files that still hold the stub placeholder as UNVERIFIED instead of FAIL, to run the other checks while stubs remain",
     )
+    parser.add_argument("--scrub-only", action="store_true",
+                        help="check all files in a clean outside checkout and require a usable list")
     args = parser.parse_args(argv)
     denylist = args.denylist if args.denylist is not None else collect.default_denylist()
+    if args.scrub_only:
+        try:
+            hits = check_scrub(args.root.resolve(), denylist, outside=True)
+        except (OSError, ValueError):
+            print("FAIL scrub: cannot safely read the full checkout or list")
+            return 1
+        if hits is None:
+            print("UNVERIFIED scrub: no usable list")
+            return 1
+        for hit in hits:
+            print(hit)
+        print("FAIL scrub" if hits else "PASS scrub")
+        return int(bool(hits))
     return run(args.root.resolve(), args.today or dt.date.today(), denylist, allow_pending=args.allow_pending)
 
 

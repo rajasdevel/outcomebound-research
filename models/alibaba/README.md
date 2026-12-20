@@ -143,7 +143,7 @@ the text tagged [as-of 2026-10-31].
 | CosyVoice | 3 | [Fun-CosyVoice3-0.5B-2512](fun-cosyvoice3-0.5b-2512.md) | open weights, Apache-2.0, 2025-12; instructions from a fixed list and inline tags on a cloned voice; from the FunAudioLLM team [cosy-gh] |
 | CosyVoice | 2 | [CosyVoice2-0.5B](cosyvoice2-0.5b.md) | open weights, Apache-2.0, December 2024; the generation before 3 [cosy-gh] |
 
-**Models without a file, with the reason.** The library keeps two generations of each class. Of the models older than that,
+**Models without a file, with the reason.** The library targets two generations of each class. Of the models older than that,
 none has a file. Examples are Qwen3.5-397B-A17B and the other Qwen3.5 open models (the open class had no model of the 3.7 generation
 and no large open model of 3.6, so these are a third generation of it), Qwen3.5-Plus, Qwen3.6-Flash and Qwen3.6-Max-Preview
 [qwencloud-models] [qwencloud-changelog]. Qwen3.5-Omni-Plus, the other tier of the 3.5 omni release, belongs to the

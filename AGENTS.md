@@ -59,7 +59,8 @@ changing a licence file are irreversible edges; Git history cannot be erased.
 placement, a re-verified date): a second reader re-reads the source. `failing-test-first` for a
 change to a script, since a wrong check passes quietly.
 **Completion bar** — `make check` and `make test` pass; `make render` was run if a card changed.
-Run `make check` on the head of an outside pull request; the scrub must read PASS, not UNVERIFIED.
+For an outside pull request, run the trusted main checker on the exact head as data, as shown in
+CONTRIBUTING.md. Require PASS for the scrub. Never give outside code the private list.
 `last_checked` moves only when the whole document was re-read against its sources.
 **Distinguish** — URL reachable ≠ claim supported; queued ≠ read by a person ≠ fact-checked ≠
 merged; quoted ≠ licensed (a quotation stays its source's).

@@ -57,7 +57,7 @@ generation in the library. Amazon launched it on 2026-12-01 for software enginee
 and agent workflows. L, [AWS launch announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/),
 read 2026-12-02.
 
-The library keeps two generations of each class: the current one and the one before it. Amazon calls the two models Amazon Nova Sonic and Amazon Nova 2 Sonic, and the cards record them as generations 1 and 2 of the class Nova Sonic.
+The library targets two generations of each class: the current one and the one before it. Amazon calls the two models Amazon Nova Sonic and Amazon Nova 2 Sonic, and the cards record them as generations 1 and 2 of the class Nova Sonic.
 
 | Class | Current generation | Previous generation | Status on 2026-10-03 |
 | --- | --- | --- | --- |

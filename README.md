@@ -19,16 +19,14 @@ id, and the decision stays with whoever cites it.
 
 ## What is here
 
-On 2026-10-09 the library holds:
-
 | Path | Holds |
 | --- | --- |
-| [models/](models/README.md) | 170 models from 45 makers, in 108 model classes. 88 of them are voice models (realtime speech-to-speech models, OpenAI's realtime transcription and translation models, Google's dedicated transcription and live translation models, the ElevenLabs speech models and voice actor models), with their own rows in the card and a section on turn-taking and speech style. A voice actor model is a speech synthesis model whose delivery you direct with written instructions or inline tags, and [practices/voice-acting.md](practices/voice-acting.md) compares how the makers direct it. Each model has a file (how to instruct it, what its system card reports, how it behaves in practice, its benchmarks) and a JSON card beside it with the same keys for every model. Each maker folder has a README for what holds across its models. [cross-family.md](models/cross-family.md) compares makers, and [FORMAT.md](models/FORMAT.md) gives the card and file formats |
-| [providers/](providers/README.md) | 44 providers: 14 first-party lab APIs, 8 cloud platforms, 6 routers and gateways, 10 inference hosts and 6 local runtimes. Each file says what the route offers, how its API behaves, which features it passes through, and how it prices and limits use |
-| [harnesses/](harnesses/) | Six coding harnesses with a file each, one file for the others, [one comparison](harnesses/cross-harness.md) of what they load, cap, compact and run, and two files on extension layers ([claude-code-mods.md](harnesses/claude-code-mods.md), [extension-layers.md](harnesses/extension-layers.md)) |
-| [practices/](practices/) | 24 practice documents, from [prompting](practices/prompting.md) across makers to review, testing, long context, prompt caching, agent memory, [voice agents](practices/voice-agents.md), [voice acting](practices/voice-acting.md) and writing for models |
+| [models/](models/README.md) | The generated table lists each model with a card. Voice models have additional rows for speech and turn-taking. A voice actor model is a speech synthesis model whose delivery you direct with written instructions or inline tags, and [practices/voice-acting.md](practices/voice-acting.md) compares how the makers direct it. Each model has a file (how to instruct it, what its system card reports, how it behaves in practice, its benchmarks) and a JSON card beside it with the same keys for every model. Each maker folder has a README for what holds across its models. [cross-family.md](models/cross-family.md) compares makers, and [FORMAT.md](models/FORMAT.md) gives the card and file formats |
+| [providers/](providers/README.md) | First-party lab APIs, cloud platforms, routers and gateways, inference hosts and local runtimes. Each file says what the route offers, how its API behaves, which features it passes through, and how it prices and limits use |
+| [harnesses/](harnesses/) | Six coding harnesses with a file each, one file for the others, [one comparison](harnesses/cross-harness.md) of what they load, cap, compact and run, [cloud sessions](harnesses/cloud-sessions.md), [non-interactive modes](harnesses/non-interactive-modes.md) and two files on extension layers ([claude-code-mods.md](harnesses/claude-code-mods.md), [extension-layers.md](harnesses/extension-layers.md)) |
+| [practices/](practices/) | Guidance from [prompting](practices/prompting.md) across makers to review, testing, long context, prompt caching, agent memory, [voice agents](practices/voice-agents.md), [voice acting](practices/voice-acting.md) and writing for models |
 | [factories/](factories/README.md) | Software factories: setups in which agents take work from a trigger or a spec to merged code with less human writing, starting or reading of code. Four documents: [what the term means](factories/README.md) and what a factory is made of, [who runs one](factories/operators.md), [the products](factories/platforms.md) that queue, check and merge the work, and [the evidence](factories/evidence.md) for and against |
-| [applications/](applications/README.md) | One application today, built on the base for one use |
+| [applications/](applications/README.md) | Implementer tiers for one use, with a separate list of text models that have no placement |
 | [_evidence/](_evidence/) | The ledgers: one record for each finding, with its source URL, a verbatim quote of at most 25 words where one was kept, and the fact-check's verdict |
 | [INDEX.md](INDEX.md) | Every research document with its scope, `last_checked` and volatility |
 | [CONVENTIONS.md](CONVENTIONS.md) | How a claim is dated, classed and sourced, and how the research is done |
@@ -46,9 +44,9 @@ On 2026-10-09 the library holds:
 Before you rely on a number, read the document's `last_checked` date and its volatility class. A
 VOLATILE fact (a price, a default, a beta, an open bug) is worth a re-read at its source. Each
 claim carries an evidence class (M for measured, L for lab guidance, P for practitioner consensus,
-A for anecdote, S for standard, F for forecast, O for a project's own result) and a bracketed id,
-such as `[anthropic-1]`, that names its record in `_evidence/`. The record has the source URL, the
-quote and the day it was read. Some documents mix general research with results from one project's
+A for anecdote, S for standard, F for forecast, O for a project's own result) and a source. A claim can cite a URL directly, a local source note or a ledger
+record such as `[anthropic-1]`. For a ledger record, the filename gives the read date unless the
+record says otherwise. Some documents mix general research with results from one project's
 own runs; a banner under the title says which parts, and those parts are one project's observations,
 not general findings.
 
@@ -83,13 +81,14 @@ whole card was verified, and a card always takes the VOLATILE window:
 | VOLATILE | prices, defaults, betas, open bugs | before any load-bearing use (14 days) |
 
 `make check` prints every document and card that is older than its class's window. It does not
-fail on them. A refresh pass re-reads the stale documents at their sources and rewrites each
+fail on them. A later source read applies only to the claims that cite it. It does not reset
+the review window. A refresh pass re-reads the stale documents at their sources and rewrites each
 changed claim where it stands; a claim that became false is deleted or rewritten, never followed by
 a correction. Git holds every earlier version, and there is no changelog.
 
-The scope rule keeps the model set current. The library holds two generations per model class:
-the current one and the one before it. When a new generation ships, the oldest card and file of
-that class are removed, and `make check` prints each class that holds more than two. Size variants
+The target is the current and previous generations of each model class. The scope report in
+`make check` flags classes with more than two generations among existing cards. It cannot detect
+a missing release. Check the provider page when the table lacks a model. Size variants
 of an open-weight family are separate models. Plain read-aloud speech synthesis and standalone
 transcription outside the listed OpenAI, Google and ElevenLabs coverage have no file;
 [models/README.md](models/README.md) gives the scope and candidates.

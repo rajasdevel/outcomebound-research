@@ -95,7 +95,8 @@ def load_denylist(path: Path | None) -> list[re.Pattern[str]]:
     for line in path.read_text(encoding="utf-8").splitlines():
         term = unicodedata.normalize("NFC", line.strip())
         if term and not term.startswith("#"):
-            patterns.append(re.compile(r"(?<!\w)" + re.escape(term) + r"(?!\w)", re.IGNORECASE))
+            phrase = r"\s+".join(re.escape(word) for word in term.split())
+            patterns.append(re.compile(r"(?<!\w)" + phrase + r"(?!\w)", re.IGNORECASE))
     return patterns
 
 

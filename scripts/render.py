@@ -423,6 +423,12 @@ def render_tiers(cards: list[dict[str, Any]], tiers: dict[str, Any]) -> str:
             rows.append("| " + " | ".join(_cell(c) for c in cells) + " |\n")
     if not rows:
         rows.append("\nNo placements yet; every model takes the spec tier.\n")
+    unplaced = [c for c in cards if c.get("voice") is None and c.get("id") not in placed]
+    if unplaced:
+        rows.append("\n## Text models without a placement\n\n"
+                    "These models use the spec tier by default. No placement was recorded.\n\n")
+        for model in unplaced:
+            rows.append(f"- {model.get('name')} (`{model.get('id')}`)\n")
     return head + "".join(rows)
 
 

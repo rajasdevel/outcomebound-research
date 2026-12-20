@@ -90,9 +90,27 @@ make test
 - the placeholder that a new stub keeps in each section that nobody has written.
 
 Then it prints the documents that are past their window. CI runs `make check` and `make test` on
-every pull request. CI has no local scrub list, so the scrub reads UNVERIFIED there. A maintainer runs
-`make check` on the head of an outside pull request before merging it, and merges only when the scrub
-reads PASS.
+every pull request. CI has no local scrub list, so the scrub reads UNVERIFIED there. For an outside pull request, keep the private list in the trusted environment.
+Run the following command from a clean, up-to-date checkout of trusted `main`. Set `PR_TREE` to the
+absolute path of a fresh, complete checkout of the outside head. Do not use a sparse checkout,
+submodules or a tree that has already run tests. Set `PR_HEAD` to the full commit ID from the PR.
+Keep the result private. Run these commands in a shell that stops on errors.
+
+```bash
+set -e
+test "$(git -C "${PR_TREE:?}" rev-parse HEAD)" = "${PR_HEAD:?}"
+test -z "$(git -C "$PR_TREE" status --porcelain --untracked-files=all)"
+python3 -I scripts/check.py --scrub-only --root "$PR_TREE" --denylist "${OBR_SCRUB_LIST:-$HOME/.outcomebound/scrub-denylist.txt}"
+```
+
+Require exit status zero and `PASS scrub`. This mode reads the checkout as UTF-8 text, including
+paths that a local development check skips. It rejects links, unreadable files and unexpected
+queue content. It checks common Markdown separators and line wraps. It cannot detect every way
+to disguise a name. Review the diff too.
+
+Require the full checks and tests in isolated CI on the same head. This lets CI use the proposed
+renderer while the private check uses trusted code. Repeat for each new head. Never run a
+contributor's Makefile, scripts or tests with access to the list.
 
 While you fill a stub, run `python3 scripts/check.py --allow-pending`, or
 `make check CHECK_FLAGS=--allow-pending`. It reports the placeholder as UNVERIFIED, so the other checks
