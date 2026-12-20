@@ -26,7 +26,7 @@ sources:
 # GPT-6.2 Astra
 
 GPT-6.2 Astra is OpenAI's GPT Astra model for demanding reasoning, coding, computer use and professional documents. It follows
-[GPT-6 Astra](gpt-6-astra.md) in the Astra class. OpenAI announced API, ChatGPT Work
+[GPT-6 Astra](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-6-astra.md) in the Astra class. OpenAI announced API, ChatGPT Work
 and Codex availability on 2026-11-17. [launch, api-changelog, system-card, model-page, previous-model-page]
 
 ## At a glance

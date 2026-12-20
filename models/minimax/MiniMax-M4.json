@@ -1,0 +1,142 @@
+{
+  "id": "MiniMax-M4",
+  "name": "MiniMax M4",
+  "maker": "MiniMax",
+  "family": "MiniMax M4",
+  "class": "MiniMax M",
+  "generation": "4",
+  "released": "2026-12-03",
+  "status": "ga",
+  "retires": null,
+  "weights": null,
+  "access": [
+    "MiniMax API",
+    "US hosting by partners",
+    "MiniMax Code",
+    "M Plan"
+  ],
+  "context_window": 1000000,
+  "max_output": 256000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "max"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.8,
+    "output": 3.1,
+    "cached_input": 0.05,
+    "notes": "Default endpoint. US partner hosting costs $1.20 input, $4.65 output and $0.075 cached. Per million tokens."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 43,
+      "setting": "max effort, rounded leaderboard score",
+      "harness": "Artificial Analysis model leaderboard",
+      "measured_by": "independent",
+      "source": "ax",
+      "read": "2026-12-20"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 56.1,
+      "setting": "Percent, model evaluation. Individual effort not specified in the result",
+      "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
+      "measured_by": "independent",
+      "source": "ax",
+      "read": "2026-12-20"
+    }
+  ],
+  "prompting_guides": [
+    "https://platform.minimax.io/docs/guides/text-generation.md",
+    "https://platform.minimax.io/docs/guides/text-models-matrix.md"
+  ],
+  "system_card": null,
+  "model_page": "https://platform.minimax.io/docs/guides/models-intro",
+  "sources": [
+    {
+      "id": "x",
+      "url": "https://platform.minimax.io/docs/guides/models-intro",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "xm",
+      "url": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "xt",
+      "url": "https://platform.minimax.io/docs/guides/text-generation.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "xp",
+      "url": "https://platform.minimax.io/docs/pricing/overview.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "xr",
+      "url": "https://platform.minimax.io/docs/release-notes/models.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "xb",
+      "url": "https://www.minimax.io/blog/m4",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "ax",
+      "url": "https://artificialanalysis.ai/models/minimax-m4",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "weights: the guide says weights will follow. No released checkpoint licence was verified.",
+    "system_card: no separate assessment for this exact model verified in the sources below",
+    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
+    "Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation",
+    "METR: no matching result verified for this exact ID and evaluation",
+    "max_output: decimal conversion of the published K limit. Exact token count unverified.",
+    "Terminal-Bench 4.0: the cited 4.1 result uses another version"
+  ]
+}

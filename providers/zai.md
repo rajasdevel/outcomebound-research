@@ -36,7 +36,7 @@ highest-effort value. Live access is UNVERIFIED. L [refresh-dec7-2, refresh-dec7
 | [GLM-5.3](../models/zai/glm-5.3.md) | `glm-5.3` | 1M context, 128K output, reasoning always on |
 | [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md) | `glm-5.3-flash` | native multimodal |
 | [GLM-5.3-FlashX](../models/zai/glm-5.3-flashx.md) | `glm-5.3-flashx` | faster serving tier |
-| [GLM-5.2](../models/zai/glm-5.2.md) | `glm-5.2` | earlier generation, 1M context; on the overview and in the chat reference |
+| [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | `glm-5.2` | earlier generation, 1M context; on the overview and in the chat reference |
 
 The maker README says the Coding Plan routes requests for GLM-5.2 and GLM-5.1 to GLM-5.3. The lineage and licences are in the [maker README](../models/zai/README.md). Model ids are lower case. [models, chat-ref]
 

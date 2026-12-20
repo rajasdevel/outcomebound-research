@@ -60,9 +60,11 @@ agent application and in third-party coding tools, and (for M2.7, M3 and M3.1 Fl
 of every MiniMax model in this library: the lineage, the API surface, the guidance MiniMax publishes, what it publishes
 instead of a system card, and behaviour that carries across models. The model files say what differs for each:
 [MiniMax M3.1 Flash](MiniMax-M3.1-Flash.md), [MiniMax M3](MiniMax-M3.md) and
-[MiniMax M2.7](MiniMax-M2.7.md). MiniMax also sells speech synthesis models (Speech 2.8 and Speech 2.6) through the same platform. Two of them, Speech 2.8 HD and Speech 2.8 Turbo, are in this library as voice actor models, and their files are [MiniMax Speech 2.8 HD](speech-2.8-hd.md) and [MiniMax Speech 2.8 Turbo](speech-2.8-turbo.md).
+[Archived MiniMax M2.7](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/minimax/MiniMax-M2.7.md). MiniMax also sells speech synthesis models (Speech 2.8 and Speech 2.6) through the same platform. Two of them, Speech 2.8 HD and Speech 2.8 Turbo, are in this library as voice actor models, and their files are [MiniMax Speech 2.8 HD](speech-2.8-hd.md) and [MiniMax Speech 2.8 Turbo](speech-2.8-turbo.md).
 
 ## Models and lineage
+
+**Card coverage [as-of 2026-12-20].** [MiniMax M4](MiniMax-M4.md), [MiniMax M4 Highspeed](MiniMax-M4-Highspeed.md). The release and API details in each file have their own sources. Earlier comparisons below retain their original dates. Both M4 routes share one generation. Their prices differ.
 
 Dates are from MiniMax's release notes unless a row says otherwise. [minimax-release-notes]
 

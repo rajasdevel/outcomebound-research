@@ -1,0 +1,112 @@
+{
+  "id": "gemini-transcribe-live-1",
+  "name": "Gemini Transcribe Live 1",
+  "maker": "Google",
+  "family": "Gemini Transcribe Live",
+  "class": "Gemini Transcribe Live",
+  "generation": "1",
+  "released": "2026-12-10",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Gemini Live API"
+  ],
+  "context_window": 32768,
+  "max_output": 8192,
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": {
+    "duplex": "none",
+    "input_audio": "Raw 8 or 16 kHz PCM16",
+    "output_audio": "No audio output",
+    "voices": "No synthesized voice",
+    "languages": [
+      "88 languages"
+    ],
+    "turn_detection": "Automatic, hybrid or manual",
+    "interruption": "No generated speech to interrupt",
+    "latency": null,
+    "session_limit": "10 minutes per stream"
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 2.5,
+    "output": 15,
+    "cached_input": null,
+    "notes": "Audio input and text output per million tokens. Per-minute estimates depend on transcript length."
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+    "https://aistudio.google.com/docs/transcribe.md"
+  ],
+  "system_card": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+  "sources": [
+    {
+      "id": "gemini-transcribe-live-1",
+      "url": "https://aistudio.google.com/docs/models/gemini-transcribe-live-1",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gc",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gt",
+      "url": "https://aistudio.google.com/docs/transcribe.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts",
+      "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gl",
+      "url": "https://aistudio.google.com/docs/live-api.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "asrl",
+      "url": "https://artificialanalysis.ai/speech-to-text/streaming",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "pricing_usd_per_mtok: no separate cached input price verified for this route",
+    "voice.latency: not established in the cited session or model documentation",
+    "reasoning: no separate effort levels or default documented for this task",
+    "SWE-Bench Pro: no comparable result verified for this voice task",
+    "Terminal-Bench: no comparable result verified for this voice task",
+    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
+    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
+    "METR: no comparable result verified for this voice task",
+    "benchmarks: no verified result for this variant in the comparison set"
+  ]
+}

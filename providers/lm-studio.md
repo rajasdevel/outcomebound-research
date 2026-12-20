@@ -57,7 +57,7 @@ Models in this library that the catalogue lists on 2026-10-03:
 | [Muse Glimmer 30B](../models/meta/muse-glimmer-30b.md) | download (30B; about 273,000 downloads) |
 | [DeepSeek V4.1-Flash](../models/deepseek/deepseek-flash.md) | LM Studio Cloud only |
 | [DeepSeek V4-Pro](../models/deepseek/deepseek-v4-pro.md) | LM Studio Cloud only |
-| [GLM-5.3](../models/zai/glm-5.3.md), [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](../models/zai/glm-5.2.md) | LM Studio Cloud only |
+| [GLM-5.3](../models/zai/glm-5.3.md), [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | LM Studio Cloud only |
 | [Kimi K3](../models/moonshot/kimi-k3.md) | LM Studio Cloud only |
 | [gpt-oss 20B](../models/openai/gpt-oss-20b.md) and [120B](../models/openai/gpt-oss-120b.md) | download (`gpt-oss`, 20B and 120B); the 20B is the model LM Studio's own docs use for examples, and `reasoning.effort` on `/v1/responses` was first announced for it |
 | [Gemma 4](../models/google/gemma-4-26b-a4b-it.md) (and the [E2B](../models/google/gemma-4-e2b-it.md), [E4B](../models/google/gemma-4-e4b-it.md), [12B](../models/google/gemma-4-12b-it.md) and [31B](../models/google/gemma-4-31b-it.md) sizes) | download (`Gemma 4`, sizes listed as 5.1B, 7.9B, 12B, 26B and 31B; about 8.7 million downloads); vision input; Bionic 1.1.6 (2026-09-23) fixed default load settings for Gemma 4 vision models |

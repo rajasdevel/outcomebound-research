@@ -73,7 +73,6 @@ its own file under [models/](../models/README.md).
 | Muse Glimmer 30B | high | spec | medium | Inferred. No placement exists for it, so it takes the spec tier by the default rule. Artificial Analysis index 17 on v4.3.2 and Meta's own SWE-Bench Pro 51.2, level with Qwen3.6-27B's 50.2 in Meta's table, give no sign of a higher tier; no independent coding-agent row exists [aa-glimmer, hf-glimmer]. | none recorded |
 | Muse Spark 1.2 | any | spec | low | Inferred. No placement exists for it, so it takes the spec tier by the default rule; index 40 on v4.3.2 against 45 for 1.3 gives no sign of a higher tier [aa-muse-1-2, aa-muse-1-3-xhigh]. | none recorded |
 | MiniMax M3 | any | spec | low | Inferred from the default rule (a model with no placement of its own takes the spec tier). There is no Scale V2 row; Artificial Analysis gives index 29 and Terminal-Bench 4.0 of 2 [aa-cmp-k3-m3]; the maker's 59.0 is its own run on an earlier SWE-Bench Pro task set under Claude Code, and is not comparable with V2. | Trained against a simulated user to ask clarifying questions, take correction and switch tasks, so it may ask where a ticket is silent [open-weight-g11]. |
-| MiniMax M2.7 | any | spec | low | Inferred from the default rule (a model with no placement of its own takes the spec tier); Artificial Analysis index 23 and Terminal-Bench 4.0 of 0 [aa-cmp-k26-m27]; no Scale row. | none recorded |
 | Mistral Medium 3.5 | any | spec | medium | Inferred. No placement exists for it, so the default rule gives spec. What exists is Mistral's own SWE-bench Verified 77.6 (a benchmark these notes treat as retired) and Artificial Analysis index 14 on v4.3.2, below Qwen3.8-27B's 34 and Inkling's 25; no Scale row, no Terminal-Bench 4.0 number [aa-mistral-medium-3-5]. | Vibe remote agents run sessions in isolated cloud sandboxes in parallel and notify on finish, so a hand-off can be unattended; local Vibe sessions are the other mode [mistral-vibe-remote-agents]. |
 | Mistral Small 4 | any | spec | medium | Inferred. No placement exists for it, so it takes the spec tier by the default rule; Artificial Analysis index 11 and 6.5B active parameters point to a small reader, the case the spec tier is built for [aa-mistral-small-4]. | none recorded |
 | Mistral Large 3 | any | spec | medium | Inferred. No placement exists for it, so it takes the spec tier by the default rule; Artificial Analysis index 9 and Mistral's own statement that it is not tuned for reasoning give no sign of a higher tier [aa-mistral-large-3, hf-mistral-large-3]. | none recorded |
@@ -82,7 +81,6 @@ its own file under [models/](../models/README.md).
 | NVIDIA Nemotron 3 Ultra | any | spec | low | Inferred. No placement exists for it, so it takes the spec tier by the default rule. Artificial Analysis index 23 on v4.3.2 (below Inkling's 25 and Qwen3.8-27B's 34) and SWE-bench Verified 70.4 from NVIDIA alone give no basis for more [aa-nemotron-page, nvidia-nemotron-blog]. | none recorded |
 | GPT-6.1 Sol | any | design | low | Provisional. Artificial Analysis's index puts it one point under Astra at max and two under at xhigh and high [aa-model-gpt-6-1-sol, aa-model-gpt-6-1-sol-high], which is the first independent support for 'near-Astra', but that is a general index, not a coding run; the coding claims (DeepSWE, OSWorld) are OpenAI's own as relayed [vellum-gpt-6-1-sol]. Inferred: outcome tier waits for a Scale or Coding Agent Index row. | none recorded |
 | GPT-6 Luna | xhigh and above | spec | medium | Coding Agent Index 41 against Sol's 57 and Terminal-Bench 4.0 13 against Sol's 43, all at max [aa-sol-luna]; it stopped on a contradiction in 2 of 3 probed runs [ob-e13]. In the hand-off comparison (63 runs, 9 a cell, three small tasks, one maker, one harness) at xhigh it passed 6 of 9 with the ticket and 9 of 9 with the spec package; the whole gain is one row of one ticket [ob-e17]. Artificial Analysis measured max, not xhigh, so the row is labelled 'max measured'; lower efforts take spec, the lowest tier. Terminal-Bench 4.0 may be domain-skewed (Kimi K3 scores 12.6 there but 88.2 on Scale), so the 13 alone does not set the tier. | none recorded |
-| GPT-6 Astra | high and above | outcome | medium | Inferred from measured scores. Scale SWE-Bench Pro V2 90.2 in Codex at high [scale-swe-pro-v2] and Artificial Analysis Terminal-Bench 4.0 59.1 at max [aa-index-v4-3] support outcome at high and above; against it, the lab's own guidance says it asks more and pauses [openai-latest-model]. Below high the row follows the matching rule of one tier down: AA's index falls from 51 at high to 46 at low [aa-model-gpt-6-astra-high, aa-model-gpt-6-astra-low] but no coding run exists at those efforts. One hand-off comparison (63 runs, 9 a cell, three small tasks, one maker, one harness) passed 9 of 9 with the ticket and 9 of 9 with the spec package, so it did not separate the tiers for this model [ob-e17]. | Asks clarifying questions more than earlier OpenAI models and can pause after a first implementation; a hand-off package needs explicit permission to proceed and a stated scope [openai-latest-model, openai-astra-blog]. |
 | GPT-5.6 Luna | any | spec | medium | No source places it, so the default rule (a model with no placement of its own takes the spec tier) gives spec; Artificial Analysis's Coding Agent Index 43 and Terminal-Bench 4.0 12 at max [aa-sol-luna] agree with the GPT-6 Luna row, which is spec. | none recorded |
 | GPT-5.6 Terra | any | spec | low | Inferred. No source places GPT-5.6 Terra, so the default rule (a model with no placement of its own takes the spec tier) gives spec. Scale 86.3 in Codex at xhigh [scale-swe-pro-v2] is higher than the design-tier rows for GLM-5.3 (84.3) and above GPT-5.6 Sol's 82.4, which argues for design, but there is no behavioural evidence for the tier and the model is a superseded generation. | none recorded |
 | gpt-oss-120b | any | spec | medium | Inferred: no independent agentic run on the stronger scaffolds, the CMU study's agent scores were weak (20.4 on SWE-bench Verified) [cmu-steer-dont-solve], and Artificial Analysis's index is 12 [aa-model-gpt-oss-120b]. A model with no placement of its own takes spec in any case. | none recorded |
@@ -99,7 +97,6 @@ its own file under [models/](../models/README.md).
 | GLM-5.3-FlashX | any | spec | low | Inferred: no placement exists for the model, so it takes spec. It is presented as a faster-serving Flash, and Flash is itself spec; there is no independent run on FlashX [zai-flash-docs]. | none recorded |
 | GLM-5.3-Flash | any | spec | medium | Inferred from the default rule (a model with no placement of its own takes the spec tier). Evidence agrees: Flash trails GLM-5.3 (itself only design at low-medium confidence) by 3 Intelligence Index points and 9 Terminal-Bench 4.0 points on Artificial Analysis, and no independent SWE-Bench Pro or tbench.ai row exists [aa-flash-vs-53]. No source tests a hand-off package on it. | none recorded |
 | GLM-5.3 | max | design | low | Max is placed at design: Scale 84.3 (independent, mini-swe-agent, hard-set table) and Terminal-Bench 4.0 41.8 (tbench.ai, Claude Code), against out-of-scope changes and unauthorized commits in Z.ai's own guidance [scale-swe-pro-v2, tbench-4, glm-f11]. Nothing measures the tiers themselves, so this is inferred. High and low take the next tier down by the matching rule for efforts below the lowest named row; the only measured gap is low against max (about 10 Intelligence Index points) [aa-glm-5-3-low]. No source tests an outcome, design or spec package on GLM. | ZCode loads only the user-global and workspace AGENTS.md: no nested files, no @imports, no per-task rule selection, so anything a hand-off needs must be in those files or the ticket [zcode-agents]. |
-| GLM-5.2 | any | spec | medium | Inferred from the default rule (a model with no placement of its own takes the spec tier). Evidence agrees and is stronger than for most: Artificial Analysis Terminal-Bench 4.0 is 1.0 against 41.9 for its successor, and the Intelligence Index is 33.7 against 44.8 [aa-glm-5-2, aa-glm-5-3]. | none recorded |
 
 ## Text models without a placement
 
@@ -114,6 +111,7 @@ These models use the spec tier by default. No placement was recorded.
 - Claude Fable 5.2 (`claude-fable-5-2`)
 - Claude Haiku 5.5 (`claude-haiku-5-5`)
 - DeepSeek V4-Flash (0731) (`deepseek-v4-flash`)
+- Gemini Helium (`gemini-helium`)
 - Gemini 4 Neon (`gemini-4-neon`)
 - Gemini 4 Hydrogen (`gemini-4-hydrogen`)
 - Gemini 4 Carbon (`gemini-4-carbon`)
@@ -127,12 +125,17 @@ These models use the spec tier by default. No placement was recorded.
 - Muse Spark Open (`muse-spark-open`)
 - Muse Wonder (`muse-wonder-1.0`)
 - Muse Wonder Full (`muse-wonder-full-1.0`)
+- MiniMax M4 Highspeed (`MiniMax-M4-Highspeed`)
+- MiniMax M4 (`MiniMax-M4`)
 - MiniMax M3.1 Flash (`MiniMax-M3.1-Flash`)
+- Mistral 5 Flash (`mistral-5-flash`)
+- Mistral 5 Nano (`mistral-5-nano`)
 - Mistral Large 4 (`mistral-large-4`)
 - Kimi K3.1 Pro (`kimi-k3.1-pro`)
 - Kimi K3.1 Pro Highspeed (`kimi-k3.1-pro-highspeed`)
 - NVIDIA Nemotron 3.5 Bolt E4B 4GB (`nemotron-3.5-bolt-e4b-4gb`)
 - Chat Latest (`chat-latest`)
+- GPT-6.3 Astra (`gpt-6.3-astra`)
 - GPT-6.2 Astra (`gpt-6.2-astra`)
 - GPT-6.2 Sol (`gpt-6.2-sol`)
 - GPT-6.1 Terra (`gpt-6.1-terra`)
@@ -142,4 +145,5 @@ These models use the spec tier by default. No placement was recorded.
 - Inkling 2 Small (`inkling-2-small`)
 - Jev 1.14 (`jev-1.14.0`)
 - Jev 1.13 (`jev-1.13.0`)
+- GLM-5.4 (`glm-5.4`)
 - GLM-4.7-Flash (`glm-4.7-flash`)

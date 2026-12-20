@@ -28,7 +28,7 @@ MiniMax trains the MiniMax-M language models and the company's video, speech, im
 | --- | --- | --- |
 | [MiniMax-M3.1-Flash](../models/minimax/MiniMax-M3.1-Flash.md) | `MiniMax-M3.1-Flash` | 1M context; pay-as-you-go, M Plan and MiniMax Code; the retired preview id is served by this model |
 | [MiniMax-M3](../models/minimax/MiniMax-M3.md) | `MiniMax-M3` | 1M context; pay-as-you-go |
-| [MiniMax-M2.7](../models/minimax/MiniMax-M2.7.md) | `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` | 204,800 context; existing users only; retires 2026-11-18 |
+| [MiniMax-M2.7](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/minimax/MiniMax-M2.7.md) | `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` | 204,800 context; existing users only; retires 2026-11-18 |
 
 Ids are mixed case. The lineage is in the [maker README](../models/minimax/README.md). [models-intro]
 

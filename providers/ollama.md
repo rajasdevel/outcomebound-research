@@ -56,7 +56,7 @@ Models in this library that Ollama lists, as of 2026-10-03:
 | [Qwen3.8 27B](../models/alibaba/qwen3.8-27b.md) | `qwen3.8`, 27b; GGUF-quantised, MTP and MLX variants, about 18 GB at the default tag; vision, tools, thinking; 256K context |
 | [Qwen3.8-Flash-Next](../models/alibaba/qwen3.8-flash-next.md) | `qwen3.8-flash-next`, local; vision, tools, thinking; described by Ollama as an experimental preview |
 | [Muse Glimmer 30B](../models/meta/muse-glimmer-30b.md) | `muse-glimmer`, 30b, local; vision, tools, thinking |
-| [GLM-5.3](../models/zai/glm-5.3.md), [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](../models/zai/glm-5.2.md) | cloud |
+| [GLM-5.3](../models/zai/glm-5.3.md), [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | cloud |
 | [Kimi K3](../models/moonshot/kimi-k3.md), [Kimi K2.7 Code](../models/moonshot/kimi-k2.7-code.md) | cloud |
 | [DeepSeek V4.1-Flash](../models/deepseek/deepseek-flash.md), [DeepSeek V4-Pro](../models/deepseek/deepseek-v4-pro.md) | cloud (`deepseek-v4.1-flash`, `deepseek-v4-pro`) |
 | [MiniMax M3](../models/minimax/MiniMax-M3.md) | cloud |

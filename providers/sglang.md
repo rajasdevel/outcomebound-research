@@ -40,7 +40,7 @@ Models in this library that SGLang's release notes or parser lists name:
 | Model file | What the SGLang sources say |
 | --- | --- |
 | [DeepSeek V4.1-Flash](../models/deepseek/deepseek-flash.md) | added in v0.5.21, with a cookbook page |
-| [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](../models/zai/glm-5.2.md) | GLM-5.3-Flash added in v0.5.20; the Anthropic-route tutorial uses a GLM-5.2 FP8 launch with `glm45` and `glm47` parsers |
+| [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | GLM-5.3-Flash added in v0.5.20; the Anthropic-route tutorial uses a GLM-5.2 FP8 launch with `glm45` and `glm47` parsers |
 | [MiMo-V2.6-Pro](../models/other/mimo-v2.6-pro.md) (the note says "MiMo-V2.6 / MiMo-V2.6-Pro"; whether that covers [MiMo-V2.6-Flash](../models/other/mimo-v2.6-flash.md) is not stated) | added in v0.5.21, with a cookbook page; `mimo` reasoning and tool-call parsers exist |
 | [Hy4-Preview](../models/other/hy4-preview.md) | added in v0.5.20 |
 | [Qwen3.8 2.4T-A95B](../models/alibaba/qwen3.8-2.4t-a95b.md), [Qwen3.8 27B](../models/alibaba/qwen3.8-27b.md), [Qwen3.8-Flash-Next](../models/alibaba/qwen3.8-flash-next.md) | added in v0.5.19 (the first two) and v0.5.20 |

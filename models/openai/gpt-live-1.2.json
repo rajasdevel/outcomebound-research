@@ -1,0 +1,112 @@
+{
+  "id": "gpt-live-1.2",
+  "name": "GPT-Live-1.2",
+  "maker": "OpenAI",
+  "family": "GPT Live",
+  "class": "GPT Live",
+  "generation": "1.2",
+  "released": "2026-12-18",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "OpenAI Live sessions over WebRTC"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "audio",
+      "text",
+      "video"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ]
+  },
+  "voice": {
+    "duplex": "full",
+    "input_audio": "WebRTC microphone",
+    "output_audio": "WebRTC speech",
+    "voices": "Built-in voices selected at startup",
+    "languages": [
+      "Voice options include Mandarin Chinese, Spanish, Turkish, Korean, Indian English and Egyptian Arabic"
+    ],
+    "turn_detection": "Speech eagerness controls pauses",
+    "interruption": "Can listen while speaking. Backend work continues independently.",
+    "latency": null,
+    "session_limit": null
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "USD per minute. Active audio $0.05, active video $0.07, standby $0.02. Backend models and tools cost extra."
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://developers.openai.com/api/docs/guides/live-prompting.md",
+    "https://developers.openai.com/api/docs/guides/live-conversations.md"
+  ],
+  "system_card": null,
+  "model_page": "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
+  "sources": [
+    {
+      "id": "gpt-live-1.2",
+      "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "oc",
+      "url": "https://developers.openai.com/api/docs/changelog.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ol",
+      "url": "https://developers.openai.com/api/docs/guides/live-conversations.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "op",
+      "url": "https://developers.openai.com/api/docs/guides/live-prompting.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "otl",
+      "url": "https://developers.openai.com/api/docs/guides/live.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "context_window: not stated for Live sessions",
+    "max_output: no per-reply ceiling verified",
+    "pricing_usd_per_mtok: session billing, no equivalent token rate for the call",
+    "voice.latency: not established in the cited session or model documentation",
+    "voice.session_limit: not established in the cited session or model documentation",
+    "system_card: no separate assessment for this exact model verified in the sources below",
+    "reasoning: no separate effort levels or default documented for this task",
+    "SWE-Bench Pro: no comparable result verified for this voice task",
+    "Terminal-Bench: no comparable result verified for this voice task",
+    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
+    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
+    "METR: no comparable result verified for this voice task",
+    "benchmarks: no verified result for this variant in the comparison set"
+  ]
+}

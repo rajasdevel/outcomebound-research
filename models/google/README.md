@@ -140,15 +140,17 @@ Evidence classes in this folder: L is Google's own documentation or announcement
 
 ## Models and lineage
 
+**Card coverage [as-of 2026-12-20].** [Gemini Helium](gemini-helium.md), [Gemini 4 Live](gemini-4-live.md), [Gemini Live 1](gemini-live-1.md), [Gemini 4 Live Translate](gemini-4-live-translate.md), [Gemini Live Duplex 1](gemini-live-duplex-1.md), [Gemini Transcribe 1](gemini-transcribe-1.md), [Gemini Transcribe Live 1](gemini-transcribe-live-1.md). The release and API details in each file have their own sources. Earlier comparisons below retain their original dates. The turn-based Live line now pairs Live 1 with 4 Live. Duplex has its own interface and class.
+
 ### Classes in this library
 
 The library targets two generations of each class: the current one and the one before it. Google numbers Gemini generations 3, 3.1, 3.5, 3.6, 3.7 and 3.8 inside the Gemini 3 family, and 4 for Argon, Carbon, Hydrogen and Neon [as-of 2026-11-24; L: g4-release, g4-lifecycle].
 
-| Class | Current generation | Previous generation | Status on 2026-10-03 |
+| Class | Current at the date shown | Previous at that date | Status on 2026-10-03 unless dated separately |
 | --- | --- | --- | --- |
 | Gemini Flash | [3.8 Flash](gemini-3.8-flash.md), generally available 2026-09-02 | [3.7 Flash](gemini-3.7-flash.md), generally available 2026-08-13 | [as-of 2026-10-31] 3.8 is stable. On the Gemini API, 3.7 Flash is deprecated since 2026-10-08: AI Studio no longer offers it, and requests to `gemini-3.7-flash` are routed to `gemini-3.8-flash`; the endpoint does not shut down. Agent Platform still lists 3.7 Flash as GA, with retirement on 2027-01-28 [L: google-changelog-oct31, google-deprecations-oct31, google-cloud-3-7-oct31] |
 | Gemini Flash-Lite | [3.5 Flash-Lite](gemini-3.5-flash-lite.md), generally available 2026-07-21 | [3.1 Flash-Lite](gemini-3.1-flash-lite.md), generally available 2026-05-07 | Both stable. The deprecations page lists 2027-05-07 as the earliest shutdown for 3.1 Flash-Lite and names 3.5 Flash-Lite as its replacement [L: gemini-deprecations] |
-| Gemini Live (voice) | [3.8 Live](gemini-3.8-live.md), generally available on the Gemini API 2026-09-15; with it [3.8 Live Extended Thinking](gemini-3.8-live-extended-thinking.md), a separate id that adds background reasoning | [3.1 Flash Live Preview](gemini-3.1-flash-live-preview.md), released 2026-03-26 | The Live API guides still carry a preview banner. [as-of 2026-10-09] Google lists 2026-11-17 as the earliest shutdown for 3.1 Flash Live Preview, with 3.8 Live as replacement. No shutdown date is listed for 3.8 Live [L: google-deprecations-october]. Details in the [Live API guide](#live-api-guide) |
+| Gemini Live (voice) | [3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md), generally available on the Gemini API 2026-09-15; with it [3.8 Live Extended Thinking](gemini-3.8-live-extended-thinking.md), a separate id that adds background reasoning | [3.1 Flash Live Preview](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.1-flash-live-preview.md), released 2026-03-26 | The Live API guides still carry a preview banner. [as-of 2026-10-09] Google lists 2026-11-17 as the earliest shutdown for 3.1 Flash Live Preview, with 3.8 Live as replacement. No shutdown date is listed for 3.8 Live [L: google-deprecations-october]. Details in the [Live API guide](#live-api-guide) |
 | Gemini Flash TTS (speech synthesis) | [3.8 Flash TTS](gemini-3.8-flash-tts.md), generally available 2026-09-22 | [3.1 Flash TTS Preview](gemini-3.1-flash-tts-preview.md), launched 2026-04-15 | [as-of 2026-10-09] 3.8 is stable. The earliest shutdown for 3.1 Flash TTS Preview is 2026-11-17, with either 3.8 TTS model as replacement [L: google-deprecations-october] |
 | Gemini Flash-Lite TTS (speech synthesis) | [3.8 Flash-Lite TTS](gemini-3.8-flash-lite-tts.md), generally available 2026-09-22 | [2.5 Flash-Lite Preview TTS](gemini-2.5-flash-lite-preview-tts.md), a preview served only by Google Cloud | 3.8 is stable. The 2.5 model is a Cloud preview with no announced end [L: gemini-changelog, gemini-tts-cloud] |
 | Gemini Pro TTS (speech synthesis) | [2.5 Pro TTS](gemini-2.5-pro-tts.md), generally available on Google Cloud since 2025-09-30 | none | [as-of 2026-10-09] The Gemini API preview id has an earliest shutdown of 2026-11-17; either 3.8 TTS model is its replacement. This date is not a shutdown notice for the Cloud GA id [L: google-deprecations-october] |
@@ -168,7 +170,7 @@ Gemini 3.5 Pro was announced in May 2026 with a rollout promised for the followi
 
 ### Recent coverage decisions [as-of 2026-10-09]
 
-The current and previous language and voice generations remain the scope. The three dedicated 3.5 speech endpoints above are covered. No previous dedicated Gemini Translate or Transcribe generation was found in Google's official inventory; older general Gemini models with audio understanding and Cloud Chirp are different classes [L: google-inventory-october].
+The current and previous language and voice generations remain the scope. The three dedicated 3.5 speech endpoints above are covered. At the October review, no generation before 3.5 was found for dedicated Gemini Translate or Transcribe in Google's official inventory; older general Gemini models with audio understanding and Cloud Chirp are different classes [L: google-inventory-october].
 
 | Selectable model or family | Disposition and checked fact |
 | --- | --- |
@@ -438,7 +440,7 @@ A May 2026 preprint measured models acting as monitors over coding-agent transcr
 
 ## Live API guide
 
-The Live API is the interface of the Gemini API for voice and video conversations. This section covers the conversational Gemini Live models; dedicated translation and transcription have separate model files. Each model file says what differs: [3.8 Live](gemini-3.8-live.md), [3.8 Live Extended Thinking](gemini-3.8-live-extended-thinking.md) and [3.1 Flash Live Preview](gemini-3.1-flash-live-preview.md). The facts come from the Live pages of the Gemini API and of Gemini Enterprise Agent Platform, read on 2026-10-03. Where a fact is true on one surface only, the text says so. Where Google's pages disagree, the last subsection lists the points.
+The Live API is the interface of the Gemini API for voice and video conversations. This section covers the conversational Gemini Live models; dedicated translation and transcription have separate model files. Each model file says what differs: [3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md), [3.8 Live Extended Thinking](gemini-3.8-live-extended-thinking.md) and [3.1 Flash Live Preview](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.1-flash-live-preview.md). The facts come from the Live pages of the Gemini API and of Gemini Enterprise Agent Platform, read on 2026-10-03. Where a fact is true on one surface only, the text says so. Where Google's pages disagree, the last subsection lists the points.
 
 ### Models and ids
 
@@ -507,7 +509,7 @@ Google's best-practices page gives the advice below for all Live models [L: gemi
 - The model detects the language of the user. To fix the language, the system instruction says "RESPOND IN {OUTPUT_LANGUAGE}. YOU MUST RESPOND UNMISTAKABLY IN {OUTPUT_LANGUAGE}." Gemini Enterprise Agent Platform also advises language_code in speech_config.
 - Google's worked example is a career-coach persona with five numbered rules, a rule to keep replies short and to add something new in each reply, and guardrails against encouraging self-criticism.
 
-For 3.8 Live on Gemini Enterprise Agent Platform, Google adds rules for tool results (never an empty result; return status, retryable and a message), a retry limit in the system instruction, exact call ids, and no legacy settings. The details are in the [3.8 Live file](gemini-3.8-live.md#setting-up-the-prompt) [L: gemini-cloud-live-guide].
+For 3.8 Live on Gemini Enterprise Agent Platform, Google adds rules for tool results (never an empty result; return status, retryable and a message), a retry limit in the system instruction, exact call ids, and no legacy settings. The details are in the [3.8 Live file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md#setting-up-the-prompt) [L: gemini-cloud-live-guide].
 
 ### Known limits and failure modes
 

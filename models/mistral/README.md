@@ -74,6 +74,8 @@ what Mistral says once; each model file says what differs. Mistral's provider pa
 
 ## Models and lineage
 
+**Card coverage [as-of 2026-12-20].** [Mistral 5 Nano](mistral-5-nano.md), [Mistral 5 Flash](mistral-5-flash.md). The release and API details in each file have their own sources. Earlier comparisons below retain their original dates.
+
 | Model | Released | API id (Mistral's docs) | Licence | What it replaced |
 | --- | --- | --- | --- | --- |
 | Mistral Large 3 (v25.12) | 2025-12-02 | `mistral-large-2512` | Apache-2.0 | Large 2.0, whose listed alternative is Large 3; Large 2.1 (retired 2026-05-31) lists Medium 3.5 |

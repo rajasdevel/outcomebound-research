@@ -1,0 +1,113 @@
+{
+  "id": "gemini-4-live",
+  "name": "Gemini 4 Live",
+  "maker": "Google",
+  "family": "Gemini 4",
+  "class": "Gemini Live",
+  "generation": "4",
+  "released": "2026-12-02",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Gemini Live API (BidiGenerateContent)"
+  ],
+  "context_window": 131072,
+  "max_output": 65536,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "output": [
+      "text",
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "half",
+    "input_audio": "BidiGenerateContent PCM16 at 16 kHz",
+    "output_audio": "BidiGenerateContent PCM16 at 24 kHz",
+    "voices": "More than 2,000 presets",
+    "languages": [
+      "More than 70 languages"
+    ],
+    "turn_detection": "Turn-based voice activity detection",
+    "interruption": "Barge-in supported",
+    "latency": "Google reports over 3x faster first audio than 3.8 Live in fast mode [gemini-4-live]",
+    "session_limit": "Without compression on BidiGenerateContent, 15 min audio or 2 min with video [gs]"
+  },
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "minimal"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.75,
+    "output": 4.5,
+    "cached_input": null,
+    "notes": "Text rates. Audio costs $3 input and $12 output per million. Image and video input cost $1."
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://aistudio.google.com/docs/live-api.md",
+    "https://aistudio.google.com/docs/live-api/thinking.md"
+  ],
+  "system_card": null,
+  "model_page": "https://aistudio.google.com/docs/models/gemini-4-live",
+  "sources": [
+    {
+      "id": "gemini-4-live",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gl",
+      "url": "https://aistudio.google.com/docs/live-api.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gc",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gs",
+      "url": "https://aistudio.google.com/docs/live-api/session-management.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gos",
+      "url": "https://aistudio.google.com/docs/live-api/thinking.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "pricing_usd_per_mtok: no separate cached input price verified for this route",
+    "system_card: no separate assessment for this exact model verified in the sources below",
+    "SWE-Bench Pro: no comparable result verified for this voice task",
+    "Terminal-Bench: no comparable result verified for this voice task",
+    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
+    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
+    "METR: no comparable result verified for this voice task",
+    "benchmarks: no verified result for this variant in the comparison set"
+  ]
+}

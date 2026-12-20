@@ -352,17 +352,6 @@
       "basis": "Inferred. No placement exists for it, so it takes the spec tier by the default rule. Artificial Analysis gives index 61 (launch) or 45 (v4.3.2) and Terminal-Bench 2.1 85, but that benchmark is saturated and there is no Scale V2 row or Terminal-Bench 4.0 number, so no basis exists to lift it; a Scale row at xhigh would be the first evidence for design [aa-muse-article, scale-swe-pro-v2]. The ask-and-confirm behaviour is a reason to put authority to proceed in any package.",
       "notes": []
     },
-    "MiniMax-M2.7": {
-      "placements": [
-        {
-          "effort": null,
-          "tier": "spec",
-          "confidence": "low"
-        }
-      ],
-      "basis": "Inferred from the default rule (a model with no placement of its own takes the spec tier); Artificial Analysis index 23 and Terminal-Bench 4.0 of 0 [aa-cmp-k26-m27]; no Scale row.",
-      "notes": []
-    },
     "MiniMax-M3": {
       "placements": [
         {
@@ -456,19 +445,6 @@
       ],
       "basis": "Inferred. No source places GPT-5.6 Terra, so the default rule (a model with no placement of its own takes the spec tier) gives spec. Scale 86.3 in Codex at xhigh [scale-swe-pro-v2] is higher than the design-tier rows for GLM-5.3 (84.3) and above GPT-5.6 Sol's 82.4, which argues for design, but there is no behavioural evidence for the tier and the model is a superseded generation.",
       "notes": []
-    },
-    "gpt-6-astra": {
-      "placements": [
-        {
-          "effort": "high and above",
-          "tier": "outcome",
-          "confidence": "medium"
-        }
-      ],
-      "basis": "Inferred from measured scores. Scale SWE-Bench Pro V2 90.2 in Codex at high [scale-swe-pro-v2] and Artificial Analysis Terminal-Bench 4.0 59.1 at max [aa-index-v4-3] support outcome at high and above; against it, the lab's own guidance says it asks more and pauses [openai-latest-model]. Below high the row follows the matching rule of one tier down: AA's index falls from 51 at high to 46 at low [aa-model-gpt-6-astra-high, aa-model-gpt-6-astra-low] but no coding run exists at those efforts. One hand-off comparison (63 runs, 9 a cell, three small tasks, one maker, one harness) passed 9 of 9 with the ticket and 9 of 9 with the spec package, so it did not separate the tiers for this model [ob-e17].",
-      "notes": [
-        "Asks clarifying questions more than earlier OpenAI models and can pause after a first implementation; a hand-off package needs explicit permission to proceed and a stated scope [openai-latest-model, openai-astra-blog]."
-      ]
     },
     "gpt-6-luna": {
       "placements": [
@@ -641,17 +617,6 @@
       "notes": [
         "Historical placement. xAI says it ended service on its API on 2026-11-19 [xai-build01-eol]."
       ]
-    },
-    "glm-5.2": {
-      "placements": [
-        {
-          "effort": null,
-          "tier": "spec",
-          "confidence": "medium"
-        }
-      ],
-      "basis": "Inferred from the default rule (a model with no placement of its own takes the spec tier). Evidence agrees and is stronger than for most: Artificial Analysis Terminal-Bench 4.0 is 1.0 against 41.9 for its successor, and the Intelligence Index is 33.7 against 44.8 [aa-glm-5-2, aa-glm-5-3].",
-      "notes": []
     },
     "glm-5.3-flash": {
       "placements": [

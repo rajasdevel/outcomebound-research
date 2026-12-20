@@ -25,7 +25,7 @@ sources:
 
 # GPT-Live 1.1
 
-GPT-Live 1.1 (`gpt-live-1.1`) is OpenAI's full-duplex voice model for multilingual conversations. It succeeds [GPT-Live 1](gpt-live-1.md) in the GPT Live class. OpenAI started the ChatGPT Voice rollout on 2026-10-15 and listed the API release on 2026-11-19. The API announcement confirms ChatGPT Plus and Pro access, and the ChatGPT notes say voice choices can vary by region and account [openai-live-changelog] [openai-live-release] [openai-chatgpt-notes].
+GPT-Live 1.1 (`gpt-live-1.1`) is OpenAI's full-duplex voice model for multilingual conversations. It succeeds [GPT-Live 1](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-live-1.md) in the GPT Live class. OpenAI started the ChatGPT Voice rollout on 2026-10-15 and listed the API release on 2026-11-19. The API announcement confirms ChatGPT Plus and Pro access, and the ChatGPT notes say voice choices can vary by region and account [openai-live-changelog] [openai-live-release] [openai-chatgpt-notes].
 
 ## At a glance
 

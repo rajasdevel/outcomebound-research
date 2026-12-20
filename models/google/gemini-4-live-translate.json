@@ -1,0 +1,100 @@
+{
+  "id": "gemini-4-live-translate",
+  "name": "Gemini 4 Live Translate",
+  "maker": "Google",
+  "family": "Gemini 4",
+  "class": "Gemini Live Translate",
+  "generation": "4",
+  "released": "2026-12-02",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Gemini Live API over WebSocket"
+  ],
+  "context_window": 16384,
+  "max_output": 32768,
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ]
+  },
+  "voice": {
+    "duplex": null,
+    "input_audio": "16 kHz mono PCM16",
+    "output_audio": "24 kHz PCM",
+    "voices": "Instant replication or over 2,000 presets",
+    "languages": [
+      "More than 70 languages"
+    ],
+    "turn_detection": "Continuous translation without waiting for a pause",
+    "interruption": null,
+    "latency": "Google reports a start in under two seconds [gemini-4-live-translate]",
+    "session_limit": "60 minutes. Idle timeout 120 seconds."
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 3.5,
+    "output": 21,
+    "cached_input": null,
+    "notes": "Audio tokens. Google uses 25 tokens per second on each side."
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://aistudio.google.com/docs/live-api/live-translate.md"
+  ],
+  "system_card": null,
+  "model_page": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+  "sources": [
+    {
+      "id": "gemini-4-live-translate",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gc",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gl",
+      "url": "https://aistudio.google.com/docs/live-api.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gtr",
+      "url": "https://aistudio.google.com/docs/live-api/live-translate.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "pricing_usd_per_mtok: no separate cached input price verified for this route",
+    "voice.duplex: not established in the cited session or model documentation",
+    "voice.interruption: not established in the cited session or model documentation",
+    "system_card: no separate assessment for this exact model verified in the sources below",
+    "reasoning: no separate effort levels or default documented for this task",
+    "SWE-Bench Pro: no comparable result verified for this voice task",
+    "Terminal-Bench: no comparable result verified for this voice task",
+    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
+    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
+    "METR: no comparable result verified for this voice task",
+    "benchmarks: no verified result for this variant in the comparison set"
+  ]
+}

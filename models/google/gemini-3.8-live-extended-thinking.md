@@ -27,9 +27,9 @@ sources:
 
 # Gemini 3.8 Live Extended Thinking
 
-Gemini 3.8 Live Extended Thinking is a second speech-to-speech model of Google for the Live API, generation 3.8. It reasons in the background and calls tools asynchronously while it keeps speaking. Google recommends it when a voice agent needs more reasoning than [Gemini 3.8 Live](gemini-3.8-live.md) gives. It has been generally available on the Gemini API since 2026-09-15 [L: gemini-changelog, gemini-spec-3-8-live-et]. Google's Cloud blog of 2026-09-25 says it remains in private preview on Gemini Enterprise [L: google-cloud-live-avatar-blog].
+Gemini 3.8 Live Extended Thinking is a second speech-to-speech model of Google for the Live API, generation 3.8. It reasons in the background and calls tools asynchronously while it keeps speaking. Google recommends it when a voice agent needs more reasoning than [Gemini 3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md) gives. It has been generally available on the Gemini API since 2026-09-15 [L: gemini-changelog, gemini-spec-3-8-live-et]. Google's Cloud blog of 2026-09-25 says it remains in private preview on Gemini Enterprise [L: google-cloud-live-avatar-blog].
 
-Evidence tags: L is Google's own text, M is an independent measurement, A is one practitioner's report. Advice that holds for every Gemini Live model is in the [Live API guide in the Google README](README.md#live-api-guide), and the instructions of [Gemini 3.8 Live](gemini-3.8-live.md) apply here too. This file says what differs. Google's deprecations page lists no shutdown date for this model [L: gemini-deprecations].
+Evidence tags: L is Google's own text, M is an independent measurement, A is one practitioner's report. Advice that holds for every Gemini Live model is in the [Live API guide in the Google README](README.md#live-api-guide), and the instructions of [Gemini 3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md) apply here too. This file says what differs. Google's deprecations page lists no shutdown date for this model [L: gemini-deprecations].
 
 ## At a glance
 
@@ -72,7 +72,7 @@ Evidence tags: L is Google's own text, M is an independent measurement, A is one
 
 ### Setting up the prompt
 
-The system instruction advice of Google's Live guides applies: one instruction for each agent, in the order persona, rules and guardrails. The details are in the [3.8 Live file](gemini-3.8-live.md#setting-up-the-prompt) [L: gemini-live-best-practices]. Google adds nothing prompt-specific for this model. Its launch post says the model uses early verbal cues, such as "Let me check that…", and narrates progress during multi-step background work [L: google-3-8-live-blog]. Google's thinking guide says the model speaks conversational fillers while background reasoning and tool calls run [L: gemini-live-thinking]. The guide gives no wording to tune how often the model speaks them.
+The system instruction advice of Google's Live guides applies: one instruction for each agent, in the order persona, rules and guardrails. The details are in the [3.8 Live file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md#setting-up-the-prompt) [L: gemini-live-best-practices]. Google adds nothing prompt-specific for this model. Its launch post says the model uses early verbal cues, such as "Let me check that…", and narrates progress during multi-step background work [L: google-3-8-live-blog]. Google's thinking guide says the model speaks conversational fillers while background reasoning and tool calls run [L: gemini-live-thinking]. The guide gives no wording to tune how often the model speaks them.
 
 ### Reasoning and effort
 
@@ -84,7 +84,7 @@ Client state changes with this model. turnComplete: true ends one utterance and 
 
 ### Output: format, length, tone
 
-Output rules are the same as for 3.8 Live: audio at 24 kHz, and text only through output transcription. See the [3.8 Live file](gemini-3.8-live.md#output-format-length-tone). Reasoning tokens count in the output price [L: gemini-pricing]. Because the model can speak several times for one request, one user turn can give several audio segments [L: gemini-live-thinking].
+Output rules are the same as for 3.8 Live: audio at 24 kHz, and text only through output transcription. See the [3.8 Live file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md#output-format-length-tone). Reasoning tokens count in the output price [L: gemini-pricing]. Because the model can speak several times for one request, one user turn can give several audio segments [L: gemini-live-thinking].
 
 ### Tools and agents
 
@@ -98,7 +98,7 @@ Google publishes no coding guidance for the Live models. The model has no code e
 
 ### Long context and retrieval
 
-The limits are those of 3.8 Live: 131,072 input tokens and 65,536 output tokens on the model page, and a session context window of 128k tokens. Caching is not supported. Compression, resumption and the session limits are in the [3.8 Live file](gemini-3.8-live.md#long-context-and-retrieval) and the [README](README.md#live-api-guide) [L: gemini-spec-3-8-live-et, gemini-live-capabilities, gemini-live-session].
+The limits are those of 3.8 Live: 131,072 input tokens and 65,536 output tokens on the model page, and a session context window of 128k tokens. Caching is not supported. Compression, resumption and the session limits are in the [3.8 Live file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md#long-context-and-retrieval) and the [README](README.md#live-api-guide) [L: gemini-spec-3-8-live-et, gemini-live-capabilities, gemini-live-session].
 
 ### Structured output
 
@@ -110,7 +110,7 @@ Inputs are text, images, audio and video, with the same formats as 3.8 Live: 16 
 
 ### Voice: turn-taking, interruption and speech style
 
-The settings for turn detection, silence, chunk size and interruption are the same as for 3.8 Live. See the [voice subsection of the 3.8 Live file](gemini-3.8-live.md#voice-turn-taking-interruption-and-speech-style). Three points are specific to this model.
+The settings for turn detection, silence, chunk size and interruption are the same as for 3.8 Live. See the [voice subsection of the 3.8 Live file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md#voice-turn-taking-interruption-and-speech-style). Three points are specific to this model.
 
 - Idle signal. Google says turnComplete is not the end of work. It advises to read interaction_status, and to return the interface to idle only when it reads IDLE [L: gemini-live-thinking].
 - Interruption. The server cancels generation and sends interrupted: true, as for 3.8 Live. Google's pages give no separate rule for what happens to background reasoning or non-blocking tool calls after an interruption. Google's Live guide says the server discards pending function calls on an interruption [L: gemini-live-capabilities].
@@ -130,11 +130,11 @@ There is no earlier Extended Thinking model. From 3.8 Live, Google lists three i
 - Declare every function as NON_BLOCKING.
 - Set thinking_config with a level of low, medium or high.
 
-From 3.1 Flash Live Preview, the model-string and setup changes of the [3.8 Live file](gemini-3.8-live.md#migrating-from-the-previous-generation) apply. 3.1 also had four thinking levels, with minimal as its default, and this model does not accept minimal [L: gemini-live-capabilities].
+From 3.1 Flash Live Preview, the model-string and setup changes of the [3.8 Live file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md#migrating-from-the-previous-generation) apply. 3.1 also had four thinking levels, with minimal as its default, and this model does not accept minimal [L: gemini-live-capabilities].
 
 ## What the system card reports
 
-The card is the one for all 3.8 audio models. Google published it on 2026-09-15. The model is based on Gemini 3 Pro and has a context window up to 128K tokens, and output of 64K tokens (24K with Live Avatar). The knowledge cutoff is January 2025. For frontier safety, Google relies on the Gemini 3.7 Flash evaluation, which reached no Tracked or Critical Capability Level. The card gives no safety numbers of its own for this model. The full summary is in the [3.8 Live file](gemini-3.8-live.md#what-the-system-card-reports) [L: gemini-3-8-audio-card].
+The card is the one for all 3.8 audio models. Google published it on 2026-09-15. The model is based on Gemini 3 Pro and has a context window up to 128K tokens, and output of 64K tokens (24K with Live Avatar). The knowledge cutoff is January 2025. For frontier safety, Google relies on the Gemini 3.7 Flash evaluation, which reached no Tracked or Critical Capability Level. The card gives no safety numbers of its own for this model. The full summary is in the [3.8 Live file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md#what-the-system-card-reports) [L: gemini-3-8-audio-card].
 
 Google's evaluation file says Artificial Analysis and tau-Bench ran this model with the Gemini API at high thinking and default sampling, and ServiceNow ran EVA-Bench on Gemini Enterprise Agent Platform. The results are charts in image form. The Sierra tau3-Banking chart shows 35.1 percent for this model at high thinking. The EVA-Bench chart is a scatter plot with no data labels [L: gemini-3-8-live-eval].
 

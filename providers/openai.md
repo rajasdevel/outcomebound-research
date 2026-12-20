@@ -55,7 +55,7 @@ The GPT-6.2 guide leads with GPT-6.2 Astra and GPT-6.2 Sol [as-of 2026-11-24] L 
 | --- | --- | --- |
 | [GPT-6.2 Astra](../models/openai/gpt-6.2-astra.md) | `gpt-6.2-astra` | general availability from 2026-11-17, for demanding work [gpt62-launch, gpt62-changelog] |
 | [GPT-6.2 Sol](../models/openai/gpt-6.2-sol.md) | `gpt-6.2-sol` | general availability from 2026-11-17, for everyday work and agents [gpt62-launch, gpt62-changelog] |
-| [GPT-6 Astra](../models/openai/gpt-6-astra.md) | `gpt-6-astra` | $10 in, $1 cached, $50 out per Mtok on its page |
+| [GPT-6 Astra](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-6-astra.md) | `gpt-6-astra` | $10 in, $1 cached, $50 out per Mtok on its page |
 | [GPT-6.1 Sol](../models/openai/gpt-6.1-sol.md) | `gpt-6.1-sol` | listed on the catalogue as near-Astra at lower cost |
 | [GPT-6.1 Terra](../models/openai/gpt-6.1-terra.md) | `gpt-6.1-terra` | visual reasoning, computer use and writing [as-of 2026-10-27] L [terra-oct27] |
 | GPT-6 Sol | `gpt-6-sol` | existing API model page lists GPT-6.1 Sol as a successor |
@@ -73,7 +73,7 @@ The lineage, knowledge cutoffs and the effort levels each model accepts are in t
 - **Protocols.** Its own two: Responses (`/v1/responses`) and Chat Completions (`/v1/chat/completions`), plus Batch, Files, embeddings, moderation, image, audio and Realtime endpoints. The Assistants API shut down on 2026-08-26; the replacements are Responses and Conversations. Its entries in the retention table are historical. [as-of 2026-10-09] L [deprecations-oct09, changelog-oct09] The GPT-6 models take Chat Completions, Responses and Batch, and not Realtime, Assistants or fine-tuning. [your-data, astra]
 - **GPT-6.2 endpoints and tools [as-of 2026-11-24].** Both model ids are available in Responses, Chat Completions and Batch. Use Responses for tool calling and the Multi-agent beta. The model pages list streaming, structured outputs, image input and prompt caching. L [gpt62-guide, gpt62-astra-api, gpt62-sol-api]
 - **Live [as-of 2026-11-24].** The separate Live API serves [GPT-Live 1.1](../models/openai/gpt-live-1.1.md)
-  and [GPT-Live 1](../models/openai/gpt-live-1.md) over WebRTC, WebSocket, and SIP. WebRTC can
+  and [GPT-Live 1](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-live-1.md) over WebRTC, WebSocket, and SIP. WebRTC can
   keep a session connected in standby with the active model paused. L,
   [API changelog](https://developers.openai.com/api/docs/changelog#nov-19) and
   [Live sessions guide](https://developers.openai.com/api/docs/guides/live-conversations#configure-standby).

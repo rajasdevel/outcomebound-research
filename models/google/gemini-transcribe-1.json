@@ -1,0 +1,114 @@
+{
+  "id": "gemini-transcribe-1",
+  "name": "Gemini Transcribe 1",
+  "maker": "Google",
+  "family": "Gemini Transcribe",
+  "class": "Gemini Transcribe",
+  "generation": "1",
+  "released": "2026-12-10",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Gemini API"
+  ],
+  "context_window": 1048576,
+  "max_output": 262144,
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": {
+    "duplex": "none",
+    "input_audio": "Audio files including WAV",
+    "output_audio": "No audio output",
+    "voices": "No synthesized voice",
+    "languages": [
+      "Up to 93 languages"
+    ],
+    "turn_detection": "File request",
+    "interruption": "No generated speech to interrupt",
+    "latency": null,
+    "session_limit": "8 hours, or 15 minutes with diarization"
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 1.25,
+    "output": 7.5,
+    "cached_input": null,
+    "notes": "Audio input and text output per million tokens. Per-minute estimates depend on transcript length."
+  },
+  "benchmarks": [
+    {
+      "name": "AA-WER v2.2 (percent, lower is better)",
+      "score": 2.14,
+      "setting": "Non-streaming, AA-AgentTalk 50%, VoxPopuli-Cleaned-AA and Earnings22-Cleaned-AA 25% each",
+      "harness": "Artificial Analysis file transcription",
+      "measured_by": "independent",
+      "source": "asr",
+      "read": "2026-12-20"
+    }
+  ],
+  "prompting_guides": [
+    "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+    "https://aistudio.google.com/docs/transcribe.md"
+  ],
+  "system_card": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+  "sources": [
+    {
+      "id": "gemini-transcribe-1",
+      "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gc",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gt",
+      "url": "https://aistudio.google.com/docs/transcribe.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts",
+      "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "asr",
+      "url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
+      "read": "2026-12-20",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-20",
+  "unknown": [
+    "pricing_usd_per_mtok: no separate cached input price verified for this route",
+    "voice.latency: not established in the cited session or model documentation",
+    "reasoning: no separate effort levels or default documented for this task",
+    "SWE-Bench Pro: no comparable result verified for this voice task",
+    "Terminal-Bench: no comparable result verified for this voice task",
+    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
+    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
+    "METR: no comparable result verified for this voice task"
+  ]
+}

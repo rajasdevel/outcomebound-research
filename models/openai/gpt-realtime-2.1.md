@@ -139,7 +139,7 @@ The model page lists function calling and prompt caching only. The pages read de
 - From GPT-Realtime-2: change the model id. Price, window, effort levels and knowledge cutoff (2024-09-30) are the same. OpenAI lists three behaviour improvements and no breaking change [openai-model-gpt-realtime-2.1]. A forum user who compared the two model pages on the release day found the same cutoff, price and window and no large difference (A) [community-realtime-21].
 - From GPT-Realtime-1.5 or the older `gpt-realtime`: OpenAI's deprecation page names GPT-Realtime-2.1 as the replacement for `gpt-realtime` and `gpt-4o-realtime`, which shut down on 2027-01-20. The guide has seven migration steps [openai-deprecations] [openai-guide-voice-prompting].
 - From the text-to-speech models `tts-1`, `tts-1-hd` and the `gpt-4o-mini-tts` snapshots (shutdown 2027-01-06): OpenAI names GPT-Realtime-2.1 Mini, and not this model, as the replacement [openai-deprecations].
-- To move to a delegated, full-duplex design, see the [GPT-Live-1 file](gpt-live-1.md).
+- To move to a delegated, full-duplex design, see the [GPT-Live-1 file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-live-1.md).
 
 ## What the system card reports
 
