@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (hosted retirement, prices, limits and guidance change at each release)
 sources:
+  - https://huggingface.co/Qwen/Qwen3-Coder-Next/raw/main/README.md (read 2026-12-20)
   - https://huggingface.co/Qwen/Qwen3-Coder-Next
   - https://www.qwencloud.com/models/qwen3-coder-next
   - https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models
@@ -20,10 +21,15 @@ sources:
 
 # Qwen3-Coder-Next
 
+**Scope [as-of 2026-12-20].** The card covers the public Apache-2.0 weights
+[qwen-dec20]. QwenCloud's former model page returned HTTP 404. The final status
+of that hosted route is UNVERIFIED. The October notice and price below apply only
+to that route.
+
 Qwen3-Coder-Next is an open-weight coding model from Alibaba: 80 billion parameters in total and 3 billion active per token,
 Apache-2.0, released on 2026-02-03. It belongs to the Qwen Coder class (generation 3), which Alibaba built for coding
 agents and local development, and it never thinks: it has a single, non-thinking mode [hf-coder-next]. QwenCloud's
-page for the hosted endpoint carries a notice that the endpoint will be retired on 2026-10-10; the open weights are not
+page for the hosted endpoint carried a notice of planned retirement on 2026-10-10; the open weights are not
 covered by that notice [qwencloud-page-coder]. Alibaba's model-selection page now recommends qwen3.7-plus and
 qwen3.8-max for coding harnesses and files Coder-Next under Legacy in its full table [qwencloud-models]. Family-wide rules are in
 the [Alibaba README](README.md).
@@ -39,21 +45,21 @@ the [Alibaba README](README.md).
 | Class | Qwen Coder |
 | Generation | 3 |
 | Released | 2026-02-03 |
-| Status | retiring (retires 2026-10-10) |
+| Status | ga |
 | Weights | open (Apache-2.0) |
-| Access | Hugging Face; QwenCloud API (retiring 2026-10-10); Amazon Bedrock; OpenRouter; self-hosted via SGLang or vLLM |
+| Access | Hugging Face; Amazon Bedrock; OpenRouter; self-hosted via SGLang or vLLM |
 | Context window | 262,144 tokens |
 | Max output | 65,536 tokens |
 | Modalities | input text; output text |
 | Reasoning control | none |
-| Price | $0.3 in / $1.5 out per Mtok; QwenCloud model page (read 2026-10-03), for inputs up to 32K tokens: US$0.30 input and US$1.50 output per million tokens; no rate for longer inputs and no cache or batch rate on the page; Artificial Analysis shows 0.35 and 1.20; the weights have no per-token price |
+| Price | $0.3 in / $1.5 out per Mtok; Historical hosted price only. QwenCloud model page (read 2026-10-03), for inputs up to 32K tokens: US$0.30 input and US$1.50 output per million tokens; no rate for longer inputs and no cache or batch rate on the page; Artificial Analysis shows 0.35 and 1.20; the weights have no per-token price |
 | Key benchmarks | Terminal-Bench 4.0: 0.0 (Artificial Analysis's own run inside its Intelligence Index v4.3.2, median across providers; non-reasoning; read from the chart data embedded in the model page, not from page text, Artificial Analysis, independent) [aa-qwen3-coder-next](https://artificialanalysis.ai/models/qwen3-coder-next); Terminal-Bench 2.1 (Artificial Analysis harness): 38.2 (Artificial Analysis's own run, earlier index component; read from the model page's chart data, Artificial Analysis, independent) [aa-qwen3-coder-next](https://artificialanalysis.ai/models/qwen3-coder-next); Terminal-Bench 2.0: 36.2 (vendor run, as relayed by a secondary article; Terminus-2 JSON, Terminus-2 (JSON), maker) [analyticsvidhya-coder-next](https://www.analyticsvidhya.com/?p=250889); Artificial Analysis Intelligence Index (v4.3.2): 9 (non-reasoning; 34M output tokens against a class median of 26M, Artificial Analysis, independent) [aa-qwen3-coder-next](https://artificialanalysis.ai/models/qwen3-coder-next) |
 | Other benchmarks | SWE-bench Verified: 70.6 (vendor run, as relayed by a secondary article of 2026-02-05; SWE-Agent scaffold; the Verified set is retired from leading boards, SWE-Agent, maker) [analyticsvidhya-coder-next](https://www.analyticsvidhya.com/?p=250889); SWE-bench Pro: 44.3 (vendor run, as relayed by a secondary article; SWE-Agent scaffold; not the Scale V2 set, SWE-Agent, maker) [analyticsvidhya-coder-next](https://www.analyticsvidhya.com/?p=250889); SWE-bench Multilingual: 62.8 (vendor run, as relayed by a secondary article of 2026-02-05; SWE-Agent scaffold, SWE-Agent, maker) [analyticsvidhya-coder-next](https://www.analyticsvidhya.com/?p=250889); Aider: 66.2 (vendor run, as relayed by a secondary article of 2026-02-05, not stated, maker) [analyticsvidhya-coder-next](https://www.analyticsvidhya.com/?p=250889) |
 | Prompting guides | [huggingface.co/Qwen/Qwen3-Coder-Next](https://huggingface.co/Qwen/Qwen3-Coder-Next) |
 | System card | unknown |
 | Model page | [huggingface.co/Qwen/Qwen3-Coder-Next](https://huggingface.co/Qwen/Qwen3-Coder-Next) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no Qwen row among the 11 rows of the Scale leaderboard read on 2026-10-03; the page shows no update date; Artificial Analysis Coding Agent Index: no row for this model on Artificial Analysis's coding-agent leaderboard (read 2026-10-03), which lists Qwen3.8 Max only; METR 50% time horizon: METR's page (last updated 2026-05-08) mentions only 'Qwen models' (added 2025-06-27) and its chart values are not in the page text, so a Qwen3.x entry is not ruled out; retires: 2026-10-10 is QwenCloud's notice for the hosted endpoint only; the open weights remain on Hugging Face, and no replacement is named on the page; max_output: 65,536 is the hosted endpoint's limit on QwenCloud's page (64k in its model table); the open weights state none; cached_input: no cache rate on the QwenCloud page for this model; benchmark rows: the model card carries its benchmark tables as images and its text gives no scores, so the vendor figures rest on a secondary article that attributes them to the Qwen team; system_card: none; the maker may not publish one; access: Amazon Bedrock lists the model (Amazon's documentation) and OpenRouter lists it (read 2026-10-03); Novita rested on an earlier reading that was not re-checked, so it is left out; class: QwenCloud's model table now files qwen3-coder-next under Legacy and recommends qwen3.7-plus and qwen3.8-max for coding tools; no newer Coder model was found |
+| Not found | SWE-Bench Pro (Scale, public V2): no Qwen row among the 11 rows of the Scale leaderboard read on 2026-10-03; the page shows no update date; Artificial Analysis Coding Agent Index: no row for this model on Artificial Analysis's coding-agent leaderboard (read 2026-10-03), which lists Qwen3.8 Max only; METR 50% time horizon: METR's page (last updated 2026-05-08) mentions only 'Qwen models' (added 2025-06-27) and its chart values are not in the page text, so a Qwen3.x entry is not ruled out; max_output: 65,536 is the hosted endpoint's limit on QwenCloud's page (64k in its model table); the open weights state none; cached_input: no cache rate on the QwenCloud page for this model; benchmark rows: the model card carries its benchmark tables as images and its text gives no scores, so the vendor figures rest on a secondary article that attributes them to the Qwen team; system_card: none; the maker may not publish one; access: Amazon Bedrock lists the model (Amazon's documentation) and OpenRouter lists it (read 2026-10-03); Novita rested on an earlier reading that was not re-checked, so it is left out; class: QwenCloud's model table now files qwen3-coder-next under Legacy and recommends qwen3.7-plus and qwen3.8-max for coding tools; no newer Coder model was found; status: ga describes the published Apache-2.0 weights [qwen-dec20]. QwenCloud announced retirement of its route for 2026-10-10. Current hosted access there is UNVERIFIED [qwencloud-page-coder]. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -169,3 +175,4 @@ those above, from a February 2026 article [analyticsvidhya-coder-next].
 - [aa-index-v4-3] https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3 (kind M, read 2026-10-03)
 - [openrouter-coder] https://openrouter.ai/qwen/qwen3-coder-next (kind A, read 2026-10-03)
 - [qwencloud-fn-calling] https://docs.qwencloud.com/developer-guides/tool-calling/function-calling (kind L, read 2026-10-03)
+- [qwen-dec20] https://huggingface.co/Qwen/Qwen3-Coder-Next/raw/main/README.md (kind L, read 2026-12-20)

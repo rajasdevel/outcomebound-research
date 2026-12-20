@@ -2,6 +2,8 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
   - http://web.archive.org/web/20260909120033/https://ai.google.dev/gemini-api/docs/speech-generation
   - https://ai.google.dev/gemini-api/docs/speech-generation
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-tts-preview
@@ -20,10 +22,12 @@ sources:
 
 # Gemini 3.1 Flash TTS Preview
 
+**Retirement [as-of 2026-12-20].** The Gemini API preview can shut down from 2027-01-30 [api-tts-dec20]. Google lists 2027-02-28 for Cloud Text-to-Speech [cloud-tts-dec20].
+
 Gemini 3.1 Flash TTS Preview is the generation before [Gemini 3.8 Flash TTS](gemini-3.8-flash-tts.md) in the Gemini Flash TTS class. Google launched it on 2026-04-15 as a preview. It directs delivery with a written prompt and with square-bracket audio tags in the transcript, and it is a voice actor model in this library's sense. Google now calls it a legacy preview and tells new work to use a 3.8 model. This file holds the 3.1 method, which the current guide no longer describes. Family-wide rules are in the [Google README](README.md).
 
 
-[as-of 2026-10-09] The Gemini API preview is retiring. The deprecations page gives 2026-11-17 as the earliest shutdown and names either 3.8 TTS model as replacement [L: g-deprecations].
+[as-of 2026-12-20] The Gemini API preview is retiring. The deprecations page gives 2027-01-30 as the earliest shutdown and names either 3.8 TTS model as replacement [L: api-tts-dec20].
 
 ## At a glance
 
@@ -36,7 +40,7 @@ Gemini 3.1 Flash TTS Preview is the generation before [Gemini 3.8 Flash TTS](gem
 | Class | Gemini Flash TTS |
 | Generation | 3.1 |
 | Released | 2026-04-15 |
-| Status | retiring (retires 2026-11-17) |
+| Status | retiring (retires 2027-01-30) |
 | Weights | closed |
 | Access | Gemini API (Interactions API and generateContent; REST and SDKs); Google AI Studio; Google Cloud Text-to-Speech API (model name gemini-3.1-flash-tts-preview, in the global region; a separate prompt field and a text field); Vertex AI API (generateContent; the global region); Google Vids |
 | Context window | 8,192 tokens |
@@ -59,7 +63,7 @@ Gemini 3.1 Flash TTS Preview is the generation before [Gemini 3.8 Flash TTS](gem
 | System card | [deepmind.google/models/model-cards/gemini-3-1-flash-audio/](https://deepmind.google/models/model-cards/gemini-3-1-flash-audio/) |
 | Model page | [ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-tts-preview](https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-tts-preview) |
 | Card checked | 2026-10-04 |
-| Not found | released: the changelog and the launch post give 2026-04-15; the deprecations table lists 2026-02-26 in its release-date column [g-changelog] [g-blog-31] [g-deprecations]; pricing_usd_per_mtok.cached_input: the model page says caching is not supported; voice.latency: Google publishes no time-to-first-audio figure; only throughput is given, from a measurer; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; retires: 2026-11-17 is the earliest possible shutdown, not a confirmed final day; date rechecked 2026-10-09 [g-deprecations] |
+| Not found | released: the changelog and the launch post give 2026-04-15; the deprecations table lists 2026-02-26 in its release-date column [g-changelog] [g-blog-31] [g-deprecations]; pricing_usd_per_mtok.cached_input: the model page says caching is not supported; voice.latency: Google publishes no time-to-first-audio figure; only throughput is given, from a measurer; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; retires: the Gemini API preview may shut down from 2027-01-30. Its final day is unknown [api-tts-dec20]. The Cloud retirement is 2027-02-28 [cloud-tts-dec20]. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -202,7 +206,7 @@ Independent: Artificial Analysis Elo 1208.55 and 29.1 characters a second [aa-g3
 
 ## Open questions
 
-- The final shutdown day remains unspecified; 2026-11-17 is the earliest possible day [as-of 2026-10-09] [L: g-deprecations].
+- The final Gemini API shutdown day is unknown [as-of 2026-12-20] [api-tts-dec20].
 - Whether any fixed set of audio tags exists. The guide lists 16 common ones and says no list is exhaustive.
 - Whether the tag modes on Google's Cloud page hold for the Gemini API route of the same model. The page names no model for each tag.
 
@@ -222,3 +226,5 @@ Independent: Artificial Analysis Elo 1208.55 and 29.1 characters a second [aa-g3
 - [aa-pv] https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice (kind M, read 2026-10-04)
 - [hume-rwveq] https://arxiv.org/abs/2607.14846 (kind P, read 2026-10-04)
 - [eesel-g38] https://www.eesel.ai/blog/gemini-3-8-flash-tts-review (kind A, read 2026-10-04)
+- [cloud-tts-dec20] https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (kind L, read 2026-12-20)
+- [api-tts-dec20] https://aistudio.google.com/docs/deprecations.md (kind L, read 2026-12-20)

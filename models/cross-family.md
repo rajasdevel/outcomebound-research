@@ -2,6 +2,16 @@
 last_checked: 2026-09-25
 volatility: MONITOR (trends and method change at a model generation; divergences, release watch and forecasts are VOLATILE)
 sources:
+  - https://docs.qwencloud.com/changelog (read 2026-12-20)
+  - https://www.qwencloud.com/models/qwen4-max (read 2026-12-20)
+  - https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md (read 2026-12-20)
+  - https://research.meta.ai/blog/muse-spark-open (read 2026-12-20)
+  - https://docs.z.ai/guides/llm/glm-5.4.md (read 2026-12-20)
+  - https://www.anthropic.com/claude-opus-5-5 (read 2026-12-20)
+  - https://www.anthropic.com/claude-sonnet-5-5 (read 2026-12-20)
+  - https://x.ai/news/grok-4-7 (read 2026-12-20)
+  - https://developers.openai.com/api/docs/models/gpt-6.1-sol.md (read 2026-12-20)
+  - https://developers.openai.com/api/docs/changelog.md (read 2026-12-20)
   - https://learn.chatgpt.com/docs/changelog (read 2026-12-20)
   - https://docs.grok.com/developers/release-notes (read 2026-12-20)
   - https://docs.grok.com/developers/models (read 2026-12-20)
@@ -752,7 +762,7 @@ defenders through Fairwind. This is restricted access, not a general public Gemi
 **Historical release survey, 2026-10-01.** At that check, two releases since 2026-09-25 were recorded
 in tracked families: Sonnet 5.5 (2026-09-28) and GPT-6.1 Sol (2026-09-29). The survey recorded no
 Haiku 5.5, Fable 5.2, Grok 4.8, Qwen 4, public Gemini 4, Gemini 3.5 Pro, GPT-6 Terra,
-DeepSeek V4.1-Pro or GLM-6 [chk-sonnet-55, chk-openai-gpt61, chk-releases]. Its release-source
+DeepSeek V4.1-Pro or GLM-6 [chk-sonnet-launch, chk-openai-gpt61, chk-releases]. Its release-source
 coverage and access limits are recorded under [chk-releases]. The 2026-09-25 flagship list and
 release checks remain dated observations [claude-newer, openai-newer, grok-newer, glm-newer,
 qwen-newer, measured-newer, chk-openai-changelog, chk-mistral-changelog, chk-mistral-news, chk-meta].
@@ -778,7 +788,7 @@ horizon each row is scored held, falsified (its "Falsified if" condition met), o
 (A1a, A1b, O1, X1a); 2026-12-31 (Q4, Gm2, D1); 2027-01-01 (O3); 2027-03-31 (the rest but P5 and
 P8); 2027-08-22 (P5); 2028-03-14 (P8).
 
-**Scored early, 2026-10-01.** Sonnet 5.5 shipped on 2026-09-28 [chk-sonnet-55] and GPT-6.1 Sol on
+**Scored early, 2026-10-01.** Sonnet 5.5 shipped on 2026-09-28 [chk-sonnet-launch] and GPT-6.1 Sol on
 2026-09-29 [chk-openai-gpt61], which settles five rows before their horizons:
 - **A1a held.** Generally available on the Claude API, Bedrock, Google Cloud, Microsoft Foundry and
   Claude Platform on AWS from 2026-09-28.
@@ -805,6 +815,16 @@ below stay unchanged.
 
 **Forecast review [as-of 2026-12-20].** The original forecasts and falsifiers follow unchanged.
 
+- **M1 held early.** Meta [released Muse Spark Open](https://research.meta.ai/blog/muse-spark-open) on 2026-10-15.
+- **G1 held for forced thinking.** The [GLM-5.4 guide](https://docs.z.ai/guides/llm/glm-5.4.md) calls it the
+  flagship and allows only enabled thinking. It recommends max effort. Whether effort
+  is the only depth control remains UNVERIFIED.
+- **Q4 held early (inference).** The [QwenCloud changelog](https://docs.qwencloud.com/changelog) lists
+  `qwen4-max` for International on 2026-11-16, separately from the preview. The
+  [product page](https://www.qwencloud.com/models/qwen4-max) offers API calls. This score counts a public
+  non-preview release. The [35B weights card](https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md) confirms Gated DeltaNet,
+  sparse attention and n-gram embeddings. These checks do not settle all of Q1–Q3.
+  The sources for M1, G1 and Q4 are class L, read 2026-12-20.
 - **O1 unscored.** The [Codex changelog](https://learn.chatgpt.com/docs/changelog)
   did not establish whether cross-context notes were the default for GPT-6 Astra by 2026-11-30.
 - **X1a falsified (inference).** The [model catalog](https://docs.grok.com/developers/models)
@@ -822,7 +842,7 @@ All four sources are L, read 2026-12-20. The verdicts are our inferences.
 | ID | FORECAST | Confidence | Basis | Falsified if |
 | --- | --- | --- | --- | --- |
 | A1a | Sonnet 5.5 is generally available by 2026-11-30 | Medium-high | Anthropic, 09-22: "will follow in the coming weeks" [chk-anthropic-55]; frontier releases came every 3–7 weeks in 2026 [claude-trend] | Not generally available by 2026-11-30 |
-| A1b | Haiku 5.5 is generally available by 2026-11-30 | Medium | Same statement [chk-anthropic-55], repeated on 2026-09-28: it "will join the Claude 5.5 family in the coming weeks" [chk-sonnet-55]; Haiku was last refreshed Oct 2025, and 4.5 retires no sooner than 2026-10-15 [claude-newer] | Not generally available by 2026-11-30 |
+| A1b | Haiku 5.5 is generally available by 2026-11-30 | Medium | Same statement [chk-anthropic-55], repeated on 2026-09-28: it "will join the Claude 5.5 family in the coming weeks" [chk-sonnet-launch]; Haiku was last refreshed Oct 2025, and 4.5 retires no sooner than 2026-10-15 [claude-newer] | Not generally available by 2026-11-30 |
 | A2 | At release, Sonnet 5.5 keeps Sonnet 5's API limits (`budget_tokens` and non-default sampling return 400; adaptive thinking on by default) and adds Opus 5.5's removal of forced `tool_choice` | Medium | Five controls removed across the nine releases before Sonnet 5.5; Sonnet 5 kept continuity with 4.7-era limits; Anthropic says the 5.5 models bring "many of the same improvements" [claude-g10, claude-g13, claude-next] | Sonnet 5.5 accepts `tool_choice` any/tool, or a non-default temperature |
 | A3 | Thinking cannot be disabled on Sonnet 5.5, nor on Haiku 5.5 | Medium-low (Sonnet); low (Haiku) | Always on for Opus 5.5 and Fable; Sonnet 5 on by default but not forced; Anthropic has not said [claude-g10, claude-g13] | Docs show a way to disable thinking |
 | A4a | Sonnet 5.5 ships with its own prompting page advising removal of at least one instruction written for the previous model | High | Every Opus, Fable and Sonnet release from Opus 4.7 to Opus 5.5 did this [claude-g7 to claude-g13] | No dedicated page, or no removal advice |
@@ -886,7 +906,7 @@ forecast, the row says so.
   Fable 5.1 at 55.8% and GPT-6 Astra at 57.9% [chk-anthropic-55]. xAI's own two figures for Grok 4.7
   differ: 37.6% in the announcement, 38.0% (Harbor) on the card [grok-f22]. Anthropic's Sonnet 5.5
   announcement gives 70.6% for Sonnet 5.5 against 10.3% for Sonnet 5, above the 66.4% it gave Opus
-  5.5 a week earlier, and Artificial Analysis records 59.6% for Opus 5.5 [chk-sonnet-55,
+  5.5 a week earlier, and Artificial Analysis records 59.6% for Opus 5.5 [chk-sonnet-launch,
   measured-g23]. This reference uses each developer's figure for its own model.
 - **Artificial Analysis index versions** are not comparable: Fable 5.1 scored 66 on v4.2 and 53 on
   v4.3 [open-weight-newer].
@@ -988,6 +1008,14 @@ Read 2026-09-25 unless dated otherwise.
   to 16% in May–July 2026; Copilot fell from 29% a year earlier to 21%; Cursor from 18% in January
   to 12%.
 - Terminal-Bench leaderboard: rendered without scores, `UNVERIFIED`. <https://www.tbench.ai/leaderboard>
+
+**Release and benchmark sources (L, read 2026-12-20).**
+
+- [chk-anthropic-55] Opus 5.5 prices, release plans and benchmark table. <https://www.anthropic.com/claude-opus-5-5>
+- [chk-sonnet-launch] Sonnet 5.5 announcement, Haiku plans and Terminal-Bench scores. <https://www.anthropic.com/claude-sonnet-5-5>
+- [chk-xai-47] Grok 4.7 comparison table. <https://x.ai/news/grok-4-7>
+- [chk-openai-gpt61] GPT-6.1 Sol effort options and the September 29 release.
+  <https://developers.openai.com/api/docs/models/gpt-6.1-sol.md> and <https://developers.openai.com/api/docs/changelog.md>.
 
 **Checks defined in other files**, cited here by id: [chk-claude-models], [chk-claude-pages] and
 [chk-sonnet-55] in [long-context-and-compaction.md](../practices/long-context-and-compaction.md);

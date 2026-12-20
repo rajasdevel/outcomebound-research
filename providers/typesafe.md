@@ -3,6 +3,7 @@ last_checked: 2026-10-04
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://docs.typesafe.ai/models (read 2026-12-20)
   - https://docs.typesafe.ai/models
   - https://docs.typesafe.ai/api
   - https://docs.typesafe.ai/sdk/python/usage
@@ -20,6 +21,12 @@ sources:
 ---
 
 # TypeSafe API
+
+**Jev aliases and prices [as-of 2026-12-20].** `jev-preview` points to `jev-1.16.0`.
+The SDK default `jev-latest` points to `jev-1.14.0`. TypeSafe launched 1.16 on
+2026-12-16 and guarantees support through at least 2028-12-16. Input costs
+$0.021 per million tokens through 2026-12-31 UTC and $0.042 from 2027-01-01 UTC.
+Output is free. [TypeSafe models](https://docs.typesafe.ai/models) (L, read 2026-12-20).
 
 first-party lab API
 

@@ -8,11 +8,12 @@
   "released": "2026-10-23",
   "status": "ga",
   "retires": null,
-  "weights": null,
+  "weights": "open (Kimi K3.1-Pro License, commercial conditions apply)",
   "access": [
     "Kimi API: Chat Completions, Responses and Anthropic-compatible Messages",
     "Kimi apps, Kimi Work and Kimi Code",
-    "Vercel AI Gateway (catalog listing; account access not tested)"
+    "Vercel AI Gateway (catalog listing; account access not tested)",
+    "Self-hosted weights [k31-weights]"
   ],
   "context_window": 1048576,
   "max_output": 1048576,
@@ -175,11 +176,24 @@
       "read": "2026-10-28",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "k31-weights",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "k31-license",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-28",
   "unknown": [
-    "weights: not published on the checked date; Moonshot promises full weights by 2026-11-04. The future checkpoint license was not verified; do not infer the K3 license.",
     "system_card: no separate system card verified. The launch blog reports a training-data-removal experiment on an internal cyber benchmark, not general deployment safety.",
     "max_output: 1,048,576 is the Vercel route limit, including reasoning; the context is shared by prompt and response. A direct Moonshot output ceiling was not established.",
     "pricing_usd_per_mtok: numeric values are the Vercel route listing; direct Moonshot prices were not established from its empty rendered pricing table.",

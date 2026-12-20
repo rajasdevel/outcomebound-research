@@ -6,8 +6,8 @@
   "class": "Gemini Flash-Lite TTS",
   "generation": "2.5",
   "released": null,
-  "status": "preview",
-  "retires": null,
+  "status": "retiring",
+  "retires": "2027-01-28",
   "weights": "closed",
   "access": [
     "Google Cloud Text-to-Speech API (model name gemini-2.5-flash-lite-preview-tts; the global, us, eu and northamerica-northeast1 regions)",
@@ -90,6 +90,13 @@
       "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
       "read": "2026-10-04",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cloud-tts-dec20",
+      "url": "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts",
+      "read": "2026-12-20",
+      "kind": "L",
       "quote": null
     }
   ],

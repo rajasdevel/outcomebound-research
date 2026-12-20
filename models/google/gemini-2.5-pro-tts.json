@@ -6,13 +6,13 @@
   "class": "Gemini Pro TTS",
   "generation": "2.5",
   "released": "2025-05-20",
-  "status": "ga",
-  "retires": null,
+  "status": "retiring",
+  "retires": "2027-06-15",
   "weights": "closed",
   "access": [
     "Google Cloud Text-to-Speech API (model name gemini-2.5-pro-tts; the global, us and eu regions)",
     "Vertex AI API (generateContent; the global region and several European regions)",
-    "Gemini API under gemini-2.5-pro-preview-tts; earliest shutdown 2026-11-17, rechecked 2026-10-09 [g-deprecations]",
+    "Gemini API under gemini-2.5-pro-preview-tts",
     "Vertex AI Media Studio"
   ],
   "context_window": 8192,
@@ -137,6 +137,20 @@
       "read": "2026-10-04",
       "kind": "P",
       "quote": null
+    },
+    {
+      "id": "cloud-tts-dec20",
+      "url": "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "api-tts-dec20",
+      "url": "https://aistudio.google.com/docs/deprecations.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-04",
@@ -150,7 +164,6 @@
     "Artificial Analysis Intelligence Index: not applicable to a speech model",
     "Artificial Analysis Coding Agent Index: not applicable to a speech model",
     "METR 50% time horizon: not applicable to a speech model",
-    "status: the card names the Cloud GA model. Its Gemini API preview route has an earliest shutdown of 2026-11-17, rechecked 2026-10-09; this API notice is not a shutdown date for the Cloud GA model [g-deprecations]",
-    "retires: no shutdown for the Cloud GA id established in this partial check; API preview shutdown is route-specific [g-deprecations]"
+    "retires: the Gemini API preview may shut down from 2027-01-30. Its final day is unknown [api-tts-dec20]. The Cloud retirement is 2027-06-15 [cloud-tts-dec20]."
   ]
 }

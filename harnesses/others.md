@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8 (read 2026-12-20)
+  - https://github.com/anomalyco/opencode/releases/tag/v2.6.6 (read 2026-12-20)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.129 (read 2026-12-20)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.121 (read 2026-12-07)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5 (read 2026-12-07)
@@ -71,6 +73,12 @@ sources:
 ---
 
 # Other coding harnesses
+
+**Release changes [as-of 2026-12-20].** [Qwen Code 0.30.8](https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8)
+lacks the managed runtime release files. The `qwen serve --managed` download fails
+on that version. [OpenCode 2.6.6](https://github.com/anomalyco/opencode/releases/tag/v2.6.6) adds experimental GUI plugins
+for Web and remote servers in Desktop. Each server has its own plugins and host
+plugins stay loaded (L, read 2026-12-20). Runtime behavior is UNVERIFIED.
 
 Re-check a harness's entry when it releases a change to how it loads instruction files, caps them,
 lists skills or gates trust, and before relying on a field name.

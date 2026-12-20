@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
+  - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
   - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-12-20)
   - https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon (read 2026-12-20)
   - https://aistudio.google.com/docs/caching.md (read 2026-12-20)
@@ -53,6 +55,14 @@ sources:
 ---
 
 # Google Gemini API and AI Studio
+
+**Speech synthesis retirement [as-of 2026-12-20].** The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
+gives 2027-01-30 as the earliest shutdown for `gemini-3.1-flash-tts-preview`,
+`gemini-2.5-pro-preview-tts` and `gemini-2.5-flash-preview-tts`. Google names
+the two 3.8 TTS models as replacements. [Cloud Text-to-Speech](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts)
+lists 2027-01-28 for 2.5 Flash Lite Preview, 2027-02-28 for 3.1 Flash Preview
+and 2027-06-15 for both 2.5 Flash and 2.5 Pro (L, read 2026-12-20).
+These dates supersede the October schedules below.
 
 first-party lab API
 

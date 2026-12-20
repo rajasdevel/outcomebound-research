@@ -32,7 +32,7 @@ The Model Studio models page (updated 2026-09-28) lists flagship text models `qw
 | [Qwen3.8-Flash](../models/alibaba/qwen3.8-flash.md) | `qwen3.8-flash` |
 | [Qwen3.8-Omni-Flash](../models/alibaba/qwen3.8-omni-flash.md) | `qwen3.8-omni-flash` |
 | [Qwen3.8-27B](../models/alibaba/qwen3.8-27b.md) | hosted on QwenCloud per the maker README; not on the Model Studio page read |
-| [Qwen3-Coder-Next](../models/alibaba/qwen3-coder-next.md) | hosted endpoint retires 2026-10-10 per the maker README |
+| [Qwen3-Coder-Next](../models/alibaba/qwen3-coder-next.md) | 2026-10-10 was the announced QwenCloud retirement date. See the card for current scope |
 | [Qwen3.8-2.4T-A95B](../models/alibaba/qwen3.8-2.4t-a95b.md), [Qwen3.8-Flash-Next](../models/alibaba/qwen3.8-flash-next.md) | open weights; no hosted id found on the page read |
 | [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md) | `deepseek-v4-pro-0813` |
 | [DeepSeek Flash](../models/deepseek/deepseek-flash.md) | `deepseek-v4.1-flash` |

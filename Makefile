@@ -3,7 +3,7 @@ PYTHON ?= python3
 ROOTS ?=
 CHECK_FLAGS ?=
 
-.PHONY: check render collect test
+.PHONY: check render collect test discover
 
 # Every check, then the stale and scope lists (printed, not gated). While stubs remain, pass
 # CHECK_FLAGS=--allow-pending to report the placeholder as UNVERIFIED instead of FAIL.
@@ -21,3 +21,7 @@ collect:
 
 test:
 	$(PYTHON) -m unittest discover -s tests -t .
+
+# Optional network pass. Offline checks never fetch public data.
+discover:
+	$(PYTHON) scripts/discover.py

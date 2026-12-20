@@ -2,6 +2,8 @@
 last_checked: 2026-10-28
 volatility: VOLATILE (new model, weights, API constraints and provider routes can change)
 sources:
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md (read 2026-12-20)
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE (read 2026-12-20)
   - https://www.kimi.ai/blog/kimi-k3-1-pro
   - https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart
   - https://platform.kimi.ai/docs/api/models-overview
@@ -21,7 +23,15 @@ sources:
 
 # Kimi K3.1 Pro
 
-Kimi K3.1 Pro is a post-trained successor to K3. Moonshot offers it for coding, 3D work and financial research. Its API is available; the promised weight release is still pending. L [launch].
+**Weights [as-of 2026-12-20].** Moonshot publishes K3.1 Pro weights [k31-weights].
+The Kimi K3.1-Pro License sets terms for commercial use. If the licensee or an affiliate
+runs a Model as a Service business and group revenue exceeds US$20 million in any
+consecutive 12 months, commercial use requires a separate agreement. Section 3 also
+requires a visible model name for products above its usage or revenue thresholds.
+Section 4 exempts defined internal use and access through official products or certified
+inference partners from both conditions [k31-license].
+
+Kimi K3.1 Pro is a post-trained successor to K3. Moonshot offers it for coding, 3D work and financial research. Its API is available. L [launch].
 
 ## At a glance
 
@@ -35,8 +45,8 @@ Kimi K3.1 Pro is a post-trained successor to K3. Moonshot offers it for coding, 
 | Generation | 3.1 |
 | Released | 2026-10-23 |
 | Status | ga |
-| Weights | unknown |
-| Access | Kimi API: Chat Completions, Responses and Anthropic-compatible Messages; Kimi apps, Kimi Work and Kimi Code; Vercel AI Gateway (catalog listing; account access not tested) |
+| Weights | open (Kimi K3.1-Pro License, commercial conditions apply) |
+| Access | Kimi API: Chat Completions, Responses and Anthropic-compatible Messages; Kimi apps, Kimi Work and Kimi Code; Vercel AI Gateway (catalog listing; account access not tested); Self-hosted weights [k31-weights] |
 | Context window | 1,048,576 tokens |
 | Max output | 1,048,576 tokens |
 | Modalities | input text, image, video; output text |
@@ -48,7 +58,7 @@ Kimi K3.1 Pro is a post-trained successor to K3. Moonshot offers it for coding, 
 | System card | unknown |
 | Model page | [platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) |
 | Card checked | 2026-10-28 |
-| Not found | weights: not published on the checked date; Moonshot promises full weights by 2026-11-04. The future checkpoint license was not verified; do not infer the K3 license.; system_card: no separate system card verified. The launch blog reports a training-data-removal experiment on an internal cyber benchmark, not general deployment safety.; max_output: 1,048,576 is the Vercel route limit, including reasoning; the context is shared by prompt and response. A direct Moonshot output ceiling was not established.; pricing_usd_per_mtok: numeric values are the Vercel route listing; direct Moonshot prices were not established from its empty rendered pricing table.; SWE-Bench Pro (Scale, public V2): K3 appears on the Full table, but no K3.1 Pro row was found; do not transfer K3 results.; Terminal-Bench 4.0 independent leaderboard: table rows did not render; independent result UNVERIFIED.; Artificial Analysis Coding Agent Index: no K3.1 Pro score was verified from the chart text.; METR 50% time horizon: no K3.1 Pro result verified; the graph did not render and the page says it is no longer actively updated.; Artificial Analysis Intelligence Index effort and harness: not stated on the checked model page.; released: 2026-10-23 is the dated Vercel availability record; the Moonshot launch blog carries no exact launch date. |
+| Not found | system_card: no separate system card verified. The launch blog reports a training-data-removal experiment on an internal cyber benchmark, not general deployment safety.; max_output: 1,048,576 is the Vercel route limit, including reasoning; the context is shared by prompt and response. A direct Moonshot output ceiling was not established.; pricing_usd_per_mtok: numeric values are the Vercel route listing; direct Moonshot prices were not established from its empty rendered pricing table.; SWE-Bench Pro (Scale, public V2): K3 appears on the Full table, but no K3.1 Pro row was found; do not transfer K3 results.; Terminal-Bench 4.0 independent leaderboard: table rows did not render; independent result UNVERIFIED.; Artificial Analysis Coding Agent Index: no K3.1 Pro score was verified from the chart text.; METR 50% time horizon: no K3.1 Pro result verified; the graph did not render and the page says it is no longer actively updated.; Artificial Analysis Intelligence Index effort and harness: not stated on the checked model page.; released: 2026-10-23 is the dated Vercel availability record; the Moonshot launch blog carries no exact launch date. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -107,13 +117,12 @@ Artificial Analysis reports 46 on Intelligence Index v5.0; effort is not stated.
 
 ## Open questions
 
-- Weight publication and its license remain pending. API availability does not establish weight availability.
 - Direct Moonshot numeric prices and output ceiling remain unverified; the card identifies the Vercel route values.
 - Independent task outcomes, latency and cost at matched effort, harness and budget remain unverified.
 
 ## Sources
 
-All read 2026-10-28. L is vendor documentation; M is independent measurement. A route's listing does not prove account access.
+Read 2026-10-28 unless dated separately. L is vendor documentation; M is independent measurement. A route's listing does not prove account access.
 
 - [launch] <https://www.kimi.ai/blog/kimi-k3-1-pro> (L).
 - [quickstart] <https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart> (L).
@@ -130,3 +139,6 @@ All read 2026-10-28. L is vendor documentation; M is independent measurement. A 
 - [tbench] <https://www.tbench.ai/> (M).
 - [coding-index] <https://artificialanalysis.ai/agents/coding-agents> (M).
 - [metr] <https://metr.org/time-horizons/> (M).
+
+- [k31-weights] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md> (L, read 2026-12-20).
+- [k31-license] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE> (L, read 2026-12-20).

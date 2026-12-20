@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release; 1.2 is the previous generation and Artificial Analysis lists it as deprecated)
 sources:
+  - https://dev.meta.ai/docs/pricing-rate-limits (read 2026-12-20)
   - https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2
   - https://research.meta.ai/blog/multimodal-intelligence-of-muse-spark-1-2
   - https://research.meta.ai/static/muse-spark-1-2-methodology
@@ -54,12 +55,12 @@ once for the API.
 | Released | 2026-08-05 |
 | Status | ga |
 | Weights | closed |
-| Access | Meta Model API (ids muse-spark-1.2 and muse-spark-1.2-contributor); Muse Code (the default model its configuration page names; the page is undated) |
+| Access | Meta Model API (muse-spark-1.2, Standard mode); Muse Code (the default model its configuration page names; the page is undated) |
 | Context window | 1,048,576 tokens |
 | Max output | unknown |
 | Modalities | input text, image, video, audio, pdf; output text |
 | Reasoning control | effort: minimal, low, medium, high, xhigh |
-| Price | $1.25 in / $4.25 out per Mtok; cached input $0.15; Standard tier per Meta's pricing page (prompts and completions are not used for training); the contributor tier costs 0.10 input, 0.20 output, 0.002 cached and lets Meta train on prompts and completions |
+| Price | $1.25 in / $4.25 out per Mtok; cached input $0.15; Standard mode. Meta removed the contributor API id on 2026-12-16 [meta-dec20]. |
 | Key benchmarks | Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v4.3.2): 7 (xhigh; resolved-task percentage, Artificial Analysis, independent) [aa-compare-1-3-vs-1-2](https://artificialanalysis.ai/models/comparisons/muse-spark-1-3-xhigh-vs-muse-spark-1-2); Terminal-Bench 2.1: 80 (xhigh; Artificial Analysis's 1.3 launch article names 80% as 1.2's score, Artificial Analysis, independent) [aa-muse-article](https://artificialanalysis.ai/articles/muse-spark-1-3); Artificial Analysis Intelligence Index (v4.3.2): 40 (xhigh; 130M output tokens, Artificial Analysis, independent) [aa-muse-1-2](https://artificialanalysis.ai/models/muse-spark-1-2) |
 | Other benchmarks | GDPval-AA v2 (Elo): 1615 (xhigh; Artificial Analysis's 1.3 launch article names 1615 as 1.2's score; its earlier article on 1.2 gave 1631 on an earlier index version, Artificial Analysis Stirrup harness, independent) [aa-muse-article](https://artificialanalysis.ai/articles/muse-spark-1-3); ZeroBench: 54.0 (Meta's multimodal post; vendor run; the post gives GPT-5.6 Sol 54.6, not stated, maker) [meta-muse-1-2-multimodal](https://research.meta.ai/blog/multimodal-intelligence-of-muse-spark-1-2); CharXiv Reasoning: 87.6 (Meta's multimodal post; vendor run; the post gives Opus 5 89.3, not stated, maker) [meta-muse-1-2-multimodal](https://research.meta.ai/blog/multimodal-intelligence-of-muse-spark-1-2); tau3-Bench Banking: 35 (xhigh; named as 1.2's score in Artificial Analysis's 1.3 launch article, Artificial Analysis, independent) [aa-muse-article](https://artificialanalysis.ai/articles/muse-spark-1-3) |
 | Prompting guides | [dev.meta.ai/docs/reasoning](https://dev.meta.ai/docs/reasoning); [dev.meta.ai/docs/tool-calling](https://dev.meta.ai/docs/tool-calling); [dev.meta.ai/docs/structured-output](https://dev.meta.ai/docs/structured-output); [dev.meta.ai/docs/coding-agents](https://dev.meta.ai/docs/coding-agents); [dev.meta.ai/docs/prompt-caching](https://dev.meta.ai/docs/prompt-caching) |
@@ -173,8 +174,7 @@ models and name 1.2 only where behaviour differs (the `max` tier and audio). The
   unset for most work, and set `temperature` or `top_p` but not both [meta-api-messages]. Parameter support
   (`temperature` 0 to 1, no `top_k` or `stop_sequences` on the Messages API, no log probabilities) is documented for
   the API in general [meta-api-messages, meta-api-reasoning].
-- A `muse-spark-1.2-contributor` id exists next to the standard id; the contributor tier lets Meta train on prompts and
-  completions [meta-api-pricing].
+- [as-of 2026-12-20] Meta removed the contributor API id on 2026-12-16. Use the standard id [meta-dec20].
 
 ### Migrating from the previous generation
 
@@ -270,3 +270,4 @@ the [Meta page](README.md#sources).
 - [eesel-muse-1-3] eesel.ai, relay of Meta's 1.3 scorecard, which includes 1.2 at xhigh. A. https://www.eesel.ai/blog/muse-spark-1-3
 - [meta-methodology-1-3] Muse Spark 1.3 evaluation methodology. L. https://research.meta.ai/static/muse-spark-1-3-multimodal-evaluation-methodology
 - [aa-coding-muse-code] Artificial Analysis, Coding Agent Index comparison of Muse Code and OpenCode. M. https://artificialanalysis.ai/agents/coding-agents/comparisons/muse-code-vs-opencode
+- [meta-dec20] https://dev.meta.ai/docs/pricing-rate-limits (kind L, read 2026-12-20)

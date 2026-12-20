@@ -10,7 +10,7 @@
   "retires": null,
   "weights": "closed",
   "access": [
-    "Meta Model API (ids muse-spark-1.2 and muse-spark-1.2-contributor)",
+    "Meta Model API (muse-spark-1.2, Standard mode)",
     "Muse Code (the default model its configuration page names; the page is undated)"
   ],
   "context_window": 1048576,
@@ -43,7 +43,7 @@
     "input": 1.25,
     "output": 4.25,
     "cached_input": 0.15,
-    "notes": "Standard tier per Meta's pricing page (prompts and completions are not used for training); the contributor tier costs 0.10 input, 0.20 output, 0.002 cached and lets Meta train on prompts and completions"
+    "notes": "Standard mode. Meta removed the contributor API id on 2026-12-16 [meta-dec20]."
   },
   "benchmarks": [
     {
@@ -299,6 +299,13 @@
       "id": "meta-api-messages",
       "url": "https://dev.meta.ai/docs/protocols/messages",
       "read": "2026-10-03",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "meta-dec20",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     }

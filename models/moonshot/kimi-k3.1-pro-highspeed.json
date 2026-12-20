@@ -156,11 +156,24 @@
       "read": "2026-10-28",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "k31-weights",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "k31-license",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-28",
   "unknown": [
-    "weights: not published on the checked date; Moonshot promises full weights by 2026-11-04. The future checkpoint license was not verified; do not infer the K3 license.",
     "system_card: no separate system card verified. The launch blog reports a training-data-removal experiment on an internal cyber benchmark, not general deployment safety.",
     "max_output: 1,048,576 is the Vercel route limit, including reasoning; the context is shared by prompt and response. A direct Moonshot output ceiling was not established.",
     "pricing_usd_per_mtok: numeric values are the Vercel route listing; direct Moonshot prices were not established from its empty rendered pricing table.",
@@ -172,6 +185,7 @@
     "Artificial Analysis Intelligence Index: no separate Highspeed result verified; the standard endpoint score is not a Highspeed measurement.",
     "Terminal-Bench 4.0 maker result: no separate Highspeed result verified; the standard endpoint result is not transferred.",
     "max_output: the shared-context caveat applies; an independent direct-route Highspeed output ceiling was not verified.",
-    "benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update."
+    "benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update.",
+    "weights: no separate Highspeed checkpoint verified. The published weights are for K3.1 Pro [k31-weights]."
   ]
 }

@@ -59,7 +59,7 @@ What Moonshot's changelog, model list, blog and model cards record ([kimi-change
 | 2026-04-20 | K2.6 | General model with text, image and video input, thinking on by default and switchable, 256K context; 1T total parameters and 32B active. Still served. |
 | 2026-06 | K2.7 Code | Coding-focused model built on K2.6; thinking always on; a `kimi-k2.7-code-highspeed` id serves the same weights faster at twice the price. Public weights first appeared on 2026-06-11. |
 | 2026-07-16 | K3 | 2.8T total parameters, 104B active, 1M-token context, native vision; weights published 2026-07-27. On Amazon Bedrock from 2026-09-18. |
-| 2026-10-23 | K3.1 Pro and Highspeed | Post-trained K3 successor, 1M context; API available; weights promised by 2026-11-04. Vercel dates availability to October 23. L [kimi-k31-launch] [kimi-k31-release], read 2026-10-28. |
+| 2026-10-23 | K3.1 Pro and Highspeed | Post-trained K3 successor, 1M context; API available; [weights and licence](kimi-k3.1-pro.md) confirmed [as-of 2026-12-20]. Vercel dates availability to October 23. L [kimi-k31-launch] [kimi-k31-release], read 2026-10-28. |
 
 How the models are classed here [as-of 2026-10-28]:
 

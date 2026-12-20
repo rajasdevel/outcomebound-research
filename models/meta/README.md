@@ -2,6 +2,9 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides, effort tiers and API behaviour changed at each of four releases in five months)
 sources:
+  - https://dev.meta.ai/docs/models (read 2026-12-20)
+  - https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md (read 2026-12-20)
+  - https://dev.meta.ai/docs/pricing-rate-limits (read 2026-12-20)
   - https://research.meta.ai/blog
   - https://research.meta.ai/blog/introducing-muse-spark-1-3
   - https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2
@@ -54,6 +57,17 @@ sources:
 ---
 
 # Meta models
+
+**Coverage gaps [as-of 2026-12-20].** [Meta's catalog](https://dev.meta.ai/docs/models) lists
+`muse-ember-1.1` for multimodal input and text output and `muse-realtime-voice-1.0`
+for audio conversations. Glimmer 1.5 is self-hosted. The [30B weights](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md)
+use Apache 2.0 (L, read 2026-12-20). These models lack standalone cards here.
+
+**API access [as-of 2026-12-20].** Meta removed `muse-spark-1.2-contributor` and
+`muse-spark-1.3-contributor` from Model API and Muse Code pay-as-you-go on 2026-12-16.
+Those requests fail. Use `muse-spark-1.2` or `muse-spark-1.3` in Standard mode.
+Contributor mode remains available with a Muse Code subscription. The old two-tier
+comparisons below are historical. [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) (L, read 2026-12-20).
 
 Meta Superintelligence Labs ships its models under the name Muse. [as-of 2026-10-31] Four lines hold language models
 that take text and images, and all four have files here: Muse Wonder, Meta's most capable closed model (on Meta's own

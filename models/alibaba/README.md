@@ -2,6 +2,9 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://docs.qwencloud.com/changelog (read 2026-12-20)
+  - https://www.qwencloud.com/models/qwen4-max (read 2026-12-20)
+  - https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md (read 2026-12-20)
   - https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B
   - https://docs.qwencloud.com/changelog/models
   - https://huggingface.co/Qwen/Qwen3.8-Flash-Next
@@ -136,7 +139,7 @@ the text tagged [as-of 2026-10-31].
 | Qwen Audio Realtime Flash | 3.0 | [Qwen-Audio-3.0-Realtime-Flash](qwen-audio-3.0-realtime-flash.md) | closed, hosted; the lower-cost tier, same date [qwencloud-page-audio30flash] |
 | Qwen Audio TTS Plus | 3.1 | [Qwen-Audio-3.1-TTS-Plus](qwen-audio-3.1-tts-plus.md) | [as-of 2026-10-31] closed, hosted speech synthesis, 2026-10-21; free-text `instruction` and inline emotion and nonverbal tags; a voice actor model [qwencloud-changelog-1031] [qwencloud-tts-guide-1031] |
 | Qwen Audio TTS Flash | 3.1 | [Qwen-Audio-3.1-TTS-Flash](qwen-audio-3.1-tts-flash.md) | [as-of 2026-10-31] closed, hosted speech synthesis, 2026-10-12; the low-latency tier, with the same direction controls; a voice actor model [qwencloud-changelog-1031] [qwencloud-tts-guide-1031] |
-| Qwen Coder | 3 | [Qwen3-Coder-Next](qwen3-coder-next.md) | open weights; QwenCloud says its hosted endpoint retires on 2026-10-10 [qwencloud-page-coder] |
+| Qwen Coder | 3 | [Qwen3-Coder-Next](qwen3-coder-next.md) | open weights; QwenCloud announced 2026-10-10 for hosted retirement [qwencloud-page-coder] |
 | Qwen open weights | 3.8 | [Qwen3.8-2.4T-A95B](qwen3.8-2.4t-a95b.md), [Qwen3.8-27B](qwen3.8-27b.md) | the open 2.4T mixture-of-experts model and the open dense 27B model [hf-qwen3-8-2-4t] [hf-qwen3-8-27b] |
 | Qwen open weights | 3.6 | [Qwen3.6-27B](qwen3.6-27b.md), [Qwen3.6-35B-A3B](qwen3.6-35b-a3b.md) | the open dense 27B model and the open 35B mixture-of-experts model with 3B active parameters [hf-qwen3-6-27b] [hf-qwen3-6-35b-a3b] |
 | Qwen TTS | 3 | [Qwen3-TTS-12Hz-1.7B-VoiceDesign](qwen3-tts-12hz-1.7b-voicedesign.md), [Qwen3-TTS-12Hz-1.7B-CustomVoice](qwen3-tts-12hz-1.7b-customvoice.md) | open weights, Apache-2.0, 2026-01-22; voice design from a written description, and a style instruction on nine fixed voices; voice actor models [qwen3tts-gh] |
@@ -179,7 +182,11 @@ none of the previous-generation models above is on them [qwencloud-mainline-noti
   [blog-qwen3-8-max] [qwencloud-changelog] [hf-qwen3-8-27b] [blog-flash-next]. OpenRouter also lists a
   "Qwen3.8 Max Prime" (added 2026-09-23), described there as a higher-throughput Max variant at US$4 input
   and US$12 output; no QwenCloud page read names it (class A) [openrouter-models].
-- Qwen 4 is not released. At its Apsara conference on 2026-09-22 Alibaba said a next-generation Qwen 4
+- [as-of 2026-12-20] The [QwenCloud changelog](https://docs.qwencloud.com/changelog) lists
+  [Qwen4-Max](https://www.qwencloud.com/models/qwen4-max) on the International route from 2026-11-16.
+  Alibaba also publishes [Qwen4-35B-A3B weights](https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md)
+  under Apache 2.0 (L, read 2026-12-20). Both lack standalone cards here.
+  At its Apsara conference on 2026-09-22 Alibaba said a next-generation Qwen 4
   model is in training and announced a roadmap to larger models; reports of four sizes shown on stage
   (Max, Plus, Flash and an open 27B) come from secondary write-ups [qwen-next] [versely-apsara].
   The maker describes Flash-Next as an early preview of the Qwen 4 architecture [hf-flash-next].
@@ -489,7 +496,7 @@ others, and cover fewer models.
 
 ## Open questions
 
-- When Qwen 4 ships and whether it keeps the 3.8 parameter surface (`reasoning_effort`, `preserve_thinking`);
+- Whether it keeps the 3.8 parameter surface (`reasoning_effort`, `preserve_thinking`);
   the open Flash-Next is described as its architecture preview, and nothing dates the release [hf-flash-next]
   [qwen-next].
 - Whether Alibaba will publish a system card or safety report; none exists for any model here.

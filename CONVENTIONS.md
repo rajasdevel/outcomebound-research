@@ -227,6 +227,16 @@ field rules. [SECURITY.md](SECURITY.md) lists what the script refuses.
 A refresh pass (steps 1 to 5 on the stale list) is a model run. It happens when the maintainer asks
 for one.
 
+At the start of each pass, run `make discover` for the last 14 UTC days. After a longer
+gap, run `python3 scripts/discover.py --days 30` or select a longer interval. Review each
+unmatched ID against the maker's release notes, API docs and weights. Google and OpenAI
+changelogs include mentions of older models. OpenRouter dates listings and Vercel supplies
+release dates. The six Hugging Face feeds cover at most 100 recent repositories each.
+They date repository creation, which can precede public access. Undated rows and some aliases are omitted. A match cannot establish access,
+scope or a launch. Check other makers directly, especially for self-hosted releases. Record
+any feed failure as a coverage gap. The command keeps successful results and exits nonzero
+on partial failure. It writes no files.
+
 Refresh a document in these cases:
 
 - A model or harness release that the document covers changes how text is loaded, capped or followed.

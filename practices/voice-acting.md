@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: MONITOR (model ids, tag lists, limits, consent rules and benchmark standings change at each release) / STABLE (the SSML standard and the evaluation methods)
 sources:
+  - https://www.hume.ai/blog/octave-2-launch (read 2026-12-20)
   - https://elevenlabs.io/docs/changelog#2026-11-23-100000-characters-per-eleven-v4-request (read 2026-11-27)
   - https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
   - https://elevenlabs.io/docs/overview/models
@@ -68,6 +69,8 @@ sources:
 ---
 
 # Voice acting with speech synthesis models
+
+**Historical examples [as-of 2026-12-20].** [Hume](https://www.hume.ai/blog/octave-2-launch) retired the hosted Octave and EVI APIs on 2026-11-13 (L, read 2026-12-20). The Hume examples below describe the former controls.
 
 Re-check when a maker ships a new speech synthesis model, changes its tag syntax or consent rules, or
 when a benchmark changes its method. In any case re-check the ids, limits and consent rules by

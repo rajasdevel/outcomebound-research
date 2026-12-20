@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://api-docs.deepseek.com/quick_start/pricing (read 2026-12-20)
   - https://api-docs.deepseek.com/updates/ (read 2026-12-20)
   - https://api-docs.deepseek.com/updates/ (read 2026-11-24)
   - https://api-docs.deepseek.com/quick_start/pricing
@@ -73,7 +74,7 @@ This is the maker's own API; parity here means what each format passes through. 
 
 Per million tokens, with separate rates for input cache hits, cache misses and output, and a second price by time of day: peak is 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays outside Chinese public holidays, and every other hour is off-peak at half the price. Cache hits cost a small fraction of cache misses on both models. Fees come out of a topped-up or granted balance, granted first. The page lists no per-seat or subscription plan. Per-model prices are in the model files. [pricing]
 
-[as-of 2026-10-31] Search and Fetch are billed per successful request, US$0.75 per 1,000 requests for each API, whatever the number of results. A request is billed only when it returns HTTP 200 with a result; failures, empty results and timeouts are free. When the API is used through DeepSeek Harness, Claude Code or Codex, the server-side tool calls already go to these APIs. They are free until per-request billing starts at 00:00 Beijing time on 2026-11-01 (16:00 UTC on 2026-10-31). [pricing-1031, search]
+[as-of 2026-10-31] Search and Fetch are billed per successful request, US$0.75 per 1,000 requests for each API, whatever the number of results. A request is billed only when it returns HTTP 200 with a result; failures, empty results and timeouts are free. When the API is used through DeepSeek Harness, Claude Code or Codex, the server-side tool calls already go to these APIs. The October notice scheduled the start of per-request billing for at 00:00 Beijing time on 2026-11-01 (16:00 UTC on 2026-10-31). See the November change below. [pricing-1031, search]
 
 ## Limits and data
 
@@ -91,7 +92,10 @@ Per million tokens, with separate rates for input cache hits, cache misses and o
 - **Concurrency is the limit.** Requests above the per-model counts return 429, long waits show as keep-alive traffic and not as errors, and a request that has not started inference after 10 minutes is closed. [ratelimit]
 - **Peak pricing.** Time of day changes price by a factor of two, off-peak being half. [pricing]
 - **Empty JSON.** In JSON mode the page says content may occasionally come back empty. [json]
-- **Server-side search costs from 2026-11-01 [as-of 2026-10-31].** A harness on this endpoint (DeepSeek Harness, Claude Code or Codex) that uses web search or fetch starts to pay per request at 00:00 Beijing time on 2026-11-01, on top of tokens. [pricing-1031, search]
+- **Server-side search [as-of 2026-12-20].** Since 12:00 Beijing time on 2026-11-18,
+  server-side search and fetch calls have no separate charge. The model bills the returned
+  context as tokens. Standalone Search and Fetch still cost $0.75 per 1,000 successful
+  requests each. [DeepSeek pricing](https://api-docs.deepseek.com/quick_start/pricing) (L, read 2026-12-20).
 
 ## Sources
 

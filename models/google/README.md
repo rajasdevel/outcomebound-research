@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
   - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
+  - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
   - https://aistudio.google.com/docs/models/gemini-4-live (read 2026-12-20)
   - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
   - https://aistudio.google.com/docs/live-api.md (read 2026-12-20)
@@ -137,6 +139,14 @@ sources:
 ---
 
 # Google models
+
+**Speech synthesis retirement [as-of 2026-12-20].** The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
+gives 2027-01-30 as the earliest shutdown for `gemini-3.1-flash-tts-preview`,
+`gemini-2.5-pro-preview-tts` and `gemini-2.5-flash-preview-tts`. Google names
+the two 3.8 TTS models as replacements. [Cloud Text-to-Speech](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts)
+lists 2027-01-28 for 2.5 Flash Lite Preview, 2027-02-28 for 3.1 Flash Preview
+and 2027-06-15 for both 2.5 Flash and 2.5 Pro (L, read 2026-12-20).
+These dates supersede the October schedules below.
 
 Google makes two model families: Gemini, which is closed-weights and reached through Google's own APIs, Google Cloud and Google's apps, and Gemma, which is open-weights and has its own model files. This page holds what is true across the Gemini models in this library: how the classes and generations relate, the API surface, what Google's prompting guidance says, how Google reports safety, behaviour that shows up across the family, a guide to the Live API for the conversation voice models, and a guide to speech generation (text-to-speech) for the voice actor models. Each model file says only what differs for that model and links back here.
 

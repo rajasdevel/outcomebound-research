@@ -171,7 +171,7 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | [elevenlabs/](elevenlabs/README.md) | The speech synthesis and transcription models of ElevenLabs, with the Eleven Realtime speech-to-speech models [as-of 2026-10-31] |
 | [fishaudio/](fishaudio/README.md) | The S2 voice actor models of Fish Audio |
 | [google/](google/README.md) | The Gemini and Gemma models of Google, with the Gemini Live, transcription and translation models and the Gemini TTS voice actor models |
-| [hume/](hume/README.md) | The EVI voice models and the Octave 1 voice actor model of Hume AI |
+| [hume/](hume/README.md) | Retired EVI and Octave APIs, with archived cards |
 | [inworld/](inworld/README.md) | The Realtime TTS-2 voice actor model of Inworld |
 | [krafton/](krafton/README.md) | The Raon-SpeechChat voice model of KRAFTON |
 | [kyutai/](kyutai/README.md) | The Moshi voice models of Kyutai |
@@ -221,7 +221,7 @@ and run `make render`.
 | Qwen3.6-Plus | Alibaba (Qwen) | Qwen Plus | 3.6 | ga | 2026-04-02 | - | [alibaba/qwen3.6-plus.md](alibaba/qwen3.6-plus.md) |
 | Qwen3.5-Omni-Flash | Alibaba (Qwen) | Qwen Omni | 3.5 | ga | 2026-03-30 | half-duplex voice | [alibaba/qwen3.5-omni-flash.md](alibaba/qwen3.5-omni-flash.md) |
 | Qwen3.5-Omni-Plus-Realtime | Alibaba (Qwen) | Qwen Omni Realtime | 3.5 | ga | 2026-03-30 | half-duplex voice | [alibaba/qwen3.5-omni-plus-realtime.md](alibaba/qwen3.5-omni-plus-realtime.md) |
-| Qwen3-Coder-Next | Alibaba (Qwen) | Qwen Coder | 3 | retiring (retires 2026-10-10) | 2026-02-03 | - | [alibaba/qwen3-coder-next.md](alibaba/qwen3-coder-next.md) |
+| Qwen3-Coder-Next | Alibaba (Qwen) | Qwen Coder | 3 | ga | 2026-02-03 | - | [alibaba/qwen3-coder-next.md](alibaba/qwen3-coder-next.md) |
 | Qwen3-TTS-12Hz-1.7B-CustomVoice | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-customvoice.md](alibaba/qwen3-tts-12hz-1.7b-customvoice.md) |
 | Qwen3-TTS-12Hz-1.7B-VoiceDesign | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-voicedesign.md](alibaba/qwen3-tts-12hz-1.7b-voicedesign.md) |
 | Amazon Ergo 1.0 | Amazon | Ergo | 1.0 | ga | 2026-12-01 | - | [amazon/amazon.ergo-1.0.md](amazon/amazon.ergo-1.0.md) |
@@ -263,7 +263,7 @@ and run `make render`.
 | Eleven Multilingual v2 | ElevenLabs | Eleven Multilingual | 2 | ga | 2023-08-22 | voice, no duplex | [elevenlabs/eleven_multilingual_v2.md](elevenlabs/eleven_multilingual_v2.md) |
 | Fish Audio S2.1 Pro | Fish Audio | Fish Audio S Pro | 2.1 | ga | 2026-06-23 | voice, no duplex | [fishaudio/s2.1-pro.md](fishaudio/s2.1-pro.md) |
 | Fish Audio S2 Pro | Fish Audio | Fish Audio S Pro | 2 | ga | 2026-03-09 | voice, no duplex | [fishaudio/s2-pro.md](fishaudio/s2-pro.md) |
-| Gemini 2.5 Flash-Lite Preview TTS | Google | Gemini Flash-Lite TTS | 2.5 | preview | unknown | voice, no duplex | [google/gemini-2.5-flash-lite-preview-tts.md](google/gemini-2.5-flash-lite-preview-tts.md) |
+| Gemini 2.5 Flash-Lite Preview TTS | Google | Gemini Flash-Lite TTS | 2.5 | retiring (retires 2027-01-28) | unknown | voice, no duplex | [google/gemini-2.5-flash-lite-preview-tts.md](google/gemini-2.5-flash-lite-preview-tts.md) |
 | Gemini 3.5 Live Translate Preview | Google | Gemini Live Translate | 3.5 | preview | unknown | voice | [google/gemini-3.5-live-translate-preview.md](google/gemini-3.5-live-translate-preview.md) |
 | Gemini Helium | Google | Gemini Helium | unknown | ga | 2026-12-18 | - | [google/gemini-helium.md](google/gemini-helium.md) |
 | Gemini Live 1 | Google | Gemini Live | 1 | ga | 2026-12-16 | half-duplex voice | [google/gemini-live-1.md](google/gemini-live-1.md) |
@@ -285,7 +285,7 @@ and run `make render`.
 | Gemini 3.7 Flash | Google | Gemini Flash | 3.7 | retiring (retires 2027-01-28) | 2026-08-13 | - | [google/gemini-3.7-flash.md](google/gemini-3.7-flash.md) |
 | Gemini 3.5 Flash-Lite | Google | Gemini Flash-Lite | 3.5 | ga | 2026-07-21 | - | [google/gemini-3.5-flash-lite.md](google/gemini-3.5-flash-lite.md) |
 | Gemma 4 12B (instruction-tuned, unified) | Google | Gemma | 4 | ga | 2026-06-03 | - | [google/gemma-4-12b-it.md](google/gemma-4-12b-it.md) |
-| Gemini 3.1 Flash TTS Preview | Google | Gemini Flash TTS | 3.1 | retiring (retires 2026-11-17) | 2026-04-15 | voice, no duplex | [google/gemini-3.1-flash-tts-preview.md](google/gemini-3.1-flash-tts-preview.md) |
+| Gemini 3.1 Flash TTS Preview | Google | Gemini Flash TTS | 3.1 | retiring (retires 2027-01-30) | 2026-04-15 | voice, no duplex | [google/gemini-3.1-flash-tts-preview.md](google/gemini-3.1-flash-tts-preview.md) |
 | Gemma 4 26B A4B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-26b-a4b-it.md](google/gemma-4-26b-a4b-it.md) |
 | Gemma 4 31B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-31b-it.md](google/gemma-4-31b-it.md) |
 | Gemma 4 E2B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-e2b-it.md](google/gemma-4-e2b-it.md) |
@@ -295,14 +295,11 @@ and run `make render`.
 | Gemma 3 270M (instruction-tuned) | Google | Gemma | 3 | ga | 2025-08-14 | - | [google/gemma-3-270m-it.md](google/gemma-3-270m-it.md) |
 | Gemma 3n E2B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-06-26 | - | [google/gemma-3n-e2b-it.md](google/gemma-3n-e2b-it.md) |
 | Gemma 3n E4B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-06-26 | - | [google/gemma-3n-e4b-it.md](google/gemma-3n-e4b-it.md) |
-| Gemini 2.5 Pro TTS | Google | Gemini Pro TTS | 2.5 | ga | 2025-05-20 | voice, no duplex | [google/gemini-2.5-pro-tts.md](google/gemini-2.5-pro-tts.md) |
+| Gemini 2.5 Pro TTS | Google | Gemini Pro TTS | 2.5 | retiring (retires 2027-06-15) | 2025-05-20 | voice, no duplex | [google/gemini-2.5-pro-tts.md](google/gemini-2.5-pro-tts.md) |
 | Gemma 3 12B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-03-10 | - | [google/gemma-3-12b-it.md](google/gemma-3-12b-it.md) |
 | Gemma 3 1B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-03-10 | - | [google/gemma-3-1b-it.md](google/gemma-3-1b-it.md) |
 | Gemma 3 27B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-03-10 | - | [google/gemma-3-27b-it.md](google/gemma-3-27b-it.md) |
 | Gemma 3 4B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-03-10 | - | [google/gemma-3-4b-it.md](google/gemma-3-4b-it.md) |
-| Hume EVI 4-mini | Hume AI | Hume EVI | 4-mini | retiring (retires 2026-11-13) | 2025-10-03 | half-duplex voice | [hume/evi-4-mini.md](hume/evi-4-mini.md) |
-| Hume EVI 3 | Hume AI | Hume EVI | 3 | retiring (retires 2026-11-13) | 2025-07-18 | half-duplex voice | [hume/evi-3.md](hume/evi-3.md) |
-| Hume Octave 1 | Hume AI | Hume Octave | 1 | retiring (retires 2026-11-13) | 2025-02-26 | voice, no duplex | [hume/octave-1.md](hume/octave-1.md) |
 | Ming-omni-tts 0.5B | inclusionAI (Ant Group) | Ming-omni-tts | unknown | ga | 2026-02-11 | voice, no duplex | [other/ming-omni-tts-0.5b.md](other/ming-omni-tts-0.5b.md) |
 | Ming-omni-tts 16.8B-A3B | inclusionAI (Ant Group) | Ming-omni-tts | unknown | ga | 2026-02-11 | voice, no duplex | [other/ming-omni-tts-16.8b-a3b.md](other/ming-omni-tts-16.8b-a3b.md) |
 | K2 Horizon 375B-A23B | Institute of Foundation Models (MBZUAI) | K2 Horizon | unknown | ga | 2026-09-03 | - | [other/k2-horizon-375b-a23b.md](other/k2-horizon-375b-a23b.md) |
