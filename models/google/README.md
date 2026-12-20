@@ -2,9 +2,11 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md (read 2026-12-20)
+  - https://cloud.google.com/text-to-speech/pricing (read 2026-12-20)
   - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
   - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
-  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
   - https://aistudio.google.com/docs/models/gemini-4-live (read 2026-12-20)
   - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
   - https://aistudio.google.com/docs/live-api.md (read 2026-12-20)
@@ -146,7 +148,6 @@ gives 2027-01-30 as the earliest shutdown for `gemini-3.1-flash-tts-preview`,
 the two 3.8 TTS models as replacements. [Cloud Text-to-Speech](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts)
 lists 2027-01-28 for 2.5 Flash Lite Preview, 2027-02-28 for 3.1 Flash Preview
 and 2027-06-15 for both 2.5 Flash and 2.5 Pro (L, read 2026-12-20).
-These dates supersede the October schedules below.
 
 Google makes two model families: Gemini, which is closed-weights and reached through Google's own APIs, Google Cloud and Google's apps, and Gemma, which is open-weights and has its own model files. This page holds what is true across the Gemini models in this library: how the classes and generations relate, the API surface, what Google's prompting guidance says, how Google reports safety, behaviour that shows up across the family, a guide to the Live API for the conversation voice models, and a guide to speech generation (text-to-speech) for the voice actor models. Each model file says only what differs for that model and links back here.
 
@@ -170,9 +171,9 @@ The order follows release dates when Google restarts the numbering.
 | Gemini Live (voice) | [Live 1](gemini-live-1.md) | [4 Live](gemini-4-live.md) | [as-of 2026-12-20] Google recommends Live 1 for production. Existing BidiGenerateContent clients can keep 4 Live. |
 | Gemini Live Duplex | [Live Duplex 1](gemini-live-duplex-1.md) | none | [as-of 2026-12-20] Full-duplex audio and video on Live Interactions v1beta. |
 | Gemini Helium | [Helium](gemini-helium.md) | none in this class | [as-of 2026-12-20] Succeeds Hydrogen, which has no announced shutdown date. |
-| Gemini Flash TTS (speech synthesis) | [3.8 Flash TTS](gemini-3.8-flash-tts.md), generally available 2026-09-22 | [3.1 Flash TTS Preview](gemini-3.1-flash-tts-preview.md), launched 2026-04-15 | [as-of 2026-10-09] 3.8 is stable. The earliest shutdown for 3.1 Flash TTS Preview is 2026-11-17, with either 3.8 TTS model as replacement [L: google-deprecations-october] |
-| Gemini Flash-Lite TTS (speech synthesis) | [3.8 Flash-Lite TTS](gemini-3.8-flash-lite-tts.md), generally available 2026-09-22 | [2.5 Flash-Lite Preview TTS](gemini-2.5-flash-lite-preview-tts.md), a preview served only by Google Cloud | 3.8 is stable. The 2.5 model is a Cloud preview with no announced end [L: gemini-changelog, gemini-tts-cloud] |
-| Gemini Pro TTS (speech synthesis) | [2.5 Pro TTS](gemini-2.5-pro-tts.md), generally available on Google Cloud since 2025-09-30 | none | [as-of 2026-10-09] The Gemini API preview id has an earliest shutdown of 2026-11-17; either 3.8 TTS model is its replacement. This date is not a shutdown notice for the Cloud GA id [L: google-deprecations-october] |
+| Gemini Flash TTS (speech synthesis) | [3.8 Flash TTS](gemini-3.8-flash-tts.md), generally available 2026-09-22 | [3.1 Flash TTS Preview](gemini-3.1-flash-tts-preview.md), launched 2026-04-15 | [as-of 2026-12-20] 3.1 Flash Preview can shut down from 2027-01-30 on the Gemini API. Cloud retirement is 2027-02-28. See the speech synthesis schedule above. |
+| Gemini Flash-Lite TTS (speech synthesis) | [3.8 Flash-Lite TTS](gemini-3.8-flash-lite-tts.md), generally available 2026-09-22 | [2.5 Flash-Lite Preview TTS](gemini-2.5-flash-lite-preview-tts.md), a preview served only by Google Cloud | [as-of 2026-12-20] Cloud retirement for 2.5 Flash-Lite Preview is 2027-01-28. See the speech synthesis schedule above. |
+| Gemini Pro TTS (speech synthesis) | [2.5 Pro TTS](gemini-2.5-pro-tts.md), generally available on Google Cloud since 2025-09-30 | none | [as-of 2026-12-20] 2.5 Pro Preview can shut down from 2027-01-30 on the Gemini API. Cloud retirement is 2027-06-15. See the speech synthesis schedule above. |
 | Gemini Pro | [3.1 Pro (preview)](gemini-3.1-pro-preview.md), first public 2026-02-19 | none in scope (3 Pro Preview was shut down 2026-03-09) | Still preview; no generally available Pro exists [L: gemini-models-page, gemini-deprecations] |
 | Gemini Live Translate (voice translation) | [4 Live Translate](gemini-4-live-translate.md) | [3.5 Live Translate Preview](gemini-3.5-live-translate-preview.md) | [as-of 2026-12-20] Speech translation over WebSocket. |
 | Gemini Transcribe (speech recognition) | [Transcribe 1](gemini-transcribe-1.md) | [3.5 Transcribe](gemini-3.5-transcribe.md) | [as-of 2026-12-20] File transcription with optional speaker labels. |
@@ -476,7 +477,10 @@ The Live API is the interface of the Gemini API for voice and video conversation
 | gemini-3.8-live-extended-thinking | Stable on the Gemini API since 2026-09-15. Private preview on Gemini Enterprise | Background reasoning with a level that can be set, and asynchronous tool calls only [L: gemini-changelog, gemini-spec-3-8-live-et, google-cloud-live-avatar-blog] |
 | gemini-3.1-flash-live-preview | Preview. Google calls it a legacy preview and recommends 3.8 Live | A Live model with thinking levels in place of thinking budgets. Synchronous function calls only [L: gemini-spec-3-1-flash-live, gemini-deprecations] |
 
-[as-of 2026-10-09] The deprecations page gives 2026-11-17 as the earliest shutdown for 3.1 Flash Live Preview and the 2.5 native-audio preview, with 3.8 Live as replacement. Neither 3.8 Live id has a shutdown date. The separate [Live Translate](gemini-3.5-live-translate-preview.md) and [Transcribe Live](gemini-3.5-transcribe-live.md) models now have files. Their dedicated guides govern their controls and limits: the conversation guidance below does not establish that those features also work on translation or transcription [L: google-deprecations-october, google-35-translate-guide, google-35-transcribe-live-guide].
+[as-of 2026-12-20] The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
+gives no shutdown date for `gemini-3.1-flash-live-preview` and lists 2027-03-31
+for `gemini-2.5-flash-native-audio-preview-12-2025`. Google names `gemini-live-1`
+as the replacement for both (L, read 2026-12-20). The separate [Live Translate](gemini-3.5-live-translate-preview.md) and [Transcribe Live](gemini-3.5-transcribe-live.md) models now have files. Their dedicated guides govern their controls and limits: the conversation guidance below does not establish that those features also work on translation or transcription [L: google-deprecations-october, google-35-translate-guide, google-35-transcribe-live-guide].
 
 The capabilities guide and the best-practices page of the Live API carry a banner that says the Live API is in preview. This is in conflict with the status "generally available" of the 3.8 models [L: gemini-live-capabilities, gemini-live-best-practices].
 
@@ -575,11 +579,11 @@ This section holds what is true for the Gemini text-to-speech models. [as-of 202
 | --- | --- | --- |
 | gemini-3.8-flash-tts | Stable since 2026-09-22 | The flagship creative model: fidelity, acting nuance, regional dialects, long-form stability. 130+ languages [L: gemini-changelog, gemini-tts-guide] |
 | gemini-3.8-flash-lite-tts | Stable since 2026-09-22 | The fast, low-cost model for volume, voice agent cascades and read-aloud features. 101 languages [L: gemini-changelog, gemini-tts-guide] |
-| gemini-3.1-flash-tts-preview | Preview, called legacy | Launched 2026-04-15 with audio tags and no voice design. [as-of 2026-10-09] Google names the 3.8 models as replacements and gives 2026-11-17 as the earliest shutdown [L: google-deprecations-october] |
+| gemini-3.1-flash-tts-preview | Preview, called legacy | Launched 2026-04-15 with audio tags and no voice design. [as-of 2026-12-20] Earliest Gemini API shutdown 2027-01-30. See the [card](gemini-3.1-flash-tts-preview.md). |
 | gemini-2.5-pro-tts | Generally available on Google Cloud since 2025-09-30 | The Pro class: high control for podcasts, audiobooks and support. The Gemini API id gemini-2.5-pro-preview-tts is limited to accounts that used it before [L: gemini-tts-cloud, gemini-changelog] |
 | gemini-2.5-flash-lite-preview-tts | Preview, Google Cloud only | Single-speaker, low-cost, low-latency speech [L: gemini-tts-cloud] |
 
-Gemini 2.5 Flash TTS (gemini-2.5-flash-tts on Google Cloud, gemini-2.5-flash-preview-tts on the Gemini API) is a third generation of the Flash TTS class and has no file here. [as-of 2026-10-09] The Gemini API 2.5 Flash and Pro preview TTS ids have an earliest shutdown of 2026-11-17, with the 3.8 TTS models as replacements. No Cloud route shutdown follows from this API notice [L: google-deprecations-october].
+Gemini 2.5 Flash TTS (gemini-2.5-flash-tts on Google Cloud, gemini-2.5-flash-preview-tts on the Gemini API) is a third generation of the Flash TTS class and has no file here. [as-of 2026-12-20] The Gemini API 2.5 Flash and Pro preview IDs can shut down from 2027-01-30. Cloud retirement is 2027-06-15 for both. See the speech synthesis schedule above.
 
 ### Three API routes
 
@@ -591,7 +595,7 @@ Gemini 2.5 Flash TTS (gemini-2.5-flash-tts on Google Cloud, gemini-2.5-flash-pre
 
 - **Input and output.** Text in, audio out. A TTS model returns no text. The model pages give 8,192 input tokens and 16,384 output tokens, and the 3.8 audio card gives 8K in and 64K tokens of audio out. Audio counts 25 tokens a second [L: gemini-tts-model-pages, gemini-3-8-audio-card, gemini-pricing].
 - **Formats.** WAV (24 kHz, 16-bit, mono) by default for a unary 3.8 request, raw L16 PCM at 24 kHz for a stream, and 8-bit mu-law or A-law on request. The 3.1 model returned raw PCM by default [L: gemini-tts-guide].
-- **Not supported.** Thinking, function calling, structured output, search grounding, code execution and the Live API are not supported. Caching, Batch, Flex and Priority are supported on the 3.8 models [L: gemini-tts-model-pages].
+- **Not supported.** Thinking, function calling, structured output, search grounding, code execution and the Live API are not supported. [as-of 2026-12-20] [Flash](https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md) and [Flash-Lite](https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md) support Batch, Flex and Priority. Neither supports context caching (L, read 2026-12-20).
 - **Data and watermark.** All output carries a SynthID watermark. On the free tier Google can use the data to improve products; on the paid tier it does not [L: gemini-tts-blog-38, gemini-pricing].
 
 ### Voices
@@ -611,7 +615,7 @@ Gemini 2.5 Flash TTS (gemini-2.5-flash-tts on Google Cloud, gemini-2.5-flash-pre
 
 ### Pricing
 
-Per token on the Gemini API pricing page. 3.8 Flash TTS costs US$0.50 per Mtok of text in and US$9.00 of audio out until 2026-12-31. 3.8 Flash-Lite TTS costs US$0.50 and US$6.00. Both prices double on 2027-01-01. 3.1 Flash TTS Preview costs US$1.00 and US$20.00 [L: gemini-pricing]. Google Cloud's price list gives the same figures, lists 2.5 Pro TTS at US$1.00 and US$20.00 and 2.5 Flash-Lite Preview TTS at US$0.50 and US$10.00, and lists the 3.8 models as Preview [L: gemini-tts-cloud-pricing].
+Per token on the Gemini API pricing page. 3.8 Flash TTS costs US$0.50 per Mtok of text in and US$9.00 of audio out until 2026-12-31. 3.8 Flash-Lite TTS costs US$0.50 and US$6.00. Both prices double on 2027-01-01. 3.1 Flash TTS Preview costs US$1.00 and US$20.00 [L: gemini-pricing]. Google Cloud's price list gives the same figures, lists 2.5 Pro TTS at US$1.00 and US$20.00 and 2.5 Flash-Lite Preview TTS at US$0.50 and US$10.00, and labels the 3.8 models Preview [L: gemini-tts-cloud-pricing]. The service guide says GA. See the discrepancy below.
 
 ### Where Google's pages disagree
 
@@ -619,7 +623,7 @@ Per token on the Gemini API pricing page. 3.8 Flash TTS costs US$0.50 per Mtok o
 - Release date of the 3.8 models: 2026-09-22 in the changelog and 2026-09-23 in the launch post [L: gemini-changelog, gemini-tts-blog-38].
 - Release date of 3.1 Flash TTS Preview: 2026-04-15 in the changelog and 2026-02-26 in the release-date column of the deprecations table [L: gemini-changelog, gemini-deprecations].
 - Output cap of the 3.8 TTS models: 16,384 tokens on the model pages and 64K on the audio card [L: gemini-tts-model-pages, gemini-3-8-audio-card].
-- Enterprise availability of 3.8 TTS: listed in the audio card, "coming soon" in the launch post, listed as Preview on the Cloud price list, and described on the Cloud Gemini-TTS page as reachable through the Gemini Enterprise API only [L: gemini-3-8-audio-card, gemini-tts-blog-38, gemini-tts-cloud-pricing, gemini-tts-cloud].
+- [as-of 2026-12-20] The [Cloud guide](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts) lists both 3.8 TTS models as generally available on the Agent Platform API and Agent Studio. The [Cloud price list](https://cloud.google.com/text-to-speech/pricing) labels them Preview. The reason for the difference is UNVERIFIED (L, read 2026-12-20).
 
 ## Open questions
 
@@ -636,7 +640,7 @@ Per token on the Gemini API pricing page. 3.8 Flash TTS costs US$0.50 per Mtok o
 - Whether Gemini 3.8 Live Extended Thinking reaches Gemini Enterprise Agent Platform as a generally available model, and when.
 - How strongly a free-text `style` string acts on the 3.8 TTS models, and where it starts to cause voice drift. Google gives no scale.
 - Whether Google will publish a time-to-first-audio figure for the TTS models. It publishes none on 2026-10-04.
-- The exact final shutdown day for the legacy API voice ids; the listed 2026-11-17 date is an earliest possible shutdown [as-of 2026-10-09] [L: google-deprecations-october].
+- Final dates for the Gemini API TTS previews. The [schedule](https://aistudio.google.com/docs/deprecations.md) gives earliest dates (L, read 2026-12-20).
 
 ## Sources
 

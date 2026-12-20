@@ -74,7 +74,7 @@ This is the maker's own API; parity here means what each format passes through. 
 
 Per million tokens, with separate rates for input cache hits, cache misses and output, and a second price by time of day: peak is 01:00 to 04:00 and 06:00 to 10:00 UTC on weekdays outside Chinese public holidays, and every other hour is off-peak at half the price. Cache hits cost a small fraction of cache misses on both models. Fees come out of a topped-up or granted balance, granted first. The page lists no per-seat or subscription plan. Per-model prices are in the model files. [pricing]
 
-[as-of 2026-10-31] Search and Fetch are billed per successful request, US$0.75 per 1,000 requests for each API, whatever the number of results. A request is billed only when it returns HTTP 200 with a result; failures, empty results and timeouts are free. When the API is used through DeepSeek Harness, Claude Code or Codex, the server-side tool calls already go to these APIs. The October notice scheduled the start of per-request billing for at 00:00 Beijing time on 2026-11-01 (16:00 UTC on 2026-10-31). See the November change below. [pricing-1031, search]
+[as-of 2026-10-31] Search and Fetch are billed per successful request, US$0.75 per 1,000 requests for each API, whatever the number of results. A request is billed only when it returns HTTP 200 with a result; failures, empty results and timeouts are free. When the API is used through DeepSeek Harness, Claude Code or Codex, the server-side tool calls already go to these APIs. The October notice scheduled the start of per-request billing at 00:00 Beijing time on 2026-11-01 (16:00 UTC on 2026-10-31). See the November change below. [pricing-1031, search]
 
 ## Limits and data
 

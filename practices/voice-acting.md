@@ -264,13 +264,13 @@ events [vd-g-31, vd-g-model, vd-g-tts]. L.
   give more stable and expressive results, and they call the feature experimental. A guidance setting
   trades prompt adherence against audio quality. On v4 a designed voice may be less performative than on
   earlier models [vd-el-design, vd-el-v4]. L.
-- **Others.** Hume Octave 2 offers voice design in English, with more languages listed as coming [vd-hume-ov].
+- **Others.** Hume Octave 2 offered voice design in English, with more languages listed as coming [vd-hume-ov].
   Xiaomi offers a design model that needs no reference audio and sets age, accent, timbre and temperament
   from text [vd-mimo]. Alibaba's Qwen3-TTS has a VoiceDesign variant that takes an instruction for timbre,
   emotion and prosody under the Apache 2.0 licence [vd-qwen-hf]. L.
 - **Measured.** In the Hume leaderboard, voice design is one of four dimensions. The top overall accent
   accuracy in the voice design tab is 45.4 percent (ElevenLabs v3), where chance is 17 to 33 percent by task. Age control averages 51.8 percent
-  across models. Hume sells a competing model until its text-to-speech API ends on 2026-11-13, and it says unreleased Hume
+  across models. Hume sold a competing model at the time of measurement. It said unreleased Hume
   systems are hidden but still count in the matches [vd-hume-lb, vd-hume-ov]. M (vendor-run).
 
 ### Voice cloning
@@ -505,7 +505,7 @@ L, as of 2026-10-04.
   [vd-aa-method, vd-qwen-hf]. M, L.
 - **Controllability leaderboards from a vendor.** Hume publishes a controllability leaderboard with four
   dimensions (voice design, voice instruction, inline tags and role fit) and a Real-World VoiceEQ
-  benchmark. Raters are blind to the model, and the test set is held out. Hume sells a competing model, and the
+  benchmark. Raters are blind to the model, and the test set is held out. Hume sold a competing model then, and the
   VoiceEQ post says Hume has a non-exclusive licensing agreement with Google.
   Its page says unreleased Hume systems are hidden, and the matches against them still count
   [vd-hume-lb, vd-hume-eq]. M (vendor-run).

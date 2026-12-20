@@ -12,7 +12,7 @@
   "access": [
     "Gemini API (Interactions API and generateContent; REST and SDKs)",
     "Google AI Studio",
-    "Agent Platform API and Agent Studio (GA). Voice design and replication are in preview [cloud-dec20]",
+    "Agent Platform API and Agent Studio (GA per Cloud guide, Preview per Cloud price list [cloud-price-dec20]). Voice design and replication are in preview [cloud-dec20]",
     "Gemini Notebook"
   ],
   "context_window": 8192,
@@ -224,6 +224,13 @@
     {
       "id": "rates-dec20",
       "url": "https://aistudio.google.com/docs/pricing.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-price-dec20",
+      "url": "https://cloud.google.com/text-to-speech/pricing",
       "read": "2026-12-20",
       "kind": "L",
       "quote": null

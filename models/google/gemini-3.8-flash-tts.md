@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://cloud.google.com/text-to-speech/pricing (read 2026-12-20)
   - https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md (read 2026-12-20)
   - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
   - https://aistudio.google.com/docs/pricing.md (read 2026-12-20)
@@ -28,7 +29,7 @@ sources:
 # Gemini 3.8 Flash TTS
 
 **Access and pricing [as-of 2026-12-20].** Agent Platform API and Agent Studio
-offer this model in general availability. Voice design and voice replication are in
+list this model as generally available in the Cloud guide [cloud-dec20]. The Cloud price list still labels it Preview [cloud-price-dec20]. Voice design and voice replication are in
 preview. Cloud Text-to-Speech does not offer this model [cloud-dec20]. The Gemini API
 model page rules out context caching [tts-dec20]. Standard text input and audio
 output rates double on 2027-01-01 [rates-dec20].
@@ -48,7 +49,7 @@ Gemini 3.8 Flash TTS is a speech synthesis model of the Gemini Flash TTS class, 
 | Released | 2026-09-22 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini API (Interactions API and generateContent; REST and SDKs); Google AI Studio; Agent Platform API and Agent Studio (GA). Voice design and replication are in preview [cloud-dec20]; Gemini Notebook |
+| Access | Gemini API (Interactions API and generateContent; REST and SDKs); Google AI Studio; Agent Platform API and Agent Studio (GA per Cloud guide, Preview per Cloud price list [cloud-price-dec20]). Voice design and replication are in preview [cloud-dec20]; Gemini Notebook |
 | Context window | 8,192 tokens |
 | Max output | 16,384 tokens |
 | Modalities | input text; output audio |
@@ -146,7 +147,7 @@ Not a tool-calling model. For a voice agent, Google advises one TTS call per tur
 
 ### Coding
 
-The 3.8 guide uses the Interactions API (`POST /v1beta/interactions`) with `google-genai` 2.25.0 or later (Python) or `@google/genai` 2.24.0 or later. generateContent also works: it takes `speech_metadata` on each part and `AUDIO_WAV`, `AUDIO_L16`, `AUDIO_MULAW` or `AUDIO_ALAW` as formats [g-tts-guide] [g-model-flash-page]. Batch, Flex and Priority inference and context caching are supported [g-model-flash-page].
+The 3.8 guide uses the Interactions API (`POST /v1beta/interactions`) with `google-genai` 2.25.0 or later (Python) or `@google/genai` 2.24.0 or later. generateContent also works: it takes `speech_metadata` on each part and `AUDIO_WAV`, `AUDIO_L16`, `AUDIO_MULAW` or `AUDIO_ALAW` as formats [g-tts-guide] [g-model-flash-page]. Batch, Flex and Priority inference are supported. Context caching is unavailable [as-of 2026-12-20] [tts-dec20].
 
 ### Long context and retrieval
 
@@ -254,3 +255,4 @@ Independent: Artificial Analysis provider-voice Elo 1275.16, controlled-voice El
 - [tts-dec20] <https://aistudio.google.com/docs/models/gemini-3.8-flash-tts.md> (L, read 2026-12-20).
 - [cloud-dec20] <https://docs.cloud.google.com/text-to-speech/docs/gemini-tts> (L, read 2026-12-20).
 - [rates-dec20] <https://aistudio.google.com/docs/pricing.md> (L, read 2026-12-20).
+- [cloud-price-dec20] <https://cloud.google.com/text-to-speech/pricing> (L, read 2026-12-20).

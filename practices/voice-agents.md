@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (limits, defaults, prices, model names and benchmark scores change at each release) / STABLE (the architecture choice, the turn-taking mechanics and the published evaluation methods)
 sources:
+  - https://developers.openai.com/api/docs/deprecations.md (read 2026-12-20)
   - https://aclanthology.org/2026.findings-emnlp.1437.pdf (read 2026-11-03)
   - https://aclanthology.org/2026.emnlp-main.2349.pdf (read 2026-11-03)
   - https://developers.openai.com/api/docs/guides/voice-agents
@@ -30,6 +31,8 @@ sources:
 ---
 
 # Voice agents
+
+[as-of 2026-12-20] OpenAI [deprecated `gpt-realtime-2`](https://developers.openai.com/api/docs/deprecations.md) on 2026-12-01. Shutdown is scheduled for 2027-06-01. The replacement is `gpt-realtime-2.1` (L, read 2026-12-20).
 
 Re-check when a maker changes its realtime or voice API, a new voice model ships, or a benchmark
 changes its method; in any case by 2026-10-17 for the figures and limits, and by 2027-04-01 for the
@@ -162,7 +165,7 @@ person talks to an AI system [chk-oai-data, chk-el-retention, chk-g-terms, chk-f
 | Maker and product | Unit on 2026-10-03 | What else bills |
 | --- | --- | --- |
 | OpenAI GPT-Live (`gpt-live-1`) | $0.05 per minute of session, billed per second; WebRTC start bills 15 s, credited to the running time [chk-oai-live-model, chk-oai-cost] | Backend model and tool tokens, separately |
-| OpenAI Realtime (`gpt-realtime-2`) | Audio tokens: $32 per million in, $64 per million out, $0.40 cached in. One input token is 100 ms of audio and one output token is 50 ms [chk-oai-rt2-model, chk-oai-cost] | Text tokens; reasoning raises output tokens |
+| OpenAI Realtime (`gpt-realtime-2`, deprecated) | Audio tokens: $32 per million in, $64 per million out, $0.40 cached in. One input token is 100 ms of audio and one output token is 50 ms [chk-oai-rt2-model, chk-oai-cost] | Text tokens; reasoning raises output tokens |
 | Google Gemini Live | Tokens, about 25 per second of audio. Each turn bills the whole retained context again, so cost per turn grows until compression trims it [chk-g-best] | Transcription text tokens, if on |
 | Amazon Nova 2 Sonic | Per token; the Bedrock model card links to the pricing page without figures [chk-aws-card] | Not read |
 | ElevenLabs Agents | $0.08 per additional call minute, with text-to-speech and speech-to-text included [chk-el-pricing] | Language model usage, billed on top |
@@ -488,7 +491,7 @@ L unless marked A. The table gives each maker's stated step. The sources do not 
 
 | Maker | Limit | How to continue |
 | --- | --- | --- |
-| OpenAI Realtime | A session lasts at most 60 minutes. `gpt-realtime-2` has a 128,000-token context window, about 1 to 2 hours of dense audio by OpenAI's estimate [chk-oai-rt-conv, chk-oai-rt-prompting] | The pages read give no resume handle. The context can be rebuilt from saved items |
+| OpenAI Realtime | A session lasts at most 60 minutes. The deprecated `gpt-realtime-2` has a 128,000-token context window, about 1 to 2 hours of dense audio by OpenAI's estimate [chk-oai-rt-conv, chk-oai-rt-prompting] | The pages read give no resume handle. The context can be rebuilt from saved items |
 | OpenAI GPT-Live | A duration limit ends a session with reason `expired` (no figure on the pages read). Context is 128,000 tokens [chk-oai-live-sessions] | Above 90 percent of context, GPT-Live prepares a replacement engine in the same session with the original instructions and up to 8,192 tokens of recent history and a summary. After an end, fork a stored recording (kept 30 days) or start a new session with saved text history of up to 128 messages and 8,192 tokens |
 | Google Gemini Live | Without compression: 15 minutes for audio-only and 2 minutes for audio and video. A connection lasts about 10 minutes. Context is 128,000 tokens for native audio models [chk-g-session, chk-g-capabilities] | Context window compression lifts the session limit. Resumption handles from `SessionResumptionUpdate` stay valid 2 hours after the session ends. A GoAway message gives `timeLeft` before a connection closes |
 | Amazon Nova 2 Sonic | A connection lasts 8 minutes. The model card lists a 1-million-token context window [chk-aws-s2s, chk-aws-card] | The Nova pages point to code samples for connection renewal and session continuation. The pages read give no resume handle |

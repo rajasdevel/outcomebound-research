@@ -39,8 +39,7 @@ retirement date [lifecycle-dec20].
 Claude Opus 5 (`claude-opus-5`) is the first generation of Anthropic's Opus class under the 5-series numbering,
 released on 2026-07-24 as the successor to Opus 4.8 at the same $5 / $25 list price. It was built for complex agentic
 coding and enterprise work, has a 1M-token window and thinking that is on by default, and Anthropic described it at
-launch as close to Fable 5's capability at half the price. [Claude Opus 5.5](claude-opus-5-5.md) replaced it on 2026-09-22;
-The earlier guide treated Opus 5 as a previous model. [pg, ann]
+launch as close to Fable 5's capability at half the price. [Claude Opus 5.5](claude-opus-5-5.md) replaced it on 2026-09-22. [pg, ann]
 
 ## At a glance
 

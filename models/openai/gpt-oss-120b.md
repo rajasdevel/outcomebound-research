@@ -24,8 +24,7 @@ sources:
 # gpt-oss-120b
 
 **Output limit [as-of 2026-12-20].** OpenAI lists 131,072 tokens for both the context
-window and maximum output [oss-dec20]. The two limits are not additive. A host can
-set a lower cap.
+window and maximum output [oss-dec20]. Host limits can differ.
 
 gpt-oss-120b is the larger of the two open-weight reasoning models OpenAI released on 2025-08-05 under the
 Apache 2.0 licence and its gpt-oss usage policy. It is a mixture-of-experts text model with 116.8 billion

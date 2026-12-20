@@ -40,7 +40,7 @@ Claude Sonnet 5 (`claude-sonnet-5`) is the first generation of Anthropic's Sonne
 released on 2026-06-30 as the successor to Sonnet 4.6, with a 1M-token window, adaptive thinking on by default and a
 $2 / $10 list price (an introductory price that Anthropic made permanent on 2026-08-10, cancelling a planned rise to
 $3 / $15). It is described as strong in coding and agentic tasks. [Claude Sonnet 5.5](claude-sonnet-5-5.md) replaced it on
-2026-09-28; The earlier guide treated Sonnet 5 as a previous model. [pg, price]
+2026-09-28. [pg, price]
 
 ## At a glance
 

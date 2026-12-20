@@ -62,7 +62,6 @@ gives 2027-01-30 as the earliest shutdown for `gemini-3.1-flash-tts-preview`,
 the two 3.8 TTS models as replacements. [Cloud Text-to-Speech](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts)
 lists 2027-01-28 for 2.5 Flash Lite Preview, 2027-02-28 for 3.1 Flash Preview
 and 2027-06-15 for both 2.5 Flash and 2.5 Pro (L, read 2026-12-20).
-These dates supersede the October schedules below.
 
 first-party lab API
 
@@ -139,10 +138,10 @@ Google Cloud availability and runtime behavior are UNVERIFIED.
 
 The catalogue lists all three ids. These dedicated models now have full research files. No new general language model was found between the previous catalogue check and this check. Image and video coverage remains deferred: Nano Banana 2.1, Pro and 2 Lite, and Omni Flash have an explicit disposition in the [maker README](../models/google/README.md#recent-coverage-decisions-as-of-2026-10-09). The restricted 3.8 Flash Cyber variant is listed on Google's Cloud route, not this catalogue [L: models-october].
 
-The October 9 table listed 2026-11-17 as the earliest shutdown for the API preview IDs for
-3.1 Flash Live, 3.1 Flash TTS, and 2.5 Pro TTS. It listed 3.8 Live for the Live model and
-either 3.8 TTS model for the synthesis routes. That table covered the Gemini API previews
-[L: deprecations-october].
+[as-of 2026-12-20] The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
+gives no shutdown date for `gemini-3.1-flash-live-preview` and lists 2027-03-31
+for `gemini-2.5-flash-native-audio-preview-12-2025`. Google names `gemini-live-1`
+as the replacement for both (L, read 2026-12-20).
 
 ### Gemini 4 Argon lifecycle and billing [as-of 2026-12-20]
 

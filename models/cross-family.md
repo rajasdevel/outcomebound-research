@@ -361,7 +361,7 @@ evidence. The ids are stable; the rank column gives the order.
   74.2 and DeepSeek's minimal harness 72.6; Kimi reports K3 slightly higher in Claude Code (73.7)
   than in its own Kimi Code (72.9) on its own benchmark [lab; open-weight-f2 detail]. Z.ai reports
   its best GLM-5.2 Terminal-Bench 2.1 result in Claude Code (82.7, against 81.0 in Terminus-2) [lab;
-  glm-f9 detail, chk-glm-blogs]. Opus 5.5 scores 66.4% on Terminal-Bench 4.0 by Anthropic's figure,
+  glm-f9 detail, [archived GLM-5.2 benchmarks](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md)]. Opus 5.5 scores 66.4% on Terminal-Bench 4.0 by Anthropic's figure,
   against 59.6% in Artificial Analysis's mini-swe-agent run [indep; measured-g23]. OctoBench found
   rule compliance fragile across harnesses for most previous-generation models, closed and open:
   Sonnet 4.5's rate fell from 16.7% in Claude Code to 4.4% in Kilo, while Opus 4.5 and MiniMax-M2.1
@@ -437,7 +437,7 @@ tell the model diverges (§5).
   an earlier checkpoint set to speed up its own inference, "required to verify end-to-end gains
   before opening a pull request": in five hours it tried 297 candidate optimizations, discarded
   those without a measured end-to-end gain (several had passed microbenchmarks) and opened seven
-  pull requests [lab; grok-f13 detail, chk-xai-cards].
+  pull requests [lab; grok-f13 detail, [Grok 4.6 card source xai-46-card](xai/grok-4.6.md)].
 - **Verification moves with effort.** Sonnet 5.5 generally checks its work before reporting a
   change done, but at `low` effort sometimes reports it done without running a check that
   exercises it; at `xhigh` and `max` it starts its own review rounds, sometimes with reviewer
@@ -691,7 +691,7 @@ every maker. The complete table is in [README.md](README.md).
 | Following precise constraints | IFBench: Grok 4.20 82.9%, Gemini 3 Flash 78.0%, GPT-5.5 75.9%, Claude 54.3–58.6% [measured-g11]. Half-life for multiple constraints on one output: GPT-5.5 7, Opus 4.7 6, Kimi K2.6 1 [measured-g16] | A format rule that one family meets, another misses | Within-family gains of 2 → 7 for GPT and 3 → 6 for Opus in one study [measured-f2]; no evidence the gap between families closed; current frontier `UNVERIFIED` [measured-f3]: current-generation IFBench figures are self-reported only: the llm-stats board (42 models, none verified; Qwen3.8 Max leads at 0.828) has no Claude, Gemini, Grok or GPT-6 row, and Artificial Analysis shows no IFBench score for Opus 5.5, Sonnet 5.5, Fable 5.1 or any GPT-6 model [measured-f3 detail, chk-ifbench] |
 | Open versus closed: capability | Within one evaluator and version only. SWE-Bench Pro V2 (Scale, 642 tasks, endpoint-only, re-graded): Opus 5 (Claude Code, xhigh) 98.0, Fable 5.1 92.2, GPT-6 Astra (Codex) 90.2, Sonnet 5 88.2, Kimi K3 88.2, GLM-5.3 84.3, GPT-5.6 Sol 82.4, Gemini 3.8 Flash 58.8 [measured-g22]. Terminal-Bench 4.0 in DeepSeek's table: V4.1-Flash 31.2, K3 12.6, Opus 5 51.8; the same table has V4.1-Flash ahead of Opus 5 on DeepSWE v1.1 and on TB 2.1, which it shows saturated (V4.1-Flash 90.6, Opus 5 89.1, K3 88.3) [open-weight-f20, open-weight-f20 detail]. An Artificial Analysis snapshot of 2026-04-30 put Kimi K2.6, MiMo V2.5 Pro and DeepSeek V4 Pro 3–6 points behind GPT-5.5 on its Intelligence Index, with wider gaps on CritPt (4–12% against 27%) and TerminalBench Hard (43–46% against 61%) [open-weight-f21] | Shared text is also read by weaker models; one framework paper lists deterministic checks as a way to bridge instruction-following gaps [capability-tier-readers-23] | Not established from same-version data; the gap depends on the benchmark: under 10 points on SWE-Bench Pro V2, about 20 on TB 4.0 in DeepSeek's table, reversed on TB 2.1. Index versions are not comparable, so no widening or narrowing is shown |
 | Open versus closed: serving setup | Self-hosters own chat templates, tool-call parsers and sampling, and Qwen's template inserts effort as text [qwen-f2, qwen-f22]. Open labs recommend temperature 1.0 and top_p 0.95 [glm-g10, qwen-f23, open-weight-harness]; closed APIs reject or ignore sampling [claude-g10, gemini-g8] | Behaviour depends on serving configuration, not prose | Open labs converged on 1.0/0.95 (Qwen moved from 0.6 between 3.5 and 3.6); closed APIs moved to rejecting or ignoring sampling |
-| Open versus closed: licences | Custom: GLM-5.3, Qwen3.8-2.4T. MIT: GLM-5.3-Flash, DeepSeek, MiMo. Apache-2.0: Qwen3.8-27B, Hy4, Gemma 4, Devstral Small 2, Mistral Large 3. Modified MIT: Devstral 2, Mistral Medium 3.5. Closed: Muse Spark 1.3 [glm-g9, glm-g10, qwen-g11, open-weight-g16, open-weight-g18, chk-mistral-devstral2, chk-meta; [Gemma 4](google/gemma-4-31b-it.md), [Mistral Large 3](mistral/mistral-large-3.md)] | Not a prompting matter; it decides which models a team can host | Qwen opened a Max-class checkpoint in August 2026 [qwen-g11]; Meta stayed closed [chk-meta] |
+| Open versus closed: licences | Custom: GLM-5.3, Qwen3.8-2.4T. MIT: GLM-5.3-Flash, DeepSeek, MiMo. Apache-2.0: Qwen3.8-27B, Hy4, Gemma 4, Devstral Small 2, Mistral Large 3. Modified MIT: Devstral 2, Mistral Medium 3.5. Closed: Muse Spark 1.3 [glm-g9, glm-g10, qwen-g11, open-weight-g16, open-weight-g18, chk-mistral-devstral2, chk-meta; [Gemma 4](google/gemma-4-31b-it.md), [Mistral Large 3](mistral/mistral-large-3.md)] | Not a prompting matter; it decides which models a team can host | Qwen opened a Max-class checkpoint in August 2026 [qwen-g11]; [as-of 2026-12-20] Meta released [Muse Spark Open](meta/muse-spark-open.md) on 2026-10-15 (see M1) |
 | How instruction files are found | Every checked harness reads a root `AGENTS.md`, some with conditions ([harnesses/cross-harness.md](../harnesses/cross-harness.md)) | Content behind imports, nested files or path rules silently disappears in some harnesses | Root `AGENTS.md` support spread from Codex (May 2025) to Claude Code (September 2026); imports, nesting, path rules, local override files and size limits did not converge |
 | Authority of instruction files | Codex injects them as user-role messages, and its base instructions rank the user above skills and external files [openai-harness, openai-f2]. Grok Build: chat instructions override them [grok-f2]. DeepSeek Harness: they "do not override system, developer, or direct user instructions" [open-weight-harness]. Gemini CLI gives them "absolute precedence" over its default workflows but not over its safety mandates [gemini-f19]. OctoBench measured the system prompt and the user overriding project docs [open-weight-f5] | An instruction file cannot guarantee that a rule wins; Gemini CLI's override matters for its "reproduce the bug with a test" default | No harness in the evidence ranks instruction files above the user; no change observed |
 | Formatting and narration | Fable 5.1 formats and narrates less [claude-g12]; Astra defaults to lists and tables [openai-g12]; GPT-5 did not use Markdown by default [openai-g3]; Opus 5.5 sends updates as thinking blocks [claude-g13] | Anti-formatting or narration rules have the opposite effect on the next model [claude-f20] | Swung between releases |
@@ -765,7 +765,7 @@ Haiku 5.5, Fable 5.2, Grok 4.8, Qwen 4, public Gemini 4, Gemini 3.5 Pro, GPT-6 T
 DeepSeek V4.1-Pro or GLM-6 [chk-sonnet-launch, chk-openai-gpt61, chk-releases]. Its release-source
 coverage and access limits are recorded under [chk-releases]. The 2026-09-25 flagship list and
 release checks remain dated observations [claude-newer, openai-newer, grok-newer, glm-newer,
-qwen-newer, measured-newer, chk-openai-changelog, chk-mistral-changelog, chk-mistral-news, chk-meta].
+qwen-newer, measured-newer, chk-releases, chk-meta].
 
 **Historical watchlist, 2026-10-01.** The family files then tracked Claude Fable 5.2 (rumour only),
 Grok 4.8, Qwen 4, Gemini 3.5 Pro, DeepSeek V4.1-Pro, GLM-6.0 and Muse Spark open weights. Feature
@@ -816,7 +816,7 @@ below stay unchanged.
 **Forecast review [as-of 2026-12-20].** The original forecasts and falsifiers follow unchanged.
 
 - **M1 held early.** Meta [released Muse Spark Open](https://research.meta.ai/blog/muse-spark-open) on 2026-10-15.
-- **G1 held for forced thinking.** The [GLM-5.4 guide](https://docs.z.ai/guides/llm/glm-5.4.md) calls it the
+- **G1 partly held.** The [GLM-5.4 guide](https://docs.z.ai/guides/llm/glm-5.4.md) calls it the
   flagship and allows only enabled thinking. It recommends max effort. Whether effort
   is the only depth control remains UNVERIFIED.
 - **Q4 held early (inference).** The [QwenCloud changelog](https://docs.qwencloud.com/changelog) lists
@@ -828,7 +828,7 @@ below stay unchanged.
 - **O1 unscored.** The [Codex changelog](https://learn.chatgpt.com/docs/changelog)
   did not establish whether cross-context notes were the default for GPT-6 Astra by 2026-11-30.
 - **X1a falsified (inference).** The [model catalog](https://docs.grok.com/developers/models)
-  still names Grok 4.7 as the flagship. Neither the catalog nor the
+  describes Grok 4.7 as its most capable model. Neither the catalog nor the
   [release notes](https://docs.grok.com/developers/release-notes) list Grok 4.8.
   We infer that it missed the 2026-11-30 API deadline. These sources cannot rule out brief
   or undocumented access.
@@ -854,7 +854,7 @@ All four sources are L, read 2026-12-20. The verdicts are our inferences.
 | O1 | GPT-6 Astra's cross-context notes become the default in Codex by 2026-11-30 | High (announced "in the coming weeks") | [openai-next] | Not the default by 2026-11-30 |
 | O2 | OpenAI keeps model-specific behaviour tuning in Codex's per-model base instructions and does not ask projects to put it in `AGENTS.md` | Medium-high | At `rust-v0.157.0`, Astra carries two lines Sol and Luna lack [chk-codex-models, openai-f12] | An OpenAI guide asks projects to add per-model autonomy lines to `AGENTS.md` |
 | O3 | A GPT-6.x release or a new GPT-6 model ships before 2027-01-01 | Medium | Releases 1.5–2.5 months apart in 2026; sizes added before (5.4 mini/nano, 5.6 Terra); against: nothing announced, Sol and Luna just launched [openai-next, openai-g9, openai-g11] | None by 2027-01-01 |
-| X1a | Grok 4.8 is on the xAI API by 2026-11-30 | Low-medium | Musk's posts relayed by CellCog; CellCog's own guess from past gaps of 25–52 days is Oct–Nov; Grok 4.7 slipped at least five times [chk-grok48, grok-next] | No Grok 4.8 on the xAI API by 2026-11-30 |
+| X1a | Grok 4.8 is on the xAI API by 2026-11-30 | Low-medium | Musk's posts relayed by CellCog; CellCog's own guess from past gaps of 25–52 days is Oct–Nov; Grok 4.7 slipped at least five times [grok-next]. The CellCog attribution is UNVERIFIED | No Grok 4.8 on the xAI API by 2026-11-30 |
 | X1b | If Grok 4.8 ships, its xAI API list price is $2/$6 per 1M tokens | Medium | Grok 4.5, 4.6 and 4.7 were all $2/$6 [grok-trend] | Any other list price at launch |
 | X2 | The next Grok flagship keeps reasoning mandatory, with an effort dial and encrypted reasoning returned | Medium | Mandatory since 4.5, but reversed once before [grok-trend, grok-g12, grok-f10] | The next flagship allows reasoning to be disabled |
 | G1 | The next GLM flagship keeps forced thinking, with effort the only control | High | Toggle → default-on → forced [glm-trend, glm-g9] | Disabling thinking returns |

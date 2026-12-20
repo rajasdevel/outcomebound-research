@@ -20,8 +20,7 @@ sources:
 **API access [as-of 2026-12-20].** Meta removed `muse-spark-1.2-contributor` and
 `muse-spark-1.3-contributor` from Model API and Muse Code pay-as-you-go on 2026-12-16.
 Those requests fail. Use `muse-spark-1.2` or `muse-spark-1.3` in Standard mode.
-Contributor mode remains available with a Muse Code subscription. The old two-tier
-comparisons below are historical. [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) (L, read 2026-12-20).
+Contributor mode remains available with a Muse Code subscription. [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) (L, read 2026-12-20).
 
 first-party lab API
 
@@ -65,11 +64,11 @@ First-party, so the points are what the Meta API itself provides; the field-leve
 
 ## Pricing
 
-Historical rates before the API tier change. [as-of 2026-10-31] Muse Wonder costs $4.00 per million input tokens, $0.20 cached and $20.00 output, in Standard mode only. [pricing-1031] Muse Wonder Full has no per-token price; it comes with the Muse Code Power Usage ($50 a month) and Maximum Usage ($200 a month) plans. [wonder-page] For Muse Spark, the standard tier lists $1.25 per million input tokens, $0.15 cached and $4.25 output on the page read (these standard figures also appear on model files). The contributor tier is far cheaper, at $0.10 input, $0.002 cached and $0.20 output, in exchange for letting Meta train on prompts and completions. Web search grounding adds $2.50 per 1,000 queries. Other models bill per unit: Muse Image $0.01 per image, Muse Voice Transcribe $0.18 per audio hour, SAM 3.1 $2.50 per 1,000 images or $0.20 per 1,000 video frames. Injected steering tokens are not billed. A press report from the July launch said new accounts received $20 in free credit; the pricing page read does not mention credit. Per-model prices are in the model files. [pricing, launch]
+Historical rates before the API tier change. [as-of 2026-10-31] Muse Wonder costs $4.00 per million input tokens, $0.20 cached and $20.00 output, in Standard mode only. [pricing-1031] Muse Wonder Full has no per-token price; it comes with the Muse Code Power Usage ($50 a month) and Maximum Usage ($200 a month) plans. [wonder-page] For Muse Spark, the standard tier lists $1.25 per million input tokens, $0.15 cached and $4.25 output on the page read (these standard figures also appear on model files). The former contributor tier was cheaper, at $0.10 input, $0.002 cached and $0.20 output, in exchange for letting Meta train on prompts and completions. Web search grounding adds $2.50 per 1,000 queries. Other models bill per unit: Muse Image $0.01 per image, Muse Voice Transcribe $0.18 per audio hour, SAM 3.1 $2.50 per 1,000 images or $0.20 per 1,000 video frames. Injected steering tokens are not billed. A press report from the July launch said new accounts received $20 in free credit; the pricing page read does not mention credit. Per-model prices are in the model files. [pricing, launch]
 
 ## Limits and data
 
-- **Rate limits.** [as-of 2026-10-31] Per team and per model: `muse-wonder-1.0` and the standard Muse Spark ids allow 3,000 requests and 4,000,000 tokens a minute; the contributor ids 150 requests and 3,000,000 tokens a minute. Muse Image has its own 150 requests a minute, background submissions 600 a minute, and Muse Voice Transcribe 256 concurrent streams and 16,000 streams an hour. [pricing-1031]
+- **Rate limits.** [as-of 2026-10-31] Per team and per model: `muse-wonder-1.0` and the standard Muse Spark ids allow 3,000 requests and 4,000,000 tokens a minute. The former contributor IDs allowed 150 requests and 3,000,000 tokens a minute before removal. Muse Image has its own 150 requests a minute, background submissions 600 a minute, and Muse Voice Transcribe 256 concurrent streams and 16,000 streams an hour. [pricing-1031]
 - **Regions.** A press report on the July launch (not Meta's docs) said the preview was open to U.S. developers; the docs read on 2026-10-03 name no country restriction and call Spark, Image, Voice Transcribe and SAM production-ready, but whether access is still limited by country was not verified. No regional endpoint was found. [launch, docs]
 - **Retention and training.** In October, on the standard tier Meta said prompts and completions are not used to train Meta models. On the former contributor tier Meta could use them for training future models. The pages read do not state how long prompts and completions are retained, where they are stored, or whether a zero-retention option exists. [pricing]
 

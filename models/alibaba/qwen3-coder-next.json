@@ -32,8 +32,8 @@
     "default": null
   },
   "pricing_usd_per_mtok": {
-    "input": 0.3,
-    "output": 1.5,
+    "input": null,
+    "output": null,
     "cached_input": null,
     "notes": "Historical hosted price only. QwenCloud model page (read 2026-10-03), for inputs up to 32K tokens: US$0.30 input and US$1.50 output per million tokens; no rate for longer inputs and no cache or batch rate on the page; Artificial Analysis shows 0.35 and 1.20; the weights have no per-token price"
   },
@@ -234,6 +234,7 @@
     "system_card: none; the maker may not publish one",
     "access: Amazon Bedrock lists the model (Amazon's documentation) and OpenRouter lists it (read 2026-10-03); Novita rested on an earlier reading that was not re-checked, so it is left out",
     "class: QwenCloud's model table now files qwen3-coder-next under Legacy and recommends qwen3.7-plus and qwen3.8-max for coding tools; no newer Coder model was found",
-    "status: ga describes the published Apache-2.0 weights [qwen-dec20]. QwenCloud announced retirement of its route for 2026-10-10. Current hosted access there is UNVERIFIED [qwencloud-page-coder]."
+    "status: ga describes the published Apache-2.0 weights [qwen-dec20]. QwenCloud announced retirement of its route for 2026-10-10. Current hosted access there is UNVERIFIED [qwencloud-page-coder].",
+    "pricing_usd_per_mtok: no current QwenCloud rate verified. The October figures are historical [qwencloud-page-coder]."
   ]
 }

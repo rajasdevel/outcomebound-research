@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://cloud.google.com/text-to-speech/pricing (read 2026-12-20)
   - https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md (read 2026-12-20)
   - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
   - https://aistudio.google.com/docs/pricing.md (read 2026-12-20)
@@ -23,7 +24,7 @@ sources:
 # Gemini 3.8 Flash-Lite TTS
 
 **Access and pricing [as-of 2026-12-20].** Agent Platform API and Agent Studio
-offer this model in general availability. Voice design and voice replication are in
+list this model as generally available in the Cloud guide [cloud-dec20]. The Cloud price list still labels it Preview [cloud-price-dec20]. Voice design and voice replication are in
 preview. Cloud Text-to-Speech does not offer this model [cloud-dec20]. The Gemini API
 model page rules out context caching [tts-dec20]. Standard text input and audio
 output rates double on 2027-01-01 [rates-dec20].
@@ -43,7 +44,7 @@ Gemini 3.8 Flash-Lite TTS is the speech synthesis model of the Gemini Flash-Lite
 | Released | 2026-09-22 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini API (Interactions API and generateContent; REST and SDKs); Google AI Studio; Agent Platform API and Agent Studio (GA). Voice design and replication are in preview [cloud-dec20]; Google Vids |
+| Access | Gemini API (Interactions API and generateContent; REST and SDKs); Google AI Studio; Agent Platform API and Agent Studio (GA per Cloud guide, Preview per Cloud price list [cloud-price-dec20]). Voice design and replication are in preview [cloud-dec20]; Google Vids |
 | Context window | 8,192 tokens |
 | Max output | 16,384 tokens |
 | Modalities | input text; output audio |
@@ -57,7 +58,7 @@ Gemini 3.8 Flash-Lite TTS is the speech synthesis model of the Gemini Flash-Lite
 | Voice latency | Google publishes no time-to-first-audio figure and describes the model only as low latency. Artificial Analysis reports a median of 57.7 characters generated per second (throughput, not latency) [aa-g38l] [g-model-lite-page] |
 | Session limit | Input up to 8,192 tokens and output up to 16,384 tokens per request on the Gemini API; the model card gives 8K text in and 64K tokens of audio out [g-model-lite-page] [g-card-38]. A single request takes at most 2 speakers with prebuilt voices [g-tts-guide] |
 | Reasoning control | none |
-| Price | $0.5 in / $6 out per Mtok; Per token, Gemini API Standard tier, paid plan [g-pricing]. The input field is the text rate and the output field is the audio rate. Both rates are promotional until 2026-12-31 and double on 2027-01-01: text in US$0.50 then US$1.00, audio out US$6.00 then US$12.00 per Mtok. Audio counts 25 tokens a second, so the audio rate is about US$0.0015 per 10 seconds of speech until the change. Standard rates checked on 2026-12-20 [rates-dec20]. Context caching is unsupported [tts-dec20]. Batch and Flex cost half of Standard. The free tier costs nothing and Google can use its data to improve products; the paid tier is not used for that. Artificial Analysis converts the price to US$11.0 per 1M characters [aa-pv]. |
+| Price | $0.5 in / $6 out per Mtok; Per token, Gemini API Standard tier, paid plan [g-pricing]. The input field is the text rate and the output field is the audio rate. Both rates are promotional until 2026-12-31 and double on 2027-01-01: text in US$0.50 then US$1.00, audio out US$6.00 then US$12.00 per Mtok. Audio counts 25 tokens a second, so the audio rate is about US$0.0015 per 10 seconds of speech until the change. Standard rates checked on 2026-12-20 [rates-dec20]. Context caching is unsupported [tts-dec20]. Batch and Flex cost half of Standard. Priority costs US$0.90 text input and US$10.80 audio output per million tokens through 2026-12-31, then US$1.80 and US$21.60 [rates-dec20]. The free tier costs nothing and Google can use its data to improve products; the paid tier is not used for that. Artificial Analysis converts the price to US$11.0 per 1M characters [aa-pv]. |
 | Key benchmarks | none recorded |
 | Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1241.71 (blind pairwise listener votes on each provider's own voices; rank 8 of 93 (range 6 to 9), 2,372 votes, 8 voices; the model page gives 1241.71 and the leaderboard table gives 1242, Artificial Analysis Speech Arena, independent) [aa-g38l](https://artificialanalysis.ai/text-to-speech/models/gemini-3-8-flash-lite-tts); Artificial Analysis Controlled Voice Arena Elo (English, US and UK): 1059 (blind votes on the same 8 cloned voices for every model; rank 10 (range 8 to 13), 2,494 samples; the board fixes OpenAudio S1 at 1000, Artificial Analysis Speech Arena, independent) [aa-cv](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice); Artificial Analysis text-to-speech median characters per second: 57.74 (median generation speed in the benchmark run; read from the data on the model page, Artificial Analysis, independent) [aa-g38l](https://artificialanalysis.ai/text-to-speech/models/gemini-3-8-flash-lite-tts) |
 | Prompting guides | [ai.google.dev/gemini-api/docs/speech-generation](https://ai.google.dev/gemini-api/docs/speech-generation); [ai.google.dev/gemini-api/docs/voice-design](https://ai.google.dev/gemini-api/docs/voice-design); [ai.google.dev/gemini-api/docs/voice-replication](https://ai.google.dev/gemini-api/docs/voice-replication) |
@@ -166,3 +167,4 @@ Independent: provider-voice Elo 1241.71, controlled-voice Elo 1059 and a median 
 - [tts-dec20] <https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md> (L, read 2026-12-20).
 - [cloud-dec20] <https://docs.cloud.google.com/text-to-speech/docs/gemini-tts> (L, read 2026-12-20).
 - [rates-dec20] <https://aistudio.google.com/docs/pricing.md> (L, read 2026-12-20).
+- [cloud-price-dec20] <https://cloud.google.com/text-to-speech/pricing> (L, read 2026-12-20).

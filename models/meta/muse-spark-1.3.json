@@ -47,7 +47,7 @@
     "input": 1.25,
     "output": 4.25,
     "cached_input": 0.15,
-    "notes": "Standard mode. Meta removed the contributor API id on 2026-12-16 [meta-dec20]."
+    "notes": "Standard mode excludes content from training. Per team and model, 3,000 requests and 4,000,000 tokens per minute. Web search grounding adds US$2.50 per 1,000 queries. Meta removed the contributor API id on 2026-12-16 [meta-dec20]."
   },
   "benchmarks": [
     {

@@ -66,8 +66,7 @@ use Apache 2.0 (L, read 2026-12-20). These models lack standalone cards here.
 **API access [as-of 2026-12-20].** Meta removed `muse-spark-1.2-contributor` and
 `muse-spark-1.3-contributor` from Model API and Muse Code pay-as-you-go on 2026-12-16.
 Those requests fail. Use `muse-spark-1.2` or `muse-spark-1.3` in Standard mode.
-Contributor mode remains available with a Muse Code subscription. The old two-tier
-comparisons below are historical. [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) (L, read 2026-12-20).
+Contributor mode remains available with a Muse Code subscription. [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) (L, read 2026-12-20).
 
 Meta Superintelligence Labs ships its models under the name Muse. [as-of 2026-10-31] Four lines hold language models
 that take text and images, and all four have files here: Muse Wonder, Meta's most capable closed model (on Meta's own
@@ -119,12 +118,10 @@ in Muse Code [meta-api-models, meta-spark-open-docs].
   Completions is OpenAI-compatible; the Messages API at `https://api.meta.ai` is Anthropic-compatible
   [meta-api-coding, meta-api-messages]. OpenRouter lists `temperature`, `top_p`, `top_k`, `repetition_penalty`,
   `tool_choice`, `response_format`, `reasoning` and `reasoning_effort` as accepted parameters for 1.3 [openrouter-1-3].
-- **Model ids.** `muse-wonder-1.0`, `muse-spark-1.3`, `muse-spark-1.2`, `muse-spark-1.1`, and a `-contributor` id
-  for Muse Spark 1.3 and 1.2 only [as-of 2026-10-31] [meta-api-models, meta-api-pricing-1031].
-- **Tiers and data.** The standard tier does not use prompts and completions for training and allows 3,000 requests
-  and 4,000,000 tokens a minute. The contributor tier is far cheaper and lets Meta train on prompts and completions,
-  with 150 requests and 3,000,000 tokens a minute [as-of 2026-10-31]; Muse Wonder has no contributor tier on the API.
-  Prices are on each model file's card [meta-api-pricing-1031].
+- **API tiers [as-of 2026-12-20].** Call `muse-spark-1.3` and `muse-spark-1.2` in
+  Standard mode. Meta excludes the content from training. Each model allows 3,000 requests
+  and 4,000,000 tokens per minute per team. The contributor IDs stopped working on
+  2026-12-16. [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) (L, read 2026-12-20).
 - **Limits.** Context is 1,048,576 tokens for every Muse Spark model. Meta's coding-agent page tells agent
   configurations to declare an output limit of 131,072 tokens for 1.3; no API reference page read states a maximum
   output for any version [meta-api-coding]. A request takes up to 50 images; inline files may be 50 MB and
