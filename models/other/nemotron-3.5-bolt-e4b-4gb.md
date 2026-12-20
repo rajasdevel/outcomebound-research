@@ -1,5 +1,5 @@
 ---
-last_checked: 2026-10-28
+last_checked: 2026-12-20
 volatility: VOLATILE (new checkpoint and local runtime support can change)
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB
@@ -7,7 +7,7 @@ sources:
 
 # NVIDIA Nemotron 3.5 Bolt E4B 4GB
 
-NVIDIA released this text model on October 23. It post-trains Gemma 4 E4B for local assistants and tool use. L [model-card].
+NVIDIA released this text model on 2026-10-23. It post-trains Gemma 4 E4B for local assistants and tool use. L [model-card].
 
 ## At a glance
 
@@ -22,19 +22,19 @@ NVIDIA released this text model on October 23. It post-trains Gemma 4 E4B for lo
 | Released | 2026-10-23 |
 | Status | ga |
 | Weights | open (OpenMDW-1.1) |
-| Access | Hugging Face weights; llama.cpp recipe in the maker card; NVIDIA hosted catalog (availability and account access not tested) |
+| Access | Hugging Face weights. NVIDIA shows llama.cpp commands, although the summary labels its recipe pending.; NVIDIA hosted catalog (availability and account access not tested) |
 | Context window | 65,536 tokens |
 | Max output | 65,536 tokens |
 | Modalities | input text; output text |
-| Reasoning control | toggle |
+| Reasoning control | toggle: off, on (default on) |
 | Price | unknown |
 | Key benchmarks | none recorded |
 | Other benchmarks | none recorded |
 | Prompting guides | [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) |
 | System card | [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) |
 | Model page | [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) |
-| Card checked | 2026-10-28 |
-| Not found | pricing_usd_per_mtok: no first-party token rate verified.; reasoning.default: the card documents chat-template toggles and a runtime budget, but no universal serving default was established.; SWE-Bench Pro (Scale, public V2): no result verified for this checkpoint.; Terminal-Bench 4.0: no result verified for this checkpoint.; Artificial Analysis Intelligence Index: no result verified for this checkpoint.; Artificial Analysis Coding Agent Index: no result verified for this checkpoint.; METR 50% time horizon: no result verified for this checkpoint.; system_card: the linked maker card includes ethical considerations and links to safety, privacy, bias and explainability subcards; those linked subcards were not independently verified in this update.; access: local inference and hardware memory requirements were not tested; 4GB is the product name, not a verified total RAM requirement.; benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update. |
+| Card checked | 2026-12-20 |
+| Not found | pricing_usd_per_mtok: no first-party token rate verified.; SWE-Bench Pro (Scale, public V2): no result verified for this checkpoint.; Terminal-Bench 4.0: no result verified for this checkpoint.; Artificial Analysis Intelligence Index: no result verified for this checkpoint.; Artificial Analysis Coding Agent Index: no result verified for this checkpoint.; METR 50% time horizon: no result verified for this checkpoint.; system_card: the linked maker card includes ethical considerations and links to safety, privacy, bias and explainability subcards; those linked subcards were not independently verified in this update.; access: local inference and hardware memory requirements were not tested; 4GB is the product name, not a verified total RAM requirement.; benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -45,11 +45,11 @@ NVIDIA's guide puts role, rules and formatting constraints in the system message
 
 ### Reasoning and effort
 
-`enable_thinking=True/False` controls thinking in the chat template; the serving runtime can also set its thinking budget. These are template/runtime controls, not a verified universal API effort enum. L [model-card].
+`enable_thinking=True/False` controls thinking in the chat template. Thinking is on by default in that template. The runtime can set a thinking budget. Hosted defaults are UNVERIFIED. L [model-card].
 
 ### Output: format, length, tone
 
-`conversational_mode` is a separate template control. L [model-card].
+`conversational_mode` is a separate template control. NVIDIA says it shortens replies and reduces formatting. L [model-card].
 
 ### Tools and agents
 
@@ -65,7 +65,7 @@ The card lists 64K input and output limits. L [model-card].
 
 ### Structured output
 
-The maker reports structured-output training and tests; endpoint schema guarantees were not verified. L [model-card].
+NVIDIA reports reinforcement learning in structured-output environments. Endpoint schema guarantees are UNVERIFIED. L [model-card].
 
 ### Images, audio, other inputs
 
@@ -97,4 +97,4 @@ Local tool reliability, latency, memory needs and independent task outcomes rema
 
 ## Sources
 
-- [model-card] <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB> (L), read 2026-10-28.
+- [model-card] <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB> (L), read 2026-12-20.

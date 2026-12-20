@@ -10,7 +10,7 @@
   "retires": null,
   "weights": "open (OpenMDW-1.1)",
   "access": [
-    "Hugging Face weights; llama.cpp recipe in the maker card",
+    "Hugging Face weights. NVIDIA shows llama.cpp commands, although the summary labels its recipe pending.",
     "NVIDIA hosted catalog (availability and account access not tested)"
   ],
   "context_window": 65536,
@@ -26,8 +26,11 @@
   "voice": null,
   "reasoning": {
     "control": "toggle",
-    "levels": [],
-    "default": null
+    "levels": [
+      "off",
+      "on"
+    ],
+    "default": "on"
   },
   "pricing_usd_per_mtok": {
     "input": null,
@@ -45,15 +48,14 @@
     {
       "id": "model-card",
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "read": "2026-10-28",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     }
   ],
-  "checked": "2026-10-28",
+  "checked": "2026-12-20",
   "unknown": [
     "pricing_usd_per_mtok: no first-party token rate verified.",
-    "reasoning.default: the card documents chat-template toggles and a runtime budget, but no universal serving default was established.",
     "SWE-Bench Pro (Scale, public V2): no result verified for this checkpoint.",
     "Terminal-Bench 4.0: no result verified for this checkpoint.",
     "Artificial Analysis Intelligence Index: no result verified for this checkpoint.",

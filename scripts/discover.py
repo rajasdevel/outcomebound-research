@@ -2,6 +2,7 @@
 import argparse
 import calendar
 import datetime as dt
+import http.client
 import json
 from pathlib import Path
 import re
@@ -83,7 +84,7 @@ def notes(body, maker, start, end):
     return hits
 
 
-def main():
+def main(root=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--days", type=int, default=14)
     days = parser.parse_args().days
@@ -91,7 +92,7 @@ def main():
         parser.error("days must be in 1..366")
     end = dt.datetime.now(dt.timezone.utc).date()
     start = end - dt.timedelta(days=days - 1)
-    root = Path(__file__).resolve().parents[1] / "models"
+    root = root or Path(__file__).resolve().parents[1] / "models"
     known = {(p.parent.name, json.loads(p.read_text(encoding="utf-8"))["id"].lower())
              for p in root.glob("*/*.json")}
     failed = False
@@ -109,7 +110,7 @@ def main():
             else:
                 parse = uploads
             hits = parse(body.decode(), field, start, end)
-        except (OSError, ValueError, KeyError, AttributeError, TypeError, OverflowError) as exc:
+        except (http.client.HTTPException, OSError, ValueError, KeyError, AttributeError, TypeError, OverflowError) as exc:
             print(f"UNVERIFIED {name} {url} ({type(exc).__name__})", file=sys.stderr)
             failed = True
             continue

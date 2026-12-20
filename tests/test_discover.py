@@ -40,3 +40,32 @@ class DiscoveryTest(unittest.TestCase):
         day = dt.date(2026, 12, 18)
         with self.assertRaises(ValueError):
             discover.notes("## December, 2026\nFeature · Model: gpt-live-1.2", "openai", day, day)
+
+    def test_partial_failure_keeps_results_and_excludes_existing_cards(self):
+        import contextlib
+        import http.client
+        import io
+        import tempfile
+        from pathlib import Path
+        from unittest import mock
+
+        today = dt.datetime.now(dt.timezone.utc)
+        feed = json.dumps({"data": [{"id": name, "created": int(today.timestamp())}
+                                   for name in ("amazon/ergo-1.0", "amazon/new-checkpoint")]}).encode()
+        output = io.StringIO()
+        errors = io.StringIO()
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        root = Path(directory.name)
+        (root / "amazon").mkdir()
+        (root / "amazon" / "ergo.json").write_text('{"id":"amazon.ergo-1.0"}', encoding="utf-8")
+        with mock.patch.object(discover, "FEEDS", {"bad": ("https://bad", "created"),
+                                                   "good": ("https://good", "created")}), \
+             mock.patch.object(discover.urllib.request, "urlopen",
+                               side_effect=[http.client.IncompleteRead(b""), io.BytesIO(feed)]), \
+             mock.patch("sys.argv", ["discover"]), \
+             contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+            self.assertEqual(discover.main(root), 1)
+        self.assertIn("UNVERIFIED bad", errors.getvalue())
+        self.assertIn("amazon/new-checkpoint", output.getvalue())
+        self.assertNotIn("amazon/ergo-1.0", output.getvalue())
