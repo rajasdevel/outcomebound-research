@@ -142,7 +142,7 @@ Evidence classes in this folder: L is Google's own documentation or announcement
 
 ### Classes in this library
 
-The library keeps two generations of each class: the current one and the one before it. Google numbers Gemini generations 3, 3.1, 3.5, 3.6, 3.7 and 3.8 inside the Gemini 3 family, and 4 for Argon, Carbon, Hydrogen and Neon [as-of 2026-11-24; L: g4-release, g4-lifecycle].
+The library targets two generations of each class: the current one and the one before it. Google numbers Gemini generations 3, 3.1, 3.5, 3.6, 3.7 and 3.8 inside the Gemini 3 family, and 4 for Argon, Carbon, Hydrogen and Neon [as-of 2026-11-24; L: g4-release, g4-lifecycle].
 
 | Class | Current generation | Previous generation | Status on 2026-10-03 |
 | --- | --- | --- | --- |

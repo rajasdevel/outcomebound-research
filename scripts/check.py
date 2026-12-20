@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the research repository. Exit 1 on any failure.
 
-    python3 scripts/check.py [--root DIR] [--today YYYY-MM-DD] [--denylist FILE] [--allow-pending]
+    python3 scripts/check.py [--root DIR] [--today YYYY-MM-DD] [--denylist FILE] [--allow-pending] [--scrub-only]
 
 `--denylist` names the optional local scrub list, a file of names that are not public, one per line,
 kept outside this repository; without it, the file that the OBR_SCRUB_LIST environment variable
@@ -1014,16 +1014,47 @@ def check_invisible(root: Path) -> Problems:
     ]
 
 
-def check_scrub(root: Path, denylist: Path | None) -> Problems | None:
+def outside_texts(root: Path):
+    """A clean outside checkout has no local workspace exclusions. Fail on incomplete reads."""
+    def failed(error: OSError) -> None:
+        raise error
+
+    if not (root / ".git").exists():
+        raise ValueError("expected a separate Git checkout")
+    for folder, dirs, files in os.walk(root, onerror=failed):
+        base = Path(folder)
+        if base == root:
+            if ".git" in dirs:
+                dirs.remove(".git")
+            if ".git" in files:
+                files.remove(".git")
+        if any((base / name).is_symlink() for name in dirs):
+            raise ValueError("linked directory")
+        for name in files:
+            path = base / name
+            if path.is_symlink() or not path.is_file():
+                raise ValueError("linked or non-regular file")
+            if path.relative_to(root).parts[:2] == ("ingest", "queue"):
+                if name == ".gitkeep" and path.stat().st_size == 0:
+                    continue
+                raise ValueError("unexpected queue content")
+            yield path, path.read_text(encoding="utf-8")
+
+
+def check_scrub(root: Path, denylist: Path | None, *, outside: bool = False) -> Problems | None:
     """None when there is no local scrub list to apply; the hits otherwise (file and line, never the
     term)."""
     patterns = collect.load_denylist(denylist)
     if not patterns:
         return None
     problems = []
-    for path, text in published_texts(root):
+    for path, text in outside_texts(root) if outside else published_texts(root):
         text = unicodedata.normalize("NFC", text)
-        starts = sorted({hit.start() for pattern in patterns for hit in pattern.finditer(text)})
+        views = [text]
+        if path.suffix.lower() == ".md":
+            # Keep line offsets and match both literal names and common Markdown separators.
+            views.append(text.translate(str.maketrans({c: " " for c in "*>|-_`"})))
+        starts = sorted({hit.start() for view in views for pattern in patterns for hit in pattern.finditer(view)})
         previous = 0
         line = 1
         for start in starts:
@@ -1171,8 +1202,23 @@ def main(argv: list[str] | None = None) -> int:
         "--allow-pending", action="store_true",
         help="report files that still hold the stub placeholder as UNVERIFIED instead of FAIL, to run the other checks while stubs remain",
     )
+    parser.add_argument("--scrub-only", action="store_true",
+                        help="check all files in a clean outside checkout and require a usable list")
     args = parser.parse_args(argv)
     denylist = args.denylist if args.denylist is not None else collect.default_denylist()
+    if args.scrub_only:
+        try:
+            hits = check_scrub(args.root.resolve(), denylist, outside=True)
+        except (OSError, ValueError):
+            print("FAIL scrub: cannot safely read the full checkout or list")
+            return 1
+        if hits is None:
+            print("UNVERIFIED scrub: no usable list")
+            return 1
+        for hit in hits:
+            print(hit)
+        print("FAIL scrub" if hits else "PASS scrub")
+        return int(bool(hits))
     return run(args.root.resolve(), args.today or dt.date.today(), denylist, allow_pending=args.allow_pending)
 
 
