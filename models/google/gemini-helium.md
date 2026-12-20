@@ -7,7 +7,6 @@ sources:
   - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
   - https://aistudio.google.com/docs/whats-new-gemini-helium.md (read 2026-12-20)
   - https://deepmind.google/models/model-cards/gemini-helium/ (read 2026-12-20)
-  - https://artificialanalysis.ai/leaderboards/models (read 2026-12-20)
 ---
 
 # Gemini Helium
@@ -34,8 +33,8 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Max output | 1,048,576 tokens |
 | Modalities | input text, image, video, audio, document; output text |
 | Reasoning control | effort: minimal, low, medium, high, xhigh (default high) |
-| Price | $1.5 in / $7.5 out per Mtok; cached input $0.075; Standard tier. Output includes thinking. Only implicit caching is priced. The output maximum shares the window with input. |
-| Key benchmarks | Terminal-Bench 4.1: 61.6 (Percent, model evaluation. Individual effort not specified in the result, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [ahe](https://artificialanalysis.ai/models/gemini-helium); Artificial Analysis Intelligence Index v5.1: 55 (xhigh effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [ahe](https://artificialanalysis.ai/models/gemini-helium) |
+| Price | $1.5 in / $7.5 out per Mtok; cached input $0.075; Standard tier. Output includes thinking. Only implicit caching is priced. The shared window includes input. Synchronous output stops at 65,536 tokens. A larger output budget requires background execution. |
+| Key benchmarks | Terminal-Bench 4.1: 61.6 (Percent, xhigh effort, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [ahe](https://artificialanalysis.ai/models/gemini-helium); Artificial Analysis Intelligence Index v5.1: 55 (xhigh effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [ahe](https://artificialanalysis.ai/models/gemini-helium) |
 | Other benchmarks | none recorded |
 | Prompting guides | [aistudio.google.com/docs/whats-new-gemini-helium.md](https://aistudio.google.com/docs/whats-new-gemini-helium.md) |
 | System card | [deepmind.google/models/model-cards/gemini-helium/](https://deepmind.google/models/model-cards/gemini-helium/) |
@@ -56,7 +55,7 @@ High is the default. Minimal gives near-off thinking. Xhigh is the largest of fi
 
 ### Output: format, length, tone
 
-The default per request is 65,536 output tokens. The higher ceiling shares capacity with input.
+Synchronous output stops at 65,536 tokens, even with streaming. For a longer response, Google specifies `background: true` and `max_output_tokens` above 65,536. Recent SDKs also offer client-side continuation. Input, thinking and output share the 1,048,576-token window [he].
 
 ### Tools and agents
 
@@ -92,11 +91,11 @@ DeepMind reports possible fabricated answers, timeouts and higher token use at h
 
 ## Behaviour observed in practice
 
-The independent index row covers one effort setting (M, [ahe]). Latency and cost in a production workload remain unverified.
+Artificial Analysis reports 55 at xhigh, 50 at the default high, 40 at medium, 25 at low and 21 at minimal (M, [ahe]). Latency and cost in a production workload remain unverified.
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [ahe]). The separate Terminal-Bench score is a percentage. No matching Terminal-Bench 4.0 result was verified.
+The independent index uses v5.1 (M, [ahe]). The Terminal-Bench 4.1 result was 61.6% at xhigh. No matching Terminal-Bench 4.0 result was verified.
 
 ## Open questions
 
@@ -108,5 +107,4 @@ How often does adding extracted page text improve answers on scanned and mixed P
 - [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-20)
 - [he] L · <https://aistudio.google.com/docs/whats-new-gemini-helium.md> (read 2026-12-20)
 - [hs] L · <https://deepmind.google/models/model-cards/gemini-helium/> (read 2026-12-20)
-- [aa] M · <https://artificialanalysis.ai/leaderboards/models> (read 2026-12-20)
 - [ahe] M · <https://artificialanalysis.ai/models/gemini-helium> (read 2026-12-20)

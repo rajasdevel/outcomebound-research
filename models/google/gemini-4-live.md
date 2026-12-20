@@ -49,14 +49,14 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | System card | unknown |
 | Model page | [aistudio.google.com/docs/models/gemini-4-live](https://aistudio.google.com/docs/models/gemini-4-live) |
 | Card checked | 2026-12-20 |
-| Not found | pricing_usd_per_mtok: no separate cached input price verified for this route; system_card: no separate assessment for this exact model verified in the sources below; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
+| Not found | pricing_usd_per_mtok.cached_input: Google lists context caching as unsupported [gemini-4-live]; system_card: no separate assessment for this exact model verified in the sources below; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
 <!-- card:end -->
 
 ## How to instruct it
 
 ### Setting up the prompt
 
-The Live API accepts instruction and tool updates in the session with send_context_update.
+Google’s migration section documents `send_context_update` for changes to system instructions or tools without a new connection [gemini-4-live, gs].
 
 ### Reasoning and effort
 
@@ -64,7 +64,7 @@ Omitting thinking_level selects the fast minimal mode. Low, medium and high run 
 
 ### Output: format, length, tone
 
-Speech can include progress updates before the answer. A spoken segment need not be the final response.
+The model page describes spoken updates during background reasoning [gemini-4-live].
 
 ### Tools and agents
 
@@ -96,7 +96,7 @@ With deeper thinking, clients track server_content.interaction_status for the st
 
 ### Migrating from the previous generation
 
-The 3.8 extended thinking model had a separate ID. On 4 Live, thinking_level selects the mode.
+Google recommends [Live 1](gemini-live-1.md) for production. Existing BidiGenerateContent clients can still use 4 Live with no announced shutdown date [gemini-4-live]. The 3.8 extended thinking model had a separate ID. On 4 Live, thinking_level selects the mode.
 
 ## What the system card reports
 

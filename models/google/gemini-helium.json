@@ -43,7 +43,7 @@
     "input": 1.5,
     "output": 7.5,
     "cached_input": 0.075,
-    "notes": "Standard tier. Output includes thinking. Only implicit caching is priced. The output maximum shares the window with input."
+    "notes": "Standard tier. Output includes thinking. Only implicit caching is priced. The shared window includes input. Synchronous output stops at 65,536 tokens. A larger output budget requires background execution."
   },
   "benchmarks": [
     {
@@ -58,7 +58,7 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 61.6,
-      "setting": "Percent, model evaluation. Individual effort not specified in the result",
+      "setting": "Percent, xhigh effort",
       "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
       "measured_by": "independent",
       "source": "ahe",
@@ -97,13 +97,6 @@
       "url": "https://deepmind.google/models/model-cards/gemini-helium/",
       "read": "2026-12-20",
       "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "aa",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "read": "2026-12-20",
-      "kind": "M",
       "quote": null
     },
     {

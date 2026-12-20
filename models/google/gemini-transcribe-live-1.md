@@ -2,7 +2,6 @@
 last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
-  - https://artificialanalysis.ai/speech-to-text/streaming (read 2026-12-20)
   - https://aistudio.google.com/docs/models/gemini-transcribe-live-1 (read 2026-12-20)
   - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
   - https://aistudio.google.com/docs/transcribe.md (read 2026-12-20)
@@ -118,4 +117,3 @@ No independent test of this session configuration was verified. How often are un
 - [gt] L · <https://aistudio.google.com/docs/transcribe.md> (read 2026-12-20)
 - [ts] L · <https://deepmind.google/models/model-cards/gemini-transcribe-1/> (read 2026-12-20)
 - [gl] L · <https://aistudio.google.com/docs/live-api.md> (read 2026-12-20)
-- [asrl] M · <https://artificialanalysis.ai/speech-to-text/streaming> (read 2026-12-20)

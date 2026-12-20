@@ -2,6 +2,8 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-4-live (read 2026-12-20)
   - https://ai.google.dev/gemini-api/docs/changelog
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.8-live-extended-thinking
   - https://cloud.google.com/blog/products/ai-machine-learning/gemini-3-8-live-with-live-avatar-is-now-generally-available
@@ -27,7 +29,13 @@ sources:
 
 # Gemini 3.8 Live Extended Thinking
 
-Gemini 3.8 Live Extended Thinking is a second speech-to-speech model of Google for the Live API, generation 3.8. It reasons in the background and calls tools asynchronously while it keeps speaking. Google recommends it when a voice agent needs more reasoning than [Gemini 3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md) gives. It has been generally available on the Gemini API since 2026-09-15 [L: gemini-changelog, gemini-spec-3-8-live-et]. Google's Cloud blog of 2026-09-25 says it remains in private preview on Gemini Enterprise [L: google-cloud-live-avatar-blog].
+**Migration [as-of 2026-12-20].** Google combined both 3.8 Live modes in [4 Live](gemini-4-live.md).
+Its [deprecation table](https://aistudio.google.com/docs/deprecations.md) names [Live 1](gemini-live-1.md)
+as the replacement for both 3.8 IDs and gives no shutdown date. The separate Extended Thinking
+card preserves the earlier interface. L, [migration guide](https://aistudio.google.com/docs/models/gemini-4-live)
+and deprecation table, read 2026-12-20.
+
+Gemini 3.8 Live Extended Thinking is a second speech-to-speech model of Google for the Live API, generation 3.8. It reasons in the background and calls tools asynchronously while it keeps speaking. At the original review, Google recommended it when a voice agent needs more reasoning than [Gemini 3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md) gives. It has been generally available on the Gemini API since 2026-09-15 [L: gemini-changelog, gemini-spec-3-8-live-et]. Google's Cloud blog of 2026-09-25 says it remains in private preview on Gemini Enterprise [L: google-cloud-live-avatar-blog].
 
 Evidence tags: L is Google's own text, M is an independent measurement, A is one practitioner's report. Advice that holds for every Gemini Live model is in the [Live API guide in the Google README](README.md#live-api-guide), and the instructions of [Gemini 3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md) apply here too. This file says what differs. Google's deprecations page lists no shutdown date for this model [L: gemini-deprecations].
 
