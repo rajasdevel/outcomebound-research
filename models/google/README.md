@@ -480,7 +480,7 @@ The Live API is the interface of the Gemini API for voice and video conversation
 [as-of 2026-12-20] The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
 gives no shutdown date for `gemini-3.1-flash-live-preview` and lists 2027-03-31
 for `gemini-2.5-flash-native-audio-preview-12-2025`. Google names `gemini-live-1`
-as the replacement for both (L, read 2026-12-20). The separate [Live Translate](gemini-3.5-live-translate-preview.md) and [Transcribe Live](gemini-3.5-transcribe-live.md) models now have files. Their dedicated guides govern their controls and limits: the conversation guidance below does not establish that those features also work on translation or transcription [L: google-deprecations-october, google-35-translate-guide, google-35-transcribe-live-guide].
+as the replacement for both (L, read 2026-12-20). The separate [Live Translate](gemini-3.5-live-translate-preview.md) and [Transcribe Live](gemini-3.5-transcribe-live.md) models now have files. Their dedicated guides govern their controls and limits: the conversation guidance below does not establish that those features also work on translation or transcription [L: google-35-translate-guide, google-35-transcribe-live-guide].
 
 The capabilities guide and the best-practices page of the Live API carry a banner that says the Live API is in preview. This is in conflict with the status "generally available" of the 3.8 models [L: gemini-live-capabilities, gemini-live-best-practices].
 

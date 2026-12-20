@@ -147,7 +147,7 @@ Not a tool-calling model. For a voice agent, Google advises one TTS call per tur
 
 ### Coding
 
-The 3.8 guide uses the Interactions API (`POST /v1beta/interactions`) with `google-genai` 2.25.0 or later (Python) or `@google/genai` 2.24.0 or later. generateContent also works: it takes `speech_metadata` on each part and `AUDIO_WAV`, `AUDIO_L16`, `AUDIO_MULAW` or `AUDIO_ALAW` as formats [g-tts-guide] [g-model-flash-page]. Batch, Flex and Priority inference are supported. Context caching is unavailable [as-of 2026-12-20] [tts-dec20].
+The 3.8 guide uses the Interactions API (`POST /v1beta/interactions`) with `google-genai` 2.25.0 or later (Python) or `@google/genai` 2.24.0 or later. generateContent also works: it takes `speech_metadata` on each part and `AUDIO_WAV`, `AUDIO_L16`, `AUDIO_MULAW` or `AUDIO_ALAW` as formats [g-tts-guide] [g-model-flash-page]. [as-of 2026-12-20] Google supports Batch, Flex and Priority inference [tts-dec20]. Context caching is unavailable [tts-dec20].
 
 ### Long context and retrieval
 

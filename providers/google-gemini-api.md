@@ -122,10 +122,13 @@ scheduling is unavailable in these modes. The session guide documents updating s
 instructions and replacing active tools with `send_context_update` during an open session.
 L [refresh-dec3-8] and [session guide](https://aistudio.google.com/docs/live-api/session-management#context-updates).
 
-Google's [deprecation table](https://aistudio.google.com/docs/deprecations), read 2026-12-03,
-lists `gemini-4-live` as the replacement for both Gemini 3.8 Live IDs and
-`gemini-3.1-flash-live-preview`. It lists `gemini-4-live-translate` as the replacement for
-`gemini-3.5-live-translate-preview`. It gives no shutdown dates for those four older IDs (L).
+**Live replacements [as-of 2026-12-20].** The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
+names `gemini-live-1` for `gemini-3.8-live`, `gemini-3.8-live-extended-thinking`
+and `gemini-3.1-flash-live-preview`. For `gemini-3.5-live-translate-preview`,
+it names `gemini-4-live-translate`. Google gives no shutdown date for these four
+older IDs. It also names `gemini-live-1` for
+`gemini-2.5-flash-native-audio-preview-12-2025`, with an earliest shutdown
+of 2027-03-31 (L, read 2026-12-20).
 Google Cloud availability and runtime behavior are UNVERIFIED.
 
 ### Dedicated speech inventory [as-of 2026-10-09]
@@ -137,11 +140,6 @@ Google Cloud availability and runtime behavior are UNVERIFIED.
 | [Gemini 3.5 Transcribe Live](../models/google/gemini-3.5-transcribe-live.md) | `gemini-3.5-transcribe-live` | stable; streaming speech-to-text |
 
 The catalogue lists all three ids. These dedicated models now have full research files. No new general language model was found between the previous catalogue check and this check. Image and video coverage remains deferred: Nano Banana 2.1, Pro and 2 Lite, and Omni Flash have an explicit disposition in the [maker README](../models/google/README.md#recent-coverage-decisions-as-of-2026-10-09). The restricted 3.8 Flash Cyber variant is listed on Google's Cloud route, not this catalogue [L: models-october].
-
-[as-of 2026-12-20] The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
-gives no shutdown date for `gemini-3.1-flash-live-preview` and lists 2027-03-31
-for `gemini-2.5-flash-native-audio-preview-12-2025`. Google names `gemini-live-1`
-as the replacement for both (L, read 2026-12-20).
 
 ### Gemini 4 Argon lifecycle and billing [as-of 2026-12-20]
 

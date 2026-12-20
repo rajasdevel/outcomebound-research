@@ -120,9 +120,9 @@ None; text only [hf-coder-next].
 
 ### Sampling and API parameters
 
-Card values: temperature 1.0, top_p 0.95, top_k 40 [hf-coder-next]. Hosted price shown for input up to 32K tokens: US$0.30
+Card values: temperature 1.0, top_p 0.95, top_k 40 [hf-coder-next]. Historical QwenCloud price for input up to 32K tokens [as-of 2026-10-03]: US$0.30
 input and US$1.50 output per million tokens; Amazon Bedrock also lists the model, at prices it sets itself
-[qwencloud-page-coder] [aws-bedrock-qwen]. Rate limits on the hosted page: 1M tokens and 600 requests per minute.
+[qwencloud-page-coder] [aws-bedrock-qwen]. The October QwenCloud page listed 1M tokens and 600 requests per minute.
 
 ### Migrating from the previous generation
 

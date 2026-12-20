@@ -2,6 +2,7 @@
 last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://platform.moss.cn/en/docs/scenarios/voice-design (read 2026-12-20)
   - https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator
   - https://huggingface.co/api/models/OpenMOSS-Team/MOSS-VoiceGenerator
   - https://huggingface.co/OpenMOSS-Team/MOSS-TTSD-v1.0
@@ -97,7 +98,7 @@ Turn-taking does not apply.
 
 **What fails.** The card lists none. It gives recommended decoding values and says how temperature changes the prosody [hf-mossvg].
 
-**Voice design and cloning.** Voice design only. The maker positions the model as a design layer for the other MOSS-TTS models, which clone [hf-mossvg].
+**Voice design and cloning.** Voice design only. The maker says it can design voices for other text-to-speech systems [hf-mossvg].
 
 **Multi-speaker dialogue.** Not in this model. MOSS-TTSD-v1.0 is the dialogue model of the family [hf-moss-ttsd].
 
@@ -124,6 +125,9 @@ No independent or practitioner report was read.
 The maker used 160 internal samples to compare overall preference, instruction following and naturalness. It reports win rates in a chart. No independent score was verified [hf-mossvg].
 
 ## Open questions
+
+- The [hosted API](https://platform.moss.cn/en/docs/scenarios/voice-design) names `moss-voice-design-2.0`
+  (L, read 2026-12-20). Its relationship to the open checkpoint is UNVERIFIED.
 
 - An independent measure of instruction following.
 - Output sample rate and GPU memory.

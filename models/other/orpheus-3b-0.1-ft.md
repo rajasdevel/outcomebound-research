@@ -10,7 +10,7 @@ sources:
 
 # Orpheus 3B 0.1 finetuned
 
-Orpheus 3B 0.1 finetuned is an open-weight speech synthesis model of Canopy Labs, class Orpheus, generation 0.1, built on a Llama 3B backbone. It speaks English in eight named voices and takes eight inline emotive tags. It is a voice actor model in a narrow sense: the tags add sounds and some intonation, and there is no free-form instruction. The gated weights repository dates from March 2025. Its May 6 modification date does not establish a new release [hf-orpheus-api]. The latest repository commit in the list read was a packaging fix on 2025-12-05 [gh-orpheus-commits].
+Orpheus 3B 0.1 finetuned is an open-weight speech synthesis model of Canopy Labs, class Orpheus, generation 0.1, built on a Llama 3B backbone. It speaks English in eight named voices and takes eight inline emotive tags. It is a voice actor model in a narrow sense: the tags add sounds and some intonation, and there is no free-form instruction. The gated weights repository dates from March 2025. Its 2025-05-06 modification date does not establish a new release [hf-orpheus-api]. The latest repository commit in the list read was a packaging fix on 2025-12-05 [gh-orpheus-commits].
 
 ## At a glance
 
@@ -65,7 +65,9 @@ None.
 ### Output: format, length, tone
 
 - **Audio.** The streaming example writes 24 kHz 16-bit mono wav chunks [gh-orpheus].
-- **Length.** Not stated.
+- **Length.** The example sets `max_model_len=2048` for a different repository,
+  `canopylabs/orpheus-tts-0.1-finetune-prod`. The base model training sequence length
+  was 8,192. Neither establishes the serving limit for this fine-tune [gh-orpheus].
 - **Tone.** Voice choice and tags.
 
 ### Tools and agents
@@ -116,13 +118,14 @@ No separate system card was found in the sources read. The README points to a wa
 
 ## Behaviour observed in practice
 
+The maker lists two open issues. The streaming package sometimes skips frames,
+and the voice cloning Colab notebook needs a fix [gh-orpheus].
+
 No independent or practitioner report was read.
 
 ## Benchmarks
 
 None read. The maker's claims have no figures on the pages read.
-
-The example uses `max_model_len=2048`. The base training sequence length was 8,192. Neither establishes the serving limit for the fine-tune [gh-orpheus].
 
 ## Open questions
 
