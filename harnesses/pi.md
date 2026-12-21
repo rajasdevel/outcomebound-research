@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Pi's documentation lives on its main branch and changes without versioned releases of the pages)
 sources:
+  - https://api.github.com/repos/earendil-works/pi/releases/tags/v1.10.0 (read 2026-12-21)
+  - https://raw.githubusercontent.com/earendil-works/pi/v1.10.0/packages/coding-agent/docs/extensions.md (read 2026-12-21)
   - https://raw.githubusercontent.com/earendil-works/pi/v1.8.0/packages/coding-agent/docs/mcp.md (read 2026-12-04)
   - https://github.com/earendil-works/pi/releases/tag/v1.7.0 (read 2026-11-28)
   - https://raw.githubusercontent.com/earendil-works/pi/v1.7.0/packages/coding-agent/docs/terminal-setup.md (read 2026-11-28)
@@ -305,6 +307,17 @@ MCP 2026-07-28 if the server rejects it. A server that accepts `initialize` stay
 on the earlier protocol unless its configuration sets `"protocol": "2026-07-28"`.
 On the stateless route, Pi follows tool-list changes through `subscriptions/listen`
 and reopens that stream when it ends. Runtime behavior is UNVERIFIED. L [refresh-dec4-3].
+
+## 16. Late tool registration in Pi 1.10.0 [as-of 2026-12-21]
+
+For `codemode`, `reachesTools` returns an empty list. An extension that registers
+tools in a `tool_call` handler can no longer use that list to find the tools a
+script names. Pi recommends `pi.registerPendingNamespace(namespace, ready)`
+for tools that will register later. L [refresh-dec21-1].
+
+A script can call a tool while its namespace is pending. Pi waits up to one
+minute for the namespace to leave that state. Runtime timing is UNVERIFIED.
+L [refresh-dec21-2].
 
 ## Sources
 
