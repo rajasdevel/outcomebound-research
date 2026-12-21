@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (catalogue, prices, limits and feature support change often)
 kind: inference host
 sources:
+  - https://docs.fireworks.ai/updates/changelog (read 2026-12-21)
   - https://docs.fireworks.ai/getting-started/introduction
   - https://docs.fireworks.ai/guides/quotas_usage/rate-limits
   - https://fireworks.ai/pricing
@@ -26,6 +27,12 @@ Fireworks AI hosts open-weight models (and models customers fine-tune) behind an
 ## Models offered
 
 Open-weight families from several makers. The model library read on 2026-10-03 shows, among others, Kimi K3, Kimi K2.7 Code, MiniMax M3, GLM-5.3 and GLM 5.3 Flash, DeepSeek V4 Pro, V4 Flash and V4.1 Flash, gpt-oss-120b and Qwen3.8 models (Flash Next, Max, 27B, 2.4T-A95B). Model files in scope: [Kimi K3](../models/moonshot/kimi-k3.md), [Kimi K2.7 Code](../models/moonshot/kimi-k2.7-code.md), [MiniMax M3](../models/minimax/MiniMax-M3.md), [GLM 5.3](../models/zai/glm-5.3.md), [GLM 5.3 Flash](../models/zai/glm-5.3-flash.md), [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md), [DeepSeek Flash](../models/deepseek/deepseek-flash.md), [gpt-oss-120b](../models/openai/gpt-oss-120b.md), [Qwen3.8 Flash Next](../models/alibaba/qwen3.8-flash-next.md), [Qwen3.8 Max](../models/alibaba/qwen3.8-max.md), [Qwen3.8 27B](../models/alibaba/qwen3.8-27b.md) and [Qwen3.8 2.4T A95B](../models/alibaba/qwen3.8-2.4t-a95b.md). Fine-tuned and custom models can be deployed on-demand. Router ids (for example `accounts/fireworks/routers/firerouter/opus`, short form `firerouter/opus`) exist alongside plain model ids. [intro, text, lib]
+
+**GLM 5.3 training [as-of 2026-12-21].** On December 14, 2026, Fireworks removed
+GLM 5.3 from shared Serverless Training. Its release notes still list inference
+and dedicated LoRA shapes through the Training API for GLM 5.3. Models promoted
+before the change continue to work. Fireworks suggests GLM 5.3 Flash or
+DeepSeek V4.1 Flash 1017 for shared training. L [refresh-dec21-4].
 
 ## API surface
 

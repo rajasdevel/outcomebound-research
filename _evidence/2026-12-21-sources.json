@@ -1,0 +1,97 @@
+{
+  "scope": {
+    "read_date": "2026-12-21",
+    "repository_commit": "e0fe72c4805116c6b0779e89e8331d576f0ea08c",
+    "read_scope": "The stale report gave priority to harness and provider changes. Only the four ledger claims received detailed checks.",
+    "coverage_limit": "Release screening used excerpts. Full release coverage, whole documents, model cards, runtime behavior and account access remain UNVERIFIED."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://developers.openai.com/api/docs/deprecations.md",
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://platform.claude.com/docs/en/managed-agents/limited-sandbox-api-calls.md",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://aistudio.google.com/docs/deprecations.md",
+        "https://aistudio.google.com/docs/caching.md",
+        "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://docs.grok.com/developers/release-notes",
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.kimi.ai/docs/models",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://www.alibabacloud.com/help/en/model-studio/model-release-notes",
+        "https://elevenlabs.io/docs/changelog",
+        "https://platform.claude.com/docs/en/api/errors.md"
+      ],
+      "read_scope": "Model and API release headings and catalog excerpts."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://openrouter.ai/docs/changelog",
+        "https://docs.together.ai/docs/changelog",
+        "https://docs.together.ai/docs/deprecations",
+        "https://docs.fireworks.ai/updates/changelog",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=8",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=8",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=8",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=8",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=8"
+      ],
+      "read_scope": "Cloud, gateway and runtime release excerpts."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/openai/codex/releases?per_page=8",
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=8",
+        "https://code.claude.com/docs/en/mcp.md",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=8",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=8",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=8",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=8",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=8",
+        "https://api.github.com/repos/cline/cline/releases?per_page=8",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=8",
+        "https://api.github.com/repos/OpenHands/OpenHands/releases?per_page=8",
+        "https://cursor.com/changelog",
+        "https://ampcode.com/chronicle",
+        "https://kiro.dev/changelog/cli/",
+        "https://antigravity.google/docs/changelog",
+        "https://jules.google/docs/changelog/",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.factory.com/changelog/release-notes",
+        "https://vercel.com/changelog",
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=8"
+      ],
+      "read_scope": "Harness and workflow release excerpts, including previews."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/abs/2612.29384"
+      ],
+      "read_scope": "Recent paper titles and the abstract on compaction cycles."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/earendil-works/pi/releases/tags/v1.10.0",
+        "https://raw.githubusercontent.com/earendil-works/pi/v1.10.0/packages/coding-agent/docs/extensions.md",
+        "https://kiro.dev/changelog/cli/3-13/",
+        "https://docs.fireworks.ai/updates/changelog"
+      ],
+      "read_scope": "Checked Pi tool registration, Kiro CLI approval settings and Fireworks training availability against these sources."
+    }
+  ],
+  "unread": []
+}

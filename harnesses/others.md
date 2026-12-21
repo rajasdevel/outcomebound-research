@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://kiro.dev/changelog/cli/3-13/ (read 2026-12-21)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.129 (read 2026-12-20)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.121 (read 2026-12-07)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5 (read 2026-12-07)
@@ -541,6 +542,12 @@ IDE 1.4.62 (2026-10-28) fixes hook toggles that failed without an error, and add
 diagrams that stay readable on dark themes. These are changelog notes (L), read 2026-10-31; on an
 earlier version, a hook that was toggled may not be in the state shown (inference)
 [as-of 2026-10-31].
+
+**CLI 3.13.0 approval settings [as-of 2026-12-21].** By default, Approve for me
+now asks the user about a flagged action after one blocked step. The previous
+threshold was three consecutive blocked steps. Users can change the threshold
+or request a prompt for each flagged action. Changes take effect at the next
+CLI start. L [refresh-dec21-3].
 
 **CLI 3.6 V3 sessions [as-of 2026-11-29].** The `SubagentStop` hook runs after a subagent
 dispatched with `invoke_sub_agent` finishes a turn and before the parent gets the result.
