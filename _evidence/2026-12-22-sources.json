@@ -3,7 +3,7 @@
     "read_date": "2026-12-22",
     "repository_commit": "f94513e",
     "read_scope": "Releases since the December 21 sweep, with priority to harness and runtime changes that alter how an operator runs them. Only the twelve ledger claims received detailed checks.",
-    "coverage_limit": "Release screening used excerpts. Full release coverage, whole documents, model cards, runtime behavior and account access remain UNVERIFIED. Model releases found by the sweep are listed as leads and were not written up here. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids. Its December entries were read by hand."
+    "coverage_limit": "Release screening used excerpts. Full release coverage, whole documents, model cards, runtime behavior and account access remain UNVERIFIED. Model releases found by the sweep are outside this write-up. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids. Its December entries were read by hand."
   },
   "coverage_sources": [
     {

@@ -329,7 +329,9 @@ From the [release notes](https://github.com/earendil-works/pi/releases/tag/v1.11
 - **Decision and image models in `models.json`.** An entry can set `"type": "classifier"` or
   `"type": "image"` on any provider. A new entry needs its own `api`, because the provider-level `api`
   applies to chat models. It also needs a base URL, from the entry or from the provider. An entry that
-  replaces the provider's model of the same type and ID keeps that model's `api` and base URL. Earlier Pi
+  replaces the provider's model of the same type and ID can omit them: Pi then uses the `api` of the
+  replaced model. For the base URL, Pi uses the first one set in this order: the entry, the provider,
+  the replaced model ([1.11.0 loader](https://github.com/earendil-works/pi/blob/v1.11.0/packages/coding-agent/src/core/provider-composer.ts), read 2026-12-22). Earlier Pi
   versions ignore `type` and read the entry as a chat model. They read the entries of one provider in
   order, and a later entry replaces an earlier one with the same ID ([1.10.0 loader](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/provider-composer.ts), read
   2026-12-22). If two Pi versions share a `models.json`, the older one can thus lose a chat model when a
