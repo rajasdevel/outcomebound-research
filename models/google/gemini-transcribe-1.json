@@ -10,7 +10,9 @@
   "retires": null,
   "weights": "closed",
   "access": [
-    "Gemini API"
+    "Gemini API (Interactions and generateContent)",
+    "Google Cloud Gemini platform",
+    "Google AI Studio"
   ],
   "context_window": 1048576,
   "max_output": 262144,
@@ -24,16 +26,16 @@
   },
   "voice": {
     "duplex": "none",
-    "input_audio": "Audio files including WAV",
+    "input_audio": "Files: WAV, MP3, AIFF, AAC, OGG, FLAC, MPEG, M4A, Opus, WebM, and little-endian 16-bit PCM (audio/l16; the Interactions guide requires a stated rate)",
     "output_audio": "No audio output",
     "voices": "No synthesized voice",
     "languages": [
-      "Up to 93 languages"
+      "Up to 93 languages (Gemini API); the Google Cloud guide says 85+"
     ],
-    "turn_detection": "File request",
+    "turn_detection": "None: one request per file",
     "interruption": "No generated speech to interrupt",
-    "latency": null,
-    "session_limit": "8 hours, or 15 minutes with diarization"
+    "latency": "Throughput only: median 152.2 seconds of audio per second of processing over 7 days on 10-minute files [aa]",
+    "session_limit": "8 hours of audio per request; 15 minutes with speaker diarization"
   },
   "reasoning": {
     "control": "none",
@@ -44,71 +46,215 @@
     "input": 1.25,
     "output": 7.5,
     "cached_input": null,
-    "notes": "Audio input and text output per million tokens. Per-minute estimates depend on transcript length."
+    "notes": "Audio input, text output. Google estimates $0.0032 per minute at 25 audio tokens a second and 175 output tokens a minute. A free tier exists and its data is used to improve Google's products."
   },
   "benchmarks": [
     {
       "name": "AA-WER v2.2 (percent, lower is better)",
       "score": 2.14,
-      "setting": "Non-streaming, AA-AgentTalk 50%, VoxPopuli-Cleaned-AA and Earnings22-Cleaned-AA 25% each",
+      "setting": "Non-streaming; AA-AgentTalk 50%, VoxPopuli-Cleaned-AA 25%, Earnings22-Cleaned-AA 25%; read from page data",
       "harness": "Artificial Analysis file transcription",
       "measured_by": "independent",
-      "source": "asr",
-      "read": "2026-12-20"
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Speed Factor (audio seconds per second, higher is better)",
+      "score": 152.2,
+      "setting": "Median of the last 7 days, 10-minute audio, network time included; read from page data",
+      "harness": "Artificial Analysis file transcription",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "WER on AMI headset mix (percent, lower is better)",
+      "score": 15.39,
+      "setting": "AMI meeting ES2004a, 17.5 minutes, four speakers, Vertex AI, verbatim with word timestamps, language en-GB, 2026-12-11; one recording",
+      "harness": "One practitioner's script, jiwer with Whisper's English normalizer",
+      "measured_by": "independent",
+      "source": "cfg",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "WER on AMI far-field microphone (percent, lower is better)",
+      "score": 22.46,
+      "setting": "AMI meeting ES2004a, 17.5 minutes, four speakers, Vertex AI, verbatim with word timestamps, language en-GB, 2026-12-11; one recording",
+      "harness": "One practitioner's script, jiwer with Whisper's English normalizer",
+      "measured_by": "independent",
+      "source": "cfg",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Voice Arena WER, seven English accents (percent, lower is better)",
+      "score": 6.0,
+      "setting": "December 2026, as published by Google; mode not stated",
+      "harness": "Voice Arena, reported by Google",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Voice Arena entity accuracy, seven English accents (percent, higher is better)",
+      "score": 72.7,
+      "setting": "December 2026, as published by Google; mode not stated",
+      "harness": "Voice Arena, reported by Google",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "FLEURS en-US WER (percent, lower is better)",
+      "score": 2.71,
+      "setting": "Batch, December 2026",
+      "harness": "Google's local evaluation",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
-    "https://aistudio.google.com/docs/models/gemini-transcribe-1",
-    "https://aistudio.google.com/docs/transcribe.md"
+    "https://aistudio.google.com/docs/transcribe.md",
+    "https://aistudio.google.com/docs/transcribe.md?generate-content=true"
   ],
-  "system_card": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
-  "model_page": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
+  "system_card": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
   "sources": [
     {
-      "id": "gemini-transcribe-1",
-      "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1",
-      "read": "2026-12-20",
+      "id": "model",
+      "url": "https://aistudio.google.com/docs/models/gemini-transcribe-1.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "gc",
-      "url": "https://aistudio.google.com/docs/changelog.md",
-      "read": "2026-12-20",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "gt",
+      "id": "guide",
       "url": "https://aistudio.google.com/docs/transcribe.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "ts",
-      "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
-      "read": "2026-12-20",
+      "id": "guide-gc",
+      "url": "https://aistudio.google.com/docs/transcribe.md?generate-content=true",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "asr",
+      "id": "changelog",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://aistudio.google.com/docs/deprecations.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "limits",
+      "url": "https://aistudio.google.com/docs/rate-limits.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://aistudio.google.com/docs/pricing.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "caps",
+      "url": "https://aistudio.google.com/docs/live-api/capabilities.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "eval",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-transcribe-1/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
       "url": "https://artificialanalysis.ai/speech-to-text/non-streaming",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/speech-to-text",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cfg",
+      "url": "https://computingforgeeks.com/gemini-transcribe-1-api-test/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "practitioner-test",
+      "url": "https://flaviocopes.com/gemini-transcribe/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "pricing_usd_per_mtok: no separate cached input price verified for this route",
-    "voice.latency: not established in the cited session or model documentation",
-    "reasoning: no separate effort levels or default documented for this task",
-    "SWE-Bench Pro: no comparable result verified for this voice task",
-    "Terminal-Bench: no comparable result verified for this voice task",
-    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
-    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
-    "METR: no comparable result verified for this voice task"
+    "pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported",
+    "reasoning: the model page lists thinking as not supported, so there are no levels or default",
+    "SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read",
+    "Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark",
+    "Artificial Analysis Intelligence Index: no entry for this speech model in the pages read",
+    "Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read",
+    "METR 50% time horizon: no measurement for this speech model in the sources read"
   ]
 }

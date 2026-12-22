@@ -12,7 +12,10 @@
   "access": [
     "OpenAI Responses",
     "Chat Completions",
-    "Batch"
+    "Batch",
+    "Agents API",
+    "ChatGPT",
+    "Codex"
   ],
   "context_window": 1050000,
   "max_output": 128000,
@@ -36,97 +39,521 @@
       "xhigh",
       "max"
     ],
-    "default": null
+    "default": "medium"
   },
   "pricing_usd_per_mtok": {
     "input": 8,
     "output": 40,
     "cached_input": 0.4,
-    "notes": "Standard short text requests. Above 272,000 input tokens the entire request costs $16 input, $0.80 cached and $60 output per million. Short cache writes cost $10 for 30 minutes or $20 for 12 hours."
+    "notes": "Standard, short context. Above 272,000 input tokens the whole request costs $16 input, $0.80 cached and $60 output per million. Cache writes cost $10 (30 minutes) or $20 (12 hours), double in long context. Batch half, Fast double."
   },
   "benchmarks": [
     {
-      "name": "Artificial Analysis Intelligence Index v5.1",
-      "score": 61,
-      "setting": "max effort, rounded leaderboard score",
-      "harness": "Artificial Analysis model leaderboard",
+      "name": "Terminal-Bench 4.1 (Artificial Analysis evaluation)",
+      "score": 66.2,
+      "setting": "max, pass@1 over 3 repeats; value from the data embedded in the page",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
-      "source": "ao",
-      "read": "2026-12-20"
+      "source": "aam",
+      "read": "2026-12-22"
     },
     {
-      "name": "Terminal-Bench 4.1",
-      "score": 63.6,
-      "setting": "Percent, persistent reasoning",
-      "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
+      "name": "Terminal-Bench 4.1 (Artificial Analysis evaluation)",
+      "score": 66.7,
+      "setting": "xhigh, pass@1 over 3 repeats; value from the data embedded in the page",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
-      "source": "ao",
-      "read": "2026-12-20"
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis evaluation)",
+      "score": 64.1,
+      "setting": "high, pass@1 over 3 repeats; value from the data embedded in the page",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis evaluation)",
+      "score": 60.6,
+      "setting": "medium, pass@1 over 3 repeats; value from the data embedded in the page",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis evaluation)",
+      "score": 48.5,
+      "setting": "low, pass@1 over 3 repeats; value from the data embedded in the page",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis evaluation)",
+      "score": 63.6,
+      "setting": "persistent mode, pass@1 over 3 repeats; value from the data embedded in the page",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 61.5,
+      "setting": "max",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aal",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 58.9,
+      "setting": "xhigh",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aal",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 57.6,
+      "setting": "high",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aal",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 53.7,
+      "setting": "medium",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aal",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 38.6,
+      "setting": "low",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aal",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
+      "score": 55.3,
+      "setting": "max; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "aac",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
+      "score": 53.6,
+      "setting": "xhigh; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "aac",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
+      "score": 53.6,
+      "setting": "high; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "aac",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
+      "score": 50.0,
+      "setting": "medium; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "aac",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
+      "score": 34.4,
+      "setting": "low; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "aac",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 68.18,
+      "setting": "max, 330 trials, 95% half-width 2.1, release-date column 2026-12-11; agent and model organisation both OpenAI; the page does not state who ran the row",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "tb",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Vals AI)",
+      "score": 71.72,
+      "setting": "max, plus or minus 5.30",
+      "harness": "mini-SWE-agent",
+      "measured_by": "independent",
+      "source": "valstb",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench-Science (Vals AI)",
+      "score": 81.43,
+      "setting": "max, plus or minus 4.68",
+      "harness": "not stated on the Vals model page",
+      "measured_by": "independent",
+      "source": "vals",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vals Index v2.3",
+      "score": 71.74,
+      "setting": "max, plus or minus 1.13",
+      "harness": "not stated on the Vals model page",
+      "measured_by": "independent",
+      "source": "vals",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-bench Multimodal (Vals AI)",
+      "score": 43.13,
+      "setting": "max, plus or minus 2.26",
+      "harness": "not stated on the Vals model page",
+      "measured_by": "independent",
+      "source": "vals",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (announcement table)",
+      "score": 67.3,
+      "setting": "effort not stated",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "ann",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
-    "https://developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra",
-    "https://developers.openai.com/api/docs/guides/persistent-reasoning.md"
+    "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md",
+    "https://developers.openai.com/api/docs/guides/persistent-reasoning.md",
+    "https://developers.openai.com/api/docs/guides/reasoning.md"
   ],
   "system_card": "https://deploymentsafety.openai.com/gpt-6-3-astra",
   "model_page": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
   "sources": [
     {
-      "id": "gpt-6.3-astra",
+      "id": "mp",
       "url": "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "oc",
-      "url": "https://developers.openai.com/api/docs/changelog.md",
-      "read": "2026-12-20",
+      "id": "mp62",
+      "url": "https://developers.openai.com/api/docs/models/gpt-6.2-astra.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "om",
-      "url": "https://developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra",
-      "read": "2026-12-20",
+      "id": "lg",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "or",
+      "id": "g62",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "g6",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "rg",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mig",
+      "url": "https://developers.openai.com/api/docs/guides/migrate-to-responses.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pr",
       "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "aa",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "read": "2026-12-20",
-      "kind": "M",
+      "id": "au",
+      "url": "https://developers.openai.com/api/docs/guides/audio-understanding.md",
+      "read": "2026-12-22",
+      "kind": "L",
       "quote": null
     },
     {
-      "id": "osafety",
+      "id": "vi",
+      "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pc",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "kp",
+      "url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cp",
+      "url": "https://developers.openai.com/api/docs/guides/compaction.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "bg",
+      "url": "https://developers.openai.com/api/docs/guides/background.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "fm",
+      "url": "https://developers.openai.com/api/docs/guides/fast-mode.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ma",
+      "url": "https://developers.openai.com/api/docs/guides/responses-multi-agent.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "at",
+      "url": "https://developers.openai.com/api/docs/guides/async-tool-calling.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "st",
+      "url": "https://developers.openai.com/api/docs/guides/steering.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "fc",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "so",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "iv",
+      "url": "https://developers.openai.com/api/docs/guides/images-vision.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mm",
+      "url": "https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cy",
+      "url": "https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "price",
+      "url": "https://developers.openai.com/api/docs/pricing.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "log",
+      "url": "https://developers.openai.com/api/docs/changelog.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ann",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sc",
       "url": "https://deploymentsafety.openai.com/gpt-6-3-astra",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "ao",
+      "id": "scpdf",
+      "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cxm",
+      "url": "https://learn.chatgpt.com/docs/models.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cxl",
+      "url": "https://learn.chatgpt.com/docs/long-running-work.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aam",
       "url": "https://artificialanalysis.ai/models/gpt-6-3-astra",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aal",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aac",
+      "url": "https://artificialanalysis.ai/agents/coding",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aameth",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tb",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tb40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals",
+      "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "valstb",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "forum",
+      "url": "https://community.openai.com/t/1429732",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "gh",
+      "url": "https://github.com/openai/codex/issues/67402",
+      "read": "2026-12-22",
+      "kind": "A",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "reasoning.default: no fixed default verified",
-    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
-    "Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation",
-    "METR: no matching result verified for this exact ID and evaluation",
-    "Terminal-Bench 4.0: the cited 4.1 result uses another version"
+    "SWE-Bench Pro (Scale, public V2): the leaderboard page read on 2026-12-22 has no GPT-6.3 Astra row.",
+    "Terminal-Bench 4.0: the tbench.ai 4.0 board read on 2026-12-22 has no GPT-6.3 Astra row [tb40], and no other 4.0 result was found.",
+    "METR 50% time horizon: the METR time-horizons page read on 2026-12-22 does not name this model."
   ]
 }

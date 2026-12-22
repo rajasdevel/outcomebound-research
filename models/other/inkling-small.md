@@ -13,8 +13,10 @@ sources:
   - https://artificialanalysis.ai/models/inkling-small
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
-  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/ (read 2026-12-22)
 ---
 
 # Inkling-Small
@@ -38,19 +40,19 @@ file says what differs.
 | Released | 2026-07-30 |
 | Status | ga |
 | Weights | open (Apache-2.0) |
-| Access | Hugging Face weights (thinkingmachines/Inkling-Small); Thinking Machines first-party API (Tinker); Tinker serverless inference (beta); Hugging Face Inference Endpoints; SGLang; vLLM; TokenSpeed; Unsloth; Transformers |
+| Access | Hugging Face weights (thinkingmachines/Inkling-Small); Thinking Machines first-party API (Tinker); Tinker model table, 64K and 256K; not in the Serving (Beta) table [as-of 2026-12-22] [tinker-pricing-dec22]; Hugging Face Inference Endpoints; SGLang; vLLM; TokenSpeed; Unsloth; Transformers |
 | Context window | 1M tokens |
 | Max output | unknown |
 | Modalities | input text, image, audio; output text |
 | Reasoning control | effort |
-| Price | $0.3 in / $1.2 out per Mtok; cached input $0.06; Tinker serverless inference (beta) list price for the 256K NVFP4 sampling endpoint; Artificial Analysis shows the same input and output for Thinking Machines' API. Tinker's fine-tuning table lists sampling at 64K as 1.16 prefill and 2.88 sample, shown at 0.58 and 1.44 during a limited-time 50% discount |
-| Key benchmarks | SWE-Bench Pro (public split): 55.9 (vendor run; harness not stated, not stated, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md); Terminal-Bench 2.1: 64.7 (best harness; vendor run; Thinking Machines says a few web-contaminated solutions were scored 0, internal coding harness, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md); Artificial Analysis Intelligence Index (v4.3.2): 26 (reasoning; 140M output tokens, Artificial Analysis, independent) [aa-inkling-small](https://artificialanalysis.ai/models/inkling-small); Artificial Analysis Intelligence Index (v4.1): 40.0 (as listed in Thinking Machines' own table; Inkling is 41 in the same table, Artificial Analysis, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md) |
+| Price | $0.58 in / $1.44 out per Mtok; cached input $0.116; [as-of 2026-12-22] The price fields are the prefill, cached and sample prices in Tinker's model table, read 2026-12-22 [tinker-pricing-dec22]. Historical, read 2026-10-03: 0.30 input, 1.20 output and 0.06 cached, the Tinker serverless inference (beta) list price for the 256K NVFP4 sampling endpoint; Artificial Analysis shows the same input and output for Thinking Machines' API. Tinker's fine-tuning table then listed sampling at 64K as 1.16 prefill and 2.88 sample, shown at 0.58 and 1.44 during a limited-time 50% discount. The 2026-12-22 table shows 0.58 and 1.44 for this model with no discount label |
+| Key benchmarks | SWE-Bench Pro (public split): 55.9 (vendor run; harness not stated, not stated, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md); Terminal-Bench 2.1: 64.7 (best harness; vendor run; Thinking Machines says a few web-contaminated solutions were scored 0, internal coding harness, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md); Terminal-Bench 4.0 (tbench.ai leaderboard): 0.9 (the board shows the effort label "none"; its meaning for the model's thinking setting is UNVERIFIED; +/-0.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row, mini-swe-agent, independent) [tbench-40-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 0.9 (the board shows the effort label "none"; its meaning for the model's thinking setting is UNVERIFIED; +/-0.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row, mini-swe-agent, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Artificial Analysis Intelligence Index (v4.3.2): 26 (reasoning; 140M output tokens, Artificial Analysis, independent) [aa-inkling-small](https://artificialanalysis.ai/models/inkling-small); Artificial Analysis Intelligence Index (v4.1): 40.0 (as listed in Thinking Machines' own table; Inkling is 41 in the same table, Artificial Analysis, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md) |
 | Other benchmarks | SWE-bench Verified: 80.2 (vendor run, bash-only harness, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md); GPQA Diamond: 89.5 (vendor run, not stated, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md); StrongREJECT: 98.4 (vendor run; safety evaluation on the model card, not stated, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md); FORTRESS (adversarial): 71.6 (vendor run; the card's metric direction is not stated, not stated, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md); FORTRESS (benign): 96.9 (vendor run; safety evaluation on the model card; the card's metric direction is not stated, not stated, maker) [hf-inkling-small](https://huggingface.co/thinkingmachines/Inkling-Small/raw/main/README.md) |
 | Prompting guides | [tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/](https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/); [huggingface.co/thinkingmachines/Inkling-Small](https://huggingface.co/thinkingmachines/Inkling-Small); [huggingface.co/blog/thinkingmachines-inkling](https://huggingface.co/blog/thinkingmachines-inkling) |
 | System card | [thinkingmachines.ai/model-card/inkling-small/](https://thinkingmachines.ai/model-card/inkling-small/) |
 | Model page | [thinkingmachines.ai/inkling/](https://thinkingmachines.ai/inkling/) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model); Terminal-Bench 4.0: no standalone score; Artificial Analysis counts Terminal-Bench 4.0 inside its v4.3.2 index without per-model numbers, and the tbench.ai leaderboard rows did not render for the fetcher; Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08); max_output: not stated on the model card, Tinker's pages or Artificial Analysis; context_window: the model card says up to 1M tokens and Artificial Analysis says 1M; 1000000 is used; Tinker sells 64K and 256K options; parameters: the card says 276B total and 12B active; Artificial Analysis says 266B total; generation: the original release name carries no generation number. The maker calls it part of its first generation in the Inkling 2 Small announcement, read 2026-11-29.; Thinking Machines' announcement blog post: not found; the lab's overview page, model card and Tinker documentation were read instead; released: 2026-07-30 per the maker's model card; the model was announced in preview with Inkling on 2026-07-15 or 16; reasoning.levels and default: Tinker's effort page is written for Inkling (its text and code name only thinkingmachines/Inkling), and the Inkling-Small card names no levels; none is recorded for this model |
+| Not found | SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model); Terminal-Bench 4.0 inside the Artificial Analysis v4.3.2 index: no per-model number was found; Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08); max_output: not stated on the model card, Tinker's pages or Artificial Analysis; context_window: the model card says up to 1M tokens and Artificial Analysis says 1M; 1000000 is used; Tinker sells 64K and 256K options; parameters: the card says 276B total and 12B active; Artificial Analysis says 266B total; generation: the original release name carries no generation number. The maker calls it part of its first generation in the Inkling 2 Small announcement, read 2026-11-29.; Thinking Machines' announcement blog post: not found; the lab's overview page, model card and Tinker documentation were read instead; released: 2026-07-30 per the maker's model card; the model was announced in preview with Inkling on 2026-07-15 or 16; reasoning.levels and default: Tinker's effort page is written for Inkling (its text and code name only thinkingmachines/Inkling), and the Inkling-Small card names no levels; none is recorded for this model |
 <!-- card:end -->
 
 ## How to instruct it
@@ -89,8 +91,8 @@ See Tools and agents. No independent SWE-Bench Pro V2 entry exists for Inkling-S
 
 ### Long context and retrieval
 
-The card says up to 1M tokens, the same as Inkling [tml-model-card-small]. Tinker lists a 64K and a 256K context option for both models
-[tinker-pricing]. No long-context measurement is published for this model.
+The card says up to 1M tokens, the same as Inkling [tml-model-card-small]. Tinker lists a 64K and a 256K context option for Inkling-Small; it sold the same two for
+Inkling until it retired that model on 2026-12-14 [tinker-pricing] [tinker-pricing-dec22] [as-of 2026-12-22]. No long-context measurement is published for this model.
 
 ### Structured output
 
@@ -100,15 +102,15 @@ Nothing published, as for Inkling.
 
 Inputs match Inkling's except for audio length: the card says ideally under 2 minutes, where Inkling's says under 20
 [hf-inkling-small] [tml-model-card-small]. Image results on the card (maker-run): MMMU Pro 74.0, CharXiv RQ 77.4 (81.3 with Python);
-audio: VoiceBench 90.1, MMAU 77.0 [hf-inkling-small]. Tinker lists both models as supporting audio and vision [tinker-pricing].
+audio: VoiceBench 90.1, MMAU 77.0 [hf-inkling-small]. Tinker lists Inkling-Small as supporting audio and vision [tinker-pricing-dec22] [as-of 2026-12-22].
 
 ### Sampling and API parameters
 
 No sampling recommendation from the maker. Hardware: BF16 needs at least 600 GB of accelerator memory (four B300 or eight H200);
-NVFP4 at least 180 GB (one B300 or two H200) [tml-model-card-small]. Prices: Tinker's serverless inference beta lists 0.30 in, 0.06
-cached and 1.20 out per million tokens for a 256K NVFP4 endpoint, the same input and output Artificial Analysis shows; Tinker's
-fine-tuning table lists sampling at 64K as 1.16 prefill and 2.88 sample before a limited-time 50% discount [tinker-pricing]
-[aa-inkling-small].
+NVFP4 at least 180 GB (one B300 or two H200) [tml-model-card-small]. [as-of 2026-12-22] Prices: [Tinker's model table](https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/) (read 2026-12-22) lists Inkling-Small at 64K and 256K, with US$0.58 prefill,
+US$0.116 cached and US$1.44 sample per million tokens. The Serving (Beta) table on that page does not list the model [tinker-pricing-dec22].
+On 2026-10-03 the serverless inference beta listed 0.30 in, 0.06 cached and 1.20 out for a 256K NVFP4 endpoint, the same input and output
+Artificial Analysis showed [tinker-pricing] [aa-inkling-small].
 
 ### Migrating from the previous generation
 
@@ -141,8 +143,9 @@ named evaluation areas.
 
 Independent: Artificial Analysis Intelligence Index v4.3.2, 26 with a reasoning variant, 140M output tokens, rank 26 of 118
 [aa-inkling-small]. Thinking Machines' own table lists index v4.1 scores of 40 for Small and 41 for Inkling; v4.1 and v4.3.2 are
-different tests [hf-inkling-small]. No Scale V2, Terminal-Bench 4.0, Coding Agent Index or METR entry was found
-[scale-swe-pro-v2] [metr-horizons] [tbench-4-leaderboard] [aa-coding-agents]. Maker-run: SWE-bench Verified 80.2, SWE-bench Pro public 55.9, Terminal-Bench 2.1
+different tests [hf-inkling-small]. The tbench.ai boards give 0.9 ± 0.9 on both Terminal-Bench
+4.0 and 4.1 in mini-swe-agent, with the effort label `none` (its meaning for the model's thinking setting is UNVERIFIED) and no runner named [as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22].
+No Scale V2, Coding Agent Index or METR entry was found [scale-swe-pro-v2] [metr-horizons] [aa-coding-agents]. Maker-run: SWE-bench Verified 80.2, SWE-bench Pro public 55.9, Terminal-Bench 2.1
 64.7, GPQA Diamond 89.5, AIME 2026 95.5, HMMT Feb 2026 90.2 [hf-inkling-small].
 
 ## Open questions
@@ -151,7 +154,7 @@ different tests [hf-inkling-small]. No Scale V2, Terminal-Bench 4.0, Coding Agen
 - Why the smaller model scores above the larger on most maker-run reasoning and coding items; the only explanation found is a relayed
   remark about pre-training data and process.
 - Independent coding, long-context and tool-use measurements.
-- Which price applies on third-party hosts; only Tinker's two price tables were read.
+- Which price applies on third-party hosts; only Tinker's price tables were read.
 
 ## Sources
 
@@ -162,6 +165,7 @@ different tests [hf-inkling-small]. No Scale V2, Terminal-Bench 4.0, Coding Agen
 - [tml-inkling-page] https://thinkingmachines.ai/inkling/ (kind L, read 2026-10-03)
 - [tinker-thinking-effort] https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/ (kind L, read 2026-10-03)
 - [tinker-pricing] https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/ (kind L, read 2026-10-03)
+- [tinker-pricing-dec22] https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/ (kind L, read 2026-12-22)
 - [aa-inkling-small] https://artificialanalysis.ai/models/inkling-small (kind M, read 2026-10-03)
 - [hf-blog-inkling] https://huggingface.co/blog/thinkingmachines-inkling (kind A, read 2026-10-03)
 - [the-decoder-inkling] https://the-decoder.com/ex-openai-cto-muratis-thinking-machines-drops-inkling-a-975b-parameter-model-that-leads-us-labs-but-trails-china/ (kind A, read 2026-10-03)
@@ -169,3 +173,5 @@ different tests [hf-inkling-small]. No Scale V2, Terminal-Bench 4.0, Coding Agen
 - [metr-horizons] https://metr.org/time-horizons/ (kind M, read 2026-10-03)
 - [tbench-4-leaderboard] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, read 2026-10-03)
 - [aa-coding-agents] https://artificialanalysis.ai/agents/coding-agents (kind M, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, rendered in a browser, read 2026-12-22)

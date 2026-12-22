@@ -5,17 +5,21 @@
   "family": "GLM-5.4",
   "class": "GLM",
   "generation": "5.4",
-  "released": null,
+  "released": "2026-11-23",
   "status": "ga",
   "retires": null,
-  "weights": null,
+  "weights": "closed",
   "access": [
-    "Z.ai API",
+    "Z.ai API (from 2026-12-02 by third-party reports)",
     "GLM Coding Plan",
-    "Amazon Bedrock for eligible customers"
+    "ZCode",
+    "Z.ai Chat",
+    "Claude Code and other coding tools through the Z.ai endpoints",
+    "Amazon Bedrock (eligible customers, cross-Region inference)",
+    "OpenRouter and third-party inference hosts"
   ],
   "context_window": 1000000,
-  "max_output": 128000,
+  "max_output": 131072,
   "modalities": {
     "input": [
       "video",
@@ -41,31 +45,103 @@
     "input": 1.4,
     "output": 4.4,
     "cached_input": 0.26,
-    "notes": "Z.ai list prices. Cached storage is temporarily free. Bedrock billing is separate."
+    "notes": "Z.ai list price; cached-input storage free for a limited time. Bedrock Standard tier: global profile $1.40 in, $4.40 out, $0.26 cache read, $1.75 cache write (30 min); US profile $1.54 in, $4.84 out, $0.286 cache read, $1.925 cache write. The Coding Plan bills credits, not dollars per token."
   },
   "benchmarks": [
     {
       "name": "Artificial Analysis Intelligence Index v5.1",
       "score": 37,
-      "setting": "max effort, rounded leaderboard score",
-      "harness": "Artificial Analysis model leaderboard",
+      "setting": "max effort; page rounding",
+      "harness": null,
       "measured_by": "independent",
       "source": "az",
-      "read": "2026-12-20"
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 27,
+      "setting": "low effort; high effort had no score",
+      "harness": null,
+      "measured_by": "independent",
+      "source": "az",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 44.2,
+      "setting": "max effort; 330 trials, 95% interval +/-3.4; release date 2026-12-02 on the board; the board does not name who ran the row; no row on the 4.0 board",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tb41",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.1",
       "score": 46.5,
-      "setting": "Percent, max effort",
-      "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
+      "setting": "max effort; inside the Artificial Analysis index run; 66 tasks, pass@1 over three repeats, 500-step cap (methodology page, https://artificialanalysis.ai/methodology/intelligence-benchmarking)",
+      "harness": "mini-swe-agent (Artificial Analysis)",
       "measured_by": "independent",
       "source": "az",
-      "read": "2026-12-20"
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 39.9,
+      "setting": "standard error +/-4.84; 4.0 runs re-graded with 4.1 verifiers; model page lists max effort via Baseten as default",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "vals41",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0",
+      "score": 41.92,
+      "setting": "66 tasks, mean of three runs; model page lists max effort via Baseten as default; 4.0 page archived",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "vals40",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vals Index",
+      "score": 56.09,
+      "setting": "index v2.3 (board https://www.vals.ai/benchmarks/vals_index); +/-1.33; max effort default, temperature 1, top_p 0.95; rank 26 of 39",
+      "harness": "Vals harnesses",
+      "measured_by": "independent",
+      "source": "vals",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 non-hallucination rate",
+      "score": 88.06,
+      "setting": "max effort; accuracy in the same run 26.03%",
+      "harness": null,
+      "measured_by": "independent",
+      "source": "az",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Gray Swan Reward Hacking Benchmark, scenario-weighted hack rate (lower is better)",
+      "score": 32.67,
+      "setting": "high effort; 137 hacked of 555 accepted runs; 95% range 21.73 to 44.56; data as of 2026-12-06; method in source graym",
+      "harness": "agent harness not stated in the method text",
+      "measured_by": "independent",
+      "source": "graycsv",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Z.ai pairwise win rate against GLM-5.3",
+      "score": 51.1,
+      "setting": "win share; 25.7% tie, 23.1% loss; eval set, size, judge and effort not disclosed",
+      "harness": null,
+      "measured_by": "maker",
+      "source": "z",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
-    "https://docs.z.ai/guides/overview/migrate-to-glm-new.md",
-    "https://docs.z.ai/guides/llm/glm-5.4"
+    "https://docs.z.ai/guides/llm/glm-5.4",
+    "https://docs.z.ai/guides/overview/migrate-to-glm-new.md"
   ],
   "system_card": null,
   "model_page": "https://docs.z.ai/guides/llm/glm-5.4",
@@ -73,55 +149,247 @@
     {
       "id": "z",
       "url": "https://docs.z.ai/guides/llm/glm-5.4",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "zm",
       "url": "https://docs.z.ai/guides/overview/migrate-to-glm-new.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zblog",
+      "url": "https://z.ai/blog/glm-5.4",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zapi",
+      "url": "https://docs.z.ai/api-reference/llm/chat-completion",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zthink",
+      "url": "https://docs.z.ai/guides/capabilities/thinking",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zmode",
+      "url": "https://docs.z.ai/guides/capabilities/thinking-mode",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zparam",
+      "url": "https://docs.z.ai/guides/overview/concept-param",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zstream",
+      "url": "https://docs.z.ai/guides/tools/stream-tool",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zfunc",
+      "url": "https://docs.z.ai/guides/capabilities/function-calling",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zjson",
+      "url": "https://docs.z.ai/guides/capabilities/struct-output",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zcache",
+      "url": "https://docs.z.ai/guides/capabilities/cache",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zerr",
+      "url": "https://docs.z.ai/api-reference/api-code",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "zp",
       "url": "https://docs.z.ai/guides/overview/pricing",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zplan",
+      "url": "https://docs.z.ai/devpack/overview",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zswitch",
+      "url": "https://docs.z.ai/devpack/latest-model",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "zrel",
+      "url": "https://docs.z.ai/release-notes/new-released",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "zb",
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "aa",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "read": "2026-12-20",
-      "kind": "M",
+      "id": "hf",
+      "url": "https://huggingface.co/api/models?author=zai-org&sort=lastModified&limit=15",
+      "read": "2026-12-22",
+      "kind": "L",
       "quote": null
     },
     {
       "id": "az",
       "url": "https://artificialanalysis.ai/models/glm-5-4",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tb41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals",
+      "url": "https://www.vals.ai/models/zai_glm-5.4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals40",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "gray",
+      "url": "https://grayswan.ai/hazards/reward-hacking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "graycsv",
+      "url": "https://grayswan.ai/hazards/data/reward-hacking/results.csv",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "graym",
+      "url": "https://grayswan.ai/hazards/assets/benchmarks.mjs",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aaagents",
+      "url": "https://artificialanalysis.ai/agents/coding",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "or",
+      "url": "https://openrouter.ai/api/v1/models",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "orend",
+      "url": "https://openrouter.ai/api/v1/models/z-ai/glm-5.4/endpoints",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "mind",
+      "url": "https://www.mindstudio.ai/blog/glm-5-4-coding-benchmark-review",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "early",
+      "url": "https://goremy.ai/blog/articles/glm-5-4-first-look-testing",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "tb40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "released: the verified Bedrock date does not establish first availability",
-    "weights: no released 5.4 checkpoint and final licence verified",
-    "system_card: no separate assessment for this exact model verified in the sources below",
-    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
-    "Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation",
-    "METR: no matching result verified for this exact ID and evaluation",
-    "max_output: decimal conversion of the published K limit. Exact token count unverified.",
-    "Terminal-Bench 4.0: the cited 4.1 result uses another version"
+    "system_card: Z.ai publishes no system card or safety report for this model in the pages read",
+    "SWE-Bench Pro: Scale's public V2 page listed GLM 5.3 and no GLM 5.4 row",
+    "Artificial Analysis Coding Agent Index: the page read had no GLM-5.4 row",
+    "METR 50% time horizon: the page read had no GLM-5.4 run"
   ]
 }

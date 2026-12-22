@@ -1,19 +1,58 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (released 2026-12-02; API behaviour, limits and open bug reports change within days)
 sources:
-  - https://aistudio.google.com/docs/models/gemini-4-live (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api/session-management.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api/thinking.md (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-4-live.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/models/gemini-live-1.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/capabilities.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/best-practices.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/thinking.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/tools.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/session-management.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/ephemeral-tokens.md (read 2026-12-22)
+  - https://aistudio.google.com/api-reference/live.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/voice-replication.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/pricing.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/rate-limits.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/changelog.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-22)
+  - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-4-audio (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf (read 2026-12-22)
+  - https://deepmind.google/models/evals-methodology/gemini-live-1/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-3-pro/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-4-hydrogen/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-3-7-flash/ (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-speech (read 2026-12-22)
+  - https://dasha.ai/blog/gemini-4-live-test-calls (read 2026-12-22)
+  - https://thunderphone.com/blog/gemini-live-duplex-1-first-impressions (read 2026-12-22)
+  - https://news.sulat.com/2026/12/03/gemini-4-live/ (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/210708 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/185649 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/208817 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/209407 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/209603 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/215864 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/212432 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/211385 (read 2026-12-22)
+  - https://github.com/googleapis/js-genai/issues/2250 (read 2026-12-22)
+  - https://github.com/googleapis/python-genai/issues/3584 (read 2026-12-22)
+  - https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/ (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini 4 Live
 
-Gemini 4 Live handles turn-based voice and video. It combines the fast and background modes previously served by separate 3.8 Live IDs.
+Gemini 4 Live (`gemini-4-live`) is Google's turn-based speech model of the Gemini 4 generation. It takes text, images,
+audio and video and answers with speech. Released on 2026-12-02, it is Google's one-ID replacement for 3.8 Live and 3.8
+Live Extended Thinking, which were still listed with no shutdown date. Since 2026-12-16 Google recommends
+[Gemini Live 1](gemini-live-1.md) for production, and keeps 4 Live for existing `BidiGenerateContent` integrations, with no announced
+shutdown date. [gm, gc, gd]
 
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+The model page lists the ID as its stable version, and the Live overview labels it Stable / GA. The launch post said
+preview for developers, and the API reference still carries a note that the Live API is in preview. [gm, gl, blog, gapi]
 
 ## At a glance
 
@@ -28,96 +67,366 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-02 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini Live API (BidiGenerateContent) |
+| Access | Gemini API: Live API (BidiGenerateContent WebSocket); Google AI Studio; Gemini app (Gemini Live); Search Live; Google Antigravity (voice mode) |
 | Context window | 131,072 tokens |
 | Max output | 65,536 tokens |
 | Modalities | input text, image, audio, video; output text, audio |
 | Voice duplex | half |
-| Voice input audio | BidiGenerateContent PCM16 at 16 kHz |
-| Voice output audio | BidiGenerateContent PCM16 at 24 kHz |
-| Voices | More than 2,000 presets |
-| Voice languages | More than 70 languages |
-| Turn detection | Turn-based voice activity detection |
-| Interruption | Barge-in supported |
-| Voice latency | Google reports over 3x faster first audio than 3.8 Live in fast mode [gemini-4-live] |
-| Session limit | Without compression on BidiGenerateContent, 15 min audio or 2 min with video [gs] |
+| Voice input audio | raw 16-bit PCM, 16 kHz little-endian (other rates resampled if the MIME type states them; 8 kHz telephony supported) |
+| Voice output audio | raw 16-bit PCM, 24 kHz |
+| Voices | more than 2,000 presets; replicated voices for Tier 3 projects; no designed voices |
+| Voice languages | more than 70 languages (the capabilities guide counts 99 entries with regional variants) |
+| Turn detection | server voice activity detection (start and end sensitivity, prefix padding, silence duration) or manual activityStart and activityEnd |
+| Interruption | barge-in; the server cancels generation and reports the interruption; the API also offers a no-interruption activity handling value |
+| Voice latency | 0.41 s average time to first audio on Big Bench Audio at high thinking (Artificial Analysis) [aa]; Google reports over 3x faster first audio than 3.8 Live in the fast default mode [gm] and 0.39 s [blog], which its chart labels an Artificial Analysis figure at high thinking [ev] |
+| Session limit | Without compression: 15 min audio, 2 min with video; about 60 min per connection; resumption handle valid 2 hours after the last session ends |
 | Reasoning control | effort: minimal, low, medium, high (default minimal) |
-| Price | $0.75 in / $4.5 out per Mtok; Text rates. Audio costs $3 input and $12 output per million. Image and video input cost $1. |
+| Price | $0.75 in / $4.5 out per Mtok; Paid-tier text rates. Audio $3.00 in ($0.005/min), $12.00 out ($0.018/min); image or video in $1.00 ($0.002/min). Output includes thinking tokens. Free tier available. |
 | Key benchmarks | none recorded |
-| Other benchmarks | none recorded |
-| Prompting guides | [aistudio.google.com/docs/live-api.md](https://aistudio.google.com/docs/live-api.md); [aistudio.google.com/docs/live-api/thinking.md](https://aistudio.google.com/docs/live-api/thinking.md) |
-| System card | unknown |
-| Model page | [aistudio.google.com/docs/models/gemini-4-live](https://aistudio.google.com/docs/models/gemini-4-live) |
-| Card checked | 2026-12-20 |
-| Not found | pricing_usd_per_mtok.cached_input: Google lists context caching as unsupported [gemini-4-live]; system_card: no separate assessment for this exact model verified in the sources below; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
+| Other benchmarks | AA Speech-to-Speech Index v2.1: 86.6 (high thinking; index version 2.1 as named in Google's Duplex evaluation [evd], Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (Artificial Analysis): 97.9 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (Artificial Analysis, English, 3 trials): 79.3 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full-Duplex-Bench subset (Artificial Analysis, v1 and v1.5 tasks): 95.6 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo (live rating): 1013.72 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (%): 90.7 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Voice Benchmark, 6 English phone scenarios, calls finished with every detail right (%): 85.0 (models/gemini-4-live, catalogue version 3.1-flash-live-03-2026, tested 2026-12-03; thinking level not set, 8 kHz audio without a carrier network, 60 calls, Dasha test harness, Live API v1beta, third-party-vendor) [dv](https://dasha.ai/blog/gemini-4-live-test-calls); ThunderPhone dictated read-backs correct out loud (%): 90.0 (default settings, phone-quality audio, each item run twice, ThunderPhone test, third-party-vendor) [tp](https://thunderphone.com/blog/gemini-live-duplex-1-first-impressions); Sierra tau-Voice 3.0 as charted by Google, overall pass@1 (%): 79.2 (high thinking, tau-Voice 3.0 (Sierra), chart on the maker's evaluation sheet, maker) [ev1](https://deepmind.google/models/evals-methodology/gemini-live-1/); OmniInteract Global IA-QTF1 (250 videos): 0.62 (high thinking, proactive video enabled, paper protocol on the production API, maker) [ev](https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf); ProactiveVideoQA PAUC@0.5 (WEB and EGO subsets): 49.8 (high thinking, proactive video enabled, production API, synthesized audio prompts, maker) [ev](https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf); LiveAV-Bench overall (maker's benchmark): 62.3 (medium thinking, LiveAV-Bench, maker) [ev1](https://deepmind.google/models/evals-methodology/gemini-live-1/) |
+| Prompting guides | [aistudio.google.com/docs/live-api/best-practices.md](https://aistudio.google.com/docs/live-api/best-practices.md); [aistudio.google.com/docs/live-api/capabilities.md](https://aistudio.google.com/docs/live-api/capabilities.md); [aistudio.google.com/docs/live-api/thinking.md](https://aistudio.google.com/docs/live-api/thinking.md); [aistudio.google.com/docs/live-api/tools.md](https://aistudio.google.com/docs/live-api/tools.md) |
+| System card | [deepmind.google/models/model-cards/gemini-4-audio](https://deepmind.google/models/model-cards/gemini-4-audio) |
+| Model page | [aistudio.google.com/docs/models/gemini-4-live.md](https://aistudio.google.com/docs/models/gemini-4-live.md) |
+| Card checked | 2026-12-22 |
+| Not found | pricing_usd_per_mtok.cached_input: context caching is not supported and Google staff say all session tokens bill at standard rates [f211385]; SWE-Bench Pro (Scale, public V2): no run found for this voice model; it is a coding benchmark; Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index; Artificial Analysis Coding Agent Index: no entry for this model in the pages read; METR 50% time horizon: no run for this model in the pages read |
 <!-- card:end -->
+
+The routes found are Google's own API and apps. No Google Cloud model page was found, and the launch post says that
+access through Gemini for business is coming soon. [blog]
 
 ## How to instruct it
 
+See the
+[maker page's Live API guide](README.md#live-api-guide), in its part on Live 1, Duplex 1, 4 Live and Live Translate.
+Its "Earlier Live interfaces" part was written for older models; where it differs, follow this page. Unless marked
+otherwise, this section is maker guidance (L), read 2026-12-22. Much of the prompting and audio advice is shared with the successor; see
+[Gemini Live 1](gemini-live-1.md#how-to-instruct-it) for it.
+
+**When to stay on 4 Live.** Stay if your client needs one of these and you can accept that Google now points elsewhere
+[gm1, gcap, gth, gs]:
+
+| Need | 4 Live | Live 1 |
+| --- | --- | --- |
+| Seed history on `BidiGenerateContent` (`model` role turns; `history_config`) | Yes (`history_config` implied by the successor's upgrade table) | Rejected |
+| Send media by File API URI | Not stated; the successor's upgrade table implies yes | Not supported |
+| Receive thought summaries (`includeThoughts`) | Yes | Accepted and ignored |
+| Resume a disconnected session | Handle valid 2 hours | State lost after 1 hour with no client |
+| Live Interactions API and WebRTC | No | Yes |
+| Cached input discount | No | Yes |
+
+Otherwise Google says to move. Per-token list prices are the same, although the two model pages give different
+per-minute figures for image and video input ($0.002 for 4 Live, about $0.015 at 1 frame a second for Live 1). [gm,
+gm1, gp] Live 1 scores higher on most agent measures; 4 Live
+measured faster to first audio and higher on Big Bench Audio (see Benchmarks).
+
 ### Setting up the prompt
 
-Google’s migration section documents `send_context_update` for changes to system instructions or tools without a new connection [gemini-4-live, gs].
+Put the instructions in `systemInstruction` in the session setup. The field takes text only. [gapi]
+
+- **Order.** Persona (name, role, traits), then conversation rules, then guardrails. One instruction for each agent. If
+  you ask for an accent, also name the output language. [gbp]
+- **Flow.** List the steps in order and mark which happen once and which are a loop that the caller can stay in. At the
+  step that needs a tool, write one sentence: what to ask for, then which function to call. [gbp]
+- **Guardrails.** Give concrete "if X, do Y" cases. For more precision Google suggests the word "unmistakably". [gbp]
+  Google staff also advised a guardrail against saying function names or arguments aloud. [f209603]
+- **Language.** Add a capitalised line that tells the model to respond in that language, repeated with "unmistakably".
+  [gbp]
+- **Size.** Give examples of wanted and unwanted behaviour and chain prompts instead of writing very long ones. Google
+  says the model does best on tasks with single function calls; it gives no effect size. [gbp]
+- **Opening.** The API waits for user input. To have the agent speak first, Google advises a prompt that asks it to
+  greet or begin; sending that as an opening turn is our reading. In one test without a greeting setup, callers waited
+  in silence and then spoke first. [gbp, dv]
+- **Date and facts.** The knowledge cutoff is January 2025, so give the current date and facts, or use Search grounding
+  (our inference). [mc]
+
+**Change the setup during a call.** `send_context_update` replaces `system_instruction` or the tool list without a
+reconnect. Only the fields that you send change, and an empty tool list clears the tools. Google advises using it only
+when needed, because both are part of the model preamble. [gs]
+
+**Add context.** `send_client_content` works for the whole session with `user` or `model` roles. With
+`turn_complete=False` it appends context and does not start a turn. To seed history before the realtime stream, the
+successor's upgrade table says to stay on 4 Live. The flag for it is `initialHistoryInClientContent`; that it applies to
+4 Live is our inference, because the capabilities note names only 3.8 and 3.1. For long history, Google advises one
+summary message. [gcap, gapi, gm1, gs]
 
 ### Reasoning and effort
 
-Omitting thinking_level selects the fast minimal mode. Low, medium and high run background reasoning.
+Set `thinkingConfig.thinkingLevel` to `minimal`, `low`, `medium` or `high`. No level, or `minimal`, is the fast default.
+`thinking_budget` and an extra-high level are not supported. `includeThoughts` returns thought summaries. [gth, gm,
+gcap]
+
+- **Minimal.** Lowest latency. Use it for direct turns and tools that return in milliseconds. `turnComplete: true` means
+  that the session is idle. [gth]
+- **Low, medium, high.** The model reasons in the background and speaks short progress lines. Google names multi-step
+  diagnosis, parallel searches such as booking, tutoring in science and code, and cover for slow tools. [gth]
+- **Turn state.** At `low` and above, each spoken segment ends with `turn_complete: true`. Wait until
+  `server_content.interaction_status` is `IDLE` before you treat the request as finished. [gth]
+- **Tools.** At `low` and above, declare every function `NON_BLOCKING` and do not schedule responses. [gth]
+
+In one small test, the default mode (no level set) gave wrong numbers from a tool result in 13 of 14 runs, and `high`
+was right in 5 of 5 [su]. The Artificial Analysis scores for this model were all measured at `high` [aa], so they do not
+describe the default. No Google page read says how to prompt the progress lines.
 
 ### Output: format, length, tone
 
-The model page describes spoken updates during background reasoning [gemini-4-live].
+The native audio models accept only `AUDIO` as the response modality, although the model page lists text output. A
+request for `TEXT` is rejected, and Google staff agreed that the pages are inconsistent. Turn on
+`output_audio_transcription` to get text; this adds text tokens at the text output rate. [gcap, gbp, f212432] Set length
+and tone in the persona. The maker's example asks for short answers, detail only on request, and no repetition of what
+the caller said. [gbp] `stopSequence` is not supported in the setup. [gapi]
 
 ### Tools and agents
 
-Fast mode supports blocking and nonblocking calls. Background reasoning requires nonblocking tools and drops response scheduling.
+Function calling and Google Search grounding work. Code execution, URL context, File Search and Maps grounding do not.
+[gm, gtl]
+
+- **Declarations.** Name, description, parameters and an invocation condition: when to call, what must be known first,
+  whether the caller must confirm. [gbp]
+- **Execution.** Calls are `NON_BLOCKING` by default. `BLOCKING` pauses the dialogue until the result arrives and works
+  only at `minimal`. [gtl, gm]
+- **Missed calls.** Google staff tested a gatekeeper pattern across 140 turns. They saw occasional missed calls in the
+  default `NON_BLOCKING` mode, and `BLOCKING` removed them in their runs. They also advised an explicit invocation
+  condition and a separate sentence in the system instruction. [f209603]
+- **Result scheduling** (`minimal` only): `INTERRUPT`, `WHEN_IDLE` or `SILENT`. [gtl] Put `scheduling` at the top
+  level of `FunctionResponse`, beside `id` and `name`. Google staff say a value nested inside `response` is
+  ignored and becomes `WHEN_IDLE`. They advise holding the response until `turnComplete`, then `SILENT` if the turn
+  already spoke and `WHEN_IDLE` if it did not. One developer then saw no extra turns in 5 runs. [f208817]
+- **Client duty.** There is no automatic tool response handling. Return each result with the call's `id`. [gtl]
+- **Interruption.** The capabilities guide says a barge-in discards pending calls and the server sends their IDs. Do
+  not let a stale result act later. [gcap]
+- **Confirmations.** Read them back from the tool result, not from what the caller asked (advice of the testing
+  vendor, which saw 11 of 87 confirmations claim an action that did not happen). [dv]
 
 ### Coding
 
-The cited Live guides cover voice applications. They do not establish a coding score.
+No coding advice or coding benchmark was found. Google uses 4 Live for voice mode in Antigravity, where high-impact
+actions still need a click. [blog]
 
 ### Long context and retrieval
 
-Without compression, BidiGenerateContent allows 15 minutes of audio or two minutes with video. A reconnect and an input token limit are different constraints.
+The limits are 131,072 input and 65,536 output tokens; the model card says 128K and 64K. [gm, mc] The capabilities guide
+gives 128k as the context window for native audio. [gcap]
+
+- Native audio is about 25 tokens a second. Each turn bills again all tokens in the session window, with history kept
+  as raw audio. [gbp]
+- Set `contextWindowCompression` with a sliding window. Without it, a session ends at 15 minutes of audio or 2 minutes
+  with video. Google's example triggers at 25,000 tokens and keeps 8,000. [gs, gbp] Old turns are then dropped, so keep
+  vital facts in the instruction or in tool state (our inference).
+- There is no context caching and no cached input price. [gm, f211385]
 
 ### Structured output
 
-The model page lists structured output as unsupported.
+Not supported, and neither are `responseSchema` and `responseJsonSchema` in the setup. [gm, gapi] Get structured data as
+function arguments and validate them in the client.
 
 ### Images, audio, other inputs
 
-The streaming protocol takes audio and camera frames. The model can also process text and images.
+Audio input is 16-bit PCM, natively 16 kHz. The server resamples other rates when the MIME type states the rate, but the
+best-practices page asks clients to resample wideband microphone input to 16 kHz themselves. Google says telephony voice
+detection is improved for 8 kHz noisy lines, short answers and barge-in. [gcap, gbp] Video is single JPEG or PNG frames
+at 1 a second at most. `mediaResolution` sets the tokens for each frame. [gcap]
+
+**Proactive video** is off by default. Set `proactivity.proactiveVideo` to let the model speak unprompted when a camera
+or screen changes usefully. It needs proactive audio, which is always on, and turn coverage that includes all video,
+which is the default. It adds token use. [gcap] The launch post called it a preview in the Live API. [blog] In four runs
+on a drawn scene, a tester saw it name a first new object after about one second and never name a second one. [su]
+
+Input transcription takes a `custom_vocabulary` of up to 1,000 terms, with best results up to about 100. [gcap]
 
 ### Voice: turn-taking, interruption and speech style
 
-The model takes turns and supports barge-in. The voice library has more than 2,000 presets.
+**Route and voice.** Use `BidiGenerateContent` over WebSocket. Pick one of more than 2,000 presets or, for a Tier 3
+project, a replicated voice. Designed voices are not supported. In Python names, a preset goes in
+`speech_config.voice_config.prebuilt_voice_config.voice_name`; a preset name, `voice_…` ID or `voicekey_…` also goes
+in `speech_config.voice_config.voice`. [gm, gcap] A replicated voice needs a 10 to 30 second clip and a recorded
+consent statement from the same adult speaker. [gvr]
+
+**Language and accent.** Set `speech_config.language_code` to a BCP-47 code. Without it, preset voices are
+conditioned to US English, which can override an accent asked for in the prompt. A code without a voice selects
+Zephyr. [gcap] One user reports that 4 Live, 3.8 Live and Live 1 keep
+accent instructions less well than 3.1 Flash Live Preview; the issue was closed as outside that SDK repository's scope,
+with no fix. [gh3584]
+
+**Style.** No setting for pace or fillers is documented; ask for them in the persona. Affective dialogue is removed:
+leave out `enable_affective_dialog`. [gcap] Proactive audio is always on, so the model may stay silent on speech that it
+judges irrelevant; `proactive_audio: false` is an error. Input audio is billed while the session listens. [gcap, gbp]
+Output audio carries a SynthID watermark. [blog]
+
+**Turn detection.** Server voice activity detection is on by default, with start and end sensitivity,
+`prefixPaddingMs` and `silenceDurationMs`; Google advises 500 to 800 ms of silence. [gcap]
+
+- **Hybrid.** Keep server detection and send `audioStreamEnd` when your detector hears the end of speech.
+- **Manual.** Set `realtimeInputConfig.automaticActivityDetection.disabled: true` and send `activityStart` and
+  `activityEnd`. Do not send `audioStreamEnd`; `activityEnd` marks any break in the stream. The server adds no
+  pre-roll or patience (see [Live 1](gemini-live-1.md#voice-turn-taking-interruption-and-speech-style)).
+- **Microphone pauses** (automatic or hybrid): send `audioStreamEnd` after more than a second. [gcap]
+
+**Interruption.** The server sends `interrupted`. Discard the playback buffer at once. Use echo cancellation or
+headphones. `activityHandling: NO_INTERRUPTION` stops barge-in from cutting the reply. [gcap, gbp, gapi]
+
+**Audio handling.** Send 20 to 40 ms chunks (another section of the same page allows 20 to 100 ms) and drop a tiny
+all-zero leading chunk before timing. [gbp]
+
+**Connections.** The server closes a session after 120 seconds without client activity (code 1008, no `GoAway`); pings
+do not count. A connection lasts about 60 minutes, with `GoAway` near minute 57. [gs] To resume, set `sessionResumption`
+in the setup, keep the `newHandle` of the latest `sessionResumptionUpdate` marked `resumable`, and send it as
+`sessionResumption.handle` on the next connection, within the 2 hours that a handle stays valid. [gs] For a browser,
+mint an ephemeral token (`POST /v1beta/auth_tokens`; by default 1 minute to start, 30 minutes of messages, lockable to a
+configuration) and connect to `BidiGenerateContentConstrained` with it in `access_token` or an `Authorization: Token …`
+header. [get, gapi] One developer measured that a token socket closes at 600 seconds with code 1011 and no `GoAway`,
+unlike an API-key socket. The issue was open, so plan to reconnect. [js2250]
 
 ### Sampling and API parameters
 
-With deeper thinking, clients track server_content.interaction_status for the state of the reply.
+The Live pages give no sampling advice, and Google evaluated with default settings. [ev] The Live setup does not support
+`responseLogprobs`, `logprobs`, `responseMimeType`, `responseSchema`, `stopSequence` and a few other fields. [gapi] The
+reference lists no safety settings field in the setup. [gapi] Batch, Flex and Priority are not supported. [gm]
+
+The free tier allows 65,000 tokens a minute, and paid tiers 1 to 3 allow 250,000, 600,000 and 15,000,000 (Live 1:
+5,000,000 at tier 3). No request limit is set for this ID. [gr]
 
 ### Migrating from the previous generation
 
-Google recommends [Live 1](gemini-live-1.md) for production. Existing BidiGenerateContent clients can still use 4 Live with no announced shutdown date [gemini-4-live]. The 3.8 extended thinking model had a separate ID. On 4 Live, thinking_level selects the mode.
+From the 3.8 Live models, which this ID replaces at the same price [gm, gth]:
+
+1. Change the model string to `gemini-4-live`.
+2. From `gemini-3.8-live`, leave out `thinking_level`. The turn lifecycle and tool behaviour stay the same.
+3. From `gemini-3.8-live-extended-thinking`, keep `low`, `medium` or `high`, keep `NON_BLOCKING` functions and keep
+   checking `interaction_status`. `thinking_budget` and `XHIGH` are not supported.
+4. A connection now lasts about 60 minutes, not about 10 as on earlier Live models. [gs]
+5. Test tool turns and silence again (see Behaviour observed in practice).
+
+To move on, follow [its migration steps](gemini-live-1.md#migrating-from-the-previous-generation). [gm1]
 
 ## What the system card reports
 
-No separate system card was verified for this ID. API support alone does not establish safe use.
+The [Gemini 4 Audio model card](https://deepmind.google/models/model-cards/gemini-4-audio) (published 2026-12-02) covers
+4 Live and 4 Live Translate. It holds no safety scores, refusal rates or red-team results of its own. [mc]
+
+- **Model Information:** Gemini 3 Pro is the main base, and Hydrogen supplies the added capabilities. [mc]
+- **Known Limitations:** hallucinations, occasional slowness or timeouts and, at times, more tokens. Google says work on
+  jailbreak resistance continues and Frontier Safety mitigations were recently strengthened. [mc]
+- **Ethics and Content Safety:** evaluation types are listed without results; policies, risks and mitigations are
+  referred to the 3 Pro and 4 Hydrogen cards. [mc]
+- **Frontier Safety Assessment:** Google relies on 3.7 Flash and 4 Hydrogen, which reached no Tracked or Critical
+  Capability Level, and finds no meaningful new capability in the audio models. [mc]
+
+What the parent cards add. These are results of text models, not measurements of 4 Live.
+
+- Both cards that the frontier finding rests on say the model reached an **alert threshold** (below the critical level)
+  for cyber uplift. 4 Hydrogen also reached it for biological uplift, and 3.7 Flash for CBRN uplift. Mitigations stay
+  deployed. [hc, f37]
+- The 4 Hydrogen card (Training and Development Evaluation Results) reports unjustified refusals 5.57 points higher than
+  3.8 Flash, particularly on multimodal prompts. [hc]
+- The 3 Pro card (Risks and Mitigations) names the main risks as jailbreak vulnerability and possible degradation in
+  multi-turn conversations. Its mitigations include product-level safety filtering. [pro3]
+
+No card gives figures for spoken refusals, prompt injection through audio, video or tool results, sycophancy, reward
+hacking or deception in 4 Live. The named audio safeguards are the SynthID
+watermark and consent verification for replicated voices. [blog, gvr]
 
 ## Behaviour observed in practice
 
-The cited pages describe vendor behavior. No independent runtime trial of this route was verified.
+Each item is one account or one small test (A), from the first three weeks.
+
+- **Phone calls, testing vendor, 2026-12-03.** 60 calls, 8 kHz audio without a carrier network, thinking not set: 51
+  finished with every detail right (85 percent, about 74 to 92 percent interval), the right tool on all 60, 11 of 87
+  confirmations false, median reply 1.58 s after the caller stopped (90th percentile 3.04 s). Google's model catalogue
+  reported the version as `3.1-flash-live-03-2026` that day. The vendor sells voice agents. [dv]
+- **Dictation, voice-platform vendor, 2026-12-16, default settings.** 90 percent of read-backs were right out loud. In
+  192 read-backs the speech differed from the model's own transcript 16 times. It followed an approved script 56 percent
+  of the time and heard callers correctly 61 percent. Grade the audio, not only the transcript. [tp]
+- **One tester, 2026-12-03, synthetic speech.** Time to first audio 0.55 s median, against 0.53 s for 3.8 Live (0.69
+  against 0.76 s when server voice detection ended the turn), so Google's 3x gain did not appear on that route. In
+  default mode it waited silently for tools and often misquoted the numbers; at `high` it acknowledged in 0.4 s and was
+  right 5 of 5. The author discloses an OpenAI ambassadorship. [su]
+- **Thinking with tools.** At `low` and above, developers got progress lines and no `toolCall`. Google staff saw the
+  fault mainly on free-tier keys and normal calls on paid projects, and the reporter confirmed that difference; on
+  2026-12-18 staff said it was being investigated and `minimal` works. No fix was posted. [f210708] A second developer
+  reproduced missing calls with two API keys and did not name the tier. [f185649]
+- **Missing replies and spoken calls.** One developer saw empty turns and no speech after a `WHEN_IDLE` tool result
+  [f209407]. Another heard a call spoken instead of made; Google did not reproduce that (see Tools). [f209603]
+- **Input transcript.** One developer, in Polish, saw `inputTranscription` hold the model's draft reply instead of the
+  user's words; 3.8 Live did not do this on the same client. [f215864]
 
 ## Benchmarks
 
-No independent benchmark for this task was verified. A coding score would not measure recognition or delivery.
+Independent, Artificial Analysis, model at `high` thinking, read 2026-12-22 [aa] (index version 2.1, as Google's Duplex
+evaluation names it [evd]):
+
+| Measure | 4 Live | Live 1 | Note |
+| --- | --- | --- | --- |
+| Speech-to-Speech Index (v2.1) | 86.6 | 89.6 | Four equal parts |
+| Big Bench Audio | 97.9 percent | 96.9 percent | Spoken reasoning |
+| tau-Voice 2.0 (English, 3 trials) | 79.3 percent | 86.9 percent | Airline 80.7, retail 72.7, telecom 84.7 for 4 Live |
+| Full-Duplex-Bench subset | 95.6 | 96.2 | 4 Live backchannel lowest, 89.8 |
+| Arena preference Elo (live) | 1014 (988 to 1039) | 1022 | Intervals overlap; 757 appearances |
+| Arena task success | 90.7 percent | 95.8 percent | 273 of 301 for 4 Live |
+| Time to first audio | 0.41 s | 0.55 s | Big Bench Audio |
+| Cost per hour of input audio | $4.15 | $3.59 | No cache discount counted |
+
+Reported by Google (maker):
+
+- First audio over 3x faster than 3.8 Live. The model page and changelog tie this to the default mode. The launch post
+  gives 0.39 s; Google's chart labels that an Artificial Analysis figure at `high`, beside 1.18 s for 3.8 Live. No
+  source read gives a default-mode measurement behind the claim. [gm, gc, blog, ev]
+- tau-Voice 2.0: 79.6 percent at `high`, charted at launch as an Artificial Analysis figure. Google's later Live 1 sheet
+  charts 79.3 for 4 Live, which matches Artificial Analysis on the read date. [ev, ev1, aa]
+- tau-Voice 3.0 pass@1 at `high`: 79.2 percent; Live 1 88.0. [ev1]
+- At `high`, with proactive video on: OmniInteract 0.620 Global IA-QTF1 (250 videos) and ProactiveVideoQA PAUC@0.5 49.8
+  (subsets with 82.7 percent of turns). Competitor values come from their own publications. [ev, blog]
+- LiveAV-Bench, Google's own, at `medium`: 62.3 (turn-taking 56.8, visual and proactive 60.9, latency 78.3); Live 1
+  66.6. [ev1]
+
+None of this library's five standard benchmarks has a 4 Live result; neither the tbench.ai 4.0 nor the 4.1 board has
+a row for it. [tbench40, tbench41]
 
 ## Open questions
 
-No independent test of this session configuration was verified. How often does an interruption during a tool call cause a repeated spoken update?
+- Does the default mode misquote tool results at scale? The one report has 14 runs.
+- Are the free-tier tool fault and the 600 second socket close fixed? Neither had a fix on the read date.
+- No page read states that 4 Live accepts File API URIs; the successor's upgrade table only implies it.
+- No safety or injection result for audio, video or tool use is published.
+- No independent test of long-call drift or compaction loss was found.
 
 ## Sources
 
-- [gemini-4-live] L · <https://aistudio.google.com/docs/models/gemini-4-live> (read 2026-12-20)
-- [gl] L · <https://aistudio.google.com/docs/live-api.md> (read 2026-12-20)
-- [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-20)
-- [gs] L · <https://aistudio.google.com/docs/live-api/session-management.md> (read 2026-12-20)
-- [gos] L · <https://aistudio.google.com/docs/live-api/thinking.md> (read 2026-12-20)
+- [gm] L · <https://aistudio.google.com/docs/models/gemini-4-live.md> (read 2026-12-22)
+- [gm1] L · <https://aistudio.google.com/docs/models/gemini-live-1.md> (read 2026-12-22)
+- [gl] L · <https://aistudio.google.com/docs/live-api.md> (read 2026-12-22)
+- [gcap] L · <https://aistudio.google.com/docs/live-api/capabilities.md> (read 2026-12-22)
+- [gbp] L · <https://aistudio.google.com/docs/live-api/best-practices.md> (read 2026-12-22)
+- [gth] L · <https://aistudio.google.com/docs/live-api/thinking.md> (read 2026-12-22)
+- [gtl] L · <https://aistudio.google.com/docs/live-api/tools.md> (read 2026-12-22)
+- [gs] L · <https://aistudio.google.com/docs/live-api/session-management.md> (read 2026-12-22)
+- [get] L · <https://aistudio.google.com/docs/live-api/ephemeral-tokens.md> (read 2026-12-22)
+- [gapi] L · <https://aistudio.google.com/api-reference/live.md> (read 2026-12-22)
+- [gvr] L · <https://aistudio.google.com/docs/voice-replication.md> (read 2026-12-22)
+- [gp] L · <https://aistudio.google.com/docs/pricing.md> (read 2026-12-22)
+- [gr] L · <https://aistudio.google.com/docs/rate-limits.md> (read 2026-12-22)
+- [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-22)
+- [gd] L · <https://aistudio.google.com/docs/deprecations.md> (read 2026-12-22)
+- [blog] L · <https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/> (read 2026-12-22)
+- [mc] L · <https://deepmind.google/models/model-cards/gemini-4-audio> (read 2026-12-22)
+- [ev] L · <https://storage.googleapis.com/deepmind-media/gemini/gemini-4-live-model-evaluation.pdf> (read 2026-12-22)
+- [ev1] L · <https://deepmind.google/models/evals-methodology/gemini-live-1/> (read 2026-12-22)
+- [pro3] L · <https://deepmind.google/models/model-cards/gemini-3-pro/> (read 2026-12-22)
+- [hc] L · <https://deepmind.google/models/model-cards/gemini-4-hydrogen/> (read 2026-12-22)
+- [f37] L · <https://deepmind.google/models/model-cards/gemini-3-7-flash/> (read 2026-12-22)
+- [aa] M · <https://artificialanalysis.ai/speech-to-speech> (read 2026-12-22)
+- [dv] A · <https://dasha.ai/blog/gemini-4-live-test-calls> (read 2026-12-22)
+- [tp] A · <https://thunderphone.com/blog/gemini-live-duplex-1-first-impressions> (read 2026-12-22)
+- [su] A · <https://news.sulat.com/2026/12/03/gemini-4-live/> (read 2026-12-22)
+- [f210708] A · <https://discuss.ai.google.dev/t/210708> (read 2026-12-22)
+- [f185649] A · <https://discuss.ai.google.dev/t/185649> (read 2026-12-22)
+- [f208817] A · <https://discuss.ai.google.dev/t/208817> (read 2026-12-22)
+- [f209407] A · <https://discuss.ai.google.dev/t/209407> (read 2026-12-22)
+- [f209603] A · <https://discuss.ai.google.dev/t/209603> (read 2026-12-22)
+- [f215864] A · <https://discuss.ai.google.dev/t/215864> (read 2026-12-22)
+- [f212432] A · <https://discuss.ai.google.dev/t/212432> (read 2026-12-22)
+- [f211385] A · <https://discuss.ai.google.dev/t/211385> (read 2026-12-22)
+- [js2250] A · <https://github.com/googleapis/js-genai/issues/2250> (read 2026-12-22)
+- [gh3584] A · <https://github.com/googleapis/python-genai/issues/3584> (read 2026-12-22)
+- [evd] L · <https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/> (read 2026-12-22)
+- [tbench40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tbench41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)

@@ -6,8 +6,8 @@
   "class": "StepAudio Realtime",
   "generation": "3",
   "released": "2026-09-15",
-  "status": "preview",
-  "retires": null,
+  "status": "retiring",
+  "retires": "2026-12-31",
   "weights": "closed",
   "access": [
     "StepFun Open Platform Realtime API (wss://api.stepfun.ai/v1/realtime)",
@@ -29,7 +29,7 @@
     "duplex": "full",
     "input_audio": "pcm16 (the only format the Realtime API lists); the sample rate is not stated on the pages for this model [step-realtime-api]",
     "output_audio": "pcm16 (the only format the Realtime API lists); the sample rate is not stated for this model; the page for the 2.5 model states 24 kHz mono [step-realtime-api] [step-25-realtime]",
-    "voices": "7 system voices (soft-spoken-gentleman, magnetic-voiced-male, vibrant-youth, lively-girl, livelybreezy-female, elegantgentle-female, zixinnansheng) and cloned voices made with the StepAudio 2.5 TTS cloning API; the voice cannot change once the model has produced audio [step-realtime-api]",
+    "voices": "7 system voices (soft-spoken-gentleman, magnetic-voiced-male, vibrant-youth, lively-girl, livelybreezy-female, elegantgentle-female, zixinnansheng) and cloned voices whose id the session model supports; StepFun names stepaudio-3-tts for new cloning and stepaudio-2.5-tts for 2.5 workloads; the voice cannot change once the model has produced audio [as-of 2026-12-22] [step-realtime-api] [step-create-voice]",
     "languages": [
       "Chinese",
       "English"
@@ -48,7 +48,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "Free for a limited time during the preview. StepFun says the preview name will be retired and a paid version added; no price is announced. For comparison the 2.5 model costs US$1.50 input, US$0.30 cached input and US$10.00 output per million tokens [step-pricing] [step-model-page-3]"
+    "notes": "[as-of 2026-12-22] StepFun's pricing page says the limited-time free offer for StepAudio 3 series models ended on 2026-11-23 (UTC+8) and lists no rate for the preview id. The GA id stepaudio-3-realtime costs US$0.125 per session minute (US$7.50 per hour), with user and model speech both counted. Session time is rounded up to the next whole second, with a one-second minimum [step-pricing]. The preview id stops on 2026-12-31 (UTC+8) [step-release] [step-lifecycle]"
   },
   "benchmarks": [
     {
@@ -114,7 +114,7 @@
     {
       "id": "step-realtime-api",
       "url": "https://platform.stepfun.ai/docs/en/api-reference/realtime/chat",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
@@ -128,7 +128,7 @@
     {
       "id": "step-pricing",
       "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
@@ -159,17 +159,37 @@
       "read": "2026-10-03",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "step-release",
+      "url": "https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-lifecycle",
+      "url": "https://platform.stepfun.ai/docs/en/guides/model-migration",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-create-voice",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/audio/create-voice",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "released: a trade report dates the five-model StepAudio 3 release 2026-09-15 and the technical report was submitted 2026-09-12; StepFun's pages show no release date [runtimewire-step] [step-paper-3]",
-    "retires: the preview name will retire when the paid version arrives; no date is published [step-model-page-3]",
     "context_window: not published",
     "max_output: not published",
     "reasoning: StepFun describes adaptive reasoning and think-while-speaking and documents no switch; the API streams the reasoning text as response.thinking events [step-model-page-3] [step-realtime-api]",
     "voice.session_limit: no maximum session length is stated",
-    "pricing_usd_per_mtok: no price yet; the model is free during the preview",
+    "pricing_usd_per_mtok: billed per session minute on the GA id, not per token; the pricing page lists no rate for the preview id [step-pricing]",
     "system_card: none; the technical report is a paper [step-paper-3]",
     "benchmarks: Artificial Analysis lists no tau-Voice or arena result for this model, and the StepFun docs warn that the board results use internal parameter settings the API may not match [aa-s2s] [step-realtime-api]",
     "voice.languages: the Realtime API page and the audio overview say Chinese and English only [step-realtime-api] [step-audio-models]",

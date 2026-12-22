@@ -19,10 +19,15 @@ sources:
   - https://artificialanalysis.ai/models/mimo-v2-6-pro
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
-  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
   - https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf
   - https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/config.json
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://mimo.mi.com/docs/zh-CN/quick-start/summary/first-api-call (read 2026-10-03)
+  - https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/audio-understanding (read 2026-10-03)
+  - https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/video-understanding (read 2026-10-03)
+  - https://ofox.ai/blog/mimo-2-6-api-python-opencode-setup/ (read 2026-10-03)
 ---
 
 # MiMo-V2.6-Flash
@@ -52,13 +57,13 @@ maker README](README.md) and are not repeated here; the [Pro file](mimo-v2.6-pro
 | Modalities | input text, image, video, audio; output text |
 | Reasoning control | toggle: disabled, enabled (default enabled) |
 | Price | $0.14 in / $0.28 out per Mtok; cached input $0.0028; Xiaomi's own model page: cache-hit input 0.0028, cache-miss input 0.14, output 0.28; Artificial Analysis shows the same input and output and a 98% cache discount |
-| Key benchmarks | Terminal-Bench 4.0: 28.8 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); Terminal-Bench 2.1: 87.6 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); Artificial Analysis Intelligence Index (v4.3.2): 38 (reasoning; 240M output tokens, Artificial Analysis, independent) [aa-mimo-flash](https://artificialanalysis.ai/models/mimo-v2-6-flash) |
+| Key benchmarks | Terminal-Bench 4.0 (tbench.ai leaderboard): 16.1 (the board shows the effort label "none"; its meaning for the model's thinking setting is UNVERIFIED; +/-3.4 as the board shows it; rendered 4.0 board; the board does not say who ran the row, mini-swe-agent, independent) [tbench-40-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 16.1 (the board shows the effort label "none"; its meaning for the model's thinking setting is UNVERIFIED; +/-3.4 as the board shows it; rendered 4.1 board; the board does not say who ran the row, mini-swe-agent, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0: 28.8 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); Terminal-Bench 2.1: 87.6 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); Artificial Analysis Intelligence Index (v4.3.2): 38 (reasoning; 240M output tokens, Artificial Analysis, independent) [aa-mimo-flash](https://artificialanalysis.ai/models/mimo-v2-6-flash) |
 | Other benchmarks | DeepSWE v1.1: 67.9 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); OSWorld-Verified: 80.8 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); AutomationBench: 52.3 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); Toolathlon-Verified: 73.6 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); ProgramBench: 26.0 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); JobBench: 61.2 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); CyberGym: 95.1 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); ExploitBench: 25.3 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md); MiMo Code Bench: 61.2 (vendor run, not stated, maker) [hf-mimo-flash](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/README.md) |
 | Prompting guides | [huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL); [mimo.mi.com/docs/en-US/quick-start/usage-guide/text-generation/deep-thinking](https://mimo.mi.com/docs/en-US/quick-start/usage-guide/text-generation/deep-thinking); [mimo.mi.com/docs/en-US/quick-start/usage-guide/text-generation/structured-output](https://mimo.mi.com/docs/en-US/quick-start/usage-guide/text-generation/structured-output) |
 | System card | [huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL) |
 | Model page | [mimo.mi.com/models/en-US/mimo-v2.6-flash](https://mimo.mi.com/models/en-US/mimo-v2.6-flash) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model); Terminal-Bench 4.0: no independent run and no tbench.ai row (the leaderboard did not render); Xiaomi's own 28.8 is recorded as a maker score; Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text); modalities: Xiaomi's model page and docs list text, image, video and audio input; Artificial Analysis lists text and image only; system_card: Xiaomi has published no system card; the Hugging Face model card is recorded here; Xiaomi's technical report for the V2.6 series covers training and reward-hacking mitigation but reports no refusal, jailbreak or prompt-injection evaluation; max_output: Xiaomi's pages say 128K; 131072 reads that as 128 x 1024 tokens, which no Xiaomi page states; context_window 1048576 is the max_position_embeddings value in the model's config.json |
+| Not found | SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model); Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text); modalities: Xiaomi's model page and docs list text, image, video and audio input; Artificial Analysis lists text and image only; system_card: Xiaomi has published no system card; the Hugging Face model card is recorded here; Xiaomi's technical report for the V2.6 series covers training and reward-hacking mitigation but reports no refusal, jailbreak or prompt-injection evaluation; max_output: Xiaomi's pages say 128K; 131072 reads that as 128 x 1024 tokens, which no Xiaomi page states; context_window 1048576 is the max_position_embeddings value in the model's config.json |
 <!-- card:end -->
 
 ## How to instruct it
@@ -134,8 +139,8 @@ results from Xiaomi's runs, CyberGym 95.1, MiMo Cyber Bench 77.2, ExploitGym 6.0
 
 ## Benchmarks
 
-Independent: Artificial Analysis Intelligence Index v4.3.2, 38 (reasoning, 240M output tokens) [aa-mimo-flash]. No Scale SWE-Bench Pro V2 row, Terminal-Bench 4.0 row, Coding Agent Index entry or METR entry
-[scale-swe-pro-v2] [metr-horizons] [tbench-4-leaderboard] [aa-coding-agents]. Maker-run (Xiaomi's table): Terminal-Bench 4.0 28.8, Terminal-Bench 2.1 87.6, DeepSWE v1.1 67.9, OSWorld-Verified 80.8, AutomationBench 52.3,
+Independent: Artificial Analysis Intelligence Index v4.3.2, 38 (reasoning, 240M output tokens) [aa-mimo-flash]. The tbench.ai boards give 16.1 ± 3.4 on both Terminal-Bench 4.0 and 4.1 in mini-swe-agent, below Xiaomi's own 28.8; they show the effort label `none` (its meaning for the model's thinking setting is UNVERIFIED) and do not name who ran a row [as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22]. No Scale SWE-Bench Pro V2 row, Coding Agent Index entry or METR entry
+[scale-swe-pro-v2] [metr-horizons] [aa-coding-agents]. Maker-run (Xiaomi's table): Terminal-Bench 4.0 28.8, Terminal-Bench 2.1 87.6, DeepSWE v1.1 67.9, OSWorld-Verified 80.8, AutomationBench 52.3,
 Toolathlon-Verified 73.6, CyberGym 95.1 [hf-mimo-flash].
 
 ## Open questions
@@ -166,3 +171,5 @@ Toolathlon-Verified 73.6, CyberGym 95.1 [hf-mimo-flash].
 - [mimo-tech-report] https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf (kind L, read 2026-10-03)
 - [hf-mimo-config] https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/config.json (kind L, read 2026-10-03)
 - [aa-coding-agents] https://artificialanalysis.ai/agents/coding-agents (kind M, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, rendered in a browser, read 2026-12-22)

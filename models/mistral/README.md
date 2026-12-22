@@ -58,18 +58,35 @@ sources:
   - https://docs.mistral.ai/studio/audio/voice-agents/overview (read 2026-10-31)
   - https://docs.mistral.ai/studio/audio/migrate-from-voxtral-2 (read 2026-10-31)
   - https://docs.mistral.ai/inference/pricing (read 2026-10-31)
+  - https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/advanced/prompt-caching/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/models/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/models/mistral-5-nano/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/models/mistral-large-4-0/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/models/voxtral-mini-tts-3-1/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/responses/llms.txt (read 2026-12-22)
+  - https://mistral.ai/news/mistral-5 (read 2026-12-22)
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md (read 2026-12-22)
+  - https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md (read 2026-12-22)
+  - https://huggingface.co/api/models/mistralai/NemoChonk-Nano-95B-A7B-Preview (read 2026-12-22)
+  - https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview (read 2026-12-22)
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/LICENSE.md (read 2026-12-22)
+  - https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md (read 2026-12-22)
 ---
 
 # Mistral models
 
-Mistral AI, a French lab, publishes both closed (Premier) and open-weight models. [as-of 2026-10-31] Four open-weight
-general models have files here: [Mistral Large 4](mistral-large-4.md), a mixture of experts of about 1T parameters with
-three effort levels, in public preview; [Mistral Large 3](mistral-large-3.md), a non-reasoning mixture of experts;
+Mistral AI, a French lab, publishes both closed (Premier) and open-weight models. [as-of 2026-12-22] Six open-weight
+general models have files here. [as-of 2026-10-31] Four are older: [Mistral Large 4](mistral-large-4.md), a mixture of experts of about 1T parameters with
+three effort levels; [Mistral Large 3](mistral-large-3.md), a non-reasoning mixture of experts;
 [Mistral Small 4](mistral-small-2603.md), a mixture of experts that merges instruct, reasoning and coding; and [Mistral
 Medium 3.5](mistral-medium-3-5.md), a dense model that does the same at a larger size. Large 3 and Medium 3.5 are
 deprecated from 2026-10-31 [mistral-deprecations-2026-10-31]. [as-of 2026-10-31] One speech model also has a file:
-[Voxtral TTS 3](voxtral-mini-tts-3-0.md), a voice actor model in public preview [mistral-voxtral-tts3]. This page holds what is shared and
-what Mistral says once; each model file says what differs. Mistral's provider page is
+[Voxtral TTS 3](voxtral-mini-tts-3-0.md), a voice actor model in public preview [mistral-voxtral-tts3]. [as-of 2026-12-22] The other two, [Mistral 5 Nano](mistral-5-nano.md) and [Mistral 5 Flash](mistral-5-flash.md), are open-weight
+mixtures of experts in public preview since 2026-12-17 [ms-release-m5-1222], and Large 4, in public preview at the 2026-10-31 reading, is now General Availability on its model page [ms-large4-1222]. This page holds what is shared and what Mistral says once; each model file says what differs. Mistral's provider page is
 [../../providers/mistral.md](../../providers/mistral.md).
 
 ## Models and lineage
@@ -81,8 +98,13 @@ what Mistral says once; each model file says what differs. Mistral's provider pa
 | Mistral Large 3 (v25.12) | 2025-12-02 | `mistral-large-2512` | Apache-2.0 | Large 2.0, whose listed alternative is Large 3; Large 2.1 (retired 2026-05-31) lists Medium 3.5 |
 | Mistral Small 4 (v26.03) | 2026-03-16 | `mistral-small-2603` | Apache-2.0 | Small 3.2 and the Magistral Small line |
 | Mistral Medium 3.5 (v26.04) | 2026-04-28 | `mistral-medium-3-5` | modified MIT | Medium 3.1, Magistral Medium, Devstral 2 |
+| Mistral 5 Flash (v5.0) [as-of 2026-12-22] | 2026-12-17 (public preview) | `mistral-5-flash` (also `mistral-5-0-flash`) | Mistral Ecosystem Open-Weight License | no listed model |
+| Mistral 5 Nano (v5.0) [as-of 2026-12-22] | 2026-12-17 (public preview) | `mistral-5-nano` (also `mistral-5-0-nano`) | Mistral Ecosystem Open-Weight License | no listed model |
 | Voxtral TTS 3 (v3.0) | 2026-10-20 (public preview) | `voxtral-mini-tts-3-0` | no public weights found | [as-of 2026-10-31] Voxtral TTS (`voxtral-mini-tts-2603`), deprecated 2026-10-31 [mistral-voxtral-tts3] [mistral-migrate-voxtral2] |
-| Mistral Large 4 (v26.10) | 2026-10-06 (public preview); weights 2026-10-29 | `mistral-large-4` (also `mistral-large-4-0`) | Mistral Ecosystem Open-Weight License (modified MIT) | Large 3 and Medium 3.5 (the deprecation table read on 2026-10-31 names it as the alternative for both) |
+| Mistral Large 4 (v26.10) | 2026-10-06 (public preview); weights 2026-10-29; [as-of 2026-12-22] the model page now says General Availability and gives 2026-10-05 as its release date [ms-large4-1222] | `mistral-large-4` (also `mistral-large-4-0`; `mistral-large-latest` [as-of 2026-12-22]) | Mistral Ecosystem Open-Weight License (modified MIT) | Large 3 and Medium 3.5 (the deprecation table read on 2026-10-31 names it as the alternative for both) |
+
+The Mistral 5 rows: [ms-release-m5-1222, ms-m5-flash-1222, ms-m5-nano-1222]; neither appears as a listed replacement
+in the deprecation table [ms-models-1222].
 
 Sources: [mistral-models-overview], [mistral-changelog], [mistral-deprecations], [mistral-small-post],
 [mistral-3-post]; for the Large 4 row, [mistral-large-4-docs], [mistral-large-4-post], [hf-large-4-commits] and
@@ -104,9 +126,12 @@ Sources: [mistral-models-overview], [mistral-changelog], [mistral-deprecations],
 - **Scope [as-of 2026-10-31].** Large 4 is the current generation of the Large class and Large 3 the one before it, so the
   class holds two generations. Small 4 and Medium 3.5 are each the current generation of their class. Other current
   Mistral models have no file: Ministral 3 in 3B, 8B and 14B sizes (v25.12, Apache-2.0, with base, instruct and
-  reasoning variants per Mistral's December post), Codestral (v25.08), the OCR 4.1, embedding, moderation and Timestral
+  reasoning variants per Mistral's December post), Codestral (v25.08; [as-of 2026-12-22] deprecated 2026-11-30, retires
+  2026-12-31 [ms-models-1222]), the OCR 4.1, embedding, moderation and Timestral
   models, the Voxtral speech-to-text models ([as-of 2026-10-31] Voxtral TTS 3 is the one Voxtral model with a file), and the third-party models the platform hosts (Z.ai GLM 5.3 and GLM 5.3 Flash, and
-  DeepSeek V4.1 Flash 1017) [mistral-models-overview-2026-10-31, mistral-3-post].
+  DeepSeek V4.1 Flash 1017) [mistral-models-overview-2026-10-31, mistral-3-post]; [as-of 2026-12-22] also Z.ai GLM 5.4 [ms-models-1222].
+- **Voxtral 3.1 [as-of 2026-12-22].** A Voxtral 3.1 audio family went into public preview on 2026-12-21, including
+  Voxtral TTS 3.1 (`voxtral-mini-tts-3-1`); it has no file here [ms-index-1222, ms-tts31-1222].
 - **Voxtral 3 [as-of 2026-10-31].** On 2026-10-20 the changelog records the Voxtral 3 audio family, four models in public
   preview: Voxtral TTS 3 (`voxtral-mini-tts-3-0`), Voxtral Mini Transcribe 3 (`voxtral-mini-transcribe-3-0`), Voxtral
   Mini Transcribe Realtime 3 (`voxtral-mini-transcribe-realtime-3-0`) and Voxtral Small Transcribe 3
@@ -136,8 +161,8 @@ Sources: [mistral-models-overview], [mistral-changelog], [mistral-deprecations],
 
 ## API surface
 
-- **Endpoints.** `POST /v1/chat/completions`, `/v1/conversations`, `/v1/agents`, `/v1/batch`, `/v1/moderations`, `/v1/ocr`
-  and others. Each of the three model pages lists structured outputs, function calling, document question answering,
+- **Endpoints.** `POST /v1/chat/completions`, `/v1/conversations`, `/v1/agents`, `/v1/batch`, `/v1/moderations`, `/v1/ocr` and others. [as-of 2026-12-22] A stateless Responses API, in the OpenAI
+  Responses format, has been in public preview since 2026-11-13 [ms-responses-1222, ms-index-1222]. Each of the three model pages lists structured outputs, function calling, document question answering,
   prefix completion, batching, agents and conversations, chat completions and built-in tools; Medium 3.5 and Small 4
   add predicted outputs [mistral-chat-api, mistral-medium-docs, mistral-small-docs, mistral-large-docs].
 - **Chat parameters** (API reference): `temperature` (the recommended range is 0.0 to 0.7; the default varies by model;
@@ -148,22 +173,32 @@ Sources: [mistral-models-overview], [mistral-changelog], [mistral-deprecations],
   `standard_only`), `safe_prompt` (default false, injects a safety prompt), `reasoning_effort` and `guardrails`. Tool types include
   functions, web search, code interpreter, image generation, document library and custom connectors
   [mistral-chat-api]. Mistral's sampling page notes that Large 3 does not support `n` [mistral-sampling-docs].
-- **Reasoning control.** `reasoning_effort`. For Small 4 and Medium 3.5 the accepted values are `none` and `high`. The API
+- **Reasoning control.** `reasoning_effort`. For Small 4 and Medium 3.5 the accepted values are `none` and `high`. [as-of 2026-12-22] Mistral 5 Flash and Nano weights cards give `low`, `high` and
+  `max` (stated default `high`), with no `none` or `medium`; the README of Mistral's vLLM fork says that on its self-hosted
+  server `low` applies when the parameter is omitted [hf-m5-flash, hf-m5-nano, ms-fork]. The API
   reference's enum is longer (`none`, `minimal`, `low`, `medium`, `high`, `xhigh`) and is not split by model; the reasoning
   page says the hosted Z.ai GLM 5.3 takes `low`, `high` and `max` [mistral-reasoning-docs, mistral-chat-api,
   vllm-small-4-recipe]. [as-of 2026-10-31] Large 4 takes `low`, `medium` and `high`, with `high` as the default; its chat
   template rejects any other value, `none` included [mistral-large-4-docs, hf-large-4-template].
-- **Model ids and aliases.** Production ids follow `name-major-minor` (`mistral-medium-3-5`); `-latest` and `-major` aliases
-  point at the newest General Availability model and can change behaviour and price silently, so Mistral advises pinning
-  a major-minor id. Older date-style ids exist (`mistral-small-2603`, `mistral-large-2512`) [mistral-lifecycle].
+- **Model ids and aliases.** Ids follow `name-major-minor` (`mistral-medium-3-5`), a fixed version; Public Preview models
+  use this form too, so the form does not show that a model is General Availability. A `name-major` alias points to the
+  latest minor version of that major generation. A `name-latest` alias points to the latest version and can move across
+  generations. Through an alias, behaviour and price can change silently, so Mistral advises pinning a major-minor id
+  [as-of 2026-12-22] [ms-lifecycle-1222]. Older date-style ids exist (`mistral-small-2603`, `mistral-large-2512`)
+  [mistral-lifecycle].
 - **Lifecycle.** General Availability models get no silent updates and six months' notice before retirement; Public
-  Preview, Labs and third-party models get one month, and Preview and Labs models may change silently. A retired id
-  returns 404 [mistral-lifecycle]. In practice Medium 3.1, deprecated on 2026-05-22, retired on 2026-08-31
+  Preview, Labs and third-party models get one month, and Preview and Labs models may change silently. [as-of 2026-12-22]
+  A request to a retired id either fails with 400 `invalid_model` or goes to the listed replacement, which answers at its
+  own price; it fails with 403 if the subscription tier lacks the replacement. Public Preview models support neither Zero
+  Data Retention nor opting out of data collection [ms-lifecycle-1222]. In practice Medium 3.1, deprecated on 2026-05-22, retired on 2026-08-31
   [mistral-deprecations].
 - **Pricing and discounts.** Per-token list prices are on each card. Batch requests are 50% cheaper [mistral-pricing,
   mistral-batch-docs]; a batch holds one model and up to a million requests [mistral-batch-docs]. The pricing page says
-  cached input tokens cost up to 90% less, and the API reference says cached tokens are billed at 10% of the input price
-  and that a shared `prompt_cache_key` raises cache hits for requests with a common prefix [mistral-pricing,
+  cached input tokens cost up to 90% less, the API reference says cached tokens are billed at 10% of the input price,
+  and the caching guide gives 10% for most models, unless the pricing page lists a different cached price
+  [as-of 2026-12-22] [ms-cache-1222]. The Flash and Nano model pages list such prices: cached input is about 12% of input,
+  a reduction of about 88% (US$0.025 against 0.21 for Flash and US$0.0125 against 0.105 for Nano)
+  [ms-m5-flash-1222, ms-m5-nano-1222]. Mistral also says that a shared `prompt_cache_key` raises cache hits for requests with a common prefix [mistral-pricing,
   mistral-chat-api].
 - **Clouds.** Mistral's Azure page lists Medium 3.5 and Large 3 (25.12) among the models available [mistral-azure-docs].
   Its Amazon Bedrock page lists Large 3 but not Medium 3.5 or Small 4, and AWS announced Large 3 on Bedrock on 2025-12-02
@@ -186,8 +221,9 @@ Mistral's guidance is spread over five places, all its own (class L):
    counts passed in rather than asking the model to count words or characters; output limited to what is needed;
    worded rating scales instead of numeric ones; decision trees to resolve conflicting rules; and iterating on prompts as
    on code [mistral-prompting-docs].
-2. **Model cards.** Each Hugging Face card has "recommended settings" (temperature, reasoning level), a `SYSTEM_PROMPT.txt` and
-   serving commands. The system prompt files identify the model as the engine of Le Chat, carry `{today}` and `{yesterday}`
+2. **Model cards.** Each Hugging Face card has "recommended settings" (temperature, reasoning level) and serving commands. The Large 3,
+   Small 4 and Medium 3.5 repositories also have a `SYSTEM_PROMPT.txt`; the Mistral 5 preview repositories have none
+   [as-of 2026-12-22] [hf-m5-files, hf-m5-flash-files]. The system prompt files identify the model as the engine of Le Chat, carry `{today}` and `{yesterday}`
    placeholders, tell it to use tools when information may be stale or missing, and say it reads images but not audio or
    video; the Small 4 and Large 3 files also tell it to ask for clarification when a request lacks context; the files state knowledge cut-offs of 2024-11-01 for
    Medium 3.5 and Small 4 and 2023-10-01 for Large 3 [hf-medium-3-5, hf-small-4, hf-large-3, system-prompts].
@@ -237,6 +273,11 @@ Analysis's AA-Omniscience index, which penalises wrong answers, scored Large 3 a
 on its v4.3.2 run [aa-compare-large-small, aa-compare-1-3-max-vs-medium]. The launch posts carry claims, not safety
 evidence.
 
+[as-of 2026-12-22] Mistral 5 Flash and Nano have no system card or technical report. The maker's safety material is a
+short section on each weights card and refusal charts in the announcement; external red teaming was still running
+[hf-m5-flash, hf-m5-nano, ms-news-m5]. See the [Flash](mistral-5-flash.md#what-the-system-card-reports) and
+[Nano](mistral-5-nano.md#what-the-system-card-reports) files.
+
 ## Family-wide behaviour
 
 - **Reasoning is a per-request toggle.** On Small 4 and Medium 3.5, `reasoning_effort="high"` returns the answer as a list of
@@ -279,6 +320,15 @@ evidence.
   non-commercial use, but its rights do not apply where the user's company (or employer) had global consolidated revenue
   above $20 million in the preceding month; such users can ask Mistral for a commercial licence or use Mistral's hosted
   services. The condition extends to derivatives [mistral-medium-license].
+  [as-of 2026-12-22] Mistral 5 Flash and Nano also use an Ecosystem licence, a modified MIT: a separate commercial
+  licence is needed, before any use of the model or its derivative works, by a licensee whose group runs a
+  Model-as-a-Service business or has revenue above US$1 billion over any 12 consecutive months. Two uses are excepted:
+  temporary internal use by the licensee and its affiliates, only to test, evaluate or benchmark, that does not make the
+  model or derivatives available to third parties; and any use through Mistral's official products. A Model-as-a-Service
+  business lets a third party run inference or post-training on the model and have real control of what goes in, the
+  settings or the training data. Two things are outside that definition: a product for end users that offers the model
+  only inside particular features or agent harnesses, and a service that only passes requests on to models hosted by
+  others [hf-m5-license].
 - **Aliases move.** `mistral-medium-latest` and other aliases can switch to a newer model and change price silently
   [mistral-lifecycle].
 
@@ -288,7 +338,7 @@ evidence.
 - Which benchmark numbers Mistral measured for Large 3, whose card has only charts.
 - [as-of 2026-10-31] Medium 3.5 is now deprecated, so its earlier status conflict (GA on the docs page and active on the
   governance hub, public preview in the 2026-05-22 launch post) no longer changes a choice. For Large 4, whether the API ids serve the improved checkpoint of
-  2026-10-29, and when the model reaches General Availability [mistral-large-4-docs, mistral-large-4-post].
+  2026-10-29 [mistral-large-4-docs, mistral-large-4-post], and on what date it reached General Availability [as-of 2026-12-22].
 - The default `reasoning_effort` on the API when the parameter is omitted for Small 4 and Medium 3.5.
 - A maximum output length separate from the context window for any of the models here [as-of 2026-10-31].
 - Whether Large 3 will get its announced reasoning version.
@@ -353,3 +403,23 @@ Sources added for the claims dated 2026-10-31 (all L, read 2026-10-31):
 - [mistral-voice-agents] Voice agents overview. https://docs.mistral.ai/studio/audio/voice-agents/overview
 - [mistral-pricing-2026-10-31] API pricing, including audio models and voice agents. https://docs.mistral.ai/inference/pricing
 - [mistral-deprecations-2026-10-31] Deprecated and retired models table (a section of the overview); the Large 3 and Medium 3.5 model pages also mark both models deprecated with Large 4 as the replacement. https://docs.mistral.ai/getting-started/models/models_overview/, https://docs.mistral.ai/models/mistral-large-3-25-12 and https://docs.mistral.ai/models/mistral-medium-3-5-26-04
+
+Read on 2026-12-22, for the passages marked [as-of 2026-12-22]:
+
+- [ms-lifecycle-1222] L. https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
+- [ms-cache-1222] L. https://docs.mistral.ai/llms/inference/conversations/advanced/prompt-caching/llms.txt (read 2026-12-22)
+- [ms-models-1222] L. https://docs.mistral.ai/llms/models/llms.txt (read 2026-12-22)
+- [ms-release-m5-1222] L. https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt (read 2026-12-22)
+- [ms-m5-flash-1222] L. https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt (read 2026-12-22)
+- [ms-m5-nano-1222] L. https://docs.mistral.ai/llms/models/mistral-5-nano/llms.txt (read 2026-12-22)
+- [ms-large4-1222] L. https://docs.mistral.ai/llms/models/mistral-large-4-0/llms.txt (read 2026-12-22)
+- [ms-tts31-1222] L. https://docs.mistral.ai/llms/models/voxtral-mini-tts-3-1/llms.txt (read 2026-12-22)
+- [ms-index-1222] L. https://docs.mistral.ai/llms.txt (read 2026-12-22)
+- [ms-responses-1222] L. https://docs.mistral.ai/llms/inference/conversations/responses/llms.txt (read 2026-12-22)
+- [ms-news-m5] L. https://mistral.ai/news/mistral-5 (read 2026-12-22)
+- [hf-m5-flash] L. https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md (read 2026-12-22)
+- [hf-m5-nano] L. https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md (read 2026-12-22)
+- [hf-m5-files] L. https://huggingface.co/api/models/mistralai/NemoChonk-Nano-95B-A7B-Preview (read 2026-12-22)
+- [hf-m5-flash-files] L. https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview (read 2026-12-22)
+- [hf-m5-license] L. https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/LICENSE.md (read 2026-12-22)
+- [ms-fork] L. https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md (read 2026-12-22)

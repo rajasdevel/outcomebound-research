@@ -48,13 +48,22 @@
   },
   "benchmarks": [
     {
-      "name": "SWE-Bench Pro (Scale, public V2)",
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
       "score": 86.3,
-      "setting": "xhigh",
+      "setting": "xhigh; the view the page opens on; rank 8; 18 rows; no interval shown",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 92.37,
+      "setting": "xhigh; rank 11; interval +/-1.81; 18 rows",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
@@ -64,6 +73,15 @@
       "measured_by": "independent",
       "source": "tbench-4-0",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 21.5,
+      "setting": "max; +/-3.3 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0 (Artificial Analysis Intelligence Index run)",
@@ -268,7 +286,7 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
@@ -299,6 +317,13 @@
       "read": "2026-10-27",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -306,6 +331,6 @@
     "Artificial Analysis Coding Agent Index: no Terra row on its page on 2026-10-03",
     "METR 50% time horizon: METR's time-horizon page lists no GPT-5.5 or later entry on 2026-10-03",
     "Terminal-Bench 4.0 harness for the Artificial Analysis Intelligence Index row: not stated; the tbench.ai entry names Codex",
-    "SWE-Bench Pro (Scale, public V2) run limits: the 86.3 row is not grayed, which Scale's legend reads as uncapped cost and a 250-turn limit"
+    "SWE-Bench Pro (Scale, public V2) run limits: the page footnote gives uncapped cost and a 250-turn limit to rows that are not grayed out; the Terra rows' styling on the Full view could not be read from the page source"
   ]
 }

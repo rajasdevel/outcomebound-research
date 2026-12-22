@@ -32,6 +32,9 @@ sources:
   - https://arxiv.org/abs/2609.14992
   - https://artificialanalysis.ai/models/glm-5-3
   - https://zcode.z.ai/en/docs/agents
+  - https://artificialanalysis.ai/agents/coding-agents (read 2026-12-22)
+  - https://docs.z.ai/api-reference/llm/chat-completion (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # GLM-5.3-Flash
@@ -62,13 +65,13 @@ rules are in the [Z.ai README](README.md); this file says what is specific to Fl
 | Modalities | input text, image, video, file; output text |
 | Reasoning control | effort: low, high, max (default max) |
 | Price | $0.15 in / $0.5 out per Mtok; cached input $0.03; Z.ai list price; cache storage limited-time free; Fireworks lists the same. OpenRouter also lists a batch price of 0.06 input and 0.20 output. |
-| Key benchmarks | Terminal-Bench 4.0: 32.8 (max; Artificial Analysis run inside its Intelligence Index, Artificial Analysis harness (not stated on the page), independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); Terminal-Bench 2.1: 84.3 (effort not stated; temperature 1.0, top_p 1, max_new_tokens 65536, 6 h timeout, Claude Code 2.1.207, maker) [hf-glm53-flash](https://huggingface.co/zai-org/GLM-5.3-Flash); Terminal-Bench 2.1 (Artificial Analysis run): 84.3 (max; inside Artificial Analysis's Intelligence Index, Artificial Analysis harness (not stated on the page), independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); Artificial Analysis Intelligence Index: 41.8 (max; index v4.3.2 (GLM-5.3 max scores 44.8 on the same version), independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); Artificial Analysis Intelligence Index: 57.0 (max; index v4.1.1, an older version that Artificial Analysis's current pages no longer show; Artificial Analysis's score as quoted by Z.ai; about $0.045 per task discounted, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash) |
+| Key benchmarks | Terminal-Bench 4.0 (tbench.ai leaderboard): 36.7 (max; +/-3.7 as the board shows it; rendered 4.0 board; the board does not say who ran the row, Claude Code, independent) [tbench-40-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 37.0 (max; +/-3.6 as the board shows it; rendered 4.1 board; the board does not say who ran the row, Claude Code, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0: 32.8 (max; Artificial Analysis run inside its Intelligence Index, Artificial Analysis harness (not stated on the page), independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); Terminal-Bench 2.1: 84.3 (effort not stated; temperature 1.0, top_p 1, max_new_tokens 65536, 6 h timeout, Claude Code 2.1.207, maker) [hf-glm53-flash](https://huggingface.co/zai-org/GLM-5.3-Flash); Terminal-Bench 2.1 (Artificial Analysis run): 84.3 (max; inside Artificial Analysis's Intelligence Index, Artificial Analysis harness (not stated on the page), independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); Artificial Analysis Intelligence Index: 41.8 (max; index v4.3.2 (GLM-5.3 max scores 44.8 on the same version), independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); Artificial Analysis Intelligence Index: 57.0 (max; index v4.1.1, an older version that Artificial Analysis's current pages no longer show; Artificial Analysis's score as quoted by Z.ai; about $0.045 per task discounted, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); Artificial Analysis Coding Agent Index: 39 (max; index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); whole number as the rendered page shows it, Claude Code, independent) [aa-coding-agents-dec22](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index: 39 (max; index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); whole number as the rendered page shows it, OpenCode, independent) [aa-coding-agents-dec22](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index: 37 (max; index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); whole number as the rendered page shows it, ZCode, independent) [aa-coding-agents-dec22](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index: 28 (max; index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); whole number as the rendered page shows it; the page marks it with a note on telegraphic reasoning in Codex, Codex, independent) [aa-coding-agents-dec22](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | DeepSWE v1.1: 63.4 (effort not stated; temperature 0.95, top_p 1.0, 400K context, 6 h timeout, mini-swe-agent, maker) [hf-glm53-flash](https://huggingface.co/zai-org/GLM-5.3-Flash); NL2Repo: 56.3 (effort not stated; 1M context, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); Toolathlon Verified: 78.4 (pass@1 averaged over 3 runs; results obtained by Z.ai through the official Toolathlon evaluation service, Toolathlon evaluation service, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); AutomationBench (v1.0.6): 48.8 (effort not stated, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); Agents' Last Exam (ALE-CLI): 26.3 (max; 64K max output, 1M context, Claude Code, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); Z.ai Code Bench v1.0: 29.0 (max; private in-house benchmark v1.0, so not reproducible outside Z.ai (Claude Opus 4.8 scores 29.5 on it); high effort about 28 and low about 21.5 read from Z.ai's chart, Claude Code 2.1.207, maker) [zai-flash-docs](https://docs.z.ai/guides/vlm/glm-5.3-flash); AA-Omniscience Index: 7.5 (max; Artificial Analysis; accuracy 27.5%, independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); AA-Omniscience hallucination rate (percent): 27.6 (max; Artificial Analysis; lower is better, independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); AA-LCR (long-context reasoning, percent): 80.0 (max; Artificial Analysis, independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); GPQA Diamond (percent): 91.2 (max; Artificial Analysis, independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); Humanity's Last Exam (percent, no tools): 39.9 (max; Artificial Analysis, independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); SciCode (percent): 51.6 (max; Artificial Analysis, independent) [aa-glm-5-3-flash](https://artificialanalysis.ai/models/glm-5-3-flash); HLE with tools (percent): 55.3 (full set; temperature 1.0, top_p 0.95, 300K context with a context-management strategy; judge GPT-5.6-luna (medium), maker) [hf-glm53-flash](https://huggingface.co/zai-org/GLM-5.3-Flash); GDPval-AA v2 (Elo): 1773 (listed in Z.ai's table; Z.ai says Artificial Analysis evaluated the models, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); OfficeQA Pro: 62.4 (Z.ai's vision table; Treasury Bulletin PDF corpus without embedded text, 512K context, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); CharXiv Reasoning (with tools): 89.4 (Z.ai's vision table, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); Chartography (with tools): 78.0 (Z.ai's vision table, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); BabyVision: 53.4 (temperature 1.0, top_p 0.95, 164K context, shorter image side resized to at least 1.5K pixels, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); MVBench: 77.8 (Z.ai's vision table; temperature 1.0, top_p 0.95, 256K context, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); MMVU: 80.5 (Z.ai's vision table; temperature 1.0, top_p 0.95, 256K context, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); OSWorld 2.0: 59.1 (Z.ai's vision table; harness not stated, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash); Vision2Web: 77.8 (Z.ai's vision table, maker) [zai-flash-blog](https://z.ai/blog/glm-5.3-flash) |
 | Prompting guides | [docs.z.ai/devpack/resources/best-practice](https://docs.z.ai/devpack/resources/best-practice); [docs.z.ai/devpack/resources/memory-mechanism](https://docs.z.ai/devpack/resources/memory-mechanism); [docs.z.ai/guides/capabilities/thinking-mode](https://docs.z.ai/guides/capabilities/thinking-mode); [docs.z.ai/guides/capabilities/thinking](https://docs.z.ai/guides/capabilities/thinking); [docs.z.ai/guides/overview/migrate-to-glm-new](https://docs.z.ai/guides/overview/migrate-to-glm-new) |
 | System card | unknown |
 | Model page | [huggingface.co/zai-org/GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no Flash row on the leaderboard; Artificial Analysis Coding Agent Index: no Flash entry (only GLM-5.3 under OpenCode is listed); Terminal-Bench 4.0 on the tbench.ai board: no Flash row; only the Artificial Analysis run exists; METR 50% time horizon: METR's time-horizons page lists no GLM model; Aider polyglot, LiveCodeBench: no run found; retires: no retirement date published; multi-turn instruction following: not measured for Flash; AA v4.1.1 index: the 57 is quoted by Z.ai; no AA page shows that version, so it is recorded as the maker's quote and Z.ai's claim that GLM-5.3 scored 60 on it was not found in text and is not recorded; HF README: Flash's benchmark chart on Hugging Face is an image and its machine-readable results list three rows; the full table is in the data embedded in Z.ai's blog page; system_card: Z.ai publishes no system card or safety report for GLM-5.3-Flash; safety evaluations: no published refusal, over-refusal, sycophancy, prompt-injection or classifier results found; image, video and file input: Z.ai's page lists all three; Artificial Analysis lists image only, OpenRouter image and video, Fireworks image; Z.ai's API reference gives size and format limits (image 5 MB, video 200 MB, file 50 MB) but not the number of images or videos per Flash request or a video length limit |
+| Not found | SWE-Bench Pro (Scale, public V2): no Flash row on the leaderboard; METR 50% time horizon: METR's time-horizons page lists no GLM model; Aider polyglot, LiveCodeBench: no run found; retires: no retirement date published; multi-turn instruction following: not measured for Flash; AA v4.1.1 index: the 57 is quoted by Z.ai; no AA page shows that version, so it is recorded as the maker's quote and Z.ai's claim that GLM-5.3 scored 60 on it was not found in text and is not recorded; HF README: Flash's benchmark chart on Hugging Face is an image and its machine-readable results list three rows; the full table is in the data embedded in Z.ai's blog page; system_card: Z.ai publishes no system card or safety report for GLM-5.3-Flash; safety evaluations: no published refusal, over-refusal, sycophancy, prompt-injection or classifier results found; image, video and file input: Z.ai's page lists all three; Artificial Analysis lists image only, OpenRouter image and video, Fireworks image; Z.ai's API reference gives size and format limits (image 5 MB, video 200 MB, file 50 MB) but not the number of images or videos per Flash request or a video length limit |
 <!-- card:end -->
 
 ## How to instruct it
@@ -81,7 +84,7 @@ stated below.
 ### Setting up the prompt
 
 - **Z.ai's recommended settings.** `temperature: 1`, `top_p: 0.95`, `reasoning_effort: max`, `thinking.type: enabled`
-  (the only accepted value), `thinking.clear_thinking: false`, and for streamed requests both `stream: true` and
+  (the only value the standard API accepts), `thinking.clear_thinking: false`, and for streamed requests both `stream: true` and
   `tool_stream: true` (L). [zai-flash-docs]
 - **Task shape from the use cases.** Each example prompt on the page states the deliverable, the audience and format
   (page count, style, framework), the inputs available in the working directory, a rule not to invent data ("do not
@@ -96,7 +99,7 @@ stated below.
 
 ### Reasoning and effort
 
-`reasoning_effort` takes `low`, `high` or `max`; the default is `max`, and thinking cannot be disabled (the Z.ai API
+`reasoning_effort` takes `low`, `high` or `max`; the default is `max`, and thinking cannot be disabled (the standard Z.ai API
 returns an error; the Coding Plan maps a disable request to low) (L). [zai-deep-thinking, zai-switch-models] Z.ai's
 agent guide gives per-level advice for GLM-5.3 only (see that file). [zcode-agents] On Z.ai's private Code Bench (Claude Code
 2.1.207), Flash scored about 21.5% at low, about 28% at high and 29.0% at max (the first two read from Z.ai's chart),
@@ -117,9 +120,15 @@ step. [zai-flash-docs]
 Function tools are supported (up to 128); `tool_choice` accepts only `auto` (L). [zai-chat-api] Z.ai trained the model
 on a loop in which it renders its own output, inspects it and revises, and ships it in ZCode with browser use and
 computer use that click through pages and operate desktop applications (L). [zai-flash-blog] Z.ai says it tested
-Flash before release under the name ox-alpha on OpenCode and OpenRouter. Independent agent data: Flash has no row on
-Artificial Analysis's Coding Agent Index or on the tbench.ai Terminal-Bench 4.0 board; Artificial Analysis's own
-Terminal-Bench 4.0 run scored 32.8, against 41.9 for GLM-5.3 (M). [aa-coding-agent, aa-flash-vs-53]
+Flash before release under the name ox-alpha on OpenCode and OpenRouter. Independent agent data [as-of
+2026-12-22]: Artificial Analysis's Coding Agent Index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA)
+compares Flash in 15 harnesses at max effort (the Devin CLI label states no effort). The rendered page shows: Claude Code
+39; OpenCode 39; mini-swe-agent 38; Kimi Code CLI, DSH, Bob Shell, ZCode and Mistral Vibe 37; Devin CLI 36; Grok Build,
+GitHub Copilot and Qwen Code 35; Muse Code 32; Pi 30; Codex 28. Artificial Analysis reports telegraphic reasoning from
+Flash in the Codex harness only (M). On 2026-10-03 the index had no Flash row. [aa-coding-agent, aa-coding-agents-dec22]
+In its Intelligence Index v4.3.2 (read 2026-10-03), Artificial Analysis's own Terminal-Bench 4.0 run scored 32.8, against 41.9
+for GLM-5.3 (M). [aa-flash-vs-53] The tbench.ai 4.0 board gives Flash 36.7 ± 3.7 and GLM-5.3 41.8 ± 3.2,
+both in Claude Code at `max` [as-of 2026-12-22] (M). [tbench-40-dec22]
 
 ### Coding
 
@@ -139,10 +148,12 @@ fireworks-flash]
 
 ### Structured output
 
-Z.ai's capability list says structured output is supported, but the chat-completion reference lists `response_format`
-only for text models and omits it from the request type that carries Flash. OpenRouter lists `response_format` and
-structured outputs for the model (A). JSON mode is therefore documented for GLM-5.3 but not confirmed for Flash on
-Z.ai's own API. [zai-flash-docs, zai-chat-api, openrouter-models]
+Z.ai's capability list says structured output is supported. On 2026-10-03 the chat-completion reference listed
+`response_format` only for text models and omitted it from the request type that carried Flash. [as-of 2026-12-22] The
+[reference](https://docs.z.ai/api-reference/llm/chat-completion) (read 2026-12-22) now lists `response_format` for the
+GLM-5.3-Flash series. OpenRouter lists `response_format` and
+structured outputs for the model (A). JSON mode is therefore documented for Flash, but no
+live call on Z.ai's own API was made. [zai-flash-docs, zai-chat-api, openrouter-models]
 
 ### Images, audio, other inputs
 
@@ -160,7 +171,7 @@ zai-chat-api, openrouter-models, fireworks-flash]
 ### Sampling and API parameters
 
 Defaults temperature 1.0 (range 0 to 1) and top_p 0.95; the same recommended settings as above. The Hugging Face note says
-`reasoning_effort` falls back to max for any other value, while the Z.ai API returns an error. [zai-chat-api, hf-glm53-flash]
+`reasoning_effort` falls back to max for any other value, while the standard Z.ai API returns an error. [zai-chat-api, hf-glm53-flash]
 
 ### Migrating from the previous generation
 
@@ -196,7 +207,9 @@ error 1301 apply. [zai-flash-blog, zai-errors]
 
 Independent (Artificial Analysis, max effort, index v4.3.2): Intelligence Index 41.8; Terminal-Bench 4.0 32.8;
 Terminal-Bench 2.1 84.3; AA-LCR 80.0; GPQA Diamond 91.2; HLE (no tools) 39.9; SciCode 51.6; AA-Omniscience 7.5.
-No row on Scale, the tbench.ai board, the Coding Agent Index or METR.
+No row on Scale or METR. The Coding Agent Index had no Flash row on 2026-10-03;
+its v2.1 page shows 28 (Codex) to 39 (Claude Code, OpenCode) across 15 harnesses [as-of 2026-12-22] [aa-coding-agents-dec22]. The tbench.ai boards give 36.7 ± 3.7 on Terminal-Bench 4.0 and 37.0 ± 3.6
+on 4.1, in Claude Code at `max`; they do not name who ran a row [as-of 2026-12-22]. [tbench-40-dec22, tbench-41-dec22]
 
 Maker-reported (Z.ai; Claude Code 2.1.207 for Terminal-Bench and Code Bench; footnotes in the card): Terminal-Bench 2.1
 84.3; DeepSWE v1.1 63.4; NL2Repo 56.3; Toolathlon Verified 78.4; AutomationBench 48.8; Agents' Last Exam 26.3; HLE with
@@ -206,14 +219,14 @@ with tools 89.4; Chartography with tools 78.0; BabyVision 53.4; MVBench 77.8; MM
 
 ## Open questions
 
-- Whether JSON mode works on Flash through Z.ai's API.
+- Whether JSON mode works on Flash in a live call to Z.ai's API.
 - How many images or videos one Flash request may carry, and the longest video it accepts.
 - Whether FlashX changes quality; see its file.
 - Independent coding-agent and long-context measurements beyond Artificial Analysis's runs.
 
 ## Sources
 
-Every source id used above, with its URL, kind and the date it was read (2026-10-03 for all). Kinds: L is the maker's own page, M an independent measurement, P prior art, A a practitioner, reseller or tool document.
+Every source id used above, with its URL, kind and the date it was read (2026-10-03 unless the line gives another date). Kinds: L is the maker's own page, M an independent measurement, P prior art, A a practitioner, reseller or tool document.
 
 - [zai-flash-blog] https://z.ai/blog/glm-5.3-flash (L, read 2026-10-03)
 - [zai-flash-docs] https://docs.z.ai/guides/vlm/glm-5.3-flash (L, read 2026-10-03)
@@ -246,3 +259,6 @@ Every source id used above, with its URL, kind and the date it was read (2026-10
 - [mtac-ifbench] https://arxiv.org/abs/2609.14992 (L, read 2026-10-03)
 - [aa-glm-5-3] https://artificialanalysis.ai/models/glm-5-3 (M, read 2026-10-03)
 - [zcode-agents] https://zcode.z.ai/en/docs/agents (L, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (M, rendered in a browser, read 2026-12-22)
+- [aa-coding-agents-dec22] https://artificialanalysis.ai/agents/coding-agents (M, rendered in a browser, read 2026-12-22)

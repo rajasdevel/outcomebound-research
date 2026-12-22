@@ -39,7 +39,7 @@ A judgement that is built on these files for one use is an application. It lives
 
 ## Scope
 
-The target for each language or voice model class is the current generation and the one before it.
+The target for each language, voice or image model class is the current generation and the one before it.
 A provider page can cover a release before it has a standalone card.
 
 **What counts as a model.**
@@ -66,6 +66,12 @@ A provider page can cover a release before it has a standalone card.
 - OpenAI's and Google's dedicated transcription and speech translation models have files. These
   include batch and live transcription interfaces as well as realtime translation. Standalone
   speech-to-text models outside these makers and ElevenLabs do not have files.
+- [as-of 2026-12-22] OpenAI's and Google's image generation and editing models have files. The
+  standard headings hold the prompting advice for composition, text in images, edits and masks, and
+  the file states where a heading does not apply to a model that returns pictures. Their cards have no
+  `voice` object and record the five standard text benchmarks as not applicable. GPT Image 2.5 and
+  Nano Banana 2 have no file; the migration section of the newer model's file says what changed.
+  Image models of other makers, and video, music and embedding models, do not have files.
 - Out of scope: plain read-aloud speech synthesis (the text-to-speech models of other makers that
   are not voice actor models), standalone speech-to-text outside the coverage above, and other speech
   models that neither hold a conversation nor take direction for delivery (voice changers, dubbing,
@@ -118,7 +124,7 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | LMNT | Speech models | The site says the service has ended |
 | Maya Research | Maya 2 Native, Global and Flash, Maya Calyx, Veena | Maya 2 and Calyx: voice, language and speed only in the Pipecat documentation; Veena has no direction |
 | Meituan | LongCat-AudioDiT 1B and 3.5B | The card read describes zero-shot voice cloning and names no delivery direction |
-| Meta | Muse Voice Transcribe | Speech-to-text only; no Meta speech-to-speech model was found |
+| Meta | Muse Realtime Voice, Muse Voice Transcribe | [as-of 2026-12-22] Realtime Voice is a speech-to-speech model on Meta's Model API since 2026-12-17 ([announcement](https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice), read 2026-12-22) and has no file yet; see the [Meta README](meta/README.md). Voice Transcribe is speech-to-text only |
 | Microsoft | MAI-Voice-2.1, MAI-Voice-2.1-Flash, MAI-Voice-2, MAI-Voice-2-Flash, Azure neural voices with SSML speaking styles, Azure OpenAI voices, Dragon HD Flash voices, the Voice Live API, MAI-Voice-1 | Fixed per-voice style presets in SSML (MAI-Voice and the Azure neural voices; the MAI-Voice-2 launch post claims emotion tags that the documentation read does not show), a conversation product that uses these voices, or older than two generations (MAI-Voice-1); Dragon HD and Dragon HD Omni take inline style and sound tags and have files |
 | Microsoft | VibeVoice 1.5B, 7B and Realtime | No delivery direction documented |
 | MiniMax | Speech 2.6 HD and Turbo, Speech-02, Speech-01 | An `emotion` request field only, with no inline tags (2.6), or older |
@@ -221,7 +227,7 @@ and run `make render`.
 | Qwen3.6-Plus | Alibaba (Qwen) | Qwen Plus | 3.6 | ga | 2026-04-02 | - | [alibaba/qwen3.6-plus.md](alibaba/qwen3.6-plus.md) |
 | Qwen3.5-Omni-Flash | Alibaba (Qwen) | Qwen Omni | 3.5 | ga | 2026-03-30 | half-duplex voice | [alibaba/qwen3.5-omni-flash.md](alibaba/qwen3.5-omni-flash.md) |
 | Qwen3.5-Omni-Plus-Realtime | Alibaba (Qwen) | Qwen Omni Realtime | 3.5 | ga | 2026-03-30 | half-duplex voice | [alibaba/qwen3.5-omni-plus-realtime.md](alibaba/qwen3.5-omni-plus-realtime.md) |
-| Qwen3-Coder-Next | Alibaba (Qwen) | Qwen Coder | 3 | ga | 2026-02-03 | - | [alibaba/qwen3-coder-next.md](alibaba/qwen3-coder-next.md) |
+| Qwen3-Coder-Next | Alibaba (Qwen) | Qwen Coder | 3 | deprecated (retires 2026-10-10) | 2026-02-03 | - | [alibaba/qwen3-coder-next.md](alibaba/qwen3-coder-next.md) |
 | Qwen3-TTS-12Hz-1.7B-CustomVoice | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-customvoice.md](alibaba/qwen3-tts-12hz-1.7b-customvoice.md) |
 | Qwen3-TTS-12Hz-1.7B-VoiceDesign | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-voicedesign.md](alibaba/qwen3-tts-12hz-1.7b-voicedesign.md) |
 | Amazon Ergo 1.0 | Amazon | Ergo | 1.0 | ga | 2026-12-01 | - | [amazon/amazon.ergo-1.0.md](amazon/amazon.ergo-1.0.md) |
@@ -270,12 +276,14 @@ and run `make render`.
 | Gemini Live Duplex 1 | Google | Gemini Live Duplex | 1 | preview | 2026-12-16 | full-duplex voice | [google/gemini-live-duplex-1.md](google/gemini-live-duplex-1.md) |
 | Gemini Transcribe 1 | Google | Gemini Transcribe | 1 | ga | 2026-12-10 | voice, no duplex | [google/gemini-transcribe-1.md](google/gemini-transcribe-1.md) |
 | Gemini Transcribe Live 1 | Google | Gemini Transcribe Live | 1 | ga | 2026-12-10 | voice, no duplex | [google/gemini-transcribe-live-1.md](google/gemini-transcribe-live-1.md) |
+| Gemini Nano Banana 3 | Google | Gemini Nano Banana | 3 | ga | 2026-12-08 | - | [google/gemini-nano-banana-3.md](google/gemini-nano-banana-3.md) |
 | Gemini 4 Live | Google | Gemini Live | 4 | ga | 2026-12-02 | half-duplex voice | [google/gemini-4-live.md](google/gemini-4-live.md) |
 | Gemini 4 Live Translate | Google | Gemini Live Translate | 4 | ga | 2026-12-02 | voice | [google/gemini-4-live-translate.md](google/gemini-4-live-translate.md) |
 | Gemini 4 Neon | Google | Gemini Neon | 4 | ga | 2026-11-18 | - | [google/gemini-4-neon.md](google/gemini-4-neon.md) |
 | Gemini 4 Hydrogen | Google | Gemini Hydrogen | 4 | ga | 2026-11-12 | - | [google/gemini-4-hydrogen.md](google/gemini-4-hydrogen.md) |
 | Gemini 4 Carbon | Google | Gemini Carbon | 4 | ga | 2026-11-10 | - | [google/gemini-4-carbon.md](google/gemini-4-carbon.md) |
 | Gemini 4 Argon | Google | Gemini Argon | 4 | ga (retires 2027-10-13) | 2026-10-13 | - | [google/gemini-4-argon.md](google/gemini-4-argon.md) |
+| Gemini Nano Banana 2.1 | Google | Gemini Nano Banana | 2.1 | ga | 2026-10-06 | - | [google/gemini-nano-banana-2.1.md](google/gemini-nano-banana-2.1.md) |
 | Gemini 3.8 Flash-Lite TTS | Google | Gemini Flash-Lite TTS | 3.8 | ga | 2026-09-22 | voice, no duplex | [google/gemini-3.8-flash-lite-tts.md](google/gemini-3.8-flash-lite-tts.md) |
 | Gemini 3.8 Flash TTS | Google | Gemini Flash TTS | 3.8 | ga | 2026-09-22 | voice, no duplex | [google/gemini-3.8-flash-tts.md](google/gemini-3.8-flash-tts.md) |
 | Gemini 3.8 Live Extended Thinking | Google | Gemini Live Extended Thinking | 3.8 | ga | 2026-09-15 | full-duplex voice | [google/gemini-3.8-live-extended-thinking.md](google/gemini-3.8-live-extended-thinking.md) |
@@ -292,6 +300,7 @@ and run `make render`.
 | Gemma 4 E4B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-e4b-it.md](google/gemma-4-e4b-it.md) |
 | Gemini 3.1 Flash-Lite | Google | Gemini Flash-Lite | 3.1 | ga (retires 2027-05-07) | 2026-03-03 | - | [google/gemini-3.1-flash-lite.md](google/gemini-3.1-flash-lite.md) |
 | Gemini 3.1 Pro (Preview) | Google | Gemini Pro | 3.1 | preview | 2026-02-19 | - | [google/gemini-3.1-pro-preview.md](google/gemini-3.1-pro-preview.md) |
+| Gemini 3 Pro Image (Nano Banana Pro) | Google | Gemini Nano Banana Pro | 3 | ga | 2025-11-20 | - | [google/gemini-3-pro-image.md](google/gemini-3-pro-image.md) |
 | Gemma 3 270M (instruction-tuned) | Google | Gemma | 3 | ga | 2025-08-14 | - | [google/gemma-3-270m-it.md](google/gemma-3-270m-it.md) |
 | Gemma 3n E2B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-06-26 | - | [google/gemma-3n-e2b-it.md](google/gemma-3n-e2b-it.md) |
 | Gemma 3n E4B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-06-26 | - | [google/gemma-3n-e4b-it.md](google/gemma-3n-e4b-it.md) |
@@ -326,11 +335,11 @@ and run `make render`.
 | Mistral 5 Flash | Mistral | Mistral Flash | 5 | preview | 2026-12-17 | - | [mistral/mistral-5-flash.md](mistral/mistral-5-flash.md) |
 | Mistral 5 Nano | Mistral | Mistral Nano | 5 | preview | 2026-12-17 | - | [mistral/mistral-5-nano.md](mistral/mistral-5-nano.md) |
 | Voxtral TTS 3 | Mistral | Voxtral TTS | 3 | preview | 2026-10-20 | voice, no duplex | [mistral/voxtral-mini-tts-3-0.md](mistral/voxtral-mini-tts-3-0.md) |
-| Mistral Large 4 | Mistral | Mistral Large | 4 | preview | 2026-10-06 | - | [mistral/mistral-large-4.md](mistral/mistral-large-4.md) |
+| Mistral Large 4 | Mistral | Mistral Large | 4 | ga | 2026-10-06 | - | [mistral/mistral-large-4.md](mistral/mistral-large-4.md) |
 | Mistral Medium 3.5 | Mistral | Mistral Medium | 3.5 | deprecated (retires 2027-04-30) | 2026-04-28 | - | [mistral/mistral-medium-3-5.md](mistral/mistral-medium-3-5.md) |
 | Mistral Small 4 | Mistral | Mistral Small | 4 | ga | 2026-03-16 | - | [mistral/mistral-small-2603.md](mistral/mistral-small-2603.md) |
 | Mistral Large 3 | Mistral | Mistral Large | 3 | deprecated (retires 2027-04-30) | 2025-12-02 | - | [mistral/mistral-large-3.md](mistral/mistral-large-3.md) |
-| Kimi K2.7 Code | Moonshot (Kimi) | Kimi K Code | 2.7 | ga | unknown | - | [moonshot/kimi-k2.7-code.md](moonshot/kimi-k2.7-code.md) |
+| Kimi K2.7 Code | Moonshot (Kimi) | Kimi K Code | 2.7 | deprecated | unknown | - | [moonshot/kimi-k2.7-code.md](moonshot/kimi-k2.7-code.md) |
 | Kimi K3.1 Pro | Moonshot (Kimi) | Kimi K | 3.1 | ga | 2026-10-23 | - | [moonshot/kimi-k3.1-pro.md](moonshot/kimi-k3.1-pro.md) |
 | Kimi K3.1 Pro Highspeed | Moonshot (Kimi) | Kimi K | 3.1 | ga | 2026-10-23 | - | [moonshot/kimi-k3.1-pro-highspeed.md](moonshot/kimi-k3.1-pro-highspeed.md) |
 | Kimi K3 | Moonshot (Kimi) | Kimi K | 3 | ga | 2026-07-16 | - | [moonshot/kimi-k3.md](moonshot/kimi-k3.md) |
@@ -345,6 +354,8 @@ and run `make render`.
 | GPT-Live 1.1 | OpenAI | GPT Live | 1.1 | ga | 2026-11-19 | full-duplex voice | [openai/gpt-live-1.1.md](openai/gpt-live-1.1.md) |
 | GPT-6.2 Astra | OpenAI | GPT Astra | 6.2 | ga | 2026-11-17 | - | [openai/gpt-6.2-astra.md](openai/gpt-6.2-astra.md) |
 | GPT-6.2 Sol | OpenAI | GPT Sol | 6.2 | ga | 2026-11-17 | - | [openai/gpt-6.2-sol.md](openai/gpt-6.2-sol.md) |
+| GPT-Image-2.6 Flare | OpenAI | GPT Image Flare | 2.6 | ga | 2026-11-04 | - | [openai/gpt-image-2.6-flare.md](openai/gpt-image-2.6-flare.md) |
+| GPT-Image-2.6 Sunburst | OpenAI | GPT Image Sunburst | 2.6 | ga | 2026-11-04 | - | [openai/gpt-image-2.6-sunburst.md](openai/gpt-image-2.6-sunburst.md) |
 | GPT-6.1 Terra | OpenAI | GPT Terra | 6.1 | ga | 2026-10-26 | - | [openai/gpt-6.1-terra.md](openai/gpt-6.1-terra.md) |
 | GPT-6.1 Sol | OpenAI | GPT Sol | 6.1 | ga | 2026-09-29 | - | [openai/gpt-6.1-sol.md](openai/gpt-6.1-sol.md) |
 | GPT-6 Luna | OpenAI | GPT Luna | 6 | ga | 2026-09-22 | - | [openai/gpt-6-luna.md](openai/gpt-6-luna.md) |
@@ -379,20 +390,20 @@ and run `make render`.
 | Grok Build 0.1 | SpaceXAI | Grok Build | 0.1 | deprecated (retires 2026-11-19) | 2026-05-29 | - | [xai/grok-build-0.1.md](xai/grok-build-0.1.md) |
 | Speechify Simba 3.5 | Speechify | Speechify Simba | 3.5 | ga | 2026-10-21 | voice, no duplex | [speechify/simba-3.5.md](speechify/simba-3.5.md) |
 | Speechify Simba 3.2 | Speechify | Speechify Simba | 3.2 | ga | 2026-07-08 | voice, no duplex | [speechify/simba-3.2.md](speechify/simba-3.2.md) |
-| StepAudio 3 Realtime (preview) | StepFun | StepAudio Realtime | 3 | preview | 2026-09-15 | full-duplex voice | [stepfun/stepaudio-3-realtime-preview.md](stepfun/stepaudio-3-realtime-preview.md) |
-| StepAudio 2.5 Realtime | StepFun | StepAudio Realtime | 2.5 | ga | 2026-05-24 | half-duplex voice | [stepfun/stepaudio-2.5-realtime.md](stepfun/stepaudio-2.5-realtime.md) |
+| StepAudio 3 Realtime (preview) | StepFun | StepAudio Realtime | 3 | retiring (retires 2026-12-31) | 2026-09-15 | full-duplex voice | [stepfun/stepaudio-3-realtime-preview.md](stepfun/stepaudio-3-realtime-preview.md) |
+| StepAudio 2.5 Realtime | StepFun | StepAudio Realtime | 2.5 | retiring (retires 2026-12-24) | 2026-05-24 | half-duplex voice | [stepfun/stepaudio-2.5-realtime.md](stepfun/stepaudio-2.5-realtime.md) |
 | Step-Audio-EditX | StepFun | Step-Audio EditX | unknown | ga | 2025-11-12 | voice, no duplex | [stepfun/step-audio-editx.md](stepfun/step-audio-editx.md) |
 | Tencent Hy4 preview | Tencent | Tencent Hy | 4 | preview | 2026-08-28 | - | [other/hy4-preview.md](other/hy4-preview.md) |
 | Tencent Hy3 | Tencent | Tencent Hy | 3 | ga | 2026-07-06 | - | [other/hy3.md](other/hy3.md) |
 | Inkling 2 Mini | Thinking Machines Lab | Inkling | 2 | ga | 2026-11-20 | - | [other/inkling-2-mini.md](other/inkling-2-mini.md) |
 | Inkling 2 Small | Thinking Machines Lab | Inkling | 2 | ga | 2026-11-05 | - | [other/inkling-2-small.md](other/inkling-2-small.md) |
 | Inkling-Small | Thinking Machines Lab | Inkling | unknown | ga | 2026-07-30 | - | [other/inkling-small.md](other/inkling-small.md) |
-| Inkling | Thinking Machines Lab | Inkling | unknown | ga | 2026-07-15 | - | [other/inkling.md](other/inkling.md) |
+| Inkling | Thinking Machines Lab | Inkling | unknown | deprecated (retires 2026-12-14) | 2026-07-15 | - | [other/inkling.md](other/inkling.md) |
 | Jev 1.14 | TypeSafe AI | Jev | 1.14 | preview | 2026-10-14 | - | [typesafe/jev-1.14.0.md](typesafe/jev-1.14.0.md) |
 | Jev 1.13 | TypeSafe AI | Jev | 1.13 | preview | 2026-09-15 | - | [typesafe/jev-1.13.0.md](typesafe/jev-1.13.0.md) |
 | MiMo-V2.6-Flash | Xiaomi | MiMo Flash | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-flash.md](other/mimo-v2.6-flash.md) |
 | MiMo-V2.6-Pro | Xiaomi | MiMo Pro | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-pro.md](other/mimo-v2.6-pro.md) |
-| GLM-5.4 | Zhipu (GLM) | GLM | 5.4 | ga | unknown | - | [zai/glm-5.4.md](zai/glm-5.4.md) |
+| GLM-5.4 | Zhipu (GLM) | GLM | 5.4 | ga | 2026-11-23 | - | [zai/glm-5.4.md](zai/glm-5.4.md) |
 | GLM-5.3-FlashX | Zhipu (GLM) | GLM FlashX | 5.3 | ga | 2026-09-18 | - | [zai/glm-5.3-flashx.md](zai/glm-5.3-flashx.md) |
 | GLM-5.3-Flash | Zhipu (GLM) | GLM Flash | 5.3 | ga | 2026-08-26 | - | [zai/glm-5.3-flash.md](zai/glm-5.3-flash.md) |
 | GLM-5.3 | Zhipu (GLM) | GLM | 5.3 | ga | 2026-08-18 | - | [zai/glm-5.3.md](zai/glm-5.3.md) |

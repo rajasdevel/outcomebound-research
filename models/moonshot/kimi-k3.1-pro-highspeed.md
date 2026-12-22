@@ -1,37 +1,49 @@
 ---
-last_checked: 2026-10-28
-volatility: VOLATILE (new model, weights, API constraints and provider routes can change)
+last_checked: 2026-12-22
+volatility: VOLATILE (new serving variant; prices, speed measurements and routes can change)
 sources:
-  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md (read 2026-12-20)
-  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE (read 2026-12-20)
-  - https://www.kimi.ai/blog/kimi-k3-1-pro
-  - https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart
-  - https://platform.kimi.ai/docs/api/models-overview
-  - https://platform.kimi.ai/docs/guide/use-reasoning-effort
-  - https://platform.kimi.ai/docs/guide/response_format
-  - https://platform.kimi.ai/docs/pricing/chat
-  - https://platform.kimi.ai/docs/models
-  - https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway
-  - https://vercel.com/ai-gateway/models/kimi-k3.1-pro
-  - https://vercel.com/ai-gateway/models/kimi-k3.1-pro-highspeed
-  - https://artificialanalysis.ai/models/kimi-k3-1-pro
-  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
-  - https://www.tbench.ai/
-  - https://artificialanalysis.ai/agents/coding-agents
-  - https://metr.org/time-horizons/
+  - https://www.kimi.ai/blog/kimi-k3-1-pro (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/models-overview (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-reasoning-effort (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-thinking-models (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-tool-choice (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/tool-calling-best-practices (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/tool-call-repeat (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/response_format (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/context-caching (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/prompt-best-practice (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-partial-mode-feature-of-kimi-api (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/chat (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/messages (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/responses (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/troubleshooting (read 2026-12-22)
+  - https://platform.kimi.ai/docs/pricing/chat (read 2026-12-22)
+  - https://platform.kimi.ai/docs/pricing/batch (read 2026-12-22)
+  - https://platform.kimi.ai/docs/models (read 2026-12-22)
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md (read 2026-12-22)
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE (read 2026-12-22)
+  - https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=12 (read 2026-12-22)
+  - https://artificialanalysis.ai/models/kimi-k3-1-pro (read 2026-12-22)
+  - https://artificialanalysis.ai/models/kimi-k3-1-pro/providers (read 2026-12-22)
+  - https://artificialanalysis.ai/agents/coding-agents (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.vals.ai/models/kimi_kimi-k3.1-pro (read 2026-12-22)
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
+  - https://metr.org/time-horizons/ (read 2026-12-22)
+  - https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints (read 2026-12-22)
+  - https://vercel.com/ai-gateway/models/kimi-k3.1-pro-highspeed (read 2026-12-22)
+  - https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway (read 2026-12-22)
 ---
 
 # Kimi K3.1 Pro Highspeed
 
-**Weights [as-of 2026-12-20].** Moonshot publishes K3.1 Pro weights [k31-weights].
-The Kimi K3.1-Pro License sets terms for commercial use. If the licensee or an affiliate
-runs a Model as a Service business and group revenue exceeds US$20 million in any
-consecutive 12 months, commercial use requires a separate agreement. Section 3 also
-requires a visible model name for products above its usage or revenue thresholds.
-Section 4 exempts defined internal use and access through official products or certified
-inference partners from both conditions [k31-license].
-
-Highspeed is Moonshot's faster serving variant of Kimi K3.1 Pro. Moonshot claims the same intelligence and 2–3 times the speed; this was not independently tested. The API is available. L [launch] [models].
+Kimi K3.1 Pro Highspeed is Moonshot's faster serving variant of [Kimi K3.1 Pro](kimi-k3.1-pro.md), in the Kimi K
+class, generation 3.1, released with it on 2026-10-23. Moonshot describes the same intelligence at 2 to 3 times the
+speed, at twice the input and output price. Moonshot presents it for more responsive interactions. L [launch] [models]
+[pricing] [gateway-release].
 
 ## At a glance
 
@@ -46,97 +58,183 @@ Highspeed is Moonshot's faster serving variant of Kimi K3.1 Pro. Moonshot claims
 | Released | 2026-10-23 |
 | Status | ga |
 | Weights | unknown |
-| Access | Kimi API: Chat Completions, Responses and Anthropic-compatible Messages; Kimi apps, Kimi Work and Kimi Code; Vercel AI Gateway (catalog listing; account access not tested) |
+| Access | Kimi API: Chat Completions, Responses and Anthropic-compatible Messages; Kimi.ai, Kimi Work and Kimi Code; Vercel AI Gateway (account access not tested) |
 | Context window | 1,048,576 tokens |
 | Max output | 1,048,576 tokens |
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: low, high, max (default max) |
-| Price | $4 in / $20 out per Mtok; cached input $0.2; Vercel AI Gateway listing: USD per million tokens, cache write $4 [gateway-highspeed]. Cache read is $0.20, not twice the standard variant. Direct Moonshot numeric prices did not render; these figures establish this gateway route only. |
+| Price | $4 in / $20 out per Mtok; cached input $0.2; Moonshot list price; cache write 4.00 (5 min) or 8.00 (1 h); cache hits cost the same as on Pro; the pricing pages name no Batch rate for this id; taxes excluded. |
 | Key benchmarks | none recorded |
-| Other benchmarks | none recorded |
-| Prompting guides | [platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart); [platform.kimi.ai/docs/api/models-overview](https://platform.kimi.ai/docs/api/models-overview); [platform.kimi.ai/docs/guide/use-reasoning-effort](https://platform.kimi.ai/docs/guide/use-reasoning-effort); [platform.kimi.ai/docs/guide/response_format](https://platform.kimi.ai/docs/guide/response_format) |
+| Other benchmarks | Artificial Analysis output speed (tokens per second): 144.0 (max effort; Moonshot's own high-speed endpoint; averaged over the past 5 days on the read date; standard endpoint 35.2, Artificial Analysis, independent) [aa-providers](https://artificialanalysis.ai/models/kimi-k3-1-pro/providers); Artificial Analysis time to first answer token (seconds, lower is better): 39.9 (max effort; Moonshot's own high-speed endpoint; averaged over the past 5 days on the read date; standard endpoint 142.0, Artificial Analysis, independent) [aa-providers](https://artificialanalysis.ai/models/kimi-k3-1-pro/providers); Artificial Analysis time per index task (minutes, lower is better): 9.4 (max effort; output tokens divided by end-to-end speed; standard endpoint 38.5, Artificial Analysis, independent) [aa-providers](https://artificialanalysis.ai/models/kimi-k3-1-pro/providers); Artificial Analysis Endpoint Accuracy Index v1.1 (percent of reference): 99 (max effort; BFCL v4-500, HLE-250 and AA-LCR-25; standard endpoint also 99; snapshot dated 2026-11-08 (standard 2026-11-10), Artificial Analysis, independent) [aa-providers](https://artificialanalysis.ai/models/kimi-k3-1-pro/providers) |
+| Prompting guides | [platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart); [platform.kimi.ai/docs/api/models-overview](https://platform.kimi.ai/docs/api/models-overview); [platform.kimi.ai/docs/guide/use-reasoning-effort](https://platform.kimi.ai/docs/guide/use-reasoning-effort); [platform.kimi.ai/docs/guide/use-thinking-models](https://platform.kimi.ai/docs/guide/use-thinking-models); [platform.kimi.ai/docs/guide/use-tool-choice](https://platform.kimi.ai/docs/guide/use-tool-choice); [platform.kimi.ai/docs/guide/tool-calling-best-practices](https://platform.kimi.ai/docs/guide/tool-calling-best-practices); [platform.kimi.ai/docs/guide/use-dynamic-tool-loading](https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading); [platform.kimi.ai/docs/guide/tool-call-repeat](https://platform.kimi.ai/docs/guide/tool-call-repeat); [platform.kimi.ai/docs/guide/response_format](https://platform.kimi.ai/docs/guide/response_format); [platform.kimi.ai/docs/guide/context-caching](https://platform.kimi.ai/docs/guide/context-caching); [platform.kimi.ai/docs/guide/prompt-best-practice](https://platform.kimi.ai/docs/guide/prompt-best-practice) |
 | System card | unknown |
 | Model page | [platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) |
-| Card checked | 2026-10-28 |
-| Not found | system_card: no separate system card verified. The launch blog reports a training-data-removal experiment on an internal cyber benchmark, not general deployment safety.; max_output: 1,048,576 is the Vercel route limit, including reasoning; the context is shared by prompt and response. A direct Moonshot output ceiling was not established.; pricing_usd_per_mtok: numeric values are the Vercel route listing; direct Moonshot prices were not established from its empty rendered pricing table.; SWE-Bench Pro (Scale, public V2): K3 appears on the Full table, but no K3.1 Pro Highspeed row was found; do not transfer K3 results.; Terminal-Bench 4.0 independent leaderboard: table rows did not render; independent result UNVERIFIED.; Artificial Analysis Coding Agent Index: no K3.1 Pro Highspeed score was verified from the chart text.; METR 50% time horizon: no K3.1 Pro Highspeed result verified; the graph did not render and the page says it is no longer actively updated.; released: 2026-10-23 is the dated Vercel availability record; the Moonshot launch blog carries no exact launch date.; Artificial Analysis Intelligence Index: no separate Highspeed result verified; the standard endpoint score is not a Highspeed measurement.; Terminal-Bench 4.0 maker result: no separate Highspeed result verified; the standard endpoint result is not transferred.; max_output: the shared-context caveat applies; an independent direct-route Highspeed output ceiling was not verified.; benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update.; weights: no separate Highspeed checkpoint verified. The published weights are for K3.1 Pro [k31-weights]. |
+| Card checked | 2026-12-22 |
+| Not found | weights: no separate Highspeed checkpoint found among Moonshot's newest Hugging Face repositories, and no Moonshot source says which weights the endpoint serves beyond calling it a variant of K3.1 Pro; an aggregator lists the route as mxfp4 [openrouter].; system_card: none found; the launch post's cybersecurity section names K3.1 Pro only.; SWE-Bench Pro (Scale, public V2): no Highspeed row found.; Terminal-Bench: no row for this endpoint on the tbench.ai 4.0 or 4.1 board, and no result found on Vals or in Moonshot's tables; Pro scores are not copied.; Artificial Analysis Intelligence Index: no score for the Highspeed endpoint; the model-page score is Moonshot's standard endpoint.; Artificial Analysis Coding Agent Index: no Highspeed row.; METR 50% time horizon: no Highspeed result found. |
 <!-- card:end -->
 
 ## How to instruct it
 
+Moonshot gives no separate prompting advice for this id. Its quickstart and parameter pages treat it as a K3.1 Pro
+variant, so the [Pro file](kimi-k3.1-pro.md#how-to-instruct-it) applies, with the notes below. L [quickstart]
+[parameters].
+
 ### Setting up the prompt
 
-The [standard variant](kimi-k3.1-pro.md#setting-up-the-prompt) gives the common prompt setup. Use the Highspeed API id. L [models].
+The id is `kimi-k3.1-pro-highspeed`, and [Pro's prompt setup](kimi-k3.1-pro.md#setting-up-the-prompt) applies. No
+source read reports that the two need different prompts, and none compares their behaviour on the same prompts.
+L [models].
 
 ### Reasoning and effort
 
-The same three effort levels and default apply; thinking stays on. See the [standard variant](kimi-k3.1-pro.md#reasoning-and-effort). L [parameters].
+`low`, `high` and `max`, default `max`; thinking cannot be turned off. Return the model's whole turn on the next
+request; the field names differ by protocol (see Tools and agents). Moonshot says lower levels reduce latency and token
+use. No source scores or times this endpoint by level.
+L [parameters] [troubleshooting]. See [effort](kimi-k3.1-pro.md#reasoning-and-effort).
 
 ### Output: format, length, tone
 
-The [standard variant](kimi-k3.1-pro.md#output-format-length-tone) describes streaming and partial output. No distinct Highspeed verbosity control was verified. L [quickstart].
+Same controls: `max_completion_tokens` (default 131,072, up to 1,048,576), stop strings and Partial Mode. The Partial
+Mode guide's examples use Pro and say to swap in this id as `model`; its behaviour on this endpoint is UNVERIFIED. L
+[partial]. Stream
+the reply: reasoning still arrives before the answer, and the measured wait for the first answer token at `max` is
+about 40 seconds. L [chat-api], M [aa-providers].
 
 ### Tools and agents
 
-The [standard variant](kimi-k3.1-pro.md#tools-and-agents) gives the shared parameter constraints and continuation requirements. L [parameters].
+The Chat Completions schema covers both K3.1 ids with one definition, and the Messages and Responses pages list both.
+Tool choice, strict functions, dynamic loading and repeated-call handling are as on
+[Pro](kimi-k3.1-pro.md#tools-and-agents). The replay format differs by protocol: Chat Completions, Responses and
+Messages use different fields for reasoning, tool results and call ids
+([table](kimi-k3.1-pro.md#history-and-tool-results-by-protocol)). L [chat-api] [messages-api] [responses-api].
 
 ### Coding
 
-No independent Highspeed coding result was verified. The standard endpoint's benchmark scores are not copied here.
+No coding benchmark was run on this endpoint in the sources read. Do not carry Pro's scores over as a measurement of
+it, although Moonshot says intelligence is the same. The harness setup in
+[Pro's notes](kimi-k3.1-pro.md#coding) was not checked for the Highspeed id. Moonshot's launch post offers Highspeed in
+Kimi Code, among other places. L [models] [launch].
 
 ### Long context and retrieval
 
-The K3-series context limit applies. Vercel's route lists the shared context and maximum output; a direct Moonshot output ceiling was not established. L [parameters] [gateway-highspeed].
+The window is 1,048,576 tokens, shared by input and output. If input plus `max_completion_tokens` exceeds it, Chat
+Completions lowers the output limit for that request; the input alone must be below the window. L [chat-api]. Caching
+works as on Pro, at different write prices: $4.00 per million tokens for
+5 minutes and $8.00 for one hour. A cache hit costs $0.20, the same as on Pro. L [pricing] [models].
+See [long context](kimi-k3.1-pro.md#long-context-and-retrieval).
 
 ### Structured output
 
-See the [standard variant](kimi-k3.1-pro.md#structured-output) for the documented schema interface. Separate Highspeed schema reliability was not measured.
+The fields and cautions are those of [Pro](kimi-k3.1-pro.md#structured-output): `response_format` (Chat Completions),
+`text.format` (Responses) and `output_config.format` (Messages). With `json_object`, on Chat Completions only, the prompt must ask for JSON. The
+fields to read and the cut-off signal differ by protocol, as listed there. No
+source measures schema reliability for this endpoint. Moonshot states that Partial Mode (Chat Completions) works with simple
+`json_schema` output for `kimi-k3.1-pro` and `kimi-k3`; the combination on this id is UNVERIFIED. L [chat-api]
+[format] [partial].
 
 ### Images, audio, other inputs
 
-The shared quickstart documents image and video requests. It establishes no audio interface. L [quickstart].
+The Chat Completions schema gives both ids the same message format, so image and video parts apply there, although
+the vision guide names only `kimi-k3.1-pro` and `kimi-k3`. No audio interface is documented. L [chat-api]. See [inputs](kimi-k3.1-pro.md#images-audio-other-inputs).
 
 ### Sampling and API parameters
 
-Moonshot explicitly applies K3's parameter constraints to Highspeed. See the [standard variant](kimi-k3.1-pro.md#sampling-and-api-parameters). L [parameters].
+K3 series constraints apply: `temperature` 1.0, `top_p` 0.95, `n` 1 and zero penalties are fixed, and `thinking` is
+not supported. L [parameters].
 
 ### Migrating from the previous generation
 
-Select `kimi-k3.1-pro-highspeed` and retain the same API constraints. Route prices differ; Vercel lists the same cache-read rate as standard, with higher input, output and cache-write rates. L [models] [gateway-highspeed].
+K3 had no high-speed id in the pages read. From K3 or K3.1 Pro, change the model id; from K2.7 Code Highspeed, also
+remove `thinking` and use `reasoning_effort`. Then check the price: input and output are $4 and $20 against $2 and
+$10 on Pro and $3 and $15 on K3. The pricing pages name Batch only for `kimi-k3.1-pro` and `kimi-k3` in the K3
+series. L [parameters] [pricing] [batch].
 
 ## What the system card reports
 
-No distinct Highspeed system card was verified. The [standard variant](kimi-k3.1-pro.md#what-the-system-card-reports) describes the maker's launch safety experiment; a separate Highspeed evaluation was not established.
+No system card exists for this variant in the pages read, and the launch post's cybersecurity section names K3.1 Pro
+only. No separate Moonshot safety evaluation of the endpoint was found. See the
+[Pro section](kimi-k3.1-pro.md#what-the-system-card-reports), which applies only as far as the served model is the
+same. No Moonshot page read states which weights or quantization the endpoint runs. L [launch]. An aggregator's
+listing of Moonshot's own high-speed route gives `mxfp4`, the same as for its standard route. A [openrouter].
 
 ## Behaviour observed in practice
 
-The speed ratio is a maker claim. No local run or independent matched comparison was made. L [launch].
+Artificial Analysis measures Moonshot's two endpoints side by side, at `max`. Speed and latency are averages over the
+five days before the read date; the accuracy figures are snapshots dated 2026-11-08 (Highspeed) and 2026-11-10
+(standard). M [aa-providers].
+
+| Measure | Highspeed | Standard |
+| --- | --- | --- |
+| Output tokens per second | 144.0 | 35.2 |
+| Time to first token (seconds) | 5.5 | 3.8 |
+| Time to first answer token (seconds) | 39.9 | 142.0 |
+| Time per index task (minutes) | 9.4 | 38.5 |
+| Cost per index task (USD) | 5.38 | 4.59 |
+| Endpoint Accuracy Index | 99% | 99% |
+
+- **Speed.** Output was about 4 times faster, above Moonshot's 2 to 3 times. The ratio is a moving measurement, not
+  a service promise. M [aa-providers].
+- **First token.** The very first token came later than on the standard endpoint, but the first answer token came far
+  sooner. M [aa-providers].
+- **Cost.** A task cost about 17% more in this index mix, well under double. The cache-hit price is the same on both
+  ids. M [aa-providers], L [pricing].
+- **Accuracy.** The accuracy index re-runs tool-call, knowledge and long-context samples against each endpoint. Both
+  read 99% of the reference, which supports, but does not prove, Moonshot's equivalence statement. It does not test
+  long agent work or coding. M [aa-providers].
+- **Other hosts.** Vercel's page lists this id through four providers. A [gateway-highspeed].
+
+No practitioner report specific to this id was found.
 
 ## Benchmarks
 
-No required benchmark result was verified for this endpoint. The card keeps the gaps explicit instead of transferring standard-model results.
+The endpoint measurements above are the independent results. There is no row for this id from SWE-Bench Pro,
+Terminal-Bench (neither the tbench.ai 4.0 nor the 4.1 board), the Artificial Analysis Intelligence or Coding Agent
+indices, or METR. M [aa] [aa-coding] [tbench] [tbench40]
+[vals] [swe] [metr]. Moonshot's benchmark tables report K3.1 Pro only. L [hf-card]. For those scores, with their
+harnesses, see [Pro benchmarks](kimi-k3.1-pro.md#benchmarks).
 
 ## Open questions
 
-A separate Highspeed checkpoint, direct API output and pricing limits, and independent Highspeed measurements remain unverified.
+- Which weights the endpoint runs, a maker statement of its serving precision, and whether outputs match Pro's on
+  long agent tasks.
+- Whether the measured speed ratio holds under load and at `low` or `high`.
+- Whether Batch is offered for this id.
 
 ## Sources
 
-Read 2026-10-28 unless dated separately; L is vendor documentation.
+All read 2026-12-22. L is maker or vendor, M independent measurement, A practitioner or third party.
 
 - [launch] <https://www.kimi.ai/blog/kimi-k3-1-pro> (L).
 - [quickstart] <https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart> (L).
 - [parameters] <https://platform.kimi.ai/docs/api/models-overview> (L).
+- [effort] <https://platform.kimi.ai/docs/guide/use-reasoning-effort> (L).
+- [thinking] <https://platform.kimi.ai/docs/guide/use-thinking-models> (L).
+- [tool-choice] <https://platform.kimi.ai/docs/guide/use-tool-choice> (L).
+- [tool-practice] <https://platform.kimi.ai/docs/guide/tool-calling-best-practices> (L).
+- [dynamic-tools] <https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading> (L).
+- [tool-repeat] <https://platform.kimi.ai/docs/guide/tool-call-repeat> (L).
+- [format] <https://platform.kimi.ai/docs/guide/response_format> (L).
+- [caching] <https://platform.kimi.ai/docs/guide/context-caching> (L).
+- [prompt-guide] <https://platform.kimi.ai/docs/guide/prompt-best-practice> (L).
+- [partial] <https://platform.kimi.ai/docs/guide/use-partial-mode-feature-of-kimi-api> (L).
+- [chat-api] <https://platform.kimi.ai/docs/api/chat> (L).
+- [messages-api] <https://platform.kimi.ai/docs/api/messages> (L).
+- [responses-api] <https://platform.kimi.ai/docs/api/responses> (L).
+- [troubleshooting] <https://platform.kimi.ai/docs/guide/troubleshooting> (L).
+- [pricing] <https://platform.kimi.ai/docs/pricing/chat> (L).
+- [batch] <https://platform.kimi.ai/docs/pricing/batch> (L).
 - [models] <https://platform.kimi.ai/docs/models> (L).
-- [gateway-release] <https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway> (L).
-- [gateway-highspeed] <https://vercel.com/ai-gateway/models/kimi-k3.1-pro-highspeed> (L).
-
-Benchmark sources checked without a verified Highspeed result:
-
-- [aa] <https://artificialanalysis.ai/models/kimi-k3-1-pro> (M), read 2026-10-28.
-- [swe] <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (M), read 2026-10-28.
-- [tbench] <https://www.tbench.ai/> (M), read 2026-10-28.
-- [coding-index] <https://artificialanalysis.ai/agents/coding-agents> (M), read 2026-10-28.
-- [metr] <https://metr.org/time-horizons/> (M), read 2026-10-28.
-
-- [k31-weights] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md> (L, read 2026-12-20).
-- [k31-license] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE> (L, read 2026-12-20).
+- [hf-card] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md> (L).
+- [license] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE> (L).
+- [hf-list] <https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=12> (L).
+- [aa] <https://artificialanalysis.ai/models/kimi-k3-1-pro> (M).
+- [aa-providers] <https://artificialanalysis.ai/models/kimi-k3-1-pro/providers> (M).
+- [aa-coding] <https://artificialanalysis.ai/agents/coding-agents> (M).
+- [tbench] <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (M).
+- [tbench40] <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (M).
+- [vals] <https://www.vals.ai/models/kimi_kimi-k3.1-pro> (M).
+- [swe] <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (M).
+- [metr] <https://metr.org/time-horizons/> (M).
+- [openrouter] <https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints> (A).
+- [gateway-highspeed] <https://vercel.com/ai-gateway/models/kimi-k3.1-pro-highspeed> (A).
+- [gateway-release] <https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway> (A).

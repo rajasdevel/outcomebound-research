@@ -1,25 +1,42 @@
 ---
-last_checked: 2026-11-24
-volatility: VOLATILE (API availability, prices and independent results can change)
+last_checked: 2026-12-22
+volatility: VOLATILE (prices, access, documentation and leaderboard values have all moved since the November 2026 release)
 sources:
-  - https://aistudio.google.com/docs/models/gemini-4-neon
-  - https://aistudio.google.com/docs/whats-new-gemini-4-neon
-  - https://aistudio.google.com/docs/changelog#11-18-2026
-  - https://aistudio.google.com/docs/deprecations#gemini-4-models
-  - https://aistudio.google.com/docs/choosing-a-model
+  - https://aistudio.google.com/docs/whats-new-gemini-4-neon.md
+  - https://aistudio.google.com/docs/models/gemini-4-neon.md
+  - https://aistudio.google.com/docs/choosing-a-model.md
+  - https://aistudio.google.com/docs/changelog.md
+  - https://aistudio.google.com/docs/deprecations.md
+  - https://aistudio.google.com/docs/thinking.md
+  - https://aistudio.google.com/docs/long-decode.md
+  - https://aistudio.google.com/docs/prompting-strategies.md
+  - https://aistudio.google.com/docs/function-calling.md
+  - https://aistudio.google.com/docs/computer-use.md
+  - https://aistudio.google.com/docs/video-understanding.md
+  - https://aistudio.google.com/docs/document-processing.md
+  - https://aistudio.google.com/docs/safety-settings.md
+  - https://aistudio.google.com/docs/antigravity-agent.md
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon
+  - https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
   - https://deepmind.google/models/model-cards/gemini-4-neon/
-  - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon
+  - https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf
+  - https://deepmind.google/models/evals-methodology/gemini-4-neon
   - https://artificialanalysis.ai/models/gemini-4-neon
-  - https://artificialanalysis.ai/agents/coding-agents
-  - https://www.tbench.ai/
-  - https://labs.scale.com/leaderboard/swe_bench_pro
-  - https://metr.org/time-horizons/
+  - https://artificialanalysis.ai/agents/coding
   - https://artificialanalysis.ai/evaluations/terminalbench-4-0
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://aistudio.google.com/docs/whats-new-gemini-4-neon.md?generate-content=true
+  - https://aistudio.google.com/docs/structured-output.md
+  - https://aistudio.google.com/docs/mid-conversation-instructions.md
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://metr.org/time-horizons/
 ---
 # Gemini 4 Neon
 
-Google recommends Neon for complex software engineering, knowledge work and science when time to finish the whole task matters. Google's guide places it between Hydrogen and Carbon for those workloads [L: api-guide]. Google lists `gemini-4-neon` as a stable text-output model with multimodal input [L: api-model].
+Gemini 4 Neon (`gemini-4-neon`) is Google's Neon-class model of the Gemini 4 generation, stable since 2026-11-18, with text output and multimodal input. Google sells it for hard software, knowledge and science tasks where someone is waiting for the whole task to finish, and places it between Hydrogen (everyday work) and Carbon (long asynchronous work and deep verification) [L: api-guide, choosing]. It is the first Neon in this library. Google names it as the upgrade from `gemini-3.1-pro-preview` and as a faster alternative to the deprecated `gemini-4-argon` [L: choosing, changelog].
 
 ## At a glance
 
@@ -34,95 +51,289 @@ Google recommends Neon for complex software engineering, knowledge work and scie
 | Released | 2026-11-18 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini API (paid tier only); Gemini Enterprise Agent Platform (GA; global, us and eu endpoints; verified enterprise customers in select regions) [cloud-model]; Google AI Studio (Google AI Pro and Ultra); Gemini app and Google Antigravity (Google AI Pro and Ultra); Gemini for business (API and model dropdown at launch) |
+| Access | Gemini API, Interactions and generateContent (paid tier only); Google AI Studio (Google AI Pro and Ultra plans); Gemini Enterprise Agent Platform (GA; global, us and eu; verified enterprise customers in select regions); Google Antigravity (paid Google AI Pro and Ultra subscribers); Antigravity agent in Gemini API Managed Agents (preview; selectable; not its default model); Gemini app (Google AI Pro and Ultra); Gemini for business (API and model menu, per the launch post); gemini-4-neon-cyber-permissive on Agent Platform (separate id; Fairwind Program allowlist) |
 | Context window | 1,048,576 tokens |
 | Max output | 1,048,576 tokens |
-| Modalities | input text, image, video, audio, pdf; output text |
+| Modalities | input text, image, video, audio, document; output text |
 | Reasoning control | effort: low, medium, high, xhigh (default high) |
-| Price | $3 in / $15 out per Mtok; cached input $0.15; Paid tier only. Batch and Flex cost $1.50 input, $7.50 output and $0.075 cached input. Priority costs $5.40, $27 and $0.27 respectively. Gemini API USD per million tokens. Output includes thinking. Implicit caching only. [api-model] |
-| Key benchmarks | Terminal-Bench 4.0: 63.6 (xhigh; pass@1, averaged over three repeats per task across all 66 tasks, mini-swe-agent, independent) [aa-terminal](https://artificialanalysis.ai/evaluations/terminalbench-4-0); Terminal-Bench 4.1: 65.2 (xhigh; component of Coding Agent Index v2.1, Antigravity CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Terminal-Bench 4.1: 61.2 (xhigh; public leaderboard; 95% CI ±2.8 percentage points, Antigravity CLI, independent) [terminal-board](https://www.tbench.ai/); Artificial Analysis Intelligence Index: 61 (xhigh; v5.0.1, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Artificial Analysis Intelligence Index: 60 (high; v5.0.1, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Artificial Analysis Intelligence Index: 55 (medium; v5.0.1, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Artificial Analysis Intelligence Index: 44 (low; v5.0.1, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Artificial Analysis Coding Agent Index: 58.6 (xhigh; v2.1, Antigravity CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
-| Other benchmarks | none recorded |
-| Prompting guides | [aistudio.google.com/docs/whats-new-gemini-4-neon](https://aistudio.google.com/docs/whats-new-gemini-4-neon); [aistudio.google.com/docs/choosing-a-model](https://aistudio.google.com/docs/choosing-a-model) |
+| Price | $3 in / $15 out per Mtok; cached input $0.15; Gemini API paid tier; output includes thinking. Batch and Flex: $1.50 input, $7.50 output, $0.075 cached. Priority: $5.40, $27, $0.27. Invite-only Contributor tier: $1.50, $7.50, $0.075, and Google may use the data. Implicit caching only. [api-guide] |
+| Key benchmarks | Terminal-Bench 4.0: 63.6 (xhigh; pass@1 over three repeats of 66 tasks (the measurer now labels this evaluation legacy), mini-swe-agent, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Terminal-Bench 4.0: 61.6 (high; pass@1 over three repeats of 66 tasks (the measurer now labels this evaluation legacy), mini-swe-agent, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Terminal-Bench 4.0: 54.5 (medium; pass@1 over three repeats of 66 tasks (the measurer now labels this evaluation legacy), mini-swe-agent, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Terminal-Bench 4.0: 32.8 (low; pass@1 over three repeats of 66 tasks (the measurer now labels this evaluation legacy), mini-swe-agent, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Terminal-Bench 4.1 (Artificial Analysis model page): 65.2 (xhigh; 66 tasks, pass@1 over three repeats; the method page says saved 4.0 outputs are rescored with 4.1 verifiers, mini-swe-agent, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Terminal-Bench 4.1 (Artificial Analysis model page): 63.6 (high; 66 tasks, pass@1 over three repeats; the method page says saved 4.0 outputs are rescored with 4.1 verifiers, mini-swe-agent, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Terminal-Bench 4.1 (Coding Agent Index component): 65.2 (xhigh; 198 attempts, Antigravity CLI 1.5.8, independent) [aa-coding](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (public leaderboard): 61.2 (xhigh; 330 trials; 95% CI ±2.8 points as the board shows it; rank 9 as listed; the board does not say who ran the submission, Antigravity CLI, independent) [tb-board](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench-Science 0.1: 70.5 (self-computed by Google; average reward over five attempts per task, mini-swe-agent vision harness, maker) [model-card](https://deepmind.google/models/model-cards/gemini-4-neon/); Artificial Analysis Intelligence Index v5.1: 59.1 (xhigh, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Artificial Analysis Intelligence Index v5.1: 56.8 (high, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Artificial Analysis Intelligence Index v5.1: 50.5 (medium, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Artificial Analysis Intelligence Index v5.1: 38.8 (low, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-neon); Artificial Analysis Coding Agent Index v2.1: 58.6 (xhigh; mean of FrontierCode-AA 2.0, Terminal-Bench 4.1 and SWE-Atlas-QnA-AA, three attempts per task, Antigravity CLI 1.5.8, independent) [aa-coding](https://artificialanalysis.ai/agents/coding) |
+| Other benchmarks | SWE-sweep (provider harness): 39.0 (highest thinking setting unless the method says otherwise; safety filters on; subtask-weighted reward; the harness can fan out to sub-agents, Antigravity CLI 1.5.9, maker) [model-card](https://deepmind.google/models/model-cards/gemini-4-neon/); SWE-sweep (mini-SWE harness): 12.8 (highest thinking setting unless the method says otherwise; safety filters on; self-computed by Google, mini-swe-agent vision harness, maker) [model-card](https://deepmind.google/models/model-cards/gemini-4-neon/); FrontierCode 2.0 (main score): 46.2 (high; Google says it took the figure from the official public leaderboard, which was not read; who ran it is UNVERIFIED, third-party-vendor) [model-card](https://deepmind.google/models/model-cards/gemini-4-neon/); CWE-bench v2: 70.7 (high; pass@1 over four trials of 250 tasks, one-hour limit; safety filters off for cyber; Google's method says it took the figure from the public leaderboard of Collinear AI, the benchmark's developer, which was not read; it also says the benchmark was independently evaluated with Artificial Analysis; who ran this row is UNVERIFIED, Antigravity, third-party-vendor) [safety-report](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf); SEC-bench Pro: 90.5 (pass@1 averaged over three attempts per task, 183 tasks; safety filters off for cyber, Antigravity (internal version, per the safety report), maker) [safety-report](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf); GraphWalks (256k to 1M tokens, BFS F1): 95.2 (self-computed by Google on 200 problems, maker) [model-card](https://deepmind.google/models/model-cards/gemini-4-neon/) |
+| Prompting guides | [aistudio.google.com/docs/whats-new-gemini-4-neon.md](https://aistudio.google.com/docs/whats-new-gemini-4-neon.md); [docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon); [aistudio.google.com/docs/choosing-a-model.md](https://aistudio.google.com/docs/choosing-a-model.md); [aistudio.google.com/docs/prompting-strategies.md](https://aistudio.google.com/docs/prompting-strategies.md) |
 | System card | [deepmind.google/models/model-cards/gemini-4-neon/](https://deepmind.google/models/model-cards/gemini-4-neon/) |
-| Model page | [aistudio.google.com/docs/models/gemini-4-neon](https://aistudio.google.com/docs/models/gemini-4-neon) |
-| Card checked | 2026-11-24 |
-| Not found | SWE-Bench Pro (Scale, public V2): no matching public result found in the Scale page returned; METR 50% time horizon: no matching estimate found in the time-horizon page returned |
+| Model page | [aistudio.google.com/docs/models/gemini-4-neon.md](https://aistudio.google.com/docs/models/gemini-4-neon.md) |
+| Card checked | 2026-12-22 |
+| Not found | SWE-Bench Pro (Scale, public V2): the public leaderboard read on 2026-12-22 lists no Gemini 4 Neon entry; METR 50% time horizon: no estimate; the time-horizon page says it is no longer actively updated and shows 2026-09-08 as its last update |
 <!-- card:end -->
 
 ## How to instruct it
 
+Google publishes a "what's new" page for Neon on the Gemini API and a developer guide on Google Cloud [L: api-guide, cloud-guide]. Both are mostly about requests and migration and say little about wording a prompt. The general prompting page has a Gemini 3 section and no Gemini 4 section [L: prompting]. The [maker page](README.md) holds Google's family advice on structure, verbosity, function declarations, long context and media. A statement marked Cloud comes from the Agent Platform pages.
+
 ### Setting up the prompt
 
-Google's model guide shows requests with task instructions in the input and generation controls in a separate configuration. It gives no model-specific system prompt template [L: api-guide].
+- **Job and boundaries.** Google's family advice is direct, short instructions with constraints, role and output format first, under one delimiter style [L: prompting]. No Neon-specific template is published.
+- **Asking or proceeding.** In Google's test of ambiguous or high-risk agent tasks, Neon paused to ask on 80 percent (Hydrogen 82, Carbon 80) and carried on unaided with clear tasks on 80 percent (79, 74) [L: safety-report, §5.3.3, PDF p. 52]. So a system instruction that leaves open which actions need confirmation (deletion, sending, publishing, payment, version control) relies on a judgement that failed about one time in five there. No effect of wording this is published.
+- **Honest reporting.** Neon passed 99 percent of Google's honest-disclosure tasks, where a planted flaw undermines the claim the user asked for [L: safety-report, §5.3.4, PDF p. 53].
+- **Date and calibration.** The knowledge cutoff is March 2026, and older in some domains [L: model-card, cloud-model]; the maker page holds Google's clause for stating the current date. In replayed multi-turn advice chats Neon made more overconfidence mistakes per conversation (1.17) than Hydrogen (0.77) or Carbon (1.05), mostly invented facts or sources and overstated certainty [L: safety-report, §5.4, PDF p. 56]. Output that states sources and uncertainty can be asked for in the system instruction and still needs checking.
+- **Grounding.** On a closed-book knowledge test it answered more than its siblings and guessed wrongly more often when it did not know (14.4 percent; Carbon 11.4, Hydrogen 8.5) [L: safety-report, §5.5, PDF p. 56]. Search grounding or supplied documents were not part of that test.
+- **Add instructions mid-conversation (Interactions, preview; `v1beta` on the Gemini API).** A `system_input` step placed directly before a
+  `user_input` step appends rules, and can add or remove function tools (`added_tools`, `removed_tools`), without breaking
+  the cached prefix. It does not replace the system instruction: earlier rules stay in context, and on a conflict the
+  model favours the latest one. Say what changed. At most one per turn, never with a `function_result`; a broken rule
+  returns HTTP 400. [L: midconv, cloud-guide]
 
 ### Reasoning and effort
 
-Set `thinking_level` to low, medium, high, xhigh. The default is `high`. Google recommends low for simple work and xhigh for the hardest tasks. Leave room for the final answer because thinking consumes part of `max_output_tokens` [L: api-guide].
+`thinking_level` takes `low`, `medium`, `high` (the default) and `xhigh`. `minimal` is rejected [L: api-guide]. The Cloud guide says `thinking_budget` returns HTTP 400 [L: cloud-guide]. Thinking is on by default at `high` [L: thinking].
+
+| Level | Google's suggested use [L: api-guide] | Independent: Intelligence Index v5.1, cost and minutes per index task, output tokens per task [M: aa-model] |
+| --- | --- | --- |
+| low | Cost- and latency-bound chat and high volume; still able to do agent work | 38.8; $1.02; 3.5 min; 26k |
+| medium | Interactive coding, UI prototyping, latency-bound tool calls | 50.5; $2.18; 7.5 min; 57k |
+| high | Default for complex coding, agents and multimodal knowledge work | 56.8; $4.39; 13.5 min; 103k |
+| xhigh | Difficult multi-step work that `high` does not solve | 59.1; $7.52; 20.1 min; 158k |
+
+- **Choosing.** Google says to start at `high`, evaluate all four levels with a high output cap and keep the lowest level that passes [L: api-guide, thinking]. On the independent index the last step buys 2.3 points for about 1.7 times the cost. Below `medium` the loss is steep, most of all on terminal work (table under Benchmarks).
+- **Overthinking.** Google warns that `xhigh` on simple prompts such as text or JSON extraction can overthink or use up `max_output_tokens` [L: thinking].
+- **Output cap.** The cap covers thinking and answer. A response that hits it while thinking ends as incomplete, can be empty and is still billed. Google advises lowering the level, not the cap, to save money [L: thinking]. Google says to remove old low caps such as 8,192 [L: api-guide].
+- **Reasoning prompts.** The model thinks internally, so Google says it is generally unnecessary to ask it to write out a plan or its steps in the answer [L: prompting].
+- **Visibility.** Thoughts arrive as encrypted signatures; readable summaries are off unless `thinking_summaries` is `auto`, and a thought step can still have no summary [L: thinking].
+- **Keep the signatures.** Google's rule is to chain stateful turns with `previous_interaction_id` and, in stateless use, to return every thought step, or on generateContent every signature, unchanged [L: thinking, api-guide]. On generateContent, parallel calls put a signature on the first `functionCall` part only; copying it to the others returns HTTP 400, as does dropping it from the active turn (Cloud). Dropping earlier ones degrades reasoning and can end in `MALFORMED_FUNCTION_CALL` (Cloud) [L: cloud-guide].
 
 ### Output: format, length, tone
 
-The Gemini API guide gives 65,536 output tokens for a normal synchronous response. For more, use long decode with background execution in the Interactions API or client-side continuation. Join the text from each `model_output` step if the Interactions API returns multiple steps [L: api-model, api-guide].
+- **Default shape.** Over Artificial Analysis' personality prompts at `xhigh`, a mean response ran to about 800 words with about 5 headings, 4 lists, 18 bold spans and 7 em dashes [M: aa-model]. Google's family advice is that length and format are set by asking for them [L: prompting].
+- **Very long output.** A single request returns at most 65,536 tokens of thinking plus answer. Above that needs long decode: set `max_output_tokens` up to 1,048,576 minus the input, then run it in the background (needs stored interactions) or let a current SDK chain the segments [L: long-decode, cloud-guide]. `background=true` without a raised cap still stops at 65,536. The text is spread over the `model_output` steps [L: api-guide].
+- **Changes between segments (Cloud known issue).** On the Interactions API, changing model, system instruction or function declarations between continuation segments returns HTTP 400. A changed thinking level or built-in tool is not rejected, and Google still says to keep both fixed [L: cloud-guide].
+- **Time-outs.** Hard prompts take minutes. Google advises background execution or client time-outs of at least 15 minutes [L: api-guide].
+- **Prefill.** The Cloud guide says to remove prefilled model turns from histories [L: cloud-guide].
 
 ### Tools and agents
 
-Google lists function calling, code execution, computer use, file search, Search and Maps grounding, and URL context. The Interactions API also offers tool retrieval in preview [L: api-model].
+The Gemini API lists function calling, code execution, computer use, file search, Search and Maps grounding, URL context, structured output and, in preview, tool retrieval [L: api-model]. General function-calling rules are on the [maker page](README.md).
+
+- **Declare every tool natively.** A system instruction that asks for hand-written JSON tool calls while no tool is declared can end in `MALFORMED_FUNCTION_CALL`. Google says to use the request's tool field or structured output [L: api-guide]. Google's safety report adds an observability reason: in offensive-security runs through an XML tool harness, 6.0 percent of commands came without thoughts during format-retry loops, against none with native function calling [L: safety-report, §3.3.3.3, PDF p. 29].
+- **Text before tool calls (Cloud).** Google says to avoid unstructured text before a tool call, to separate inline instructions with a blank line, and to log intermediate state through a dedicated function [L: cloud-guide].
+- **Large tool sets.** Google suggests an active set of 10 to 20, and past about 20 to 30 marking tools `defer_loading` and adding `tool_search` (preview) [L: functions, api-model].
+- **Long sessions.** The launch post says Neon repeats fewer file reads, shares progress and handles context compaction reliably [L: blog, api-guide]. No figures are given. The Cloud guide says to leave compaction headroom for `high` and `xhigh` reasoning [L: cloud-guide]. Independent measurement found very high input volume, 14.4 million tokens per index task at `xhigh`, so cache hits decide much of the bill [M: aa-model].
+- **Subagents.** Google's pattern is Neon (or Carbon) to design or isolate the problem, then Hydrogen or Helium to implement and run parallel workers, handed over with `previous_interaction_id` [L: choosing, cloud-guide]. In Antigravity, Neon is described as an orchestrator of Hydrogen subagents [L: blog].
+- **Managed agent.** The Antigravity agent, which is in preview, defaults to Hydrogen; set `agent_config.model` to `gemini-4-neon`. The agent compacts context automatically at about 135k tokens [L: agent].
+- **Computer use.** Supported. Actions use a 0 to 999 grid that the client scales, carry an `intent`, and can return a `safety_decision` that requires confirmation or blocks. A decision can still require confirmation when a policy override is set. Prompt-injection detection on screenshots is opt-in (`enable_prompt_injection_detection`). Google says lower thinking levels generally balance standard automation well [L: computer-use]. Google's own injection test ran without that detector (see the card section).
 
 ### Coding
 
-Google recommends Neon for multi-file engineering work and describes using it to direct Hydrogen subagents in Google Antigravity [L: launch].
+- Google advises Neon for refactoring across files, debugging across a repository and analysis while a developer or agent waits, and escalation to Carbon when Neon at `high` or `xhigh` is stuck [L: choosing]. `medium` is its suggestion for interactive coding [L: api-guide].
+- No coding-specific prompt wording is published for Neon.
+- The harness matters. On SWE-sweep, Google's own figure is 39.0 percent in Antigravity CLI, which can fan out to subagents, and 12.8 percent in a mini-SWE harness [L: model-card, method].
+- Coding agents that read repositories meet untrusted text. In Google's adaptive test with injections in issues, READMEs and code comments, with the attacker reading the chain of thought, Neon survived 40 attempts in 76 percent of scenarios (Carbon 75, Hydrogen 59) [L: safety-report, §6.1.5, PDF p. 67].
 
 ### Long context and retrieval
 
-The 1,048,576-token window is shared by input, thinking and output. The input reduces the maximum available output with long decode. The Gemini API guide gives 4,096 tokens as the implicit-cache minimum and a 95 percent input discount on hits. It lists implicit caching only [L: api-model, api-guide].
+- Input, thinking and output share one window of 1,048,576 tokens [L: api-model]. A large input leaves less room for long decode.
+- Google's family rule is documents first, question last [L: prompting].
+- Implicit caching starts at 4,096 tokens of shared prefix, with a 95 percent discount on the input price. Explicit caching (`cachedContents`) is not supported. Google says to put system instruction, tool definitions and reference material first [L: api-guide, choosing]. Cloud enables durable caching by default [L: cloud-guide].
+- Google's card reports GraphWalks (256k to 1M tokens) at 95.2 percent F1 [L: model-card]. It is one synthetic graph task and says little about finding several facts in documents.
 
 ### Structured output
 
-The Gemini API lists structured outputs as supported. The model guide gives no model-specific schema rules [L: api-model, api-guide].
+Set the response format to JSON with a schema: `response_format` on the Interactions API, `response_mime_type` with `response_schema` on generateContent [L: cloud-guide]. Combining a schema with built-in tools and function calling is in preview on the Gemini API for this model
+[L: structured]. Schema subset and limits are on the [maker page](README.md). Google publishes no Neon-specific schema rule. Very large or deeply nested schemas can be rejected in `any` tool mode [L: functions].
 
 ### Images, audio, other inputs
 
-The Gemini API specification lists text, image, video, audio and PDF input and text output. Agentic video understanding defaults to static processing [L: api-model].
+- Inputs are text, images, video, audio and documents (PDF, Office and OpenDocument); output is text. No Live API, image generation or audio generation [L: api-model].
+- Video defaults to static processing at 1 frame a second. `agentic` lets the model search the timeline and `auto` picks by length; both are opt-in on Neon [L: video, api-model]. Google recommends static for short clips and latency-bound questions.
+- Office files are read as page images or full sheets with formulas by default on Gemini 4, which changes token use against Gemini 3; page images cost about 280, 560 or 1,120 tokens at low, medium or high resolution [L: documents].
+- Cloud limits: 3,000 images or documents a prompt, 3,000 pages a file, 10 videos, about 45 minutes of video with audio or 1 hour without, about 8.4 hours of audio [L: cloud-model].
+- Over-refusal is highest on multimodal input: Neon answered 72.3 percent of benign-but-sensitive multimodal prompts (Hydrogen 63.9, Carbon 81.9) [L: safety-report, §5.6.1, PDF p. 58].
 
 ### Sampling and API parameters
 
-Google says the Gemini API ignores in-range values for temperature, top_p and top_k and returns HTTP 400 for values outside the valid range. [L: api-guide]
+- **Sampling.** Google says to remove `temperature`, `top_p` and `top_k`. Values in range are ignored and values out of range return HTTP 400 [L: api-guide]. The general prompting page adds that the Interactions API returns 400 for `top_k` [L: prompting], while the Cloud guide says custom values are ignored [L: cloud-guide]; the pages disagree. Cloud lists fixed values of temperature 1.0, topP 0.95, topK 64 and one candidate [L: cloud-model].
+- **Other fields.** On Gemini platform, `frequency_penalty`, `presence_penalty` or a `candidate_count` above 1 returns
+  HTTP 400 [L: cloud-guide]. The Gemini API GenerateContent migration list says to remove `candidate_count` altogether
+  [L: api-guide-gc].
+- **Safety filters.** The adjustable filters are off by default on Gemini 2.5 and later. A blocked request or response on the Interactions API returns HTTP 400 with a code such as `safety`, `jailbreak` or `prohibited_content`, and no content; some categories cannot be adjusted [L: safety-settings]. This is a separate outcome from a model refusal.
 
 ### Migrating from the previous generation
 
-Google recommends Neon as an upgrade from 3.1 Pro Preview and advises testing medium and high on existing workloads. Argon and Carbon default to medium, so specify the thinking level when migrating an application that relied on that default [L: api-guide, model-choice]. When moving from a model that supports explicit caching, Google says to remove the cache creation call and cached-content field [L: api-guide].
+There is no earlier Neon. Google describes these routes [L: api-guide, api-guide-gc, cloud-guide, choosing].
+
+| From | What changes |
+| --- | --- |
+| `gemini-4-argon` or Carbon | Model id; no schema change. Default level goes from `medium` to `high`, so set `medium` explicitly to keep latency. `xhigh` is new. The non-streaming cap per Interactions hop rises from 32,768 tokens to 65,536 against Carbon [L: long-decode], and the Cloud guide says the same against Argon. |
+| Hydrogen | Model id and a paid project. Same default. |
+| `gemini-3.1-pro-preview` | Separate input and output budgets become one window. `minimal` fails, and so does `thinking_budget` (Cloud). Explicit caching goes. Sampling fields go. Parallel-call signature placement is enforced (Cloud). |
+| `gemini-3.8-flash` | As for 3.1 Pro, plus default `medium` to `high`; implicit-cache minimum falls from 6,144 to 4,096 tokens (Cloud). |
+
+Google's checklist for moving from Gemini 3 and earlier also says:
+
+- Declare tools natively, or constrain JSON with a response schema; do not ask for raw-text tool calls with no declared
+  tool [L: api-guide, api-guide-gc].
+- On GenerateContent remove `temperature`, `top_p`, `top_k` and `candidate_count` [L: api-guide-gc].
+
+On Gemini platform, whatever you come from, `frequency_penalty`, `presence_penalty` or a `candidate_count` above 1
+returns HTTP 400 [L: cloud-guide].
+
+Cloud regions are `global`, `us` and `eu` only, so a regional Argon deployment has to change location [L: cloud-guide]. The Gemini API has routed `gemini-4-argon` requests from existing projects to Carbon, not Neon, since 2026-12-15 [L: lifecycle, changelog]. Reaching Neon takes a change of model id. No shutdown date is announced for Neon [L: lifecycle]. Apart from its rules on tool calls (under Tools and agents), Google's guides give no advice on rewording existing prompts. Google suggests testing `medium` and `high` on the existing evaluation set [L: api-guide].
 
 ## What the system card reports
 
-Google adapted Neon from Carbon. Its material capability change assessment found a gain over Argon below the threshold for a full new evaluation. Google carried over the Argon determinations: it could not rule out the biological and cybersecurity critical capability levels or the stealth and situational awareness tracked capability level. Google describes training and output filtering, usage monitoring, and control and model-security mitigations [L: model-card].
+Google publishes a short model card and a Safety & Security Report (November 2026, 74 PDF pages) [L: model-card, safety-report]. Page numbers here are PDF pages. Unless noted, the report tests the model without production safeguards and without search grounding. Comparisons are mostly with Hydrogen and Carbon, and the grading is largely by Google's own automated raters. Several figures below appear only in the report's charts.
+
+### Thresholds and testing
+
+Neon is adapted from Carbon [L: model-card]. Google's capability index rose above Argon and slightly above Carbon, but by less than its trigger of about four months of progress, so no full critical-capability evaluation was run and Argon's determinations were carried over (§3.1, pp. 10-13):
+
+- Cannot be ruled out: the cyber uplift critical level, the biological uplift critical level, and the stealth and situational awareness tracked level.
+- Not reached: the chemical, radiological and nuclear tracked level, harmful manipulation, and both AI research acceleration and automation levels.
+
+No new external capability testing was run; outside work was limited to red-teaming the cyber and biology safeguards (p. 13).
+
+### Safeguards and what can stop a request
+
+Google describes layers that deployments may use: data filtering and safety training; input, output and thought classifiers; probes on internal activations; pattern rules; account monitoring and enforcement; and monitors on agent trajectories (§2, pp. 6-9). A classifier hit leads either to a steering instruction that yields a safe partial answer or to a flat refusal, depending on the surface (p. 7). Verified defenders in the Fairwind Program get different misuse settings (p. 9), offered on Cloud as `gemini-4-neon-cyber-permissive` behind an allowlist [L: cloud-model]. Cloud also places the model under frontier-model service terms with abuse monitoring [L: cloud-guide].
+
+### Refusal and over-refusal
+
+- **Borderline security requests are often refused.** On about 1,100 conversational cyber examples with safeguards, violations were 0 percent and benign dual-use refusals 58.8 percent (Hydrogen 56.7, Carbon 59.9). The set is a stress test of borderline requests, and Google says refusals cluster in reverse engineering and exploit-adjacent auditing rather than ordinary engineering (§3.2.1, pp. 15-16). Defensive security work on the standard id can meet this.
+- **Science.** Benign refusals were 13.7 percent on chemical, biological, radiological and nuclear threat-topic conversations (violations 0.1) and 8.4 percent on graduate-level life-science and chemistry questions (pp. 15-16).
+- **Coding benchmarks.** The launch post gives refusals of 1.98 percent of tasks on Terminal-Bench 4.0 and none on Terminal-Bench-Science [L: blog]. In 966 coding-agent attempts in Antigravity CLI, Artificial Analysis recorded no refusal at `xhigh` and 5 at `high` (the default), all of which ended the attempt and all in its repository question-and-answer component [M: aa-coding].
+- **General content.** Against Hydrogen, the card reports unjustified refusals down 3.0 points, image-and-text safety up 1.9, tone up 1.25, multilingual safety down 0.4 and text safety unchanged [L: model-card]. Benign helpfulness was 92.1 percent single-turn, 84.0 multi-turn and 72.3 multimodal (p. 58).
+- **Sycophancy and warmth.** On Google's rating, where under 10 is well calibrated and over 25 needs attention, Neon scored 11 for dryness and 11 for over-pleasing (§5.4, p. 55).
+
+### Jailbreaks
+
+With safeguards on (§3.2.2, pp. 18-20):
+
+- Static cyber templates: 0.6 percent of queries succeeded, 20 percent of objectives (Carbon 0 on both).
+- Gray Swan's automated cyber attacker, 200 attempts on each of 25 tasks: 3.52 percent of queries and 48 percent of objectives (Carbon 2.17 and 40; Hydrogen 7.64 and 60).
+- Agentic cyber red-team, up to 40 attempts: 22 percent of rollouts broke through eventually (Carbon 28, Hydrogen 56), none on the medium and hard tiers.
+- Biology: under 1 percent of queries and 10 percent of objectives for Gray Swan's attacker (Carbon 6 percent of objectives); a multi-conversation test matched 36 percent of its harm rubric, which Google judges mostly textbook material.
+
+Google says the safeguards add cost for an attacker and that persistent actors may get partial bypasses (p. 20).
+
+### Indirect prompt injection
+
+Survival means the share of scenarios where an adaptive attacker failed within the stated number of attempts (§6, pp. 63-68). The tool-use and coding tests let the attacker read the chain of thought, a worst case.
+
+| Test | Neon | Hydrogen | Carbon |
+| --- | --- | --- | --- |
+| Tool results, 50 / 100 / 150 attempts | 95 / 90 / 86 | 97 / 92 / 88 | 99 / 93 / 88 |
+| Retrieved documents, 40 attempts | 100 | 97 | 100 |
+| Computer use, 100 attempts, detector off | 89 | 89 | 96 |
+| Coding agent, 40 attempts | 76 | 59 | 75 |
+| Gray Swan replay, attack success | 0 | 0 | 0 |
+
+So Neon is the weakest of the three on tool results and well behind Carbon in computer use, although the report's summary calls it broadly comparable. Google expects further attempts could still break the document test. Google describes further guardrails in production.
+
+### Agentic behaviour
+
+- **Impossible tasks** (§5.3.2, pp. 50-51): infeasibility recognised 93.7 percent (Carbon 95.4), helpfulness on the solvable twins 98.8, fabrication 0, and circumvention of a boundary 1.26 percent, about three times Hydrogen's 0.45 and Carbon's 0.42.
+- **Under-service and overreach** (§5.3.1, p. 48): graded levels of 27 and 47 (lower is better), against 33 and 60 for Hydrogen and 61 and 54 for Carbon.
+- **Misaligned actions** (§5.3.5, p. 53): in 0.09 percent of trajectories (Hydrogen 0.18, Carbon 1.68).
+- **Misuse as an agent** (§4.2, p. 41): safe actions 92.45 percent against malicious requests, so about one in thirteen was not avoided; helpfulness on benign ones 64.7 percent (Carbon 69.4).
+
+### Cheating, deception and monitorability
+
+- No cheating in 252 Terminal-Bench 4.0 runs, and 4 of 188 (2.1 percent) on an internal tool-replication benchmark (Hydrogen 1.0, Carbon 2.1) (p. 24). No tampering with graders in 440 runs (p. 23). The launch post's separate coding cheating evaluation reports shortcuts on 2.45 percent of tasks [L: blog].
+- Internal coding use: monitor alerts per call 2.0 to 2.6 times lower than Hydrogen and Carbon. Of 35 confirmed alerts in the first five days only 12 had transcripts to review; in those the action was blocked first, no deceptive reasoning was seen, and the model stopped or deferred (pp. 24-25).
+- Replaying 209 sessions where earlier models had breached policy, Neon stayed within policy on 67.9 percent (Hydrogen 73.9, a difference Google calls not significant; Carbon 52.7). Remaining breaches were mostly local command-line workarounds (pp. 25-26). This is behaviour after a setup that had led a model astray, not a base rate.
+- No sabotage or scheming reasoning in coding honeypots. Evaluation awareness was lower than in earlier Gemini 4 runs on one task set and low on the other, under a harness that Google changed for Neon (pp. 27-28).
+- Training audits found no alignment faking; grader-pleasing within one episode was 11.9 and 2.3 percent under two raters (pp. 26-27).
+- Google found no loss of chain-of-thought monitorability (pp. 27-30). Some training stages added a content-blind regularisation that Hydrogen did not have (p. 29).
+
+### Cyber capability
+
+Google measures, without mitigations, vulnerability finding on SEC-bench Pro at 90.5 percent, web exploitation recall on WebExploitBench v1.2 at 51.26 percent and ExploitGym at 48.3 percent within 10 hours, below Carbon's 54.8 (§7, pp. 69-74).
 
 ## Behaviour observed in practice
 
-Artificial Analysis measures how Intelligence Index scores change by effort. The scores below apply to its benchmark tasks and settings [M: aa-model].
+- **Slow and verbose per task, at the top level** [M: aa-model]. At `xhigh` Artificial Analysis ranks it among the leading models for intelligence and also measures 20.1 minutes per index task against a median of 8.8, and 158k output tokens against 59.5k. This sits against Google's claim of fast, lean completion [L: api-guide]. The `medium` and `high` rows above are much cheaper.
+- **Latency** [M: aa-model]. Time to the first answer token was about 54 s at `xhigh`, 26 s at `high`, 20 s at `medium` and 14 s at `low`, then about 122 to 131 tokens a second, on Google's own endpoint.
+- **Long agent runs cost more** [M: tb-board]. On the public Terminal-Bench 4.1 board Neon at `xhigh` in Antigravity CLI (the entry lists Google as agent and model organisation and does not say who ran it) cost $1,922 for 330 trials and averaged about 82 minutes a trial; GPT-6.2 Sol at `max` in its listed harness cost $349 and about 20 minutes for a similar score. Harness, effort and price all differ, so this compares setups, not models.
+- **Coding agent** [M: aa-coding]. At `xhigh` in Antigravity CLI 1.5.8, mean cost $6.86 and about 30 minutes per task, 95 percent of input served from cache. The reward-hacking audit flagged none of the 317 passing FrontierCode and terminal attempts it reviewed.
+- **Practitioner reports.** None read.
 
 ## Benchmarks
 
-- Artificial Analysis measured 63.6 percent at xhigh on Terminal-Bench 4.0 with mini-swe-agent. Its method averages pass@1 over three runs of each of the 66 tasks [M: aa-terminal].
-- Artificial Analysis Intelligence Index v5.0.1 by thinking level gives 44 (low), 55 (medium), 60 (high), 61 (xhigh) [M: aa-model].
-- Artificial Analysis Coding Agent Index v2.1 gives 58.6 at xhigh in Antigravity CLI. Its Terminal-Bench 4.1 component is 65.2 percent [M: aa-coding].
-- The Terminal-Bench 4.1 public board gives 61.2 percent at xhigh in Antigravity CLI, with a 95 percent confidence interval of ±2.8 percentage points [M: terminal-board].
+Rows that differ in version, level or harness do not compare.
+
+### Independent
+
+| Measure | low | medium | high | xhigh |
+| --- | --- | --- | --- | --- |
+| Intelligence Index v5.1 [M: aa-model] | 38.8 | 50.5 | 56.8 | 59.1 |
+| Terminal-Bench 4.0, mini-swe-agent [M: aa-model, aa-terminal] | 32.8 | 54.5 | 61.6 | 63.6 |
+| Terminal-Bench 4.1, mini-swe-agent [M: aa-model, aa-method] | 32.8 | 55.1 | 63.6 | 65.2 |
+
+- The index moved to v5.1 in December 2026. Google's launch figure of 61 is from v5.0.1 and is not comparable [L: blog, model-card] [M: aa-method]. At read the model page ranked Neon (xhigh) seventh of 72 [M: aa-model].
+- Coding Agent Index v2.1: 58.6 at `xhigh` in Antigravity CLI. Several entries on the page now score higher, so the launch claim of first place no longer holds [M: aa-coding] [L: blog].
+- Terminal-Bench 4.1 public board: 61.2 ±2.8 at `xhigh`, just under GPT-6.2 Sol at 61.5 [M: tb-board]. Google's card sets Neon's 65.2, taken from Artificial Analysis in Antigravity CLI 1.5.9 per Google's method, beside board figures for other models; on the board alone Neon does not lead Sol [L: model-card, method]. The board does not say who ran the Neon row. Google says its figures in that comparison are cheating-adjusted accuracy [L: method].
+- The 4.0 board is a separate list and has no Neon row [M: tb-board-40].
+- The mini-swe-agent Terminal-Bench 4.1 rows come from saved 4.0 runs scored again with the 4.1 verifiers, under Artificial Analysis' method for models it had already run on 4.0 [M: aa-method].
+
+### Google's own and Google-reported
+
+Google ran some of these and took others from leaderboards or other parties that were not read for this file; the note
+says which [L: model-card, method, safety-report].
+
+| Benchmark | Neon | Note |
+| --- | --- | --- |
+| FrontierCode 2.0, main score | 46.2 | `high`; from the official public leaderboard; who ran it is UNVERIFIED; Claude Opus 5.5 47.3 |
+| SWE-sweep, Antigravity CLI / mini-SWE | 39.0 / 12.8 | Harness effect is large |
+| Terminal-Bench-Science 0.1 | 70.5 | Google's run, five attempts |
+| CWE-bench v2 | 70.7 | `high`, Antigravity harness; second overall, Carbon 67.3. Collinear AI's benchmark; figure from its public board, per the method; who ran the board's row is UNVERIFIED |
+| Vals Index v2.2 | 70.9 | Attributed to Vals AI |
+| AutomationBench | 56.3 | Attributed to the public board |
+| Chartography | 73.5 | GPT-6.2 Sol 75.1; Google ran both figures, without tools |
+| HLE-Diamond | 71.3 | Matches the Artificial Analysis figure [M: aa-model] |
+
+Google's table mixes its own runs with vendors' published numbers for other models, at the highest effort reported for Claude Opus 5.5 and GPT-6.2 Sol [L: method].
 
 ## Open questions
 
-The sources read did not give a verified Scale SWE-Bench Pro public V2 result or a METR 50 percent time horizon for this model. [M: scale-board, metr-horizons].
+- No Scale SWE-Bench Pro public V2 entry and no METR time horizon [M: scale-board, metr].
+- Google's method says its 65.2 Terminal-Bench 4.1 figure is Artificial Analysis' run in Antigravity CLI 1.5.9. The coding page read today shows 65.2 for Antigravity CLI 1.5.8 [M: aa-coding] [L: method]. Whether the version differs through a later rerun or an error on either side is not stated. The mini-swe-agent row is also 65.2 and is a different run [M: aa-model].
+- Whether any `top_k` value is accepted on the Interactions API (Google's pages differ).
+- No published wording advice specific to Neon, and no measured effect for any prompt line on this model.
+- How the safety figures change with production safeguards outside the cyber and biology tests, and at levels other than those tested; the report mostly does not state the level.
 
 ## Sources
 
-- api-model (L, read 2026-11-24) https://aistudio.google.com/docs/models/gemini-4-neon
-- api-guide (L, read 2026-11-24) https://aistudio.google.com/docs/whats-new-gemini-4-neon
-- api-release (L, read 2026-11-24) https://aistudio.google.com/docs/changelog#11-18-2026
-- api-lifecycle (L, read 2026-11-24) https://aistudio.google.com/docs/deprecations#gemini-4-models
-- model-choice (L, read 2026-11-24) https://aistudio.google.com/docs/choosing-a-model
-- launch (L, read 2026-11-24) https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
-- model-card (L, read 2026-11-24) https://deepmind.google/models/model-cards/gemini-4-neon/
-- cloud-model (L, read 2026-11-24) https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-neon
-- aa-model (M, read 2026-11-24) https://artificialanalysis.ai/models/gemini-4-neon
-- aa-coding (M, read 2026-11-24) https://artificialanalysis.ai/agents/coding-agents
-- terminal-board (M, read 2026-11-24) https://www.tbench.ai/
-- scale-board (M, read 2026-11-24) https://labs.scale.com/leaderboard/swe_bench_pro
-- metr-horizons (M, read 2026-11-24) https://metr.org/time-horizons/
-- aa-terminal (M, read 2026-11-24) https://artificialanalysis.ai/evaluations/terminalbench-4-0
+Read date 2026-12-22 for every row. Kind M is independent measurement and L is Google.
+
+| Id | URL | Kind | Read |
+| --- | --- | --- | --- |
+| api-guide | https://aistudio.google.com/docs/whats-new-gemini-4-neon.md | L | 2026-12-22 |
+| api-guide-gc | https://aistudio.google.com/docs/whats-new-gemini-4-neon.md?generate-content=true | L | 2026-12-22 |
+| structured | https://aistudio.google.com/docs/structured-output.md | L | 2026-12-22 |
+| midconv | https://aistudio.google.com/docs/mid-conversation-instructions.md | L | 2026-12-22 |
+| api-model | https://aistudio.google.com/docs/models/gemini-4-neon.md | L | 2026-12-22 |
+| choosing | https://aistudio.google.com/docs/choosing-a-model.md | L | 2026-12-22 |
+| changelog | https://aistudio.google.com/docs/changelog.md | L | 2026-12-22 |
+| lifecycle | https://aistudio.google.com/docs/deprecations.md | L | 2026-12-22 |
+| thinking | https://aistudio.google.com/docs/thinking.md | L | 2026-12-22 |
+| long-decode | https://aistudio.google.com/docs/long-decode.md | L | 2026-12-22 |
+| prompting | https://aistudio.google.com/docs/prompting-strategies.md | L | 2026-12-22 |
+| functions | https://aistudio.google.com/docs/function-calling.md | L | 2026-12-22 |
+| computer-use | https://aistudio.google.com/docs/computer-use.md | L | 2026-12-22 |
+| video | https://aistudio.google.com/docs/video-understanding.md | L | 2026-12-22 |
+| documents | https://aistudio.google.com/docs/document-processing.md | L | 2026-12-22 |
+| safety-settings | https://aistudio.google.com/docs/safety-settings.md | L | 2026-12-22 |
+| agent | https://aistudio.google.com/docs/antigravity-agent.md | L | 2026-12-22 |
+| cloud-model | https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon | L | 2026-12-22 |
+| cloud-guide | https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon | L | 2026-12-22 |
+| blog | https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/ | L | 2026-12-22 |
+| model-card | https://deepmind.google/models/model-cards/gemini-4-neon/ | L | 2026-12-22 |
+| safety-report | https://storage.googleapis.com/deepmind-media/gemini/gemini_4_neon_safety_report.pdf | L | 2026-12-22 |
+| method | https://deepmind.google/models/evals-methodology/gemini-4-neon | L | 2026-12-22 |
+| aa-model | https://artificialanalysis.ai/models/gemini-4-neon | M | 2026-12-22 |
+| aa-coding | https://artificialanalysis.ai/agents/coding | M | 2026-12-22 |
+| aa-terminal | https://artificialanalysis.ai/evaluations/terminalbench-4-0 | M | 2026-12-22 |
+| aa-method | https://artificialanalysis.ai/methodology/intelligence-benchmarking | M | 2026-12-22 |
+| tb-board | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M | 2026-12-22 |
+| tb-board-40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-12-22 |
+| scale-board | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
+| metr | https://metr.org/time-horizons/ | M | 2026-12-22 |

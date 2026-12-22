@@ -125,18 +125,48 @@ sources:
   - https://developers.openai.com/api/docs/guides/reasoning (read 2026-11-24)
   - https://developers.openai.com/api/docs/guides/responses-multi-agent (read 2026-11-24)
   - https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra (read 2026-11-24)
+  - https://developers.openai.com/api/docs/changelog.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/deprecations.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/pricing.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/models/gpt-6.3-astra.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/image-generation.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/image-prompting.md (read 2026-12-22)
+  - https://deploymentsafety.openai.com/chatgpt-images-2-6 (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/tools-video-understanding.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/persistent-reasoning.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/reasoning.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/prompt-caching.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/responses-multi-agent.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/flex-processing.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/fast-mode.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/background.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live-conversations.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live-delegation.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live-partner-integrations.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live-prompting.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/voice-sip.md?api=live (read 2026-12-22)
+  - https://developers.openai.com/api/reference/resources/live/methods/create.md (read 2026-12-22)
+  - https://deploymentsafety.openai.com/gpt-live-1-1 (read 2026-12-22)
+  - https://deploymentsafety.openai.com/gpt-live-1-2 (read 2026-12-22)
+  - https://deploymentsafety.openai.com/gpt-6-3-astra (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/models (read 2026-12-22)
+  - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai/gpt-6-1-terra (read 2026-12-22)
+  - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-speech (read 2026-12-22)
 ---
 
 # OpenAI models
 
 OpenAI sells closed models through its own API, ChatGPT and Codex, and through Amazon Bedrock and
-Microsoft Foundry, and it has published one family of open-weight models. The GPT-6.2 guide leads with GPT-6.2 Astra and GPT-6.2 Sol [as-of 2026-11-24] [gpt62-guide]. This page holds what the models share: how they are
+Microsoft Foundry, and it has published one family of open-weight models. The GPT-6.2 guide leads with GPT-6.2 Astra and GPT-6.2 Sol [as-of 2026-11-24] [gpt62-guide]. The latest-model guide now covers GPT-6.3 Astra [as-of 2026-12-22] [guide63-dec22]. This page holds what the models share: how they are
 named, the API they use, what OpenAI's prompting guides say, how to read its system cards, and the
 behaviour that holds across them. Each model's own file says what differs for that model. OpenAI also sells voice models (realtime speech-to-speech, full-duplex GPT-Live, translation and transcription), and this page holds their lineage, the Realtime and GPT-Live API guide and the voice prompting guides.
 
 ## Models and lineage
 
-**Card coverage [as-of 2026-12-20].** [GPT-6.3 Astra](gpt-6.3-astra.md), [GPT-Live-1.2](gpt-live-1.2.md). The release and API details in each file have their own sources. Earlier comparisons below retain their original dates.
+**Card coverage [as-of 2026-12-20].** [GPT-6.3 Astra](gpt-6.3-astra.md), [GPT-Live-1.2](gpt-live-1.2.md), and the image models [GPT-Image-2.6 Sunburst](gpt-image-2.6-sunburst.md) and [GPT-Image-2.6 Flare](gpt-image-2.6-flare.md) [as-of 2026-12-22]. The release and API details in each file have their own sources. Earlier comparisons below retain their original dates.
 
 OpenAI's class names changed meaning between generations, so read a class together with its generation.
 
@@ -164,7 +194,7 @@ OpenAI's class names changed meaning between generations, so read a class togeth
 | GPT-6.1 Terra | `gpt-6.1-terra` | 2026-10-26 | none to max | $1 / $5 | visual reasoning, computer use and writing [openai-terra-oct27] |
 | GPT-6 Sol | `gpt-6-sol` | 2026-09-22 | none to max | $2 / $10 | historical Sol generation. Its API page points to GPT-6.1 Sol as successor |
 | GPT-6 Luna | `gpt-6-luna` | 2026-09-22 | none to max | $0.10 / $0.50 | fastest and most cost-effective |
-| GPT-5.6 Sol | `gpt-5.6-sol` | 2026-07-09 | none to max | $4 / $20 | flagship of GPT-5.6; the `gpt-5.6` alias routes to it |
+| GPT-5.6 Sol | `gpt-5.6-sol` | 2026-07-09 | none to max | $5 / $30 Standard, short context [as-of 2026-12-22] [pricing-dec22] | flagship of GPT-5.6; the `gpt-5.6` alias routes to it |
 | GPT-5.6 Terra | `gpt-5.6-terra` | 2026-07-09 | none to max | $2 / $12 | strong performance at a lower price |
 | GPT-5.6 Luna | `gpt-5.6-luna` | 2026-07-09 | none to max | $0.20 / $1.20 | efficient high-volume work |
 | gpt-oss-120b, gpt-oss-20b | the same names | 2025-08-05 | low, medium, high (set in the system prompt) | no maker price | open weights, run anywhere |
@@ -175,19 +205,23 @@ Sources for the table: the model pages [openai-model-gpt-6-astra] [openai-model-
 GPT-5.6 guide [openai-guide-gpt-5.6] and the Hugging Face card [hf-gpt-oss-120b]. GPT-6.1 Sol and GPT-6 Sol
 differ in more than the number: 6.1 Sol has no `none` effort, no tool calling in Chat Completions, a 5%
 cached-input rate (GPT-6.1 Terra also uses 5% [openai-terra-oct27]) and multi-agent delegation in beta [openai-model-gpt-6.1-sol]
-[openai-prompt-caching] [openai-multi-agent]. The GPT-5.6 Sol price is a promotional one that OpenAI says
-holds at least through 2026-11-21; the 20% input and 33% output cut of 2026-08-21 implies a launch price
-of $5 and $30 [openai-changelog] [openai-pricing].
+[openai-prompt-caching] [openai-multi-agent]. A cut of 20% on input and 33% on output on 2026-08-21 put GPT-5.6
+Sol at a promotional $4 and $20, which OpenAI said would hold at least through 2026-11-21
+[openai-changelog] [openai-pricing]. The pricing page now lists $5 and $30 at Standard for requests up to 272,000 input tokens, cached input included,
+and $10 and $45 on the whole request above that [as-of 2026-12-22] [pricing-dec22].
 
 OpenAI released both GPT-6.2 models on 2026-11-17 in its API, ChatGPT Work and Codex.
 The two model pages list Google Cloud in private preview [as-of 2026-11-24].
 [gpt62-launch, gpt62-changelog, gpt62-astra-api, gpt62-sol-api]
 
-What OpenAI says replaced what, from its deprecation page [openai-deprecations]:
+What OpenAI says replaced what, from its deprecation page as read on 2026-12-22 [openai-deprecations]
+[as-of 2026-12-22]:
 
-- The GPT-5 and o3 snapshots that shut down on 2026-12-11 point to `gpt-5.6-sol` (GPT-5, o3, and the Pro
-  snapshots with `reasoning.mode: pro`), `gpt-5.6-terra` (GPT-5 mini) and `gpt-5.6-luna` (GPT-5 nano).
-- GPT-5.3-Codex and GPT-5.1 (shutdown 2027-04-01) point to `gpt-6-sol`, and GPT-5.4 nano to `gpt-6-luna`.
+- The GPT-5 and o3 models that shut down on 2026-12-11 point to `gpt-6.2-sol` (GPT-5, o3, and the Pro
+  models with `reasoning.mode: pro` in the Responses API), `gpt-6.1-terra` (GPT-5 mini) and `gpt-6-luna`
+  (GPT-5 nano). In October the page named GPT-5.6 models for these.
+- GPT-5.3-Codex and GPT-5.1 (shutdown 2027-04-01) point to `gpt-6.2-sol`, and GPT-5.4 nano to
+  `gpt-6-luna`.
 - GPT-5.5 stays in the API. The Codex documentation says it retires from ChatGPT, ChatGPT Work and Codex on
   2026-10-14 and names GPT-6 Sol and GPT-6 Luna as the replacements there [codex-models].
 - **GPT-4 series [as-of 2026-10-31].** On 2026-10-14 OpenAI told developers that GPT-4o
@@ -201,7 +235,7 @@ new naming scheme; GPT-6 Astra on 2026-09-03; GPT-6 Sol and Luna on 2026-09-22 a
 price of their GPT-5.6 namesakes (Artificial Analysis says the same [aa-sol-luna]); GPT-6.1 Sol on
 2026-09-29; GPT-6.1 Terra on 2026-10-26 [as-of 2026-10-27] [openai-changelog-oct27]. Artificial Analysis's model pages mark GPT-5.6 Sol, GPT-5.6 Luna and GPT-6 Sol as deprecated for
 its own benchmarking (pointing to GPT-6 Sol, GPT-6 Luna and GPT-6.1 Sol), which is its label; OpenAI's pages
-show no retirement date for any of them [aa-model-pages] [openai-deprecations].
+show no API retirement date for any of them [aa-model-pages] [openai-deprecations].
 
 OpenAI also ships ChatGPT-only versions. Its August 2026 system-card update says the GPT-5.6 Sol and Luna
 that replaced GPT-5.5 Instant in ChatGPT are newer versions than the July ones that remain in Codex and
@@ -222,7 +256,9 @@ exclusions, rather than missing general-purpose cards:
 
 - `gpt-5.6-cyber` is an alias for purpose-trained cybersecurity models for approved defenders and
   needs separate approval and provisioning. It stays outside the general-purpose language/voice
-  inventory. L [openai-cyber-oct09]; exclusion is this library's scope decision.
+  inventory. L [openai-cyber-oct09]; exclusion is this library's scope decision. The changelog also lists GPT-6
+  Cyber (2026-11-05) and GPT-6.2 Cyber (2026-12-21, for approved organizations); neither has a file here
+  [as-of 2026-12-22] [changelog-dec22].
 - **Rosalind models [as-of 2026-10-31].** GPT-Rosalind (`gpt-rosalind-research`) became generally
   available through trusted access on 2026-09-08 for approved internal life-sciences research.
   GPT-6 Rosalind (`gpt-6-rosalind`) followed on 2026-10-30. Only organizations that are approved for
@@ -235,21 +271,34 @@ exclusions, rather than missing general-purpose cards:
   unrestricted or general-purpose; their specialist coverage remains deferred. L
   [openai-changelog-oct09] [openai-changelog-oct31] [openai-pricing-oct31]; deferral is this
   library's scope decision.
-- **Legal configuration [as-of 2026-11-03].** OpenAI pricing lists `gpt-6-astra-law` as a legal model configuration at $10 input, $1 cached input and $50 output per million tokens; the promotional price lasts at least through 2026-12-31. The listing does not establish its release date, access, API compatibility or whether it is a separate model. L [openai-pricing-nov03].
+- **Legal configuration [as-of 2026-11-03].** OpenAI pricing lists `gpt-6-astra-law` as a legal model configuration at $10 input, $1 cached input and $50 output per million tokens; the promotional price lasts at least through 2026-12-31. The listing does not establish its release date, access, API compatibility or whether it is a separate model. L [openai-pricing-nov03]. The pricing page now also lists `gpt-6.3-astra-law` and `gpt-6.2-astra-law` [as-of 2026-12-22] [pricing-dec22].
 - **Healthcare configurations [as-of 2026-11-25].** OpenAI announced four specialist
   configurations for Responses on 2026-11-24. The release entry leaves eligibility unspecified.
   The [provider page](../../providers/openai.md#api-surface) lists the IDs. This inventory covers
   each as a configuration of its base model. L,
   [API changelog](https://developers.openai.com/api/docs/changelog), read 2026-11-25. The coverage
-  decision is this library's.
-- GPT Image 2.5 Sunburst and Flare (`gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`) shipped on
-  2026-09-08 for image generation and editing. Full image-model research remains deferred because
-  this inventory covers language and voice. L [openai-changelog-oct09]; deferral is this library's
-  scope decision.
+  decision is this library's. On 2026-12-11 OpenAI added Healthcare configurations for GPT-6.3 Astra, GPT-6.1 Terra
+  and GPT-6 Luna, for eligible customers [as-of 2026-12-22] [changelog-dec22].
 
 The Daybreak access tiers are not separate general-purpose model generations. Two open-weight
 classifiers, gpt-oss-safeguard-120b and gpt-oss-safeguard-20b (Hugging Face, 2025-09-18), also have no
-file here [openai-models-list] [hf-openai-org]. The voice models are in the next subsection.
+file here [openai-models-list] [hf-openai-org].
+
+**Codex picker [as-of 2026-12-22].** Since 2026-12-02 most Codex users can no longer pick GPT-5.6 Sol or
+GPT-5.6 Terra. From 2026-12-23 a thread that still uses one of them changes model at its next message: Sol threads move
+to GPT-6.2 Sol and Terra threads to GPT-6.1 Terra. The page points to exceptions for Daybreak Blue and for workspaces
+with UAE inference residency. This is a Codex change, not an API shutdown date. L [codex-dec22].
+
+### Image models [as-of 2026-12-22]
+
+OpenAI released [GPT-Image-2.6 Sunburst](gpt-image-2.6-sunburst.md) (`gpt-image-2.6-sunburst`) and
+[GPT-Image-2.6 Flare](gpt-image-2.6-flare.md) (`gpt-image-2.6-flare`) on 2026-11-04 for image generation and editing.
+They follow GPT-Image-2.5 Sunburst and Flare (2026-09-08), which have no file here. L [changelog-dec22].
+
+On the deprecation page, `gpt-image-2` and its snapshot `gpt-image-2-2026-04-21` shut down on 2027-02-10.
+`gpt-image-1.5`, its snapshot `gpt-image-1.5-2025-12-16`, `gpt-image-1-mini` and `chatgpt-image-latest` are listed
+under past deprecations with a 2026-12-01 shutdown date. The page names the two 2.6 models as replacements for all
+of them. L [deprecations-dec22].
 
 ### Voice models
 
@@ -259,7 +308,7 @@ OpenAI also sells voice models. Speech-to-speech models take speech in and give 
 | --- | --- | --- | --- | --- | --- |
 | GPT-Live-1.2 | `gpt-live-1.2` | 2026-12-18 [as-of 2026-12-20] | Live video over WebRTC (L, [model](https://developers.openai.com/api/docs/models/gpt-live-1.2.md), [changelog](https://developers.openai.com/api/docs/changelog.md)) | $0.05/min active audio, $0.07 with video, $0.02 standby, backend extra | [file](gpt-live-1.2.md) |
 | GPT-Live 1.1 | `gpt-live-1.1` | 2026-11-19 in the API [as-of 2026-11-24] | full-duplex voice model. The API changelog reports clearer pronunciation and more consistent accents. | $0.05/min active, $0.02/min WebRTC standby, backend charged separately | [file](gpt-live-1.1.md) · [changelog](https://developers.openai.com/api/docs/changelog#nov-19) · [price](https://developers.openai.com/api/docs/pricing#live-session-duration) |
-| GPT-Live 1 | `gpt-live-1` | 2026-09-10 in the API; in ChatGPT 2026-07-08 | full-duplex voice model that hands reasoning to a backend | $0.05 per minute of session, backend billed apart | [file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-live-1.md) |
+| GPT-Live 1 | `gpt-live-1` | 2026-09-10 in the API; in ChatGPT 2026-07-08 | full-duplex voice model that hands reasoning to a backend. Deprecated 2026-12-01, shutdown 2027-06-01, replacement `gpt-live-1.1` [as-of 2026-12-22] [deprecations-dec22] | $0.05 per minute of session, backend billed apart | [file](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-live-1.md) |
 | GPT-Realtime-2.1 | `gpt-realtime-2.1` | 2026-07-06 | reasoning speech-to-speech, 128,000-token window | audio $32 in, $64 out per Mtok; text $4 in, $24 out | [file](gpt-realtime-2.1.md) |
 | GPT-Realtime-2.1 Mini | `gpt-realtime-2.1-mini` | 2026-07-06 | smaller, cheaper reasoning speech-to-speech | audio $10 in, $20 out; text $0.60 in, $2.40 out | [file](gpt-realtime-2.1-mini.md) |
 | GPT-Realtime-2 | `gpt-realtime-2` | 2026-05-07 | deprecated. Shutdown 2027-06-01 [as-of 2026-12-20], see the card | as 2.1 | [file](gpt-realtime-2.md) |
@@ -276,7 +325,7 @@ OpenAI also sells voice models. Speech-to-speech models take speech in and give 
 - *Realtime.* [as-of 2026-12-20] OpenAI [deprecated `gpt-realtime-2`](https://developers.openai.com/api/docs/deprecations.md) on 2026-12-01. Shutdown is scheduled for 2027-06-01. The replacement is `gpt-realtime-2.1` (L, read 2026-12-20).
 
    The Realtime API started on 2024-10-01 over WebSockets with `gpt-4o-realtime-preview`. WebRTC came on 2024-12-17. The API became generally available on 2025-08-28 with `gpt-realtime`, and `gpt-realtime-mini` followed on 2025-10-06. GPT-Realtime-1.5 came on 2026-02-23. GPT-Realtime-2 came on 2026-05-07 with reasoning, a 128,000-token window (up from 32,000) and a 32,000-token output limit (up from 4,096). GPT-Realtime-2.1 and 2.1 Mini came on 2026-07-06. The beta interface was removed on 2026-05-12. OpenAI removes `gpt-realtime`, `gpt-4o-realtime`, `gpt-realtime-mini` and `gpt-4o-mini-realtime` on 2027-01-20 and names GPT-Realtime-2.1 and 2.1 Mini as the replacements. GPT-Realtime-1.5 is on no deprecation list on 2026-10-03. It is a third generation of the class and has no file here, because this library keeps two.
-- *Live.* OpenAI launched GPT-Live-1 and GPT-Live-1 mini in ChatGPT Voice on 2026-07-08. The API has GPT-Live-1 only, since 2026-09-10 [openai-live-card]. OpenAI's audio overview says to start a new conversational voice application with GPT-Live [openai-guide-audio].
+- *Live.* OpenAI launched GPT-Live-1 and GPT-Live-1 mini in ChatGPT Voice on 2026-07-08. GPT-Live-1 reached the API on 2026-09-10 [openai-live-card]. The API has since added GPT-Live 1.1 and, on 2026-12-18, GPT-Live-1.2, and has deprecated GPT-Live-1 [as-of 2026-12-22] [changelog-dec22, deprecations-dec22]. OpenAI's audio overview says to start a new conversational voice application with GPT-Live [openai-guide-audio].
 - *Transcription.* The Audio API got `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, `gpt-4o-mini-tts` and `whisper-1` on 2025-03-20. GPT-Realtime-Whisper came on 2026-05-07. GPT-Live-Transcribe and GPT-Transcribe came on 2026-07-28. OpenAI removes `whisper-1`, `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` and `gpt-4o-transcribe-diarize` on 2027-02-26 and names `gpt-live-transcribe` or `gpt-transcribe` as the replacement. Its transcription guide says that existing integrations may keep GPT-4o Transcribe and GPT-Realtime-Whisper, and that they are not the recommended start for new ones [openai-guide-transcription].
 - *Speech synthesis.* [as-of 2026-10-04] The Audio API got `gpt-4o-mini-tts` on 2025-03-20. OpenAI said it was the first of its text-to-speech models that developers could instruct on how to speak, and not only on what to say [openai-blog-audio-models-2025]. The `gpt-4o-mini-tts` name moved to the 2025-12-15 snapshot on 2026-01-13, and the 2025-03-20 snapshot stays under its dated id [openai-changelog]. OpenAI announced on 2026-10-01 that it removes `tts-1`, `tts-1-hd` and both `gpt-4o-mini-tts` snapshots on 2027-01-06, and names GPT-Realtime-2.1 Mini as the replacement for all four. The page does not say how to move a text-to-speech call to that speech-to-speech model [openai-deprecations]. Its pricing page lists `gpt-4o-mini-tts` at $0.60 per Mtok of text in and $12 of audio out, `tts-1` at $15 per million characters and `tts-1-hd` at $30 [openai-pricing]. Only `gpt-4o-mini-tts` has a file here, because only it takes instructions for delivery. `tts-1` and `tts-1-hd` ignore the `instructions` field and have no file [openai-ref-speech].
 - *Chat Completions audio.* `gpt-audio-1.5` (2026-02-23) and `gpt-audio-mini` take and give audio through Chat Completions, without a realtime session. They have no file here. OpenAI removes `gpt-audio`, `gpt-4o-audio` and `gpt-audio-mini` on 2027-01-20 and names `gpt-audio-1.5` as the replacement [openai-changelog] [openai-deprecations].
@@ -292,7 +341,8 @@ Responses API, which keeps reasoning items between calls and takes the newer too
 [openai-reasoning-guide]. In Chat Completions, GPT-6 Astra, GPT-6.1 Sol and GPT-6.1 Terra take no tools [openai-guide-oct27], and GPT-6 Sol
 and GPT-6 Luna call functions only at effort `none` [openai-latest-model]. Every GPT-6 and GPT-5.6 model has a
 1,050,000-token window, at most 922,000 input tokens and 128,000 output tokens, with text and image in and
-text out. Knowledge cutoffs on the model pages: the GPT-5.6 models 2026-02-16, GPT-6 Sol 2026-04-20, GPT-6
+text out. GPT-6.3 Astra has the same three limits, also takes audio input in Responses, and reads video through the
+`video_read` tool; its cutoff is 2026-05-18 [as-of 2026-12-22] [astra63-dec22, changelog-dec22, video-dec22]. Knowledge cutoffs on the model pages: the GPT-5.6 models 2026-02-16, GPT-6 Sol 2026-04-20, GPT-6
 Astra and GPT-6.1 Sol 2026-04-30, GPT-6 Luna 2026-05-18, and GPT-6.1 Terra 2026-06-01 [as-of 2026-10-27] [openai-terra-oct27].
 
 **GPT-6.2 API [as-of 2026-11-24].** Both models support Responses, Chat Completions and Batch.
@@ -306,17 +356,23 @@ Launch and Grow. Limits differ by model and service tier; the [provider file](..
 and each model page give the current limits. Actual organization limits can differ. L
 ([changelog](https://developers.openai.com/api/docs/changelog), read 2026-10-09).
 
-**Tools in the Responses API**, the same list on every model page: web search, file search, image
+**Tools in the Responses API.** The GPT-6 and GPT-5.6 model pages, as read earlier, list: web search, file search, image
 generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP and tool search. The
 listed features are streaming, structured outputs, function calling, image input and prompt caching.
+GPT-6.3 Astra's page adds `video_read`, which the video guide says only that model currently supports [as-of 2026-12-22] [astra63-dec22, video-dec22].
+
+**Image API [as-of 2026-12-22].** `POST /v1/images/generations` and `POST /v1/images/edits` serve the GPT Image models, and the
+Responses API has an image generation tool. What each 2.6 model supports on each route is in
+[Sunburst](gpt-image-2.6-sunburst.md) and [Flare](gpt-image-2.6-flare.md). L [imagegen-dec22, changelog-dec22].
 
 **New with GPT-5.6.** Programmatic tool calling, where the model writes JavaScript that calls eligible tools
 in a hosted runtime with no network, filesystem or Node.js and which works under zero data retention; a
 multi-agent mode, in beta, in which one instance coordinates subagents; explicit prompt caching; persisted
 reasoning across turns; the `max` effort level; and `reasoning.mode: pro`, which does more model work per
 answer and bills it at the model's ordinary token rates [openai-guide-gpt-5.6] [openai-ptc]
-[openai-multi-agent]. The multi-agent page lists GPT-6.1 Sol and all GPT-5.6 models as supported and does
-not list Astra, GPT-6 Sol or GPT-6 Luna, and it says to check the model page before enabling the feature.
+[openai-multi-agent]. The multi-agent page lists the beta for GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.1 Sol and all
+GPT-5.6 models among others, does not list GPT-6 Astra, GPT-6 Sol or GPT-6 Luna, and says to check the model page
+before enabling the feature [as-of 2026-12-22] [multiagent-dec22].
 The GPT-6 guide says GPT-6 supports multi-agent orchestration, and Microsoft Foundry lists multi-agent
 orchestration (preview) for every GPT-6 model it sells [openai-multi-agent] [openai-latest-model]
 [ms-foundry-models].
@@ -325,7 +381,7 @@ orchestration (preview) for every GPT-6 model it sells [openai-multi-agent] [ope
 a function or custom tool lets the model keep working while the application runs the tool, and the result
 comes back under the original `call_id`); mid-turn steering over a WebSocket, where
 completed work is kept and the new instruction joins a continuation; a `configuration_update` input item
-that changes reasoning effort for later responses without rewriting the cached prefix; and asynchronous
+that on supported GPT-6 and later models changes reasoning effort or `text.format` [as-of 2026-12-22] [reasoning-dec22] for later responses without rewriting the cached prefix; and asynchronous
 misalignment monitoring [openai-latest-model] [openai-async-tools] [openai-reasoning-guide].
 
 **Reasoning parameters.** Effort values are `none`, `minimal`, `low`, `medium`, `high`, `xhigh` and `max`,
@@ -348,26 +404,37 @@ and each model supports a subset [openai-reasoning-guide].
   `all_turns` then needs every output item replayed; the GPT-5.6 prompting guide adds that each assistant
   `phase` value is to be kept unchanged in replayed history [openai-reasoning-guide]
   [openai-gpt56-prompting].
-- `configuration_update` works in standard single-agent requests, changes only effort, may not appear in two
-  adjacent items, and may not be combined with automatic compaction or truncation
-  [openai-reasoning-guide].
+- On supported GPT-6 and later models, `configuration_update` works in standard single-agent requests. It can change
+  effort, `text.format` or both, and works with automatic compaction through `context_management`; automatic truncation
+  and `/responses/compact` still reject histories that contain it [as-of 2026-12-22] [reasoning-dec22]. An earlier read
+  of the guide also barred two adjacent updates [openai-reasoning-guide]; the copy read on 2026-12-22 does not say so.
+- **Persistent reasoning (beta) [as-of 2026-12-22].** GPT-6.3 Astra can run in this mode through Responses. A request
+  asks for it with `reasoning.experimental.persistent.deadline` (only `24h` is accepted), needs the hosted `clock`
+  tool and names no effort level [persistent-dec22]. See [GPT-6.3 Astra](gpt-6.3-astra.md).
 
 **Service tiers and prices** [openai-pricing] [openai-fast-mode] [openai-ultrafast]. Prompts of up to
 272,000 input tokens bill at the listed rate; above that the whole request bills at twice the input and
-cache rates and one and a half times the output rate. Batch and Flex are half price. Fast mode (called
+cache rates and one and a half times the output rate. Batch and Flex are half price, but Flex is unavailable on
+GPT-6.3 Astra and GPT-6.2 Astra, among others, and OpenAI says it will not add Flex to future models [as-of 2026-12-22]
+[pricing-dec22, flex-dec22]. Fast mode (called
 priority before 2026-07-30; `service_tier: fast` or `priority`) costs twice the rate and runs up to 2.5
 times faster. Traffic that grows faster than about 50% every 15 minutes once it passes 1 million input
 tokens a minute can be downgraded to standard speed and price. **[as-of 2026-10-27]** Fast mode
-supports EU data residency for GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Luna, but not GPT-6 Astra or GPT-6 Sol [openai-guide-oct27]. The guide
+supports EU data residency for GPT-6.1 Sol, GPT-6.1 Terra and GPT-6 Luna, but not GPT-6 Astra or GPT-6 Sol [openai-guide-oct27]. GPT-6.3 Astra and GPT-6.2 Astra support US and EU data residency with Fast mode [as-of 2026-12-22] [fast-dec22]. The guide
 states no Astra latency SLA. L [openai-fast-mode-oct09]. Ultrafast costs six times the
-standard price for Astra ($60 in, $300 out), takes US data residency and global processing only, and is in
+standard price for GPT-6 Astra ($60 in, $300 out), takes US data residency and global processing only, and is in
 preview for GPT-5.6 Sol. **[as-of 2026-10-09]** GPT-6.1 Sol also has Ultrafast since October 8: $12
 input, $0.60 cached input, $15 cache write and $60 output per Mtok for prompts up to 272,000 input
 tokens. It supports US and EU data residency and global processing, with a separate limit pool.
 L [openai-ultrafast-oct09] [openai-pricing-oct09] [openai-changelog-oct09].
 Regional processing adds 10% for models released on or after 2026-03-05.
+GPT-6.3 Astra has no Ultrafast tier and no `pro` reasoning mode [as-of 2026-12-22] [guide63-dec22].
+Discounted background completion windows (`2h` at 30% and `8h` at 40% below Standard, public beta) cover GPT-6.3
+Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. On each model the request must use the Responses
+API with `background: true`, no streaming and Standard processing; with `service_tier: auto` the discount applies
+only if the API selects Standard [as-of 2026-12-22] [background-dec22].
 
-**Caching [as-of 2026-10-27]** [openai-cache-oct27] [openai-pricing-oct27]. For supported Responses models, 30-minute writes cost 1.25 times input and 12-hour writes cost 2.5 times input, as total write rates. Cache reads cost 0.1 times input on Astra and Luna and 0.05 times on GPT-6.1 Sol and Terra. Implicit mode places a
+**Caching [as-of 2026-10-27]; read rates [as-of 2026-12-22]** [openai-cache-oct27] [openai-pricing-oct27]. For supported Responses models, 30-minute writes cost 1.25 times input and 12-hour writes cost 2.5 times input, as total write rates. Cache reads cost 0.1 times input on most GPT-5.6 and later models, GPT-6 Astra and GPT-6 Luna included, and 0.05 times on GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.1 Sol and GPT-6.1 Terra, among others [cache-dec22, pricing-dec22]. Implicit mode places a
 breakpoint at the end of the latest eligible message; explicit mode lets the developer choose the breakpoints,
 with up to four cache writes a request. The
 minimum cacheable prefix is 1,024 visible tokens. The default lifetime is `30m`; Responses supports `12h` for eligible models and can override it at a breakpoint. `prompt_cache_options.ttl` replaces `prompt_cache_retention` for these models [openai-cache-oct27]. `prompt_cache_key` is optional
@@ -386,7 +453,7 @@ and sandboxes; it enables programmatic tool calling by default [openai-changelog
 
 **Responses MCP [as-of 2026-11-03].** OpenAI says `connector_id` is deprecated for models released after 2026-09-01, while existing models retain support. Responses requests can use `server_url` for a remote MCP server or `tunnel_id` for a private server through Secure MCP Tunnel. L [openai-mcp-nov03].
 
-**Availability elsewhere.** Amazon Bedrock lists model cards for Astra, GPT-6 Sol, GPT-6 Luna, GPT-6.1 Sol and the GPT-5.6 models [aws-card-gpt-6-astra]; AWS announced GPT-6.1 Terra on Bedrock on 2026-10-26 [as-of 2026-10-27] [aws-terra-oct27]. Microsoft Foundry lists GPT-6.1 Terra in addition to its GPT-6 and GPT-5.6 models; quota and regional requirements depend on the deployment [as-of 2026-10-27] [azure-terra-oct27]. Microsoft also lists gpt-oss-120b and gpt-oss-20b as previews [ms-foundry-models]. The gpt-oss weights are on Hugging Face and need the harmony format (see the gpt-oss
+**Availability elsewhere.** Amazon Bedrock lists model cards for Astra, GPT-6 Sol, GPT-6 Luna, GPT-6.1 Sol and the GPT-5.6 models [aws-card-gpt-6-astra]; AWS announced GPT-6.1 Terra on Bedrock on 2026-10-26 [as-of 2026-10-27] [aws-terra-oct27]. Google's GPT-6.1 Terra page gives launch stage GA, with the Responses API and no Chat Completions or Batch, on the global endpoint and a US multi-region; Google's overview says OpenAI partner models are in limited GA, where access needs an application, except GPT-6 Astra and GPT-6.1 Sol, which stay in private preview [as-of 2026-12-22] [gcterra-dec22, gcoai-dec22]. Microsoft Foundry lists GPT-6.1 Terra in addition to its GPT-6 and GPT-5.6 models; quota and regional requirements depend on the deployment [as-of 2026-10-27] [azure-terra-oct27]. Microsoft also lists gpt-oss-120b and gpt-oss-20b as previews [ms-foundry-models]. The gpt-oss weights are on Hugging Face and need the harmony format (see the gpt-oss
 files) [hf-gpt-oss-120b] [openai-harmony].
 
 ### Decisions API [as-of 2026-10-27]
@@ -417,7 +484,7 @@ OpenAI's rule is to choose the audio architecture first and then design the agen
 | API | Endpoint | Models | Connections |
 | --- | --- | --- | --- |
 | Realtime | `/v1/realtime` | GPT-Realtime-2.1, 2.1 Mini, 2, 1.5, Mini | WebRTC, WebSocket, SIP |
-| Live | `/v1/live/sessions` | [GPT-Live-1.2](gpt-live-1.2.md) [as-of 2026-12-20] | WebRTC for video (L, [model](https://developers.openai.com/api/docs/models/gpt-live-1.2.md)) |
+| Live | `/v1/live/sessions` | [GPT-Live-1.2](gpt-live-1.2.md) [as-of 2026-12-20] | video needs WebRTC (L, [model](https://developers.openai.com/api/docs/models/gpt-live-1.2.md)); audio transports in its file |
 | Live | `/v1/live/sessions` | [GPT-Live 1.1](gpt-live-1.1.md) and GPT-Live 1 [as-of 2026-11-24] | WebRTC, WebSocket, SIP |
 | Realtime translation | `/v1/realtime/translations` | GPT-Realtime-Translate | WebRTC, WebSocket |
 | Realtime transcription | `/v1/realtime/transcription_sessions` | GPT-Live-Transcribe, GPT-Realtime-Whisper, GPT-Transcribe (committed turns, WebSocket) | WebRTC, WebSocket |
@@ -489,14 +556,14 @@ With VAD on, the start of user speech cancels the response in progress. The mode
 GPT-Live splits a call into a voice model and a backend [openai-guide-live] [openai-guide-live-delegation] [openai-guide-live-sessions]:
 
 - **Start.** WebRTC: the browser makes an SDP offer, and the server posts it with the session configuration to `POST /v1/live/sessions`, which answers 201 with the session id and the SDP answer. Do not send `session.start`. WebSocket: connect to `wss://api.openai.com/v1/live/sessions` and send `session.start` first, with the model, instructions, audio format, voice and delegation. Wait for `session.started`.
-- **Fixed at start.** Model, initial instructions, voice, audio format and delegation mode. `session.update` changes only the Responses settings inside the chosen mode.
+- **Fixed at start.** Model, initial instructions, voice, audio format and delegation mode. `session.update` changes only the Responses settings inside the chosen mode. `speech_eagerness` (`low`, `medium` default, `high`) and `store` (default `false`) are also set at start [as-of 2026-12-22] [liveconv-dec22].
 - **Events.** `session.input_audio.append` (audio in), `session.output_audio.delta` (audio out), `session.input_transcript.delta` and `session.output_transcript.delta` (text with `start_ms` and `end_ms`), `session.delegation.created`, `response.event` (wrapped Responses events), `session.instructions.append`, `session.thinking.append` and `session.commentary.append` (context in), `session.input_audio.mute` and `.unmute`, `session.usage.updated` and `session.close` then `session.closed`.
-- **Delegation.** *Responses delegation* has OpenAI run the backend model that you name. The guide names `function` and `web_search` tools, and the API schema also lists file search, code interpreter, shell and image generation [openai-ref-live-create]. *Client delegation* has the application run any backend and return results. Both leave permissions, confirmations and records to the application.
+- **Delegation.** *Responses delegation* has OpenAI run the backend model that you name. The guide names `function` and `web_search` tools, and the API schema also lists file search, code interpreter, shell and image generation [openai-ref-live-create]. *Client delegation* has the application run any backend and return results. Both leave permissions, confirmations and records to the application. The API reference also has a `decisions` delegation type, and the Responses delegation guide also lists MCP, tool search, programmatic tool calling, custom tools, computer use, local shell and apply patch [as-of 2026-12-22] [liveref-dec22, livedeleg-dec22].
 - **Close.** OpenAI's procedure: send `session.close`, keep the connection open until `session.closed`, and read the final usage there. The close reason is one of `close_requested`, `expired`, `content`, `remote_hangup` and `connection_lost`.
-- **Browser permissions.** For a unified WebRTC session, a `client.data_channel` setting in the schema limits which client events the browser may send and which server events it receives, so an untrusted frontend does not see or send everything [openai-ref-live-create].
+- **Browser permissions.** For a unified WebRTC session, a `client.data_channel` setting in the schema limits which client events the browser may send and which server events it receives, so an untrusted frontend does not see or send everything [openai-ref-live-create]. Omitted, it allows all client and all server events [as-of 2026-12-22] [liveref-dec22].
 - **Storage.** `store: true` keeps the finished recording for 30 days so that a new session can fork from it. It needs project permission and is off under Zero Data Retention.
-- **Telephony.** An inbound SIP call arrives as a `live.transport.incoming` webhook. The application accepts it at `POST /v1/live/sessions/{id}/accept` or rejects it, attaches a sideband at `wss://api.openai.com/v1/live/sessions/{id}/attach`, and can transfer or hang up. An outbound call uses `POST /v1/live/sessions` with `transport.type: "sip"`, an E.164 destination and a trunk with TLS, Opus and SDES-SRTP [openai-guide-sip]. Partner guides cover LiveKit, Twilio, Telnyx and Daily/Pipecat [openai-guide-live-partners].
-- **Billing.** Per second of session time, from start to close, at $0.05 a minute. A WebRTC creation bills 15 seconds up front, credited later. Backend usage is billed separately [openai-guide-voice-cost].
+- **Telephony.** An inbound SIP call arrives as a `live.transport.incoming` webhook. The application accepts it at `POST /v1/live/sessions/{id}/accept` or rejects it, attaches a sideband at `wss://api.openai.com/v1/live/sessions/{id}/attach`, and can transfer or hang up. An outbound call uses `POST /v1/live/sessions` with `transport.type: "sip"`, an E.164 destination and a trunk with TLS, Opus and SDES-SRTP [openai-guide-sip]. Partner guides cover LiveKit, Twilio, Telnyx, Bandwidth and Daily/Pipecat [as-of 2026-12-22] [livepartners-dec22]. For outbound SIP, the guide caps the ringing phase at 3 minutes and an answered call at 2 hours [sip-dec22].
+- **Billing.** Per second of session time, from start to close, at $0.05 a minute of active audio. WebRTC standby is $0.02 a minute, and GPT-Live-1.2 is $0.07 a minute while the caller shares video [as-of 2026-12-22] [pricing-dec22]. A WebRTC creation bills 15 seconds up front, credited later. Backend usage is billed separately [openai-guide-voice-cost].
 
 #### Translation and transcription sessions
 
@@ -517,6 +584,8 @@ that carries from one generation to the next.
 | --- | --- | --- |
 | Prompting guidance for GPT-5.6 Sol [openai-gpt56-prompting] | lean prompts, outcome-first prompts, autonomy policy, tool routing, programmatic tool calling, grounding, reasoning effort, validation, a suggested prompt layout | GPT-5.6 Sol and the family |
 | Using GPT-5.6 [openai-guide-gpt-5.6] | what is new, safeguards, migration, effort guidance, pro mode | GPT-5.6 |
+| Using GPT-6.3 [guide63-dec22] [as-of 2026-12-22] | migration from GPT-6.2 Astra, independent judgment, task completion, progress updates, writing for others, code-driven animation | GPT-6.3 Astra |
+| Image prompting [imageprompt-dec22] [as-of 2026-12-22] | a GPT-Image-2.6 guide and an earlier 2.5 section | GPT-Image-2.6 Sunburst and Flare; see [Sunburst](gpt-image-2.6-sunburst.md) |
 | Using GPT-6.2 [gpt62-guide] | prompt placement, migration, initiative, writing style, coding and interface guidance | GPT-6.2 Astra and Sol, with behavior examples drawn from Astra |
 | Using GPT-6, prompting best practices [gpt6-archived-guide] | initiative and follow-through, instruction following, writing style, subagent delegation, testing | observed on Astra; offered as a start for the family, to be evaluated on the model in use |
 | Rethinking skills and prompts for GPT-6 Astra [openai-astra-blog] | skill descriptions, instruction files, completion criteria, boundary wording | Astra |
@@ -659,7 +728,7 @@ OpenAI's voice guidance has three layers. Each is written for one model line and
 | --- | --- | --- |
 | Using realtime models [openai-guide-voice-prompting] | prompt layout, reasoning effort, preambles, verbosity, tool policy, silent turns, message channels, unclear audio, exact entities, language and accent, long-session context, migration | GPT-Realtime-2 (names 2 and 1.5, not 2.1) |
 | Realtime 1.5 section of the same guide | prompt skeleton, personality and pacing, language pinning, variety, pronunciations, unclear audio, tool preambles and confirmation, tool output wrapping, responder and thinker, state machines, escalation | GPT-Realtime-1.5 and the original `gpt-realtime` |
-| Prompting GPT-Live [openai-guide-live-prompting] | the short voice prompt, backchannel, interruption and delegation policies, optional controls | GPT-Live 1 |
+| Prompting GPT-Live [openai-guide-live-prompting] | the short voice prompt, backchannel, interruption and delegation policies, optional controls, video (GPT-Live-1.2) | GPT-Live-1.2 and 1.1, with a wording substitution for GPT-Live 1 [as-of 2026-12-22] [liveprompt-dec22] |
 | Live delegation and migration [openai-guide-live-delegation] [openai-guide-live-migration] | the backend prompt, context updates, task state, migration from Realtime or a text agent | GPT-Live 1 |
 | Developer notes on the Realtime API [openai-blog-realtime-api] [openai-blog-audio-updates] | GA changes, idle timeouts, truncation, hosted prompts, sideband, snapshot gains | `gpt-realtime` (2025) and the December 2025 snapshots |
 | Text to speech guide and the OpenAI.fm demo source [openai-guide-tts] [openai-fm-repo] | the `instructions` field, voices, formats, custom voices; 29 preset instruction strings in the demo's public source | `gpt-4o-mini-tts` |
@@ -690,6 +759,13 @@ and High biological and chemical capability thresholds. Astra meets High for AI
 Self-Improvement. Sol falls below that threshold. The card reports more omitted blockers in
 model-only tests and fewer high-severity improper actions in simulated workplace tasks.
 [gpt62-card]
+
+**GPT-6.3 Astra system card [as-of 2026-12-22].** Published on 2026-12-11. It rates the model Critical in cybersecurity, High in
+biological and chemical capability and High in AI self-improvement, and has sections on native audio and video
+safety. L [card63-dec22]. See [GPT-6.3 Astra](gpt-6.3-astra.md).
+
+**Image system card [as-of 2026-12-22].** ChatGPT Images 2.6 has one card, published on 2026-11-04, for both GPT-Image-2.6
+models. L [imagecard-dec22]. See [Sunburst](gpt-image-2.6-sunburst.md).
 
 How to read a card:
 
@@ -726,7 +802,8 @@ How to read a card:
   cybersecurity, and it names Astra and models with similar cyber capability. This page records GPT-6.1
   Sol as Critical in cyber too [openai-61-card], and the GPT-6.1 Terra card says that OpenAI treats Terra
   as Critical in cyber as well [openai-61-terra-card], but neither source read names the models that are
-  covered. On the API,
+  covered. The GPT-6.3 Astra card does say that this monitoring applies to GPT-6.3 Astra in external use across Codex,
+  ChatGPT and the Responses API [as-of 2026-12-22] [card63-dec22]. On the API,
   the monitor checks tool-using Responses API requests. It can stop a conversation automatically only
   when the requests use a supported way to track the conversation: persisted reasoning, WebSocket mode
   or OpenAI compaction. Without one of these, configured webhooks can receive alerts, but the system does not
@@ -788,7 +865,7 @@ ChatGPT versions) that apply to Sol, Terra and Luna are kept on this page. Numbe
   July ones in Codex and ChatGPT Work, with a self-harm regression on dynamic mental-health tests that online
   testing did not show.
 
-**Voice models.** The hub also lists the GPT-Live system card, published on 2026-07-08 and corrected on 2026-08-04, for GPT-Live-1 and GPT-Live-1 mini. It reports voice-native safety evaluations on production-style and synthetic audio prompts, red teaming across languages, and a Preparedness review. It states the delegation context: the voice model alone is below High in every tracked category, and delegated work carries the backend model's safeguards. The GPT-Live-1 file summarises it. OpenAI lists no card for any Realtime, translation or transcription model on 2026-10-03, so for those models the safety evidence is limited to the usage policies, the data-controls page and the safety-identifier guidance [openai-hub] [openai-live-card].
+**Voice models.** The hub also lists the GPT-Live system card, published on 2026-07-08 and corrected on 2026-08-04, for GPT-Live-1 and GPT-Live-1 mini. It reports voice-native safety evaluations on production-style and synthetic audio prompts, red teaming across languages, and a Preparedness review. It states the delegation context: the voice model alone is below High in every tracked category, and delegated work carries the backend model's safeguards. The GPT-Live-1 file summarises it. Later cards cover [GPT-Live 1.1](gpt-live-1.1.md) (published 2026-10-15, API results added 2026-11-19) and [GPT-Live-1.2](gpt-live-1.2.md) (2026-12-18). The 1.2 card rates the GPT-Live-1.2 frontend model, without its backend, High for biological and chemical capability, and below High for cybersecurity and AI self-improvement [as-of 2026-12-22] [live11card-dec22, live12card-dec22]. OpenAI lists no card for any Realtime, translation or transcription model on 2026-10-03, so for those models the safety evidence is limited to the usage policies, the data-controls page and the safety-identifier guidance [openai-hub] [openai-live-card].
 
 ## Family-wide behaviour
 
@@ -841,7 +918,7 @@ ChatGPT versions) that apply to Sol, Terra and Luna are kept on this page. Numbe
 
 - **Voice models, price units.** Realtime models bill audio and text tokens at separate rates, and the audio input rate is 8 times the text input rate for the full models and about 17 times for the Mini models. GPT-Live, translation and transcription bill by time, and the transcription models have the lowest prices per minute ($0.0045 for GPT-Transcribe against $0.05 for a GPT-Live session). These are list prices [openai-pricing].
 - **Voice models, reasoning versus speed.** Within the Realtime models, reasoning effort buys quality and costs time to first audio. Artificial Analysis measured GPT-Realtime-2.1 at 86.8% on Big Bench Audio and 0.97 s at Minimal, and 95.8% and 1.21 s at High. For 2.1 Mini the High setting took 4.28 s [aa-speech-to-speech].
-- **Voice models, tasks versus speech.** On Artificial Analysis's tau-Voice agent tasks the Realtime models complete 22.5% to 45.7% of the tasks (the 2.1 and Mini variants), and GPT-Live-1 with a named backend completes 59.3% to 67.9%, on one trial each. OpenAI's own run puts GPT-Live-1 with an Astra backend at 83.6%, against 45.7% for GPT-Realtime-2.1 [aa-speech-to-speech] [community-live-1].
+- **Voice models, tasks versus speech [as-of 2026-12-22].** The visible agent-task column on Artificial Analysis's speech-to-speech page gives the GPT-Realtime-2.1 and 2.1 Mini variants 22.5% to 45.7%, GPT-Live-1 with an Astra backend (medium) 74.5% and with a Sol backend (low) 59.3%. The embedded page data files the 45.7%, 74.5% and 59.3% under τ-Voice 1.0 (legacy), from 2, 1 and 1 trials. It holds τ-Voice 2.0 values for the same three entries of 35.8%, 80.4% and 74.7%, from 3 trials each, and the page says the two versions are not comparable [aa-dec22]. OpenAI's own run puts GPT-Live-1 with an Astra backend at 83.6%, against 45.7% for GPT-Realtime-2.1 [aa-speech-to-speech] [community-live-1].
 - **Voice models, field reports.** Two reports from May 2026 about GPT-Realtime-2 describe silence between turns and early stops. OpenAI Support traced the silence to a client library that played only one of two audio messages in a response, and the reporter of the early stops traced them to false-positive content filtering [community-realtime-2-pauses]. Two developers reported in July and August 2026 that GPT-Realtime-2.1 Mini followed prompt rules better than GPT-Realtime Mini but called tools less reliably or narrated its own steps in structured telephone flows [community-realtime-21]. No first-hand report about GPT-Live-1 was found.
 - **Instruction literalness.** OpenAI's Realtime guides say that newer voice models follow instructions more literally, so a rule written loosely can fire in unintended cases [openai-blog-realtime-api] [openai-guide-voice-prompting].
 
@@ -849,26 +926,28 @@ ChatGPT versions) that apply to Sol, Terra and Luna are kept on this page. Numbe
 
 - Whether the GPT-6 guide's prompts, written from Astra's behaviour, behave the same on GPT-6.1 Sol, GPT-6
   Sol and GPT-6 Luna. OpenAI says to evaluate them and publishes no per-model measurement.
-- Which models support multi-agent mode and persisted reasoning (`all_turns`): OpenAI's pages are silent
-  for Astra, GPT-6 Sol and GPT-6 Luna, while Microsoft Foundry lists multi-agent orchestration (preview) for
-  all of them.
+- Which models support multi-agent mode and persisted reasoning (`all_turns`): OpenAI's multi-agent page does not
+  list GPT-6 Astra, GPT-6 Sol or GPT-6 Luna [as-of 2026-12-22] [multiagent-dec22], while Microsoft Foundry lists multi-agent
+  orchestration (preview) for all of them.
 - Whether `text.verbosity` behaves on the GPT-6 models as the GPT-5.6 guide describes: OpenAI's deployment
   checklist treats it as a general control and Foundry lists verbosity for every GPT-6 model, but no
   OpenAI page measures it on a GPT-6 model [openai-deployment-checklist] [ms-foundry-models].
 - Who ran the tbench.ai Terminal-Bench 4.0 entries for OpenAI models: each lists OpenAI as the agent
   organisation and Codex as the agent, and the page does not say whether the host verified them
-  [tbench-4-0].
-- Astra's default reasoning effort and `reasoning.context` default are not stated on its model page.
+  [tbench-4-0]. On 2026-12-22 that URL redirects to `/?version=4.0`. The served HTML embeds the 4.1 board; the 4.0
+  rows appear when a browser renders the page, so a plain fetch can return the wrong version's figures
+  [as-of 2026-12-22] [tbench-dec22].
+- GPT-6 Astra's default reasoning effort and `reasoning.context` default are not stated on its model page.
 - When the GPT-5.6 models retire; the deprecation page names them as replacements and shows no date for them.
 - METR has published no time horizon for a GPT-6 model, and its time-horizon page listed no GPT-5.5 or later
   entry on 2026-10-03 [metr-time-horizons].
 
 - The default reasoning effort of the Realtime models. An OpenAI staff reply says `low`, the prompting guide's migration step reads as if the default is higher, and the API reference states none [community-default-reasoning] [openai-guide-voice-prompting].
 - How much GPT-Realtime-2.1 improved silence and interruption handling. OpenAI's model page names both as improved and gives no figure.
-- The session length limit for GPT-Live. OpenAI documents a close reason `expired` and no duration.
+- The session length limit for GPT-Live over WebRTC or WebSocket. OpenAI documents a close reason `expired`; a connected outbound SIP call is limited to 2 hours, and no limit for the other two was found [as-of 2026-12-22] [sip-dec22].
 - The supported languages of the Realtime, Live, transcription and translation models. OpenAI's launch announcement for translation, as relayed in its Developer Community thread, gives 70+ input and 13 output languages, and the 13 are not listed in the pages read [community-realtime-2].
 - What replaces speaker labels and word timestamps after 2027-02-26. OpenAI's transcription guide still sends readers to `gpt-4o-transcribe-diarize` and `whisper-1` for those, both are on the deprecation list, and the named replacements give neither [openai-guide-transcription] [openai-deprecations].
-- Whether GPT-Live-1 mini will reach the API. OpenAI's model list shows only `gpt-live-1`.
+- Whether GPT-Live-1 mini will reach the API. The newer small model, GPT-Live-1.2 Quip, is not available through the API [as-of 2026-12-22] [live12card-dec22].
 - Why Microsoft Foundry lists 32,000 input and 4,096 output tokens for the Realtime models, translation and transcription while OpenAI's model pages list 128,000 and 32,000 for GPT-Realtime-2 and 2.1 [ms-foundry-models] [openai-models-list].
 - Whether OpenAI's own figures for GPT-Live-1 (a 0.798 s turn-taking latency, 83.6% on Tau3) can be reproduced: Artificial Analysis measured different numbers with a different harness, and OpenAI's launch post could not be opened on 2026-10-03 (HTTP 403), so the figures here come from its Developer Community thread [community-live-1].
 - No independent measurement of GPT-Realtime-Translate quality or latency exists in the sources read.
@@ -1027,3 +1106,38 @@ Partial GPT-6.2 update, read 2026-11-24 (L)
 | gpt62-reasoning | https://developers.openai.com/api/docs/guides/reasoning | L | 2026-11-24 |
 | gpt62-multi-agent | https://developers.openai.com/api/docs/guides/responses-multi-agent | L | 2026-11-24 |
 | gpt6-archived-guide | https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra | L | 2026-11-24 |
+
+Partial corrections, read 2026-12-22 (L, and M for the leaderboards); the page as a whole was not read again:
+
+| Id | URL | Kind | Read |
+| --- | --- | --- | --- |
+| changelog-dec22 | https://developers.openai.com/api/docs/changelog.md | L | 2026-12-22 |
+| deprecations-dec22 | https://developers.openai.com/api/docs/deprecations.md | L | 2026-12-22 |
+| pricing-dec22 | https://developers.openai.com/api/docs/pricing.md | L | 2026-12-22 |
+| astra63-dec22 | https://developers.openai.com/api/docs/models/gpt-6.3-astra.md | L | 2026-12-22 |
+| guide63-dec22 | https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md | L | 2026-12-22 |
+| imagegen-dec22 | https://developers.openai.com/api/docs/guides/image-generation.md | L | 2026-12-22 |
+| imageprompt-dec22 | https://developers.openai.com/api/docs/guides/image-prompting.md | L | 2026-12-22 |
+| imagecard-dec22 | https://deploymentsafety.openai.com/chatgpt-images-2-6 | L | 2026-12-22 |
+| video-dec22 | https://developers.openai.com/api/docs/guides/tools-video-understanding.md | L | 2026-12-22 |
+| persistent-dec22 | https://developers.openai.com/api/docs/guides/persistent-reasoning.md | L | 2026-12-22 |
+| reasoning-dec22 | https://developers.openai.com/api/docs/guides/reasoning.md | L | 2026-12-22 |
+| cache-dec22 | https://developers.openai.com/api/docs/guides/prompt-caching.md | L | 2026-12-22 |
+| multiagent-dec22 | https://developers.openai.com/api/docs/guides/responses-multi-agent.md | L | 2026-12-22 |
+| flex-dec22 | https://developers.openai.com/api/docs/guides/flex-processing.md | L | 2026-12-22 |
+| fast-dec22 | https://developers.openai.com/api/docs/guides/fast-mode.md | L | 2026-12-22 |
+| background-dec22 | https://developers.openai.com/api/docs/guides/background.md | L | 2026-12-22 |
+| liveconv-dec22 | https://developers.openai.com/api/docs/guides/live-conversations.md | L | 2026-12-22 |
+| livedeleg-dec22 | https://developers.openai.com/api/docs/guides/live-delegation.md | L | 2026-12-22 |
+| livepartners-dec22 | https://developers.openai.com/api/docs/guides/live-partner-integrations.md | L | 2026-12-22 |
+| liveprompt-dec22 | https://developers.openai.com/api/docs/guides/live-prompting.md | L | 2026-12-22 |
+| sip-dec22 | https://developers.openai.com/api/docs/guides/voice-sip.md?api=live | L | 2026-12-22 |
+| liveref-dec22 | https://developers.openai.com/api/reference/resources/live/methods/create.md | L | 2026-12-22 |
+| live11card-dec22 | https://deploymentsafety.openai.com/gpt-live-1-1 | L | 2026-12-22 |
+| live12card-dec22 | https://deploymentsafety.openai.com/gpt-live-1-2 | L | 2026-12-22 |
+| card63-dec22 | https://deploymentsafety.openai.com/gpt-6-3-astra | L | 2026-12-22 |
+| codex-dec22 | https://learn.chatgpt.com/docs/models | L | 2026-12-22 |
+| gcterra-dec22 | https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai/gpt-6-1-terra | L | 2026-12-22 |
+| gcoai-dec22 | https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai | L | 2026-12-22 |
+| tbench-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-12-22 |
+| aa-dec22 | https://artificialanalysis.ai/speech-to-speech | M | 2026-12-22 |

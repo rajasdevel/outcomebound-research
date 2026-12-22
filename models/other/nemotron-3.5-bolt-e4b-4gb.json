@@ -10,8 +10,10 @@
   "retires": null,
   "weights": "open (OpenMDW-1.1)",
   "access": [
-    "Hugging Face weights. NVIDIA shows llama.cpp commands, although the summary labels its recipe pending.",
-    "NVIDIA hosted catalog (availability and account access not tested)"
+    "Hugging Face weights (Q4_K_M GGUF, with DFlash drafter)",
+    "llama.cpp",
+    "NVIDIA NIM (packages the BF16 checkpoint)",
+    "Ollama library tag nemotron-3.5-bolt:e4b (its own packaging)"
   ],
   "context_window": 65536,
   "max_output": 65536,
@@ -30,15 +32,97 @@
       "off",
       "on"
     ],
-    "default": "on"
+    "default": null
   },
   "pricing_usd_per_mtok": {
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "Downloadable weights. No first-party per-token price was established; local serving has hardware and runtime costs."
+    "notes": "Downloadable weights; no per-token price found. Local serving has hardware costs."
   },
-  "benchmarks": [],
+  "benchmarks": [
+    {
+      "name": "Tau2-Bench",
+      "score": 52.32,
+      "setting": "Q4_K_M (imatrix); reasoning on; user simulator GPT-5.2",
+      "harness": "NeMo Gym",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "BFCL-v3",
+      "score": 67.31,
+      "setting": "Q4_K_M (imatrix); reasoning on",
+      "harness": "NeMo Gym",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "ToolSandbox",
+      "score": 74.13,
+      "setting": "Q4_K_M (imatrix); reasoning on; user simulator GPT-4o",
+      "harness": "NeMo Gym",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "IHEval (conflict accuracy)",
+      "score": 82.4,
+      "setting": "Q4_K_M (imatrix); reasoning on",
+      "harness": "NeMo Gym",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "IFBench (prompt loose accuracy)",
+      "score": 64.0,
+      "setting": "Q4_K_M (imatrix); reasoning on",
+      "harness": "NeMo Gym",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "RelyToolBench (native function calling)",
+      "score": 69.29,
+      "setting": "Q4_K_M (imatrix); reasoning on; judge GPT-5.1",
+      "harness": "NeMo Gym",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "MultiChallenge",
+      "score": 55.6,
+      "setting": "Q4_K_M (imatrix); reasoning on; judge GPT-4o",
+      "harness": "NeMo Gym",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "RULER (64K)",
+      "score": 85.76,
+      "setting": "Q4_K_M (imatrix); reasoning off",
+      "harness": "NeMo Gym",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Korean document QA (299 questions)",
+      "score": 67.2,
+      "setting": "Q4_K_M, thinking on, temperature 0, 16K context, single model judge; 63.2 with thinking off",
+      "harness": "Ollama 0.40.5 retrieval test by one practitioner",
+      "measured_by": "independent",
+      "source": "bric",
+      "read": "2026-12-22"
+    }
+  ],
   "prompting_guides": [
     "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB"
   ],
@@ -48,21 +132,189 @@
     {
       "id": "model-card",
       "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "report",
+      "url": "https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-Technical-Report.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog",
+      "url": "https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "template",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/raw/main/chat_template.jinja",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gen-config",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/raw/main/generation_config.json",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "bf16-card",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gguf",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "files",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/tree/main",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "safety",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/safety.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "bias",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/bias.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "privacy",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/privacy.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "explainability",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/explainability.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "dflash",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nim",
+      "url": "https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ollama",
+      "url": "https://ollama.com/library/nemotron-3.5-bolt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-korean",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/discussions/1",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "hf-base64",
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/discussions/4",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "bric",
+      "url": "https://bric.pe.kr/blog/nvidia-nemotron-3-5-bolt-e4b-korean-document-rag-eval",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "welp",
+      "url": "https://wumbolabs.dev/evaluations/nemotron-3-5-bolt-e4b/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-model",
+      "url": "https://artificialanalysis.ai/models/nemotron-3-5-bolt-e4b-4gb",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "pricing_usd_per_mtok: no first-party token rate verified.",
-    "SWE-Bench Pro (Scale, public V2): no result verified for this checkpoint.",
-    "Terminal-Bench 4.0: no result verified for this checkpoint.",
-    "Artificial Analysis Intelligence Index: no result verified for this checkpoint.",
-    "Artificial Analysis Coding Agent Index: no result verified for this checkpoint.",
-    "METR 50% time horizon: no result verified for this checkpoint.",
-    "system_card: the linked maker card includes ethical considerations and links to safety, privacy, bias and explainability subcards; those linked subcards were not independently verified in this update.",
-    "access: local inference and hardware memory requirements were not tested; 4GB is the product name, not a verified total RAM requirement.",
-    "benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update."
+    "pricing_usd_per_mtok: no first-party per-token price found.",
+    "reasoning: the default conflicts by route; the model card and the NIM section of the report say on, the published chat template defaults enable_thinking to false.",
+    "modalities: the model card lists text input only; the report says the BF16 NIM accepts image and audio, and the repository ships an image projector file.",
+    "SWE-Bench Pro (Scale, public V2): no result found for this checkpoint on the pages read today.",
+    "Terminal-Bench 4.0: neither the tbench.ai 4.0 nor the 4.1 board has a row, and no other result was found.",
+    "Artificial Analysis Intelligence Index: no result found for this checkpoint on the pages read today.",
+    "Artificial Analysis Coding Agent Index: no result found for this checkpoint on the pages read today.",
+    "METR 50% time horizon: no result found for this checkpoint on the pages read today; the page says it is no longer actively updated.",
+    "max_output: the model card gives up to 64K input and 64K output; the two limits do not establish that a caller can use both at once."
   ]
 }

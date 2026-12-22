@@ -55,6 +55,24 @@
       "read": "2026-10-03"
     },
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 7.3,
+      "setting": "the board shows the effort label 'none'; its meaning for the model's thinking setting is UNVERIFIED; +/-2.7 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 7.6,
+      "setting": "the board shows the effort label 'none'; its meaning for the model's thinking setting is UNVERIFIED; +/-2.8 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 2.0,
       "setting": "Artificial Analysis run inside its Intelligence Index",
@@ -624,6 +642,20 @@
       "read": "2026-10-03",
       "kind": "A",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -632,7 +664,6 @@
     "SWE-Bench Pro (Scale, public V2): no MiniMax row on Scale's leaderboard page (page source searched 2026-10-03)",
     "Artificial Analysis Coding Agent Index: no MiniMax entry among the 31 agent-and-model rows on the page (page data read 2026-10-03)",
     "METR 50% time horizon: no MiniMax model on METR's time-horizons page (page source searched 2026-10-03)",
-    "Terminal-Bench 4.0 on the official tbench.ai leaderboard: no MiniMax row in the board data read on 2026-10-03; the value is from Artificial Analysis",
     "Harness setting: the maker's benchmark rows do not state the thinking mode used",
     "max_output: the number is the maximum of max_completion_tokens in MiniMax's OpenAI-compatible reference (recommended 131072); OpenRouter lists 512000; no other source names an output cap",
     "context_window: the M3 page says the API supports up to 1M tokens with a guaranteed minimum of 512K; OpenRouter lists 1,048,576",

@@ -19,6 +19,7 @@ sources:
   - https://artificialanalysis.ai/text-to-speech/models/gemini-3-8-flash-lite-tts
   - https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice
   - https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice
+  - https://cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-10-04)
 ---
 
 # Gemini 3.8 Flash-Lite TTS

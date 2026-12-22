@@ -26,6 +26,7 @@ sources:
   - https://docs.mistral.ai/api/endpoint/chat
   - https://docs.mistral.ai/capabilities/structured_output/custom/
   - https://docs.mistral.ai/inference/model-lifecycle
+  - https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
   - https://mistral.ai/pricing
   - https://legal.mistral.ai/ai-governance/models/mistral-medium-3
   - https://docs.mistral.ai/inference/deployment/cloud-deployments/amazon_bedrock
@@ -187,8 +188,9 @@ There is no dedicated prompting guide and no coding-agent guide.
   Magistral 1.2 models on 2026-07-31, so their ids now return 404 [hf-medium-3-5, mistral-deprecations].
 - **Reasoning.** What was a separate Magistral model is now `reasoning_effort="high"`, and thinking arrives as a chunk list that
   must be replayed. The API reference still lists a `prompt_mode` value of `reasoning`; whether it applies here is not stated.
-- **Aliases.** `mistral-medium-latest` points to the newest General Availability model across generations, so it may already
-  point here and may change again; the pinned id is `mistral-medium-3-5` [mistral-lifecycle].
+- **Aliases.** `mistral-medium-latest` points to the latest Medium version across generations, so it may already
+  point here and may change again [as-of 2026-12-22] ([lifecycle](https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt), read 2026-12-22); the pinned id is
+  `mistral-medium-3-5` [mistral-lifecycle].
 - **Licence and cost.** The weights moved to a modified MIT licence with a revenue threshold (see below). API price is $1.50 input
   and $7.50 output per million tokens [mistral-medium-license, mistral-vibe-post].
 - **Hardware.** A dense 128-billion-parameter model is heavier to self-host than the mixture-of-experts Small 4: the card shows

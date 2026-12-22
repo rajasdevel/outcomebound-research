@@ -10,11 +10,11 @@
   "retires": null,
   "weights": null,
   "access": [
-    "MiniMax API",
-    "US hosting by partners"
+    "MiniMax API (Anthropic Messages, OpenAI Chat Completions, OpenAI Responses), pay-as-you-go only",
+    "US hosting by partners (api-us.minimax.io, pay-as-you-go)"
   ],
   "context_window": 1000000,
-  "max_output": 256000,
+  "max_output": null,
   "modalities": {
     "input": [
       "text",
@@ -41,7 +41,7 @@
     "input": 1.6,
     "output": 6.2,
     "cached_input": 0.1,
-    "notes": "Default endpoint. US partner hosting costs $2.40 input, $9.30 output and $0.15 cached. Per million tokens."
+    "notes": "Pay-as-you-go, default endpoint, twice the MiniMax-M4 price. US partner hosting: $2.40 input, $9.30 output, $0.15 cached. No cache-write price is listed."
   },
   "benchmarks": [],
   "prompting_guides": [
@@ -52,59 +52,220 @@
   "model_page": "https://platform.minimax.io/docs/guides/models-intro",
   "sources": [
     {
-      "id": "x",
+      "id": "models",
       "url": "https://platform.minimax.io/docs/guides/models-intro",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "xm",
-      "url": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
-      "read": "2026-12-20",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "xt",
+      "id": "textgen",
       "url": "https://platform.minimax.io/docs/guides/text-generation.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "xp",
+      "id": "matrix",
+      "url": "https://platform.minimax.io/docs/guides/text-models-matrix.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
       "url": "https://platform.minimax.io/docs/pricing/overview.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "xr",
+      "id": "relnotes",
       "url": "https://platform.minimax.io/docs/release-notes/models.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "xb",
-      "url": "https://www.minimax.io/blog/m4",
-      "read": "2026-12-20",
+      "id": "api-anth",
+      "url": "https://platform.minimax.io/docs/api-reference/text-anthropic-api.md",
+      "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "api-oai",
+      "url": "https://platform.minimax.io/docs/api-reference/text-openai-api.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ref-anth",
+      "url": "https://platform.minimax.io/docs/api-reference/text-chat-anthropic.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ref-chat",
+      "url": "https://platform.minimax.io/docs/api-reference/text-chat-openai.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "api-resp",
+      "url": "https://platform.minimax.io/docs/api-reference/responses-create.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "limits",
+      "url": "https://platform.minimax.io/docs/guides/rate-limits.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cc",
+      "url": "https://platform.minimax.io/docs/m-plan/claude-code.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "codex",
+      "url": "https://platform.minimax.io/docs/m-plan/codex.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mplan",
+      "url": "https://platform.minimax.io/docs/m-plan/intro.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pairing",
+      "url": "https://platform.minimax.io/docs/m-plan/model-pairing-guide.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/models/minimax-m4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-prov",
+      "url": "https://artificialanalysis.ai/models/minimax-m4/providers",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "longbridge",
+      "url": "https://longbridge.com/en/news/308723794",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "kucoin",
+      "url": "https://www.kucoin.com/news/flash/minimax-launches-m4-high-speed-api-with-200-tokens-per-second-output",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "openrouter",
+      "url": "https://openrouter.ai/api/v1/models",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "vercel",
+      "url": "https://ai-gateway.vercel.sh/v1/models",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "server-tools",
+      "url": "https://platform.minimax.io/docs/guides/server-tools.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "vals-safety",
+      "url": "https://www.vals.ai/blogs/minimax-m4-safety-and-alignment",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "neurohive",
+      "url": "https://neurohive.io/en/news/minimax-m4-highspeed-api-speed-pricing/",
+      "read": "2026-12-22",
+      "kind": "A",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "weights: the guide says weights will follow. No released checkpoint licence was verified.",
-    "released: the December 3 entry names M4 without a separate Highspeed launch date",
-    "system_card: no separate assessment for this exact model verified in the sources below",
-    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
-    "Terminal-Bench: no matching result verified for this exact ID and evaluation",
-    "Artificial Analysis Intelligence Index: no matching result verified for this exact ID and evaluation",
-    "Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation",
-    "METR: no matching result verified for this exact ID and evaluation",
-    "benchmarks: no verified result for this variant in the comparison set",
-    "max_output: decimal conversion of the published K limit. Exact token count unverified."
+    "weights: MiniMax announces open weights for M4; the pages read say nothing about weights or a licence for this Highspeed id",
+    "released: no MiniMax page read states a date and the December 3 release entry names M4 only. Longbridge reports MiniMax's announcement and API opening on 14 December, Beijing time, and the id of the launch post [neurohive] encodes 23:07 that day (our decoding); KuCoin's 15 December dates a later report",
+    "system_card: no MiniMax system card or safety report for M4 or for this id was found",
+    "max_output: MiniMax publishes 'Max 256K' and no integer",
+    "benchmarks: no maker or independent result was found under this id; MiniMax-M4 results are not copied here",
+    "SWE-Bench Pro: no row for this id on Scale's public V2 leaderboard",
+    "Terminal-Bench 4.0: no row for this id on the tbench.ai 4.0 or 4.1 board as rendered in a browser",
+    "Artificial Analysis Intelligence Index: no result for this id; the MiniMax-M4 provider page lists no Highspeed endpoint",
+    "Artificial Analysis Coding Agent Index: no row for this id on the coding-agent page",
+    "METR 50% time horizon: no result for this id"
   ]
 }

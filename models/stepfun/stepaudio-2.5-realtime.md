@@ -9,11 +9,16 @@ sources:
   - https://arxiv.org/abs/2605.23463
   - https://www.llmreference.com/model/step-audio-2-5-realtime/stepfun
   - https://artificialanalysis.ai/speech-to-speech
+  - https://platform.stepfun.ai/docs/en/guides/model-migration (read 2026-12-22)
+  - https://platform.stepfun.ai/docs/en/guides/pricing/details (read 2026-12-22)
+  - https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (read 2026-12-22)
 ---
 
 # StepAudio 2.5 Realtime
 
-StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5 generation. It takes streaming audio or text and gives back streaming speech with a matching transcript, with no separate speech recognition or synthesis step. StepFun says it hears tone, hesitation and laughter as well as words. A reference site dates the release 2026-05-24 and the technical report was submitted on 2026-05-22. It is billed by token. The newer [StepAudio 3 Realtime](stepaudio-3-realtime-preview.md) is a free preview. Maker-wide facts are in the [StepFun README](README.md) [step-25-realtime] [step-paper-25] [llmreference-step25].
+StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5 generation. It takes streaming audio or text and gives back streaming speech with a matching transcript, with no separate speech recognition or synthesis step. StepFun says it hears tone, hesitation and laughter as well as words. A reference site dates the release 2026-05-24 and the technical report was submitted on 2026-05-22. It is billed by token. Maker-wide facts are in the [StepFun README](README.md) [step-25-realtime] [step-paper-25] [llmreference-step25].
+
+**Retirement [as-of 2026-12-22].** StepFun expects to retire `stepaudio-2.5-realtime` on 2026-12-24 and points callers to `stepaudio-3-realtime`, the general-availability id of the model that the [StepAudio 3 Realtime preview](stepaudio-3-realtime-preview.md) file covers. The event protocol differs, so session settings, audio format, interruption handling and tool calls all need a change, and billing moves from tokens to session time [step-migration-dec22].
 
 ## At a glance
 
@@ -26,7 +31,7 @@ StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5
 | Class | StepAudio Realtime |
 | Generation | 2.5 |
 | Released | 2026-05-24 |
-| Status | ga |
+| Status | retiring (retires 2026-12-24) |
 | Weights | closed |
 | Access | StepFun Open Platform Realtime API (wss://api.stepfun.ai/v1/realtime) |
 | Context window | unknown |
@@ -49,7 +54,7 @@ StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5
 | System card | unknown |
 | Model page | [platform.stepfun.ai/docs/en/guides/models/stepaudio-2.5-realtime](https://platform.stepfun.ai/docs/en/guides/models/stepaudio-2.5-realtime) |
 | Card checked | 2026-10-03 |
-| Not found | released: a reference site gives 2026-05-24 and the technical report was submitted 2026-05-22; StepFun's pages show no release date [llmreference-step25] [step-paper-25]; context_window: not published; max_output: not published; voice.duplex: half is this library's reading; StepFun does not call this model full-duplex and describes VAD-based turns with interruption; voice.latency: no figure from StepFun, and no Artificial Analysis row for this model (read 2026-10-03) [aa-s2s]; voice.session_limit: no maximum session length is stated; benchmarks: no independent run found; the technical report's results were not recorded [step-paper-25]; system_card: none; the technical report is a paper [step-paper-25]; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no run found; Terminal-Bench 4.0: not applicable to a speech model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists voice models on its Speech to Speech page, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech model; no entry; METR 50% time horizon: not applicable to a speech model; no entry |
+| Not found | retires: StepFun says "expected to retire"; whether the id still answers after 2026-12-24 is not stated [step-migration-dec22]; released: a reference site gives 2026-05-24 and the technical report was submitted 2026-05-22; StepFun's pages show no release date [llmreference-step25] [step-paper-25]; context_window: not published; max_output: not published; voice.duplex: half is this library's reading; StepFun does not call this model full-duplex and describes VAD-based turns with interruption; voice.latency: no figure from StepFun, and no Artificial Analysis row for this model (read 2026-10-03) [aa-s2s]; voice.session_limit: no maximum session length is stated; benchmarks: no independent run found; the technical report's results were not recorded [step-paper-25]; system_card: none; the technical report is a paper [step-paper-25]; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no run found; Terminal-Bench 4.0: not applicable to a speech model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists voice models on its Speech to Speech page, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech model; no entry; METR 50% time horizon: not applicable to a speech model; no entry |
 <!-- card:end -->
 
 ## How to instruct it
@@ -102,7 +107,14 @@ The reference documents no sampling parameter. The endpoint is `wss://api.stepfu
 
 ### Migrating from the previous generation
 
-This is the earlier generation of the class in this library. StepFun's pricing page also lists older speech models, such as `step-audio-2` and `step-1o-audio`, which have no file here. Moving to the 3 preview changes the model name, removes the token price for now and adds full-duplex behaviour [step-pricing].
+This is the earlier generation of the class in this library. [as-of 2026-12-22] StepFun names `stepaudio-3-realtime` as the replacement
+([lifecycle](https://platform.stepfun.ai/docs/en/guides/model-migration), read 2026-12-22). The event protocol differs, so change the session
+settings, audio format, interruption handling and tool calls [step-migration-dec22]. Billing changes from tokens to session time: US$0.125 per
+session minute, with user and model speech both counted. Session time is rounded up to the next whole second, with a one-second minimum
+([pricing](https://platform.stepfun.ai/docs/en/guides/pricing/details), read 2026-12-22) [step-pricing-dec22]. Do not move to `stepaudio-3-realtime-preview`: StepFun stops that id on
+2026-12-31 (UTC+8) ([release notice](https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release), read 2026-12-22) [step-release-dec22]. On 2026-10-03 the pricing page also listed older speech
+models, such as `step-audio-2` and `step-1o-audio`, which have no file here [step-pricing]; on 2026-12-22 it no longer listed those two
+[step-pricing-dec22].
 
 ## What the system card reports
 
@@ -131,3 +143,6 @@ None recorded. The technical report claims that the model matches or exceeds spe
 - [step-paper-25] https://arxiv.org/abs/2605.23463 (kind P, read 2026-10-03)
 - [llmreference-step25] https://www.llmreference.com/model/step-audio-2-5-realtime/stepfun (kind A, read 2026-10-03)
 - [aa-s2s] https://artificialanalysis.ai/speech-to-speech (kind M, read 2026-10-03)
+- [step-migration-dec22] https://platform.stepfun.ai/docs/en/guides/model-migration (kind L, read 2026-12-22)
+- [step-pricing-dec22] https://platform.stepfun.ai/docs/en/guides/pricing/details (kind L, read 2026-12-22)
+- [step-release-dec22] https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (kind L, read 2026-12-22)

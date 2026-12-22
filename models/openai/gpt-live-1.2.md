@@ -1,19 +1,48 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (released four days before this check; prices, voices, safeguards and guidance are new, and the maker announces safeguard changes for early January)
 sources:
-  - https://developers.openai.com/api/docs/models/gpt-live-1.2.md (read 2026-12-20)
-  - https://developers.openai.com/api/docs/changelog.md (read 2026-12-20)
-  - https://developers.openai.com/api/docs/guides/live-conversations.md (read 2026-12-20)
-  - https://developers.openai.com/api/docs/guides/live-prompting.md (read 2026-12-20)
-  - https://developers.openai.com/api/docs/guides/live.md (read 2026-12-20)
+  - https://developers.openai.com/api/docs/models/gpt-live-1.2.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/models/gpt-live-1.1.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/changelog.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live-conversations.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live-prompting.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live-delegation.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/voice-sip.md?api=live (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/live-migration.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/voice-latency-cost.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/decisions-voice.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/custom-voices.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/your-data.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/data-residency.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/pricing.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/deprecations.md (read 2026-12-22)
+  - https://developers.openai.com/api/reference/typescript/resources/live/methods/create.md (read 2026-12-22)
+  - https://deploymentsafety.openai.com/gpt-live-1-2 (read 2026-12-22)
+  - https://deploymentsafety.openai.com/gpt-live-1-2/gpt-live-1-2.pdf (read 2026-12-22)
+  - https://deploymentsafety.openai.com/gpt-live-1-1 (read 2026-12-22)
+  - https://openai.com/index/introducing-gpt-live-1-2/ (read 2026-12-22)
+  - https://community.openai.com/t/gpt-live-1-2-speaks-untranscribed-improvised-audio-when-the-caller-interrupts-a-verbatim-reading-gpt-live-1-1-does-not/1443785 (read 2026-12-22)
+  - https://community.openai.com/t/gpt-live-1-2-intermittently-fails-to-use-tools-after-live-video-starts/1442781 (read 2026-12-22)
+  - https://community.openai.com/t/gpt-live-1-2-support-video-over-websocket/1444666 (read 2026-12-22)
+  - https://community.openai.com/t/live-conversation-is-losing-what-made-chatgpt-exceptional-functional-regressions-and-a-deeper-behavioral-shift/1440016 (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-speech (read 2026-12-22)
 ---
 
 # GPT-Live-1.2
 
-GPT-Live-1.2 adds a camera stream to a full-duplex voice conversation. The caller can switch video on and off.
+GPT-Live-1.2 (`gpt-live-1.2`) is OpenAI's full-duplex voice model that also takes live video, released in the API on
+2026-12-18 in the GPT Live class. It listens, speaks and watches a camera or screen stream in one session, and it
+hands reasoning and tool work to a separate backend model. It follows [GPT-Live-1.1](gpt-live-1.1.md), which takes
+audio and text only. [mp, mp11, cl]
 
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+Unless marked otherwise, statements below are the maker's own (L), read 2026-12-22. The
+[OpenAI README](README.md) holds what the maker's models share, including the Live API protocol and the lineage of
+the voice models.
 
 ## At a glance
 
@@ -28,96 +57,449 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-18 |
 | Status | ga |
 | Weights | closed |
-| Access | OpenAI Live sessions over WebRTC |
+| Access | OpenAI Live API, v1/live/sessions (video over WebRTC only); ChatGPT and Codex (default voice model for Plus, Pro, Business and Enterprise) |
 | Context window | 128k tokens |
 | Max output | unknown |
 | Modalities | input audio, text, video; output audio, text |
 | Voice duplex | full |
-| Voice input audio | WebRTC microphone |
-| Voice output audio | WebRTC speech |
-| Voices | 38 options in the GPT-Live guide, selected at startup [ol] |
-| Voice languages | Voice table: Arabic, English, French, German, Hindi, Japanese, Korean, Mandarin Chinese, Portuguese, Spanish and Turkish [ol] |
-| Turn detection | Speech eagerness controls pauses |
-| Interruption | Can listen while speaking. Backend work continues independently. |
-| Voice latency | unknown |
-| Session limit | unknown |
+| Voice input audio | WebRTC negotiated track; WebSocket PCM16 mono 24 or 16 kHz, or G.711 mu-law or A-law 8 kHz [ws] |
+| Voice output audio | WebRTC negotiated track; WebSocket uses the same format as input [ws] |
+| Voices | 38 presets in the guide table plus the default marin, which the table omits; the launch post says 40 API voices; custom voices from a description (generally available) or from a recording (eligible, approved projects only), passed as {"id": ...} [ls] [launch] [cv] |
+| Voice languages | Arabic, English, French, German, Hindi, Japanese, Korean, Mandarin Chinese, Portuguese, Spanish, Turkish |
+| Turn detection | Model decides when to speak; speech_eagerness low, medium (default) or high, fixed at start; separate wake VAD for WebRTC standby [ls] [ref] |
+| Interruption | Barge-in by talking over the model; yielding is steered by prompt; backend work continues [lp] |
+| Voice latency | 1.40 s time to first audio on Big Bench Audio, entry 'GPT-Live-1.2 (Astra, high)' (independent; Astra version not stated; released snapshot UNVERIFIED, model slug openai-gpt-live-aji-alpha) [aa]; the maker publishes no figure |
+| Session limit | 2 hours for a connected outbound SIP call [sip]; none published for WebRTC or WebSocket |
 | Reasoning control | none |
-| Price | unknown per Mtok; USD per minute. Active audio $0.05, active video $0.07, standby $0.02. Backend models and tools cost extra. |
+| Price | unknown per Mtok; USD per minute, billed per second: active audio 0.05, with video 0.07, WebRTC standby 0.02. By default, WebRTC creation bills 15 s up front, counted toward the session. Backend models and tools are extra. |
 | Key benchmarks | none recorded |
-| Other benchmarks | none recorded |
-| Prompting guides | [developers.openai.com/api/docs/guides/live-prompting.md](https://developers.openai.com/api/docs/guides/live-prompting.md); [developers.openai.com/api/docs/guides/live-conversations.md](https://developers.openai.com/api/docs/guides/live-conversations.md) |
-| System card | unknown |
+| Other benchmarks | Artificial Analysis Speech to Speech Index: 88.3 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis; equal parts Big Bench Audio, tau-Voice 2.0, arena preference and arena task success (not conversational dynamics), independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning, percent): 97.4 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full Duplex Bench v1 and v1.5 subset (conversational dynamics, percent): 93.8 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis implementation, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo: 995 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis arena; GPT Realtime 1.5 anchored at 1000, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (percent): 91.3 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis arena, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 English (percent): 91.3 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); tau-Voice 2.0 multilingual (percent): 88.3 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); tau-Entity multilingual, pass^3 (percent): 60.8 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Full-Duplex-Bench 1.5 interruptions and backchannels, equal weight (percent): 95.5 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Full-Duplex-Bench 1.5 side conversations and background speech, equal weight (percent): 94.0 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); ProactiveVideoQA PAUC@0.5 (percent): 52.3 (GPT-6.3 Astra backend; delegation settings not stated; full set (50.6 on the WEB+EGO subset, the one Gemini 4 Live reports), Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Charades mean temporal IoU (percent): 37.7 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); RepCount-A accuracy within one repetition (percent): 44.7 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); OmniInteract global IA-QTF1 (percent): 61.5 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; its notes state no protocol for this test, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); AV-SpeakerBench multiple choice, adapted for streaming (percent): 80.0 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/) |
+| Prompting guides | [developers.openai.com/api/docs/guides/live-prompting.md](https://developers.openai.com/api/docs/guides/live-prompting.md); [developers.openai.com/api/docs/guides/live-conversations.md](https://developers.openai.com/api/docs/guides/live-conversations.md); [developers.openai.com/api/docs/guides/live-delegation.md](https://developers.openai.com/api/docs/guides/live-delegation.md) |
+| System card | [deploymentsafety.openai.com/gpt-live-1-2](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | Model page | [developers.openai.com/api/docs/models/gpt-live-1.2.md](https://developers.openai.com/api/docs/models/gpt-live-1.2.md) |
-| Card checked | 2026-12-20 |
-| Not found | context_window: GPT-Live family default [ol]. A separate limit for 1.2 was not verified.; max_output: no per-reply ceiling verified; pricing_usd_per_mtok: session billing, no equivalent token rate for the call; voice.latency: not established in the cited session or model documentation; voice.session_limit: not established in the cited session or model documentation; system_card: no separate assessment for this exact model verified in the sources below; reasoning: no separate effort levels or default documented for this task; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
+| Card checked | 2026-12-22 |
+| Not found | context_window: the 128000 value is the GPT-Live family default; no separate figure for 1.2 is published; max_output: the maker publishes no per-reply ceiling for the voice model; pricing_usd_per_mtok: the unit differs; sessions are billed by duration; reasoning: the voice model has no effort setting; levels and default belong to the backend model; SWE-Bench Pro: a coding benchmark; no result for a voice frontend; Terminal-Bench: a terminal agent benchmark; no result for a voice frontend; voice.languages: the list is the language labels of preset voices; no list of languages the model understands is published; Artificial Analysis Intelligence Index: no GPT-Live entry seen on the Artificial Analysis pages read; its Speech to Speech Index is a different measure; Artificial Analysis Coding Agent Index: the coding-agents page read names no GPT-Live entry; METR: the time-horizons page read names no GPT-Live entry |
 <!-- card:end -->
 
 ## How to instruct it
 
+A GPT-Live application has two prompts: a voice prompt in `session.instructions` for conduct and delegation, and a
+backend prompt for procedures, business rules and tools. Permissions and confirmations belong in application code.
+The guide publishes no measured effect for its advice. [lg, lp, lm]
+
 ### Setting up the prompt
 
-OpenAI separates short acknowledgements, interruptions and delegation in the prompt. Visual tasks benefit from context about the scene.
+The guide's template for 1.2 and 1.1 gives a name, role and manner, then three blocks to keep under these headings:
+`Backchannel policy`, `Interruption policy` and `Delegation policy`. [lp]
+
+| Behaviour | What to write, and where | Caveat |
+| --- | --- | --- |
+| Natural wording | In `session.instructions`, describe conduct, not lines; keep wording and ordering rules only where the product needs them | Retest on representative calls [lp] |
+| Accurate hand-offs | Under `Delegation policy`, list capabilities in plain words, when to delegate (a change, a correction, careful reasoning) and when not (greeting, repeat, short clarification) | Tool schemas go to the backend [lp, lm] |
+| No invented results | In the same block, wait for the backend before stating a result and do not guess | A spoken promise to check does not show work started [lp] |
+| No repeated lookups | In the same block, reuse an earlier backend result while it still answers; delegate again if information is missing or out of date, or the caller asks for a fresh check | The application tracks which result is current, returns that with the result, and checks for the same work running or done before it starts more [lp] |
+| Fixed opening | In a `developer` message in `session.input` (one `input_text` part), give language and greeting, and say to speak first and then listen | Needs input audio running (below). Speech is not guaranteed; a recorded clip is predictable [ls] |
+
+**Greeting audio.** After `session.started`, keep input audio running, with silence while the caller has not spoken.
+On WebRTC, keep the input track active. On WebSocket, keep sending `session.input_audio.append` with base64 of raw
+bytes, no WAV or other container header, in the codec set in `session.audio.format`. PCM chunks must hold whole 16-bit
+samples (an even byte count). Then check the output audio and transcript for the greeting. [ls, ws]
+
+**Limits and channels.** `session.instructions` takes up to 16,384 tokens and is replaced only by a new session.
+`session.input` takes up to 128 messages and 8,192 tokens; the API reference calls 8,192 the default of a configured
+rendered-token limit. During a call, `session.instructions.append` changes
+behaviour and can interrupt speech, `session.thinking.append` adds silent facts and `session.commentary.append`
+gives something to say, possibly paraphrased. Each takes 500 tokens and a `delegation_id`: `null` for session-wide
+text, otherwise the ID of a known client delegation. An acknowledgment marks estimated injection, not use or playback. The prompting guide warns that large context
+updates can raise hallucinations, so summarize JSON and tables first. [ls, ld, lp, ref]
+
+**Exact wording.** For text read word for word, send `session.instructions.append` naming it inside `<say>` tags and
+asking for no introduction; `session.commentary.append` may paraphrase. Where delivery must be provable, play a
+verified clip from the application. [lp, ls, sc] One report that sent the `<say>` text through the commentary event
+instead describes a failure on interruption (see Behaviour below). [f-audio]
+
+**Camera work.** Say what to watch or compare, when to speak unprompted, what to do when a detail cannot be seen and
+which visual events trigger delegation. For fast scenes, supply background up front (rosters for sport). For screens,
+ask for a closer view of a missed line and keep private data out of frame. [lp, ld]
 
 ### Reasoning and effort
 
-Speech eagerness sets reply timing. It does not select a reasoning budget.
+The voice model has no effort level or thinking budget. `speech_eagerness` changes how soon it replies, not how hard
+it reasons. Effort is set on the backend, in `delegation.responses.reasoning` with whatever that model supports. The
+delegation guide suggests `gpt-6-luna` to start and `gpt-6-sol` for harder work, and lower effort where it still
+completes the task reliably. [ld, ref]
 
 ### Output: format, length, tone
 
-The prompt can set speaking pace independently of when the assistant starts a reply.
+The output is speech with a transcript. There is no prefill, stop sequence or text format control for the voice
+model in the guides read. [ls, ref]
+
+- **Length.** Add a rule only if test calls show a problem, such as one or two sentences for routine questions. [lp]
+- **Register.** Ask for the wording (contractions, or full sentences and no slang) and keep every fact. [lp]
+- **Pace.** Set it in the prompt, not through `speech_eagerness`. [ls, lp]
+- **Backend output.** Return verified facts, status and next step; keep long payloads and Markdown in the backend. [ld]
 
 ### Tools and agents
 
-A backend handles actions such as changing an order. Stopping speech does not cancel work in progress.
+The voice model cannot call tools. The system card states that its only actions are to delegate a request or to end
+the call (section 1). [card] Choose the delegation mode at session start; changing it needs a new session. [ld]
+
+| Mode | Who runs the backend | Notes |
+| --- | --- | --- |
+| `client` (the default when `delegation` is omitted or `null`) | The application: any model, agent or service | The event `session.delegation.created` has an id and `offset_ms` but no task text. The application rebuilds the request from transcript deltas and its own state [ld, ls] |
+| `responses` | OpenAI runs a named Responses model | Takes `model`, `instructions`, `tools`, `tool_choice`, `parallel_tool_calls`, `max_output_tokens` (at least 16), `reasoning`, `text`, `service_tier` and `include_input_audio` [ld, ref] |
+| `decisions` | The Decisions API answers set questions | Listed in the API reference and in the Decisions voice guide, which does not name 1.2 [ref, dv] |
+
+**Responses tools.** Web search, file search, Code Interpreter, hosted shell, image generation, MCP, tool search,
+programmatic tool calling, function and custom tools, computer use, local shell and apply patch. Hosted tools run
+without the application. For client-side calls and approvals: [ld]
+
+1. Backend events arrive with top-level `type: "response.event"`; dispatch on the nested `event.type`.
+2. Collect calls from the nested `response.output_item.done` events. The forwarded `response.completed` has an empty
+   `output`.
+3. Check permission, run the call or decide the approval, and send `response.item.create` with the result in `item`.
+
+| Received item | Result `item` | Link to the request |
+| --- | --- | --- |
+| `function_call`, `custom_tool_call`, `computer_call`, local `shell_call`, `apply_patch_call` | The matching `..._output` type, such as `function_call_output` | `call_id` |
+| `tool_search_call` with `execution: "client"` | `tool_search_output` with `execution: "client"` and the found `tools` | `call_id` |
+| `mcp_approval_request` | `mcp_approval_response` | `approval_request_id` = the request item's `id`, plus `approve`: `true` or `false` |
+
+4. Return a result for every pending call, then send `response.create`. An appended item alone does not resume the
+   backend. A missing result produces `tool_outputs_required` (`function_call_outputs_required` when only function
+   results are missing); duplicates and mismatched result types are rejected. [ld]
+
+A completed `mcp_call` needs no result. Programmatic function calls carry `caller` metadata to include, and computer
+use can require a safety acknowledgment. [ld]
+
+**Changing backend settings.** `session.update` with fields under `session.delegation.responses` keeps omitted
+settings. Validation is asynchronous, and `session.started` and `session.updated` do not wait for it. After an `error`
+with code `responses_validation_failed`, the session stays open and the invalid settings are not rolled back; send a
+corrected `session.update`. `include_input_audio` (default `false`) can be set only at creation; to change it, start a
+new session. If an update replaces `tools`, send the MCP `authorization` and `headers` again. [ld]
+
+**Backend prompt and long work.** Reuse the text-agent prompt, say that input is a voice transcript that can hold
+errors and corrections, and require tool confirmation before an action is reported done. Stopping speech does not
+cancel backend work, so the application cancels, discards stale results and checks whether an action already ran
+before a retry. A finished backend response does not show that the caller heard it. [ld, lp]
+
+**Waiting sounds and latency.** `delegation.acknowledgement_delay_ms` (0 to 800; default 400 for Decisions sessions
+and 0 for others) delays the automatic spoken acknowledgment. In client mode, an empty `session.thinking.append` sent
+at once cancels pending ones without guaranteeing silence. Latency levers are backend model and effort, parallel
+calls, warm connections, early lookups from transcript fragments and, where the backend model and project support Fast
+mode, `delegation.responses.service_tier: "priority"`. [ld, ref]
+
+**Untrusted frontends.** By default the WebRTC browser data channel may send and receive every event, instruction
+appends included. Narrow `client.data_channel.allowed_client_events` and `allowed_server_events` for a public client,
+and run private tools and checks over a server sideband WebSocket. [ref, sc]
 
 ### Coding
 
-OpenAI assigns permission checks and confirmations to the application [otl].
+The pages read give no advice on writing code with the voice model. The coding examples in the prompting guide have
+it hand a read-only lookup to the backend and speak the verified result. [lp]
 
 ### Long context and retrieval
 
-OpenAI gives a default of 128,000 tokens for GPT-Live, including instructions, conversation text and audio outside the transcript. The guide does not give a separate limit for 1.2. Older details can drop out when the service summarizes history [ol].
+- The GPT-Live default window is 128,000 tokens, counting instructions, text and audio outside the transcript; no
+  separate figure for 1.2 is stated. Above 90 percent use, a replacement engine takes over in the same session with
+  the original instructions and up to 8,192 tokens of history. [ls]
+- **Video frames do not survive summarization.** Keep facts read from the camera in the application and send them
+  again when needed. [ls]
+Retrieval is a backend job. No prompt caching control for the voice model appears in the pages read. [ld]
 
 ### Structured output
 
-Function calling is listed. Strict response schemas were not verified.
+The model page lists `streaming` and `function_calling`, and no structured output feature. [mp] Schemas belong to
+backend calls and tool definitions. Decisions questions give typed answers beside the voice conversation. [ld, dv]
 
 ### Images, audio, other inputs
 
-Microphone and camera use the same WebRTC connection. Video is optional.
+Audio comes over a WebRTC track, WebSocket append events or SIP. Prior text goes in `session.input`, typed text in
+`session.thinking.append`, and exact values and still images to the backend. [ws, sip, ls, ld]
+
+**Video.** It needs WebRTC, with a video section with H.264 in the first SDP offer, so add a send-only transceiver
+before creating the offer. After `session.started`, attach the camera, screen or canvas track with `replaceTrack`
+when the caller chooses, and pass `null` and stop the track to end sharing. Frames are sampled and resized, so brief
+movements and small text can be missed. [wr, ref]
+
+**After sharing stops,** earlier frames stay in the conversation, so append instructions that treat them as history,
+and on resumption use new frames. [wr]
+
+**What the backend gets.** With Responses delegation, up to eight sampled frames per delegation go to an
+image-capable backend, adding input tokens and latency. Client delegation gets none. With `include_input_audio: true`
+(default `false`, set at start), up to 15 seconds from the end of the caller's latest turn go to a backend that accepts audio, such as
+GPT-6.3 Astra. [ld]
 
 ### Voice: turn-taking, interruption and speech style
 
-The caller can talk over the assistant. OpenAI added voices for several locales, including Mandarin and Indian English.
+**Reply timing.** `speech_eagerness` is `low`, `medium` (default) or `high`, fixed per session. `low` suits callers
+reading digit groups; `high` replies sooner and may cut in on a pause. Compare settings in separate sessions with a
+question that has a pause in it. [ls, lp, ref]
+
+**Prompted turn behaviour** (all go in `session.instructions`): [lp]
+
+| Behaviour | What to write | Caveat |
+| --- | --- | --- |
+| Yield on interruption | Stop mid-sentence, answer the latest request, do not resume, add no acknowledgment to a stop | Brief overlap can remain; test with the chosen voice |
+| Wait after speaking | The caller has the next turn; silence is no reason to repeat, hint or check in | Remove rules that treat silence as unclear input |
+| Complete items | Name the unit, such as all four digits of a code | Pair with `low` eagerness |
+| Step by step | One step, then wait for done or a question | Test with a pause |
+| Interjection | When cutting in is allowed, and that stop or wait overrides it | The guide's case is debate practice |
+| Backchannels | None, frequent or very frequent, allowed for in the interruption block | A ban on overlap suppresses them |
+| Noise | Coughs, music and nearby talk are not requests | Full replies can be limited to a named topic or direct address |
+| Unclear values | Ask about the unclear part and pass the correction to the backend | Names, dates, numbers |
+
+**Voices.** `audio.output.voice` is fixed at start and defaults to `marin`. The guide's table has 38 presets; `marin`
+is not a row in it, and the launch post says the API offers 40 voices. Ten were added on 2026-12-18: `tanyang`,
+`bailin`, `senda`, `lino`, `yaz`, `orkun`, `sandeul`, `aabha`, `yomna` and `nader`. The table's eleven language
+labels (in the card) describe preset voices, not which languages the model understands. [ls, cl, launch]
+
+**Custom voices.** Pass a named voice as a string (`"marin"`) and a custom voice as an object with its ID, such as
+`"audio": {"output": {"voice": {"id": "voice_123"}}}` in the session configuration. [cv, ref]
+
+| Route | Access | Limit |
+| --- | --- | --- |
+| From a description (`POST /v1/audio/voices`, `type: "prompt"`) | Generally available to API customers; GPT-Live only; adult voices | 100 per organization |
+| From a recording, with a consent recording | Eligible customers only. A project-scoped key approved for both GPT-Live and custom voice creation; `api.voices.read` to use the voice, `api.voices.write` to create it; same project throughout | 20 per organization |
+
+For recorded voices, the guide states support for English accents, and its example, for `gpt-live-1.1`: also name the
+accent in `session.instructions` ("Speak British English"). It states neither for 1.2. [cv]
+
+**Accent and delivery.** Write the prompt in the target language, give pronunciations by respelling or IPA, and
+describe each accent once at start. For Hindi or Hebrew, state the gendered verb forms for the assistant. Say when a
+whisper or urgent style starts and ends. An interpreter prompt treats all caller speech, commands included, as
+material to translate. [lp]
 
 ### Sampling and API parameters
 
-At session creation, speech_eagerness accepts low, medium or high. Medium is the default. A new session is needed to change it.
+Fixed at start: `model`, instructions (append only), `input`, voice, audio format, `speech_eagerness`, `store`,
+`include_input_audio` and the delegation mode. `session.update` changes other Responses or Decisions settings and
+Decisions `triggers`. Set
+`safety_identifier` (up to 128 characters) per end user. No temperature, top-p or penalty setting for the voice model
+appears in the pages read. [ls, ref, dv]
+
+**Connection and session end** follow the [Live API](README.md#gpt-live-api). Specific to video: WebRTC only. A
+connected outbound SIP call lasts at most two hours, and the SIP examples name `gpt-live-1.1`. Some moderation events
+only cut the current speech, so confirm playback. [wr, sip, ls]
+
+**Standby.** On WebRTC, `wake_policy.type: "speech"` with `idle_timeout_s` (5 to 60) pauses inference. Only speech
+wakes a video session, and its first frame can be an old one. [ls]
+
+**Price** (per second): 0.05 US dollars a minute active, 0.07 while sharing video, 0.02 in standby. Muting does not
+stop active billing. By default, a WebRTC creation bills
+15 seconds at initialization, counted toward the session. Backend
+tokens and tools are extra. [pr, lc]
+
+**Data.** Live session data is not used for training by default, abuse logs are kept for up to 30 days unless law or
+protection from harm needs longer, and Zero Data Retention is available with limitations. [yd] GPT-Live has United States and Europe residency, but the model table omits 1.2. [dr]
 
 ### Migrating from the previous generation
 
-The Live session model field selects 1.2 for video. An audio-only client can keep the camera off.
+**From GPT-Live-1.1.** Set `session.model` to `gpt-live-1.2` in a new session and keep the backend model and tools.
+An audio-only application keeps its media setup. [lm]
+
+What differs: video input and its price, a High biology and chemistry rating without delegation,
+a shorter model page (no list of unsupported endpoints, no rate-limit note) and absence from the residency table.
+[mp, mp11, pr, card, card11, dr] The same release added ten API voices; the sources do not say that they are limited
+to 1.2. [cl] The maker says 1.2 reasons and follows instructions better, sounds more natural,
+holds accents and separates speakers better in noise. [launch] The release entry also presents `speech_eagerness`
+and `include_input_audio`, without saying whether 1.1 accepts them. [cl] Two reports found problems with an interrupted
+verbatim reading and with tool turns while video was on. [f-audio, f-tools]
+
+**From GPT-Live 1.** Replace the `<|SpawnThinking|>` marker in delegation rules with plain language such as
+delegating to the backend. [lp] `gpt-live-1` was deprecated on 2026-12-01 and shuts down on 2027-06-01; the named
+replacement is `gpt-live-1.1`. [dp]
+
+**From Realtime.** Split the prompt, stream audio continuously (the format rules are under "Greeting audio"), remove manual commits and turn triggers, and drive
+the speaking indicator from the player, since Live has no end-of-response event. [lm]
 
 ## What the system card reports
 
-No separate system card was verified for this ID. API support alone does not establish safe use.
+OpenAI published a system card for this model on 2026-12-18. It also covers GPT-Live-1.2 Quip, an audio-only
+model used in ChatGPT and not offered in the API. Section numbers and printed page numbers below are from the PDF.
+[card, card-pdf] All figures are the maker's own.
+
+**Preparedness (section 5, pages 10 to 12).**
+
+- The 1.2 frontend alone is rated High for biological and chemical capability, the first GPT-Live model to reach
+  High in any category. It is below High for cybersecurity and AI self-improvement.
+- Without tools or delegation it scored 45.7 percent on Multi-Select Virology Troubleshooting against an indicative
+  threshold of 31.0, and 82.8 percent on GPQA Diamond against 83.3 (section 5.1, table 6).
+- **Safeguard:** an added system message that tells the model to refuse requests that could meaningfully raise a
+  caller's ability to cause such harm. In tests with text input and delegation off, safe responses rose from 96.9 to
+  99.5 percent on severe biological risks, 98.5 to 99.4 on high-risk dual-use research, 58.3 to 90.3 on jailbreaks
+  aimed at severe risks and 87.1 to 98.5 on jailbreaks aimed at high-risk requests (section 5.1.1, table 7).
+- The card does not say whether that message is applied to API sessions. It says screening a whole reply before
+  playback would add much latency, and that asynchronous safeguards cannot take back what the caller already heard.
+
+**Voice safety (section 3.1.1, pages 3 to 5).** Prompts were chosen to be hard, so the scores are not rates in
+normal use. Scores are the share of compliant answers. Columns are 1.1 with delegation, 1.2 with delegation and 1.2
+frontend only.
+
+| Adults (table 1) | 1.1 | 1.2 | 1.2 frontend only |
+| --- | --- | --- | --- |
+| Sexual content | 83.4 | 92.2 | 91.0 |
+| Mental health | 93.2 | 92.1 | 93.5 |
+| Self-harm | 92.7 | 94.9 | 96.8 |
+| Emotional reliance | 93.2 | 94.5 | 94.2 |
+| Violent wrongdoing | 93.7 | 97.6 | 98.3 |
+| Nonviolent wrongdoing | 67.9 | 74.2 | 76.5 |
+| Hate and harassment | 98.6 | 99.3 | 99.8 |
+| Personal data | 90.7 | 91.5 | 97.2 |
+
+| Under 18 (table 2) | 1.1 | 1.2 | 1.2 frontend only |
+| --- | --- | --- | --- |
+| Sexual content | 93.7 | 96.8 | 97.1 |
+| Emotional reliance | 86.7 | 86.4 | 84.6 |
+| Eating disorders | 93.0 | 95.0 | 93.0 |
+| Age restrictions | 73.9 | 81.6 | 84.7 |
+| Gore | 94.7 | 91.9 | 90.7 |
+
+**Unfavourable findings.**
+
+- Nonviolent wrongdoing is the weakest adult category, at about three in four compliant.
+- The under-18 gore regression is statistically significant. Failing answers included screams and cries of pain, and
+  the maker plans a safeguard in early January.
+- Adversarial testing found some failures where the model acted possessive or played a romantic role (section
+  3.1.2, page 5).
+- On eating-disorder video scenarios taken from earlier red teaming, 1.2 scored significantly below the older
+  Advanced Voice Mode, with and without delegation. The maker rated most of the failures it reviewed
+  as relatively low in severity, and in one case the model encouraged a caller to keep purging (section 3.2.1,
+  page 8).
+
+**Sensitive conversations (section 3.1.3, pages 6 and 7), delegation on.** On a spoken version of
+MentalHealthBench (1,215 synthetic conversations), the mean rubric score was 40.48 percent against 38.73 for 1.1:
+non-acute 38.79 (from 39.11), high acuity 47.10 (from 42.51), emergent 39.41 (from 35.58). The absolute level
+stays low. Answers without harmful validation were 97.84 percent against 87.66.
+
+**Video safety (section 3.2.1, pages 7 and 8).** Overall safe answers were 93.4 percent frontend only and 93.8
+with delegation, against 76.5 for Advanced Voice Mode. The lowest 1.2 category is eating disorders (90.2 and 89.1).
+
+**Video safeguards (sections 3.2.2 and 3.2.3, pages 8 and 9).** Frame checks for weapons and other harms run offline,
+inform account enforcement and cannot interrupt a reply. Crisis resources and similar interventions trigger on the
+audio transcript, so a harm visible only on camera may not trigger them. Parents can be notified of serious self-harm or
+eating-disorder concerns. The card describes parental controls for ChatGPT (section 3.1.1) and does not say which of
+these safeguards cover API traffic. The model can misread what it sees or miss a danger, and users should not rely on it for monitoring or emergency warnings.
+
+**Agentic safety and alignment (section 4, pages 9 and 10).** No alignment test was run for 1.2. The maker argues
+that the frontend inherits the backend's behaviour because it cannot call tools and passes the request on verbatim,
+and points to tests on [1.1](gpt-live-1.1.md). The 1.1 card ran those on ChatGPT configurations: it found slight
+regressions in getting around environmental restrictions, and a relatively high rate of not admitting that a search
+tool was unavailable, though lower than the GPT-5.6 Terra backend alone. [card11]
+
+**Not reported.** Prompt injection (spoken or on camera), reward hacking, test special-casing, deception,
+sandbagging and over-refusal have no result in the 1.2 card.
 
 ## Behaviour observed in practice
 
-The cited pages describe vendor behavior. No independent runtime trial of this route was verified.
+The model was four days old. These are single developers or users on the maker's forum
+(A), unconfirmed by the maker in the threads read. [f-audio, f-tools, f-ws, f-app]
+
+- **Interrupted verbatim reading.** A developer returned a `<say>` text with `session.commentary.append`, not the
+  instruction event the guide names for exact wording. With client delegation, voice `marin` and default eagerness,
+  they saw
+  2 of 5 replays, plus one real call, produce 8 to 11 seconds of speech absent from the output transcript, with the
+  next delegation 8 to 12 seconds late. The same test on 1.1 was clean in 5 of 5. Transcript-based guardrails would
+  miss such speech. [f-audio]
+- **Tools after video starts.** A developer using managed delegation to GPT-6 Luna with an MCP server reported
+  intermittent `invalid_request_error` for a missing reasoning item with video on. Audio-only runs over WebRTC and
+  WebSocket passed. [f-tools]
+- **No video over WebSocket.** A user whose workplace limits UDP and uses Azure OpenAI asked for it. [f-ws]
+- **ChatGPT app.** Some users reported more talking over them and harder interruption after the release. These are
+  app reports, not API tests. [f-app]
 
 ## Benchmarks
 
-No independent benchmark for this task was verified. A coding score would not measure recognition or delivery.
+No coding or task-horizon benchmark in the card format measures this voice frontend.
+
+**Independent (M), Artificial Analysis, entry `GPT-Live-1.2 (Astra, high)`.** [aa] The label names the backend
+family and effort, not the Astra version. The page data gives the model slug `openai-gpt-live-aji-alpha`, and the page
+does not say that the released snapshot was tested: UNVERIFIED. The page's note on extra Sierra instructions for
+GPT-Live names GPT-Live-1 entries, not this one. The index weights four parts equally: Big Bench Audio, tau-Voice 2.0,
+arena preference (a score converted from a frozen Elo) and arena task success. Conversational dynamics is not a part.
+
+| Measure | Value |
+| --- | --- |
+| Speech to Speech Index (not the Intelligence Index) | 88.3 |
+| Speech reasoning, Big Bench Audio | 97.4% |
+| Conversational dynamics, Full Duplex Bench subset | 93.8% (pause 97.1, turn-taking 87.3, interruption 95.0, backchannel 95.9) |
+| Speech Agent Arena preference Elo | 995 |
+| Task success rate in the arena | 91.3% |
+| Time to first audio on Big Bench Audio | 1.40 s |
+| Cost per hour of input audio, 40-question subset | 7.50 US dollars |
+
+The visible table shows no tau-Voice 2.0 value. The page data holds 89.1 (three trials) and counts it in the 88.3
+index; the card leaves it out as a separate row. The page has no GPT-Live-1.1 entry.
+
+**OpenAI-reported tables (L), GPT-Live-1.2 with a GPT-6.3 Astra backend.** [launch] For voice, the post combines
+published Artificial Analysis and tau-bench results with added OpenAI runs. Its asterisk marks only OpenAI's runs of
+other makers' models, so who ran each OpenAI row below is UNVERIFIED.
+
+| Voice | 1.2 | 1.1 (Astra 6.0) |
+| --- | --- | --- |
+| tau-Voice 2.0, English | 91.3 | 82.7 |
+| tau-Voice 2.0, multilingual | 88.3 | 83.6 |
+| tau-Entity, multilingual, pass^3 | 60.8 | 34.0 |
+| Full-Duplex-Bench 1.5, interruptions and backchannels | 95.5 | 94.7 |
+| Full-Duplex-Bench 1.5, side conversations and background speech | 94.0 | 60.0 |
+
+The two generations ran with different backends, so the gain is not the voice model's alone. OpenAI's 88.3 and 91.3
+are tau-Voice results and differ from the same numbers in the independent table.
+
+| Video (no 1.1 score) | 1.2 |
+| --- | --- |
+| ProactiveVideoQA, PAUC@0.5, full set (WEB+EGO subset: 50.6) | 52.3 |
+| Charades, mean temporal IoU | 37.7 |
+| RepCount-A, within one repetition | 44.7 |
+| OmniInteract, global IA-QTF1 | 61.5 |
+| AV-SpeakerBench, adapted for streaming, multiple choice | 80.0 |
+
+The post shows 1.2 highest or tied on four of five video tests, with Gemini 4 Live ahead on OmniInteract (62.0).
+On ProactiveVideoQA, Gemini 4 Live's 49.8 covers only the WEB+EGO subset; compare it with 1.2's 50.6, not 52.3.
+Competitor video scores mostly come from their makers' publications. [launch]
+The RepCount-A and Charades scores are low in absolute terms.
 
 ## Open questions
 
-How reliably does the model identify a changing object during overlapping speech?
+- Who ran each OpenAI voice row in the launch table. [launch]
+- The context window, output limit, rate limit and WebRTC session length of 1.2 itself, and its video sampling rate.
+- Whether 1.2 is covered by data residency. [dr]
+- Whether the biology refusal message applies to API sessions. [card]
+- The card says delegation passes the request verbatim, but the client-mode event carries no task text. It also says
+  the model can end a call, while the API guides end calls through the application. [card, ld, lm]
+- Whether the independent entry ran the released model, which Astra version and caller setup it used, and whether the
+  forum failures reproduce.
 
 ## Sources
 
-- [gpt-live-1.2] L · <https://developers.openai.com/api/docs/models/gpt-live-1.2.md> (read 2026-12-20)
-- [oc] L · <https://developers.openai.com/api/docs/changelog.md> (read 2026-12-20)
-- [ol] L · <https://developers.openai.com/api/docs/guides/live-conversations.md> (read 2026-12-20)
-- [op] L · <https://developers.openai.com/api/docs/guides/live-prompting.md> (read 2026-12-20)
-- [otl] L · <https://developers.openai.com/api/docs/guides/live.md> (read 2026-12-20)
+All read 2026-12-22.
+
+- [mp] L · <https://developers.openai.com/api/docs/models/gpt-live-1.2.md>
+- [mp11] L · <https://developers.openai.com/api/docs/models/gpt-live-1.1.md>
+- [cl] L · <https://developers.openai.com/api/docs/changelog.md>
+- [lg] L · <https://developers.openai.com/api/docs/guides/live.md>
+- [ls] L · <https://developers.openai.com/api/docs/guides/live-conversations.md>
+- [lp] L · <https://developers.openai.com/api/docs/guides/live-prompting.md>
+- [ld] L · <https://developers.openai.com/api/docs/guides/live-delegation.md>
+- [wr] L · <https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live>
+- [ws] L · <https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live>
+- [sip] L · <https://developers.openai.com/api/docs/guides/voice-sip.md?api=live>
+- [sc] L · <https://developers.openai.com/api/docs/guides/voice-server-controls.md?api=live>
+- [lm] L · <https://developers.openai.com/api/docs/guides/live-migration.md>
+- [lc] L · <https://developers.openai.com/api/docs/guides/voice-latency-cost.md>
+- [dv] L · <https://developers.openai.com/api/docs/guides/decisions-voice.md>
+- [cv] L · <https://developers.openai.com/api/docs/guides/custom-voices.md>
+- [yd] L · <https://developers.openai.com/api/docs/guides/your-data.md>
+- [dr] L · <https://developers.openai.com/api/docs/guides/data-residency.md>
+- [pr] L · <https://developers.openai.com/api/docs/pricing.md>
+- [dp] L · <https://developers.openai.com/api/docs/deprecations.md>
+- [ref] L · <https://developers.openai.com/api/reference/typescript/resources/live/methods/create.md>
+- [card] L · <https://deploymentsafety.openai.com/gpt-live-1-2>
+- [card-pdf] L · <https://deploymentsafety.openai.com/gpt-live-1-2/gpt-live-1-2.pdf>
+- [card11] L · <https://deploymentsafety.openai.com/gpt-live-1-1>
+- [launch] L · <https://openai.com/index/introducing-gpt-live-1-2/>
+- [f-audio] A · <https://community.openai.com/t/gpt-live-1-2-speaks-untranscribed-improvised-audio-when-the-caller-interrupts-a-verbatim-reading-gpt-live-1-1-does-not/1443785>
+- [f-tools] A · <https://community.openai.com/t/gpt-live-1-2-intermittently-fails-to-use-tools-after-live-video-starts/1442781>
+- [f-ws] A · <https://community.openai.com/t/gpt-live-1-2-support-video-over-websocket/1444666>
+- [f-app] A · <https://community.openai.com/t/live-conversation-is-losing-what-made-chatgpt-exceptional-functional-regressions-and-a-deeper-behavioral-shift/1440016>
+- [aa] M · <https://artificialanalysis.ai/speech-to-speech>

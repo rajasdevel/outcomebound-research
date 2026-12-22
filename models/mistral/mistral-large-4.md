@@ -1,8 +1,11 @@
 ---
 last_checked: 2026-10-31
-volatility: VOLATILE (a public-preview model: its status, prices, served checkpoint and guidance can change; the technical report is not yet published)
+volatility: VOLATILE (a recent model: its prices, served checkpoint and guidance can change; the technical report was not published at the last full read)
 sources:
+  - https://docs.mistral.ai/inference/conversations/responses (read 2026-12-22)
+  - https://docs.mistral.ai/inference/conversations/reasoning (read 2026-12-22)
   - https://docs.mistral.ai/models/mistral-large-4-0 (read 2026-10-31)
+  - https://docs.mistral.ai/llms/models/mistral-large-4-0/llms.txt (read 2026-12-22)
   - https://mistral.ai/news/mistral-large-4-oss/ (read 2026-10-31)
   - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B (read 2026-10-31)
   - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE (read 2026-10-31)
@@ -20,6 +23,7 @@ sources:
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-10-31)
   - https://metr.org/time-horizons/ (read 2026-10-31)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-10-31)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Mistral Large 4
@@ -28,7 +32,8 @@ Mistral Large 4 is a mixture-of-experts model with about 1 trillion parameters a
 the Mistral Large class. It combines instruction following, reasoning, coding and agent work in one set of weights, with
 three effort levels. It replaces Mistral Large 3 and, as the deprecation table names it, Mistral Medium 3.5. It entered
 public preview on Mistral's API on 2026-10-06, and Mistral published improved open weights on 2026-10-29 under its
-Mistral Ecosystem Open-Weight License. Rules shared by Mistral's models are on the [Mistral page](README.md); this file
+Mistral Ecosystem Open-Weight License. Mistral's model page now gives its status as GA, adds the id `mistral-large-latest`
+and dates the release 2026-10-05 [as-of 2026-12-22] [mistral-large-4-page-dec22]. Rules shared by Mistral's models are on the [Mistral page](README.md); this file
 says what is specific to Large 4.
 
 ## At a glance
@@ -42,21 +47,21 @@ says what is specific to Large 4.
 | Class | Mistral Large |
 | Generation | 4 |
 | Released | 2026-10-06 |
-| Status | preview |
+| Status | ga |
 | Weights | open (Mistral Ecosystem Open-Weight License, a modified MIT licence) |
-| Access | Mistral API and Mistral Studio (ids mistral-large-4 and mistral-large-4-0; public preview); Hugging Face weights (Mistral-Large-4-1T-A52B in FP8, published 2026-10-29; Mistral-Large-4-1T-A52B-NVFP4 for Blackwell GPUs); Mistral Vibe (select mistral-large-4); Microsoft Foundry (per Mistral's launch post); OpenRouter (per Mistral's launch post); NVIDIA-hosted endpoints and a NIM container (per Mistral's launch post); vLLM, SGLang, Transformers and llama.cpp GGUF files (per the model card) |
+| Access | Mistral API (Chat Completions and Responses) and Mistral Studio (ids mistral-large-4, mistral-large-4-0 and mistral-large-latest; GA on the model page read 2026-12-22); Hugging Face weights (Mistral-Large-4-1T-A52B in FP8, published 2026-10-29; Mistral-Large-4-1T-A52B-NVFP4 for Blackwell GPUs); Mistral Vibe (select mistral-large-4); Microsoft Foundry (per Mistral's launch post); OpenRouter (per Mistral's launch post); NVIDIA-hosted endpoints and a NIM container (per Mistral's launch post); vLLM, SGLang, Transformers and llama.cpp GGUF files (per the model card) |
 | Context window | 1M tokens |
 | Max output | unknown |
 | Modalities | input text, image; output text |
 | Reasoning control | effort: low, medium, high (default high) |
 | Price | $0.7 in / $2.1 out per Mtok; cached input $0.07; List price on Mistral's model page and in the 2026-10-29 launch post; Artificial Analysis shows the same input and output prices. The changelog entry of 2026-10-06 gave a launch price 50% lower for two weeks. Batch requests are 50% cheaper per Mistral's pricing page (maker README) |
-| Key benchmarks | Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v5.0): 24.7 (high effort; resolved-task percentage in Artificial Analysis's own agent setup, not the Coding Agent Index run; read from the page's embedded data, Artificial Analysis, independent) [aa-large-4](https://artificialanalysis.ai/models/mistral-large-4); Artificial Analysis Intelligence Index (v5.0): 26 (high effort; the open-weight release of 2026-10-29, which Artificial Analysis lists apart from the deprecated preview; not comparable with v4.3.2 scores, Artificial Analysis, independent) [aa-large-4](https://artificialanalysis.ai/models/mistral-large-4); Artificial Analysis Coding Agent Index (v2.0): 48.3 (high effort; components FrontierCode v1.1 44.5, Terminal-Bench 4.0 41.4, SWE-Atlas-QnA 58.9, each the mean of three attempts per task; mean cost US$1.26 per task; read from the leaderboard's chart data, Mistral Vibe, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (v2.0): 35.4 (medium effort; components FrontierCode v1.1 35.3, Terminal-Bench 4.0 26.3, SWE-Atlas-QnA 44.6; mean cost US$0.78 per task; read from the leaderboard's chart data, Mistral Vibe, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents) |
+| Key benchmarks | Terminal-Bench 4.0 (tbench.ai leaderboard): 27.9 (the board labels the row max and dates it 2026-10-06; Mistral says Large 4 does not accept max, so the checkpoint and effort are UNVERIFIED; +/-3.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row, Claude Code, independent) [tbench-40-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 27.6 (the board labels the row max and dates it 2026-10-06; Mistral says Large 4 does not accept max, so the checkpoint and effort are UNVERIFIED; +/-3.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row, Claude Code, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v5.0): 24.7 (high effort; resolved-task percentage in Artificial Analysis's own agent setup, not the Coding Agent Index run; read from the page's embedded data, Artificial Analysis, independent) [aa-large-4](https://artificialanalysis.ai/models/mistral-large-4); Artificial Analysis Intelligence Index (v5.0): 26 (high effort; the open-weight release of 2026-10-29, which Artificial Analysis lists apart from the deprecated preview; not comparable with v4.3.2 scores, Artificial Analysis, independent) [aa-large-4](https://artificialanalysis.ai/models/mistral-large-4); Artificial Analysis Coding Agent Index (v2.0): 48.3 (high effort; components FrontierCode v1.1 44.5, Terminal-Bench 4.0 41.4, SWE-Atlas-QnA 58.9, each the mean of three attempts per task; mean cost US$1.26 per task; read from the leaderboard's chart data, Mistral Vibe, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (v2.0): 35.4 (medium effort; components FrontierCode v1.1 35.3, Terminal-Bench 4.0 26.3, SWE-Atlas-QnA 44.6; mean cost US$0.78 per task; read from the leaderboard's chart data, Mistral Vibe, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | FrontierCode 2.0 (Cognition, private): 19.7 (reported in Mistral's launch post; effort and who ran the evaluation are not stated, maker) [mistral-large-4-post](https://mistral.ai/news/mistral-large-4-oss/); BrowseComp: 84.5 (reported in Mistral's launch post; effort and harness are not stated, maker) [mistral-large-4-post](https://mistral.ai/news/mistral-large-4-oss/); FinWorkBench (Finch): 73.3 (reported in Mistral's launch post; effort and harness are not stated, maker) [mistral-large-4-post](https://mistral.ai/news/mistral-large-4-oss/) |
 | Prompting guides | [huggingface.co/mistralai/Mistral-Large-4-1T-A52B](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B); [docs.mistral.ai/models/mistral-large-4-0](https://docs.mistral.ai/models/mistral-large-4-0); [docs.mistral.ai/capabilities/completion/prompting_capabilities/](https://docs.mistral.ai/capabilities/completion/prompting_capabilities/) |
 | System card | [huggingface.co/mistralai/Mistral-Large-4-1T-A52B](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
 | Model page | [docs.mistral.ai/models/mistral-large-4-0](https://docs.mistral.ai/models/mistral-large-4-0) |
 | Card checked | 2026-10-31 |
-| Not found | max_output: no output cap separate from the context window is published on the model page or the model card; context_window: published as '1M'; the checkpoint's generation config allows 1,048,576 positions, and the API limit as an exact number is not stated; SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard (read 2026-10-31); METR 50% time horizon: no entry for this model on METR's time-horizons page (read 2026-10-31); Terminal-Bench 4.0: no row for this model on the tbench.ai leaderboard (read 2026-10-31); the figures on this card are Artificial Analysis's runs; system_card: Mistral publishes no system card; the card field holds the Hugging Face model card, and the launch post says a technical report is coming; status: the docs page and the changelog say public preview; the launch post of 2026-10-29 calls the open-weight model an improved Mistral Large 4 and gives no new status; released: 2026-10-06 is the public-preview date on the docs page and in the changelog; the weights were published on 2026-10-29; API checkpoint: the docs page still shows version 26.10 and the date 2026-10-06; whether the API id now serves the improved checkpoint of 2026-10-29 is not stated; parameters: the model card gives about 1T total and 49B active (52B with embeddings and output layers); the docs page gives 1.05T total and 52B active; retires: the models page lists no retirement date |
+| Not found | max_output: no output cap separate from the context window is published on the model page or the model card; context_window: published as '1M'; the checkpoint's generation config allows 1,048,576 positions, and the API limit as an exact number is not stated; SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard (read 2026-10-31); METR 50% time horizon: no entry for this model on METR's time-horizons page (read 2026-10-31); system_card: Mistral publishes no system card; the card field holds the Hugging Face model card, and the launch post says a technical report is coming; status: the model page read 2026-12-22 says GA; the day it left public preview was not found; released: 2026-10-06 is the public-preview date in the changelog; the model page read 2026-12-22 gives 2026-10-05; the weights were published on 2026-10-29; API checkpoint: the model page still gives version 26.10 (read 2026-12-22); whether the API id now serves the improved checkpoint of 2026-10-29 is not stated; parameters: the model card gives about 1T total and 49B active (52B with embeddings and output layers); the docs page gives 1.05T total and 52B active; retires: the models page lists no retirement date |
 <!-- card:end -->
 
 ## How to instruct it
@@ -90,7 +95,9 @@ coding-agent or agent-design guide for it [hf-large-4, mistral-large-4-docs].
   (input and output, most of the input from cache) and `medium` about 5.76 million, at US$1.26 and US$0.78 per task [aa-coding-agents].
 - **Reasoning output.** Under vLLM, `--reasoning-parser mistral` puts the reasoning in `message.reasoning`. The chat
   template turns a `reasoning` or `reasoning_content` field of an earlier assistant turn into a leading thinking chunk.
-  Thus the history keeps the reasoning when the client sends it back [hf-large-4, hf-large-4-template]. The replay rule
+  Thus the history keeps the reasoning when the client sends it back [hf-large-4, hf-large-4-template]. On Mistral's
+  Responses API, send all earlier `output` items back in `input`, reasoning included [as-of 2026-12-22]
+  ([guide](https://docs.mistral.ai/inference/conversations/responses), read 2026-12-22). For Chat Completions, the replay rule
   on the [Mistral page](README.md#family-wide-behaviour) is written for Small 4 and Medium 3.5; no Large 4 page states
   it.
 - **Token limits.** The card says `max_completion_tokens` counts reasoning tokens and visible output tokens together
@@ -111,6 +118,10 @@ coding-agent or agent-design guide for it [hf-large-4, mistral-large-4-docs].
   back as a `tool` message with the matching `tool_call_id`. The shared rules are on the
   [Mistral page](README.md#family-wide-behaviour). vLLM needs `--tool-call-parser mistral` and
   `--enable-auto-tool-choice`; SGLang uses `--tool-call-parser auto` [hf-large-4].
+- **Responses API [as-of 2026-12-22].** Mistral's [Responses guide](https://docs.mistral.ai/inference/conversations/responses) (read
+  2026-12-22) uses `mistral-large-4` in its examples. The API is stateless, and the fields differ from the Chat
+  Completions form in this file: effort is `reasoning.effort`, the cap is `max_output_tokens` and a schema goes in
+  `text.format`. Return a tool result as a `function_call_output` item with the matching `call_id`. L; not run.
 - **Agent security.** The launch post reports that the model resisted 97.1% of attacks on the B3 agent security
   benchmark, against 93.3% for the preview. This is the maker's figure [mistral-large-4-post].
 - **Not documented.** Context management, persistence over long runs and subagents.
@@ -135,7 +146,7 @@ coding-agent or agent-design guide for it [hf-large-4, mistral-large-4-docs].
 
 ### Structured output
 
-- `response_format` with `text`, `json_object` or `json_schema`. The card says the model enforces strict JSON schemas
+- On Chat Completions, `response_format` with `text`, `json_object` or `json_schema`; on Responses, `text.format`. The card says the model enforces strict JSON schemas
   natively, and its example sets `"strict": True`. The chat template passes a schema to the model in a settings block,
   and raises an error for a `json_schema` format with no schema [hf-large-4, hf-large-4-template].
 
@@ -151,8 +162,10 @@ coding-agent or agent-design guide for it [hf-large-4, mistral-large-4-docs].
 - **Temperature and top-p.** `temperature=1.0` and `top_p=0.95` at every effort level; the generation config ships the
   same values [hf-large-4, hf-large-4-config]. This is a large change from Large 3, whose card asked for a temperature
   below 0.1.
-- **Ids and aliases.** `mistral-large-4` and `mistral-large-4-0`. On 2026-10-31 the `mistral-large-latest` alias is still
-  listed on the Large 3 page, not on the Large 4 page [mistral-large-4-docs, mistral-large-3-docs].
+- **Ids and aliases.** The model page gives the API ids `mistral-large-4`, `mistral-large-4-0` and
+  `mistral-large-latest`, and the aliases `mistral-large-4-0` and `mistral-large` [as-of 2026-12-22]
+  [mistral-large-4-page-dec22]. On 2026-10-31 `mistral-large-latest` was still listed on the Large 3 page, not on the
+  Large 4 page [mistral-large-4-docs, mistral-large-3-docs].
 - **Speculative decoding.** The checkpoint has an embedded DSpark draft head (three draft layers that propose blocks of
   three tokens). Mistral measured up to 1.9 times the throughput and says the target outputs do not change. Enable it with
   a vLLM `--speculative-config` of method `dspark` and three speculative tokens, or SGLang's
@@ -221,8 +234,13 @@ Independent (Artificial Analysis, class M):
   SWE-Atlas-QnA 58.9) and 35.4 at `medium` [aa-coding-agents].
 - Terminal-Bench 4.0 inside the Intelligence Index: 24.7 at `high`. This is a different setup from the Coding Agent
   Index run, so the two Terminal-Bench numbers are not comparable [aa-large-4].
-- Scale's SWE-Bench Pro (public V2), METR's time horizons and the tbench.ai Terminal-Bench 4.0 board hold no entry for
-  it on 2026-10-31 [scale-swe-pro-v2, metr-horizons, tbench-4-leaderboard].
+- Scale's SWE-Bench Pro (public V2) and METR's time horizons held no entry for it on 2026-10-31 [scale-swe-pro-v2,
+  metr-horizons].
+- tbench.ai boards, Claude Code: 27.9% ± 3.9 on Terminal-Bench 4.0 and 27.6% ± 3.9 on 4.1. The boards label the row `max` and
+  date it 2026-10-06, before the weights of 2026-10-29. Mistral's [reasoning guide](https://docs.mistral.ai/inference/conversations/reasoning)
+  (read 2026-12-22) says that Large 4 does not accept `max`, so the checkpoint and the effort behind the row are
+  UNVERIFIED. The board does not name who ran a row.
+  An earlier version of this file said there was no entry. [as-of 2026-12-22] M [tbench-40-dec22, tbench-41-dec22]
 
 Maker-reported (Mistral's launch post and card, class L): FrontierCode 2.0 (Cognition's private benchmark) 19.7%;
 Terminal-Bench 4.0 41%, which Mistral says is 13 points above the preview with 30% fewer output tokens; Artificial
@@ -232,12 +250,14 @@ state the effort level or harness for most of these numbers.
 
 ## Open questions
 
-- Whether the API ids now serve the improved checkpoint of 2026-10-29. The docs page still shows version 26.10 dated
-  2026-10-06.
-- When the model reaches General Availability, and whether `mistral-large-latest` then moves to it.
+- Which checkpoint the API ids serve, and whether it is the improved one of 2026-10-29. The model page gives version
+  26.10 and the release date 2026-10-05 [as-of 2026-12-22] [mistral-large-4-page-dec22]; the changelog dates the public
+  preview 2026-10-06 [mistral-changelog].
+- The date on which General Availability began. The model page gives the status GA and no date for it
+  [as-of 2026-12-22] [mistral-large-4-page-dec22].
 - The knowledge cut-off and a maximum output length.
 - The content of the announced technical report, and whether it includes safety evaluations beyond cyber.
-- Whether the replay rule for reasoning on the Mistral reasoning page applies to Large 4.
+- Whether the replay rule for reasoning on the Mistral reasoning page applies to Large 4 on Chat Completions.
 
 ## Sources
 
@@ -261,3 +281,6 @@ Read on 2026-10-31 unless a line says otherwise; kinds L lab, M independent meas
 - [scale-swe-pro-v2] Scale SWE-Bench Pro (public V2) leaderboard. M. https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
 - [metr-horizons] METR time horizons. M. https://metr.org/time-horizons/
 - [tbench-4-leaderboard] Terminal-Bench 4.0 leaderboard. M. https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- [tbench-40-dec22] Terminal-Bench 4.0 leaderboard, rendered in a browser, read 2026-12-22. M. https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- [tbench-41-dec22] Terminal-Bench 4.1 leaderboard, rendered in a browser, read 2026-12-22. M. https://www.tbench.ai/leaderboard/terminal-bench/4.1
+- [mistral-large-4-page-dec22] Mistral Large 4 model page, read 2026-12-22. L. https://docs.mistral.ai/llms/models/mistral-large-4-0/llms.txt

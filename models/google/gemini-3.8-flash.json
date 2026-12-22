@@ -14,7 +14,7 @@
     "Google AI Studio",
     "Gemini Enterprise Agent Platform",
     "Gemini Enterprise",
-    "Google Antigravity (default model of the Antigravity managed agent)",
+    "Google Antigravity (selectable model of the Antigravity managed agent; the default is Gemini 4 Hydrogen) [as-of 2026-12-22] [gemini-antigravity-agent]",
     "Android Studio",
     "Stitch",
     "Gemini app, AI Mode in Google Search and Gemini in Google Sheets (Google AI Pro and Ultra subscribers)"
@@ -53,20 +53,20 @@
     {
       "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
       "score": 58.8,
-      "setting": "high; the page's default view; ninth of eleven rows",
+      "setting": "high; the view the page opens on; rank 14; 18 rows; no interval shown",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
       "name": "SWE-Bench Pro (Scale, public V2, Full view)",
       "score": 94.86,
-      "setting": "high; +/-1.46; seventh of ten rows; every model on this view scores 89.88 to 99.4",
+      "setting": "high; rank 9; interval +/-1.46; 18 rows",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0",
@@ -76,6 +76,15 @@
       "measured_by": "independent",
       "source": "tbench-4-leaderboard",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 18.2,
+      "setting": "high; +/-3.4 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "mini-SWE-agent",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis Intelligence Index",
@@ -172,7 +181,7 @@
       "score": 1545,
       "setting": "Elo; taken from the Artificial Analysis leaderboard per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-8-flash-card",
       "read": "2026-10-03"
     },
@@ -181,7 +190,7 @@
       "score": 61.4,
       "setting": "taken from Vals AI per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-8-flash-card",
       "read": "2026-10-03"
     },
@@ -190,7 +199,7 @@
       "score": 10.0,
       "setting": "taken from Vals AI per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-8-flash-card",
       "read": "2026-10-03"
     },
@@ -344,8 +353,8 @@
     },
     {
       "id": "gemini-antigravity-agent",
-      "url": "https://ai.google.dev/gemini-api/docs/antigravity-agent",
-      "read": "2026-10-03",
+      "url": "https://aistudio.google.com/docs/antigravity-agent",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
@@ -359,7 +368,7 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
@@ -438,6 +447,27 @@
       "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_3-7_flash_fsf_report.pdf",
       "read": "2026-10-03",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gemini-computer-use-dec22",
+      "url": "https://ai.google.dev/gemini-api/docs/computer-use",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gemini-models-dec22",
+      "url": "https://ai.google.dev/gemini-api/docs/models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],

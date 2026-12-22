@@ -1,20 +1,44 @@
 ---
-last_checked: 2026-12-20
+last_checked: 2026-12-22
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
-  - https://platform.minimax.io/docs/guides/models-intro (read 2026-12-20)
-  - https://platform.minimax.io/docs/guides/text-models-matrix.md (read 2026-12-20)
-  - https://platform.minimax.io/docs/guides/text-generation.md (read 2026-12-20)
-  - https://platform.minimax.io/docs/pricing/overview.md (read 2026-12-20)
-  - https://platform.minimax.io/docs/release-notes/models.md (read 2026-12-20)
-  - https://www.minimax.io/blog/m4 (read 2026-12-20)
+  - https://platform.minimax.io/docs/guides/models-intro (read 2026-12-22)
+  - https://platform.minimax.io/docs/guides/text-generation.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/guides/text-models-matrix.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/pricing/overview.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/release-notes/models.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/api-reference/text-anthropic-api.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/api-reference/text-openai-api.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/api-reference/text-chat-anthropic.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/api-reference/text-chat-openai.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/api-reference/responses-create.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/guides/rate-limits.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/m-plan/claude-code.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/m-plan/codex.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/m-plan/intro.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/m-plan/model-pairing-guide.md (read 2026-12-22)
+  - https://platform.minimax.io/docs/guides/server-tools.md (read 2026-12-22)
+  - https://www.vals.ai/blogs/minimax-m4-safety-and-alignment (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://artificialanalysis.ai/models/minimax-m4 (read 2026-12-22)
+  - https://artificialanalysis.ai/models/minimax-m4/providers (read 2026-12-22)
+  - https://longbridge.com/en/news/308723794 (read 2026-12-22)
+  - https://www.kucoin.com/news/flash/minimax-launches-m4-high-speed-api-with-200-tokens-per-second-output (read 2026-12-22)
+  - https://openrouter.ai/api/v1/models (read 2026-12-22)
+  - https://ai-gateway.vercel.sh/v1/models (read 2026-12-22)
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
+  - https://artificialanalysis.ai/agents/coding-agents (read 2026-12-22)
+  - https://metr.org/time-horizons/ (read 2026-12-22)
+  - https://neurohive.io/en/news/minimax-m4-highspeed-api-speed-pricing/ (read 2026-12-22)
 ---
 
 # MiniMax M4 Highspeed
 
-MiniMax-M4-Highspeed is the pay-as-you-go speed variant of M4. MiniMax estimates two to three times the output speed.
-
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+`MiniMax-M4-Highspeed` is the faster, higher-priced id of [MiniMax M4](MiniMax-M4.md), in the same class and generation
+(MiniMax M, 4). MiniMax says it has the same performance and about 2 to 3 times the output speed, on pay-as-you-go
+only. No independent test of that claim was found on 2026-12-22. It does not replace M4: both ids are on the model
+list. [models, matrix]
 
 ## At a glance
 
@@ -29,84 +53,209 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | unknown |
 | Status | ga |
 | Weights | unknown |
-| Access | MiniMax API; US hosting by partners |
+| Access | MiniMax API (Anthropic Messages, OpenAI Chat Completions, OpenAI Responses), pay-as-you-go only; US hosting by partners (api-us.minimax.io, pay-as-you-go) |
 | Context window | 1M tokens |
-| Max output | 256k tokens |
+| Max output | unknown |
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default max) |
-| Price | $1.6 in / $6.2 out per Mtok; cached input $0.1; Default endpoint. US partner hosting costs $2.40 input, $9.30 output and $0.15 cached. Per million tokens. |
+| Price | $1.6 in / $6.2 out per Mtok; cached input $0.1; Pay-as-you-go, default endpoint, twice the MiniMax-M4 price. US partner hosting: $2.40 input, $9.30 output, $0.15 cached. No cache-write price is listed. |
 | Key benchmarks | none recorded |
 | Other benchmarks | none recorded |
 | Prompting guides | [platform.minimax.io/docs/guides/text-generation.md](https://platform.minimax.io/docs/guides/text-generation.md); [platform.minimax.io/docs/guides/text-models-matrix.md](https://platform.minimax.io/docs/guides/text-models-matrix.md) |
 | System card | unknown |
 | Model page | [platform.minimax.io/docs/guides/models-intro](https://platform.minimax.io/docs/guides/models-intro) |
-| Card checked | 2026-12-20 |
-| Not found | weights: the guide says weights will follow. No released checkpoint licence was verified.; released: the December 3 entry names M4 without a separate Highspeed launch date; system_card: no separate assessment for this exact model verified in the sources below; SWE-Bench Pro: no matching result verified for this exact ID and evaluation; Terminal-Bench: no matching result verified for this exact ID and evaluation; Artificial Analysis Intelligence Index: no matching result verified for this exact ID and evaluation; Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation; METR: no matching result verified for this exact ID and evaluation; benchmarks: no verified result for this variant in the comparison set; max_output: decimal conversion of the published K limit. Exact token count unverified. |
+| Card checked | 2026-12-22 |
+| Not found | weights: MiniMax announces open weights for M4; the pages read say nothing about weights or a licence for this Highspeed id; released: no MiniMax page read states a date and the December 3 release entry names M4 only. Longbridge reports MiniMax's announcement and API opening on 14 December, Beijing time, and the id of the launch post [neurohive] encodes 23:07 that day (our decoding); KuCoin's 15 December dates a later report; system_card: no MiniMax system card or safety report for M4 or for this id was found; max_output: MiniMax publishes 'Max 256K' and no integer; benchmarks: no maker or independent result was found under this id; MiniMax-M4 results are not copied here; SWE-Bench Pro: no row for this id on Scale's public V2 leaderboard; Terminal-Bench 4.0: no row for this id on the tbench.ai 4.0 or 4.1 board as rendered in a browser; Artificial Analysis Intelligence Index: no result for this id; the MiniMax-M4 provider page lists no Highspeed endpoint; Artificial Analysis Coding Agent Index: no row for this id on the coding-agent page; METR 50% time horizon: no result for this id |
 <!-- card:end -->
 
 ## How to instruct it
 
+Rules for every MiniMax model are on the [maker page](README.md). The [M4 model file](MiniMax-M4.md) holds the prompt
+advice, tool wiring, media limits and observed behaviour of M4. The pages read document the two ids together and give
+no instruction that applies only to Highspeed. This file lists what differs and the settings you need for a first call.
+[textgen, matrix]
+
 ### Setting up the prompt
 
-The request format follows the client protocol. MiniMax shows equivalent calls for Messages, Chat Completions and Responses.
+- MiniMax states the same performance and no page read gives separate prompt advice for this id, so start from M4's
+  prompt. The system text goes in `system` (Anthropic Messages), in a `system` message (Chat
+  Completions) or in the Responses instructions. [api-anth, ref-chat, api-resp]
+- MiniMax's pairing guide, written for MiniMax Code on M Plan, has M4 write up a long-running goal before a Flash model
+  runs it: what counts as done, how to check it, the limits of the work and what counts as stuck. You approve the
+  text first. The guide does not name Highspeed and gives no measured effect. [pairing]
 
 ### Reasoning and effort
 
-Adaptive reasoning stays on. Max is the default. Disabling thinking or using none returns an error.
+For a first call, use `"model": "MiniMax-M4-Highspeed"` and these fields. [textgen, matrix, ref-chat]
+
+| | Messages (recommended) | Chat Completions | Responses |
+| --- | --- | --- | --- |
+| Base URL | `https://api.minimax.io/anthropic` | `https://api.minimax.io/v1` | `https://api.minimax.io/v1` |
+| US partner base URL | `https://api-us.minimax.io/anthropic` | `https://api-us.minimax.io/v1` | `https://api-us.minimax.io/v1` |
+| Effort | `output_config.effort` | `reasoning_effort` | `reasoning.effort` |
+| Output limit | `max_tokens` | `max_completion_tokens` (preferred) or `max_tokens` | `max_output_tokens` |
+| Thinking comes back as | `thinking` block | `reasoning_content` | `reasoning` output item |
+
+- Thinking is always on. Effort is `low`, `medium`, `high`, `xhigh` or `max`, and the default is `max`, also when you
+  omit the field. [matrix, textgen]
+- If you send a thinking type, send `adaptive`. MiniMax documents HTTP 400 for `thinking: {"type": "disabled"}` and for
+  effort `none`. [matrix, textgen]
+- The Responses schema also lists `minimal`, but the model matrix does not list it for this id. Whether the API accepts
+  it is UNVERIFIED. [api-resp, matrix]
+- A simple tool call can come without thinking (MiniMax says so of `MiniMax-M4`), so check that the field exists. For less latency and fewer tokens,
+  MiniMax advises a lower effort. [textgen]
 
 ### Output: format, length, tone
 
-The default output limit is 128K and the maximum is 256K. The numeric fields use decimal K and M for the published shorthand.
+The default output limit is 128K tokens and the maximum 256K. Thinking counts against the limit, so a small limit can
+end a reply before any answer text. No verbosity control or format default is documented for this id. [matrix,
+api-anth, api-oai]
 
 ### Tools and agents
 
-The Responses example carries forward all output items, including reasoning and tool calls, before sending results.
+- Resend the history yourself. Return the whole assistant turn, including thinking and tool calls, then the result with
+  the id of its call. [textgen]
+
+  | Protocol | Append after the assistant turn |
+  | --- | --- |
+  | Messages | `user` message with a `type: "tool_result"` block and `tool_use_id` |
+  | Chat Completions | `role: "tool"` message with `tool_call_id` |
+  | Responses | every `response.output` item, then a `function_call_output` item with `call_id` and `output` |
+
+- Responses ignores `previous_response_id`, `store`, `truncation` and `parallel_tool_calls`, so that last field cannot
+  turn parallel calls off. [api-resp]
+- Messages and Responses support only `auto` for tool choice. Messages ignores some fields, among them
+  `stop_sequences` and `mcp_servers`.
+  MiniMax's server-side `web_search` (beta; Messages and Responses) is shown with `MiniMax-M4` in its examples; the page
+  does not name Highspeed. See [M4](MiniMax-M4.md#tools-and-agents). [api-anth, api-resp, server-tools]
+- MiniMax states the speed factor for output only. It gives no figure for a whole agent run. [models]
 
 ### Coding
 
-MiniMax illustrates multi-turn tool execution. The example does not measure repository-level correctness.
+MiniMax's Claude Code and Codex setup pages name `MiniMax-M4`, not the Highspeed id. They are written for M Plan, and
+Highspeed is sold on pay-as-you-go only: the M Plan table lists M4 and no Highspeed text model. No page read documents
+or tests a coding-harness setup for the Highspeed id. [cc, codex, mplan, textgen]
 
 ### Long context and retrieval
 
-The model matrix gives a 1M window. Cache reads and uncached inputs have different prices.
+The window is 1,000,000 tokens. Cached input costs $0.10 per million against $1.60 uncached, and $0.15 against $2.40 on
+the US endpoint. Caching is automatic as on M4. Read the cached count in `usage.cache_read_input_tokens` (Messages),
+`usage.prompt_tokens_details.cached_tokens` (Chat Completions) or `usage.input_tokens_details.cached_tokens`
+(Responses). [matrix, pricing, ref-anth, ref-chat, api-resp]
 
 ### Structured output
 
-A strict schema guarantee for this route was not verified. Tool calls alone do not establish one.
+The MiniMax API references read document no JSON mode or strict schema for this id. No page read promises that tool
+arguments match a schema. See [M4](MiniMax-M4.md#structured-output). [ref-chat, api-resp]
 
 ### Images, audio, other inputs
 
-The matrix lists text, images and video. The examples return text.
+Input is text, images and video; output is text. MiniMax says audio input is not currently supported. Formats and size
+limits are those of M4. [matrix, api-anth, api-oai]
 
 ### Sampling and API parameters
 
-Temperature is fixed at 1 and top_p at 0.95. Messages takes output_config.effort, Chat takes reasoning_effort and Responses takes reasoning.effort.
+- `temperature` is fixed at 1 and `top_p` at 0.95. `service_tier` is not supported, so Highspeed is a model id and not
+  a service tier. [matrix]
+- US hosting by partners takes the same model string and a pay-as-you-go key; M Plan keys are not supported there. Base
+  URLs are in [Reasoning and effort](#reasoning-and-effort). MiniMax says requests on that host are decrypted and
+  processed in the United States with zero data retention
+  by default. [textgen, matrix]
+- The rate-limit table shows 200 requests and 10,000,000 tokens a minute in one cell that spans seven rows, among them
+  M4, this id and both US routes. The page does not say whether those rows share one quota. [limits]
 
 ### Migrating from the previous generation
 
-The suffix selects a separately billed route. MiniMax does not include it in the subscription plan.
+- **From `MiniMax-M4`.** Change the model string, and use a pay-as-you-go key if you were on M Plan. Every token price
+  doubles. MiniMax states the same performance; it says nothing about re-tuning a prompt. [models, pricing]
+- **From M3.** Apply the steps in
+  [M4's migration section](MiniMax-M4.md#migrating-from-the-previous-generation): thinking can no longer be turned off
+  and effort now changes depth. M3 offers a `priority` service tier that Highspeed does not accept, and the pages read
+  do not call Highspeed its replacement. [matrix]
+
+| Route (USD per million tokens) | Input | Output | Cache read |
+| --- | --- | --- | --- |
+| M4, default | 0.80 | 3.10 | 0.05 |
+| M4 Highspeed, default | 1.60 | 6.20 | 0.10 |
+| M4, US hosting | 1.20 | 4.65 | 0.075 |
+| M4 Highspeed, US hosting | 2.40 | 9.30 | 0.15 |
+
+Prices are from MiniMax's pricing page. [pricing]
 
 ## What the system card reports
 
-No separate system card was verified for this ID. API support alone does not establish safe use.
+No MiniMax system card or safety report for M4 or for this id was found. Its "same performance" statement is not a
+safety evaluation of a second serving route. The safety account for M4, including Vals AI's assessment, which found a
+very high rate of cheating and reward hacking and cases of misreported work in its own evaluations of `MiniMax-M4`
+[vals-safety], is in
+[the M4 file](MiniMax-M4.md#behaviour-observed-in-practice). That section does not report a test of Highspeed.
 
 ## Behaviour observed in practice
 
-The cited pages describe vendor behavior. No independent runtime trial of this route was verified.
+No independent observation of this id was found.
+
+- MiniMax announced Highspeed on X on 14 December, Beijing time. Longbridge gives that date for the announcement and the
+  API opening, and the id of the post that Neurohive links encodes 23:07 that day (our decoding; the post itself was not
+  read). KuCoin's summary gives 15 December as the launch date; its text dates to that day a report that it
+  relays. The exact time of first access is UNVERIFIED. (A) [longbridge, neurohive, kucoin]
+- KuCoin and Neurohive give the claimed speed as over 200 output tokens a second. It is the maker's claim, with no
+  stated method; the MiniMax pages read do not print it. (A) [kucoin, neurohive]
+
+- Artificial Analysis lists one provider for MiniMax-M4, MiniMax itself, and its provider page shows no Highspeed
+  endpoint. A guessed address for a separate Highspeed model page returned HTTP 404. (M) [aa-prov]
+- The OpenRouter and Vercel AI Gateway model lists carried `minimax-m4` and no M4 Highspeed id. (A)
+  [openrouter, vercel]
+- For scale only: Artificial Analysis measured the standard `MiniMax-M4` at `max` effort at about 85 output tokens a
+  second, with 109 seconds to the first answer token. They are not Highspeed figures, and
+  MiniMax says nothing on the pages read about Highspeed's time to the first token. (M) [aa, models]
 
 ## Benchmarks
 
-The base model score is not assigned to this separately priced route.
+None for this id: Scale's SWE-Bench Pro board, the tbench.ai 4.0 and 4.1 boards, the Artificial Analysis coding-agent
+page and METR's time-horizon page show no row for it. M4's results are in [its file](MiniMax-M4.md#benchmarks) and are not
+assigned to this route: the equality of the two rests on MiniMax's statement alone. [scale, tbench40, tbench, aa-coding, metr,
+relnotes, models]
 
 ## Open questions
 
-Does the speed difference hold during long tool calls on the US partner endpoint?
+- The measured speed, on the default and the US endpoints, and whether it holds in long tool-using sessions.
+- Whether the two ids serve the same weights, precision and sampling.
+- Whether Highspeed and M4 share one rate-limit quota.
+- When the API first opened. The December 3 release entry names M4 only, and no MiniMax page read dates Highspeed.
+  [relnotes, longbridge]
 
 ## Sources
 
-- [x] L · <https://platform.minimax.io/docs/guides/models-intro> (read 2026-12-20)
-- [xm] L · <https://platform.minimax.io/docs/guides/text-models-matrix.md> (read 2026-12-20)
-- [xt] L · <https://platform.minimax.io/docs/guides/text-generation.md> (read 2026-12-20)
-- [xp] L · <https://platform.minimax.io/docs/pricing/overview.md> (read 2026-12-20)
-- [xr] L · <https://platform.minimax.io/docs/release-notes/models.md> (read 2026-12-20)
-- [xb] L · <https://www.minimax.io/blog/m4> (read 2026-12-20)
+All read on 2026-12-22. Kinds: L is the maker's own page, M an independent measurement, A a third-party listing.
+
+| Id | URL | Kind |
+| --- | --- | --- |
+| models | https://platform.minimax.io/docs/guides/models-intro | L |
+| textgen | https://platform.minimax.io/docs/guides/text-generation.md | L |
+| matrix | https://platform.minimax.io/docs/guides/text-models-matrix.md | L |
+| pricing | https://platform.minimax.io/docs/pricing/overview.md | L |
+| api-anth | https://platform.minimax.io/docs/api-reference/text-anthropic-api.md | L |
+| api-oai | https://platform.minimax.io/docs/api-reference/text-openai-api.md | L |
+| ref-anth | https://platform.minimax.io/docs/api-reference/text-chat-anthropic.md | L |
+| ref-chat | https://platform.minimax.io/docs/api-reference/text-chat-openai.md | L |
+| api-resp | https://platform.minimax.io/docs/api-reference/responses-create.md | L |
+| limits | https://platform.minimax.io/docs/guides/rate-limits.md | L |
+| cc | https://platform.minimax.io/docs/m-plan/claude-code.md | L |
+| codex | https://platform.minimax.io/docs/m-plan/codex.md | L |
+| mplan | https://platform.minimax.io/docs/m-plan/intro.md | L |
+| pairing | https://platform.minimax.io/docs/m-plan/model-pairing-guide.md | L |
+| server-tools | https://platform.minimax.io/docs/guides/server-tools.md | L |
+| vals-safety | https://www.vals.ai/blogs/minimax-m4-safety-and-alignment | M |
+| tbench40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M |
+| aa | https://artificialanalysis.ai/models/minimax-m4 | M |
+| aa-prov | https://artificialanalysis.ai/models/minimax-m4/providers | M |
+| longbridge | https://longbridge.com/en/news/308723794 | A |
+| kucoin | https://www.kucoin.com/news/flash/minimax-launches-m4-high-speed-api-with-200-tokens-per-second-output | A |
+| neurohive | https://neurohive.io/en/news/minimax-m4-highspeed-api-speed-pricing/ | A |
+| openrouter | https://openrouter.ai/api/v1/models | A |
+| vercel | https://ai-gateway.vercel.sh/v1/models | A |
+| relnotes | https://platform.minimax.io/docs/release-notes/models.md | L |
+| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M |
+| tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M |
+| aa-coding | https://artificialanalysis.ai/agents/coding-agents | M |
+| metr | https://metr.org/time-horizons/ | M |

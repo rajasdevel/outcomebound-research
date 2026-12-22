@@ -12,6 +12,7 @@ sources:
   - https://huggingface.co/api/models?author=Qwen&search=omni&limit=30&sort=lastModified&direction=-1
   - https://artificialanalysis.ai/speech-to-speech
   - https://docs.qwencloud.com/api-reference/real-time-multimodal/server-events
+  - https://www.qwencloud.com/models/qwen3.5-omni-plus-realtime (read 2026-10-03)
 ---
 
 # Qwen3.8-Omni-Flash-Realtime

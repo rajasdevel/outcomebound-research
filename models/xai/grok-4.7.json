@@ -51,6 +51,24 @@
   },
   "benchmarks": [
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 37.6,
+      "setting": "xhigh; +/-3.5 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Grok Build",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 38.8,
+      "setting": "xhigh; +/-3.6 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Grok Build",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 38.0,
       "setting": "xhigh",
@@ -616,6 +634,20 @@
       "read": "2026-11-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -624,7 +656,6 @@
     "METR 50% time horizon: not measured; METR's page lists only Grok-4 (2025) and names Grok 4.3 as unmeasured",
     "retires: no retirement notice found on the model page or release notes",
     "knowledge cutoff: xAI's models page and overview give May 2026; the model card gives a June 2026 pretraining cutoff (and supplemental-training data as late as August 2026); the two disagree and no schema key holds it",
-    "Terminal-Bench 4.0 leaderboard (tbench.ai): the page did not render its rows, so every Terminal-Bench 4.0 figure here is from the maker's card or Artificial Analysis",
     "max_output: no maximum is published; the model page gives none, the overview says no text output limit, and the API reference sets a default cap of 128,000 visible tokens when max_output_tokens is unset",
     "prompting_guides: the listed pages include the general text and reasoning best-practices guide, the model overview, reasoning, prompt caching and Grok Build instruction files; no dedicated Grok 4.7 prompt-writing guide was found"
   ]

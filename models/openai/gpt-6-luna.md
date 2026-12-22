@@ -32,6 +32,7 @@ sources:
   - https://developers.openai.com/api/docs/guides/prompt-guidance-gpt-5p6
   - https://developers.openai.com/api/docs/guides/decisions
   - https://developers.openai.com/api/reference/python/resources/decisions/methods/create
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # GPT-6 Luna
@@ -62,13 +63,13 @@ about half that model's token price, and it is one of the models in OpenAI's GPT
 | Modalities | input text, image; output text |
 | Reasoning control | effort: none, low, medium, high, xhigh, max (default medium) |
 | Price | $0.1 in / $0.5 out per Mtok; cached input $0.01; list price, standard tier, prompts up to 272K input tokens; 30-minute cache write 0.125; above 272K the whole request bills 2x input and cache, 1.5x output; Fast mode 2x; Batch and Flex 50%; regional processing +10%; no Ultrafast; Fast supports EU data residency subject to eligibility [as-of 2026-10-09] [openai-fast-mode-oct09]; Responses 12-hour cache writes cost 2.5x input [as-of 2026-10-27] [cache-oct27]; FedRAMP endpoints +10% from 2026-11-01 [as-of 2026-11-03] [openai-pricing-nov03] |
-| Key benchmarks | Terminal-Bench 4.0 (Artificial Analysis Intelligence Index run): 12.6 (max; historical, read 2026-10-03, independent) [aa-model-gpt-6-luna](https://artificialanalysis.ai/models/gpt-6-luna); Terminal-Bench 4.0 (Artificial Analysis Coding Agent Index run): 15.2 (max; historical, read 2026-10-03, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Intelligence Index: 38 (max (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna](https://artificialanalysis.ai/models/gpt-6-luna); Artificial Analysis Intelligence Index: 35 (xhigh (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna-xhigh](https://artificialanalysis.ai/models/gpt-6-luna-xhigh); Artificial Analysis Intelligence Index: 33 (high (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna-high](https://artificialanalysis.ai/models/gpt-6-luna-high); Artificial Analysis Intelligence Index: 30 (medium (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna-medium](https://artificialanalysis.ai/models/gpt-6-luna-medium); Artificial Analysis Intelligence Index: 22 (low (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna-low](https://artificialanalysis.ai/models/gpt-6-luna-low); Artificial Analysis Intelligence Index: 28 (max (index v5.0; read 2026-11-03), independent) [aa-luna-nov03](https://artificialanalysis.ai/models/gpt-6-luna); Artificial Analysis Intelligence Index: 23 (xhigh (index v5.0; read 2026-11-03), independent) [aa-luna-xhigh-nov03](https://artificialanalysis.ai/models/gpt-6-luna-xhigh); Artificial Analysis Intelligence Index: 21 (high (index v5.0; read 2026-11-03), independent) [aa-luna-high-nov03](https://artificialanalysis.ai/models/gpt-6-luna-high); Artificial Analysis Intelligence Index: 18 (medium (index v5.0; read 2026-11-03), independent) [aa-luna-medium-nov03](https://artificialanalysis.ai/models/gpt-6-luna-medium); Artificial Analysis Intelligence Index: 10 (low (index v5.0; read 2026-11-03), independent) [aa-luna-low-nov03](https://artificialanalysis.ai/models/gpt-6-luna-low); Artificial Analysis Coding Agent Index: 41 (max; historical, read 2026-10-03, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents) |
+| Key benchmarks | Terminal-Bench 4.0 (tbench.ai leaderboard): 16.4 (max; +/-2.7 as the board shows it; rendered 4.0 board; the board does not say who ran the row, Codex, independent) [tbench-40-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 15.2 (max; +/-2.7 as the board shows it; rendered 4.1 board; the board does not say who ran the row, Codex, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (Artificial Analysis Intelligence Index run): 12.6 (max; historical, read 2026-10-03, independent) [aa-model-gpt-6-luna](https://artificialanalysis.ai/models/gpt-6-luna); Terminal-Bench 4.0 (Artificial Analysis Coding Agent Index run): 15.2 (max; historical, read 2026-10-03, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Intelligence Index: 38 (max (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna](https://artificialanalysis.ai/models/gpt-6-luna); Artificial Analysis Intelligence Index: 35 (xhigh (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna-xhigh](https://artificialanalysis.ai/models/gpt-6-luna-xhigh); Artificial Analysis Intelligence Index: 33 (high (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna-high](https://artificialanalysis.ai/models/gpt-6-luna-high); Artificial Analysis Intelligence Index: 30 (medium (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna-medium](https://artificialanalysis.ai/models/gpt-6-luna-medium); Artificial Analysis Intelligence Index: 22 (low (index v4.3.2); historical, read 2026-10-03, independent) [aa-model-gpt-6-luna-low](https://artificialanalysis.ai/models/gpt-6-luna-low); Artificial Analysis Intelligence Index: 28 (max (index v5.0; read 2026-11-03), independent) [aa-luna-nov03](https://artificialanalysis.ai/models/gpt-6-luna); Artificial Analysis Intelligence Index: 23 (xhigh (index v5.0; read 2026-11-03), independent) [aa-luna-xhigh-nov03](https://artificialanalysis.ai/models/gpt-6-luna-xhigh); Artificial Analysis Intelligence Index: 21 (high (index v5.0; read 2026-11-03), independent) [aa-luna-high-nov03](https://artificialanalysis.ai/models/gpt-6-luna-high); Artificial Analysis Intelligence Index: 18 (medium (index v5.0; read 2026-11-03), independent) [aa-luna-medium-nov03](https://artificialanalysis.ai/models/gpt-6-luna-medium); Artificial Analysis Intelligence Index: 10 (low (index v5.0; read 2026-11-03), independent) [aa-luna-low-nov03](https://artificialanalysis.ai/models/gpt-6-luna-low); Artificial Analysis Coding Agent Index: 41 (max; historical, read 2026-10-03, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | AA-Omniscience hallucination rate (percent, lower is better): 76.7 (max; historical, read 2026-10-03, independent) [aa-model-gpt-6-luna](https://artificialanalysis.ai/models/gpt-6-luna); AA-LCR v1.1 (long-context reasoning, percent): 83.3 (max; historical, read 2026-10-03, independent) [aa-model-gpt-6-luna](https://artificialanalysis.ai/models/gpt-6-luna) |
 | Prompting guides | [developers.openai.com/api/docs/guides/latest-model](https://developers.openai.com/api/docs/guides/latest-model); [developers.openai.com/api/docs/guides/reasoning](https://developers.openai.com/api/docs/guides/reasoning) |
 | System card | [deploymentsafety.openai.com/gpt-6-astra](https://deploymentsafety.openai.com/gpt-6-astra) |
 | Model page | [developers.openai.com/api/docs/models/gpt-6-luna](https://developers.openai.com/api/docs/models/gpt-6-luna) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): not on Scale's V2 table on 2026-10-03; METR 50% time horizon: METR's time-horizon page lists no GPT-5.5 or later entry on 2026-10-03; Terminal-Bench 4.0 on the tbench.ai leaderboard: the prior leaderboard URL redirected to the home page on 2026-11-03; current entries are unverified. The historical rows above are Artificial Analysis measurements, whose Intelligence Index harness was not stated; Artificial Analysis Coding Agent Index: the current table was not extractable on 2026-11-03; the max-effort Codex result above is historical; system_card: OpenAI has no card of its own for GPT-6 Luna; the card cited is the GPT-6 Astra system card, whose appendix covers this model; reasoning.context all_turns and multi-agent support: the pages read list them for the GPT-5.6 models and GPT-6.1 Sol and do not mention GPT-6 Luna |
+| Not found | SWE-Bench Pro (Scale, public V2): not on Scale's V2 table on 2026-10-03; METR 50% time horizon: METR's time-horizon page lists no GPT-5.5 or later entry on 2026-10-03; Artificial Analysis Coding Agent Index: the current table was not extractable on 2026-11-03; the max-effort Codex result above is historical; system_card: OpenAI has no card of its own for GPT-6 Luna; the card cited is the GPT-6 Astra system card, whose appendix covers this model; reasoning.context all_turns and multi-agent support: the pages read list them for the GPT-5.6 models and GPT-6.1 Sol and do not mention GPT-6 Luna |
 <!-- card:end -->
 
 ## How to instruct it
@@ -137,8 +138,9 @@ about half that model's token price, and it is one of the models in OpenAI's GPT
 ### Coding
 
 - On 2026-10-03, Artificial Analysis rated Luna below Sol and Astra on its Coding Agent Index (41 against
-  57 and 62); Luna had no row on Scale's SWE-Bench Pro V2 or the tbench.ai leaderboard [aa-coding-agents] [scale-swe-pro-v2]
-  [tbench-4-0].
+  57 and 62); Luna had no row on Scale's SWE-Bench Pro V2 [aa-coding-agents] [scale-swe-pro-v2]. The tbench.ai
+  boards give it 16.4 ± 2.7 on Terminal-Bench 4.0 and 15.2 ± 2.7 on 4.1 [as-of 2026-12-22]
+  [tbench-40-dec22] [tbench-41-dec22].
 - The card puts Luna at High for cyber capability, below GPT-6 Sol on every cyber evaluation (ExploitBench
   43.4%, SEC-Bench Pro 34.2%, ExploitGym 11.6%, none of the internal recent-vulnerability tasks)
   [openai-astra-card].
@@ -250,7 +252,8 @@ of a result.
 | Terminal-Bench 4.0 (Coding Agent Index run) | 15.2 | Codex, max | [aa-coding-agents] |
 | AA-Omniscience hallucination rate | 76.7% | max, lower is better | [aa-model-gpt-6-luna] |
 | AA-LCR v1.1 | 83.3% | max | [aa-model-gpt-6-luna] |
-| SWE-Bench Pro V2 (Scale), tbench.ai, METR | no entry | | [scale-swe-pro-v2] [tbench-4-0] [metr-time-horizons] |
+| Terminal-Bench, tbench.ai boards [as-of 2026-12-22] | 16.4 ± 2.7 (4.0), 15.2 ± 2.7 (4.1) | Codex, max; runner not named | [tbench-40-dec22] [tbench-41-dec22] |
+| SWE-Bench Pro V2 (Scale), METR | no entry | | [scale-swe-pro-v2] [metr-time-horizons] |
 
 ## Open questions
 
@@ -259,7 +262,7 @@ of a result.
   multi-agent orchestration (preview) for it [ms-foundry-models].
 - Whether the shorter deliverables can be fixed by naming required elements; the GPT-5.6 guide recommends it
   but no source tests it on Luna.
-- Whether current independent SWE-Bench Pro V2, tbench.ai or METR results exist. The 2026-10-03
+- Whether current independent SWE-Bench Pro V2 or METR results exist. The 2026-10-03
   observations above do not establish that no other runs exist.
 
 ## Sources
@@ -308,3 +311,5 @@ Partial verification sources, read 2026-11-03:
   <https://artificialanalysis.ai/models/gpt-6-luna-high>,
   <https://artificialanalysis.ai/models/gpt-6-luna-medium>,
   <https://artificialanalysis.ai/models/gpt-6-luna-low> (M).
+- [tbench-40-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (M, rendered in a browser, read 2026-12-22).
+- [tbench-41-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (M, rendered in a browser, read 2026-12-22).

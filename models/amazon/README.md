@@ -40,6 +40,8 @@ sources:
   - https://docs.aws.amazon.com/nova/latest/userguide/speech-errors.html
   - https://docs.aws.amazon.com/nova/latest/nova2-userguide/core-inference.html
   - https://docs.aws.amazon.com/nova/latest/nova2-userguide/doc-history.html
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html (read 2026-12-22)
 ---
 
 # Amazon
@@ -94,6 +96,10 @@ Both models use one operation, InvokeModelWithBidirectionalStream, on the bedroc
 - Concurrency: 20 sessions per AWS account in each Region for Nova 2 Sonic, and AWS says the quota cannot be raised. Nova Sonic allowed 20 concurrent connections for each customer [L: bedrock-card-nova-2-sonic, nova1-model-specs].
 - Regions: Nova 2 Sonic in us-east-1, us-west-2, eu-north-1 and ap-northeast-1, and through Amazon Connect also in four more Regions. Nova Sonic in us-east-1, eu-north-1 and ap-northeast-1 [L: nova2-release-notes, bedrock-card-nova-sonic].
 
+### Ergo [as-of 2026-12-22]
+
+Ergo does not use the streaming operation above. It is served on bedrock-runtime through Responses, Chat Completions, Converse and InvokeModel, with the us.amazon.ergo-1.0 or global.amazon.ergo-1.0 inference profile; in-Region inference is not supported ([AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), read 2026-12-22). L. The [model file](amazon.ergo-1.0.md) holds the parameters and limits.
+
 ### Bedrock features
 
 The Bedrock card for Nova 2 Sonic lists response streaming as supported. It lists intelligent prompt routing, abuse detection, Guardrails, prompt optimisation, count tokens, knowledge bases, model evaluation, prompt management, flows and agents as not supported [L: bedrock-card-nova-2-sonic]. The service card says Bedrock applies automated abuse detection, and says AWS offers Guardrails as a tool. It also says the safety filters of the model cannot be set or turned off [L: nova2-service-card]. The two pages are not in line.
@@ -119,7 +125,11 @@ How the advice moved from generation 1 to 2:
 - Speech prompts are new in Nova 2. They are fixed texts that control the script of Hindi transcription (Latin, Devanagari or mixed). They go in a SYSTEM_SPEECH block after the system prompt and must not be edited [L: nova2-sonic-prompts, nova2-sonic-input-events].
 - Reasoning aloud: both guides give a prompt that sets rules for step-by-step explanation, and a short answer for simple questions [L: nova1-prompting, nova2-sonic-prompts].
 
+[as-of 2026-12-22] No Amazon prompting guide for Ergo was found; see the [model file](amazon.ergo-1.0.md).
+
 ## System-card practice
+
+[as-of 2026-12-22] AWS publishes an [AI Service Card for Ergo 1.0](https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html) (read 2026-12-22), for the release current on 2026-12-01. It announces a Frontier Model Safety Report as forthcoming. L. The [model file](amazon.ergo-1.0.md#what-the-system-card-reports) holds what the card reports. The rest of this section concerns the Sonic cards.
 
 AWS publishes an AI service card for each model. The card for Nova Sonic applies to the release of 2025-07-16, and the card for Nova 2 Sonic to the release of 2025-12-02. The Nova 2 card was not updated for the 2026 refreshes in the text read [L: nova1-service-card, nova2-service-card].
 

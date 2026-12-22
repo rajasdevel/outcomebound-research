@@ -1,18 +1,35 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release, and independent results for these December releases are still moving)
 sources:
-  - https://aistudio.google.com/docs/models/gemini-4-live-translate (read 2026-12-20)
-  - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api/live-translate.md (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-4-live-translate.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/live-translate.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/best-practices.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/session-management.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/changelog.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/rate-limits.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/4-live-translate (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf (read 2026-12-22)
+  - https://deepmind.google/models/evals-methodology/gemini-4-live-translate/ (read 2026-12-22)
+  - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ (read 2026-12-22)
+  - https://www.livelingo.io/guides/gemini-4-live-translate (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-audio-replays-previous-turn-mumbles-on-repeated-sentence-prefixes-outputtranscription-is-right/212159 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-drops-or-misrecognizes-first-words-after-pauses-regression-from-3-5/215384 (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/paid-tier-project-hitting-websocket-1008-request-rejected-in-accordance-with-our-terms-of-use-and-policies-on-gemini-4-live-translate-while-text-models-return-200-ok/214602 (read 2026-12-22)
+  - https://aistudio.google.com/api-reference/live.md (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini 4 Live Translate
 
-Gemini 4 Live Translate streams speech into a target language. It follows the 3.5 translation preview.
+Gemini 4 Live Translate (`gemini-4-live-translate`) is Google's speech-to-speech translation model on the Live API. It is
+generation 4 of the Live Translate class, generally available since 2026-12-02, and it replaces
+[Gemini 3.5 Live Translate Preview](gemini-3.5-live-translate-preview.md). It takes speech in and returns translated
+speech, with optional transcripts, while the speaker is still talking. [model, changelog]
 
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+Statements are Google's documentation (L) unless marked.
 
 ## At a glance
 
@@ -27,95 +44,254 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-02 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini Live API over WebSocket |
+| Access | Gemini Live API over WebSocket; Google Cloud Gemini platform (global); Google Translate; Google Meet |
 | Context window | 16,384 tokens |
 | Max output | 32,768 tokens |
 | Modalities | input audio; output audio, text |
 | Voice duplex | unknown |
-| Voice input audio | 16 kHz mono PCM16 |
-| Voice output audio | 24 kHz PCM |
-| Voices | Instant replication or over 2,000 presets |
+| Voice input audio | Raw 16-bit PCM, 16 kHz mono, little-endian |
+| Voice output audio | Raw 16-bit PCM, 24 kHz mono, little-endian |
+| Voices | Replication of each speaker's voice by default, or one of over 2,000 preset voices |
 | Voice languages | More than 70 languages |
-| Turn detection | Continuous translation without waiting for a pause |
+| Turn detection | Continuous translation while the speaker talks; does not wait for conversation turns [guide] |
 | Interruption | unknown |
-| Voice latency | Google reports a start in under two seconds [gemini-4-live-translate] |
-| Session limit | 60 minutes. Idle timeout 120 seconds. |
+| Voice latency | Google: start offset 1.83 s and word-level lag (S2S YAAL) 4.81 s [eval]. A competing vendor: median 1.80 s to first translated speech on short English clips [livelingo] |
+| Session limit | 60 minutes; 120 seconds of client inactivity closes the session |
 | Reasoning control | none |
-| Price | $3.5 in / $21 out per Mtok; Audio tokens. Google uses 25 tokens per second on each side. |
+| Price | $3.5 in / $21 out per Mtok; Audio tokens, 25 per second on each side; Google estimates $0.0368 per minute. A free tier exists and its data is used to improve Google's products. |
 | Key benchmarks | none recorded |
-| Other benchmarks | none recorded |
+| Other benchmarks | S2S AutoMQM (0 to 1, higher is better): 0.64 (1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026, Google internal implementations on Gemini Live API output, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-4-live-translate/); UTMOSv2 MOS (1 to 5, higher is better): 3.08 (1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026, Google internal implementations on Gemini Live API output, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-4-live-translate/); WavLM speaker similarity (-1 to 1, higher is better): 0.24 (1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026, Google internal implementations on Gemini Live API output, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-4-live-translate/); WavLM consistency (-1 to 1, higher is better): 0.7 (1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026, Google internal implementations on Gemini Live API output, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-4-live-translate/); Start offset (seconds, lower is better): 1.83 (1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026, Google internal implementations on Gemini Live API output, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-4-live-translate/); S2S YAAL word-level latency (seconds, lower is better): 4.81 (1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026, Google internal implementations on Gemini Live API output, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-4-live-translate/); LiveLingo 2026 meaning score (0 to 5, higher is better): 4.91 (30 short clean English sentences into es, zh-CN, ja and de; one run, 2026-12-03; GPT-4o and Gemini 2.5 Flash judged the output transcript, LiveLingo's own test through the Live API; LiveLingo sells a competing product, third-party-vendor) [livelingo](https://www.livelingo.io/guides/gemini-4-live-translate) |
 | Prompting guides | [aistudio.google.com/docs/live-api/live-translate.md](https://aistudio.google.com/docs/live-api/live-translate.md) |
-| System card | unknown |
-| Model page | [aistudio.google.com/docs/models/gemini-4-live-translate](https://aistudio.google.com/docs/models/gemini-4-live-translate) |
-| Card checked | 2026-12-20 |
-| Not found | pricing_usd_per_mtok: no separate cached input price verified for this route; voice.duplex: not established in the cited session or model documentation; voice.interruption: not established in the cited session or model documentation; system_card: no separate assessment for this exact model verified in the sources below; reasoning: no separate effort levels or default documented for this task; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
+| System card | [storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf) |
+| Model page | [aistudio.google.com/docs/models/gemini-4-live-translate.md](https://aistudio.google.com/docs/models/gemini-4-live-translate.md) |
+| Card checked | 2026-12-22 |
+| Not found | pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported; voice.duplex: the guide describes translation that continues while the speaker talks but gives no full- or half-duplex classification; voice.interruption: no translation-specific barge-in or cancellation behaviour is documented; reasoning: the model page lists thinking as not supported, so there are no levels or default; SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read; Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this speech model in the pages read; Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read; METR 50% time horizon: no measurement for this speech model in the sources read |
 <!-- card:end -->
 
 ## How to instruct it
 
+This model is an interpreter, not an assistant: configuration fields set most of its behaviour. Family-wide API rules
+are on the [maker page](README.md). [guide]
+
 ### Setting up the prompt
 
-The translation configuration selects target_language_code. English is the default.
+The first message is `setup`. The shape differs by route [guide, cloud, apiref]:
+
+| | Gemini API | Google Cloud |
+| --- | --- | --- |
+| WebSocket | `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent` | `wss://aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent` |
+| Auth | API key; or an ephemeral token on `…GenerativeService.BidiGenerateContentConstrained` | `Authorization: Bearer <OAuth token>` |
+| `setup.model` | `models/gemini-4-live-translate` | `projects/PROJECT_ID/locations/global/publishers/google/models/gemini-4-live-translate` |
+
+On the Gemini API, wait for `setupComplete`, then stream audio. Transcripts arrive in `serverContent.inputTranscription.text` and
+`serverContent.outputTranscription.text`, each with an optional `languageCode`; audio arrives in
+`serverContent.modelTurn.parts[].inlineData.data`. [guide] The Cloud example reads the same three fields. [cloud]
+
+Put these fields in `setup.generationConfig.translationConfig`:
+
+- `targetLanguageCode`: a BCP-47 code for the output language. It defaults to `en`.
+- `echoTargetLanguage`: what to do with speech already in the target language. `true` repeats it; `false` stays silent.
+  The default is `false`, although Google's samples often set `true`. [guide]
+
+A system instruction is supported, as text in `setup.systemInstruction.parts[].text`. Google names three uses
+[guide]:
+
+| Behaviour wanted | What to write | Caveat |
+| --- | --- | --- |
+| Fixed terminology | A short glossary: each source term with its required rendering, and the product names to leave untranslated | No measured effect is published |
+| Register | The audience and setting, and whether to use formal or informal address | No measured effect is published |
+| Direct address stays correct | Who is speaking, who is addressed and where | No measured effect is published |
+
+Write only guidance about translating into the configured target language. Instructions that contradict the target
+code, ask for a different output format or ask for another task are unsupported; Google says they may be ignored or
+may make the translation worse. The instruction cannot change during a session, either through a client-content message
+or through realtime text. To change it, open a new session. [guide]
+
+For browser or mobile clients on the Gemini API, Google offers ephemeral tokens (`v1beta`) so that the API key is not
+exposed; send one in the `access_token` query parameter or an `Authorization: Token …` header. [apiref] A token created with connect constraints and without
+`lock_additional_fields` locks the whole setup, so a system instruction or translation setting that the client sends is
+ignored. To let the user choose a language, leave those fields out of the token request and pass an empty
+`lock_additional_fields` list. [guide]
+
 
 ### Reasoning and effort
 
-The model page excludes thinking controls.
+Thinking is not supported. Requests to reason or plan are non-translation instructions. [model, guide]
 
 ### Output: format, length, tone
 
-Output includes translated speech and transcript text. A preset can keep a single voice across speakers.
+The output is translated speech. Add `setup.inputAudioTranscription` and `setup.outputAudioTranscription` (empty
+objects) to receive source and translated text; set `generationConfig.responseModalities` to `["AUDIO"]`. Tone and pacing follow the speaker
+unless a preset voice is selected. There is no length, verbosity or format control, no prefill and no stop setting in
+the guide. [guide]
 
 ### Tools and agents
 
-The translation endpoint does not support function calls.
+None. Function calling, Google Search and Maps grounding, code execution, URL context and file search are not
+supported. An application that needs a lookup or an action has to run it outside this session, from the transcripts.
+There is no computer use. [model, cloud]
 
 ### Coding
 
-This endpoint translates audio. It has no documented coding interface.
+Not a coding model. Integration code must use `BidiGenerateContent` or `BidiGenerateContentConstrained` over WebSockets. `generateContent`,
+`streamGenerateContent` and the Interactions API return HTTP 400. Google Cloud serves it in the `global` location. [model, cloud]
 
 ### Long context and retrieval
 
-The 60-minute session limit is separate from the 120-second idle limit.
+The model page gives 16,384 input tokens and 32,768 output tokens; the model card gives a window of up to 128K and 64K
+of output. Both figures are Google's and the pages do not reconcile them. Design against the lower API figures.
+There is no caching and no retrieval. [model, card]
+
+A session lasts up to 60 minutes. The server refreshes its internal connections itself, so session resumption and
+context window compression are not needed. Before the limit or server maintenance, a `GoAway` message arrives whose
+`timeLeft` is usually around 50 seconds; open the next session within that time. Separately, 120 seconds without client messages (or
+model output that follows input) closes the socket with code 1008 and no warning, and WebSocket pings do not count.
+Open the session when audio is ready, close it for long pauses, or stream PCM silence, which is billed. [guide, sessions]
+
+Read the close code and reason together [apiref]:
+
+| Close code | Backend status | Causes that matter here |
+| --- | --- | --- |
+| `1007` | `400 INVALID_ARGUMENT` or `400 FAILED_PRECONDITION` | unsupported voice ID, text input, unsupported setup parameter, invalid language code, malformed JSON |
+| `1008` | several, including `409 ABORTED` | 120-second inactivity (reason `Session closed due to client inactivity.`), or a `GoAway` left past its drain deadline (both `409 ABORTED`); also credentials, unsupported model or region, duplicate resumption |
 
 ### Structured output
 
-Structured responses are not supported.
+Not supported. Parse the transcript fields of the server messages. [model]
 
 ### Images, audio, other inputs
 
-Only speech enters the translation stream. This route does not accept video.
+Audio only. Text, image and video input are not accepted. Send raw little-endian 16-bit PCM, mono, at 16 kHz, in
+100 ms chunks (3,200 bytes); output is 24 kHz PCM. Google's general Live API best-practices page advises 20 to 40 ms in
+one place and 20 to 100 ms in another. To end a stream, send `audioStreamEnd` and keep reading for the last
+output. [guide, best]
 
 ### Voice: turn-taking, interruption and speech style
 
-Translation proceeds while the person speaks. The default mirrors the source voice. Created Voices API voices are excluded.
+- **Turns.** Translation is continuous; the model does not wait for a pause or a turn. Instructions for other behaviour
+  than translation guidance are unsupported. [guide]
+- **Voice.** By default it replicates each speaker's tone, pacing and pitch. Google says matching can vary after long
+  pauses or in fast multi-speaker exchanges. For one stable voice, set
+  `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName`; it then applies to every speaker and cannot change
+  mid-session. List the choices with `GET /v1beta/voices?type=prebuilt`. A designed or replicated voice from the Voices
+  API (`voice_` or `voicekey_` id) fails setup with a 400 (close `1007`). Keep replication when listeners must tell speakers apart. [guide, apiref]
+- **Echo and noise.** Google says echo handling improved, so the model is better at ignoring its own output from
+  speakers. It filters noise and music, though not necessarily all of it. With `echoTargetLanguage` on, noise or music can
+  add artefacts to echoed speech. [guide, blog]
+- **Language detection.** Heavy accents, close languages such as Spanish and Portuguese, and fast switching cause
+  trouble. Google says this should affect only the input transcript, not the language codes or the translation; the
+  reports below include one where a transcript error carried into the translation. [guide, forum-first-words]
+- **Listening to both.** With echo off, speech in the target language produces silence. For mixed-language calls, the
+  vendor tester below advises keeping the original audio audible or turning echo on. [guide, livelingo]
+- **Consent.** Google says developers are responsible for getting every party's consent where the law requires it. [guide]
 
 ### Sampling and API parameters
 
-The echo_target_language setting controls speech already in the target language.
+The guide and model page document no temperature, top-p, penalty or thinking parameter for this model. The working
+controls are the two translation fields, the voice, the transcripts and the system instruction. Batch, Flex and
+Priority are not offered. [guide, model]
+
+Tokens-per-minute limits (no request limits set): Free 20,000, Tier 1 100,000, Tier 2
+1,000,000 and Tier 3 5,000,000. Google says the Tier 2 and Tier 3 limits are higher than the predecessor's. [limits, changelog]
+
+One user reports (A), on the Gemini API `BidiGenerateContent` route: silent audio with correct transcripts at
+`temperature` 0.0 or 0.5, output stalling for good after the first turn at 1.5, and close `1007` for `frequencyPenalty`
+and `presencePenalty`. [forum-replay]
 
 ### Migrating from the previous generation
 
-Google describes a model-ID change from gemini-3.5-live-translate-preview. The preset voice option is separate.
+1. Change the model string from `gemini-3.5-live-translate-preview` to `gemini-4-live-translate`. Google says no other
+   code change is required, the price is unchanged and the old id has no announced shutdown date. [model, deprecations]
+2. Optionally set a preset voice, new in this release. [changelog]
+3. Review any system instruction. [guide]
+4. Test before switching: two user reports below describe regressions against 3.5. [forum-replay, forum-first-words]
 
 ## What the system card reports
 
-No separate system card was verified for this ID. API support alone does not establish safe use.
+Google's [Gemini 4 Audio card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf)
+(December 2026) covers this model and [Gemini 4 Live](gemini-4-live.md). Page numbers are PDF pages.
+
+- **Basis.** Built chiefly on Gemini 3 Pro, plus capabilities taken from [Gemini 4 Hydrogen](gemini-4-hydrogen.md). Knowledge
+  cutoff January 2025. [card pp.2, 5]
+- **Limitations.** Hallucinations, occasional slowness or timeouts, and higher token use at times. Google says it is
+  still working on jailbreak resistance and recently strengthened frontier-safety mitigations. [card p.5]
+- **Evaluation.** Automated, human, red-team and child-safety work is reported for Gemini 4 Audio as a whole, with no
+  results and none specific to Translate. [card pp.5–6]
+- **Thresholds.** Frontier Safety Framework. Google gives no separate Translate result: it relies on 3.7 Flash and
+  4 Hydrogen, which reached no Tracked or Critical Capability Level, and says its assessments found no meaningful new
+  capability or material performance increase in the audio models. It does not name the tests run on each. [card p.6]
+- **Not reported.** No refusal or over-refusal rate, no prompt-injection or adversarial-audio result, no sycophancy,
+  deception or reward-hacking finding, and no per-language safety or accuracy figure for translation. Policies and
+  mitigations are in the 3 Pro and Hydrogen cards; see [system-card practice](README.md#system-card-practice). [card]
+
+**Deployment reading (this file's inference).** No source measures dropped or added content
+in sensitive settings, so for medical, legal or payment conversations keep the source audio and both transcripts and
+have a person confirm numbers and names. Google says it watermarks the output audio inaudibly with SynthID, so that it can
+be detected as AI speech. [blog] Free-tier data is used to improve Google's products; paid-tier data is not. [model]
 
 ## Behaviour observed in practice
 
-The cited pages describe vendor behavior. No independent runtime trial of this route was verified.
+- **A, a vendor's test with a conflict of interest.** A company that sells a competing translation app
+  ran 120 translations on 2026-12-03. Version 4 scored 4.91 of 5 against 4.93 for 3.5 (tested in June), a tie on its own
+  reading, and started a median 1.80 s after speech began against 2.95 s. It was weakest in German (4.78); two of ten
+  imperfect outputs dropped content. On a two-minute Chinese news clip with English passages it was silent through the
+  English, which matches echo being off. The scores come from two language-model judges (GPT-4o and Gemini 2.5 Flash) that
+  read the model's own output transcript, not the audio. Clean, scripted English sentences for the scores. [livelingo]
+- **A, one developer's report, 2026-12-10, English to Spanish.** In one session, a short sentence that began like an earlier longer one was
+  spoken with the earlier sentence's continuation and then slurred audio, while the output transcript stayed correct. The
+  reporter counted 36 failures in 60 such turns, against none in 22 on 3.5. Google staff replied on 2026-12-14 that they
+  were looking into it. Here the transcript did not show what listeners heard. [forum-replay]
+- **A, one developer's report, 2026-12-17, Turkish to English.** The first word after a pause of about 1 to 2 seconds or
+  more was regularly lost or misheard, and the translation followed the error. On one 40-second recording, two such words
+  failed in 4 of 4 runs; one run of 3.5 got both right. No reply was in the thread when read. [forum-first-words]
+- **A, one report, 2026-12-16.** A paid project had sessions closed with code 1008 and a policy message after a few
+  successful tests, while text models still worked. A Google product manager replied that this usually indicates a
+  project-level flag. [forum-1008]
 
 ## Benchmarks
 
-No independent benchmark for this task was verified. A coding score would not measure recognition or delivery.
+No independent benchmark of translation quality was found; see the outside reports above (A). Neither the tbench.ai
+4.0 nor the 4.1 board has a row for this model. [tbench40, tbench41]
+
+**Maker's own** (L, [eval]): 1,500 segments, 12 language pairs, outputs from the Live API, Google's implementations of
+public metrics.
+
+| Metric (better) | 4 Live Translate | 3.5 Live Translate | Qwen 3.8 LiveTranslate | GPT-Live-1 | GPT-Realtime-Translate |
+| --- | --- | --- | --- | --- | --- |
+| S2S AutoMQM, translation quality (higher) | 0.64 | 0.54 | 0.66 | 0.63 | 0.53 |
+| UTMOSv2, naturalness (higher) | 3.08 | 2.93 | 3.23 | 2.88 | 2.72 |
+| Speaker similarity (higher) | 0.24 | 0.20 | 0.03 | 0.06 | 0.12 |
+| Voice consistency (higher) | 0.70 | 0.70 | 0.70 | 0.58 | 0.49 |
+| Start offset, seconds (lower) | 1.83 | 3.20 | 3.41 | 6.23 | 2.72 |
+| Word-level lag, seconds (lower) | 4.81 | 4.00 | 6.96 | 7.24 | 4.43 |
+
+Against 3.5, version 4 starts sooner but lags more word by word; Qwen leads on quality and naturalness. No per-pair
+results or voice setting are given.
 
 ## Open questions
 
-No independent test of this session configuration was verified. How does overlapping speech affect speaker continuity?
+- Were the two reported audio and transcription regressions reproduced or fixed? Neither thread showed a fix.
+- How accurate is translation in pairs outside Google's 12, and in noisy or overlapping multi-speaker audio?
+- How much do glossary instructions improve term accuracy? Google gives no measurement.
+- Retirement: Google Cloud says 2027-12-02 or later for its platform; the Gemini API lists no date. [cloud, deprecations]
 
 ## Sources
 
-- [gemini-4-live-translate] L · <https://aistudio.google.com/docs/models/gemini-4-live-translate> (read 2026-12-20)
-- [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-20)
-- [gl] L · <https://aistudio.google.com/docs/live-api.md> (read 2026-12-20)
-- [gtr] L · <https://aistudio.google.com/docs/live-api/live-translate.md> (read 2026-12-20)
+- [model] L · <https://aistudio.google.com/docs/models/gemini-4-live-translate.md> (read 2026-12-22)
+- [guide] L · <https://aistudio.google.com/docs/live-api/live-translate.md> (read 2026-12-22)
+- [best] L · <https://aistudio.google.com/docs/live-api/best-practices.md> (read 2026-12-22)
+- [sessions] L · <https://aistudio.google.com/docs/live-api/session-management.md> (read 2026-12-22)
+- [changelog] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-22)
+- [limits] L · <https://aistudio.google.com/docs/rate-limits.md> (read 2026-12-22)
+- [deprecations] L · <https://aistudio.google.com/docs/deprecations.md> (read 2026-12-22)
+- [cloud] L · <https://docs.cloud.google.com/gemini/platform/models/gemini/4-live-translate> (read 2026-12-22)
+- [card] L · <https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf> (read 2026-12-22)
+- [eval] L · <https://deepmind.google/models/evals-methodology/gemini-4-live-translate/> (read 2026-12-22)
+- [blog] L · <https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/> (read 2026-12-22)
+- [livelingo] A · <https://www.livelingo.io/guides/gemini-4-live-translate> (read 2026-12-22)
+- [forum-replay] A · <https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-audio-replays-previous-turn-mumbles-on-repeated-sentence-prefixes-outputtranscription-is-right/212159> (read 2026-12-22)
+- [forum-first-words] A · <https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-drops-or-misrecognizes-first-words-after-pauses-regression-from-3-5/215384> (read 2026-12-22)
+- [forum-1008] A · <https://discuss.ai.google.dev/t/paid-tier-project-hitting-websocket-1008-request-rejected-in-accordance-with-our-terms-of-use-and-policies-on-gemini-4-live-translate-while-text-models-return-200-ok/214602> (read 2026-12-22)
+- [apiref] L · <https://aistudio.google.com/api-reference/live.md> (read 2026-12-22)
+- [tbench40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tbench41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)

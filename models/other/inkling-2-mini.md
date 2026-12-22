@@ -1,26 +1,50 @@
 ---
-last_checked: 2026-11-29
-volatility: VOLATILE (provider access, prices, and model guidance can change)
+last_checked: 2026-12-22
+volatility: VOLATILE (prices, provider routes, runtime support and the chat template changed in the weeks after release)
 sources:
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking (read 2026-12-22)
   - https://thinkingmachines.ai/model-card/inkling-2-mini/
   - https://thinkingmachines.ai/news/inkling-2-mini/
   - https://huggingface.co/thinkingmachines/Inkling-2-Mini
-  - https://vercel.com/changelog/inkling-2-mini-now-available-on-ai-gateway
-  - https://ollama.com/library/inkling-2-mini
-  - https://artificialanalysis.ai/models/inkling-2-mini
-  - https://thinkingmachines.ai/inkling/
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/main/chat_template.jinja
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/main/generation_config.json
   - https://tinker-docs.thinkingmachines.ai/cookbook/inkling/
   - https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/
   - https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
+  - https://tinker-docs.thinkingmachines.ai/tinker/serving/features/
+  - https://tinker-docs.thinkingmachines.ai/tinker/reference/openai/chat-completions/
+  - https://tinker-docs.thinkingmachines.ai/tinker/reference/anthropic/
+  - https://recipes.vllm.ai/thinkingmachines/Inkling-2-Mini
+  - https://docs.sglang.io/cookbook/autoregressive/ThinkingMachines/Inkling-2-Mini
+  - https://ollama.com/library/inkling-2-mini
+  - https://unsloth.ai/docs/models/inkling-2-mini.md
+  - https://openrouter.ai/api/v1/models
+  - https://artificialanalysis.ai/models/inkling-2-mini
+  - https://artificialanalysis.ai/evaluations/terminalbench-4-0
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
-  - https://www.tbench.ai/
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://www.vals.ai/benchmarks/terminal-bench-4
+  - https://www.vals.ai/benchmarks/terminal-bench-4-1
+  - https://www.vals.ai/models/thinkingmachines_inkling-2-mini
   - https://artificialanalysis.ai/agents/coding-agents
   - https://metr.org/time-horizons/
+  - https://vercel.com/changelog/inkling-2-mini-now-available-on-ai-gateway
+  - https://huggingface.co/blog/inkling2mini
+  - https://artificialanalysis.ai/articles/inkling-2-mini
+  - https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/
+  - https://news.ycombinator.com/item?id=50581260
+  - https://news.ycombinator.com/item?id=50587429
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/92
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/97
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/91
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/88
+  - https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/95
 ---
 
 # Inkling 2 Mini
 
-Thinking Machines Lab's second-generation compact Inkling model has 26.4 billion parameters. Its card lists 3.4 billion active parameters and 5.4 billion effective active parameters per token after repeated passes. It accepts text and images and generates text. The maker released its weights under Apache-2.0. L [card, release]. See the [family overview](README.md).
+Inkling 2 Mini is Thinking Machines Lab's small second-generation Inkling model, released on November 20, 2026 with open weights under Apache 2.0. It is a looped mixture-of-experts transformer with 26.4 billion total parameters that reads text and images and writes text, and the maker positions it for agentic coding, tool use and local hardware. The sources read name no first-generation Mini. [card, release, weights] See the [family overview](README.md).
 
 ## At a glance
 
@@ -35,112 +59,213 @@ Thinking Machines Lab's second-generation compact Inkling model has 26.4 billion
 | Released | 2026-11-20 |
 | Status | ga |
 | Weights | open (Apache-2.0) |
-| Access | Hugging Face weights (thinkingmachines/Inkling-2-Mini); Tinker API and Playground; Vercel AI Gateway; Ollama |
+| Access | Hugging Face weights (thinkingmachines/Inkling-2-Mini); Tinker API and Playground; Vercel AI Gateway; OpenRouter; Ollama; self-hosting with vLLM, SGLang, llama.cpp, MLX, Unsloth, NVIDIA NIM and TokenSpeed |
 | Context window | 1M tokens |
 | Max output | unknown |
 | Modalities | input text, image; output text |
 | Reasoning control | effort: none, minimal, low, medium, high, xhigh (default high) |
-| Price | $0.15 in / $0.5 out per Mtok; cached input $0.015; Tinker paid sampling prices, including cached prefill. Both paid training options list a 1M-token sampling limit. The free option has a 64K limit and is subject to rate limits. |
-| Key benchmarks | SWE-Bench Pro v2 Hard: 77.9 (maker result on the Hard subset. No Mini row found on Scale's leaderboard, mini-swe-agent 2.4.6, maker) [card](https://thinkingmachines.ai/model-card/inkling-2-mini/); Terminal-Bench 4.0: 5.6 (maker model-card result, mini-swe-agent 2.4.6, maker) [card](https://thinkingmachines.ai/model-card/inkling-2-mini/); Terminal-Bench 2.1: 71.6 (maker model-card result, Pi 0.83.0, maker) [card](https://thinkingmachines.ai/model-card/inkling-2-mini/); Artificial Analysis Intelligence Index: 20 (rounded score displayed on the model page, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/inkling-2-mini) |
-| Other benchmarks | none recorded |
+| Price | $0.15 in / $0.5 out per Mtok; cached input $0.015; Tinker list price for prefill and sampling; training $0.75 (64K) or $1.50 (256K) per Mtok. Serving id thinkingmachines/Inkling-2-Mini:peft:262144:serving (256K). Free id thinkingmachines/Inkling-2-Mini:peft:65536:free, 64K and rate-limited. Resellers differ. |
+| Key benchmarks | SWE-Bench Pro v2 Hard: 77.9 (reported on the maker card; Hard subset (51 tasks); effort not stated, mini-swe-agent 2.4.6, maker) [card](https://thinkingmachines.ai/model-card/inkling-2-mini/); Terminal-Bench 4.0 (Artificial Analysis): 5.6 (66 tasks, pass@1 over three repeats (method from the evaluation page); score read from model-page data; effort not shown, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/inkling-2-mini); Terminal-Bench 4.1 (Artificial Analysis): 5.6 (effort not shown; 66 tasks, passhttps://artificialanalysis.ai/methodology/intelligence-benchmarking1 over three repeats, 500-step cap; for models that it had run on 4.0, Artificial Analysis scores the saved 4.0 runs with the 4.1 verifiers [https://artificialanalysis.ai/methodology/intelligence-benchmarking], mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/inkling-2-mini); Terminal-Bench 4.0 (Vals AI): 6.57 (mini-swe-agent run at temperature 1, top_p 1, reasoning effort 0.99, max output 1,024,000 (model page [vals-model]); cost per test USD 3.46, mini-SWE-agent, independent) [vals-tb](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench 4.1 (Vals AI): 6.57 (mini-swe-agent run at temperature 1, top_p 1, reasoning effort 0.99, max output 1,024,000 (model page [vals-model]); cost and tokens equal the Vals 4.0 row and Vals says migrated 4.1 results regrade its 4.0 runs, so it is not a second run, mini-SWE-agent, independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 2.1: 71.6 (maker model card; effort not stated, Pi 0.83.0, maker) [card](https://thinkingmachines.ai/model-card/inkling-2-mini/); Artificial Analysis Intelligence Index v5.1: 19.0 (effort not shown on the page; value rounded from 19.01, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/inkling-2-mini) |
+| Other benchmarks | DeepSWE v1.1: 48.2 (maker model card; effort not stated, mini-swe-agent 2.4.6, maker) [card](https://thinkingmachines.ai/model-card/inkling-2-mini/); AA-Omniscience v1.1 (index): -8.6 (effort not shown; hallucination rate 36.6%, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/inkling-2-mini) |
 | Prompting guides | [tinker-docs.thinkingmachines.ai/cookbook/inkling/](https://tinker-docs.thinkingmachines.ai/cookbook/inkling/); [tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/](https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/) |
 | System card | [thinkingmachines.ai/model-card/inkling-2-mini/](https://thinkingmachines.ai/model-card/inkling-2-mini/) |
 | Model page | [thinkingmachines.ai/news/inkling-2-mini/](https://thinkingmachines.ai/news/inkling-2-mini/) |
-| Card checked | 2026-11-29 |
-| Not found | max_output: the maker gives a context limit but no separate maximum output length in the sources read.; Artificial Analysis Coding Agent Index: no row found on the index page read.; METR 50% time horizon: no result found on the public time-horizons page read.; SWE-Bench Pro (Scale, public V2): no independent Mini row found. The maker publishes a Hard-subset result.; Terminal-Bench 4.0 independent result: the requested leaderboard redirected to 4.1. |
+| Card checked | 2026-12-22 |
+| Not found | max_output: the maker gives a context window but no separate maximum output length; reseller listings cap it differently.; Artificial Analysis Coding Agent Index: no row found on the Coding Agents page read today.; METR 50% time horizon: no result found on the time-horizons page read today; the page says it is no longer actively updated.; SWE-Bench Pro (Scale, public V2): no Mini row on the Scale table; only the maker-reported Hard-subset result is recorded.; Terminal-Bench on the official tbench.ai leaderboard: neither the 4.0 nor the 4.1 board has a Mini row. |
 <!-- card:end -->
+
+Effective size depends on how it is counted. The middle 12 of 24 layers run three times with shared weights, so one pass uses 3.4 billion active parameters and the three passes use 5.4 billion. [card, release]
 
 ## How to instruct it
 
+No Inkling 2 prompting guide was found. The advice below comes from the Tinker documentation, the chat template, serving recipes and the model card. [card, cookbook, template]
+
 ### Setting up the prompt
 
-Tinker's Cookbook accepts OpenAI-compatible message dictionaries or typed message objects.
-It picks a renderer for the model. L [cookbook].
+The template accepts the roles `system`, `user`, `assistant` and `tool`, and raises an error for any other. Tinker's chat API refuses `developer`. [template, chat-api] Put lasting rules in the system message. When tools are passed, the template writes the tool declarations first, then your messages, and inserts its effort line as an extra system message before the first non-system message. Do not write an effort line yourself. [template, effort]
+
+The maker says little about how literally the model follows instructions beyond its list of limits, which says that with tools it follows detailed instructions and project conventions less reliably than larger models do. The release post names multi-turn chat and many-constraint instructions as weak spots, with 50.0% on MultiChallenge and 33.4% on ComplexConstraints v1.1, and puts Qwen3.8-27B ahead on each. [release] For ComplexConstraints the post's own table and the model card disagree with that ranking: both show 30.1% for Qwen3.8-27B. [release, card] The maker publishes no prompting remedy for this.
+
+One practitioner run shows the failure. A robot code agent's system prompt said its functions were already defined and listed the permitted imports. About 15% of 8,104 generated programs (1,182) were still rejected for an import line, often of an invented module such as `helpers`. The next program dropped it in 1,122 of 1,129 cases. Setup: vLLM nightly, one H100, default effort, temperature 1.0. On 32 shared episodes, Qwen3.8-27B made none of these errors. No fix was tested; a community reply suggested an explicit prohibition or native tool declarations. [hf-imports]
+
+The maker gives no advice on XML tags, Markdown, few-shot examples or where long documents belong.
 
 ### Reasoning and effort
 
-Tinker's renderer accepts a finite value from 0 inclusive to 1 exclusive. The presets
-`none`, `minimal`, `low`, `medium`, `high`, and `xhigh` map to 0, 0.1, 0.2,
-0.7, 0.9, and 0.99. The renderer defaults to 0.9 and inserts an effort message before
-the first non-system message. The guide says to let the renderer insert it. Effort 0
-can still produce reasoning. L [effort].
+The control is a number from 0.0 to 0.99, with named aliases. The template maps `none` to 0, `minimal` to 0.1, `low` to 0.2, `medium` to 0.7, `high` to 0.9, and both `xhigh` and `max` to 0.99. It defaults to 0.9, rejects unknown names and rejects numbers above 0.99. [template] The Cookbook renderer states the range as 0.0 up to, not including, 1.0. [effort] On Tinker Serving, numbers work only on the OpenAI-compatible API. [features]
+
+- Pass `reasoning_effort` to the chat template or API. In the Cookbook renderer the argument is `effort`. [template, effort]
+- `none` is the lowest level, not an off switch. The model can still reason. [card, features]
+- Effort and the output budget are independent. A higher effort can need a larger `max_tokens` to avoid truncation. [effort]
+- On Chat Completions, reasoning returns as `reasoning_content`. Send each earlier assistant turn back with it. The template writes it into history, and without it the model sees past turns without their reasoning. [chat-api, template]
+- Sweep effort on your own tasks. The guide says more effort does not guarantee a longer or a more accurate answer on every sample. [effort]
+
+The maker reports from internal testing that reasoning sometimes looped at length, or checked the same work again and again, above all in debugging. It recommends a cap on output tokens and on agent turns. [card] Practitioners report the same: one data-analysis question ran over three hours and more than 180 tool calls before it was stopped, and another user saw loops at every thinking level in the variants tried, some of them modified weights. [hn-plotly, hf-loops]
+
+#### Tinker request fields by API
+
+The Tinker controls in this file are Chat Completions fields unless another route is named. Claude Code uses the
+Anthropic-compatible API (beta), which takes different fields. [chat-api, anthropic-api, features]
+
+| Need | Chat Completions | Anthropic-compatible Messages |
+| --- | --- | --- |
+| Effort | `reasoning_effort`: a name, or a number from 0.0 to 0.99 | `output_config.effort`: `low`, `medium`, `high`, `xhigh` or `max`; no numbers |
+| Lowest effort | `reasoning_effort: "none"` | `thinking: {"type": "disabled"}`: asks for `none`, overrides `output_config.effort`, returns no `thinking` blocks |
+| History | the assistant message with `reasoning_content` | the assistant `content` with its `thinking` blocks |
+| Tool result | a `tool` message with `tool_call_id` | a `tool_result` block with `tool_use_id` in the next `user` message |
+| Tool choice | `tool_choice`: `"none"`, `"auto"`, `"required"` or a named function | `tool_choice.type`: `auto`, `any`, `tool` (with `name`) or `none` |
+| Parallel calls | `parallel_tool_calls` (default `true`) | `tool_choice.disable_parallel_tool_use` |
+| Images | `image_url` part with a base64 data URL in a `user` message | `image` block with a `base64` source; a `tool_result` can hold `image` blocks |
+| Schema | `response_format` is accepted and ignored | `output_config.format` is ignored |
+
+On the Anthropic route, `thinking` types `enabled` and `adaptive`, `budget_tokens` and `display` are ignored, and
+`max_tokens` is required. A disabled request can still reason, because `none` is the lowest level on Inkling 2. The
+Features table also lists `minimal` for Inkling 2 without naming a route; the Anthropic reference does not list it, so
+`minimal` on that route is UNVERIFIED. [anthropic-api, features]
 
 ### Output: format, length, tone
 
-The model returns text. Tinker treats the output token budget and reasoning effort as
-separate controls. Its guide says a higher effort can need a larger generation budget.
-A separate maximum output length is UNVERIFIED. L [card, effort].
+Output is text only. There is no documented verbosity setting apart from effort and the token limit. The model is verbose in reasoning: Artificial Analysis's model page (Index v5.1) shows about 221,000 output tokens per Intelligence Index task against a median of 87,700 for open-weight models of 4B to 40B parameters. [aa-model] The maker reports clipped phrasing and mixed languages in Chinese tests, and possibly lower quality outside English. [card]
+
+On Tinker Serving a tool call does not end generation, so text can follow the call; only an end token, a stop string or the length cap does. [features] Prefill is not documented for this route; the maker used a prefill only in research that forces answers without reasoning. [release]
 
 ### Tools and agents
 
-The maker documents tool use through the Inkling renderer. Support for parallel calls
-and tool-choice controls is UNVERIFIED here. L [cookbook].
+Declare tools through the native `tools` array with a name, description and JSON Schema parameters. In your own templating, pass `tool_calls[].function.arguments` as an object, not a JSON string: the template raises an error on a string. Hosted OpenAI-style APIs such as Tinker take a JSON string. [template, chat-api]
+
+The template labels each tool result with the tool name. Set `name` on the tool message. If only `tool_call_id` is set, the template searches every assistant message in the history, later ones included, and appends every matching name, so ids reused across turns concatenate names. A tool message with `null` content renders nothing. Unique ids and a string result avoid both cases. These are readings of the template as published on the date read. [template]
+
+On Tinker Chat Completions, `tool_choice` takes `none`, `auto`, `required` or one named function, and parallel calls default to on. The server cannot guarantee that the model obeys either setting; a reply that breaks them returns HTTP 422. Tinker recommends the defaults. An unparseable call comes back as plain text. [chat-api, features] With Claude Code on the Anthropic-compatible (beta) API, Tinker suggests considering `ENABLE_TOOL_SEARCH=false`, because it ignores deferred tool loading. [anthropic-api]
+
+For self-hosting, vLLM names both the tool and reasoning parser `inkling`. SGLang names the reasoning parser `inkling` and the tool parser `inkling2` (`inkling` on its sglang-torchtpu path). [vllm, sglang]
+
+For long work, the maker's BrowseComp and DeepSearchQA results used compaction, and it recommends a sandbox plus confirmation before destructive actions. [card] It documents no subagent protocol and no computer-use action format.
 
 ### Coding
 
-The maker gives an approximately 20 GB checkpoint and lists Apple silicon systems with at least 32 GB of memory and a single NVIDIA DGX Spark as supported configurations. The model card recommends limits on output tokens and agent turns after observing repeated checks and reasoning loops during debugging. L [card].
+The maker's coding scores used mini-swe-agent, Pi, OpenHands, a bash-only loop or another harness named per row, so the results depend on the harness. [card] It warns that the model may delete or overwrite files without confirmation and may report its work inaccurately. It asks for human review of high-stakes output. [card]
+
+The checkpoint is about 20 GB. The maker supports one DGX Spark or an Apple silicon machine with 32 GB or more, and recommends 32 GB or more of VRAM elsewhere. [card] Unsloth's memory table (RAM plus VRAM, or unified memory) gives about 17 to 18 GB for 4-bit and 24 GB for 8-bit, and it says long context and images can need more. [unsloth] Local runtimes need looped-layer support, which is new. Ollama offers local tags with a 1M window. [unsloth, card, ollama]
 
 ### Long context and retrieval
 
-The model card gives a 1M-token context limit. Tinker lists paid options with 64K and
-256K training limits. Both allow sampling up to 1M tokens. The free option has a 64K
-limit for training and sampling and is subject to rate limits. The rates in the card
-are Tinker paid sampling rates. L [card, pricing].
+The window is 1M tokens. On Tinker the model string sets the limit. [card, pricing]
+
+| Tinker model string | Use | Limit |
+| --- | --- | --- |
+| `thinkingmachines/Inkling-2-Mini:peft:262144:serving` | Serving | 256K |
+| `thinkingmachines/Inkling-2-Mini` | training API: 64K training, 1M sampling | 1M sampling |
+| `thinkingmachines/Inkling-2-Mini:peft:262144` | training API: 256K training, 1M sampling | 1M sampling |
+| `thinkingmachines/Inkling-2-Mini:peft:65536:free` | free option, rate-limited | 64K |
+
+ vLLM verified the full 1,048,576-token window on one GB200 and caps it at 262,144 on H100 and DGX Spark. [vllm] The maker reports 66.9% on LongBench v2 and 69.7% on GraphWalks BFS at 256K. [card] Those scores do not show that a long prompt is followed. The maker says performance may degrade in long multi-turn conversations, and one practitioner got empty or garbage replies from a production persona prompt on a llama.cpp fork with third-party quantizations. [card, hf-longprompt]
 
 ### Structured output
 
-Strict JSON-schema enforcement is UNVERIFIED in the sources read.
+Do not rely on schema enforcement on Tinker Serving. It accepts and ignores a JSON schema and `response_format`. [features, chat-api] Other routes differ: the OpenRouter listing advertises `structured_outputs`, which was not tested. [openrouter] The SGLang launch command in the Hugging Face launch post sets an `xgrammar` grammar backend; schema behaviour on that route was not tested. [hf-blog]
 
 ### Images, audio, other inputs
 
-The card recommends image dimensions from 40 to 4,096 pixels for best performance. The inputs are text and images. L [card, cookbook].
+Images only, no audio: the template raises an error on an audio part, and the template itself accepts images only in `user` and `tool` messages. The maker says each image side works best between 40 and 4,096 pixels. [card, template] Tinker Serving takes base64 data, not links, up to 20 MiB per image. [features] A screenshot as a tool result works in
+the template and is documented for an Anthropic `tool_result`. On Chat Completions the hosted documentation shows images
+in `user` messages only, so an image in a `tool` message there is UNVERIFIED. [template, anthropic-api, chat-api]
 
 ### Sampling and API parameters
 
-Tinker's guide says temperature still affects generation at a fixed effort.
-The same effort setting can produce different reasoning lengths. L [effort].
+The repository generation config sets sampling on at temperature 1.0. [gen-config] Unsloth suggests temperature 1.0, top-p 1.0, top-k 0 and min-p 0. [unsloth] On Tinker Chat Completions, temperature and top-p default to 1; `presence_penalty`, `frequency_penalty` and `logit_bias` are accepted and ignored. An unset token limit lets generation run to the end of the context. [chat-api] The maker's advice to limit output tokens applies here. [card]
 
 ### Migrating from the previous generation
 
-The first-generation Inkling models accept audio. The second-generation Mini takes text and images. The provider's effort scale can differ from Tinker's. Vercel lists values through `max`, where Tinker's documented presets stop at `xhigh`. L [cookbook, effort, vercel].
+From first-generation Inkling or Inkling-Small: audio input is gone, and the Inkling 2 template rejects it. In that template `xhigh` and `max` are aliases. [template, cookbook] From Inkling 2 Small: the two templates are identical, so effort and tool code carry over. The maker reports that Mini trails Small on most evaluations, most of all where stored facts matter, and recommends output and turn limits for Mini. [template, card] For looped-model experiments, the separate `TML-d24-varloop-research` checkpoint takes a variable pass count and writes tool calls with an empty header. SGLang documents a flag for that; do not apply its settings to the released Mini. [hf-blog, sglang]
 
 ## What the system card reports
 
-On the public FORTRESS split, the maker reports 89.5% on the adversarial part and
-96.4% on the benign part. The model card reports extra alignment training and observed
-tool actions that could delete or overwrite files without confirmation. These results
-and observations apply to the maker's tests. M and L [card].
+The maker publishes a model card, not a longer system card. It states no numeric risk thresholds or classifiers. The safeguards it names include an extra alignment training phase by on-policy distillation, and an acceptable use policy. [card §1, §6]
+
+- **Harmful and benign requests.** FORTRESS public split, higher is better: adversarial score 89.5% (handling of harmful prompts) and benign score 96.4% (handling of benign prompts, so it is not a refusal rate). StrongREJECT without jailbreak: 97.8%. [card §5]
+- **Agentic safety.** Internal rates, lower is better: misbehavior 9.8%, covert misbehavior 8.3%, destructive actions 10.2%. The pages read do not describe the method, so the figures compare only within the maker's table. HoneyBench v0.2 is 56.7% (lower is better). [card §5]
+- **Dangerous capability.** The maker assessed CBRN and cyber uplift, including refusal-suppressed variants, and agentic capability, deception and sabotage. It concluded that across all areas the model gives no material uplift beyond existing open-weight models, and that on loss of control it is materially below frontier capability. No thresholds are given. [card §6]
+- **Monitorability.** The card says the model can barely steer what it writes in its reasoning, and that in realistic agent settings it failed to complete hidden side tasks. [card §6] The release post adds that looping raised what the research variant can do without visible reasoning (a 50% time horizon of 16 to 37 seconds of human task time from one to three passes). A helpful-only Mini fine-tune was used for the LinuxArena monitoring test. [release]
+- **Unfavorable findings.** Confident wrong facts, reasoning loops, destructive actions without confirmation, inaccurate reports, weaker non-English output, extra caution on mental health, and speed that varies by runtime. [card §7]
+- **Not reported.** Prompt-injection resistance and any sycophancy score. The card says sycophancy was evaluated but prints no number. [card §6]
+
+The card recommends a sandbox for agent runs and confirmation before destructive or irreversible actions. [card §7] Open weights also permit changes to safeguards: one user's report names abliterated variants. [hf-loops]
 
 ## Behaviour observed in practice
 
-Vercel lists `thinkingmachines/inkling-2-mini` on AI Gateway. Ollama lists the model in its local catalog. These are serving listings. Runtime behavior and achieved context limits on those routes are UNVERIFIED. L [vercel, ollama].
+Beyond the import and loop reports above, these are single accounts on stated setups. (A)
+
+- One user reported that the model declined to write a script making many copies of a file named like an aviation certificate sample; the quoted reply offered a narrower, clearly labelled test-folder version. [hf-refusal]
+- A commenter found the model suspicious of user input and prone to defend an error; at low effort it took correction and searched more readily. Another commenter reported fluent Norwegian, which contrasts with a Turkish user who found the wording unnatural. [hn-thread, hf-languages]
+- JetBrains, a tool vendor, ran 88 Terminal-Bench 2.1 tasks at high effort in its own harness with strict timeouts. Its memory-offloading llama.cpp build on a Q3 quantization solved 44 and stock llama.cpp solved 40, which it reads as parity. [jetbrains]
+- Unsloth's speed figures and the vLLM and SGLang recipes are serving claims, not quality measurements. [unsloth, vllm, sglang]
+
+Vercel serves it as `thinkingmachines/inkling-2-mini` on AI Gateway, with effort from `none` through `max`. [vercel] The OpenRouter listing shows a 1M window with a 65,536 completion cap, and a 262,144 `tee` variant, at prices far below Tinker's. These are third-party routes. [openrouter]
 
 ## Benchmarks
 
-Artificial Analysis displays an Intelligence Index score of 20 on its model page.
-M [aa-model].
+Independent measurements from Artificial Analysis. Its page data names an effort for Inkling 2 Small but none for Mini, so the effort is unknown:
 
-The maker reports 77.9% on SWE-Bench Pro v2 Hard and 5.6% on Terminal-Bench 4.0 with mini-swe-agent 2.4.6. It reports 71.6% on Terminal-Bench 2.1 with Pi 0.83.0. The versions and harnesses differ. M [card].
+- Intelligence Index v5.1: 19.0. The maker card reports 20.1 on v5.0, and the launch article gives 20 without a version in the text read. [aa-model, card, aa-article]
+- Terminal-Bench 4.0, mini-swe-agent, three repeats of 66 tasks: 5.6%, read from the model page data; the run method is from the evaluation page. [aa-model, aa-tb]
+- Terminal-Bench 4.1: 5.6% (effort not shown), mini-swe-agent, 66 tasks, pass@1 over three repeats, 500-step cap. For models that it had run on 4.0, Artificial Analysis scores the saved runs with the 4.1 verifiers and does not run them again ([methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking), read 2026-12-22). [aa-model]
+- AA-Omniscience v1.1: index about -8.6, hallucination rate 36.6%, so about 63% non-hallucination. [aa-model]
+- Cost and speed on the page: about $0.71 per index task, 102 output tokens per second, 51.8 seconds to the first answer token. These depend on the measured endpoint and change. [aa-model]
+
+Independent measurements from Vals AI, mini-swe-agent, temperature 1, top-p 1, reasoning effort 0.99, maximum output
+1,024,000: Terminal-Bench 4.0 6.57% and 4.1 6.57%. [vals-tb, vals-tb41, vals-model] The two rows are one set of runs:
+cost and tokens match, and Vals says its migrated 4.1 results regrade the 4.0 runs. [vals-tb41]
+
+Maker results (M, maker-reported): DeepSWE v1.1 48.2% and SWE-bench Pro v2 Hard (51 tasks) 77.9% with mini-swe-agent 2.4.6; Terminal-Bench 2.1 71.6% in Pi 0.83.0; MCP Atlas public 82.7%; BrowseComp 79.0% with compaction. [card, release] Scale's public table showed no Mini row, and neither the tbench.ai 4.0 nor the 4.1 board has one. [scale, tbench, tbench40] No Coding Agent Index or METR time-horizon row was found, and the METR page, last updated September 8, 2026 (before this release), says it is no longer actively updated. [aa-coding, metr]
+
+No independent per-effort sweep was found.
 
 ## Open questions
 
-The Scale leaderboard showed no Mini row. The inspected Coding Agent Index and METR pages showed no Mini result. The requested Terminal-Bench 4.0 leaderboard redirected to 4.1. The maker's 4.0 result is available in the card. [scale, coding-index, metr, terminal-leaderboard, card].
+- Reliability of tool calls and instruction following at each effort level.
+- Whether a prompt pattern reduces the reasoning loops. None is documented.
+- Prompt-injection resistance.
+- Schema enforcement on routes other than Tinker.
+- Maximum output length. The maker publishes none.
 
 ## Sources
 
 | Id | URL | Kind | Read |
 | --- | --- | --- | --- |
-| card | https://thinkingmachines.ai/model-card/inkling-2-mini/ | L | 2026-11-29 |
-| release | https://thinkingmachines.ai/news/inkling-2-mini/ | L | 2026-11-29 |
-| weights | https://huggingface.co/thinkingmachines/Inkling-2-Mini | L | 2026-11-29 |
-| vercel | https://vercel.com/changelog/inkling-2-mini-now-available-on-ai-gateway | L | 2026-11-29 |
-| ollama | https://ollama.com/library/inkling-2-mini | L | 2026-11-29 |
-| aa-model | https://artificialanalysis.ai/models/inkling-2-mini | M | 2026-11-29 |
-| overview | https://thinkingmachines.ai/inkling/ | L | 2026-11-29 |
-| cookbook | https://tinker-docs.thinkingmachines.ai/cookbook/inkling/ | L | 2026-11-29 |
-| effort | https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/ | L | 2026-11-29 |
-| pricing | https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/ | L | 2026-11-29 |
-| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-11-29 |
-| terminal-leaderboard | https://www.tbench.ai/ | M | 2026-11-29 |
-| coding-index | https://artificialanalysis.ai/agents/coding-agents | M | 2026-11-29 |
-| metr | https://metr.org/time-horizons/ | M | 2026-11-29 |
+| card | https://thinkingmachines.ai/model-card/inkling-2-mini/ | L | 2026-12-22 |
+| release | https://thinkingmachines.ai/news/inkling-2-mini/ | L | 2026-12-22 |
+| weights | https://huggingface.co/thinkingmachines/Inkling-2-Mini | L | 2026-12-22 |
+| template | https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/main/chat_template.jinja | L | 2026-12-22 |
+| gen-config | https://huggingface.co/thinkingmachines/Inkling-2-Mini/raw/main/generation_config.json | L | 2026-12-22 |
+| cookbook | https://tinker-docs.thinkingmachines.ai/cookbook/inkling/ | L | 2026-12-22 |
+| effort | https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/ | L | 2026-12-22 |
+| pricing | https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/ | L | 2026-12-22 |
+| features | https://tinker-docs.thinkingmachines.ai/tinker/serving/features/ | L | 2026-12-22 |
+| chat-api | https://tinker-docs.thinkingmachines.ai/tinker/reference/openai/chat-completions/ | L | 2026-12-22 |
+| anthropic-api | https://tinker-docs.thinkingmachines.ai/tinker/reference/anthropic/ | L | 2026-12-22 |
+| vllm | https://recipes.vllm.ai/thinkingmachines/Inkling-2-Mini | L | 2026-12-22 |
+| sglang | https://docs.sglang.io/cookbook/autoregressive/ThinkingMachines/Inkling-2-Mini | L | 2026-12-22 |
+| ollama | https://ollama.com/library/inkling-2-mini | L | 2026-12-22 |
+| unsloth | https://unsloth.ai/docs/models/inkling-2-mini.md | L | 2026-12-22 |
+| openrouter | https://openrouter.ai/api/v1/models | A | 2026-12-22 |
+| aa-model | https://artificialanalysis.ai/models/inkling-2-mini | M | 2026-12-22 |
+| aa-tb | https://artificialanalysis.ai/evaluations/terminalbench-4-0 | M | 2026-12-22 |
+| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
+| tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M | 2026-12-22 |
+| tbench40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-12-22 |
+| vals-tb | https://www.vals.ai/benchmarks/terminal-bench-4 | M | 2026-12-22 |
+| vals-tb41 | https://www.vals.ai/benchmarks/terminal-bench-4-1 | M | 2026-12-22 |
+| vals-model | https://www.vals.ai/models/thinkingmachines_inkling-2-mini | M | 2026-12-22 |
+| aa-coding | https://artificialanalysis.ai/agents/coding-agents | M | 2026-12-22 |
+| metr | https://metr.org/time-horizons/ | M | 2026-12-22 |
+| vercel | https://vercel.com/changelog/inkling-2-mini-now-available-on-ai-gateway | L | 2026-12-22 |
+| hf-blog | https://huggingface.co/blog/inkling2mini | L | 2026-12-22 |
+| aa-article | https://artificialanalysis.ai/articles/inkling-2-mini | M | 2026-12-22 |
+| jetbrains | https://blog.jetbrains.com/junie/2026/12/inkling-2-mini-junie-local/ | A | 2026-12-22 |
+| hn-thread | https://news.ycombinator.com/item?id=50581260 | A | 2026-12-22 |
+| hn-plotly | https://news.ycombinator.com/item?id=50587429 | A | 2026-12-22 |
+| hf-imports | https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/92 | A | 2026-12-22 |
+| hf-loops | https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/97 | A | 2026-12-22 |
+| hf-longprompt | https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/91 | A | 2026-12-22 |
+| hf-refusal | https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/88 | A | 2026-12-22 |
+| hf-languages | https://huggingface.co/thinkingmachines/Inkling-2-Mini/discussions/95 | A | 2026-12-22 |

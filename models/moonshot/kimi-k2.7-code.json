@@ -6,13 +6,14 @@
   "class": "Kimi K Code",
   "generation": "2.7",
   "released": null,
-  "status": "ga",
+  "status": "deprecated",
   "retires": null,
   "weights": "open (Modified MIT)",
   "access": [
-    "Kimi API platform (platform.kimi.ai; OpenAI Chat Completions, Responses and Anthropic-compatible endpoints); a faster kimi-k2.7-code-highspeed id also exists",
-    "Kimi Code CLI",
-    "Claude Code through the Anthropic-compatible endpoint (Moonshot's guide uses it for the haiku slot)",
+    "Kimi API platform (platform.kimi.ai), OpenAI Chat Completions, only for accounts registered before the new-account cutoff (October 31 or November 1, 2026: the sources differ); includes the faster kimi-k2.7-code-highspeed id; deprecated, service planned to end late in December 2026",
+    "Responses and Anthropic-compatible (Messages) endpoints: recorded 2026-10-03; UNVERIFIED now, because the current references do not list the K2.7 ids",
+    "Kimi Code CLI: recorded 2026-10-03; current availability UNVERIFIED",
+    "Claude Code: historical; on 2026-10-03 Moonshot's guide used it for the haiku slot, and on 2026-12-22 the guide uses kimi-k3[1m] for every tier",
     "Hugging Face weights"
   ],
   "context_window": 262144,
@@ -164,7 +165,7 @@
     {
       "id": "kimi-models",
       "url": "https://platform.kimi.ai/docs/models",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
@@ -328,6 +329,48 @@
       "read": "2026-10-03",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "kimi-pricing-1222",
+      "url": "https://platform.kimi.ai/docs/pricing/chat",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "kimi-chat-1222",
+      "url": "https://platform.kimi.ai/docs/api/chat.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "kimi-responses-1222",
+      "url": "https://platform.kimi.ai/docs/api/responses.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "kimi-messages-1222",
+      "url": "https://platform.kimi.ai/docs/api/messages.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "kimi-claude-code-1222",
+      "url": "https://platform.kimi.ai/docs/guide/claude-code-kimi.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "kimi-dynamic-tools-1222",
+      "url": "https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -340,6 +383,9 @@
     "reasoning default and levels: none documented beyond forced on.",
     "Maker rows (Kimi Code Bench v2, ProgramBench, MLS Bench Lite, Kimi Claw 24/7 Bench, MCP Atlas, MCP Mark Verified): Moonshot's own runs with thinking on at temperature 1.0, top-p 0.95; Kimi Code Bench v2 and Kimi Claw 24/7 Bench are in-house sets.",
     "max_output: Moonshot gives no separate output limit; its troubleshooting page says output is bounded by 262,144 tokens minus the prompt, and the card uses that ceiling.",
-    "system_card: Moonshot publishes no system card or technical report for K2.7 Code; the Hugging Face card is its only document."
+    "system_card: Moonshot publishes no system card or technical report for K2.7 Code; the Hugging Face card is its only document.",
+    "retires: Moonshot plans to end K2-series service late in December 2026 and names no day [kimi-pricing-1222]",
+    "access cutoff for new accounts: UNVERIFIED; the pricing page starts the restriction on October 31, 2026 [kimi-pricing-1222], and the model list keeps access for users registered before November 1 [kimi-models].",
+    "access through Responses, Messages, Claude Code and Kimi Code CLI: UNVERIFIED on 2026-12-22; the Responses and Messages references list only K3 and K3.1 ids [kimi-responses-1222] [kimi-messages-1222], the Claude Code guide uses kimi-k3[1m] [kimi-claude-code-1222], and no current page read confirms K2.7 Code in Kimi Code CLI."
   ]
 }

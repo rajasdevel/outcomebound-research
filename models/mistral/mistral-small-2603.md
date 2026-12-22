@@ -18,6 +18,7 @@ sources:
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://docs.mistral.ai/api/endpoint/chat
   - https://docs.mistral.ai/inference/model-lifecycle
+  - https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
   - https://docs.mistral.ai/capabilities/batch/
   - https://docs.mistral.ai/capabilities/guardrailing/
   - https://docs.mistral.ai/capabilities/vision/
@@ -155,7 +156,8 @@ publishes no dedicated prompting or coding-agent guide for Small 4.
 ### Sampling and API parameters
 
 - See above for temperature by mode. `reasoning_effort` accepts only `none` and `high`. Model-page capabilities include batching
-  at half price; the API id is `mistral-small-2603` and `mistral-small-latest` points to the newest General Availability Small
+  at half price; the API id is `mistral-small-2603` and `mistral-small-latest` points to the latest Small version across
+  generations [as-of 2026-12-22] ([lifecycle](https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt), read 2026-12-22)
   [mistral-small-docs, mistral-lifecycle, mistral-batch-docs].
 - Self-hosting extras: an EAGLE draft head for speculative decoding and an NVFP4 4-bit build [hf-small-4].
 

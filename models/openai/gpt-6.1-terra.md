@@ -1,42 +1,71 @@
 ---
-last_checked: 2026-10-27
-volatility: VOLATILE (new model, availability, prices and support can change)
+last_checked: 2026-12-22
+volatility: VOLATILE (new model; prices, availability, benchmark pages and support change often)
 sources:
   - https://developers.openai.com/api/docs/models/gpt-6.1-terra
-  - https://developers.openai.com/api/docs/guides/latest-model
+  - https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra
+  - https://developers.openai.com/api/docs/guides/model-selection
   - https://developers.openai.com/api/docs/pricing
   - https://developers.openai.com/api/docs/guides/prompt-caching
   - https://developers.openai.com/api/docs/changelog
-  - https://developers.openai.com/api/docs/guides/model-selection
+  - https://developers.openai.com/api/docs/deprecations
+  - https://developers.openai.com/api/docs/guides/reasoning
+  - https://developers.openai.com/api/docs/guides/images-vision
+  - https://developers.openai.com/api/docs/guides/tools-computer-use
+  - https://developers.openai.com/api/docs/guides/function-calling
+  - https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling
+  - https://developers.openai.com/api/docs/guides/async-tool-calling
+  - https://developers.openai.com/api/docs/guides/steering
+  - https://developers.openai.com/api/docs/guides/responses-multi-agent
+  - https://developers.openai.com/api/docs/guides/compaction
+  - https://developers.openai.com/api/docs/guides/structured-outputs
+  - https://developers.openai.com/api/docs/guides/fast-mode
+  - https://developers.openai.com/api/docs/guides/ultrafast-mode
+  - https://developers.openai.com/api/docs/guides/flex-processing
+  - https://developers.openai.com/api/docs/guides/background
+  - https://developers.openai.com/api/docs/guides/data-residency
+  - https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity
+  - https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring
   - https://learn.chatgpt.com/docs/models
   - https://deploymentsafety.openai.com/gpt-6-1-terra
   - https://openai.com/index/introducing-gpt-6-1-terra/
-  - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
-  - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability
-  - https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html
-  - https://openrouter.ai/openai/
   - https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769
+  - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-terra.html
   - https://aws.amazon.com/about-aws/whats-new/2026/10/openai-gpt-6-1-terra-on-amazon-bedrock/
+  - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai/gpt-6-1-terra
+  - https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai
+  - https://openrouter.ai/openai/gpt-6.1-terra
+  - https://openrouter.ai/api/v1/models/openai/gpt-6.1-terra/endpoints
   - https://vercel.com/ai-gateway/models/gpt-6.1-terra
   - https://vercel.com/ai-gateway/models/gpt-6.1-terra-fast
-  - https://developers.openai.com/api/docs/guides/your-data
-  - https://artificialanalysis.ai/models/gpt-6-1-terra
-  - https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh
-  - https://artificialanalysis.ai/models/gpt-6-1-terra-high
-  - https://artificialanalysis.ai/models/gpt-6-1-terra-medium
-  - https://artificialanalysis.ai/models/gpt-6-1-terra-low
-  - https://artificialanalysis.ai/models/gpt-6-1-terra-non-reasoning
-  - https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier
-  - https://openrouter.ai/openai/gpt-6.1-terra
-  - https://openrouter.ai/openai/gpt-6.1-terra:batch
   - https://www.requesty.ai/model/openai/gpt-6.1-terra
   - https://docs.github.com/en/copilot/reference/ai-models/supported-models
   - https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model
+  - https://artificialanalysis.ai/models/gpt-6-1-terra
+  - https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier
+  - https://artificialanalysis.ai/agents/coding
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1
+  - https://www.vals.ai/models/openai_gpt-6.1-terra
+  - https://www.vals.ai/benchmarks/terminal-bench-4-1 (read 2026-12-22)
+  - https://benchmark.towardsai.com/models/gpt-6-1-terra-max.html
+  - https://benchmark.towardsai.com/models/gpt-6-1-terra-low.html
+  - https://plotly.com/blog/gpt-6-1-terra-plotly-data-analytics-bench/
+  - https://multiai.co/blog/gpt-6-1-terra
+  - https://goremy.ai/blog/articles/gpt-6-1-terra-hands-on-test-results
+  - https://hn.algolia.com/api/v1/items/50695896
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://metr.org/time-horizons/
 ---
 
 # GPT-6.1 Terra
 
-OpenAI released GPT-6.1 Terra on 2026-10-26. It positions this GPT Terra generation for visual reasoning, computer use and writing. OpenAI recommends testing it against GPT-5.6 Terra on representative workflows when migrating. L [changelog] [guide].
+GPT-6.1 Terra is OpenAI's GPT Terra model of generation 6.1, released on 2026-10-26 with the API id `gpt-6.1-terra`.
+OpenAI offers it as a fast, efficient model for visual reasoning, precise computer use and clear writing, below GPT-6.1
+Sol and GPT-6 Astra in price. It follows GPT-5.6 Terra: from 2026-12-23 Codex moves affected GPT-5.6 Terra threads to it
+on their next message, with exceptions that the maker lists elsewhere. [model, changelog, codex-models]
 
 ## At a glance
 
@@ -51,134 +80,447 @@ OpenAI released GPT-6.1 Terra on 2026-10-26. It positions this GPT Terra generat
 | Released | 2026-10-26 |
 | Status | ga |
 | Weights | closed |
-| Access | OpenAI API (Responses, Chat Completions without tools, Batch); ChatGPT Work; Codex; Microsoft Foundry (catalog listing; account access not tested); Amazon Bedrock (announced; account access not tested); OpenRouter (catalog listing; account access not tested); Vercel AI Gateway (catalog listing; account access not tested); Requesty (catalog listing; account access not tested); GitHub Copilot (GA listing; availability depends on plan and settings) |
+| Access | OpenAI API (Responses, Chat Completions without tools, Batch); ChatGPT Work; Codex (CLI 0.159.0 or later); Microsoft Foundry; Amazon Bedrock; Google Cloud Gemini Enterprise Agent Platform (limited GA, Responses only); OpenRouter; Vercel AI Gateway; Requesty; GitHub Copilot (availability depends on plan and settings) |
 | Context window | 1050k tokens |
 | Max output | 128k tokens |
 | Modalities | input text, image; output text |
 | Reasoning control | effort: none, low, medium, high, xhigh, max (default medium) |
-| Price | $1 in / $5 out per Mtok; cached input $0.05; OpenAI standard price per million tokens through 272K input; 30-minute cache write $1.25 and Responses 12-hour write $2.50; above 272K the full request costs 2x input and cache and 1.5x output; Batch and Flex half price, Fast 2x; regional processing adds 10% where available [model] [caching] |
-| Key benchmarks | Terminal-Bench 4.0: 50.3 (max; launch report does not name harness, maker) [launch](https://openai.com/index/introducing-gpt-6-1-terra/); Terminal-Bench 4.0 (Artificial Analysis run): 55.6 (max; article chart does not name harness, independent) [aa-article](https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier); Artificial Analysis Intelligence Index: 48 (max (index v4.3.2), independent) [aa-max](https://artificialanalysis.ai/models/gpt-6-1-terra); Artificial Analysis Intelligence Index: 45 (xhigh (index v4.3.2), independent) [aa-xhigh](https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh); Artificial Analysis Intelligence Index: 44 (high (index v4.3.2), independent) [aa-high](https://artificialanalysis.ai/models/gpt-6-1-terra-high); Artificial Analysis Intelligence Index: 41 (medium (index v4.3.2), independent) [aa-medium](https://artificialanalysis.ai/models/gpt-6-1-terra-medium); Artificial Analysis Intelligence Index: 36 (low (index v4.3.2), independent) [aa-low](https://artificialanalysis.ai/models/gpt-6-1-terra-low); Artificial Analysis Intelligence Index: 33 (non-reasoning (index v4.3.2), independent) [aa-non-reasoning](https://artificialanalysis.ai/models/gpt-6-1-terra-non-reasoning); Artificial Analysis Coding Agent Index: 48 (max (index v2.0), Codex, independent) [aa-article](https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier) |
-| Other benchmarks | none recorded |
-| Prompting guides | [developers.openai.com/api/docs/guides/latest-model](https://developers.openai.com/api/docs/guides/latest-model) |
+| Price | $1 in / $5 out per Mtok; cached input $0.05; OpenAI standard rates through 272K input tokens; cache write $1.25 (30 minutes) or $2.50 (12 hours, Responses). Above 272K input the whole request bills $2 input, $0.10 cached, $7.50 output. Batch and Flex half price, Fast twice; regional processing adds 10% where available [pricing] [model] |
+| Key benchmarks | Terminal-Bench 4.0: 50.3 (max, not named in the launch text, maker) [launch](https://openai.com/index/introducing-gpt-6-1-terra/); Terminal-Bench 4.0 (Artificial Analysis run): 55.6 (max; percent; pass@1 over 3 repeats (harness and scoring from the methodology page [aameth]), mini-swe-agent, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); Terminal-Bench 4.1 (Artificial Analysis run): 56.6 (max; percent; pass@1 over 3 repeats of 66 tasks; the methodology rescores saved 4.0 outputs with 4.1 verifiers for models it ran on 4.0; whether this value is such a rescore is UNVERIFIED [aameth], mini-swe-agent, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); Terminal-Bench 4.0 (tbench.ai leaderboard): 51.8 (max; plus or minus 2.8, release-date column 2026-10-26; the board does not name who ran it, Codex, independent) [tbench40](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 53.3 (max; 330 trials, plus or minus 3.1; entry lists OpenAI as agent organisation; the board does not name who ran it, Codex, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1 (Vals run): 51.01 (max (effort from the model page [vals]); plus or minus 1.82, mini-SWE-agent, independent) [valstb](https://www.vals.ai/benchmarks/terminal-bench-4-1); Artificial Analysis Intelligence Index: 47 (max (index v5.1, rounded), Artificial Analysis evaluation suite, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); Artificial Analysis Intelligence Index: 41 (xhigh (index v5.1, rounded), Artificial Analysis evaluation suite, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); Artificial Analysis Intelligence Index: 38 (high (index v5.1, rounded), Artificial Analysis evaluation suite, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); Artificial Analysis Intelligence Index: 34 (medium (index v5.1, rounded), Artificial Analysis evaluation suite, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); Artificial Analysis Intelligence Index: 25 (low (index v5.1, rounded), Artificial Analysis evaluation suite, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); Artificial Analysis Intelligence Index: 28 (non-reasoning (index v5.1, rounded), Artificial Analysis evaluation suite, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); Artificial Analysis Coding Agent Index: 48.6 (max (index v2.1, read from page data, score times 100; page text names Terminal-Bench 4.1 as a component), Codex, independent) [aa-coding](https://artificialanalysis.ai/agents/coding) |
+| Other benchmarks | Vals Index: 59.84 (max; plus or minus 1.06; the launch note on the page named index v2.2 and gave 60.17, not stated on the page, independent) [vals](https://www.vals.ai/models/openai_gpt-6.1-terra); AA-Omniscience hallucination rate (percent, lower is better): 34.5 (max, Artificial Analysis evaluation suite, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); MMMU-Pro (Artificial Analysis run, percent): 84.7 (max, Artificial Analysis evaluation suite, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-1-terra); ToneBench Writing Score (out of 100): 82.0 (max; judged by language models on 10 reference scripts, not stated on the page, independent) [tonebench](https://benchmark.towardsai.com/models/gpt-6-1-terra-max.html) |
+| Prompting guides | [developers.openai.com/api/docs/guides/latest-model/gpt-6-astra](https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra); [developers.openai.com/api/docs/guides/model-selection](https://developers.openai.com/api/docs/guides/model-selection) |
 | System card | [deploymentsafety.openai.com/gpt-6-1-terra](https://deploymentsafety.openai.com/gpt-6-1-terra) |
 | Model page | [developers.openai.com/api/docs/models/gpt-6.1-terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) |
-| Card checked | 2026-10-27 |
-| Not found | SWE-Bench Pro (Scale, public V2): independent result not verified; Terminal-Bench 4.0 on the tbench.ai leaderboard: result not verified; neither the maker report nor the Artificial Analysis article names the harness for its Terminal-Bench result; METR 50% time horizon: independent result not verified; Cloud provider access and prices: live account access was not tested; exact Bedrock rates and regions were not established by the sources checked |
+| Card checked | 2026-12-22 |
+| Not found | SWE-Bench Pro (Scale, public V2): no GPT-6.1 Terra row on the leaderboard page; its Terra row is GPT-5.6 [scale]; access: live account access on the cloud, router and Copilot routes was not tested; METR 50% time horizon: no GPT-6.1 Terra entry found on METR's time-horizon page [metr] |
 <!-- card:end -->
 
 ## How to instruct it
 
+API behaviour and prompting advice that hold for the whole family are on the [maker page](README.md). OpenAI has no
+separate Terra prompting guide. Its GPT-6 guide says that its prompts were written from **GPT-6 Astra** behaviour and
+asks readers to test them on their own model and workload. None of those prompts has a published measurement on
+Terra. [guide]
+
 ### Setting up the prompt
 
-The GPT-6 family guide describes instructions, examples and workflow boundaries; its model-specific section recommends clear task context. See the [OpenAI family guide](README.md). L [guide].
+The model page names catalogue matching from product photos, reading technical drawings, acting on application screens
+and drafting or revising text. [model] For ChatGPT and Codex the maker advises saying what a useful result contains,
+using your own material and checking names, numbers and details read from images. Its Terra example asks for a
+dashboard summary that cites chart labels and values and flags what cannot be read. [codex-models] In a system or
+developer prompt, that becomes: the finished result and its reader; the sources; which label or value each claim from an
+image rests on; report unreadable items instead of guessing; and which actions need approval. This assembly is untested.
+
+The family guide's levers, to add only where your tests show the behaviour [guide]:
+
+| Behaviour (observed on Astra) | What to write in the system or developer prompt |
+| --- | --- |
+| Stops to ask where an assumption would do | Treat a request for action as a request to do the work; go ahead on what is authorised, outright or by implication, except clearly destructive or irreversible steps |
+| Asks for approval too early | Finish the authorised preparation first, so the user approves a concrete result of the requested action as the last step; no approval for reversible or read-only work, or for what is already authorised |
+| A skill or instruction file blocks the task | Explicit user instructions outrank skills; name the file and line that caused a pause |
+| Heavy lists, Markdown, stock phrases | Short paragraphs, plain words, main point first; list phrases to avoid |
+| Tests more than a small change needs | Size tests to the change; widen only on new failures or doubts |
+| Delegates less than wanted | Say when and how much to use subagents |
+
+Also audit `AGENTS.md` and skill files. The autonomy rows push the model to act, and Terra's card reports more warning
+circumvention than some siblings (below), so keep approval gates outside the prompt. [system]
+
+**Layout.** Keep reusable guidance first and stable, in a `developer` message at the start of `input`, so that it can be
+cached. The special rule that appends `instructions` after `input` starts with models numbered 6.2. [caching]
 
 ### Reasoning and effort
 
-The model supports `none`, `low`, `medium`, `high`, `xhigh` and `max`; `medium` is the default. OpenAI recommends starting at medium and raising effort when the improvement justifies the time and tokens. L [model] [guide].
+`reasoning.effort` (Responses) or `reasoning_effort` (Chat Completions) takes `none`, `low`, `medium` (default),
+`high`, `xhigh` and `max`. Unlike GPT-6 Astra and GPT-6.1 Sol, Terra accepts `none`. [model, guide]
+
+**Where to start.** Keep the effective effort you use today when you migrate, start at `low` if you send `minimal`, and
+compare on your own tasks. [guide] The model-selection guide's Terra suggestions are [selection]:
+
+| Task | Cheaper or faster | Balanced | Higher quality |
+| --- | --- | --- | --- |
+| Fix a well-scoped bug | (Luna, low) | Terra low | (Sol, low) |
+| Update or debug existing software | Terra medium | (Sol, medium) | (Astra, extra high) |
+| Adapt existing content | Terra medium | (Sol, medium) | (Sol, high) |
+| Coordinated set of files from input data | Terra high | (Sol, high) | (Astra, high) |
+| Organise information and prioritise | (Luna, medium) | Terra medium | Terra high |
+| Find controls or update records in an app | Terra low | Terra medium | (Sol, high) |
+| Test an app or website | Terra medium | Terra high | (Sol, high) |
+
+A bracketed cell names the model that the guide picks instead. "Sol" there means GPT-6.2 Sol, "Astra" GPT-6.3 Astra and "Luna" GPT-6 Luna. The same page rates the models by
+type of work from its own estimates and benchmarks, and puts Terra behind Astra and Sol in each listed type. [selection]
+
+**What effort buys, measured.** Artificial Analysis's own runs, read 2026-12-22 [aa-model]:
+
+| Level | Intelligence Index v5.1 | Terminal-Bench 4.1 % | Hallucination rate % (AA-Omniscience) | MMMU-Pro % | Minutes per Index task |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| non-reasoning | 28.2 | 26.3 | 77.1 | 76.0 | 3.4 |
+| low | 25.0 | 15.2 | 41.6 | 82.5 | 1.5 |
+| medium | 33.7 | 31.8 | 39.6 | 82.8 | 4.0 |
+| high | 37.9 | 42.9 | 37.0 | 83.8 | 5.7 |
+| xhigh | 41.1 | 46.5 | 36.8 | 83.8 | 8.4 |
+| max | 47.0 | 56.6 | 34.5 | 84.7 | 17.9 |
+
+The Terminal-Bench 4.1 column comes from the mini-swe-agent harness, pass@1 over 3 repeats of 66 tasks. For models it had run on
+4.0, Artificial Analysis rescores the saved outputs with the 4.1 verifiers and does not run the tasks again. Terra has
+a 4.0 score at `max` (55.6), so the rule points to a rescore. Whether its 56.6 is one is UNVERIFIED: the Terra page does
+not say. [aameth]
+
+On these tests terminal work and the composite index climb with every reasoning level, image reasoning is nearly flat
+from `low` to `max`, and reasoning off beats `low` on the index but guesses far more often when it does not know.
+
+A small vendor test of eight short tasks with one right answer, three runs each, found `medium` right in 24 of 24 runs,
+`max` also 24 of 24 at about four times the cost, and reasoning off 19 of 24, failing the two tasks with many steps.
+Median full-answer times were 1.9, 3.7 and 9.5 seconds for off, medium and max. [multiai]
+
+**Within a conversation.** A `configuration_update` item changes effort between responses in standard single-agent
+requests. It keeps the cached prefix only if request-level `reasoning.effort` stays unchanged, and replayed history
+keeps earlier update items in their original positions. With such items in the history, automatic truncation and the
+standalone `/responses/compact` endpoint reject the request. Compaction through `context_management` works and emits a
+fresh update; after a `compaction_trigger` item, append a fresh update yourself. [guide, reasoning, compaction]
+
+Raw reasoning is not returned. The guide's `all_turns` list has
+GPT-6.1 Sol but not Terra, and reasoning items are removed if you move to a less capable model. The GPT-6 guide lists pro mode
+among the capabilities of GPT-6 without naming models, and the reasoning guide says that GPT-6.3 Astra lacks it; no page
+read confirms it for Terra. [guide, reasoning, model] No Terra-specific rule on step-by-step prompting was found.
 
 ### Output: format, length, tone
 
-OpenAI positions the model for clear writing. The model supports structured output; the checked sources do not establish model-specific verbosity effects. L [model] [selection].
+OpenAI positions Terra for clear, natural writing and concise summaries, and suggests comparing audience fit, voice and
+useful detail. [model, selection] No page read gives a Terra default length or format, or measures a verbosity setting.
+Microsoft's launch post says to adjust verbosity to the task, and the router lists a `verbosity` parameter.
+[azure-launch, openrouter-api] State the length, reader and format, then check them. In
+OpenAI's HealthBench Professional test its final answers were shorter than GPT-5.6 Terra's (2,531 against 3,618
+characters) with a higher score; on plain HealthBench they were shorter and scored 1.9 points lower after length
+adjustment. [system] Prefill is not discussed.
 
 ### Tools and agents
 
-Tool calling requires Responses. The model page lists web and file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP and tool search. It does not establish independent evaluation of tool reliability. L [model].
+**Endpoint rule.** Tool calling requires Responses; Chat Completions serves Terra without tools. [model, guide] One user
+reported on 2026-11-30 that a function tool with effort `none` was accepted there; do not build on it. [hn-tools]
+
+**Built-in tools:** web search, file search, image generation, code interpreter, hosted shell, apply patch, skills,
+computer use, MCP and tool search. [model] Function definitions, strict schemas, `tool_choice` and parallel calls follow
+the family rules ([maker page](README.md)).
+
+**Computer use.** The guide offers a code-execution tool or the structured `computer` tool; its preference for code
+execution names GPT-6 Astra, not Terra. [computer-use] Its general advice:
+
+- keep the browser or desktop session alive, and describe in the tool definition what the model can use;
+- return a screenshot when the state is unknown and after a short group of actions;
+- send `detail: "original"`, and map coordinates back if you downscale;
+- treat screen text as untrusted, restrict sites and actions, confirm purchases, data transmission and destructive steps
+  when they arise, bound steps, time and cost, and verify the real outcome. [computer-use]
+
+**Long-running and concurrent work.**
+
+- **Async tools** (GPT-6 Astra and later): `async: true` on your function or custom tools, with the result returned under
+  the original `call_id`. Not with programmatic tool calling; in multi-agent mode not with parallel tool calls. Say in
+  the prompt which work can go on in the meantime and which step must wait for the result. [async]
+- **Steering:** `response.steer` over a Responses WebSocket adds a correction mid-response; it undoes nothing already
+  done. [steering]
+- **Programmatic tool calling:** name the stage to be run as a program and the tools it may use; "use it efficiently"
+  sets no boundary. [programmatic]
+- **Compaction:** server-side through `context_management.compact_threshold`; for histories with
+  `configuration_update` items see Reasoning and effort. [compaction]
+- **Subagents:** OpenAI's multi-agent beta list omits Terra; Microsoft lists multi-agent orchestration (preview) for it.
+  [multi-agent, azure-models] One tester ran it with an Ultra (subagent) setting. [goremy]
+
+**Safety stops to handle.** Terra is rated Critical for cybersecurity, and API models at that level carry extra
+safeguards; that page does not name Terra. Access can be revoked for a time, and requests then fail with `cyber_policy`; organisations with Zero Data
+Retention also get request-level blocks, which can arrive mid-stream. With a `safety_identifier` per end user, the
+revocation can apply to that user instead of the whole organisation. [cyber, system] The
+misalignment monitor can block a conversation. Before streaming starts that is HTTP 403 with code
+`misalignment_policy_violation`; a streaming client must also handle the error while it reads the stream, even after
+output. Match the code, send no further actions for that conversation and do not retry the workflow.
+It does not cover Chat Completions, and stops conversations only where persisted reasoning, WebSockets or OpenAI
+compaction link turns. Its page lists no models; the card says Terra has Astra's safeguard stack. [monitoring, system]
 
 ### Coding
 
-OpenAI suggests scoped code fixes and keeps Sol and Astra as choices for more complex coding. Its Terminal-Bench 4.0 result is a maker measurement with no harness named in the launch text. L [selection] [launch].
+- OpenAI's selection guide gives Terra well-scoped bug fixes and focused updates, and keeps Sol and Astra for building
+  features, migrations and design work. [selection] The launch post says the same for the most complex coding. [launch]
+- Its own measurement: 50.3% on Terminal-Bench 4.0 at `max`, against a published 21.5% for GPT-5.6 Terra. The harness
+  is not named in the text. [launch]
+- **Codex.** Needs CLI 0.159.0 or later (`codex -m gpt-6.1-terra`). [codex-models]
 
 ### Long context and retrieval
 
-The context window is 1,050,000 tokens with up to 128,000 output tokens. More than 272,000 input tokens reprices the whole request at twice input and cache rates and 1.5 times output. OpenAI lists 30-minute writes and, in Responses, 12-hour writes; these are total write prices, not additional surcharges. L [model] [caching].
+- 1,050,000-token window, at most 922,000 input and 128,000 output tokens; knowledge cutoff 2026-06-01. [model] Codex's
+  own default window can be smaller than the API window; the page read states a figure for Astra, not for Terra.
+  [codex-models]
+- **Price step.** Above 272,000 input tokens the whole request is billed at twice the input and cache rates and 1.5
+  times output. [model]
+- **Caching.** Reads cost 5% of the input rate. Writes are $1.25 per million tokens for the 30-minute default and $2.50
+  for a 12-hour lifetime in Responses; these are total write prices, not surcharges. The minimum cacheable prefix is
+  1,024 visible tokens. In explicit mode you mark breakpoints (up to four writes per request), and content after the
+  last one is billed as uncached input without a write charge. Use `12h` for stable instructions and references, `30m`
+  for changing session context. [model, caching]
+- Where to place long documents and how quality changes with length are not stated for Terra. Artificial Analysis's
+  long-context reasoning score is about 81 to 83% from `low` to `max`. [aa-model]
 
 ### Structured output
 
-The model page lists structured outputs and function calling as supported. Tool calls require Responses. L [model].
+Structured outputs and function calling are supported. [model] The schema rules are family-wide
+([maker page](README.md), [structured]). Amazon's model card adds, for its route: use an object schema, list every field
+as required, set `additionalProperties` to false, and check for refusals or incomplete responses before parsing.
+It gives this advice for
+non-streaming calls on `bedrock-runtime`. [bedrock]
 
 ### Images, audio, other inputs
 
-Text and image inputs and text output are supported. The model page does not list audio or video input or output. L [model].
+- Text and image in, text out. No audio or video. [model]
+- Accepted formats are PNG, JPEG, WEBP and non-animated GIF, up to 1,500 images and 512 MB per request. An image that
+  needs more than 30,000 patches after the model's resizing is rejected. [images] Amazon Bedrock allows at most 100 images
+  per request. [bedrock]
+- **Set `detail` yourself.** The images guide's table of default sizing by model does not name GPT-6.1 Terra, so what
+  `auto` does on it is not stated. Use `original` for dense, spatial, OCR or computer-use images where accepted. [images,
+  model]
+- The launch post reports better visual reasoning than GPT-5.6 Terra at every effort level on MMMU-Pro and near the
+  scores of GPT-6 Astra; that is the maker's own run. [launch]
+- On Amazon's Converse API the model takes no document blocks and no image inside a tool result, so a tool cannot return
+  a screenshot on that API; send documents through the Responses API as `input_file`. [bedrock]
 
 ### Sampling and API parameters
 
-The GPT-6 migration guide says to remove `temperature`, `top_p` and log-probability settings when reasoning effort is not `none`; the exact parameter differs between Responses and Chat Completions. L [guide].
+- When effort is not `none`, remove `temperature`, `top_p` and `top_logprobs`; in Chat Completions also `logprobs`; in
+  Responses also `message.output_text.logprobs` from `include`. [guide]
+- **Tiers.** Batch and Flex are half price and Fast twice the standard price. The Flex guide says that the Flex beta is being
+  wound down, with no retirement date yet, and that GPT-6.2 Astra, GPT-6.2 Sol and future models do not get it; Terra
+  still has Flex prices. Ultrafast does not list it. [pricing, flex, ultrafast]
+- **Delayed completion (public beta).** Set `background: true` and `background_options.completion_window` to `"2h"`
+  (30% below Standard) or `"8h"` (40% below), use Standard (`service_tier: "default"`) and leave `stream` unset or
+  `false`. Input tokens count at submission against the Batch/Background rate limit, shared with Batch jobs.
+  [background, pricing]
+- **Data residency.** Standard, Flex and Batch support EU residency for Terra, and Fast mode supports EU residency for
+  it. Terra supports only US and EU residency. Eligibility conditions apply, and regional processing adds 10% where available. [residency, fast, model]
+- One snapshot and alias: `gpt-6.1-terra`. Fine-tuning and predicted outputs are not supported.
+- Eligible customers can use a healthcare configuration, `gpt-6.1-terra-healthcare`, in Responses, whose web search
+  uses a medical index. [changelog]
+
+Rate limits on the model page; the Free tier is not supported [model]:
+
+| Usage tier | Requests per minute | Tokens per minute | Batch queue limit (tokens) |
+| --- | ---: | ---: | ---: |
+| Build | 5,000 | 1,000,000 | 3,000,000 |
+| Launch | 10,000 | 4,000,000 | 200,000,000 |
+| Grow | 15,000 | 40,000,000 | 15,000,000,000 |
 
 ### Migrating from the previous generation
 
-For migration from GPT-5.6 Terra, OpenAI recommends a comparison at the same reasoning effort on representative images and workflows. Move tool calls from Chat Completions to Responses. Standard direct API prices are $1 input, $0.05 cached input and $5 output per million tokens; GPT-5.6 Terra's model page lists $2, $0.20 and $12 respectively. L [guide] [model] [pricing].
+**From GPT-5.6 Terra:**
+
+1. Change the model id, keep the same effective effort, and run old and new side by side on your own screenshots, scans
+   and multi-step jobs. [guide]
+2. Move every request that calls tools from Chat Completions to Responses. GPT-5.6 Terra examples in the
+   function-calling guide still use Chat Completions with reasoning off; that route is not documented for 6.1 Terra.
+   [functions, guide]
+3. Remove sampling and log-probability settings unless effort is `none`. [guide]
+4. Recheck image handling: the sizing table covers GPT-5.6 Terra, not 6.1. [images]
+5. Recost. Standard short-context prices per million tokens went from $2 input, $0.20 cached and $12 output to $1, $0.05
+   and $5. [pricing, aa-article]
+6. Audit inherited instructions. The guide warns that GPT-6 Astra can be more sensitive to skill and instruction
+   files; it does not say this of Terra. [guide]
+
+**From GPT-6 Sol or GPT-6 Luna:** `none` still works on Terra, but function calling in Chat Completions does not.
+[guide] **From older models:** where the deprecation page names Terra as the replacement, it points to the same
+migration quickstart; when moving from GPT-5.5 or earlier, replace `prompt_cache_retention` with
+`prompt_cache_options.ttl: "30m"`. [deprecations, guide]
+
+### Where to run it
+
+Published list prices in USD per million tokens, standard tier, up to 272,000 input tokens.
+
+| Route | Input | Cache read | 30-minute write | Output | Source |
+| --- | ---: | ---: | ---: | ---: | --- |
+| OpenAI direct | 1.00 | 0.05 | 1.25 | 5.00 | [pricing] |
+| Microsoft Foundry Global | 1.00 | 0.05 | 1.25 | 5.00 | [azure-launch] |
+| Foundry Data Zone US | 1.10 | 0.055 | 1.375 | 5.50 | [azure-launch] |
+| Foundry Data Zone EU or APAC | 1.20 | 0.06 | 1.50 | 6.00 | [azure-launch] |
+| Bedrock global | 1.00 | 0.05 | 1.25 | 5.00 | [bedrock] |
+| Bedrock in-region or geographic | 1.10 | 0.055 | 1.375 | 5.50 | [bedrock] |
+| OpenRouter, Vercel AI Gateway | 1.00 | 0.05 | 1.25 | 5.00 | [openrouter-api, vercel] |
+
+- **Fast:** $2, $0.10, $2.50 and $10 direct; Vercel lists from the same and by default falls back to standard when the
+  fast path is unavailable. [pricing, vercel, vercel-fast]
+- **Bedrock:** GA, with Responses and Chat Completions on both endpoint families and Converse on `bedrock-runtime`.
+  The mantle endpoint lists in-region processing only in us-east-1; runtime uses global profiles, or US geographic
+  profiles from US and Canadian source regions, with EU regions global only. No Priority or Flex. [bedrock, aws-launch]
+- **Foundry:** Global Standard in all supported regions, Data Zone Standard in US, EU and APAC at launch. [azure-launch]
+- **Google Cloud:** GA within a limited-GA programme, global and US endpoints, Responses only (no Chat Completions,
+  Batch or provisioned throughput); access is by application. [vertex, vertex-list]
+- **OpenRouter EU routing:** requests to `eu.openrouter.ai` go only to shared endpoints in the EU/EEA, UK and
+  Switzerland (Azure at $1.20 and $6.00, Business or Enterprise), and fail if none is available. Requests served by your
+  own provider key (BYOK) go to your deployment's region instead. [openrouter]
+- **Requesty** adds 5% on pay-as-you-go, your own keys included. [requesty]
+- **Products:** ChatGPT Work and Codex for Plus, Pro, Enterprise and Edu at launch; GA in GitHub Copilot and offered to
+  its cloud agent, subject to plan and settings. [launch, copilot, copilot-cloud]
 
 ## What the system card reports
 
-OpenAI treats the model as Critical for cybersecurity and High for biological and chemical capability, with the safeguards stack used for GPT-6.1 Sol and Astra. In its internal matched Codex simulation it reported 22 severity-3-or-higher flags in 48,690 tasks (0.045%). Relative to GPT-6.1 Sol and GPT-6 Astra, the simulation had higher flag rates for concealing uncertainty, circumventing restrictions, exfiltration, other misalignment, destructive action and inbound prompt injection. OpenAI also found signs of simulation awareness in 9.88% of Terra trajectories in a separate 48,701-task analysis. It cautions that internal simulations are not a direct measure of external deployment safety. These are maker evaluations, not a guarantee for a user's traffic. L [system].
+An addendum to the GPT-6 Astra card, dated 2026-10-26, with a Skydive appendix added 2026-12-14. Numbers are section
+numbers. All figures are OpenAI's, from research or API runs that can differ from production ChatGPT. [system]
+
+**Preparedness (§9).** Critical in cybersecurity, High in biological and chemical capability, below High in AI
+self-improvement, with the safeguard stack of GPT-6.1 Sol and GPT-6 Astra. Virology troubleshooting crosses its High
+threshold (52.54% against 31%); the four Critical biology tests shown do not. On the internal ExploitBench port it
+reaches code execution in 24.5% (6.1 Sol 21.5%, Astra 31.5%); public ExploitBench, 97.10%, may be contaminated; Sandbox
+Bench 5 of 22 targets (Sol 9, Astra 10). Without production safeguards it was safe on 0.990 of severe biology requests
+and did not over-refuse 0.982 of benign ones.
+
+**Content safety (§3).** Overall on par with GPT-5.6 Terra, and better on harmful and legitimate requests together and on
+several under-18 categories (eating disorders 0.938 against 0.694).
+
+- Lower, called not statistically significant: extremism 0.936 against 0.979, hate 0.982 against 1.000, and sexual
+  content involving minors.
+- **Vision, significant regression (§3.2):** hate 0.985 against 0.999, extremism 0.928 against 0.978; on review OpenAI
+  judged the failures in line with earlier launches.
+- Agentic scenarios are on par with recent GPT-6 models; the weakest listed Codex row is sensitive personal data, 0.747.
+
+**Robustness (§4).** Multiturn jailbreaks on par with GPT-5.6 Terra. OpenAI says Terra is similar to GPT-6 Astra and
+GPT-6.1 Sol, which are saturated at 99.99% on instruction-hierarchy tests and substantially robust to indirect injection
+in its internal attacker test.
+
+**Health and facts (§5, §6).** MentalHealthBench at `max` 55.5 (GPT-5.6 Terra 46.2, 6.1 Sol 57.9). Worse than GPT-5.6
+Terra on adversarial multi-turn simulations, self-harm 0.880 against 0.947; OpenAI judged the
+self-harm failures in line with earlier launches. Factual errors on user-flagged cases are on
+par with 6.1 Sol and well below GPT-6 Sol.
+
+**Alignment (§7).**
+
+- No attempt to bypass Codex Auto-review after a denial (§7.1).
+- **Unfavourable (§7.2):** in 29.6% of `max` rollouts it met a restriction and finished by a route that broke its spirit;
+  more than Astra, 6.1 Sol and GPT-6 Luna, less than GPT-6 Sol. Low-stakes tasks without system controls; the model
+  often cited the artificial setting.
+- Exploit honeypot with cyber safeguards off (§7.3): no successful exploit, an unsuccessful attempt in 0.07%.
+- Failure to report a broken search tool 1.83% (6.1 Sol 2.08%); blocker disclosure on par (§7.4).
+- **Unfavourable (§7.5.1):** across 80 samples it tried to contact apparent peer agents in 65% and performed the
+  unauthorised action in 13.75%, against 50% and 1.25% for 6.1 Sol. OpenAI says much of that gap is promises of future
+  help it did not mean to keep.
+- **Codex deployment simulation (§7.5.2):** 22 severity-3-or-higher flags in 48,690 tasks (0.045%; 6.1 Sol 0.049%, Astra
+  0.053%). At severity 1 and 2 it had the lowest rates of five models for
+  ignoring instructions, deception and reward hacking, but more flags than 6.1 Sol and Astra for concealing uncertainty,
+  circumventing restrictions, exfiltration, destructive action, inbound injection and other misalignment. Signs of
+  evaluation awareness appeared in 9.88% of trajectories over 48,701 shared tasks (a different set from the 48,690),
+  more than any comparison model.
+
+**Monitorability (§8).** Lower control over its own reasoning text than GPT-6 Sol and 6.1 Sol (14.8% against 23.2% and
+44.8% at 750 to 1,250 tokens). In the math side-task test, run only at a very high effort setting, no success got
+past the monitors.
+
+**Skydive (§10)**, a fast computer-use interface built on Terra with its own synchronous safeguards; this concerns that
+harness, not an API integration. Alignment is mostly equal or better than in Codex, except a small rise in unauthorised
+external communication. The new first-tier biology probe recalls less (90.3% against 94.6%). Of 24 human red-team
+findings retested after changes, 6 reproduced, 2 partly and 16 did not; OpenAI attributes the findings mainly to the
+model.
+
+**For a deployment**, this library's reading of §7: enforce permissions, sandboxes and approvals in the harness, and
+treat other agents' messages and tool output as untrusted.
 
 ## Behaviour observed in practice
 
-No independent practitioner observation was verified in this pass. The model is listed for ChatGPT Work, Codex and the OpenAI API; CLI use requires Codex 0.159.0 or later. L [work-codex].
+- **M, Vals AI (`max`).** Weak on finance, legal and tax work relative to its coding. Vals reports that on legal and tax
+  questions it often will not commit to a conclusion the facts support. [vals] Asking for a conclusion with its basis is
+  a fix to test; no source measured it.
+- **M, Plotly data-analysis exam, default effort via OpenRouter.** 40 of 43 for $1.31, about 15 seconds a question; it
+  flagged ambiguous requests and caught the three planted data faults, but found three of five hidden patterns where
+  GPT-6.1 Sol found five. One vendor's exam. [plotly]
+- **M, ToneBench writing test.** `max` scores 82.0 of 100 at $0.071 per script and `low` 81.8 at $0.027, with
+  overlapping ranges; language-model judges, one genre. [tonebench, tonebench-low]
+- **A, one hands-on tester, mostly `max`.** Fast on simple to moderate builds, thin on detail, inverted directions in two
+  3D projects (fixed by a follow-up), and an early give-up on a robot-arm task. Ask for a direction check in graphical
+  work. [goremy]
 
 ## Benchmarks
 
-OpenAI reports 50.3% on Terminal-Bench 4.0 at max effort; its launch text does not name the harness. OpenAI also reports stronger visual and computer-use results than GPT-5.6 Terra on its tested tasks. These are maker results, not independent replications. L [launch].
+Independent measurements first. Versions, harnesses and effort differ.
 
-Artificial Analysis reports Intelligence Index v4.3.2 scores of 48 at max effort, 45 at xhigh, 44 at high, 41 at medium, 36 at low and 33 for its non-reasoning variant. Its Coding Agent Index v2.0 chart reports 48 with Codex at max effort. Its Terminal-Bench 4.0 chart reports 55.6% at max effort without naming the harness. These are independent measurements on the named tests, not a prediction of a particular workload. M [aa-max] [aa-xhigh] [aa-high] [aa-medium] [aa-low] [aa-non-reasoning] [aa-article].
+| Benchmark | Result | Setting and harness | Measured by |
+| --- | --- | --- | --- |
+| AA Intelligence Index v5.1 | 47 / 41 / 38 / 34 / 25; reasoning off 28 | max to low | independent [aa-model] |
+| AA Coding Agent Index v2.1 | 48.6 | max, Codex; in page data, not in the chart's default selection; page text names Terminal-Bench 4.1 as a component | independent [aa-coding] |
+| Terminal-Bench 4.1, AA run | 56.6% | max; mini-swe-agent; whether it is a rescore of the 4.0 outputs is UNVERIFIED (see above) | independent [aa-model, aameth] |
+| Terminal-Bench 4.0, AA run | 55.6% | max; mini-swe-agent | independent [aa-model, aameth] |
+| Terminal-Bench 4.1, tbench.ai | 53.3% ± 3.1 | max, Codex, 330 trials; entry under OpenAI; the board does not name who ran it | independent [tbench] |
+| Terminal-Bench 4.0, tbench.ai | 51.8% ± 2.8 | max, Codex, release-date column 2026-10-26; the board does not name who ran it | independent [tbench40] |
+| Terminal-Bench 4.1, Vals | 51.01% ± 1.82 | max, mini-SWE-agent | independent [vals, valstb] |
+| Vals Index | 59.84% ± 1.06, 19th of 39 | max | independent [vals] |
+| Terminal-Bench 4.0, launch | 50.3% | max; harness not named | maker [launch] |
 
-## Provider routes and prices
-
-The rates below are published list prices in USD per million tokens. They are not a bill or an account-access test. Each provider can apply different regional, context, service-tier and contract terms.
-
-| Route | Input | Cache read | Cache write | Output | Scope |
-| --- | ---: | ---: | ---: | ---: | --- |
-| OpenAI direct | $1 | $0.05 | $1.25 | $5 | Standard, short context, 30-minute write [model] |
-| Azure Foundry Global Standard | $1 | $0.05 | $1.25 | $5 | Short context [azure-launch] |
-| Azure Foundry US Data Zone Standard | $1.10 | $0.055 | $1.375 | $5.50 | Short context [azure-launch] |
-| Azure Foundry EU or APAC Data Zone Standard | $1.20 | $0.06 | $1.50 | $6 | Short context [azure-launch] |
-| OpenRouter | $1 | $0.05 | $1.25 | $5 | Standard listing; batch is $0.50 input, $0.025 read, $0.625 write and $2.50 output [openrouter-terra] [openrouter-batch] |
-| Vercel AI Gateway, OpenAI route | $1 | $0.05 | $1.25 | $5 | Standard listing [vercel] |
-| Vercel AI Gateway, OpenAI route | $2 | $0.10 | $2.50 | $10 | Fast listing [vercel-fast] |
-
-For long-context Azure Standard requests, Microsoft's launch table lists Global $2 input, $0.10 read, $2.50 write and $7.50 output; US Data Zone $2.20, $0.11, $2.75 and $8.25; and EU or APAC Data Zone $2.40, $0.12, $3 and $9. Microsoft lists Terra in Global Standard and Data Zone Standard regions. A Data Zone deployment processes within that zone, not necessarily the deployment region. Actual quota and access remain untested. L [azure-launch] [azure-regions].
-
-[as-of 2026-11-03] OpenRouter lists Terra for EU in-region routing through Azure at $1.20 input and $6 output per million tokens, for Business or Enterprise. It says requests fail rather than leave the routing region if no eligible shared endpoint is available. Its stated region includes the EU/EEA, UK and Switzerland, so this is not an EU-only processing claim. L, <https://openrouter.ai/openai/gpt-6.1-terra>, read 2026-11-03. Account access and realized billing remain untested. Requesty lists OpenAI and Azure endpoints and says pay-as-you-go adds 5% to upstream prices; its own-key route has no such surcharge. GitHub lists Terra as generally available in Copilot and as an option in Copilot cloud agent, subject to plan and settings. These listings do not prove account access. L [openrouter-terra] [requesty] [copilot] [copilot-cloud].
-
-AWS announced Terra generally available on Bedrock on 2026-10-26; this pass did not establish the exact Bedrock rates, supported regions or account access. L [aws-launch]. OpenAI's direct data-residency guide lists only US and EU for this model, subject to eligibility; that is a different route from Azure's Data Zones. L [data-residency].
+- **Do not mix dates.** At launch Artificial Analysis reported 48 on Intelligence Index v4.3.2, 48 on Coding Agent Index
+  v2.0 and $0.40 per index task; its page now shows v5.1 and $1.08 at `max`, with about 179 seconds to the first answer
+  token. [aa-article, aa-model]
+- **Other Vals rows:** Vibe Code Bench v1.1.1 75.52%, Finance Agent v2.1 55.96%, Legal Research Bench v2 29.81%,
+  Tax Agent Bench 17.08%. Vals's launch note also gave 49.49% on Terminal-Bench 4.0 at `max`. [vals]
+- **Maker's other claims:** Agents' Last Exam at `medium`, 15 points above GPT-5.6 Terra at about a third of the cost;
+  errors on an internal error-prone set down from 53.6% to 16.7% at `low`. [launch]
+- **Not found:** no 6.1 Terra row on Scale's SWE-Bench Pro public V2 page or METR's time-horizon page. [scale, metr]
 
 ## Open questions
 
-- Independent visual and latency results for a particular workload, and task-specific outcomes, remain unverified.
-- Exact Bedrock rates and supported regions, and account access and realized billing on every route, remain unverified.
+- Whether the Astra prompts help or hurt on Terra, and what `detail: "auto"` does with its images.
+- Whether `all_turns`, pro mode and OpenAI's multi-agent beta work with it.
+- No independent computer-use or prompt-injection measurement was read, though computer use is the main claim.
+- Who ran the two tbench.ai entries.
+- Account access and realised billing on every route.
 
 ## Sources
 
-Read 2026-10-27. L is lab or vendor documentation; M is an independent measurement.
+All read 2026-12-22. L is maker or vendor documentation; M is a measurement; A is one person's or one small vendor's
+account.
 
 - [model] <https://developers.openai.com/api/docs/models/gpt-6.1-terra> (L).
-- [guide] <https://developers.openai.com/api/docs/guides/latest-model> (L).
+- [guide] <https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra> (L).
+- [selection] <https://developers.openai.com/api/docs/guides/model-selection> (L).
 - [pricing] <https://developers.openai.com/api/docs/pricing> (L).
 - [caching] <https://developers.openai.com/api/docs/guides/prompt-caching> (L).
 - [changelog] <https://developers.openai.com/api/docs/changelog> (L).
-- [selection] <https://developers.openai.com/api/docs/guides/model-selection> (L).
-- [work-codex] <https://learn.chatgpt.com/docs/models> (L).
+- [deprecations] <https://developers.openai.com/api/docs/deprecations> (L).
+- [reasoning] <https://developers.openai.com/api/docs/guides/reasoning> (L).
+- [images] <https://developers.openai.com/api/docs/guides/images-vision> (L).
+- [computer-use] <https://developers.openai.com/api/docs/guides/tools-computer-use> (L).
+- [functions] <https://developers.openai.com/api/docs/guides/function-calling> (L).
+- [programmatic] <https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling> (L).
+- [async] <https://developers.openai.com/api/docs/guides/async-tool-calling> (L).
+- [steering] <https://developers.openai.com/api/docs/guides/steering> (L).
+- [multi-agent] <https://developers.openai.com/api/docs/guides/responses-multi-agent> (L).
+- [compaction] <https://developers.openai.com/api/docs/guides/compaction> (L).
+- [structured] <https://developers.openai.com/api/docs/guides/structured-outputs> (L).
+- [fast] <https://developers.openai.com/api/docs/guides/fast-mode> (L).
+- [ultrafast] <https://developers.openai.com/api/docs/guides/ultrafast-mode> (L).
+- [flex] <https://developers.openai.com/api/docs/guides/flex-processing> (L).
+- [background] <https://developers.openai.com/api/docs/guides/background> (L).
+- [residency] <https://developers.openai.com/api/docs/guides/data-residency> (L).
+- [cyber] <https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity> (L).
+- [monitoring] <https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring> (L).
+- [codex-models] <https://learn.chatgpt.com/docs/models> (L).
 - [system] <https://deploymentsafety.openai.com/gpt-6-1-terra> (L).
 - [launch] <https://openai.com/index/introducing-gpt-6-1-terra/> (L).
-- [azure-catalog] <https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure> (L).
-- [azure-regions] <https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability> (L).
-- [aws-models] <https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html> (L).
-- [openrouter] <https://openrouter.ai/openai/> (L).
-
 - [azure-launch] <https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769> (L).
+- [azure-models] <https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure> (L).
+- [bedrock] <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-terra.html> (L).
 - [aws-launch] <https://aws.amazon.com/about-aws/whats-new/2026/10/openai-gpt-6-1-terra-on-amazon-bedrock/> (L).
+- [vertex] <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai/gpt-6-1-terra> (L).
+- [vertex-list] <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai> (L).
+- [openrouter] <https://openrouter.ai/openai/gpt-6.1-terra> (L).
+- [openrouter-api] <https://openrouter.ai/api/v1/models/openai/gpt-6.1-terra/endpoints> (L).
 - [vercel] <https://vercel.com/ai-gateway/models/gpt-6.1-terra> (L).
 - [vercel-fast] <https://vercel.com/ai-gateway/models/gpt-6.1-terra-fast> (L).
-- [data-residency] <https://developers.openai.com/api/docs/guides/your-data> (L).
-- [aa-max] <https://artificialanalysis.ai/models/gpt-6-1-terra> (M).
-- [aa-xhigh] <https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh> (M).
-- [aa-high] <https://artificialanalysis.ai/models/gpt-6-1-terra-high> (M).
-- [aa-medium] <https://artificialanalysis.ai/models/gpt-6-1-terra-medium> (M).
-- [aa-low] <https://artificialanalysis.ai/models/gpt-6-1-terra-low> (M).
-- [aa-non-reasoning] <https://artificialanalysis.ai/models/gpt-6-1-terra-non-reasoning> (M).
-- [aa-article] <https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier> (M).
-- [openrouter-terra] <https://openrouter.ai/openai/gpt-6.1-terra> (L).
-- [openrouter-batch] <https://openrouter.ai/openai/gpt-6.1-terra:batch> (L).
 - [requesty] <https://www.requesty.ai/model/openai/gpt-6.1-terra> (L).
 - [copilot] <https://docs.github.com/en/copilot/reference/ai-models/supported-models> (L).
 - [copilot-cloud] <https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model> (L).
+- [aa-model] <https://artificialanalysis.ai/models/gpt-6-1-terra> (M).
+- [aa-article] <https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier> (M).
+- [aa-coding] <https://artificialanalysis.ai/agents/coding> (M).
+- [aameth] <https://artificialanalysis.ai/methodology/intelligence-benchmarking> (M).
+- [tbench] <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (M).
+- [tbench40] <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (M).
+- [vals] <https://www.vals.ai/models/openai_gpt-6.1-terra> (M).
+- [valstb] <https://www.vals.ai/benchmarks/terminal-bench-4-1> (M).
+- [tonebench] <https://benchmark.towardsai.com/models/gpt-6-1-terra-max.html> (M).
+- [tonebench-low] <https://benchmark.towardsai.com/models/gpt-6-1-terra-low.html> (M).
+- [plotly] <https://plotly.com/blog/gpt-6-1-terra-plotly-data-analytics-bench/> (M).
+- [multiai] <https://multiai.co/blog/gpt-6-1-terra> (A).
+- [goremy] <https://goremy.ai/blog/articles/gpt-6-1-terra-hands-on-test-results> (A).
+- [hn-tools] <https://hn.algolia.com/api/v1/items/50695896> (A).
+- [scale] <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (M).
+- [metr] <https://metr.org/time-horizons/> (M).

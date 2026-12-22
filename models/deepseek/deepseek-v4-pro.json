@@ -45,6 +45,24 @@
   },
   "benchmarks": [
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 6.7,
+      "setting": "listed as DeepSeek V4 Pro 0813; max; +/-2.5 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 6.7,
+      "setting": "listed as DeepSeek V4 Pro 0813; max; +/-2.5 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 12.4,
       "setting": "max effort, Pass@1; column in the V4.1-Flash table",
@@ -388,6 +406,20 @@
       "read": "2026-10-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -395,7 +427,6 @@
     "SWE-Bench Pro (Scale, public V2): not listed on Scale's table (11 models, none from DeepSeek)",
     "Artificial Analysis Coding Agent Index: no DeepSeek entry readable on the page (its scores show as not publicly available)",
     "METR 50% time horizon: no DeepSeek V4 model listed; the page's update log names only DeepSeek-R1 (2025-03-06) and DeepSeek-V3 (2025-06-27) among DeepSeek models, and the graph itself did not render in the page text",
-    "Terminal-Bench 4.0 on the official tbench.ai leaderboard: the rows did not render in the text read; the independent value is Artificial Analysis's 14%, and the 12.4 is the maker's, from the V4.1-Flash table",
     "retires: no date; the 2026-09-10 news post says requests route to V4.1-Flash from 2026-09-14 and the change log of the same date says V4-Pro continues at unchanged billing; the pricing page of 2026-10-03 still lists it",
     "context_window: the maker says 1M; whether that is 1,000,000 or 1,048,576 tokens is not stated (the card uses 1,000,000, as Artificial Analysis lists it)",
     "access: no cloud-marketplace listing (Bedrock, Vertex, Azure) was confirmed on the maker's pages",

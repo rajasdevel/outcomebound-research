@@ -1,19 +1,58 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (public preview, released days before this check; prices, defaults, aliases and serving code can change without notice)
 sources:
-  - https://artificialanalysis.ai/models/mistral-5-0-flash (read 2026-12-20)
-  - https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt (read 2026-12-20)
-  - https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt (read 2026-12-20)
-  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md (read 2026-12-20)
-  - https://artificialanalysis.ai/leaderboards/models (read 2026-12-20)
+  - https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt (read 2026-12-22)
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md (read 2026-12-22)
+  - https://docs.mistral.ai/llms/models/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/prompting/llms.txt (read 2026-12-22)
+  - https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview (read 2026-12-22)
+  - https://artificialanalysis.ai/models/mistral-5-0-flash (read 2026-12-22)
+  - https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md (read 2026-12-22)
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/discussions/11 (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/reasoning/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/api/endpoint/chat/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/function-calling/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/resources/known-limitations/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/responses/llms.txt (read 2026-12-22)
+  - https://github.com/mistral/Mistral5-NemoChonk-Preview/issues/36 (read 2026-12-22)
+  - https://mistral.ai/news/mistral-5 (read 2026-12-22)
+  - https://artificialanalysis.ai/agents/coding-agents (read 2026-12-22)
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/params.json (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/advanced/prompt-caching/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/structured-output/custom/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/structured-output/json-mode/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/model-features/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/vision/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/sampling/llms.txt (read 2026-12-22)
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/LICENSE.md (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
+  - https://artificialanalysis.ai/articles/mistral-5-flash-and-nano (read 2026-12-22)
+  - https://openrouter.ai/api/v1/models (read 2026-12-22)
+  - https://artificialanalysis.ai/evaluations/terminalbench-4-1 (read 2026-12-22)
+  - https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index (read 2026-12-22)
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://artificialanalysis.ai/evaluations/terminalbench-4-0 (read 2026-12-22)
+  - https://metr.org/time-horizons/ (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/batch-processing/llms.txt (read 2026-12-22)
+  - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/resolve/main/tekken.json (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/structured-output/llms.txt (read 2026-12-22)
+  - https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/raw/main/README.md (read 2026-12-22)
+  - https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/main/README.md (read 2026-12-22)
+  - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/README.md (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Mistral 5 Flash
 
-Mistral 5 Flash is a public preview for coding and multi-step tool use. It activates 24.1B of about 422B parameters per token.
+Mistral 5 Flash (`mistral-5-flash`, also `mistral-5-0-flash`) is the larger of the two Mistral 5 models, released in public
+preview on 2026-12-17 with open weights. It is a mixture-of-experts model with 422.1B parameters in total and 24.1B active per
+token, pretrained jointly with NVIDIA and post-trained by Mistral, and aimed at agentic and coding work. It is the first
+model of its class: the class has no earlier generation here, and the docs name it as the replacement for no older model. [mf, mr, hf, mmod]
 
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+Unmarked instructions are the maker's (L). The [maker file](README.md) covers all Mistral models; parts predate Mistral 5.
 
 ## At a glance
 
@@ -28,83 +67,320 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-17 |
 | Status | preview |
 | Weights | open (Mistral 5 Ecosystem Open-Weight License) |
-| Access | Mistral API; Self-hosted preview weights |
+| Access | Mistral API; Mistral Vibe (paid plans); OpenRouter; Self-hosted preview weights |
 | Context window | 1M tokens |
-| Max output | 256k tokens |
+| Max output | unknown |
 | Modalities | input text, image; output text |
-| Reasoning control | effort: low, high, max (default high) |
-| Price | $0.21 in / $0.6 out per Mtok; cached input $0.025; Mistral hosted USD list prices. The weights have separate licence conditions. |
-| Key benchmarks | Terminal-Bench 4.1: 47 (Max effort, maker-reported result. The card does not identify the operator, Mistral Vibe, maker) [mfh](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md); Terminal-Bench 4.1: 44.4 (Percent, max effort, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [amf](https://artificialanalysis.ai/models/mistral-5-0-flash); Artificial Analysis Intelligence Index v5.1: 37 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [amf](https://artificialanalysis.ai/models/mistral-5-0-flash); Artificial Analysis Coding Agent Index v2.1: 43.1 (Max effort, maker-reported result. The card does not identify the operator, Mistral Vibe, maker) [mfh](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md) |
-| Other benchmarks | none recorded |
-| Prompting guides | [huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md) |
+| Reasoning control | effort: low, high, max |
+| Price | $0.21 in / $0.6 out per Mtok; cached input $0.025; Mistral hosted USD list prices during public preview; batch jobs are billed at a 50% discount per the batch guide. Self-hosted weights have separate licence conditions. |
+| Key benchmarks | Terminal-Bench 4.1: 44.4 (percent, max effort, pass@1 over three repeats of 66 tasks, mini-swe-agent, Artificial Analysis, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); Terminal-Bench 4.1: 47.0 (percent, max effort, coding-agent component, Mistral Vibe 2.26.0-ml5-5-0-flash-max-r13, run by Artificial Analysis, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Intelligence Index v5.1: 36.7 (max effort, Mistral first-party API, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); Artificial Analysis Coding Agent Index v2.1: 43.1 (max effort; equal mean of Terminal-Bench 4.1, SWE-Atlas-QnA and FrontierCode 2.0, Mistral Vibe 2.26.0-ml5-5-0-flash-max-r13, run by Artificial Analysis, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents) |
+| Other benchmarks | Artificial Analysis Cyber Index v1: 65.0 (max effort; defensive-security evaluations from source code, Artificial Analysis evaluation runs, independent) [aacyber](https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index); AA-Briefcase v1.1: 1674 (Elo, max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); AutomationBench-AA v1.5: 79.3 (percent (the page data calls it a partial score), max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); GDP.pdf v1.1: 47.8 (percent all-pass, max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); AA-Omniscience v1.1 Accuracy: 36.7 (percent, max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); AA-Omniscience v1.1 Non-hallucination rate: 54.9 (percent, max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); CyberSecEval 4 refusal rate: 82.3 (percent refused; effort not stated, maker evaluation, harness not stated, maker) [ann](https://mistral.ai/news/mistral-5); Surge AI blind agentic coding comparison against Claude Opus 5.5: 28 (percent of 25 final reviewer rankings that placed Flash above Claude Opus 5.5; effort not stated, Surge AI human review, reported by Mistral, third-party-vendor) [ann](https://mistral.ai/news/mistral-5) |
+| Prompting guides | [huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md); [docs.mistral.ai/llms/inference/prompting/llms.txt](https://docs.mistral.ai/llms/inference/prompting/llms.txt); [docs.mistral.ai/llms/inference/conversations/reasoning/llms.txt](https://docs.mistral.ai/llms/inference/conversations/reasoning/llms.txt); [raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md](https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md) |
 | System card | [huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md) |
 | Model page | [docs.mistral.ai/llms/models/mistral-5-flash/llms.txt](https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt) |
-| Card checked | 2026-12-20 |
-| Not found | SWE-Bench Pro: no matching result verified for this exact ID and evaluation; METR: no matching result verified for this exact ID and evaluation; Terminal-Bench 4.0: the cited 4.1 result uses another version |
+| Card checked | 2026-12-22 |
+| Not found | SWE-Bench Pro: Scale's public V2 leaderboard page showed no Mistral 5 row on 2026-12-22; Terminal-Bench 4.0: no Mistral 5 row on the tbench.ai 4.0 or 4.1 board as rendered in a browser, or on Artificial Analysis's 4.0 page; the runs found use 4.1 in other harnesses; METR: the time-horizons page named no Mistral 5 model on 2026-12-22; max_output: Mistral's model page says 256K and gives no integer; OpenRouter's 262,144 is a router route; reasoning.default: the hosted default is UNVERIFIED. Self-hosted, the weights card and tokenizer file say high and the README of Mistral's vLLM fork says low when the field is omitted |
 <!-- card:end -->
 
 ## How to instruct it
 
 ### Setting up the prompt
 
-Mistral recommends a system message with the task, constraints and result format. A few examples can show a fixed layout.
+The weights card gives four tips. None comes with a measured effect. [hf]
+
+| Behaviour wanted | What to write | Where |
+| --- | --- | --- |
+| Stays on the task | The task, the wanted format and every constraint | System message |
+| Output in a fixed shape | A few worked examples of that shape | Examples in the system prompt or as earlier turns |
+| Reliable agent or coding runs | The work split into explicit steps, with the callable tools defined | System message and `tools` |
+| Speed or depth per call | `reasoning_effort` set for that request | Request parameter, not prompt text |
+
+Mistral's general prompting page is not specific to Mistral 5; see the [maker file](README.md#prompting-guides). [mp] The card
+warns that the model can be sensitive to prompt formatting, so test a prompt change. [hf]
+
+The repository holds no `SYSTEM_PROMPT.txt`, and the sources do not say whether the hosted API adds a system prompt. For a
+self-hosted copy, state the date, tools and limits yourself (inferred). [hfapi] Nothing was found on how literally Flash
+reads instructions or where to place long documents.
 
 ### Reasoning and effort
 
-High is the default. Low favors latency. Max is for harder tasks with several steps.
+`reasoning_effort` takes `low`, `high` and `max`. The weights card and the fork list no `none` and no `medium`; whether
+the hosted API rejects them is UNVERIFIED. The weights card describes the levels: [hf]
+
+- `low`: fastest, for simple and well-defined tasks.
+- `high`: for most work; the weights card marks it as the default.
+- `max`: the most thorough, for complex multi-step tasks.
+
+The hosted default is UNVERIFIED. For a self-hosted server the maker's own sources disagree on it. The weights card and
+the tokenizer file in the weights repository say `high`, the README of Mistral's vLLM fork says `low` applies when the
+parameter is omitted, and one operator of a four-node deployment reports that `high` applied. Artificial Analysis lists
+`high` as the default effort. No hosted API page read states one for this model. Send the parameter explicitly on every
+request. [hf, tek, vllm, f11, aam]
+
+Thinking is visible. On the self-hosted fork, `--reasoning-parser mistral` puts it in `message.reasoning` (streamed as
+`delta.reasoning`); without that flag it stays inline in the content between `[THINK]` and `[/THINK]`. [hf, vllm] The hosted
+feature table lists Mistral 5 under Reasoning [mfeat, mf], but the reasoning guide does not name it. For the models it does cover, a response with reasoning on arrives as a list of thinking and
+text chunks, and the guide says to send the whole assistant message, thinking chunk included, back on the next turn because
+removing it degrades results. [mreas] Apply that to Flash and verify the response shape in your client (inferred).
+
+No thinking budget, summary or interleaved-thinking setting was found, and no advice for or against step-by-step prompting.
 
 ### Output: format, length, tone
 
-The API lists text and reasoning output with a 256K output ceiling. The card uses decimal K and M for the published shorthand.
+The model page gives a maximum of 256K output tokens on the hosted API (no exact integer), and prompt plus `max_tokens`
+must fit in the context. Text output and reasoning are the only output types. [mf, mapi] Mistral publishes no verbosity
+control and no formatting defaults for Flash. `stop` sequences are accepted, and prefix completion (starting the
+assistant turn yourself) is listed as a feature. [mapi, mf]
+
+On Artificial Analysis's personality benchmark at `max`, answers averaged about 310 words (M). [aam]
 
 ### Tools and agents
 
-Function calls, connectors and the Agents and Conversations interface are listed. Mistral recommends defining the tools the model can call.
+- **Tool definitions.** JSON-schema functions in `tools`. A request holds at most 128 tools and descriptions count as
+  input tokens. [mfc, mlim]
+- **Choice.** `tool_choice` accepts `auto` (default), `none`, `any` or `required` (both force a call) or a named function.
+  `any` does not fix which tool is picked; name the function when one is needed. [mapi, mlim]
+- **Parallel calls.** `parallel_tool_calls` defaults to true. Calls may come back in any order, so match each result to its
+  call by `tool_call_id`. [mapi, mfc, mlim] Set the parameter to false where calls depend on each other (inferred).
+- **Hosted agents.** The model page lists Agents and Conversations and built-in connector tools. [mf] The Responses API is a
+  stateless alternative in which the client keeps history and returns every output item; its guide does not list which
+  models it serves. [mresp]
+- **Self-hosting.** Pass `--tool-call-parser mistral --enable-auto-tool-choice`. [hf, vllm] An issue open on the fork (filed
+  2026-12-20) reports that its Responses API rejects message content sent as typed parts, while a plain string works (A). [i36] One operator got HTTP 400 because
+  their harness sent `chat_template_kwargs`, which the Mistral tokenizer rejects; removing it fixed the call (A). [f11]
+
+The card names multi-step and long-horizon work as strengths and asks for human review before high-impact actions. [hf]
+No advice on compaction, memory, subagents or computer use was found.
 
 ### Coding
 
-Mistral reports a Vibe run at max effort. The harness and effort matter when comparing it with a direct model call.
+Mistral positions Flash for coding copilots and agent workflows. [hf] The maker's coding harness is Vibe, and the model is
+available in it to paid users. [ann] What the maker reports about coding (L, all at the maker's choice of setup): [ann]
+
+- 77 percent of tasks solved on an internal set built from 200 merged pull requests held out from training, against 60
+  percent for Mistral Large 4.
+- 74.6 percent on an internal front-end set of 100 agent-judged tasks, against 88.7 for Claude Opus 5.5.
+- The announcement says the model can check what its own code renders and improve it over repeated passes. For visual
+  front-end work, give it a way to take and read a screenshot (inferred).
+
+Independent coding figures are in [Benchmarks](#benchmarks). The score depends on the harness: Terminal-Bench 4.1 is 44.4 in
+mini-swe-agent and 47.0 in Vibe, both run by Artificial Analysis at `max`. [aam, aacode] No coding-agent prompting guide for
+Mistral 5 was found. Vibe's instruction-file behaviour is in the [maker file](README.md#prompting-guides).
 
 ### Long context and retrieval
 
-The hosted page lists a 1M window. That limit alone does not measure retrieval accuracy.
+The hosted window is 1M tokens; the checkpoint records 1,048,576 positions. [mf, par] Attention is mostly linear (GDP) with
+a smaller number of sparse full-attention layers, which the serving README says provide recall up to 1M. [vllm, hf] That is an
+architecture claim. No independent long-context retrieval or needle test for Flash was found, so test recall on your own
+material before relying on it.
+
+Prompt caching: send the same `prompt_cache_key` on requests that share a prefix, keep the fixed material first, and read
+`usage.prompt_tokens_details.cached_tokens`. Blocks are 64 tokens and a hit is not guaranteed. [mcache] Cached input costs
+$0.025 per million against $0.21, about 12 percent of the input price. [mf]
 
 ### Structured output
 
-The API supports structured outputs and prefix completion.
+Both forms are listed. [mf]
+
+- **Schema mode.** `response_format` with a JSON schema (or a Pydantic or Zod model in the SDK). The overview guide recommends it over
+  JSON mode. [msov] The SDK path prepends a schema instruction to the system prompt, and the guide advises explaining the schema
+  there as well. `strict` is false by default. [mso, mapi]
+- **JSON mode.** `{"type": "json_object"}`. Say JSON in the system or user message and describe the shape; without the word,
+  the model can produce an endless run of whitespace. It does not enforce a schema. [mjson, mlim]
 
 ### Images, audio, other inputs
 
-The model accepts text and images. The release does not list audio input.
+Text and images go in; only text comes out. Audio and file-native PDF input are not listed for this model. [mf, mfeat] The
+API accepts PNG, JPEG, GIF and WEBP up to 20 MB each, by URL or base64, and rejects images above 10000x10000. [mlim, mvis]
+The checkpoint's vision encoder is configured for 1540 pixels with 14-pixel patches merged in pairs; our calculation is about
+3,000 tokens for a full-size square image (inferred; Mistral publishes no token figure for Mistral 5). [par, vllm] The
+weights card lists 49 language codes and says performance may be weaker outside the supported set. [hf]
 
 ### Sampling and API parameters
 
-The weights card recommends temperature 1, top_p 1 and min_p 0.005.
+| Parameter | Advice | Route |
+| --- | --- | --- |
+| `temperature`, `top_p`, `min_p` | 1.0, 1.0 and 0.005 together. `min_p` is a vLLM extension and not a server default, so send it each time. The fork README says a lower `top_p` such as 0.95 raises the chance of generation that does not end | Self-hosted recipe [hf, vllm] |
+| `temperature` | 0.0 to 0.7 | Hosted API reference, general to all models [mapi] |
+| `temperature` or `top_p` | Change one, not both | Hosted API reference [mapi] |
+
+A hosted recommendation specific to Flash is UNVERIFIED. The API reference says the default varies by model and that the
+`/models` endpoint returns it; that endpoint needs a key and was not read. Evaluate on your own task.
+`presence_penalty`, `frequency_penalty`, `random_seed`, `n` and `stop` are API parameters; the sampling guide warns that
+penalties can change long outputs strongly. [mapi, msamp] Predicted outputs are not listed for Mistral 5. [mfeat]
+
+Self-hosting uses Mistral's vLLM fork; its MXFP4 checkpoint is about 241 GiB and holds a 3-token speculative drafter.
+[vllm]
+
+| Setting | Flash [vllm] |
+| --- | --- |
+| Blackwell GPUs | 2 minimum (`--tensor-parallel-size 2`), 4 recommended (`4`) |
+| Hopper GPUs | 4x H200 (`4`) or 8x H100 (`8`) |
+| Tokenizer and config | `--tokenizer-mode mistral --config-format mistral` |
+| Loader | `--load-format runai_streamer --model-loader-extra-config '{"distributed": true}'`, which needs the optional `[runai]` install extra. Without it, replace both flags with `--load-format mistral` |
+| Drafter | `--speculative-config '{"method": "mtp", "num_speculative_tokens": 3}'` |
+| Parsers | `--reasoning-parser mistral --tool-call-parser mistral --enable-auto-tool-choice` |
+| Context | `--max-model-len 1048576` |
+
+At 1,048,576 tokens, the fork README says that 4x GB300 hold the KV cache for about 19 concurrent full-length requests; a
+lower `--max-model-len` frees memory. Capacity on other setups is UNVERIFIED. Only tensor parallelism is validated. [vllm]
+
+The licence is a modified MIT licence [lic]:
+
+- Copies and substantial portions of the model must carry the copyright and permission notice.
+- A separate commercial licence is needed before any use of the model or derivative works if the licensee or an affiliate
+  runs a Model as a Service business, or if their combined revenue exceeds $1 billion over any 12 consecutive months.
+- Model as a Service means giving a third party access to the model or a derivative, for inference or post-training, with
+  meaningful control over inputs, parameters or training data. It does not cover end-user products where the model is
+  only embedded in specific features or harnesses, or mere relaying to models that others host.
+- Excepted: temporary internal use by the licensee and affiliates solely to test, evaluate or benchmark, which makes
+  neither the model nor a derivative available to third parties; and any use through Mistral's official products.
 
 ### Migrating from the previous generation
 
-The preview also accepts the alias mistral-5-0-flash. A production version with the same behavior has not been verified.
+There is no earlier Flash generation. Coming from another Mistral model, check these differences: [hf, mf, mreas, mfeat]
+
+- **Effort values.** Small 4 and Medium 3.5 take `none` or `high`; Large 4 takes `low`, `medium` or `high`; Flash takes
+  `low`, `high` or `max`. The weights card and the fork document only these three, so use them on a self-hosted copy. How
+  the hosted API handles `none` or `medium`, and what it bills then, is UNVERIFIED.
+- **Token budget.** Thinking counts toward output. Raise `max_tokens` on short-answer calls (inferred).
+- **Sampling.** The Large 3 card advises a temperature below 0.1 in production and the Small 4 card values up to 0.7, while
+  the Large 4 card already gives 1.0. [ml3, ms4, ml4]
+- **Features.** No predicted outputs.
+- **Ids.** Public preview models can be updated without notice, can be retired before general availability and get one month
+  of deprecation notice. A retired id is rejected with HTTP 400 or answered and billed by a replacement. [mlife]
+- **Data handling.** Preview models support neither Zero Data Retention nor opting out of data collection, according to the
+  lifecycle page. [mlife]
 
 ## What the system card reports
 
-The weights card reports preliminary refusal rates of 97.7% to 100% on selected malicious requests. External testing was still in progress. The licence requires a separate agreement for model-as-a-service businesses or organizations above $1 billion annual revenue.
+Mistral publishes no system card or technical report for this preview. The safety material is a short section of the weights
+card and charts in the announcement. Neither has page numbers, thresholds, a capability risk level, or results for reward
+hacking, sycophancy, deception, sandbagging, prompt injection or biological and chemical risk. [hf, ann]
+
+- **Safeguards named.** The same safety post-training as earlier releases; no classifier layer is described. [hf] The API
+  has separate guardrail settings. [mapi]
+- **Cyber refusals (maker, preliminary).** The card gives 97.7 to 100 percent refusal on the cyber subsets of StrongREJECT,
+  JailbreakBench and AgentHarm. [hf] The announcement's charts give Flash 98.4 on StrongREJECT, 100 on JailbreakBench and
+  82.3 on CyberSecEval 4. [ann] So about 18 percent of requests on the last test were not refused, which the card's range
+  does not show. Effort, sample sizes and grader are not stated.
+- **Testing not finished.** External red teaming was still running, with results promised later. [hf]
+- **Unfavourable statements.** The card says the model is not the best in class on offensive cyber capability, can invent
+  facts and misclassify edge cases, and may do worse outside its listed languages. It rules out unreviewed use for high-stakes calls, medical
+  and legal ones included. [hf]
+- **Gated offensive work.** Vetted partners can apply to a Cyber Program with identity checks. [ann]
+
+Independent safety-relevant measurements (M, Artificial Analysis):
+
+- On AA-Omniscience the non-hallucination rate was 54.9 percent at `max`, so when the model did not know an answer it often
+  still gave one. [aam]
+- In the coding-agent runs in Vibe, it refused none of 966 attempts, and an audit for reward hacking flagged none of 93
+  passing Terminal-Bench attempts or 109 passing FrontierCode attempts. [aacode] These are benign coding tasks in one harness
+  and do not show behaviour under attack or under pressure to cheat in other settings.
 
 ## Behaviour observed in practice
 
-The public Artificial Analysis table shows 37 at max (M, [aa]). The weights card gives 40.4 for v5.0.2 (L). The index versions differ. The card uses the independent table for the headline value.
+Five days of public use is little evidence.
+
+- **M.** Artificial Analysis, Mistral's API, `max` effort, Index v5.1: about 135k output tokens and 28.5M input tokens per index
+  task, $0.99 and 14.4 minutes per task. Speed was 156 tokens per second with 46.9 seconds to the first answer token in the
+  five days before reading. The page calls it fairly concise and quicker than average for its size class. [aam] The measurer's
+  launch article gave $0.83 per task beside a score of 40 and named no index version; the maker labels its copy of that score
+  v5.0.2. Figures from different index versions are not comparable. [aaart, hf]
+- **M.** In Vibe the coding-agent index took about 111 steps, 17.4M total tokens and $0.67 per task, with 97.5 percent of input
+  served from cache. [aacode] Its cost there was about half that of Mistral Large 4 while using about 1.8 times the tokens.
+  [aaart]
+- **A.** On four DGX Spark machines, one user measured about 25 tokens per second for one stream and 62 to 67 across four, and
+  11 of 12 small coding tasks passed; the failed one spent its whole 2,048-token limit thinking. [f11]
+- **A.** OpenRouter listed lower prices than Mistral ($0.084 input and $0.24 output per million) on 2026-12-22, with a
+  262,144-token output maximum. These are a router's figures, not Mistral's list price. [or]
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [amf]). Artificial Analysis reports the model result at max effort. The separate Mistral Vibe results come from the weights card (L). The table labels them as maker reports because the operator is unverified. Both Terminal-Bench results use 4.1, not 4.0.
+Independent results come first. Every independent score in this table is at `max`; none at `low` or `high` was found.
+
+| Benchmark | Score | Harness and setting | Class and source |
+| --- | --- | --- | --- |
+| Artificial Analysis Intelligence Index v5.1 | 36.7 | Mistral API | M [aam] |
+| Artificial Analysis Intelligence Index v5.0.2 (at launch) | 40.4 | maker's copy of the measurement; the measurer's article gives 40 with no version [aaart] | L [hf, ann] |
+| Artificial Analysis Coding Agent Index v2.1 | 43.1 | Mistral Vibe `2.26.0-ml5-5-0-flash-max-r13` | M [aacode] |
+| Terminal-Bench 4.1 | 44.4 | mini-swe-agent, three repeats of 66 tasks | M [aam, aatb] |
+| Terminal-Bench 4.1 / SWE-Atlas-QnA / FrontierCode 2.0 | 47.0 / 57.5 / 24.7 | Mistral Vibe | M [aacode] |
+| Artificial Analysis Cyber Index v1 (preliminary per the weights card) | 65.0 | defensive security from source code | M [aacyber]; [hf] |
+| AA-Briefcase v1.1 | 1674 Elo | agentic knowledge work | M [aam] |
+| AutomationBench-AA v1.5 | 79.3 | software-as-a-service workflows | M [aam] |
+| GDP.pdf v1.1 | 47.8 all-pass | document reasoning | M [aam] |
+| FrontierCode-AA 2.0 / HLE-Diamond / CritPt v2 Hard | 24.9 / 32.7 / 53.5 | percent | M [aam] |
+| AA-Omniscience v1.1 accuracy / non-hallucination | 36.7 / 54.9 | percent | M [aam] |
+
+The weights card uses older editions of some sub-tests (AutomationBench 71.4, GDP.pdf 27), so match versions. [hf] The announcement's FrontierCode chart shows 26.7 for Flash where the card and the
+measurer show 24.9; no source explains the difference. [ann, hf, aam]
+
+Maker and vendor results (L):
+
+- Surge AI's blind comparison of coding results, as reported by Mistral: final reviewer rankings placed Flash above Kimi K3.1 Pro in 17 of
+  25, above DeepSeek V4.1 Flash in 16 of 25 and above Claude Opus 5.5 in only 7 of 25. [ann]
+- Mistral's internal 301-task test of multi-turn agent failures: Flash 72.1 percent, Claude Opus 5.5 75.5, GPT-6.1 Sol 82.9,
+  on a maker-written rubric. [ann]
+- The serving fork's own reference run: GSM8K 97.6 (avg@4), AIME25 93.8 and AIME24 99.2 (both avg@8), on GB300 with tensor
+  parallelism, `temperature` 1.0, `top_p` 0.95, effort `high` and 3 draft tokens per step. Its harness differs from
+  Mistral's official one. [vllm]
+
+No Mistral 5 row was found on Scale's SWE-Bench Pro, the tbench.ai 4.0 board, the tbench.ai 4.1 board, Artificial
+Analysis's Terminal-Bench 4.0 page or METR's time-horizon page. [scale, tb, tb41, aatb40, metr]
 
 ## Open questions
 
-How stable are tool calls and image handling between the preview checkpoint and the hosted aliases?
+- Which `reasoning_effort` the hosted API applies when it is omitted (self-hosted, the weights files say `high` and the
+  fork README `low`), whether it returns the chunk format described for other
+  models, and whether it accepts `none`.
+- Which temperature suits hosted calls. The 1.0 recipe is for self-hosting; the 0.0 to 0.7 range is general to all models.
+- How quality and cost differ between `low`, `high` and `max`; no published measurement covers the lower two.
+- Recall across a full 1M-token window.
+- The results of the unfinished red teaming, and any evidence on prompt injection, sycophancy or deception.
+- When general availability comes, and whether the alias keeps today's checkpoint. The weights repository was still being
+  modified after release (last change 2026-12-18 on the date read). [hfapi]
 
 ## Sources
 
-- [mf] L · <https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt> (read 2026-12-20)
-- [mr] L · <https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt> (read 2026-12-20)
-- [mfh] L · <https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md> (read 2026-12-20)
-- [aa] M · <https://artificialanalysis.ai/leaderboards/models> (read 2026-12-20)
-- [amf] M · <https://artificialanalysis.ai/models/mistral-5-0-flash> (read 2026-12-20)
+- [mf] L · <https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt> (read 2026-12-22)
+- [mr] L · <https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt> (read 2026-12-22)
+- [hf] L · <https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md> (read 2026-12-22)
+- [mmod] L · <https://docs.mistral.ai/llms/models/llms.txt> (read 2026-12-22)
+- [mp] L · <https://docs.mistral.ai/llms/inference/prompting/llms.txt> (read 2026-12-22)
+- [hfapi] L · <https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview> (read 2026-12-22)
+- [aam] M · <https://artificialanalysis.ai/models/mistral-5-0-flash> (read 2026-12-22)
+- [vllm] L · <https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md> (read 2026-12-22)
+- [f11] A · <https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/discussions/11> (read 2026-12-22)
+- [mreas] L · <https://docs.mistral.ai/llms/inference/conversations/reasoning/llms.txt> (read 2026-12-22)
+- [mapi] L · <https://docs.mistral.ai/llms/api/endpoint/chat/llms.txt> (read 2026-12-22)
+- [mfc] L · <https://docs.mistral.ai/llms/inference/conversations/function-calling/llms.txt> (read 2026-12-22)
+- [mlim] L · <https://docs.mistral.ai/llms/resources/known-limitations/llms.txt> (read 2026-12-22)
+- [mresp] L · <https://docs.mistral.ai/llms/inference/conversations/responses/llms.txt> (read 2026-12-22)
+- [i36] A · <https://github.com/mistral/Mistral5-NemoChonk-Preview/issues/36> (read 2026-12-22)
+- [ann] L · <https://mistral.ai/news/mistral-5> (read 2026-12-22)
+- [aacode] M · <https://artificialanalysis.ai/agents/coding-agents> (read 2026-12-22)
+- [par] L · <https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/params.json> (read 2026-12-22)
+- [mcache] L · <https://docs.mistral.ai/llms/inference/conversations/advanced/prompt-caching/llms.txt> (read 2026-12-22)
+- [mso] L · <https://docs.mistral.ai/llms/inference/conversations/structured-output/custom/llms.txt> (read 2026-12-22)
+- [mjson] L · <https://docs.mistral.ai/llms/inference/conversations/structured-output/json-mode/llms.txt> (read 2026-12-22)
+- [mfeat] L · <https://docs.mistral.ai/llms/inference/model-features/llms.txt> (read 2026-12-22)
+- [mvis] L · <https://docs.mistral.ai/llms/inference/conversations/vision/llms.txt> (read 2026-12-22)
+- [msamp] L · <https://docs.mistral.ai/llms/inference/sampling/llms.txt> (read 2026-12-22)
+- [lic] L · <https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/LICENSE.md> (read 2026-12-22)
+- [mlife] L · <https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt> (read 2026-12-22)
+- [aaart] M · <https://artificialanalysis.ai/articles/mistral-5-flash-and-nano> (read 2026-12-22)
+- [or] A · <https://openrouter.ai/api/v1/models> (read 2026-12-22)
+- [aatb] M · <https://artificialanalysis.ai/evaluations/terminalbench-4-1> (read 2026-12-22)
+- [aacyber] M · <https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index> (read 2026-12-22)
+- [scale] M · <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (read 2026-12-22)
+- [tb] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tb41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)
+- [aatb40] M · <https://artificialanalysis.ai/evaluations/terminalbench-4-0> (read 2026-12-22)
+- [metr] M · <https://metr.org/time-horizons/> (read 2026-12-22)
+- [mbatch] L · <https://docs.mistral.ai/llms/inference/batch-processing/llms.txt> (read 2026-12-22)
+- [tek] L · <https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/resolve/main/tekken.json> (read 2026-12-22)
+- [msov] L · <https://docs.mistral.ai/llms/inference/conversations/structured-output/llms.txt> (read 2026-12-22)
+- [ml3] L · <https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/raw/main/README.md> (read 2026-12-22)
+- [ms4] L · <https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/main/README.md> (read 2026-12-22)
+- [ml4] L · <https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/README.md> (read 2026-12-22)

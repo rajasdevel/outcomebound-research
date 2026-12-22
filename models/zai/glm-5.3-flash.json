@@ -50,6 +50,24 @@
   },
   "benchmarks": [
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 36.7,
+      "setting": "max; +/-3.7 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 37.0,
+      "setting": "max; +/-3.6 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 32.8,
       "setting": "max; Artificial Analysis run inside its Intelligence Index",
@@ -291,6 +309,42 @@
       "measured_by": "maker",
       "source": "zai-flash-blog",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index",
+      "score": 39,
+      "setting": "max; index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); whole number as the rendered page shows it",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "aa-coding-agents-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index",
+      "score": 39,
+      "setting": "max; index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); whole number as the rendered page shows it",
+      "harness": "OpenCode",
+      "measured_by": "independent",
+      "source": "aa-coding-agents-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index",
+      "score": 37,
+      "setting": "max; index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); whole number as the rendered page shows it",
+      "harness": "ZCode",
+      "measured_by": "independent",
+      "source": "aa-coding-agents-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index",
+      "score": 28,
+      "setting": "max; index v2.1 (FrontierCode-AA 2.0, Terminal-Bench 4.1, SWE-Atlas-QnA-AA); whole number as the rendered page shows it; the page marks it with a note on telegraphic reasoning in Codex",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "aa-coding-agents-dec22",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -519,13 +573,32 @@
       "read": "2026-10-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding-agents-dec22",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "SWE-Bench Pro (Scale, public V2): no Flash row on the leaderboard",
-    "Artificial Analysis Coding Agent Index: no Flash entry (only GLM-5.3 under OpenCode is listed)",
-    "Terminal-Bench 4.0 on the tbench.ai board: no Flash row; only the Artificial Analysis run exists",
     "METR 50% time horizon: METR's time-horizons page lists no GLM model",
     "Aider polyglot, LiveCodeBench: no run found",
     "retires: no retirement date published",

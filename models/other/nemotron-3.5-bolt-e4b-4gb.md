@@ -1,13 +1,37 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (new checkpoint and local runtime support can change)
+last_checked: 2026-12-22
+volatility: VOLATILE (a two-month-old checkpoint whose runtime support, template defaults and packagings differ and can change)
 sources:
   - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB
+  - https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-Technical-Report.pdf
+  - https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/raw/main/chat_template.jinja
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/raw/main/generation_config.json
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/tree/main
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/safety.md
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/bias.md
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/privacy.md
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/explainability.md
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash
+  - https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b
+  - https://ollama.com/library/nemotron-3.5-bolt
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/discussions/1
+  - https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/discussions/4
+  - https://bric.pe.kr/blog/nvidia-nemotron-3-5-bolt-e4b-korean-document-rag-eval
+  - https://wumbolabs.dev/evaluations/nemotron-3-5-bolt-e4b/
+  - https://artificialanalysis.ai/models/nemotron-3-5-bolt-e4b-4gb
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://artificialanalysis.ai/agents/coding-agents
+  - https://metr.org/time-horizons/
 ---
 
 # NVIDIA Nemotron 3.5 Bolt E4B 4GB
 
-NVIDIA released this text model on 2026-10-23. It post-trains Gemma 4 E4B for local assistants and tool use. L [model-card].
+Nemotron 3.5 Bolt E4B 4GB is NVIDIA's 4-bit (Q4_K_M) small language model, released on October 23, 2026. NVIDIA post-trained it from Google's Gemma-4-E4B-it with reinforcement learning only, for fast local voice and device assistants, personas and embedded interfaces that call tools. NVIDIA's target uses do not include agentic coding, and its launch post says a model that is good at that is often not the best fit for these uses. [model-card, blog] See the [family overview](README.md).
 
 ## At a glance
 
@@ -22,79 +46,182 @@ NVIDIA released this text model on 2026-10-23. It post-trains Gemma 4 E4B for lo
 | Released | 2026-10-23 |
 | Status | ga |
 | Weights | open (OpenMDW-1.1) |
-| Access | Hugging Face weights. NVIDIA shows llama.cpp commands, although the summary labels its recipe pending.; NVIDIA hosted catalog (availability and account access not tested) |
+| Access | Hugging Face weights (Q4_K_M GGUF, with DFlash drafter); llama.cpp; NVIDIA NIM (packages the BF16 checkpoint); Ollama library tag nemotron-3.5-bolt:e4b (its own packaging) |
 | Context window | 65,536 tokens |
 | Max output | 65,536 tokens |
 | Modalities | input text; output text |
-| Reasoning control | toggle: off, on (default on) |
+| Reasoning control | toggle: off, on |
 | Price | unknown |
 | Key benchmarks | none recorded |
-| Other benchmarks | none recorded |
+| Other benchmarks | Tau2-Bench: 52.32 (Q4_K_M (imatrix); reasoning on; user simulator GPT-5.2, NeMo Gym, maker) [model-card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB); BFCL-v3: 67.31 (Q4_K_M (imatrix); reasoning on, NeMo Gym, maker) [model-card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB); ToolSandbox: 74.13 (Q4_K_M (imatrix); reasoning on; user simulator GPT-4o, NeMo Gym, maker) [model-card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB); IHEval (conflict accuracy): 82.4 (Q4_K_M (imatrix); reasoning on, NeMo Gym, maker) [model-card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB); IFBench (prompt loose accuracy): 64.0 (Q4_K_M (imatrix); reasoning on, NeMo Gym, maker) [model-card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB); RelyToolBench (native function calling): 69.29 (Q4_K_M (imatrix); reasoning on; judge GPT-5.1, NeMo Gym, maker) [model-card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB); MultiChallenge: 55.6 (Q4_K_M (imatrix); reasoning on; judge GPT-4o, NeMo Gym, maker) [model-card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB); RULER (64K): 85.76 (Q4_K_M (imatrix); reasoning off, NeMo Gym, maker) [model-card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB); Korean document QA (299 questions): 67.2 (Q4_K_M, thinking on, temperature 0, 16K context, single model judge; 63.2 with thinking off, Ollama 0.40.5 retrieval test by one practitioner, independent) [bric](https://bric.pe.kr/blog/nvidia-nemotron-3-5-bolt-e4b-korean-document-rag-eval) |
 | Prompting guides | [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) |
 | System card | [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) |
 | Model page | [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) |
-| Card checked | 2026-12-20 |
-| Not found | pricing_usd_per_mtok: no first-party token rate verified.; SWE-Bench Pro (Scale, public V2): no result verified for this checkpoint.; Terminal-Bench 4.0: no result verified for this checkpoint.; Artificial Analysis Intelligence Index: no result verified for this checkpoint.; Artificial Analysis Coding Agent Index: no result verified for this checkpoint.; METR 50% time horizon: no result verified for this checkpoint.; system_card: the linked maker card includes ethical considerations and links to safety, privacy, bias and explainability subcards; those linked subcards were not independently verified in this update.; access: local inference and hardware memory requirements were not tested; 4GB is the product name, not a verified total RAM requirement.; benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update. |
+| Card checked | 2026-12-22 |
+| Not found | pricing_usd_per_mtok: no first-party per-token price found.; reasoning: the default conflicts by route; the model card and the NIM section of the report say on, the published chat template defaults enable_thinking to false.; modalities: the model card lists text input only; the report says the BF16 NIM accepts image and audio, and the repository ships an image projector file.; SWE-Bench Pro (Scale, public V2): no result found for this checkpoint on the pages read today.; Terminal-Bench 4.0: neither the tbench.ai 4.0 nor the 4.1 board has a row, and no other result was found.; Artificial Analysis Intelligence Index: no result found for this checkpoint on the pages read today.; Artificial Analysis Coding Agent Index: no result found for this checkpoint on the pages read today.; METR 50% time horizon: no result found for this checkpoint on the pages read today; the page says it is no longer actively updated.; max_output: the model card gives up to 64K input and 64K output; the two limits do not establish that a caller can use both at once. |
 <!-- card:end -->
+
+`4GB` is a target footprint, not a file or memory guarantee. The GGUF file is 6.18 GB, and NVIDIA measured 3.1 to 4.3 GB of VRAM on an RTX 5070 and RTX Spark. [files, blog] It has 8 billion parameters, 4 billion effective. NVIDIA also hosts a catalog page. [model-card, nim]
+
+The model card's Governing Terms put this model under OpenMDW 1.1 and, as it is post-trained on Google's Gemma 4, put
+use of that Gemma 4 base under Apache 2.0. [model-card]
 
 ## How to instruct it
 
+NVIDIA publishes prompting guidelines in the model card. They are the source of most advice here; no measured effect is given for any single guideline. [model-card]
+
 ### Setting up the prompt
 
-NVIDIA's guide puts role, rules and formatting constraints in the system message, and states an explicit objective and completion condition. Context uses genuine system, user, assistant and tool turns in the supported chat template. Environment observations are supplied explicitly. L [model-card].
+- Put the role, behaviour limits and operating rules in the system message. Use clear headings such as role, input format, task rules and personality. [model-card]
+- State the main goal and, for multi-step work, what counts as complete. Write rules as condition then action. [model-card]
+- Delete repeated rules instead of restating them more strongly. [model-card]
+- Give numbers for length, such as a limit in sentences, rather than a request to be brief. The limit does not restrict reasoning or tool arguments. [model-card]
+- Label examples as examples and check that the model does not copy their words or themes. [model-card]
+- Leave the conversation record as it happened: add no made-up calls, commitments or actions on the assistant's side. [model-card]
+
+For agents that share a world with a user, define the two as separate entities with separate places, possessions and knowledge, and say who a pronoun refers to. Label state blocks (for example `# CURRENT STATE`), and say that state is context, not a request and not text to read aloud. Distinguish unknown from empty, and visible from owned. [model-card]
+
+Send state updates as new `user` or `system` messages. Consecutive ones are supported. Put a state update before the user request that depends on it; if a tool changed the state, put the update after the tool result and before the next user message. [model-card]
+
+The maker reports 82.4 on IHEval (conflicting instructions across the hierarchy) for the Q4 checkpoint against 66.6 for Gemma 4 E4B-it. That supports keeping rules in the system message; it does not make them a security boundary. [model-card, explainability]
 
 ### Reasoning and effort
 
-`enable_thinking=True/False` controls thinking in the chat template. Thinking is on by default in that template. The runtime can set a thinking budget. Hosted defaults are UNVERIFIED. L [model-card].
+Thinking is a toggle, not a level. Set it with `enable_thinking` in `chat_template_kwargs`. Passing it on each request avoids relying on a default, which differs by source:
+
+- The card calls thinking enabled the default, and the technical report says the NIM has it on. [model-card, report]
+- The published template, in the BF16 repository and embedded in the GGUF, sets `enable_thinking` to false when the caller passes nothing. [template, gguf]
+- A runtime may supply its own value. In Ollama 0.40.5, a user found that pulling the NVIDIA GGUF directly reported no thinking support until it was re-registered with the Gemma 4 renderer and parser. [hf-korean]
+
+Cap thinking with llama-server `--reasoning-budget` or, on the NIM, `thinking_token_budget`. NVIDIA warns that a tight cap can cut a thought mid-sentence and advises sweeping budgets on standard evaluation prompts before deployment. A cap is not a length limit for the answer; ask for short answers in the system prompt. [model-card, report]
+
+Measured effect (maker, BF16): reasoning on beats off on most benchmarks, sharply for Tau2-Bench (55.1 against 34.3) and IHEval (84.8 against 66.9). GaRAGe is an exception (42.6 on, 46.0 off). Training used twice as many non-reasoning samples as reasoning ones. [report] An independent Korean document test found about 4 points gain for 3 to 4 times the time per question. [bric]
+
+The template keeps reasoning for assistant turns after the last user message and drops older reasoning; `preserve_thinking` also keeps it on older turns that called tools. [template] Reasoning comes back separately through the `gemma4` reasoning parser. [model-card]
 
 ### Output: format, length, tone
 
-`conversational_mode` is a separate template control. NVIDIA says it shortens replies and reduces formatting. L [model-card].
+`conversational_mode: true` in `chat_template_kwargs` appends a spoken-conversation brevity instruction after your system prompt, or becomes the system prompt. It works with thinking on or off and with tools. [template, report] NVIDIA says it reduces length and formatting and publishes no score for the flag itself. [model-card] NVIDIA describes it as suited to spoken interaction.
+
+The model tends to be short: the technical report gives the fewest mean output tokens against Gemma-4-E4B-it and Qwen3.5-4B in both modes, and an independent test also saw shorter answers. [report, hf-korean] Prefill is not described for normal use; the budget-control recipe continues a partial assistant message with `continue_final_message`. [bf16-card]
 
 ### Tools and agents
 
-The guide declares tools through the native `tools` interface with names, descriptions and argument schemas. Assistant calls use `message.tool_calls`; tool results keep the matching call ids and immediately follow the assistant message that called them. For asynchronous work, NVIDIA describes an immediate pending acknowledgement in the tool response, followed later by the completed result in a user message. The training claim does not establish independent tool reliability. L [model-card].
+Declare tools in the API's own `tools` field and take calls from `message.tool_calls`, not from the text. Do not change names or schemas between turns. For each tool, say what it needs first, what each argument means and in which unit, what happens when an argument is left out, what the call changes and how it can fail. Promise nothing the tool does not do. [model-card]
+
+- Arguments in history must be a JSON object for the template; it raises an error on a string. [template]
+- The template does not accept a stray `tool` message. It must follow an assistant message with `tool_calls`. [model-card]
+- For slow tools, answer at once with a tool message that reports the task as pending, continue the conversation, and later send the result in a `user` message marked as a tool update. [model-card]
+- For vLLM, add `--enable-auto-tool-choice`, `--tool-call-parser gemma4` and `--reasoning-parser gemma4`. llama.cpp needs `--jinja`. [model-card]
+
+Text in an assistant message is placed before its tool calls, so the model can acknowledge a request and then act. [report] No tool-choice or parallel-call guarantee is documented. Maker scores for Q4 (BFCL-v3 67.3, Tau2-Bench 52.3, When2Call multi-turn 60.5) show that errors remain frequent, and Qwen3.5-4B is higher on the first two. [model-card]
 
 ### Coding
 
-No independent coding-agent result was verified.
+NVIDIA lists code generation among application fields in a safety subcard but reports no coding benchmark. [safety, model-card] No independent result on a standard coding benchmark was found; one small third-party suite passed 4 of 5 coding checks with reasoning off. [welp]
 
 ### Long context and retrieval
 
-The card lists 64K input and output limits. L [model-card].
+The card gives up to 64K input and 64K output, and the GGUF metadata declares a context of 65,536. [model-card, gguf] The card does not say whether the two add up. The DFlash card gives 131,072 tokens as an input property of the drafter, set in llama.cpp with `-c`. That does not validate a window above 64K for the Q4 target or for the Ollama package: the model card's llama.cpp examples use `-c 65536`, and NVIDIA publishes no quality evidence past 64K. [dflash, model-card] The Ollama library lists 128K for its own E4B tag; that is another packaging. [ollama]
+
+Maker results for Q4 at long context: RULER 64K 85.8, LongMemEval 69.9, LongBench v2 (48K subset) 48.7; Qwen3.5-4B is higher on all three. [model-card] One third-party run passed its context checks at 16,384 configured tokens only. [welp]
+
+One independent retrieval test told the model to answer only from the supplied text and to say when the answer was absent. It did not measure the effect of that instruction. [bric]
 
 ### Structured output
 
-NVIDIA reports reinforcement learning in structured-output environments. Endpoint schema guarantees are UNVERIFIED. L [model-card].
+Training included structured-output environments, and the maker reports 80.0 on StructEval-T for Q4. [model-card] That is not schema enforcement. One user reported consistently valid JSON in extraction tests, and a third-party check passed 2 of 2 structured-output tasks. Both are small. [hf-korean, welp]
 
 ### Images, audio, other inputs
 
-Text only. Its local voice-assistant use case does not establish audio input or output. L [model-card].
+The model card lists text input only. [model-card] Other statements differ by packaging:
+
+- The technical report says the model was trained on text only yet keeps Gemma's multimodal ability, and that the BF16 NIM accepts text, image and audio. [report]
+- Benchmarks in the technical report (Table 8), Bolt E4B 4GB against Gemma-4-E4B-it. These measure quality in NVIDIA's
+  setup; they do not show that a given runtime or package accepts images or audio. Both models take at most 30 seconds
+  of speech per input. [report]
+
+| Benchmark | Reasoning on: Bolt / Gemma | Reasoning off: Bolt / Gemma |
+| --- | --- | --- |
+| OmniDocBench 1.5, error (lower is better) | 0.42 / 0.21 | 0.47 / 0.24 |
+| MMMU-Pro Vision (higher is better) | 42.02 / 47.63 | 39.08 / 46.18 |
+| VoiceBench (higher is better) | 80.30 / 78.20 | 72.60 / 71.70 |
+
+- The 4 GB repository also ships an image projector file (`mmproj`), and the Ollama tag lists text and image. [files, ollama]
+
+Output is text only.
 
 ### Sampling and API parameters
 
-The summary recommends temperature 1.0 and top-p 0.95; these are recommendations, not fixed API constraints. L [model-card].
+NVIDIA recommends temperature 1.0 and top-p 0.95 with thinking on or off. [model-card] The BF16 generation config also sets top-k 64, and the GGUF carries the same values. [gen-config, gguf] The bias subcard says variation across demographic characteristics rises at high temperature. [bias] The card's own quick start calls with temperature 0.0, which is an example, not the recommendation. [model-card] A DFlash draft model speeds decoding; NVIDIA measured 2.3 to 3.6 times faster per-user decoding in the BF16 NIM, with no large change in time to first token. It changes speed, not the output distribution. [report]
 
 ### Migrating from the previous generation
 
-No migration comparison was verified.
+NVIDIA's launch blog reports roughly 40% higher average scores than Nemotron 3 Nano 4B on its chosen benchmarks. This is a BF16 aggregate, not a Q4 result; each benchmark uses one reasoning mode across models, and the mode varies by benchmark. [blog] It publishes no migration guide. The base changes to Gemma 4: the checkpoint ships a modified Gemma 4 template, takes the `gemma4` parsers and needs object-valued tool arguments. [report, template, model-card] Gemma-4-E4B-it remains ahead on EQ-Bench v3 and on the vision scores above. [report] The sources disagree on training languages: the report says post-training was English only, and the model card names English, French, German, Italian, Japanese, Spanish and Chinese as primary post-training languages. [report, model-card] MMLU-ProX scores fall by about 1.5 points with reasoning on against Gemma across 12 languages, while WMT24++ translation is essentially unchanged. [report]
 
 ## What the system card reports
 
-The maker links safety, privacy, bias and explainability subcards. Their contents were not re-verified here. L [model-card].
+NVIDIA publishes no system card. It publishes a model card, four short subcards (safety, bias, privacy, explainability) and a technical report. None gives a refusal rate, a jailbreak or prompt-injection score, a sycophancy or deception test, or a release threshold. [model-card, safety, bias, privacy, explainability, report]
+
+- **Injection.** The explainability subcard says that training for instruction following may make the model strongly influenced by untrusted input, including indirect injection, and that safety alignment may degrade. It says a bypass in an agentic system without security controls may lead as far as remote code execution. The remedy it names is extra safeguards and input filtering, so that hostile instructions reach the model less often. [explainability]
+- **Other stated risks.** Toxic or biased output, inaccurate or incomplete answers, human-like claims of preference or emotion, and possible access to information beyond intended scope in integrated systems. [explainability]
+- **Data safeguards.** A guard model filtered harmful content from training data, and synthetic reasoning traces with political slant were filtered by pattern. [safety, model-card]
+- **Safety evaluation.** The safety subcard names a content-safety dataset and an internal set, without results. [safety]
+- **Bias.** Testing covers English only. [bias]
+- **Training method: the sources disagree.** The bias subcard lists supervised fine-tuning and RLHF as bias
+  mitigations. The technical report, section 3.3, says the released model had no supervised fine-tuning stage and was
+  post-trained with reinforcement learning only. This file follows the report, which describes this checkpoint. [bias,
+  report]
+
+The AdvBench safety subset is inside the VoiceBench aggregate, but no separate safety number is printed. [report]
 
 ## Behaviour observed in practice
 
-No local inference was run. The product name does not establish total serving memory.
+- Korean document QA, 299 questions, Ollama 0.40.5, temperature 0, 16K context, a single model judge: Bolt 67.2% with thinking and 63.2% without, against 69.6% and 65.2% for Gemma 4 E4B. The differences were not significant. NVIDIA's large GaRAGe gain did not appear in this setting. (M, one practitioner) [bric]
+- A third-party suite on an RTX 5070, llama.cpp b12556, reasoning off: 46 of 59 scored checks passed; instruction following 15 of 15, tool use 3 of 3, reliability 12 of 20. (M, small suite) [welp]
+- One user's base64 test decoded 31 of 150 short chunks (Q4, temperature 1), below most models in that user's list, many of them larger. (A) [hf-base64]
 
 ## Benchmarks
 
-The card's NeMo Gym results are maker measurements. The required independent benchmark gaps remain explicit in the card. L [model-card].
+No independent result for any of the five standard benchmarks in this library was found on the pages read. Artificial Analysis has a model page with no Intelligence Index value; it lists 131K context and image input, which disagree with the card. [aa-model] No Scale, Coding Agent Index or METR row was found, neither the tbench.ai 4.0 nor the 4.1 board has a row for this model, and the METR page, last updated September 8, 2026 (before this release), says it is no longer actively updated. [scale, tbench, tbench40, aa-coding, metr]
+
+Maker results, Q4_K_M with importance-matrix calibration, NeMo Gym, reasoning on unless noted (M): MultiChallenge 55.6, ToolSandbox 74.1, Tau2-Bench 52.3, BFCL-v3 67.3, IHEval 82.4, IFBench 64.0, RelyToolBench 69.3, RULER 64K 85.8 (reasoning off). Judges and simulated users are other models, so do not compare these with other harnesses. Repeats were chosen to limit variation to 1 to 2 points. [model-card, report] NVIDIA picked the benchmarks and comparison models. It says it wins 15 of 21 with reasoning on in BF16. [report]
+
+Speed (maker, llama.cpp, Q4_K_M, batch 1, 3K input and 50 output tokens): RTX 5070 548 ms to first token and 133 tokens per second; Jetson Orin Nano 8GB 5.8 seconds and 15.5 tokens per second. [blog]
 
 ## Open questions
 
-Local tool reliability, latency, memory needs and independent task outcomes remain unverified.
+- The real default for thinking on each runtime.
+- Tool reliability and injection resistance under attack.
+- Quality past 64K tokens, and local audio support in GGUF runtimes.
+- Memory use with long context, drafter and projector loaded.
 
 ## Sources
 
-- [model-card] <https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB> (L), read 2026-12-20.
+| Id | URL | Kind | Read |
+| --- | --- | --- | --- |
+| model-card | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB | L | 2026-12-22 |
+| report | https://research.nvidia.com/labs/nemotron/files/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-Technical-Report.pdf | L | 2026-12-22 |
+| blog | https://research.nvidia.com/labs/nemotron/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/ | L | 2026-12-22 |
+| template | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/raw/main/chat_template.jinja | L | 2026-12-22 |
+| gen-config | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16/raw/main/generation_config.json | L | 2026-12-22 |
+| bf16-card | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 | L | 2026-12-22 |
+| gguf | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/Nemotron-3.5-Bolt-E4B-Q4_K_M.gguf | L | 2026-12-22 |
+| files | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/tree/main | L | 2026-12-22 |
+| safety | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/safety.md | L | 2026-12-22 |
+| bias | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/bias.md | L | 2026-12-22 |
+| privacy | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/privacy.md | L | 2026-12-22 |
+| explainability | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/blob/main/explainability.md | L | 2026-12-22 |
+| dflash | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash | L | 2026-12-22 |
+| nim | https://build.nvidia.com/nvidia/nemotron-3.5-bolt-e4b | L | 2026-12-22 |
+| ollama | https://ollama.com/library/nemotron-3.5-bolt | L | 2026-12-22 |
+| hf-korean | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/discussions/1 | A | 2026-12-22 |
+| hf-base64 | https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB/discussions/4 | A | 2026-12-22 |
+| bric | https://bric.pe.kr/blog/nvidia-nemotron-3-5-bolt-e4b-korean-document-rag-eval | M | 2026-12-22 |
+| welp | https://wumbolabs.dev/evaluations/nemotron-3-5-bolt-e4b/ | M | 2026-12-22 |
+| aa-model | https://artificialanalysis.ai/models/nemotron-3-5-bolt-e4b-4gb | M | 2026-12-22 |
+| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
+| tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M | 2026-12-22 |
+| tbench40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-12-22 |
+| aa-coding | https://artificialanalysis.ai/agents/coding-agents | M | 2026-12-22 |
+| metr | https://metr.org/time-horizons/ | M | 2026-12-22 |

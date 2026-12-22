@@ -7,6 +7,7 @@ sources:
   - https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/-/4481288
   - https://prices.azure.com/api/retail/prices
   - https://artificialanalysis.ai/text-to-speech/models/azure-hd-2-5
+  - https://prices.azure.com/api/retail/prices?$filter=productName%20eq%20%27Azure%20Speech%27%20and%20armRegionName%20eq%20%27eastus%27 (read 2026-10-04)
 ---
 
 # Dragon HD

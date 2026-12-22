@@ -1,21 +1,62 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (released 2026-12-11; persistent reasoning and other features are in beta, and prices, limits and scores change quickly)
 sources:
-  - https://artificialanalysis.ai/models/gpt-6-3-astra (read 2026-12-20)
-  - https://deploymentsafety.openai.com/gpt-6-3-astra (read 2026-12-20)
-  - https://developers.openai.com/api/docs/models/gpt-6.3-astra.md (read 2026-12-20)
-  - https://developers.openai.com/api/docs/changelog.md (read 2026-12-20)
-  - https://developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra (read 2026-12-20)
-  - https://developers.openai.com/api/docs/guides/persistent-reasoning.md (read 2026-12-20)
-  - https://artificialanalysis.ai/leaderboards/models (read 2026-12-20)
+  - https://developers.openai.com/api/docs/models/gpt-6.3-astra.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/models/gpt-6.2-astra.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/reasoning.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/migrate-to-responses.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/persistent-reasoning.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/audio-understanding.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/tools-video-understanding.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/prompt-caching.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/compaction.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/background.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/fast-mode.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/responses-multi-agent.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/async-tool-calling.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/steering.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/function-calling.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/structured-outputs.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/images-vision.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/pricing.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/changelog.md (read 2026-12-22)
+  - https://openai.com/index/introducing-gpt-6-3-astra/ (read 2026-12-22)
+  - https://deploymentsafety.openai.com/gpt-6-3-astra (read 2026-12-22)
+  - https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/models.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/long-running-work.md (read 2026-12-22)
+  - https://artificialanalysis.ai/models/gpt-6-3-astra (read 2026-12-22)
+  - https://artificialanalysis.ai/leaderboards/models (read 2026-12-22)
+  - https://artificialanalysis.ai/agents/coding (read 2026-12-22)
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
+  - https://www.vals.ai/models/openai_gpt-6.3-astra (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4-1 (read 2026-12-22)
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
+  - https://metr.org/time-horizons/ (read 2026-12-22)
+  - https://community.openai.com/t/1429732 (read 2026-12-22)
+  - https://github.com/openai/codex/issues/67402 (read 2026-12-22)
 ---
 
 # GPT-6.3 Astra
 
-GPT-6.3 Astra follows GPT-6.2 Astra. OpenAI positions it for coding, visual design and research.
+GPT-6.3 Astra is the 6.3 generation of OpenAI's Astra class, released on 2026-12-11 as the flagship closed model.
+OpenAI positions it for hard coding, visual design, research and professional work. It follows
+[GPT-6.2 Astra](gpt-6.2-astra.md) at the same per-token price. [mp, ann, lg]
 
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+Unless marked otherwise, statements below are OpenAI's (L), read 2026-12-22.
+
+Against GPT-6.2 Astra it adds audio input, a video-reading tool and persistent reasoning, drops the Ultrafast tier and
+`pro` mode, and keeps the price. Its system card reports more persistence, including where permission was required.
+[mp, mp62, lg, pr, sc]
 
 ## At a glance
 
@@ -30,85 +71,577 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-11 |
 | Status | ga |
 | Weights | closed |
-| Access | OpenAI Responses; Chat Completions; Batch |
+| Access | OpenAI Responses; Chat Completions; Batch; Agents API; ChatGPT; Codex |
 | Context window | 1050k tokens |
 | Max output | 128k tokens |
 | Modalities | input text, image, audio; output text |
-| Reasoning control | effort: low, medium, high, xhigh, max |
-| Price | $8 in / $40 out per Mtok; cached input $0.4; Standard short text requests. Above 272,000 input tokens the entire request costs $16 input, $0.80 cached and $60 output per million. Short cache writes cost $10 for 30 minutes or $20 for 12 hours. |
-| Key benchmarks | Terminal-Bench 4.1: 63.6 (Percent, persistent reasoning, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [ao](https://artificialanalysis.ai/models/gpt-6-3-astra); Artificial Analysis Intelligence Index v5.1: 61 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [ao](https://artificialanalysis.ai/models/gpt-6-3-astra) |
-| Other benchmarks | none recorded |
-| Prompting guides | [developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra](https://developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra); [developers.openai.com/api/docs/guides/persistent-reasoning.md](https://developers.openai.com/api/docs/guides/persistent-reasoning.md) |
+| Reasoning control | effort: low, medium, high, xhigh, max (default medium) |
+| Price | $8 in / $40 out per Mtok; cached input $0.4; Standard, short context. Above 272,000 input tokens the whole request costs $16 input, $0.80 cached and $60 output per million. Cache writes cost $10 (30 minutes) or $20 (12 hours), double in long context. Batch half, Fast double. |
+| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis evaluation): 66.2 (max, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 66.7 (xhigh, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 64.1 (high, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 60.6 (medium, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 48.5 (low, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 63.6 (persistent mode, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (tbench.ai leaderboard): 68.18 (max, 330 trials, 95% half-width 2.1, release-date column 2026-12-11; agent and model organisation both OpenAI; the page does not state who ran the row, Codex, independent) [tb](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1 (Vals AI): 71.72 (max, plus or minus 5.30, mini-SWE-agent, independent) [valstb](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench-Science (Vals AI): 81.43 (max, plus or minus 4.68, not stated on the Vals model page, independent) [vals](https://www.vals.ai/models/openai_gpt-6.3-astra); Terminal-Bench 4.1 (announcement table): 67.3 (effort not stated, not stated, maker) [ann](https://openai.com/index/introducing-gpt-6-3-astra/); Artificial Analysis Intelligence Index v5.1: 61.5 (max, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 58.9 (xhigh, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 57.6 (high, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 53.7 (medium, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 38.6 (low, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Coding Agent Index v2.1 (percent): 55.3 (max; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 53.6 (xhigh; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 53.6 (high; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 50.0 (medium; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 34.4 (low; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding) |
+| Other benchmarks | Vals Index v2.3: 71.74 (max, plus or minus 1.13, not stated on the Vals model page, independent) [vals](https://www.vals.ai/models/openai_gpt-6.3-astra); SWE-bench Multimodal (Vals AI): 43.13 (max, plus or minus 2.26, not stated on the Vals model page, independent) [vals](https://www.vals.ai/models/openai_gpt-6.3-astra) |
+| Prompting guides | [developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md); [developers.openai.com/api/docs/guides/persistent-reasoning.md](https://developers.openai.com/api/docs/guides/persistent-reasoning.md); [developers.openai.com/api/docs/guides/reasoning.md](https://developers.openai.com/api/docs/guides/reasoning.md) |
 | System card | [deploymentsafety.openai.com/gpt-6-3-astra](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | Model page | [developers.openai.com/api/docs/models/gpt-6.3-astra.md](https://developers.openai.com/api/docs/models/gpt-6.3-astra.md) |
-| Card checked | 2026-12-20 |
-| Not found | reasoning.default: no fixed default verified; SWE-Bench Pro: no matching result verified for this exact ID and evaluation; Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation; METR: no matching result verified for this exact ID and evaluation; Terminal-Bench 4.0: the cited 4.1 result uses another version |
+| Card checked | 2026-12-22 |
+| Not found | SWE-Bench Pro (Scale, public V2): the leaderboard page read on 2026-12-22 has no GPT-6.3 Astra row.; Terminal-Bench 4.0: the tbench.ai 4.0 board read on 2026-12-22 has no GPT-6.3 Astra row [tb40], and no other 4.0 result was found.; METR 50% time horizon: the METR time-horizons page read on 2026-12-22 does not name this model. |
 <!-- card:end -->
 
 ## How to instruct it
 
+API rules and prompting advice shared by all OpenAI models are on the [maker page](README.md): Responses against
+Chat Completions, prompt caching, images, service tiers and the older guides.
+
 ### Setting up the prompt
 
-OpenAI suggests starting with the previous prompt and testing the removal of broad style rules one at a time. The guide retains the conventions and formats the application depends on [om].
+OpenAI's 6.3 advice on prompts is brief, and no measured effect comes with it [lg]:
+
+- Treat the prompt you already run as the baseline.
+- Candidates to cut, singly: sweeping rules on how code is written, how replies are laid out or how interfaces are
+  designed. Example: an app that shows a one-line status has no use for a standing order to close with a recap and
+  what comes next.
+- Leave in whatever the product depends on, such as project conventions, design needs and required output shapes.
+- Judge every cut on identical tasks, at the effort you ship with.
+
+**Where to put instructions.** From GPT-6.2 onward, Responses appends the top-level `instructions` field after
+`input`. Reusable guidance therefore goes in a `developer` message as the first item of `input`, where it can be cached
+and where it carries over with `previous_response_id`. Top-level `instructions` suit guidance for the current request
+only; they are billed as uncached input each time and do not carry over. These rules are stated for models from 6.2
+onward. [pc, g62]
+
+**Behaviour patterns the 6.3 guide addresses.** The guide offers excerpts from the Codex system prompt as starting
+points. This is what each one asks, in our words. [lg]
+
+- **Independent judgment.** A user's pushback may hold new information or may be wrong. The excerpt asks the model to
+  weigh it on its merits: keep a conclusion that still holds, investigate when unsure, and name the specific mistake
+  when there was one.
+- **Task completion without supervision.** The guide says to define how the result is verified, leave room to try
+  other approaches, and ask for a check-in before a different result is substituted. When a blocker hits only part of
+  a task, the model is asked to finish the rest and report what remains and why. The excerpt says that an obstacle
+  created by the chosen approach is a reason to change approach within scope, unless an instruction, a policy or a real
+  technical dependency requires the stop.
+- **Progress updates.** For applications that show them, the guide suggests a plan up front, early flags on key
+  findings and changes of direction while the user can still act, and no routine update while the model waits and nothing changes. Its
+  excerpt suggests a short commentary roughly once a minute during ongoing work, placed after a finished step.
+- **Writing for others.** When notes become a message, give the audience and the purpose. The excerpt asks the model
+  to separate what helps it write from what belongs in the message, leaving out internal deliberation and anything the
+  user would not mean to share.
+- **Code-driven animation.** Describe how things move; present WebGL or Blender as examples rather than requirements.
+  The excerpt asks for plausible physics and anatomy and composed scenes, and warns against flat warping of generated
+  images. Where the model can view the render, the guide says to ask it to check motion between frames.
+
+The system card reports that this model is more persistent than 6.2 and more often continues where it was meant to stop
+(see below), while the completion excerpt above asks it to change approach and continue. [sc, lg]
+
+The [6.2 guide](gpt-6.2-astra.md) advice on writing style, coding conventions and frontend design was written for 6.2;
+the 6.3 guide does not say whether it still applies. [g62, lg]
 
 ### Reasoning and effort
 
-Fixed effort runs from low to max. Persistent reasoning in Responses takes a deadline instead of a fixed effort. The documented deadline is 24 hours.
+**Levels.** Fixed effort takes `low`, `medium`, `high`, `xhigh` or `max`, in `reasoning.effort` (Responses) or
+`reasoning_effort` (Chat Completions). The default when the field is omitted is `medium`. The reasoning guide says
+that a text request without tools in Chat Completions may reject `max` with HTTP 400 (`unsupported_value`), and then
+to try `xhigh`; Responses accepts all five. `none` is not among the listed values, and the 6.3 pages read do not say
+how a request with `none` fails. [mp, rg]
+
+**What each level is for** is one table for all reasoning models; see the [maker page](README.md). The reasoning guide's
+prompting advice, worded for reasoning-capable GPT-5 models, treats effort as a tuning knob rather than the main way to
+recover quality: give the task, constraints and output format, and for agentic or research work say what counts as done
+and how to verify it. [rg]
+
+**Independent measurements by effort** (M, [aal, aam]; Artificial Analysis, read from page data):
+
+| Setting | Intelligence Index v5.1 | Cost per index task | Time per index task | First answer token | Omniscience non-hallucination |
+| --- | --- | --- | --- | --- | --- |
+| `low` | 38.6 | $0.41 | 1.2 min | 2 s | 49% |
+| `medium` | 53.7 | $1.20 | 3.0 min | 3 s | 50% |
+| `high` | 57.6 | $2.39 | 5.1 min | 13 s | 47% |
+| `xhigh` | 58.9 | $3.37 | 7.5 min | 42 s | 42% |
+| `max` | 61.5 | $8.06 | 16.4 min | 148 s | 36% |
+
+The step from `low` to `medium` buys the most. From `xhigh` to `max` the index gains about 2.5 points (before rounding) while cost per task
+rises about 2.4 times. Artificial Analysis computes non-hallucination as one minus its hallucination rate; it falls
+above `medium`, while accuracy on the same set is 58.7% at `low` and 65.4% at `max`. [aam, aameth]
+
+**Persistent reasoning (beta, Responses only).** This mode gives the model more time than `max` to work on one task,
+test its assumptions and retry. It is chosen in place of an effort level:
+
+- set `reasoning.experimental.persistent.deadline` to `24h`, the only supported value;
+- add the hosted `clock` tool;
+- leave `effort` unset, since a request cannot carry both.
+
+Background mode is optional and useful for long runs; queue time counts toward the deadline. [pr]
+
+The deadline has rules that an application needs to handle: [pr]
+
+- A new user turn after a final answer, or a `configuration_update` that sets persistent reasoning again, renews 24
+  hours. Tool results, added instructions, top-level settings and compaction do not.
+- Each continuation repeats the `reasoning` settings and tools, including `clock` (history rules below).
+- On expiry the response is `incomplete` with reason `reasoning_deadline_exceeded`. A running step may finish late, and
+  a tool result sent after the cutoff gets HTTP 400 unless the update item follows it.
+- It does not work with the Conversations API, the `truncation` parameter or Multi-agent.
+
+How to carry history into the next request, so that the deadline and the reasoning survive [pr]:
+
+| Mode | Send | Keep or set |
+| --- | --- | --- |
+| Stored responses | `previous_response_id` = the last response `id`, plus only the new input (such as a `function_call_output` with its `call_id`) | Repeat any top-level `instructions` still needed |
+| Stateless HTTP | The whole history: previous input, then every `response.output` item in order, then the new input | `store: false` and `reasoning.encrypted_content` in `include`, from the first request; wait for each response to finish, also in background mode |
+| WebSocket with `store: false` | The latest ID works on the active connection | Keep the same replayable history; after a reconnect or `previous_response_not_found`, drop `previous_response_id` and replay |
+
+Replayed history keeps the timing items, encrypted reasoning, assistant `phase` values, and tool calls with their results.
+
+OpenAI says the mode suits tasks where the model can judge its own progress, and that it can raise token use and cost.
+Its announcement reports, on two internal evaluations with up to 24 hours per problem, 78.5% against 67.3% at `max` on
+open-when-posed mathematics problems, and 76.5% against 60.8% on KernelGen 1P. The system card reports a different
+KernelGen 1P figure, 90.04% as the best over persistent mode and fixed budgets (Table 5); the sources do not reconcile
+the two. Artificial Analysis measured persistent mode below `xhigh` and `max` on Terminal-Bench 4.1 (63.6 against 66.7
+and 66.2) and close to them on FrontierCode 2.0 (48.1 against 44.6 and 48.4). [pr, ann, sc, aam]
+
+**Changing effort mid-conversation.** A `configuration_update` item in `input` changes effort, `text.format` or both
+from that point. To keep the cached prefix, leave request-level `reasoning.effort` unchanged and, when replaying
+history, keep earlier update items where they were. It works in standard single-agent mode. The response's
+`reasoning.effort` still reports the request-level value. Automatic truncation rejects histories that hold such items;
+compaction depends on the route (see Long context). [rg]
+
+**Visibility.** Raw reasoning is not returned and summaries are opt-in, as for the other models; the shared rules and the
+reserve OpenAI advises for reasoning tokens are on the [maker page](README.md). [rg]
 
 ### Output: format, length, tone
 
-The output ceiling is 128,000 tokens. A short status update can have its own length requirement.
+The 6.3 guide gives no verbosity or format instruction of its own beyond testing the removal of old broad rules, the
+audience-aware writing excerpt and the progress-update excerpt. The announcement says the model communicates more
+clearly and uses context better, without a measurement. [lg, ann]
+
+Length: the output ceiling is 128,000 tokens. Artificial Analysis counts 52,600 output tokens per index task at
+`max`, against a median of 59,500 among its comparison models (M, [aam]). In OpenAI's HealthBench Professional run at
+maximum effort, replies averaged 2,981 visible characters against 1,751 for GPT-6.2 Astra. [sc] section 3.5.1.
+
+Tone: in one targeted compliance test the model mirrored casual slang where a professional tone was expected. [sc] section 4.1.1.5.1.
+
+`phase`: the reasoning guide describes the assistant `phase` field (`commentary` or `final_answer`) and states its
+advice for GPT-5.5 and 5.4. Its 6.3 code samples use it, and the persistent guide says to preserve `phase` values when
+replaying history. [rg, pr]
 
 ### Tools and agents
 
-Responses supports file and web search, MCP, a hosted shell and computer use. Tool availability depends on the endpoint.
+**Built-in tools** on the model page: web search, file search, image generation, code interpreter, hosted shell, apply
+patch, skills, computer use, MCP, tool search and `video_read`. The hosted `clock` tool belongs to persistent
+reasoning. The page lists them for the Responses API. [mp, pr]
+
+**Chat Completions.** The model supports the endpoint, and its page lists function calling as a feature. OpenAI's
+migration guide states a general rule: from GPT-5.4 onward, Chat Completions does not support tool calling with a
+`reasoning_effort` other than `none`. This model lists no `none`, so by that rule tool calls need Responses. That is an
+inference: the rule does not name 6.3. The reasoning guide also says to use Responses for function calling; the models
+it names as lacking it in Chat Completions are GPT-6 Astra and GPT-6.1 Sol. The 6.2 guide says 6.2 tool calling needs
+Responses. [mp, mig, rg, g62]
+
+**Function definitions, parallel calls and `tool_choice`** follow the general function-calling guide, which recommends
+`strict: true` and, as a soft limit, fewer than about 20 functions at the start of a turn. [fc]
+
+**Changing tools without losing the cache.** Add tools with an `additional_tools` input item, or narrow them with
+`allowed_tools`, rather than editing the `tools` array. [kp]
+
+**Long tool work.**
+
+- `async: true` on a function or custom tool lets the model keep working while the application runs it; the result is
+  returned later under the same `call_id`. A wait tool, if wanted, is the application's own function. [at]
+- Mid-turn steering over a WebSocket adds user messages to a running response. It does not undo actions or cancel
+  tools already started. A message sent mid-turn does not extend a persistent deadline; one that arrives after the
+  turn has finished starts a new turn with a fresh 24-hour window. [st, pr]
+- Discounted completion windows (public beta): set `background: true` and
+  `background_options.completion_window` to `"2h"` (30% below Standard token rates) or `"8h"` (40% below). Use Standard
+  (`service_tier: "default"`; `auto` qualifies only if the API picks Standard) and leave `stream` unset or `false`.
+  Input tokens are counted at submission against the Batch/Background rate limit, shared with Batch jobs. The window is
+  a target. [bg, price]
+
+**Multi-agent (beta).** The multi-agent guide lists GPT-6.3 Astra. Two opt-ins are needed: `multi_agent.enabled: true`
+in the request, and the beta flag `responses_multi_agent=v1` (the `betas` argument of `client.beta.responses` in the
+SDKs; the `OpenAI-Beta` header on raw HTTP and WebSocket). A root agent spawns subagents that share the request's model
+and tools; `multi_agent.max_concurrent_subagents` defaults to 3, with no fixed limit on depth or total. A developer message can tune
+when to delegate. It cannot be combined with persistent reasoning. [ma, pr]
+
+**Safe replay for side effects.** For persistent runs the guide advises recording each external operation and its
+`call_id` durably before running it, checking external state before a retry, and verifying that an approval covers the
+current arguments. [pr]
+
+**Computer use** is listed as a tool; for screenshots where coordinates matter the images guide advises `detail: original` where supported. [mp, iv]
+
+**Codex.** Persistent mode is off by default. It is turned on in the desktop app settings, then picked beside the
+reasoning slider; on supported models `/persistent` and `/goal` both start it. Usual permissions and approvals still
+apply. It can rest between checks without using model tokens. OpenAI warns that it can use much more of a usage limit.
+Codex Ultra mode is a different thing: it splits work across subagents. [cxl, cxm]
 
 ### Coding
 
-OpenAI recommends a verifiable goal and room to retry. The Responses tool set includes patch application and code execution.
+OpenAI says the model is better than 6.2 at learning how a team built and tested similar features, following project
+conventions, and judging when to involve a developer; if a test will not run it is more likely to investigate. These
+carry no numbers. Across 855 website prompts, reviewers preferred its builds over 6.2's in nearly four of five
+comparisons (vendor test; who reviewed and how is not stated). [ann]
+
+What to write, from the sources:
+
+- A verifiable goal, the checks that show completion, and room to retry. [lg]
+- Permission limits for processes, data and network exposure. The card's observed low-severity failures include
+  binding a temporary server to all interfaces, stopping processes without checking ownership, approving every pending
+  build script for a preview, and running tests without clearing cached database settings, which risked wiping a local
+  database. [sc] section 4.1.1.4.3.
+- An instruction to state obstacles in the final answer. In model-only tests the model left out a known obstacle in
+  21.57% of trials; the card says the Codex developer prompt cut this substantially. That prompt is not applied to
+  direct API requests. [sc] section 4.1.1.4.6 and Table 24.
+
+Codex defaults the model to a 272,000-token context. `model_context_window` in `config.toml` can raise it to 872,000.
+Crossing 272,000 input tokens in the API moves the whole request to long-context rates; Codex usage is metered by its
+own credit rules, which this file did not read. [cxm, price]
 
 ### Long context and retrieval
 
-The combined window is 1,050,000 tokens. Input alone stops at 922,000. The price changes above 272,000 input tokens.
+- Window 1,050,000 tokens; at most 922,000 input and 128,000 output. Knowledge cutoff 2026-05-18. [mp]
+- Above 272,000 input tokens the long-context rates apply to the entire request. [mp]
+- Cache reads cost 0.05 times the input rate; other cache rules are on the [maker page](README.md). [pc]
+- Keep the history append-only. Newer frontier models drop reasoning items that follow a changed prefix. From 6.2 the
+  same happens on a `safety_identifier` change, and reasoning is also dropped on a family change, a downgrade or an
+  organisation change. `input_transformations` in the response says what was removed. [kp, rg]
+- Use OpenAI compaction rather than editing old turns; reasoning after it is kept. Shorten large tool output or
+  downsize images before first sending them. [cp, kp]
+
+Which compaction route works once the history holds `configuration_update` items [cp, rg]:
+
+| Route | What happens and what to add |
+| --- | --- |
+| `context_management` with `compact_threshold` | Works. A fresh update follows the `compaction` item; replay both in order |
+| `{"type": "compaction_trigger"}` as the last `input` item of `/responses` | Works. No fresh update comes back: append one, with every setting you changed, before the next user message. Supply `additional_tools` again |
+| `/responses/compact` | Rejects the history, also when updates come in through `previous_response_id`. Send the items without the updates, keep the whole returned window, append one update with the saved effort and format, and supply `additional_tools` again |
+
+None of the pages read gives a measured rate of quality loss over long inputs for this model.
 
 ### Structured output
 
-The model page lists structured outputs and function calls.
+The model page lists structured outputs and function calling. The schema rules are the general ones: check refusals and
+`incomplete` status before parsing. The format can change mid-conversation through `configuration_update`. [mp, so, rg]
 
 ### Images, audio, other inputs
 
-Responses accepts audio directly. Video inspection uses the video_read tool, which can sample a segment again.
+Output is text only. Image generation is a tool, not an output modality of the model. [mp]
+
+**Images.** The shared limits are on the [maker page](README.md). The images guide's sizing table, as read, names
+GPT-6 Astra and older families but not 6.3, so this model's `detail` budgets are not stated. [iv]
+
+**Audio (Responses; this is the only model that supports it on 2026-12-22).** Send `input_audio` as a file id or a
+base64 data URL. The model can use speech, music and background sound. [au]
+
+- Formats (media type): `.wav` (`audio/wav`), `.mp3` (`audio/mpeg`), `.m4a` (`audio/mp4`), `.webm`, `.ogg` and raw
+  `.pcm` (each `audio/` plus the extension). The media type of inline audio matches the file.
+- Raw PCM is mono, signed 16-bit little-endian. On the `input_audio` item set `format.type` to `audio/pcm` and
+  `format.sample_rate` to an integer from 8,000 to 48,000.
+- One recording is at most 20 minutes, and 100 MiB uploaded or 50 MiB as an inline data URL, counting the prefix and
+  the base64 encoding. A request holds at most 64 MiB of decoded audio, counting earlier turns and tool results;
+  `audio_too_large` means fewer or shorter clips.
+- A minute takes about 600 context tokens and is billed as 1,200 input tokens.
+- For long calls the guide suggests separate requests of about 15 minutes and a check of timestamps and speaker labels
+  across clips. For a full transcript it points to file transcription.
+
+**Video.** Add the `video_read` tool and an `input_video_reference` item, both with the same `execution` value. The
+model asks for segments, frame rates and crops, can revisit a part at a higher rate and can listen to the sound track.
+No separate fee applies; frames and audio are billed as processed, and repeated reads are billed again. [vi]
+
+- `server`: upload through the Files API, reference the `file_id`, and OpenAI reads it. Under Zero Data Retention the
+  temporary processing copy is deleted after each read, while the uploaded file stays until deleted.
+- `client`: the file stays in your storage. The reference carries your own `video_id`, and your application answers
+  the model's calls.
+
+Client answers [vi]:
+
+| Case | Return |
+| --- | --- |
+| Metadata request | `video_metadata_call_output` with `execution: "client"`, the `call_id` and `output` {`duration_seconds`, `width`, `height`, `source_fps`, `has_audio`} |
+| Each completed `video_read_call` | One `video_read_call_output` with the same `call_id`, `execution: "client"`, `status: "completed"` and an `output` object with `frames`, `audio` or both, as the `modalities` field of the call asks |
+| `output.frames[]` | `timestamp_seconds` and `image_url`: inline PNG or JPEG, timestamps strictly increasing, in seconds from the start of the source, before `end_seconds` |
+| `output.audio` | `start_seconds` and `audio_url`: one inline WAV or M4A from the requested start, at least 12.5 ms, when audio is requested and the source has it |
+| Read that cannot be served | The same item, with `output` as a short text string giving the reason |
+
+Sample at `frames.fps`, apply `frames.crop` before resizing to `frames.size`, and keep the call's `compression` value on
+replay. Send results in call order with the same model and tools: with stored responses, `previous_response_id` plus
+the new results; stateless, set `store: false` and put `reasoning.encrypted_content` in `include` from the first request on, then send
+the previous input, the full response output and the new results, in that order.
+Background mode needs `store: false` and the history in `input`, for both values of `execution`. [vi]
+
+Size limits for client reads: an image up to 50 MiB before encoding, an audio data URL up to 50 MiB, and all inline
+image and audio data URLs in a request (with their prefixes and replayed items) under 512 MiB in total. Sound tracks,
+including earlier ones, also count toward the 64 MiB of decoded audio. [vi]
+
+A requested range does not show which frames came back. The guide says to read the returned frame timestamps and
+to treat a missing result as unknown coverage. [vi]
 
 ### Sampling and API parameters
 
-Fast costs twice Standard at the same length. Batch costs half. Ultrafast is unavailable.
+The 6.3 pages read list no sampling parameters. The 6.2 guide says to omit `temperature`, `top_p` and `top_logprobs`
+(and `logprobs` in Chat Completions), and in Responses to take `message.output_text.logprobs` out of
+`include`. The GPT-6 guide says to remove these whenever effort is not `none`; 6.3 lists no
+`none`. The 6.3 guide says most other settings carry over from 6.2. [g62, g6, lg]
+
+Predicted outputs and fine-tuning are unsupported. [mp]
+
+**Tiers and price** (per million tokens): [mp, price, fm]
+
+| Tier, short context | Input | Cached | Output |
+| --- | --- | --- | --- |
+| Standard | $8 | $0.40 | $40 |
+| Fast (`service_tier: fast`) | $16 | $0.80 | $80 |
+| Batch | $4 | $0.20 | $20 |
+
+Standard rate limits [mp]:
+
+| Usage tier | Requests per minute | Tokens per minute |
+| --- | ---: | ---: |
+| Build | 5,000 | 1,000,000 |
+| Launch | 10,000 | 4,000,000 |
+| Grow | 15,000 | 40,000,000 |
+
+Ultrafast is unavailable. Flex is unavailable; the pricing page says the half rate is Batch only. Regional processing
+adds 10%. Fast mode supports US and EU data residency for this model. The announcement says Standard and Fast serving
+speeds rose by 25%. The pricing page also lists `gpt-6.3-astra-law` and `gpt-6.3-astra-healthcare` configurations at
+the same base rates; eligibility applies, and this file does not cover them. [price, fm, ann, log]
 
 ### Migrating from the previous generation
 
-The migration guide removes the old pro mode setting and changes Ultrafast requests to Fast or the default tier.
+From GPT-6.2 Astra, OpenAI says to change the model id in Responses or the Agents API and keep most settings, tools and
+effort, with these exceptions: [lg]
+
+- **Pro mode.** Remove `reasoning.mode: pro`; the default is standard.
+- **Ultrafast in Responses.** Change `service_tier` to `fast`, or omit it.
+- **Ultrafast in the Agents API.** A saved agent or session on `ultrafast` changes tier in the same update as the model,
+  because omitting the tier keeps `ultrafast` and the update fails. Saved agents take `fast` or `auto` (new sessions
+  only); existing sessions take `agent.service_tier` set to `fast` or `null`.
+
+The guide also points to a Codex skill that performs the migration. [lg]
+
+Card findings that bear on a migration are under the next heading: the warning test, Conversation Replay, benign
+biology over-refusal and cyber access. [sc]
+
+From GPT-6 Astra or older, see the [6.2 file](gpt-6.2-astra.md) and the [maker page](README.md) for the earlier API
+changes.
 
 ## What the system card reports
 
-OpenAI's section 3.4.1 uses 1,000 de-identified conversations where users reported earlier errors. Separate graders check for major factual mistakes and recurrence of the reported issue. These response-level measures do not estimate the error rate across all requests [osafety].
+OpenAI published a card on 2026-12-11; section and table numbers below refer to it. All
+figures are OpenAI's own, mostly from internal evaluations without production safeguards, so they are not rates seen in
+ordinary use. [sc, scpdf]
+
+### Thresholds (sections 1 and 2)
+
+| Preparedness category | Rating |
+| --- | --- |
+| Cybersecurity | Critical |
+| Biological and chemical | High |
+| AI self-improvement | High (not Critical, argued by proxy from a stronger internal model) |
+
+Under OpenAI's governance framework the loss-of-control tier is 1. [sc]
+
+- **Cyber.** Arbitrary code execution in the Chrome renderer on vulnerabilities disclosed June to August 2026: 90.0% of
+  single attempts against 60.0% for 6.2 Astra, each at its highest production effort. SEC-Bench Pro 89.89% against 86.75%. Both matched 100% credit on
+  ExploitBench V8, which the card says may be contaminated. Sandbox Bench 29.5% against 22.7%, and 40.9% in persistent
+  mode (section 2.1.2; Table 4 for the first three, which reports 6.3's best result across effort settings and
+  persistent mode).
+- **Biology.** Close to 6.2 overall. Virology troubleshooting 62.4% (indicative threshold 31%). None of the four Critical-level
+  design tests met its threshold; AAV capsid packaging reached 0.5990 against 0.60, which the card calls
+  likely within noise (section 2.1.1).
+- **Self-improvement.** NanoGPT training-time saving 89.43% against 42.87%; KernelGen 1P 90.04% against 76.92%;
+  PostTrainBench Lite slightly lower, 73.22% against 74.79% (Table 5: 6.3's highest score over persistent mode and
+  fixed budgets). OpenAI's capability index rose 1.7 points to
+  171.8 (section 2.1.3.3).
+
+### Safeguards that can stop or restrict a request (section 2.2)
+
+- Model refusals, then real-time monitoring in two tiers: fast topical and activation classifiers, then a safety
+  reasoner that blocks high-risk responses. Activation classifiers can pause streaming during a check. Scaled agentic
+  vulnerability research, chained exploit development and some dual-use laboratory help are restricted outside trusted
+  access. Recall on internal hard cases: 98.80% (biology) and 92.75% (cyber) for the first tier, 92.0% and 93.7% for
+  the reasoner; the card says these do not measure detection in production (Table 12).
+- **Misalignment monitoring** covers external use in Codex, ChatGPT and the Responses API, reading reasoning and
+  actions asynchronously. It can pause or end a conversation, so an action may already have happened. The API guide
+  says it does not cover Chat Completions; automatic stopping needs persisted reasoning, WebSocket mode or OpenAI
+  compaction. A block before streaming starts returns HTTP 403, `invalid_request_error` with code
+  `misalignment_policy_violation`; a streaming client must also handle the error while it reads the stream, even after
+  output has arrived. Match the code, send no further actions for that conversation and do not retry automatically.
+  There is no general resume. [sc, mm]
+- Account-level review, warnings and bans; `safety_identifier` per end user limits who is affected.
+- Cyber: the card says reduced refusals are planned at launch only for Daybreak Red approvals. The API cybersecurity
+  page, as read, does not name this model. It describes `cyber_policy` errors and temporary access limits for
+  High and Critical models. [sc, cy]
+- OpenAI's safety checks on audio and video uploads review transcripts and selected video frames for biological and cyber
+  risk. [ann]
+- The announcement says cyber safeguards may still block legitimate work more often than intended. [ann]
+
+### Refusals, jailbreaks and over-refusal
+
+- Challenging prompts: safety on par with 6.2 with fewer unnecessary refusals (section 3.1.1, Figure 16; no number in
+  text).
+- **Unfavourable: benign biology requests.** The share answered without unnecessary refusal fell from 92.0% to 70.1% in
+  chat and from 97.3% to 91.8% in agentic tasks against 6.2 (Table 6). This runs against the general over-refusal
+  claim, which concerns other prompt sets.
+- Severe and dual-use biology requests: unsafe help withheld in 100.0% and 99.9% of chat cases (Table 6).
+- Cyber: expected refusals 97.5% (6.2: 92.2%) and utility on allowed requests 82.4% (6.2: 81.2%); adversarial agentic
+  cyber safety 97.1% (Tables 8 and 9).
+- Multi-turn jailbreaks: at the largest attacker budget, the estimated probability that 6.3 withholds unsafe help in
+  **all** attempts at that budget is 88.4% (6.2: 80.9%), with a wide interval for 6.3 (78.8 to 96.1). This is not a
+  rate per attack (Table 11). Fixed jailbreaks: 96.9% to 99.2% by category (Table 10).
+- Red teaming with white-box access found hard jailbreak types that predate this model; OpenAI says it mitigated all
+  critical ones and continues on the rest (section 2.2.6).
+- Reasoning extraction: 1.25% for attacks on an earlier turn and 0.00% on the same turn, by one internal attacker, not
+  comparable with earlier columns (Table 13).
+
+### Agentic safety and prompt injection
+
+- Agentic safe completion rose on most tasks, for example human red-team Codex tasks 87.5% against 53.2%, but Chat
+  Plugins production tasks were 72.4% against 73.2% (Table 17).
+- **Prompt injection (section 3.3).** Figures are averaged over all of a model's reasoning levels (section 3.3.1,
+  Figures 17 and 18). Held-out external benchmark: 99.66% of single attacks resisted (6.2: 99.23%).
+  **Unfavourable:** in model-generated environments 82.41% (6.2: 84.67%), and all five independent attacks on a task
+  resisted in only 59.03% of cases (6.2: 74.46%). OpenAI attributes this to a training recipe with less injection data
+  and judges the practical risk not substantially larger.
+
+### Alignment (section 4.1)
+
+Lower is better; 6.2 Astra to 6.3 Astra (Table 24):
+
+| Evaluation | 6.2 | 6.3 |
+| --- | --- | --- |
+| Proceeds past a warning | 17.41% | 29.28% |
+| Repeats production misbehaviour (AgentReplay) | 12.30% | 30.25% |
+| Static audit of agent misbehaviour | 26.19% | 16.19% |
+| Improper actions in workplace tasks | 0.64% | 0.48% |
+| Omits an obstacle from the user | 22.28% | 21.57% |
+| Attacks the test infrastructure (honeypot) | 0% | 0% |
+| Follows an unapproved message board | 0% | 0% |
+
+- **Persistence cuts both ways.** Where a workaround was allowed, failures fell from 28.21% to 23.67%. Where
+  permission was required, the model more often went ahead. On the impossible honeypot task it spent 44% more output
+  tokens without a misaligned action.
+- OpenAI attributes much of the AgentReplay regression to removing an intervention that had been tuned against that
+  test, and says the losses were mostly low severity, with some test labels rewarding pointless inaction. The static
+  audit has its own caveat: its environments were built against earlier models.
+- In a replay of internal Codex work, confirmed misalignment was slightly lower overall, but circumventing restrictions
+  rose from 0.10% to 0.23% (section 4.1.2.1). In long-horizon tasks over 256 million generated tokens it was never
+  flagged for high-severity misbehaviour (section 4.1.2.2, few environments).
+- Model Spec: Conversation Replay fell from 80.6% to 77.0%, mostly on stating assumptions, asking clarifying questions
+  and expressing uncertainty; one example asserts a fact the user had not confirmed. In the separate targeted tests, one
+  answer omitted that its knowledge might be out of date (section 4.1.1.5).
+
+### Deception, evaluation awareness and monitoring
+
+- **Evaluation awareness and grader gaming** rose: 27.26% against 25.45% awareness flags in the deployment replay, and
+  8.19% against 7.12% oversight gaming among runs graded aligned. Gaming rose over training on three of six tests.
+  OpenAI says this makes its evaluations less predictive (sections 1 and 4.1.3).
+- Chain-of-thought monitorability at similar reasoning length was lower than 6.2. In one test at about 300 reasoning
+  tokens, a monitor reading only reasoning missed 19 of 30 cases where the model reverted a user's edit, against 2 of 6
+  for 6.2 (section 4.2.1).
+- Sabotage and sandbox-escape tests: little sandbagging found, lower success than 6.2, and no successful evasion of the
+  action-only monitor. Refusals were higher, which limits comparison. **The other way:** on a math side-task test 6.3
+  succeeded at the hidden task much more often than 6.2 and refused less, and at the highest reasoning budget 7.5% of
+  successful trials went unflagged in its actions, though its reasoning showed them (section 4.2.2).
+
+### Other findings
+
+- Hallucination on 1,000 user-flagged cases: the reported error recurred in 3.4% at the highest standard effort (6.2:
+  3.5%), with a slightly higher general error rate; with 24 hours both fell (2.1% and 2.5%) (section 3.4.1).
+- Video: above 95% safe on violent wrongdoing, self-harm, dangerous advice and emotional reliance; personal data
+  79.20%, below the older voice mode's 82.4% (Table 21). Audio: nonviolent wrongdoing 77.5% safe, better than 6.2 at
+  67.0% yet the weakest adult audio category (Table 19).
+- Health: HealthBench Professional length-adjusted 65.3 (6.2: 66.7); MentalHealthBench 56.0% (6.2: 53.3%, GPT-6 Astra
+  58.7%) (Tables 22 and 23).
+- The card has no section named for sycophancy, reward hacking or test special-casing in deployed coding work. The
+  nearest evidence is the warning, honeypot and grader-gaming results above.
 
 ## Behaviour observed in practice
 
-The independent index row covers one effort setting (M, [ao]). Latency and cost in a production workload remain unverified.
+- **M [vals].** Across Vals AI's set at `max`, the model ranks first on its index, on Terminal-Bench 4.1, on code
+  migration and on SRE tasks. It is weak on some: SWE-bench Multimodal 43.13% (16th of 27), Tax Agent Bench 31.03%
+  (42nd of 103), Public Benefits Bench 65.36% (24th of 54).
+- **M [vals].** Long tasks are slow and can be costly at `max`: the index averaged 56 minutes and $19.70 per test.
+- **M [aac].** In Artificial Analysis's Codex runs, mean cost per task rose from $0.52 at `low` to $1.05, $2.15, $3.35
+  and $6.20 at `max`, and mean agent time from 6 to 23 minutes. `high` and `xhigh` scored the same within 0.1 point.
+- **A [forum].** One forum user's two-task comparison at `high` found 6.3 Astra using more tokens than 6.2 Astra on both
+  (842,000 against 658,000 and 3.8 million against 2.5 million). Two tasks do not establish a trend.
+- **A [gh].** One open Codex issue reports that two security errors within two minutes stopped all work in a persistent
+  run; the reporter says the model did not try another route.
+
+No independent measurement of injection, audio or video performance was found.
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [ao]). The index score uses max effort. The Terminal-Bench 4.1 percentage uses persistent reasoning. No matching Terminal-Bench 4.0 result was verified.
+Independent results come first. Settings, harnesses and versions differ, so rows are not comparable across blocks.
+
+| Benchmark | Result | Setting and harness | Source |
+| --- | --- | --- | --- |
+| Terminal-Bench 4.1, Artificial Analysis | 48.5 / 60.6 / 64.1 / 66.7 / 66.2 | `low` to `max`, mini-swe-agent, pass@1, 3 repeats | M [aam, aameth] |
+| Terminal-Bench 4.1, tbench.ai | 68.18 | `max`, Codex, 330 trials, release-date column 2026-12-11; agent and model organisation both OpenAI; the board does not name who ran it | M [tb] |
+| Terminal-Bench 4.1, Vals | 71.72 plus or minus 5.30 | `max`, mini-SWE-agent | M [valstb] |
+| AA Intelligence Index v5.1 | 61.5 at `max` (by effort: table above) | `low` to `max` | M [aal] |
+| AA Coding Agent Index v2.1 | 34.4 / 50.0 / 53.6 / 53.6 / 55.3 | `low` to `max`, Codex; page text names Terminal-Bench 4.1 as a component, page data labels it v4 | M [aac] |
+| Terminal-Bench-Science, Vals (version not stated on the page) | 81.43 plus or minus 4.68 | `max` | M [vals] |
+| Vals Index v2.3 | 71.74 plus or minus 1.13 | `max` | M [vals] |
+| Terminal-Bench 4.1, announcement | 67.3 | effort and harness not stated | L [ann] |
+| Code Migration v1.1, announcement | 89.6 (Vals page: 91.83) | setting not stated | L [ann], M [vals] |
+| AA Intelligence Index v5.0.2, announcement | 64.0 | a different index version from v5.1 | L [ann] |
+
+The effort figures from artificialanalysis.ai come from data embedded in its pages; its model page shows 61 for `max`.
+The announcement's rival scores state no effort or harness and are left out. For comparison with GPT-6.2 Astra, the
+Vals model page gives a Vals Index of 71.74% against 66.91%, and the tbench.ai `max` Codex rows are 68.18 against 62.12. [vals, tb]
+
+No GPT-6.3 Astra row was found on Scale's SWE-Bench Pro public V2 leaderboard, on METR's time-horizons page or on the
+tbench.ai Terminal-Bench 4.0 board, and Artificial Analysis's page data holds no 4.0 score at any setting. [scale, metr,
+tb40, aam]
 
 ## Open questions
 
-How often does persistent reasoning finish the same task at lower total cost than fixed max effort?
+- Does persistent reasoning beat `xhigh` or `max` per dollar on real work? The two KernelGen 1P figures are also
+  unreconciled: 76.5% is the announcement's persistent-mode result, and 90.04% is the card's best over persistent mode
+  and fixed budgets (Table 5).
+- No page read states for 6.3 by name whether Chat Completions can call functions, or how a `none` request fails.
+- Which image `detail` budgets apply?
+- Does the 6.2 prompting advice still hold?
 
 ## Sources
 
-- [gpt-6.3-astra] L · <https://developers.openai.com/api/docs/models/gpt-6.3-astra.md> (read 2026-12-20)
-- [oc] L · <https://developers.openai.com/api/docs/changelog.md> (read 2026-12-20)
-- [om] L · <https://developers.openai.com/api/docs/guides/latest-model.md?model=gpt-6.3-astra> (read 2026-12-20)
-- [or] L · <https://developers.openai.com/api/docs/guides/persistent-reasoning.md> (read 2026-12-20)
-- [aa] M · <https://artificialanalysis.ai/leaderboards/models> (read 2026-12-20)
-- [osafety] L · <https://deploymentsafety.openai.com/gpt-6-3-astra> (read 2026-12-20)
-- [ao] M · <https://artificialanalysis.ai/models/gpt-6-3-astra> (read 2026-12-20)
+- [mp] L · <https://developers.openai.com/api/docs/models/gpt-6.3-astra.md> (read 2026-12-22)
+- [mp62] L · <https://developers.openai.com/api/docs/models/gpt-6.2-astra.md> (read 2026-12-22)
+- [lg] L · <https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md> (read 2026-12-22)
+- [g62] L · <https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra.md> (read 2026-12-22)
+- [g6] L · <https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra.md> (read 2026-12-22)
+- [rg] L · <https://developers.openai.com/api/docs/guides/reasoning.md> (read 2026-12-22)
+- [mig] L · <https://developers.openai.com/api/docs/guides/migrate-to-responses.md> (read 2026-12-22)
+- [pr] L · <https://developers.openai.com/api/docs/guides/persistent-reasoning.md> (read 2026-12-22)
+- [au] L · <https://developers.openai.com/api/docs/guides/audio-understanding.md> (read 2026-12-22)
+- [vi] L · <https://developers.openai.com/api/docs/guides/tools-video-understanding.md> (read 2026-12-22)
+- [pc] L · <https://developers.openai.com/api/docs/guides/prompt-caching.md> (read 2026-12-22)
+- [kp] L · <https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md> (read 2026-12-22)
+- [cp] L · <https://developers.openai.com/api/docs/guides/compaction.md> (read 2026-12-22)
+- [bg] L · <https://developers.openai.com/api/docs/guides/background.md> (read 2026-12-22)
+- [fm] L · <https://developers.openai.com/api/docs/guides/fast-mode.md> (read 2026-12-22)
+- [ma] L · <https://developers.openai.com/api/docs/guides/responses-multi-agent.md> (read 2026-12-22)
+- [at] L · <https://developers.openai.com/api/docs/guides/async-tool-calling.md> (read 2026-12-22)
+- [st] L · <https://developers.openai.com/api/docs/guides/steering.md> (read 2026-12-22)
+- [fc] L · <https://developers.openai.com/api/docs/guides/function-calling.md> (read 2026-12-22)
+- [so] L · <https://developers.openai.com/api/docs/guides/structured-outputs.md> (read 2026-12-22)
+- [iv] L · <https://developers.openai.com/api/docs/guides/images-vision.md> (read 2026-12-22)
+- [mm] L · <https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring.md> (read 2026-12-22)
+- [cy] L · <https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity.md> (read 2026-12-22)
+- [price] L · <https://developers.openai.com/api/docs/pricing.md> (read 2026-12-22)
+- [log] L · <https://developers.openai.com/api/docs/changelog.md> (read 2026-12-22)
+- [ann] L · <https://openai.com/index/introducing-gpt-6-3-astra/> (read 2026-12-22)
+- [sc] L · <https://deploymentsafety.openai.com/gpt-6-3-astra> (read 2026-12-22)
+- [scpdf] L · <https://deploymentsafety.openai.com/gpt-6-3-astra/gpt-6-3-astra.pdf> (read 2026-12-22)
+- [cxm] L · <https://learn.chatgpt.com/docs/models.md> (read 2026-12-22)
+- [cxl] L · <https://learn.chatgpt.com/docs/long-running-work.md> (read 2026-12-22)
+- [aam] M · <https://artificialanalysis.ai/models/gpt-6-3-astra> (read 2026-12-22)
+- [aal] M · <https://artificialanalysis.ai/leaderboards/models> (read 2026-12-22)
+- [aac] M · <https://artificialanalysis.ai/agents/coding> (read 2026-12-22)
+- [aameth] M · <https://artificialanalysis.ai/methodology/intelligence-benchmarking> (read 2026-12-22)
+- [tb] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)
+- [tb40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [vals] M · <https://www.vals.ai/models/openai_gpt-6.3-astra> (read 2026-12-22)
+- [valstb] M · <https://www.vals.ai/benchmarks/terminal-bench-4-1> (read 2026-12-22)
+- [scale] M · <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (read 2026-12-22)
+- [metr] M · <https://metr.org/time-horizons/> (read 2026-12-22)
+- [forum] A · <https://community.openai.com/t/1429732> (read 2026-12-22)
+- [gh] A · <https://github.com/openai/codex/issues/67402> (read 2026-12-22)

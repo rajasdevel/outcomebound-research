@@ -12,13 +12,14 @@
   "access": [
     "OpenAI API (Responses, Chat Completions without tools, Batch)",
     "ChatGPT Work",
-    "Codex",
-    "Microsoft Foundry (catalog listing; account access not tested)",
-    "Amazon Bedrock (announced; account access not tested)",
-    "OpenRouter (catalog listing; account access not tested)",
-    "Vercel AI Gateway (catalog listing; account access not tested)",
-    "Requesty (catalog listing; account access not tested)",
-    "GitHub Copilot (GA listing; availability depends on plan and settings)"
+    "Codex (CLI 0.159.0 or later)",
+    "Microsoft Foundry",
+    "Amazon Bedrock",
+    "Google Cloud Gemini Enterprise Agent Platform (limited GA, Responses only)",
+    "OpenRouter",
+    "Vercel AI Gateway",
+    "Requesty",
+    "GitHub Copilot (availability depends on plan and settings)"
   ],
   "context_window": 1050000,
   "max_output": 128000,
@@ -48,93 +49,166 @@
     "input": 1.0,
     "output": 5.0,
     "cached_input": 0.05,
-    "notes": "OpenAI standard price per million tokens through 272K input; 30-minute cache write $1.25 and Responses 12-hour write $2.50; above 272K the full request costs 2x input and cache and 1.5x output; Batch and Flex half price, Fast 2x; regional processing adds 10% where available [model] [caching]"
+    "notes": "OpenAI standard rates through 272K input tokens; cache write $1.25 (30 minutes) or $2.50 (12 hours, Responses). Above 272K input the whole request bills $2 input, $0.10 cached, $7.50 output. Batch and Flex half price, Fast twice; regional processing adds 10% where available [pricing] [model]"
   },
   "benchmarks": [
     {
       "name": "Terminal-Bench 4.0",
       "score": 50.3,
-      "setting": "max; launch report does not name harness",
-      "harness": null,
+      "setting": "max",
+      "harness": "not named in the launch text",
       "measured_by": "maker",
       "source": "launch",
-      "read": "2026-10-27"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 48,
-      "setting": "max (index v4.3.2)",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-max",
-      "read": "2026-10-27"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 45,
-      "setting": "xhigh (index v4.3.2)",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-xhigh",
-      "read": "2026-10-27"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 44,
-      "setting": "high (index v4.3.2)",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-high",
-      "read": "2026-10-27"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 41,
-      "setting": "medium (index v4.3.2)",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-medium",
-      "read": "2026-10-27"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 36,
-      "setting": "low (index v4.3.2)",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-low",
-      "read": "2026-10-27"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 33,
-      "setting": "non-reasoning (index v4.3.2)",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-non-reasoning",
-      "read": "2026-10-27"
-    },
-    {
-      "name": "Artificial Analysis Coding Agent Index",
-      "score": 48,
-      "setting": "max (index v2.0)",
-      "harness": "Codex",
-      "measured_by": "independent",
-      "source": "aa-article",
-      "read": "2026-10-27"
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0 (Artificial Analysis run)",
       "score": 55.6,
-      "setting": "max; article chart does not name harness",
-      "harness": null,
+      "setting": "max; percent; pass@1 over 3 repeats (harness and scoring from the methodology page [aameth])",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
-      "source": "aa-article",
-      "read": "2026-10-27"
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis run)",
+      "score": 56.6,
+      "setting": "max; percent; pass@1 over 3 repeats of 66 tasks; the methodology rescores saved 4.0 outputs with 4.1 verifiers for models it ran on 4.0; whether this value is such a rescore is UNVERIFIED [aameth]",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 51.8,
+      "setting": "max; plus or minus 2.8, release-date column 2026-10-26; the board does not name who ran it",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "tbench40",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 53.3,
+      "setting": "max; 330 trials, plus or minus 3.1; entry lists OpenAI as agent organisation; the board does not name who ran it",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "tbench",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Vals run)",
+      "score": 51.01,
+      "setting": "max (effort from the model page [vals]); plus or minus 1.82",
+      "harness": "mini-SWE-agent",
+      "measured_by": "independent",
+      "source": "valstb",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index",
+      "score": 47,
+      "setting": "max (index v5.1, rounded)",
+      "harness": "Artificial Analysis evaluation suite",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index",
+      "score": 41,
+      "setting": "xhigh (index v5.1, rounded)",
+      "harness": "Artificial Analysis evaluation suite",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index",
+      "score": 38,
+      "setting": "high (index v5.1, rounded)",
+      "harness": "Artificial Analysis evaluation suite",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index",
+      "score": 34,
+      "setting": "medium (index v5.1, rounded)",
+      "harness": "Artificial Analysis evaluation suite",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index",
+      "score": 25,
+      "setting": "low (index v5.1, rounded)",
+      "harness": "Artificial Analysis evaluation suite",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index",
+      "score": 28,
+      "setting": "non-reasoning (index v5.1, rounded)",
+      "harness": "Artificial Analysis evaluation suite",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index",
+      "score": 48.6,
+      "setting": "max (index v2.1, read from page data, score times 100; page text names Terminal-Bench 4.1 as a component)",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "aa-coding",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vals Index",
+      "score": 59.84,
+      "setting": "max; plus or minus 1.06; the launch note on the page named index v2.2 and gave 60.17",
+      "harness": "not stated on the page",
+      "measured_by": "independent",
+      "source": "vals",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience hallucination rate (percent, lower is better)",
+      "score": 34.5,
+      "setting": "max",
+      "harness": "Artificial Analysis evaluation suite",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "MMMU-Pro (Artificial Analysis run, percent)",
+      "score": 84.7,
+      "setting": "max",
+      "harness": "Artificial Analysis evaluation suite",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "ToneBench Writing Score (out of 100)",
+      "score": 82.0,
+      "setting": "max; judged by language models on 10 reference scripts",
+      "harness": "not stated on the page",
+      "measured_by": "independent",
+      "source": "tonebench",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
-    "https://developers.openai.com/api/docs/guides/latest-model"
+    "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra",
+    "https://developers.openai.com/api/docs/guides/model-selection"
   ],
   "system_card": "https://deploymentsafety.openai.com/gpt-6-1-terra",
   "model_page": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
@@ -142,219 +216,400 @@
     {
       "id": "model",
       "url": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "guide",
-      "url": "https://developers.openai.com/api/docs/guides/latest-model",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "pricing",
-      "url": "https://developers.openai.com/api/docs/pricing",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "caching",
-      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "changelog",
-      "url": "https://developers.openai.com/api/docs/changelog",
-      "read": "2026-10-27",
+      "url": "https://developers.openai.com/api/docs/guides/latest-model/gpt-6-astra",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "selection",
       "url": "https://developers.openai.com/api/docs/guides/model-selection",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "work-codex",
+      "id": "pricing",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "caching",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "reasoning",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "images",
+      "url": "https://developers.openai.com/api/docs/guides/images-vision",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "computer-use",
+      "url": "https://developers.openai.com/api/docs/guides/tools-computer-use",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "functions",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "programmatic",
+      "url": "https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "async",
+      "url": "https://developers.openai.com/api/docs/guides/async-tool-calling",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "steering",
+      "url": "https://developers.openai.com/api/docs/guides/steering",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "multi-agent",
+      "url": "https://developers.openai.com/api/docs/guides/responses-multi-agent",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "compaction",
+      "url": "https://developers.openai.com/api/docs/guides/compaction",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "structured",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "fast",
+      "url": "https://developers.openai.com/api/docs/guides/fast-mode",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ultrafast",
+      "url": "https://developers.openai.com/api/docs/guides/ultrafast-mode",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "flex",
+      "url": "https://developers.openai.com/api/docs/guides/flex-processing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "background",
+      "url": "https://developers.openai.com/api/docs/guides/background",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "residency",
+      "url": "https://developers.openai.com/api/docs/guides/data-residency",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cyber",
+      "url": "https://developers.openai.com/api/docs/guides/safety-checks/cybersecurity",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "monitoring",
+      "url": "https://developers.openai.com/api/docs/guides/safety-checks/misalignment-monitoring",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "codex-models",
       "url": "https://learn.chatgpt.com/docs/models",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "system",
       "url": "https://deploymentsafety.openai.com/gpt-6-1-terra",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "launch",
       "url": "https://openai.com/index/introducing-gpt-6-1-terra/",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "azure-catalog",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "azure-regions",
-      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "aws-models",
-      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "openrouter",
-      "url": "https://openrouter.ai/openai/",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "azure-launch",
       "url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/gpt-6-1-terra-now-generally-available-in-microsoft-foundry-build-agents-that-see/4567769",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "azure-models",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-terra.html",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "aws-launch",
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/openai-gpt-6-1-terra-on-amazon-bedrock/",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "vertex",
+      "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai/gpt-6-1-terra",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "vertex-list",
+      "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/partner-models/openai",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "openrouter",
+      "url": "https://openrouter.ai/openai/gpt-6.1-terra",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "openrouter-api",
+      "url": "https://openrouter.ai/api/v1/models/openai/gpt-6.1-terra/endpoints",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "vercel",
       "url": "https://vercel.com/ai-gateway/models/gpt-6.1-terra",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "vercel-fast",
       "url": "https://vercel.com/ai-gateway/models/gpt-6.1-terra-fast",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "data-residency",
-      "url": "https://developers.openai.com/api/docs/guides/your-data",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "aa-max",
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
-      "read": "2026-10-27",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "aa-xhigh",
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-xhigh",
-      "read": "2026-10-27",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "aa-high",
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-high",
-      "read": "2026-10-27",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "aa-medium",
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-medium",
-      "read": "2026-10-27",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "aa-low",
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-low",
-      "read": "2026-10-27",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "aa-non-reasoning",
-      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra-non-reasoning",
-      "read": "2026-10-27",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "aa-article",
-      "url": "https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier",
-      "read": "2026-10-27",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "openrouter-terra",
-      "url": "https://openrouter.ai/openai/gpt-6.1-terra",
-      "read": "2026-10-27",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "openrouter-batch",
-      "url": "https://openrouter.ai/openai/gpt-6.1-terra:batch",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "requesty",
       "url": "https://www.requesty.ai/model/openai/gpt-6.1-terra",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "copilot",
       "url": "https://docs.github.com/en/copilot/reference/ai-models/supported-models",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "copilot-cloud",
       "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model",
-      "read": "2026-10-27",
+      "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-model",
+      "url": "https://artificialanalysis.ai/models/gpt-6-1-terra",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-article",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-1-terra-pushes-the-cost-efficiency-frontier",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding",
+      "url": "https://artificialanalysis.ai/agents/coding",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aameth",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals",
+      "url": "https://www.vals.ai/models/openai_gpt-6.1-terra",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "valstb",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tonebench",
+      "url": "https://benchmark.towardsai.com/models/gpt-6-1-terra-max.html",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tonebench-low",
+      "url": "https://benchmark.towardsai.com/models/gpt-6-1-terra-low.html",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "plotly",
+      "url": "https://plotly.com/blog/gpt-6-1-terra-plotly-data-analytics-bench/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "multiai",
+      "url": "https://multiai.co/blog/gpt-6-1-terra",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "goremy",
+      "url": "https://goremy.ai/blog/articles/gpt-6-1-terra-hands-on-test-results",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "hn-tools",
+      "url": "https://hn.algolia.com/api/v1/items/50695896",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],
-  "checked": "2026-10-27",
+  "checked": "2026-12-22",
   "unknown": [
-    "SWE-Bench Pro (Scale, public V2): independent result not verified",
-    "Terminal-Bench 4.0 on the tbench.ai leaderboard: result not verified; neither the maker report nor the Artificial Analysis article names the harness for its Terminal-Bench result",
-    "METR 50% time horizon: independent result not verified",
-    "Cloud provider access and prices: live account access was not tested; exact Bedrock rates and regions were not established by the sources checked"
+    "SWE-Bench Pro (Scale, public V2): no GPT-6.1 Terra row on the leaderboard page; its Terra row is GPT-5.6 [scale]",
+    "access: live account access on the cloud, router and Copilot routes was not tested",
+    "METR 50% time horizon: no GPT-6.1 Terra entry found on METR's time-horizon page [metr]"
   ]
 }

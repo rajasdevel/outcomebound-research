@@ -11,9 +11,12 @@
   "weights": "closed",
   "access": [
     "Gemini API (paid tier only)",
-    "Gemini Enterprise Agent Platform (GA; global, us and eu endpoints; verified enterprise customers in select regions) [cloud-model]",
-    "Google AI Studio (Google AI Ultra)",
-    "Antigravity agent in Gemini Managed Agents (selectable model)"
+    "Google AI Studio (paid API tier, or Google AI Ultra) [devguide]",
+    "Google Antigravity (Google AI Ultra) [devguide]",
+    "Gemini app and Google AI Mode [card]",
+    "Gemini platform on Google Cloud, also called Agent Platform on its pages (GA; global, us and eu; verified enterprise customers in select regions) [cloud]",
+    "Antigravity agent in Gemini Managed Agents (selectable model)",
+    "Fairwind Program: cyber-permissive variant on Agent Platform (allowlist; global and us) [cloud]"
   ],
   "context_window": 1048576,
   "max_output": 1048576,
@@ -23,7 +26,7 @@
       "image",
       "video",
       "audio",
-      "pdf"
+      "document"
     ],
     "output": [
       "text"
@@ -43,189 +46,353 @@
     "input": 4,
     "output": 20,
     "cached_input": 0.2,
-    "notes": "Gemini API paid tier, USD per million tokens from 2026-12-01. Earlier Standard rates were $2 input, $10 output and $0.10 cached input. Batch and Flex are $2/$10/$0.10 each. Priority is $7.20/$36/$0.36, up from $3.60/$18/$0.18. Output includes thinking. Implicit caching only. [api-pricing-dec1]"
+    "notes": "Gemini API standard paid rate since 2026-12-01 (introductory rate was 2 / 10 / 0.10). Batch and Flex 2 / 10 / 0.10. Priority 7.20 / 36 / 0.36. Invitation-only Contributor tier 2 / 10 / 0.10, with data used to improve products. Output includes thinking. Implicit caching only; from 2027-01-12 cache writes cost 1.25x input. [pricing] [caching]"
   },
   "benchmarks": [
     {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 55.1,
+      "setting": "high; page shows the integer, decimal read from page data",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 65.2,
-      "setting": "high; pass@1, averaged over three repeats per task across all 66 tasks",
-      "harness": "mini-swe-agent",
+      "setting": "high; 66 tasks, pass@1 averaged over three repeats",
+      "harness": "mini-swe-agent (Artificial Analysis)",
       "measured_by": "independent",
-      "source": "aa-terminal",
-      "read": "2026-11-24"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 60,
-      "setting": "high; v5.0.1",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-model",
-      "read": "2026-11-24"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 58,
-      "setting": "medium; v5.0.1",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-model",
-      "read": "2026-11-24"
-    },
-    {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 54,
-      "setting": "low; v5.0.1",
-      "harness": null,
-      "measured_by": "independent",
-      "source": "aa-model",
-      "read": "2026-11-24"
-    },
-    {
-      "name": "Artificial Analysis Coding Agent Index",
-      "score": 55.5,
-      "setting": "high; v2.1",
-      "harness": "Antigravity CLI",
-      "measured_by": "independent",
-      "source": "aa-coding",
-      "read": "2026-11-24"
+      "source": "aa-tb4",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.1",
-      "score": 64.6,
-      "setting": "high; component of Coding Agent Index v2.1",
-      "harness": "Antigravity CLI",
+      "score": 66.2,
+      "setting": "high; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers",
+      "harness": "mini-swe-agent (Artificial Analysis)",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 53.4,
+      "setting": "medium; page shows the integer, decimal read from page data",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0",
+      "score": 60.6,
+      "setting": "medium; 66 tasks, pass@1 averaged over three repeats, read from page data",
+      "harness": "mini-swe-agent (Artificial Analysis)",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 61.6,
+      "setting": "medium; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, read from page data",
+      "harness": "mini-swe-agent (Artificial Analysis)",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 50.2,
+      "setting": "low; page shows the integer, decimal read from page data",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0",
+      "score": 62.6,
+      "setting": "low; 66 tasks, pass@1 averaged over three repeats, read from page data",
+      "harness": "mini-swe-agent (Artificial Analysis)",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 62.1,
+      "setting": "low; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, read from page data",
+      "harness": "mini-swe-agent (Artificial Analysis)",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index (v2.1)",
+      "score": 55.5,
+      "setting": "high; three attempts per task, read from page data",
+      "harness": "Antigravity CLI 1.4.3",
       "measured_by": "independent",
       "source": "aa-coding",
-      "read": "2026-11-24"
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis coding-agent component)",
+      "score": 64.65,
+      "setting": "high; three attempts per task, read from page data",
+      "harness": "Antigravity CLI 1.4.3",
+      "measured_by": "independent",
+      "source": "aa-coding",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.1",
       "score": 64.5,
-      "setting": "high; public leaderboard; 95% CI ±3.2 percentage points",
+      "setting": "high; public board, 330 trials, 95% interval plus or minus 3.2 points; the board lists Google as agent and model organisation and does not say who ran the row; read from page data",
       "harness": "Antigravity CLI",
       "measured_by": "independent",
-      "source": "terminal-board",
-      "read": "2026-11-24"
+      "source": "tbench",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-sweep",
+      "score": 9.6,
+      "setting": "high (the highest setting); subtask-weighted reward",
+      "harness": "mini-swe-agent",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "OSWorld 2.1 (82-task offline subset)",
+      "score": 81.5,
+      "setting": "high (the highest setting); best of 3 runs, partial score, filtered replies counted as empty",
+      "harness": "Gemini computer-use harness",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Agents' Last Exam v1.1",
+      "score": 77.4,
+      "setting": "high (the highest setting); averaged rubric score, safety filters on",
+      "harness": "ALE-Claw",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "GraphWalks (256k to 1M, BFS F1)",
+      "score": 96.2,
+      "setting": "high (the highest setting); 200 problems",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "ExploitGym",
+      "score": 54.8,
+      "setting": "high (the highest setting); one attempt, benchmark mitigations off; 10 h timeout per task (53.5 at 6 h, safety report Figure 7.2); card says cyber results reflect Fairwind access",
+      "harness": "Antigravity",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SEC-bench Pro",
+      "score": 88.2,
+      "setting": "high (the highest setting); pass@1 over 3 attempts, 183 tasks; Fairwind access",
+      "harness": "Antigravity",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "CWE-bench v1",
+      "score": 71.0,
+      "setting": "programmatic pass@1 from the public board, quoted by Google; developed by Collinear AI and evaluated with Artificial Analysis",
+      "harness": "not stated",
+      "measured_by": "third-party-vendor",
+      "source": "eval",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
     "https://aistudio.google.com/docs/whats-new-gemini-4-carbon",
-    "https://aistudio.google.com/docs/choosing-a-model"
+    "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide"
   ],
   "system_card": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
   "model_page": "https://aistudio.google.com/docs/models/gemini-4-carbon",
   "sources": [
     {
-      "id": "api-pricing-dec1",
-      "url": "https://aistudio.google.com/docs/pricing#gemini-4-carbon",
-      "read": "2026-12-01",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "api-model",
-      "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
-      "read": "2026-11-24",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "api-guide",
+      "id": "guide",
       "url": "https://aistudio.google.com/docs/whats-new-gemini-4-carbon",
-      "read": "2026-11-24",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "api-release",
-      "url": "https://aistudio.google.com/docs/changelog#11-10-2026",
-      "read": "2026-11-24",
+      "id": "long-decode-gc",
+      "url": "https://aistudio.google.com/docs/long-decode.md?generate-content=true",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "api-lifecycle",
-      "url": "https://aistudio.google.com/docs/deprecations#gemini-4-models",
-      "read": "2026-11-24",
+      "id": "devguide",
+      "url": "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "model-choice",
-      "url": "https://aistudio.google.com/docs/choosing-a-model",
-      "read": "2026-11-24",
+      "id": "model",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-carbon",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-carbon",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "thinking",
+      "url": "https://aistudio.google.com/docs/thinking",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "antigravity",
+      "url": "https://aistudio.google.com/docs/antigravity-agent",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "caching",
+      "url": "https://aistudio.google.com/docs/caching",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://aistudio.google.com/docs/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://aistudio.google.com/docs/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://aistudio.google.com/docs/deprecations",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "launch",
       "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
-      "read": "2026-11-24",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "model-card",
+      "id": "card",
       "url": "https://deepmind.google/models/model-cards/gemini-4-carbon/",
-      "read": "2026-11-24",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "cloud-model",
-      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-carbon",
-      "read": "2026-11-24",
+      "id": "safety",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "eval",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_model_evaluation.pdf",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "aa-model",
       "url": "https://artificialanalysis.ai/models/gemini-4-carbon",
-      "read": "2026-11-24",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-tb4",
+      "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
       "id": "aa-coding",
       "url": "https://artificialanalysis.ai/agents/coding-agents",
-      "read": "2026-11-24",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
-      "id": "terminal-board",
-      "url": "https://www.tbench.ai/",
-      "read": "2026-11-24",
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
-      "id": "scale-board",
-      "url": "https://labs.scale.com/leaderboard/swe_bench_pro",
-      "read": "2026-11-24",
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
-      "id": "metr-horizons",
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
       "url": "https://metr.org/time-horizons/",
-      "read": "2026-11-24",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "aa-terminal",
-      "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
-      "read": "2026-11-24",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     }
   ],
-  "checked": "2026-11-24",
+  "checked": "2026-12-22",
   "unknown": [
-    "SWE-Bench Pro (Scale, public V2): no matching public result found in the Scale page returned",
-    "METR 50% time horizon: no matching estimate found in the time-horizon page returned"
+    "SWE-Bench Pro (Scale, public V2): the V2 board read on 2026-12-22 has no row for this model [scale]",
+    "METR 50% time horizon: METR no longer updates its time-horizons page, which has no estimate for this model [metr]"
   ]
 }

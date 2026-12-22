@@ -10,94 +10,429 @@
   "retires": null,
   "weights": "open (Amazon Ergo Open-Weights License)",
   "access": [
-    "Amazon Bedrock Runtime via US or Global cross-Region inference",
+    "Amazon Bedrock Runtime via US or Global cross-Region inference (Responses, Chat Completions, Converse, InvokeModel)",
     "Amazon Bedrock AgentCore managed harness via Bedrock Converse",
-    "Self-hosted weights from Hugging Face"
+    "Kiro",
+    "Amazon SageMaker AI (fine-tuning)",
+    "Self-hosted weights from Hugging Face",
+    "Third-party hosts listed on OpenRouter"
   ],
   "context_window": 1048576,
   "max_output": 131072,
   "modalities": {
-    "input": ["text"],
-    "output": ["text"]
+    "input": [
+      "text"
+    ],
+    "output": [
+      "text"
+    ]
   },
   "voice": null,
   "reasoning": {
-    "control": "effort",
-    "levels": ["low", "medium", "high", "xhigh", "max"],
+    "control": "always-on",
+    "levels": [],
     "default": null
   },
   "pricing_usd_per_mtok": {
     "input": 1.0,
     "output": 3.0,
     "cached_input": 0.03,
-    "notes": "Bedrock Global profile, USD per million tokens; cache writes $1.25 (30 minutes). US profile: $1.10 input, $3.30 output, $0.033 cache read and $1.375 cache write."
+    "notes": "Bedrock Global profile: the input and output rates are the same on Standard, Flex and Batch. Cache read $0.03 and cache write $1.25 (30 minutes) are Standard-tier on-demand rates; AWS says the batch inference API has no prompt caching. US profile, Standard tier: $1.10 input, $3.30 output, $0.033 cache read, $1.375 cache write."
   },
   "benchmarks": [
     {
-      "name": "Artificial Analysis Intelligence Index v5.0.2",
-      "score": 38,
-      "setting": "Standard index aggregate, which includes Terminal-Bench 4.1",
-      "harness": "Artificial Analysis Intelligence Index evaluation; model page gives no Ergo-specific effort",
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 34.8,
+      "setting": "page shows 35; no effort stated",
+      "harness": "Artificial Analysis",
       "measured_by": "independent",
       "source": "ergo-aa",
-      "read": "2026-12-02"
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0",
+      "score": 42.93,
+      "setting": "percent, mean of three pass@1 runs, 8-hour task limit, no step cap; labelled max effort on the model page (AWS says effort values do not change how much Ergo reasons on Bedrock); archived board",
+      "harness": "mini-swe-agent (Vals AI)",
+      "measured_by": "independent",
+      "source": "vals-tb40",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0",
       "score": 46.2,
-      "setting": "Pass@1, percent",
-      "harness": "Amazon evaluation; the weights card and the community leaderboard entry do not name the harness",
+      "setting": "percent, pass@1",
+      "harness": "Amazon run; harness not named",
       "measured_by": "maker",
       "source": "ergo-weights",
-      "read": "2026-12-02"
+      "read": "2026-12-22"
     },
     {
-      "name": "Terminal-Bench 4.1 (Artificial Analysis evaluation)",
+      "name": "Terminal-Bench 4.1",
       "score": 49.0,
-      "setting": "Percent; the model page gives no Ergo-specific effort",
-      "harness": "Artificial Analysis Intelligence Index evaluation",
+      "setting": "percent; the model page states no effort",
+      "harness": "mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, 500-step cap",
       "measured_by": "independent",
       "source": "ergo-aa",
-      "read": "2026-12-02"
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 33.94,
+      "setting": "percent, plus or minus 3.8 (95% interval), 112 successes in 330 trials, labelled max effort; the board does not name who ran the row",
+      "harness": "mini-swe-agent, tbench.ai leaderboard",
+      "measured_by": "independent",
+      "source": "tbench",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 43.94,
+      "setting": "percent, entry \"Ergo 1.0\" (provider Bedrock, max effort label); its 4.0 runs regraded with 4.1 verifiers; mean of three pass@1 runs, 8-hour task limit, no step cap",
+      "harness": "mini-swe-agent (Vals AI)",
+      "measured_by": "independent",
+      "source": "vals-tb41",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 48.99,
+      "setting": "percent, entry \"Ergo 1.0 (12/11/26)\"; no effort label on its model page; absent from the 4.0 archive; mean of three pass@1 runs, 8-hour task limit, no step cap",
+      "harness": "mini-swe-agent (Vals AI)",
+      "measured_by": "independent",
+      "source": "vals-tb41",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vals Index (v2.3)",
+      "score": 56.59,
+      "setting": "percent, entry \"Ergo 1.0\" (provider Bedrock, max effort label); index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1",
+      "harness": "Vals AI benchmark harnesses",
+      "measured_by": "independent",
+      "source": "vals-index",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vals Index (v2.3)",
+      "score": 57.48,
+      "setting": "percent, entry \"Ergo 1.0 (12/11/26)\"; index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1",
+      "harness": "Vals AI benchmark harnesses",
+      "measured_by": "independent",
+      "source": "vals-index",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "FrontierCode-AA 2.0",
+      "score": 28.8,
+      "setting": "percent; the model page states no effort",
+      "harness": "Stirrup (Artificial Analysis), 132 tasks, three attempts per task, 500-turn cap",
+      "measured_by": "independent",
+      "source": "ergo-aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AutomationBench-AA v1.5",
+      "score": 70.1,
+      "setting": "percent; the model page states no effort",
+      "harness": "AutomationBench multi-turn environment (Artificial Analysis), 100 private tasks, three runs per task, 50-turn cap",
+      "measured_by": "independent",
+      "source": "ergo-aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench-Science 0.1",
+      "score": 19.5,
+      "setting": "percent; the model page states no effort",
+      "harness": "mini-swe-agent (Artificial Analysis), 70 tasks, pass@1 over three repeats, 1,000-step cap",
+      "measured_by": "independent",
+      "source": "ergo-aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 non-hallucination rate (higher is better)",
+      "score": 77.37,
+      "setting": "percent; the model page states no effort",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "ergo-aa",
+      "read": "2026-12-22"
     },
     {
       "name": "DeepSWE",
       "score": 74.2,
-      "setting": "Pass@1, percent",
-      "harness": "Amazon evaluation; the release table does not name the harness",
+      "setting": "percent, pass@1",
+      "harness": "Amazon run; harness not named",
       "measured_by": "maker",
-      "source": "ergo-launch-report",
-      "read": "2026-12-02"
+      "source": "ergo-report",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "FrontierSWE v2",
+      "score": 31.5,
+      "setting": "score; the AI Service Card gives 32.0",
+      "harness": "Amazon run; harness not named",
+      "measured_by": "maker",
+      "source": "ergo-report",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [],
   "system_card": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
   "model_page": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
   "sources": [
-    {"id": "ergo-bedrock", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-launch", "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-launch-report", "url": "https://www.aboutamazon.com/amazon-ergo", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-agentcore", "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-coding-tools", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-web-search", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.md", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-cache", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.md", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-weights", "url": "https://huggingface.co/Amazon-FMR/Ergo", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-license", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-service-card", "url": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-aa", "url": "https://artificialanalysis.ai/models/amazon-ergo", "read": "2026-12-02", "kind": "M", "quote": null},
-    {"id": "ergo-tbench", "url": "https://huggingface.co/datasets/harborframework/terminal-bench?eval_result=Amazon-FMR/Ergo&leaderboard_task_id=terminalbench_4", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "ergo-tbench-submission", "url": "https://huggingface.co/Amazon-FMR/Ergo/discussions/4", "read": "2026-12-02", "kind": "L", "quote": null},
-    {"id": "scale-swe-pro-v2", "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2", "read": "2026-12-02", "kind": "M", "quote": null},
-    {"id": "aa-coding-agents", "url": "https://artificialanalysis.ai/agents/coding-agents", "read": "2026-12-02", "kind": "M", "quote": null},
-    {"id": "metr-time-horizons", "url": "https://metr.org/time-horizons/", "read": "2026-12-02", "kind": "M", "quote": null}
+    {
+      "id": "ergo-bedrock",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-coding-tools",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-coding-tools.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-license-faq",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0-license.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-license",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-weights",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-tbench-submission",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/discussions/4",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-template",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo/blob/main/chat_template.jinja",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-launch",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-report",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-agentcore",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-harness-amazon-ergo/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-web-search",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-cache",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-quotas",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-structured",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-history",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-service-card",
+      "url": "https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-vllm",
+      "url": "https://recipes.vllm.ai/Amazon-FMR/Ergo",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-sglang",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/Amazon/Ergo",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ergo-aa",
+      "url": "https://artificialanalysis.ai/models/amazon-ergo",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "ergo-aa-prov",
+      "url": "https://artificialanalysis.ai/models/amazon-ergo/providers",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-meth",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals",
+      "url": "https://www.vals.ai/models/amazon_ergo-1.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-1211",
+      "url": "https://www.vals.ai/models/amazon_ergo-1.0-2026-12-11",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb40",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-index",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aws-quotas",
+      "url": "https://docs.aws.amazon.com/general/latest/gr/bedrock.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "causal",
+      "url": "https://causalsecurity.com/research/amazon-ergo-security-assessments",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "openrouter",
+      "url": "https://openrouter.ai/api/v1/models/amazon/ergo-1.0/endpoints",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "scale-swe-pro-v2",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding-agents",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr-time-horizons",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aws-pricing",
+      "url": "https://aws.amazon.com/bedrock/pricing/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    }
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-22",
   "unknown": [
-    "reasoning.default: AWS examples use medium; they do not identify the default or establish the same controls for self-hosted weights",
-    "prompting_guides: Amazon documents harness setup and gives examples; no dedicated Ergo prompt guide was verified",
-    "knowledge cutoff: the AWS Bedrock card gives May 2026 and the published weights card gives June 2026; the reason for the difference is unknown",
-    "SWE-Bench Pro (Scale, public V2): no Ergo result verified on the public leaderboard",
-    "Artificial Analysis Coding Agent Index: no Ergo result verified on the coding-agent leaderboard",
-    "METR 50% time horizon: no Ergo result verified"
+    "reasoning.default: AWS says the effort level is fixed; values from low to max are accepted and have no effect, so there is no default to choose",
+    "reasoning.levels: the list is empty because reasoning is fixed; low, medium, high, xhigh and max are accepted and have no effect",
+    "prompting_guides: no Ergo prompting guide was found in the Bedrock guide index or the weights repository",
+    "SWE-Bench Pro (Scale, public V2): no Ergo row on the leaderboard",
+    "Artificial Analysis Coding Agent Index: no Ergo row on the coding-agent page",
+    "METR 50% time horizon: no Ergo result on the page"
   ]
 }

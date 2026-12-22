@@ -12,7 +12,7 @@
   "access": [
     "Hugging Face weights (thinkingmachines/Inkling-Small)",
     "Thinking Machines first-party API (Tinker)",
-    "Tinker serverless inference (beta)",
+    "Tinker model table, 64K and 256K; not in the Serving (Beta) table [as-of 2026-12-22] [tinker-pricing-dec22]",
     "Hugging Face Inference Endpoints",
     "SGLang",
     "vLLM",
@@ -39,10 +39,10 @@
     "default": null
   },
   "pricing_usd_per_mtok": {
-    "input": 0.3,
-    "output": 1.2,
-    "cached_input": 0.06,
-    "notes": "Tinker serverless inference (beta) list price for the 256K NVFP4 sampling endpoint; Artificial Analysis shows the same input and output for Thinking Machines' API. Tinker's fine-tuning table lists sampling at 64K as 1.16 prefill and 2.88 sample, shown at 0.58 and 1.44 during a limited-time 50% discount"
+    "input": 0.58,
+    "output": 1.44,
+    "cached_input": 0.116,
+    "notes": "[as-of 2026-12-22] The price fields are the prefill, cached and sample prices in Tinker's model table, read 2026-12-22 [tinker-pricing-dec22]. Historical, read 2026-10-03: 0.30 input, 1.20 output and 0.06 cached, the Tinker serverless inference (beta) list price for the 256K NVFP4 sampling endpoint; Artificial Analysis shows the same input and output for Thinking Machines' API. Tinker's fine-tuning table then listed sampling at 64K as 1.16 prefill and 2.88 sample, shown at 0.58 and 1.44 during a limited-time 50% discount. The 2026-12-22 table shows 0.58 and 1.44 for this model with no discount label"
   },
   "benchmarks": [
     {
@@ -125,6 +125,24 @@
       "measured_by": "maker",
       "source": "hf-inkling-small",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 0.9,
+      "setting": "the board shows the effort label \"none\"; its meaning for the model's thinking setting is UNVERIFIED; +/-0.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 0.9,
+      "setting": "the board shows the effort label \"none\"; its meaning for the model's thinking setting is UNVERIFIED; +/-0.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -213,6 +231,13 @@
       "quote": null
     },
     {
+      "id": "tinker-pricing-dec22",
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
       "id": "tinker-pricing",
       "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
       "read": "2026-10-03",
@@ -225,12 +250,26 @@
       "read": "2026-10-03",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model)",
-    "Terminal-Bench 4.0: no standalone score; Artificial Analysis counts Terminal-Bench 4.0 inside its v4.3.2 index without per-model numbers, and the tbench.ai leaderboard rows did not render for the fetcher",
+    "Terminal-Bench 4.0 inside the Artificial Analysis v4.3.2 index: no per-model number was found",
     "Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03",
     "METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08)",
     "max_output: not stated on the model card, Tinker's pages or Artificial Analysis",

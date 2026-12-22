@@ -21,6 +21,8 @@ sources:
   - https://metr.org/time-horizons/
   - https://metr.org/assets/benchmark_results_1_1.yaml
   - https://artificialanalysis.ai/models/gpt-6-2-astra
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # GPT-6.2 Astra
@@ -48,13 +50,13 @@ and Codex availability on 2026-11-17. [launch, api-changelog, system-card, model
 | Modalities | input text, image; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max |
 | Price | $8 in / $40 out per Mtok; cached input $0.4; Standard, up to 272,000 input tokens. Cache writes cost $10 and $20 per million tokens for 30 minutes and 12 hours respectively. Above 272,000 input tokens, the whole request bills at 2x input and cache rates and 1.5x output. Batch is 50% and Fast is 2x the applicable Standard rate. Ultrafast is 3x through 2027-02-28 and 6x from 2027-03-01 (Pacific time). Flex is unavailable. Eligible 2h and 8h Standard background requests are 30% and 40% below Standard respectively. Regional processing adds 10%. [api-pricing, gpt62-guide, background-guide] |
-| Key benchmarks | Terminal-Bench 4.0 (Artificial Analysis evaluation): 64.1 (max, pass@1 averaged across three repeats per task, mini-swe-agent, independent) [aa-tbench-4-0](https://artificialanalysis.ai/evaluations/terminalbench-4-0); Artificial Analysis Intelligence Index v5.0.1: 62 (max, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Intelligence Index v5.0.1: 62 (xhigh, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Intelligence Index v5.0.1: 60 (high, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Intelligence Index v5.0.1: 57 (medium, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Intelligence Index v5.0.1: 46 (low, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Coding Agent Index (percent): 53.47 (max; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (percent): 53.12 (xhigh; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (percent): 52.28 (high; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (percent): 49.06 (medium; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (percent): 35.58 (low; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents) |
+| Key benchmarks | Terminal-Bench 4.1 (tbench.ai leaderboard): 62.1 (max; +/-2.3 as the board shows it; rendered 4.1 board; the board does not say who ran the row, Codex, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (Artificial Analysis evaluation): 64.1 (max, pass@1 averaged across three repeats per task, mini-swe-agent, independent) [aa-tbench-4-0](https://artificialanalysis.ai/evaluations/terminalbench-4-0); Artificial Analysis Intelligence Index v5.0.1: 62 (max, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Intelligence Index v5.0.1: 62 (xhigh, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Intelligence Index v5.0.1: 60 (high, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Intelligence Index v5.0.1: 57 (medium, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Intelligence Index v5.0.1: 46 (low, independent) [aa-model](https://artificialanalysis.ai/models/gpt-6-2-astra); Artificial Analysis Coding Agent Index (percent): 53.47 (max; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (percent): 53.12 (xhigh; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (percent): 52.28 (high; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (percent): 49.06 (medium; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (percent): 35.58 (low; evaluator labels the page v2.1, component version for row unconfirmed, Codex, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | none recorded |
 | Prompting guides | [developers.openai.com/api/docs/guides/latest-model](https://developers.openai.com/api/docs/guides/latest-model); [developers.openai.com/api/docs/guides/reasoning](https://developers.openai.com/api/docs/guides/reasoning) |
 | System card | [deploymentsafety.openai.com/gpt-6-2-astra-sol](https://deploymentsafety.openai.com/gpt-6-2-astra-sol) |
 | Model page | [developers.openai.com/api/docs/models/gpt-6.2-astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra) |
 | Card checked | 2026-11-24 |
-| Not found | reasoning.default: OpenAI recommends medium for new integrations. Its model page and reasoning guide do not state the server default for this model. Artificial Analysis lists medium as its default effort metadata.; SWE-Bench Pro (Scale, public V2): no row for this model in Scale's public V2 leaderboard on the read date.; Terminal-Bench 4.0 (tbench.ai leaderboard): no verified row for this model in the evaluator's 4.0 view. Its current 4.1 result is a different variant.; METR 50% time horizon: neither METR's published results page nor its linked Time Horizon 1.1 data contains this model.; Artificial Analysis Coding Agent Index component version: the page labels the current suite v2.1 with Terminal-Bench 4.1. The cited row's embedded dataset label says Terminal-Bench v4. The exact minor version for that component of the row is unconfirmed.; access: the cited sources do not establish general availability through Google Cloud or a listing through Microsoft Foundry or Amazon Bedrock. |
+| Not found | reasoning.default: OpenAI recommends medium for new integrations. Its model page and reasoning guide do not state the server default for this model. Artificial Analysis lists medium as its default effort metadata.; SWE-Bench Pro (Scale, public V2): no row for this model in Scale's public V2 leaderboard on the read date.; Terminal-Bench 4.0 (tbench.ai leaderboard): the rendered 4.0 board has no row for this model (read 2026-12-22); the 4.1 board has one; METR 50% time horizon: neither METR's published results page nor its linked Time Horizon 1.1 data contains this model.; Artificial Analysis Coding Agent Index component version: the page labels the current suite v2.1 with Terminal-Bench 4.1. The cited row's embedded dataset label says Terminal-Bench v4. The exact minor version for that component of the row is unconfirmed.; access: the cited sources do not establish general availability through Google Cloud or a listing through Microsoft Foundry or Amazon Bedrock. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -160,6 +162,10 @@ the run and `indexScore` gives the score as a fraction. The page labels the curr
 and names Terminal-Bench 4.1, while the data attached to these rows labels the component
 Terminal-Bench v4 without the minor version. [M, aa-model, aa-tbench-4-0, aa-coding-agents]
 
+The tbench.ai board for Terminal-Bench 4.1 gives this model 62.1% ± 2.3 in Codex at `max`; it does
+not name who ran the row. The 4.0 board has no row for it. [as-of 2026-12-22]
+[M, tbench-41-dec22, tbench-40-dec22]
+
 In OpenAI's internal GDPval v2 evaluation of professional workflows, this model scored
 6.2 percentage points above GPT-6 Astra. The launch prose gives the difference.
 [L, launch]
@@ -169,8 +175,8 @@ In OpenAI's internal GDPval v2 evaluation of professional workflows, this model 
 - OpenAI's server default for effort remains unverified. Its migration guide recommends `medium`,
   which is also the default in Artificial Analysis metadata. [gpt62-guide, reasoning-guide, aa-model]
 - Scale's public SWE-Bench Pro V2 leaderboard and METR's Time Horizon 1.1 data have no result
-  for this model on the read date. The Terminal-Bench host's 4.0 view did not yield a verified row.
-  [scale-swe-pro-v2, metr-horizons, metr-horizon-data, tbench-4-0]
+  for this model on the read date.
+  [scale-swe-pro-v2, metr-horizons, metr-horizon-data]
 - Public Google Cloud availability, and access through Microsoft Foundry or Amazon Bedrock,
   remain unverified here. OpenAI lists Google Cloud as private preview. [model-page]
 
@@ -197,3 +203,5 @@ In OpenAI's internal GDPval v2 evaluation of professional workflows, this model 
 | metr-horizons | https://metr.org/time-horizons/ | M | 2026-11-24 |
 | metr-horizon-data | https://metr.org/assets/benchmark_results_1_1.yaml | M | 2026-11-24 |
 | aa-model | https://artificialanalysis.ai/models/gpt-6-2-astra | M | 2026-11-24 |
+| tbench-40-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 (rendered in a browser) | M | 2026-12-22 |
+| tbench-41-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.1 (rendered in a browser) | M | 2026-12-22 |

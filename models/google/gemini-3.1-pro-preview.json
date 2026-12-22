@@ -135,7 +135,7 @@
       "score": 77.1,
       "setting": "thinking (high); ARC Prize verified, semi-private set",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-1-pro-card",
       "read": "2026-10-03"
     },
@@ -171,7 +171,7 @@
       "score": 69.2,
       "setting": "thinking (high); public set, figure from Turing per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-1-pro-card",
       "read": "2026-10-03"
     },
@@ -192,6 +192,24 @@
       "measured_by": "maker",
       "source": "gemini-3-1-pro-card",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 2.7,
+      "setting": "high; +/-1.7 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Antigravity CLI",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 2.7,
+      "setting": "high; +/-1.7 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Antigravity CLI",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -383,12 +401,25 @@
       "read": "2026-10-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "knowledge cutoff: the Gemini 3 guide gives January 2025 for Gemini 3 models in general; the 3.1 Pro model card states none",
-    "Terminal-Bench 4.0: no row on the tbench.ai leaderboard; Artificial Analysis's Argon article implies about 4 (57 minus a 53-point gain) but that is a derivation, so no value is recorded",
     "Artificial Analysis Coding Agent Index: Artificial Analysis shows no value for this model on its pages",
     "METR p50 and p80 values were read on 2026-10-03 from the data embedded in METR's page (last updated 2026-05-08); the visible page text does not render them",
     "shutdown date: none published; the models page says preview models get at least two weeks notice",

@@ -1,0 +1,311 @@
+{
+  "id": "gemini-3-pro-image",
+  "name": "Gemini 3 Pro Image (Nano Banana Pro)",
+  "maker": "Google",
+  "family": "Gemini Image (Nano Banana)",
+  "class": "Gemini Nano Banana Pro",
+  "generation": "3",
+  "released": "2025-11-20",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Gemini API (paid tier)",
+    "Google AI Studio",
+    "Gemini platform on Google Cloud, also called Agent Platform (global)",
+    "Gemini app (launch post, November 2025; limited quota on the free tier)",
+    "AI Mode in Google Search (at launch: US, Google AI Pro and Ultra)",
+    "NotebookLM (at launch: subscribers)",
+    "Google Ads and Google Workspace Slides and Vids (at launch: rolling out)"
+  ],
+  "context_window": 65536,
+  "max_output": 32768,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text",
+      "image"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "always-on",
+    "levels": [
+      "high"
+    ],
+    "default": "high"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 2.0,
+    "output": 120.0,
+    "cached_input": null,
+    "notes": "Gemini API standard paid tier, no free tier. Output is the image rate; text and thinking output is 12.00. Per image: 1K or 2K 0.134 (1,120 tokens), 4K 0.24 (2,000); input image 560 tokens, 0.0011. Grounding: 5,000 search requests a month free across Gemini 3 and newer models, then 14 per 1,000. Agent Platform lists cached input at 0.20. By default the Gemini API caps a project at 1,500 search requests a day. Batch is supported; the Gemini API pricing page shows no batch rate, and the Cloud price list gives Flex and batch at 1.00 input, 6.00 text output and 60.00 image output."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Image Arena, Text to Image (AA-Image-T2I v2.1), Elo",
+      "score": 1117,
+      "setting": "95% interval 1107 to 1127, 16,817 samples; rank 22, rank range 20 to 25",
+      "harness": "Artificial Analysis blind pairwise votes by its private evaluators",
+      "measured_by": "independent",
+      "source": "aa-t2i",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Image Arena, Editing (AA-Image-Editing v2.1), Elo",
+      "score": 1114,
+      "setting": "95% interval 1103 to 1125, 17,621 samples; rank 28, rank range 25 to 29",
+      "harness": "Artificial Analysis blind pairwise votes by its private evaluators",
+      "measured_by": "independent",
+      "source": "aa-edit",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Google human evaluation (Nov 2025 card), General Text-to-Image, Elo",
+      "score": 1094,
+      "setting": "November 2025 card for the preview-period release, no API id named; Search on; 1094 +/- 16",
+      "harness": "Google prompt sets",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Google human evaluation (Nov 2025 card), General Image Editing, Elo",
+      "score": 1127,
+      "setting": "November 2025 card for the preview-period release, no API id named; Search on; 1127 +/- 13",
+      "harness": "Google prompt sets",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Google human evaluation (Nov 2025 card), Text Rendering, Elo",
+      "score": 1198,
+      "setting": "November 2025 card for the preview-period release, no API id named; Search on; 1198 +/- 18",
+      "harness": "Google prompt sets",
+      "measured_by": "maker",
+      "source": "model-card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "GenOlympiad, strict score (0-100)",
+      "score": 23.9,
+      "setting": "801-prompt set, Table 1; relaxed score 40.0; best of the text-to-image models in the paper; paper names Nano Banana Pro with no API id, so the build is UNVERIFIED",
+      "harness": "authors' automated question-based grading, Gemini 2.5 Flash as default judge",
+      "measured_by": "independent",
+      "source": "genolympiad",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://ai.google.dev/gemini-api/docs/image-generation",
+    "https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices",
+    "https://blog.google/products-and-platforms/products/gemini/prompting-tips-nano-banana-pro/"
+  ],
+  "system_card": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf",
+  "model_page": "https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-image",
+  "sources": [
+    {
+      "id": "model-page",
+      "url": "https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-image",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "model-card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "card-21",
+      "url": "https://deepmind.google/models/model-cards/nano-banana-2-1/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-model",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-pro-image",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "image-guide",
+      "url": "https://ai.google.dev/gemini-api/docs/image-generation",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "genc-guide",
+      "url": "https://ai.google.dev/gemini-api/docs/generate-content/image-generation",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://ai.google.dev/gemini-api/docs/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "rate-limits",
+      "url": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://ai.google.dev/gemini-api/docs/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://ai.google.dev/gemini-api/docs/deprecations",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "thinking",
+      "url": "https://ai.google.dev/gemini-api/docs/thinking",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "safety-settings",
+      "url": "https://ai.google.dev/gemini-api/docs/safety-settings",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-best",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-limits",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-rai",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-responsible-ai",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-pricing",
+      "url": "https://cloud.google.com/model-garden/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-t2i",
+      "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-edit",
+      "url": "https://artificialanalysis.ai/image/leaderboard/editing",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "launch-blog",
+      "url": "https://blog.google/innovation-and-ai/products/nano-banana-pro/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "prompt-tips",
+      "url": "https://blog.google/products-and-platforms/products/gemini/prompting-tips-nano-banana-pro/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "genolympiad",
+      "url": "https://arxiv.org/html/2610.26850",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "banana100",
+      "url": "https://arxiv.org/html/2604.03400",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "safety-report",
+      "url": "https://arxiv.org/html/2601.10527v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "wisp",
+      "url": "https://arxiv.org/abs/2608.00490",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "low-level",
+      "url": "https://arxiv.org/abs/2512.15110",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "woolf",
+      "url": "https://minimaxir.com/2025/12/nano-banana-pro/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "willison",
+      "url": "https://simonwillison.net/2025/Nov/20/nano-banana-pro/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "pricing_usd_per_mtok.cached_input: the Gemini API model page marks context caching as not supported and lists no cached rate; the Agent Platform figure is in notes",
+    "retires: the Gemini API lists no shutdown date; Google Cloud's model page gives a retirement date of 2027-05-28 or later",
+    "SWE-Bench Pro: not applicable, an image-generation model has no result on this coding benchmark",
+    "Terminal-Bench 4.0: not applicable to an image-generation model",
+    "Artificial Analysis Intelligence Index: not applicable, it scores text models; the image arena Elo is recorded instead",
+    "Artificial Analysis Coding Agent Index: not applicable to an image-generation model",
+    "METR 50% time horizon: not applicable to an image-generation model"
+  ]
+}

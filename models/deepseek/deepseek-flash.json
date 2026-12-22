@@ -47,6 +47,33 @@
   },
   "benchmarks": [
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 40.0,
+      "setting": "the earlier 1017 revision; max; +/-3.7 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 38.5,
+      "setting": "the earlier 1017 revision; max; +/-3.8 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 57.0,
+      "setting": "listed as DeepSeek V4.1 Flash 1214; max; +/-3.6 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 31.2,
       "setting": "September 2026 V4.1-Flash, before 1017; max effort (scalar 100), Pass@1, 1M context",
@@ -600,6 +627,20 @@
       "read": "2026-12-20",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -607,7 +648,6 @@
     "SWE-Bench Pro (Scale, public V2): not listed on Scale's table (11 models, none from DeepSeek)",
     "Artificial Analysis Coding Agent Index: no DeepSeek entry readable on the page (scores rendered as not publicly available)",
     "METR 50% time horizon: no DeepSeek V4 or V4.1 model listed; the page's update log names only DeepSeek-R1 (2025-03-06) and DeepSeek-V3 (2025-06-27) among DeepSeek models, and the graph itself did not render in the page text",
-    "Terminal-Bench 4.0 on the official tbench.ai leaderboard: the rows did not render in the text read; the independent value is Artificial Analysis's 27%, and the 31.2 is the maker's",
     "pricing_usd_per_mtok: the input and cached-input figures are peak prices; no flat standard rate exists",
     "context_window: the maker says 1M; whether that is 1,000,000 or 1,048,576 tokens is not stated (the card uses 1,000,000, as Artificial Analysis lists it)",
     "access: no cloud-marketplace listing (Bedrock, Vertex, Azure) was confirmed on the maker's pages",

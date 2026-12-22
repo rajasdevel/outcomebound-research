@@ -50,6 +50,24 @@
   },
   "benchmarks": [
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 20.3,
+      "setting": "high; +/-3.1 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Grok Build",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 19.7,
+      "setting": "high; +/-3.1 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Grok Build",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 20.3,
       "setting": "high",
@@ -442,6 +460,20 @@
       "url": "https://docs.x.ai/developers/models/grok-4.6",
       "read": "2026-11-03",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],

@@ -6,22 +6,22 @@
   "class": "Inkling",
   "generation": null,
   "released": "2026-07-15",
-  "status": "ga",
-  "retires": null,
+  "status": "deprecated",
+  "retires": "2026-12-14",
   "weights": "open (Apache-2.0)",
   "access": [
     "Hugging Face weights (thinkingmachines/Inkling)",
-    "Tinker API (Thinking Machines)",
+    "Tinker API (Thinking Machines): retired on 2026-12-14 [as-of 2026-12-22] [tinker-deprecations]",
     "Together AI on-demand dedicated endpoints. Serverless access ended 2026-12-09 [as-of 2026-12-20] [together-inkling-dec20]",
     "Fireworks",
-    "Modal",
+    "Modal (on OpenRouter): 1,048,576 context, 262,144 maximum completion tokens [as-of 2026-12-22] [openrouter-inkling-dec22]",
     "Databricks",
     "Baseten",
     "SGLang",
     "vLLM",
     "llama.cpp",
     "Transformers",
-    "Cloudflare Workers AI"
+    "Cloudflare Workers AI: listed through Tinker's endpoint on 2026-10-03; current route UNVERIFIED after Tinker's retirement [as-of 2026-12-22] [cloudflare-inkling]"
   ],
   "context_window": 1000000,
   "max_output": null,
@@ -50,29 +50,29 @@
     "default": "high"
   },
   "pricing_usd_per_mtok": {
-    "input": 1.0,
-    "output": 4.05,
-    "cached_input": 0.17,
-    "notes": "Tinker serverless inference (beta) list price for the 256K NVFP4 sampling endpoint; Artificial Analysis shows the same input and output for Thinking Machines' API. Tinker's fine-tuning table lists sampling at 64K as 3.74 prefill and 9.36 sample, shown at 1.87 and 4.68 during a limited-time 50% discount (the figures Cloudflare's listing and launch relays give), and 7.48 and 18.72 at 256K before the discount"
+    "input": 1.2,
+    "output": 5.0,
+    "cached_input": 0.27,
+    "notes": "[as-of 2026-12-22] The price fields are the Modal route on OpenRouter, a third-party listing, read 2026-12-22 [openrouter-inkling-dec22]. Historical: Tinker retired the model on 2026-12-14 [tinker-deprecations]. Its prices, read 2026-10-03, were 1.00 input, 4.05 output and 0.17 cached: Tinker serverless inference (beta) list price for the 256K NVFP4 sampling endpoint; Artificial Analysis shows the same input and output for Thinking Machines' API. Tinker's fine-tuning table listed sampling at 64K as 3.74 prefill and 9.36 sample, shown at 1.87 and 4.68 during a limited-time 50% discount (the figures Cloudflare's listing and launch relays give), and 7.48 and 18.72 at 256K before the discount"
   },
   "benchmarks": [
     {
-      "name": "SWE-Bench Pro (Scale, public V2, Full set)",
-      "score": 89.88,
-      "setting": "xhigh; 642-task public set; confidence interval 2.1; the page says runs use a 250-turn limit and uncapped cost unless greyed out",
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
+      "score": 56.9,
+      "setting": "xhigh; the view the page opens on; rank 15; 18 rows; no interval shown",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
-      "name": "SWE-Bench Pro (Scale, public V2, HARD subset)",
-      "score": 56.9,
-      "setting": "xhigh; the HARD tab, which the page shows by default; no confidence interval shown",
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 89.88,
+      "setting": "xhigh; rank 12; interval +/-2.1; 18 rows",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis Intelligence Index (v4.3.2)",
@@ -181,6 +181,24 @@
       "measured_by": "maker",
       "source": "tml-model-card",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 0.0,
+      "setting": "the board shows the effort label \"none\"; its meaning for the model's thinking setting is UNVERIFIED; +/-0.0 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 0.0,
+      "setting": "the board shows the effort label \"none\"; its meaning for the model's thinking setting is UNVERIFIED; +/-0.0 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -201,14 +219,14 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
       "id": "measured-g22",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": "Inkling editing the Go module cache on 3 tasks"
     },
@@ -379,18 +397,46 @@
       "read": "2026-12-20",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "openrouter-inkling-dec22",
+      "url": "https://openrouter.ai/api/v1/models/thinkingmachines/inkling/endpoints",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "tinker-deprecations",
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "Terminal-Bench 4.0: no standalone score; Artificial Analysis counts it inside the v4.3.2 index and the tbench.ai rows did not render",
     "Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03",
     "METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text)",
-    "max_output: not stated on the model card, Tinker's pages or Artificial Analysis",
-    "context_window: the model card says up to 1M tokens and Unsloth gives 1,048,576; 1000000 is used; hosted options are smaller (Tinker 64K and 256K, Cloudflare 64,000)",
+    "max_output: not stated on the model card, Tinker's pages or Artificial Analysis; 262,144 is the cap of the Modal route only [openrouter-inkling-dec22]",
+    "context_window: the model card says up to 1M tokens and Unsloth gives 1,048,576; 1000000 is used; the Modal route lists 1,048,576 (read 2026-12-22); the smaller windows were earlier readings (2026-10-03): Tinker 64K and 256K before the retirement, Cloudflare 64,000",
     "release date: 2026-07-15 per Artificial Analysis and a launch relay (the Hugging Face repo was created 2026-07-14; Baseten's post is dated 07-16)",
     "generation: the original release name carries no generation number. The maker calls it part of its first generation in the Inkling 2 Small announcement, read 2026-11-29.",
     "Thinking Machines' announcement blog post: not found; the lab's overview page, model card and Tinker documentation were read instead",
-    "reasoning.default: high (0.9) is Tinker's renderer default when effort is omitted; the model card and other hosts do not state a default"
+    "reasoning.default: high (0.9) is Tinker's renderer default when effort is omitted; the model card and other hosts do not state a default",
+    "status: deprecated describes the maker's own Tinker route, retired on 2026-12-14 with no named replacement [tinker-deprecations]. The open weights stay published; on 2026-12-22 OpenRouter listed one endpoint, on Modal [openrouter-inkling-dec22]. Other hosts were not checked again."
   ]
 }

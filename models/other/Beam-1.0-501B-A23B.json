@@ -49,6 +49,24 @@
   },
   "benchmarks": [
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 6.4,
+      "setting": "the board shows the effort label \"none\"; what it means for the model's thinking setting is UNVERIFIED; +/-1.7 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 6.4,
+      "setting": "the board shows the effort label \"none\"; what it means for the model's thinking setting is UNVERIFIED; +/-1.7 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Artificial Analysis Intelligence Index (v5.0)",
       "score": 18,
       "setting": "reasoning model; effort not stated on the page; 17.73 in the page data; 54M output tokens for the index against a median of 99M; not comparable with v4.3.2 scores",
@@ -400,6 +418,20 @@
       "read": "2026-12-20",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-31",
@@ -411,7 +443,6 @@
     "reasoning.default: the API documentation shows max as the example default and says the default can differ between organizations; the self-hosted chat template defaults to effort 512, its max",
     "released: 2026-10-16 is the open-weight and public-beta date and Artificial Analysis's release date; Reflection announced Beam on 2026-10-05 with waitlist access, and its model list gives 2026-10-05 as the created date",
     "status: the weights are released under Apache-2.0; Reflection's own API is still a public beta",
-    "Terminal-Bench 4.0: no row was read on the tbench.ai leaderboard; the score is Artificial Analysis's run",
     "system_card: the Beam Safety Technical Report is a web page; the model card still lists a technical report as coming",
     "generation: Reflection numbers the release 1.0; no earlier Beam generation exists"
   ]

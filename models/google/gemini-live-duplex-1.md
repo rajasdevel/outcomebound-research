@@ -1,20 +1,44 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (released 2026-12-16; prices, limits, API behaviour and early reports change within days)
 sources:
-  - https://aistudio.google.com/docs/models/gemini-live-duplex-1 (read 2026-12-20)
-  - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api/session-management.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api/duplex.md (read 2026-12-20)
-  - https://deepmind.google/models/model-cards/gemini-live-duplex-1/ (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-live-duplex-1.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/duplex.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/live-interactions.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/capabilities.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/tools.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/changelog.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/rate-limits.md (read 2026-12-22)
+  - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-live-duplex-1/ (read 2026-12-22)
+  - https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-4-hydrogen/ (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-speech (read 2026-12-22)
+  - https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking (read 2026-12-22)
+  - https://github.com/sierra-research/tau2-bench/pull/914 (read 2026-12-22)
+  - https://dasha.ai/blog/gemini-live-duplex-1-test-calls (read 2026-12-22)
+  - https://thunderphone.com/blog/gemini-live-duplex-1-first-impressions (read 2026-12-22)
+  - https://news.sulat.com/2026/12/17/gemini-live-duplex-1/ (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/216394 (read 2026-12-22)
+  - https://github.com/googleapis/python-genai/issues/3577 (read 2026-12-22)
+  - https://github.com/googleapis/python-genai/issues/3589 (read 2026-12-22)
+  - https://www.hume.ai/benchmark (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini Live Duplex 1
 
-Gemini Live Duplex 1 can listen and speak at once. Google released it on v1beta. The preview label here reflects that interface.
-
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+Gemini Live Duplex 1 (`gemini-live-duplex-1`) is Google's first full-duplex speech model: it listens, watches video,
+reasons in the background and speaks on one timeline. It is the first generation of its class, released on 2026-12-16
+on `v1beta`, and replaces no earlier model; the turn-based [Gemini Live 1](gemini-live-1.md) remains the production
+choice. Google aims it at brainstorming, live critique, screen co-working, hands-free coaching and companions, and
+points to Live 1 for strict tool determinism, scripted telephony, many languages and partner media SDKs. [gdu, blog]
+This library records it as `preview`: it is on a `v1beta` surface with best-effort service levels. [gdu] The label is
+not settled by Google's pages: the deprecations page lists the model, tagged `v1beta`, among the main Live API models
+and not under its preview heading [gd], while a leaderboard submission that names Google as submitter calls it Preview. [tau]
 
 ## At a glance
 
@@ -29,97 +53,333 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-16 |
 | Status | preview |
 | Weights | closed |
-| Access | Live Interactions v1beta over WebRTC or WebSocket |
+| Access | Gemini API: Live Interactions API (v1beta, WebRTC and WebSocket); Google AI Studio |
 | Context window | unknown |
 | Max output | unknown |
 | Modalities | input audio, video; output audio, text |
 | Voice duplex | full |
-| Voice input audio | 16 kHz PCM or WebRTC Opus |
-| Voice output audio | 24 kHz PCM or WebRTC Opus |
-| Voices | Preset voices |
-| Voice languages | Optimized for English |
-| Turn detection | Continuous audio |
-| Interruption | Voice barge-in |
-| Voice latency | unknown |
-| Session limit | Active state up to 24 hours. Idle or detached sessions expire after 60 seconds. |
+| Voice input audio | raw 16-bit mono PCM, 16 kHz (no 8 kHz or mu-law); Opus over WebRTC |
+| Voice output audio | raw 16-bit PCM, 24 kHz; Opus over WebRTC |
+| Voices | preset voices, default Fola; no replicated or prompted voices |
+| Voice languages | optimised for English; other languages may vary |
+| Turn detection | automatic full-duplex turn-taking only; no manual mode and no sensitivity settings |
+| Interruption | voice barge-in; no interruption event is sent |
+| Voice latency | 0.58 s average time to first audio on Big Bench Audio at medium thinking (Artificial Analysis) [aa]; 1.33 s median on phone-quality test calls (vendor) [ds] |
+| Session limit | state up to 24 h while connected; ends after 60 s idle or detached; each connection drains within 60 min |
 | Reasoning control | effort: low, medium, high (default medium) |
-| Price | unknown per Mtok; USD per minute billed by second. Audio $0.09 or $0.105 with video. Background thinking adds $1.50 input, $7.50 output and $0.075 implicit cache read per million tokens. Standby pricing is announced only. |
+| Price | unknown per Mtok; Paid tier: $0.09/min audio, $0.105/min audio and video, billed per second; $0.02/min opt-in standby (WebRTC). Background thinking $1.50 in, $7.50 out, $0.075 cached per Mtok. Free tier available. Google Search: 5,000 free queries a month shared across Gemini 3 and newer, then $14 per 1,000. |
 | Key benchmarks | none recorded |
-| Other benchmarks | none recorded |
-| Prompting guides | [aistudio.google.com/docs/live-api/duplex.md](https://aistudio.google.com/docs/live-api/duplex.md) |
+| Other benchmarks | AA Speech-to-Speech Index v2.1: 90.9 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (Artificial Analysis): 98.3 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (Artificial Analysis, English, 3 trials): 84.7 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full-Duplex-Bench subset (Artificial Analysis, v1 and v1.5 tasks): 95.2 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo (live rating): 1105.66 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (%): 94.7 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Sierra tau-Voice 3.0 as named by Google, overall pass@1 (%): 82.0 (medium thinking, Sierra tau-bench voice, as reported by Google, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/); LiveAV-Bench overall (maker's benchmark): 72.8 (medium thinking, LiveAV-Bench, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/); Hume Real-World VoiceEQ mean (1 to 5): 4.09 (medium thinking, run by Hume with human raters, Hume Real-World VoiceEQ, run by Hume; speech-to-speech, mean of five human-rated scores, third-party-vendor) [hume](https://www.hume.ai/benchmark); Full-Duplex-Bench v1.5 four-task average (%): 88.4 (medium thinking, Full-Duplex-Bench, run by Google, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/) |
+| Prompting guides | [aistudio.google.com/docs/live-api/duplex.md](https://aistudio.google.com/docs/live-api/duplex.md); [aistudio.google.com/docs/live-api/live-interactions.md](https://aistudio.google.com/docs/live-api/live-interactions.md) |
 | System card | [deepmind.google/models/model-cards/gemini-live-duplex-1/](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) |
-| Model page | [aistudio.google.com/docs/models/gemini-live-duplex-1](https://aistudio.google.com/docs/models/gemini-live-duplex-1) |
-| Card checked | 2026-12-20 |
-| Not found | context_window: automatic compaction without a verified token ceiling; max_output: no fixed speech token cap verified; pricing_usd_per_mtok: session billing, no equivalent token rate for the call; voice.latency: not established in the cited session or model documentation; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
+| Model page | [aistudio.google.com/docs/models/gemini-live-duplex-1.md](https://aistudio.google.com/docs/models/gemini-live-duplex-1.md) |
+| Card checked | 2026-12-22 |
+| Not found | context_window: the model card says up to 64K [mc] without an exact count; the model page gives no limit; max_output: the model card says 64K [mc] without an exact count; the model page gives no limit; pricing_usd_per_mtok: the call is billed per minute, so there is no input or output token rate for it; SWE-Bench Pro (Scale, public V2): no row for this voice model in the leaderboard page read; it is a coding benchmark; Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index; Artificial Analysis Coding Agent Index: no entry for this model in the pages read; METR 50% time horizon: no run for this model in the pages read |
 <!-- card:end -->
 
 ## How to instruct it
 
+See the
+[maker page's Live API guide](README.md#live-api-guide), in its part on Live 1, Duplex 1, 4 Live and Live Translate;
+its "Earlier Live interfaces" part was written for older models. Shared Live Interactions mechanics (tokens, reconnection, event
+names) are described for [Live 1](gemini-live-1.md); this file gives what differs. This section is maker guidance (L),
+read 2026-12-22.
+
+**Do not deploy it always on.** It listens continuously and can capture bystanders' speech and images. Google asks
+developers to notify the people being recorded and to obtain whatever consent local law demands. [gm, gdu]
+
 ### Setting up the prompt
 
-The session accepts silent history at creation. Discrete mid-call text turns are unavailable.
+- **Style.** Brief the model the way you would brief a human partner; a phone-menu style script is the wrong shape.
+  Ask for spoken replies of one or two sentences so that the user can cut in. Fixed turn-by-turn scripts hold back its
+  natural reactions. [gdu]
+- **Role recipes.** The guide's four starters share a shape: a role, what to watch or listen for, how brief to be and
+  how to yield. For critique, ask for a clear stance that lets small acknowledgements pass without derailing; for
+  brainstorming, one concrete suggestion at a time and no lists; for screen work, direct reference to what is visible,
+  with search to check facts; for camera coaching, early warning of mistakes and cues short enough that the user's
+  hands keep working. [gdu]
+- **Keep it small.** A long list of procedural rules can make the model comment on what it sees less often and time
+  its overlaps less naturally. [gdu]
+- **Greeting.** There are no mid-session text turns. To have the model open, say so in the system instruction and start
+  streaming audio or silence right after connecting. [gdu]
+- **History.** Seed context once, at creation, with `input` and `input_mode: "silent"`. It triggers no greeting. [gdu]
+- **Mid-session.** `system_instruction` and Google Search cannot be changed; a tools-only `interaction.update` of
+  custom functions is accepted on API-key sessions. [gi]
+
+**Backchannel and interruption settings.** There are no API fields. Google publishes fixed text blocks to append to the
+system instruction, and says free-form wording works noticeably worse. [gdu]
+
+- Two behaviours are set separately: the model's own listening cues while the user talks (backchannel), and its
+  unprompted interjections (interruption). Each has a LOW and a HIGH block.
+- Each block is a header naming the behaviour and level, then one bullet. Copy it exactly from the guide's
+  [tuning section](https://aistudio.google.com/docs/live-api/duplex.md#tuning-duplex-behavior) (not reproduced here).
+- Put the persona first, a blank line, the block; with both, backchannel first, a blank line, interruption. Keep the
+  punctuation, add no indentation, and delete persona lines that contradict the block.
+- They apply from session start and cannot be toggled.
+- What the levels ask for: low backchannel, silence until the user finishes (unless asked to
+  echo or confirm); high, frequent one-to-three-word cues of
+  at most 800 ms; low interruption, no cutting in even on an error or hazard unless the user asked; high, flag errors
+  and hazards early, help with a stalled word, join countdowns.
+- Google's presets: warm listener, backchannel high and interruption low or omitted; coach or sparring partner, both
+  high; quiet listener, both low; baseline, neither.
+- **Caveat.** This is soft steering. Cues and interjections can still occur at LOW; on long user turns low backchannel
+  can still produce frequent cues. HIGH and interruption restraint act more strongly. There is no off or listen-only
+  mode. [gdu]
 
 ### Reasoning and effort
 
-Background thinking takes low, medium or high. Minimal is rejected.
+`generation_config.thinking_level` takes `low`, `medium` (default) and `high`. `minimal` is rejected with
+`INVALID_ARGUMENT`. [gdu, gi] A separate background Gemini model does the reasoning and tool calls while the voice
+model keeps talking. `low` gives the fastest tool and search turnaround, `medium` balances speed and depth, `high`
+plans further before returning. [gdu] The setting is chosen at session creation. No page read says how to prompt the
+background model, and none advises step-by-step prompting. Thinking is billed by token on top of session time. [gm]
 
 ### Output: format, length, tone
 
-The model sends continuous speech and transcripts. Google describes rolling captions for overlapping speakers.
+Output is a continuous 24 kHz audio stream with streaming transcripts of both speakers. Length and tone are set in the
+persona; keep replies short. Because both sides overlap, do not render each transcript fragment as a chat bubble: key
+streams by `transcript_id` and `source`, ignore or dim interim deltas, and show a few rolling caption rows. Google's
+example keeps three, and starts a new row after about 900 ms of that speaker's silence or about 13 words. [gdu]
+Structured outputs are not supported. [gm]
 
 ### Tools and agents
 
-Function calls are asynchronous. The audio stream continues while a tool works.
+Custom functions and Google Search are supported; code execution, URL context, File Search and Maps are not. [gm]
+All function calls are asynchronous: a `function_call` event arrives, the client returns `function_result` with the
+same `call_id` and name, and audio continues. [gdu, gi]
+
+- **Keep tools fast and schemas short.** Google advises under 15 to 20 seconds. Slower tools can cause repeated
+  filler or claims of results before they exist. [gdu]
+- **Verify by events, not speech.** A declared tool is sometimes called late or not at all. Treat an action as done only when
+  there is a `function_call` and your own result. [gdu]
+- **Barge-in does not cancel.** Running tools continue and there is no server cancellation event. If the user takes a
+  request back, gate the stale result in the client. [gdu]
+- Early user reports (below) show missed calls and invented tool output even with fast tools, so test direct commands
+  with your own schemas.
+
+Google describes no subagents or computer use, and client delegation to your own reasoning model is not
+supported. [gdu]
 
 ### Coding
 
-Google describes a live peer interface. No coding evaluation for this route was verified.
+No coding guidance or result exists for this model. Screen co-working is a named use: send up to 1280 px on the long
+edge so code stays readable, and expect fine detail to be limited. [gdu]
 
 ### Long context and retrieval
 
-The server summarizes earlier audio and frames. It does not publish a fixed token ceiling on the model page.
+The model page gives no token limit; it says the server compacts long sessions by summarising older audio and frames.
+[gm] The model card says up to 64K tokens of context and 64K of output, without exact counts. [mc] No page read
+documents a client control over compaction. There is no File API or document input, and only implicit caching. [gm,
+gdu] Put facts that must survive a long session in the system instruction or fetch them by tool (our inference).
 
 ### Structured output
 
-Structured outputs are unsupported.
+Not supported. Use function arguments and validate them in the client. [gm]
 
 ### Images, audio, other inputs
 
-Direct WebSockets take 16 kHz PCM and JPEG frames at one per second. WebRTC can carry a video track.
+Audio and video only, plus the silent history at creation. No mid-session text, static files or URIs. [gm] Video is
+about 1 frame a second at a fixed resolution, so rapid motion, small text and dense diagrams can be missed. Send
+640x360 for a camera and about 720p for a screen. Faster frames are dropped silently. [gdu]
+
+- Over the WebRTC data channel keep a raw JPEG under about 48 KiB; larger messages are rejected. Prefer a video track
+  or WebSocket for screen share.
+- To stop video on WebRTC, stop or remove the track. Disabling it keeps sending black frames, billed at the video
+  rate. A call started without video can add frames without reconnecting only over the data channel.
+- Billing drops to audio 1 second after frames stop; the model may need about 8 seconds of user audio to notice.
+- A silent gesture such as a raised hand does not reliably stop the model. Use voice. [gdu]
 
 ### Voice: turn-taking, interruption and speech style
 
-Google describes verbal interruptions and cautions against relying on silent gestures to stop the model.
+**Transport.** Live Interactions only, on `v1beta`, with `store: false`. WebRTC is recommended: it handles echo,
+jitter and silence framing. BidiGenerateContent, Vertex AI, SIP, 8 kHz telephony and partner plugins are not
+supported. [gdu]
+
+**Turn-taking** is automatic. There is no manual mode, no sensitivity setting and no `output.interrupted` event. The
+model is designed to keep talking through a "yeah" or "uh-huh", to yield to a real interruption, to interject, and to
+react less to side talk. [gdu] Heavy noise can still cause false barge-ins, and speaker echo can be transcribed as the
+user; use echo cancellation or headphones. [gdu]
+
+**Direct WebSocket rules** [gdu]:
+
+1. Send 16 kHz PCM without gaps. During pauses, mute and tool calls send zeros every 100 to 500 ms (3,200 bytes per
+   100 ms). Do not stop appending or send `input.audio.stop`: inference stalls and the 60 second idle timeout ends the
+   session.
+2. Output arrives faster than real time, about 2 to 3 seconds ahead. Hold only about 250 ms in the client's playback
+   buffer, and let the model stop itself instead of cutting audio when your own detector hears the user.
+3. Trigger any greeting through the system instruction, never a text turn.
+
+**Voice and language.** Preset voices only; no replicated or prompted voices. Set
+`generation_config.speech_config` to `{"voice": "…", "language": "en-US"}` or a one-element array of that object.
+Omit it for the default voice `Fola`. Optimised for English. [gdu, gi] The launch post says Duplex also supports over 2,000 voices, which the docs do
+not repeat for it; check the voice list for your project. [blog] Output carries a SynthID watermark. [gdu, blog]
+
+**Sessions and cost.** The 24-hour clock for in-memory state starts when the interaction is created, and it applies
+while a client is connected. An idle or detached session ends after
+60 seconds. Each connection drains within 60 minutes, often sooner; reconnect to the same id on
+`interaction.requires_reconnection`. There is no resumption across sessions. [gdu, gi]
+
+Session time is billed per second from connect to disconnect, silence and keepalive included: $0.09 a minute audio,
+$0.105 with video. A WebRTC session with no conversation is charged a 15 second minimum. End the call with `interaction.complete`. Opt-in standby (paid tier,
+WebRTC so far) bills quiet time at $0.02 a minute after 5 to 60 seconds of silence
+(`audio_config.standby_config.idle_timeout_seconds`). Two charges come on top: background thinking per million
+tokens ($1.50 in, $7.50 out, $0.075 cached) and each Google Search query (5,000 a month free, shared across Gemini 3
+and newer, then $14 per 1,000; the page adds a daily cap of 1,500 requests and links its pricing page). [gm]
 
 ### Sampling and API parameters
 
-Sessions require store set to false. Direct WebSocket clients send silence during quiet periods.
+No sampling guidance is published; Google's tests used defaults. [ev] Limits [gr]:
+
+| Tier | Concurrent sessions | Requests a minute | Tokens a minute | Requests a day |
+| --- | --- | --- | --- | --- |
+| Free | 1 | 5 | 65,000 | 5 |
+| Paid 1 | 10 | 10 | 200,000 | 500 |
+| Paid 2 | 25 | 25 | 1,000,000 | unlimited |
+| Paid 3 | 50 | 50 | 2,000,000 | unlimited |
+
+Going over the session or token cap shows up differently by transport [gr]:
+
+| Where | Signal (backend status `RESOURCE_EXHAUSTED`) |
+| --- | --- |
+| REST or WebRTC handshake | HTTP `429` |
+| WebSocket | close code `1011` |
+| JSON `error` event | code `rate_limit_exceeded`, `quota_exceeded` or `too_many_requests` |
+
+SDKs need `google-genai` or `@google/genai` 3.11.0 or later. [gdu]
 
 ### Migrating from the previous generation
 
-Unlike turn-based Live 1, Duplex requires Live Interactions. The audio stream stays open during replies.
+There is no previous Duplex model. From Live 1 or another turn-based Live model [gdu, gi]:
+
+1. Move from BidiGenerateContent, if used, to Live Interactions.
+2. Replace `minimal` thinking with `low` or higher.
+3. Remove mid-session text turns, manual voice detection, detection settings and handling that depends on
+   `output.interrupted`.
+4. Rewrite the system instruction as a short peer brief, and move interruption rules to the fixed blocks.
+5. Stream silence on WebSockets, shrink the playback buffer and rework captions for overlap.
+6. Re-budget: connection minutes replace audio tokens, and thinking tokens and Search queries cost extra. [gm]
 
 ## What the system card reports
 
-DeepMind notes possible hallucinations, timeouts and extra token use. The model guide cautions against always-on use.
+The [model card](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) (2026-12-16) holds no safety scores
+of its own. [mc]
+
+- **Model Information.** Google names Gemini 3 Pro as the main base and Gemini 4 Hydrogen as the source of extended capabilities.
+- **Known Limitations.** Hallucinations, occasional slowness or timeouts, higher token use, jailbreak resistance still
+  being worked on, primarily English. Knowledge cutoff January 2025.
+- **Ethics and Content Safety.** Kinds of evaluation are listed without results; safety policies, risks and
+  mitigations are deferred to the 3 Pro and 4 Hydrogen cards.
+- **Frontier Safety Assessment.** Based on evaluations of Gemini 3.7 Flash and 4 Hydrogen: neither reached a Tracked or
+  Critical Capability Level, Duplex shows no meaningful new capability over them, and so is judged unlikely to reach
+  one.
+- **Parent card.** Google's Hydrogen card (see [our Hydrogen file](gemini-4-hydrogen.md)) says Hydrogen reached the alert thresholds, not the
+  Critical Capability Levels, for biological and cyber uplift. [hc] That is not a measurement of Duplex.
+
+The launch post names two new safety considerations for this mode: keeping a brief listening cue from seeming to
+endorse harmful content, and monitoring continuous audio and video streams in real time. It says evaluations and
+guardrails were adapted, and gives no results. [blog]
+No page read gives figures on refusals, prompt injection by voice or tool result, sycophancy or deception. One vendor
+test below recorded a refusal to repeat a caller's own email address. [tp]
 
 ## Behaviour observed in practice
 
-The cited pages describe vendor behavior. No independent runtime trial of this route was verified.
+Reports are days old, small, mostly from voice-platform vendors, and several use phone audio. Google lists 8 kHz
+telephony and SIP as unsupported, though its guide tells a telephony bridge to upsample to 16 kHz. [gdu]
+
+- **A, vendor, 60 test calls, 8 kHz phone-quality audio upsampled to 16 kHz over WebSocket, no carrier network,
+  2026-12-17.** 53 tasks finished with every detail right
+  and the right tool was called on all 60. Misses were names, phone numbers and emails. Median reply 1.33 s (90th
+  percentile 1.51 s), over 121 replies with overlapping turns left out. The model began speaking before the caller had
+  finished in 62 of 374 answered turns (Gemini 4 Live: 10 of 374, on a different caller runtime), spoke into 36 of 70 planned pauses, never stopped for a backchannel (0 of 59), and took a median
+  930 ms to yield (29 of 40 interruption
+  attempts). Four of 65 confirmations were flagged as premature or wrong, one disputed by the vendor's own
+  recorder. [ds]
+- **A, another vendor, 2026-12-16.** It read details back correctly 79 percent of the time (Live 1: 92), differed from
+  its own transcript 25 times in 192 (Live 1: 11), followed the script 34 percent (Live 1: 55), and in about a quarter
+  of read-backs claimed to be looking something up although it had no tools. This vendor found it never talked into
+  mid-sentence pauses but took over a second to stop when cut in. [tp] This disagrees with the 60-call vendor on
+  pauses.
+- **A, one tester, one to three runs each, synthetic speech.** Replies in about 0.2 s (timed differently from the
+  tester's Live 1 figure). In a pause test it said a short cue in the first gap, started a remark in the second and
+  third, and gave way each time the speaker went on; Live 1 was interrupted three times in the same test. It stopped
+  about 0.75 s into a barge-in. A timed cue from video worked in one of three runs, and late. The author discloses an
+  OpenAI ambassadorship. [su]
+- **A, developer forum, telephony bridge, from 2026-12-19.** Replies to half-finished utterances, sentences trailing
+  off and several questions in one turn, varying by call. A reply presenting itself as from Google said fixes had gone
+  into the AI Studio interface; the reporter found on 2026-12-21 that fragment reactions were unchanged through the API, one run per
+  scenario. [forum]
+- **A, SDK issues, open.** Zero function calls in 10 of 10 direct commands such as turning off a light, while spoken
+  replies claimed to be doing it, while lookup requests called the tool in 4 of 4 trials and mixed requests in 3 of 3. A reply on the issue says it was reproduced and would be filed internally. [gh3577] A second report
+  has the model speaking filler and invented steps although the function answered in milliseconds; a reply dated
+  2026-12-22 says this too was reproduced and would be filed internally. [gh3589]
 
 ## Benchmarks
 
-No independent benchmark for this task was verified. A coding score would not measure recognition or delivery.
+Independent, Artificial Analysis (index version 2.1 [aam]), `medium` thinking, read 2026-12-22 [aa]:
+
+| Measure | Duplex 1 | Note |
+| --- | --- | --- |
+| Speech-to-Speech Index | 90.9 | First; Live 1 (high) 89.6 |
+| Big Bench Audio | 98.3 percent | Spoken reasoning |
+| tau-Voice 2.0 | 84.7 percent | Airline 82.7, retail 80.0, telecom 91.3 |
+| Full-Duplex-Bench subset | 95.2 | Pause 95.6, turn 100, interruption 92.5, backchannel 92.9 |
+| Arena preference Elo (live) | 1106 (1078 to 1133) | Rank 1, 791 appearances |
+| Arena task success | 94.7 percent | 322 of 340 |
+| Time to first audio | 0.58 s | Big Bench Audio |
+| Cost per hour of input audio | $8.12 | Live 1: $3.59; no cache discount |
+
+Google's evaluation file prints a different Full-Duplex-Bench reading of 92.7 with interruption at 82.5, and the frozen
+arena rating 1112, which by our calculation gives the index's arena component. [aa, ev]
+
+Reported by Google (maker), mostly at `medium` [ev, blog]:
+
+- Full-Duplex-Bench v1.5, four-task average: 88.4 percent (GPT-Live-1: 80.1).
+- Sierra tau-Voice 3.0 pass@1: 82.0 percent, below Live 1's 88.0 at `high` and above 4 Live's 79.2.
+- LiveAV-Bench, Google's own: 72.8 overall, turn-taking 75.2, latency 93.2, visual and proactive 62.3, below Live 1's
+  63.7.
+
+Measured by Hume with human raters (third-party vendor), `medium` thinking: Real-World VoiceEQ speech-to-speech
+overall mean 4.09 of 5, first on that list; Google's evaluation sheet shows the same figure. [hume, ev]
+
+A pull request to Sierra's leaderboard, whose submission metadata names Google as the submitter, reports 39.35 percent for Duplex
+on the banking knowledge domain at `medium`, six languages, 582 tasks, one trial. It was open and unmerged when
+read. [tau] None of this library's five
+standard benchmarks has a result; neither the tbench.ai 4.0 nor the 4.1 board has a row for this model. [tbench40,
+tbench41]
 
 ## Open questions
 
-How much does background tool use add to a call across different speaking patterns?
+- How often it talks into pauses. One vendor saw it in 36 of 70 planned pauses and the other never; one tester, on
+  synthetic speech rather than phone audio, heard a short cue or remark in each of three gaps.
+- Whether the missed and invented tool output reports are fixed; both issues were open.
+- How much thinking tokens add to a call: one vendor measured about $0.11 a recorded minute in total. [ds]
+- Exact context limits (the card says up to 64K, without an exact count), and what compaction drops.
+- When `v1beta` ends and whether a dedicated backchannel API field arrives.
 
 ## Sources
 
-- [gemini-live-duplex-1] L · <https://aistudio.google.com/docs/models/gemini-live-duplex-1> (read 2026-12-20)
-- [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-20)
-- [gl] L · <https://aistudio.google.com/docs/live-api.md> (read 2026-12-20)
-- [gs] L · <https://aistudio.google.com/docs/live-api/session-management.md> (read 2026-12-20)
-- [gdu] L · <https://aistudio.google.com/docs/live-api/duplex.md> (read 2026-12-20)
-- [ds] L · <https://deepmind.google/models/model-cards/gemini-live-duplex-1/> (read 2026-12-20)
+- [gm] L · <https://aistudio.google.com/docs/models/gemini-live-duplex-1.md> (read 2026-12-22)
+- [gdu] L · <https://aistudio.google.com/docs/live-api/duplex.md> (read 2026-12-22)
+- [gi] L · <https://aistudio.google.com/docs/live-api/live-interactions.md> (read 2026-12-22)
+- [gl] L · <https://aistudio.google.com/docs/live-api.md> (read 2026-12-22)
+- [gcap] L · <https://aistudio.google.com/docs/live-api/capabilities.md> (read 2026-12-22)
+- [gtl] L · <https://aistudio.google.com/docs/live-api/tools.md> (read 2026-12-22)
+- [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-22)
+- [gd] L · <https://aistudio.google.com/docs/deprecations.md> (read 2026-12-22): lists no shutdown date
+- [gr] L · <https://aistudio.google.com/docs/rate-limits.md> (read 2026-12-22)
+- [blog] L · <https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/> (read 2026-12-22)
+- [mc] L · <https://deepmind.google/models/model-cards/gemini-live-duplex-1/> (read 2026-12-22)
+- [ev] L · <https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/> (read 2026-12-22)
+- [hc] L · <https://deepmind.google/models/model-cards/gemini-4-hydrogen/> (read 2026-12-22)
+- [aa] M · <https://artificialanalysis.ai/speech-to-speech> (read 2026-12-22)
+- [aam] M · <https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking> (read 2026-12-22)
+- [tau] L · <https://github.com/sierra-research/tau2-bench/pull/914> (read 2026-12-22)
+- [ds] A · <https://dasha.ai/blog/gemini-live-duplex-1-test-calls> (read 2026-12-22)
+- [tp] A · <https://thunderphone.com/blog/gemini-live-duplex-1-first-impressions> (read 2026-12-22)
+- [su] A · <https://news.sulat.com/2026/12/17/gemini-live-duplex-1/> (read 2026-12-22)
+- [forum] A · <https://discuss.ai.google.dev/t/216394> (read 2026-12-22)
+- [gh3577] A · <https://github.com/googleapis/python-genai/issues/3577> (read 2026-12-22)
+- [gh3589] A · <https://github.com/googleapis/python-genai/issues/3589> (read 2026-12-22)
+- [hume] M · <https://www.hume.ai/benchmark> (read 2026-12-22)
+- [tbench40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tbench41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)
