@@ -2,6 +2,12 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (harnesses change how they load, cap, compact and run hooks monthly; the adoption survey, the interview and the direction are dated and MONITOR)
 sources:
+  - https://code.claude.com/docs/en/hooks.md (read 2026-12-22)
+  - https://code.claude.com/docs/en/worktrees.md (read 2026-12-22)
+  - https://docs.grok.com/build/agents-window/hooks.md (read 2026-12-22)
+  - https://docs.grok.com/build/features/hooks.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/config-file/config-basic.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/agent-approvals-security.md (read 2026-12-22)
   - https://developers.openai.com/api/docs/guides/agents-api/overview (read 2026-11-03)
   - https://developers.openai.com/api/docs/guides/agents-api/sessions/approvals (read 2026-11-03)
   - https://developers.openai.com/api/docs/guides/agents/guardrails-approvals (read 2026-11-03)
@@ -186,7 +192,7 @@ L (docs read 2026-10-01) and own probes (O, 2026-09-09).
 | [OpenCode](others.md#opencode) | `AGENTS.md` | `CLAUDE.md` only with no `AGENTS.md` | walks up from cwd | none documented | reads `~/.claude/skills` |
 | [Amp](amp.md) | `AGENTS.md` | `AGENT.md`, then `CLAUDE.md` as fallbacks | cwd and parents to `$HOME`; subtree files once read there | none documented | `.agents/skills`, `.claude/skills` and others |
 | [Pi](pi.md) | `AGENTS.md` | `AGENTS.override.md`, `CLAUDE.md`; `.pi/SYSTEM.md` and `.pi/APPEND_SYSTEM.md` (trusted project only) | agent dir, cwd and parents, without project trust | none documented | `.pi/skills` |
-| [Cline](others.md#cline) | `AGENTS.md` | `.clinerules/`, `.cursorrules`, `.windsurfrules` | each source togglable, combined | none documented | not documented |
+| [Cline](others.md#cline) | `AGENTS.md` | `.clinerules/`, `.cursorrules`, `.windsurfrules` | each source togglable, combined | none documented | `.cline/skills`, `~/.cline/skills` [as-of 2026-12-22] |
 | [Mistral Vibe](others.md#mistral-vibe) | `AGENTS.md` | `~/.vibe/AGENTS.md` | cwd up to the trust root | none documented | `.agents/skills`, `.vibe/skills` |
 | [Windsurf / Devin Desktop](others.md#windsurf-devin-desktop) | rules or `AGENTS.md` | auto-generated Memories (not recommended for durable guidance) | — | 6,000 chars global, 12,000 per workspace rule (over-limit behaviour undocumented) | — |
 | [Kiro](others.md#kiro) | `AGENTS.md` (always included) | steering files | custom agents load steering only if listed | — | — |
@@ -363,14 +369,15 @@ Each harness's hook documentation was read on 2026-09-29, and the sentences that
 were copied from the page source, not a summary. Two GitHub issues and one third-party test log
 were read the same day. The Claude Code, Codex and Cursor hook pages and Cursor's third-party hooks
 page were re-read on 2026-10-01 from their Markdown sources. The quoted sentences behind each cell
-are in the harness's file.
+are in the harness's file. The passages of §9 dated 2026-12-22 rest on a reading of that day that
+covered selected Claude Code, Codex and Cursor behaviour, not every row.
 
 | Harness | Finish event | Holds the finish and returns a reason | Loop guard | Time limit | Project configuration |
 | --- | --- | --- | --- | --- | --- |
-| [Claude Code](claude-code.md#71-the-finish-hook) | `Stop` (doc) | `decision: "block"` + `reason`, or exit 2 with stderr; or a `prompt` or `agent` handler's `ok: false` (doc) | `stop_hook_active`; cap of 8 consecutive continuations (doc) | `timeout`, seconds, default 600 (doc) | `.claude/settings.json`, committable (doc); runs untrusted under `-p` (doc) |
+| [Claude Code](claude-code.md#71-the-finish-hook) | `Stop` (doc) | `decision: "block"` + `reason`, or exit 2 with stderr; or a `prompt` or `agent` handler's `ok: false` (doc) | `stop_hook_active`; cap of 8 consecutive continuations, reset by each tool call (doc) [as-of 2026-12-22] | `timeout`, seconds, default 600 (doc) | `.claude/settings.json`, committable (doc); runs untrusted under `-p` (doc) |
 | [Codex](codex.md#71-the-finish-hook) | `Stop` (doc) | `decision: "block"` + `reason` becomes a new user prompt, or exit 2 with stderr (doc) | `stop_hook_active`; no cap documented (`UNVERIFIED`) | `timeout`, seconds, default 600 (doc) | `.codex/hooks.json` or inline `[hooks]` in `.codex/config.toml`, after project trust and per-hook review (doc); an open report says project hooks do not fire (report) |
 | [Gemini CLI](gemini-cli.md#6-hooks) | `AfterAgent` (doc) | `decision: "deny"` + `reason`, or exit 2 with stderr (doc) | `stop_hook_active`; no cap documented (`UNVERIFIED`); a loop defect fixed 2026-03 (report) | `timeout`, milliseconds, default 60000 (doc) | `.gemini/settings.json`, fingerprinted, warned on change (doc) |
-| [Cursor](cursor.md#4-hooks) | `stop` (doc) | no hold: `followup_message` is submitted as the next user message after the loop ends (doc) | `loop_count`; `loop_limit`, default 5 (doc) | `timeout`, seconds, default not stated (`UNVERIFIED`) | `.cursor/hooks.json`, trusted workspaces and cloud agents (doc); also Claude Code's `.claude/settings*.json` hooks, on by default, with `loop_limit` `null`, no limit, which only Cursor's own format can set (doc); CLI support undocumented (`UNVERIFIED`) |
+| [Cursor](cursor.md#4-hooks) | `stop` (doc) | no hold: `followup_message` is submitted as the next user message after the loop ends (doc) | `loop_count`; `loop_limit`, default 5 (doc) | `timeout`, seconds, default not stated (`UNVERIFIED`) | `.cursor/hooks.json`, trusted workspaces and cloud agents (doc); also Claude Code's `.claude/settings*.json` hooks, on by default, with `loop_limit` `null`, no limit, which only Cursor's own format can set (doc); in the Terminal UI, `Stop` is not listed as blocking (doc) [as-of 2026-12-22] |
 | [Amp](amp.md#4-hooks-the-plugin-api) | `agent.end`, a plugin event (doc) | `action: 'continue'` + `userMessage` starts a new turn (doc) | `maxContinuations`, default 5 (doc) | none documented (`UNVERIFIED`) | a TypeScript program under `.amp/plugins/`, run by Bun (doc); trust rule not found (`UNVERIFIED`) |
 | [Pi](pi.md#4-hooks-extensions) | `agent_before_settle`, an extension event (doc) | `continue: true`, one more model request (doc) | the extension's own condition (doc) | none documented (`UNVERIFIED`) | a TypeScript extension under `.pi/extensions/`; a `project_trust` event precedes loading (doc) |
 
@@ -381,6 +388,11 @@ Codex's `Stop` takes JSON on stdout only. Three rows carry a `stop_hook_active` 
 count; three document a cap (Claude Code, Cursor, Amp). Two rows expose the finish only to a program
 in another language. One committed file can drive two rows: Cursor runs the `Stop` hooks in Claude
 Code's settings files.
+
+**Execution roots** [as-of 2026-12-22]. In a Claude Code desktop worktree session, hook commands run
+in the main checkout and the input's `cwd` points into the worktree. Cursor project hooks run from the
+project root. Neither fact says which checkout a given hook script checks (inference). L, sources
+in [Claude Code §7.1](claude-code.md#71-the-finish-hook) and [Cursor §4.1](cursor.md#4-hooks).
 
 ### 9.2 What makes a hook unsafe or unusable
 
@@ -407,9 +419,11 @@ Code's settings files.
   `.pth` changed what an installed command imported (Python command-line docs, read 2026-10-01;
   probe on CPython 3.10.11 and 3.14, O, 2026-10-01). How a command can run one pinned engine is in
   [releasing.md](../practices/releasing.md#1-the-command-a-package-installs-rl1-rl2).
-- **Loops.** A hold that can never resolve loops until the cap (Claude Code 8, Cursor 5, Amp 5) or,
-  where no cap is documented (Codex, Gemini CLI, Pi) or none applies (Cursor running a Claude Code
-  hook, whose `loop_limit` is `null`), until the hook's own guard stops it.
+- **Loops** [as-of 2026-12-22]. A hold that can never resolve loops until the cap (Claude Code 8 in
+  a row, reset by each tool call; Cursor 5; Amp 5) or, where no cap is documented (Codex, Gemini CLI,
+  Pi) or none applies (Cursor running a Claude Code hook, whose `loop_limit` is `null`), until the
+  hook's own guard stops it. A Claude Code loop that calls a tool on each pass also needs the hook's
+  own guard (inference; L, hooks reference, read 2026-12-22).
 - **A hold can fight a legitimate stop.** A finish hook that holds whenever a check fails also holds
   when that check already failed before the agent's change, which good test practice leaves as
   found, and when the turn ends to ask the person a question, which pushes the agent past its stop.
@@ -421,10 +435,12 @@ Code's settings files.
   ([codex.md](codex.md#7-hooks)).
 - **An exit code may not block.** In Claude Code only exit 2 blocks by its code; exit 1, and a
   missing or non-executable script (exit 127), are non-blocking errors, so a mistyped path leaves a
-  gate silently disabled, and a timed-out `PreToolUse` hook lets the tool call continue
-  ([claude-code.md](claude-code.md#72-how-a-hook-fails-or-blocks)).
-- **Failure mode.** Cursor's hooks fail open unless `failClosed: true`; a Claude Code hook whose
-  command is missing holds nothing.
+  gate silently disabled, and a timed-out `PreToolUse` hook lets the tool call continue. These are
+  the defaults: `onFailure: "block"` changes them for some events, not for `Stop`
+  ([claude-code.md](claude-code.md#72-how-a-hook-fails-or-blocks)) [as-of 2026-12-22].
+- **Failure mode** [as-of 2026-12-22]. In Cursor's Agents Window, runtime failures allow the action
+  unless `failClosed: true`, but invalid output from a permission hook blocks it
+  ([cursor.md](cursor.md#4-hooks)). A Claude Code `Stop` hook whose command is missing holds nothing.
 
 ### 9.3 Other hook facts
 
@@ -453,7 +469,7 @@ program the harness runs. Cursor also runs the hooks in Claude Code's settings f
 | Harness | Project files | Executes | Tool servers | Enables all servers | Endpoint overrides | Permission bypass | Deny rules |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Claude Code | `.claude/settings.json`, `.mcp.json` | `hooks`, `statusLine`, `apiKeyHelper`, `awsAuthRefresh`, `awsCredentialExport`, `gcpAuthRefresh`, `otelHeadersHelper`, `fileSuggestion`, `enabledPlugins` | `mcpServers` | `enableAllProjectMcpServers`, `enabledMcpjsonServers` | `env.ANTHROPIC_BASE_URL`, `env.ANTHROPIC_BEDROCK_BASE_URL`, `env.ANTHROPIC_VERTEX_BASE_URL`, `forceLoginGatewayUrl`, `extraKnownMarketplaces` | `permissions.defaultMode`, `skipDangerousModePermissionPrompt`, `sandbox.filesystem.disabled` (the last ignored from project files, and `defaultMode: "auto"` too, as read 2026-10-01) | `permissions.deny` |
-| Codex | `.codex/config.toml`, `.codex/hooks.json` | `hooks` | `mcp_servers` | — | — (project config ignores provider keys) | — (project config ignores approval and sandbox keys) | not settled |
+| Codex | `.codex/config.toml`, `.codex/hooks.json` | `hooks` | `mcp_servers` | — | — (project config ignores provider keys) | approval and sandbox keys in a trusted project, subject to precedence and managed requirements ([codex.md](codex.md#6-trust); inference) [as-of 2026-12-22] | not settled |
 | Gemini CLI | `.gemini/settings.json` | `hooks` | `mcpServers` | — | environment variables, not settings | `general.defaultApprovalMode`, `tools.allowed`, `mcpServers.*.trust` | `tools.exclude`, `mcp.excluded` |
 | Cursor | `.cursor/hooks.json`, `.cursor/mcp.json`, `.cursor/cli.json` | `hooks` | `mcpServers` | not settled | not settled | not settled | `permissions.deny` |
 | Amp | `.amp/settings.json` or `.jsonc` | not settled (plugins under `.amp/plugins/`) | `amp.mcpServers` | — | `amp.url` | `amp.dangerouslyAllowAll` | `amp.permissions`, `amp.mcpPermissions` |
@@ -782,8 +798,9 @@ These points are this reference's reading of the findings above. They are not or
   that predates the change, or a question for the person, end the turn avoids a loop. Firing has
   been observed in one harness only; for the others it rests on documentation or reports, Cursor's
   run of a committed Claude Code hook included.
-- Under Codex's default sandbox, an agent writes to `.git` and to any `.agents/` or `.codex/` folder
-  only if each is added as a writable directory (`--add-dir`).
+- Under Codex's default sandbox, `.git` and any existing `.agents/`, `.codex/` or `.aws/` folder are
+  read-only inside a writable workspace; writing there takes added access or an approval
+  ([Codex §9](codex.md#9-sandbox-permissions-and-isolated-runs)) [as-of 2026-12-22].
 - Loading can be observed instead of assumed. In Codex, the app-server's `instructionSources` or
   `codex debug prompt-input` show it; a skill listing shows discovery only.
 
@@ -794,7 +811,7 @@ These points are this reference's reading of the findings above. They are not or
   2026-12-27.
 - Little here was run: one observed Claude Code `Stop` hook, the Codex sandbox and read-only probes,
   and the app-server probes; every other firing report is someone else's. Codex project hooks
-  (#17532), Cursor's CLI `stop` hook, and whether Cursor's no-cap default for Claude Code hooks loops
+  (#17532), a `stop` hook under Cursor's command line (§9.1) [as-of 2026-12-22], and whether Cursor's no-cap default for Claude Code hooks loops
   in practice are unsettled.
 - Whether Claude Code re-injects an `AGENTS.md` read directly after compaction, whether an Agent
   SDK session reads `AGENTS.md`, Windsurf's over-limit behaviour, and the loaders of Muse Code,

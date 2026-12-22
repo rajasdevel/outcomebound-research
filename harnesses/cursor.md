@@ -2,6 +2,8 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Cursor ships monthly; rules, hooks and third-party loading change between releases)
 sources:
+  - https://docs.grok.com/build/agents-window/hooks.md (read 2026-12-22)
+  - https://docs.grok.com/build/features/hooks.md (read 2026-12-22)
   - https://cursor.com/changelog/voice-chat (read 2026-11-24)
   - https://cursor.com/docs/agent/security/run-modes (read 2026-11-03)
   - https://cursor.com/blog/claude-code-extension-security-notice (read 2026-10-31)
@@ -37,6 +39,10 @@ evidence classes are in [cross-harness.md](cross-harness.md).
 Rules read 2026-09-25, configuration 2026-09-27, hooks 2026-09-29; the rules docs, the rules help
 page and the hooks pages re-read 2026-10-01 [harness-loading-coverage-17, grok-f1, grok-harness].
 A claim read later than `last_checked` carries its date.
+
+**Documentation addresses** [as-of 2026-12-22]. On 2026-12-22 the `cursor.com/docs` hooks,
+third-party hooks and headless CLI pages redirected to `docs.grok.com/build`, which calls the editor surface
+the Agents Window and documents a Terminal UI separately (L).
 
 ## 1. Instruction files and precedence
 
@@ -86,7 +92,7 @@ re-read 2026-10-01 from its Markdown source. Marks: *doc*, *report*, `UNVERIFIED
 
 | Finish event | Holds the finish and returns a reason | Loop guard | Time limit | Project configuration |
 | --- | --- | --- | --- | --- |
-| `stop` (doc) | no hold: `followup_message` is submitted as the next user message after the loop ends (doc) | `loop_count`; `loop_limit`, default 5 (doc) | `timeout`, seconds, default not stated (`UNVERIFIED`) | `.cursor/hooks.json`, trusted workspaces and cloud agents (doc); also Claude Code's `.claude/settings*.json` hooks, on by default, with `loop_limit` `null`, no limit, which only Cursor's own format can set (doc); CLI support undocumented (`UNVERIFIED`) |
+| `stop` (doc) | no hold: `followup_message` is submitted as the next user message after the loop ends (doc) | `loop_count`; `loop_limit`, default 5 (doc) | `timeout`, seconds, default not stated (`UNVERIFIED`) | `.cursor/hooks.json`, trusted workspaces and cloud agents (doc); also Claude Code's `.claude/settings*.json` hooks, on by default, with `loop_limit` `null`, no limit, which only Cursor's own format can set (doc); in the Terminal UI, `Stop` is not listed as blocking (doc) [as-of 2026-12-22] |
 
 - `stop`: "Called when the agent loop ends. Can optionally auto-submit a follow-up user message to
   keep iterating." Input: `status` (`completed`, `aborted`, `error`) and `loop_count`, no `cwd`;
@@ -98,13 +104,24 @@ re-read 2026-10-01 from its Markdown source. Marks: *doc*, *report*, `UNVERIFIED
   action on the permission hooks, not here.
 - `loop_count` "indicates how many times the stop hook has already triggered an automatic follow-up for this conversation (starts at 0)." The default limit is 5 auto follow-ups per script; the `loop_limit` option sets it, and `null` removes the cap.
 - `timeout` in seconds, default "platform default", no number given.
-- **Failure mode.** Hook failures "fail open by default" unless `failClosed: true`.
+- **Failure mode, Agents Window** [as-of 2026-12-22]. A crash, a timeout, a non-zero exit other
+  than 2 or no output lets the action through unless the hook sets `failClosed: true`. A permission
+  hook that returns invalid JSON, or a response outside its schema, blocks the action even with
+  `failClosed: false`. L, [hooks](https://docs.grok.com/build/agents-window/hooks), read 2026-12-22.
 - **Configuration.** `<project-root>/.cursor/hooks.json`: "Project hooks run in any trusted
   workspace and are checked into version control with your project"; `~/.cursor/hooks.json`; team
   and enterprise layers above the project. "Cloud agents run command-based hooks from your
-  repository."
-- **The CLI.** Whether the CLI agent runs `stop` is not stated: the hooks page names the editor, Tab
-  and cloud agents, and the headless CLI page does not mention hooks. robot-council/cli#72 and #83
+  repository." Project hooks run from the project root and user hooks from `~/.cursor/`.
+  `CLAUDE_PROJECT_DIR` is always set, as an alias of `CURSOR_PROJECT_DIR` (L, same hooks page, read
+  2026-12-22) [as-of 2026-12-22].
+- **The Terminal UI** [as-of 2026-12-22]. This is [Grok Build](others.md#grok-build-xai)'s. It
+  reads `.cursor/hooks.json` and `.claude/settings.json` as well as its own `.grok/hooks/*.json`, and it lists a `Stop` event. Its pages name only
+  `PreToolUse` and `UserPromptSubmit` as blocking, so they give a `Stop` hook no way to hold the
+  finish (inference). `failClosed: true` applies to those two events only, a malformed response does
+  not block without it, and project hooks need trust (`/hooks-trust` or `--trust`). L,
+  [Terminal UI hooks](https://docs.grok.com/build/features/hooks) and the surface comparison on the
+  [Agents Window page](https://docs.grok.com/build/agents-window/hooks), read 2026-12-22. Whether an
+  older Cursor CLI build runs `stop` is `UNVERIFIED`; no client was run. robot-council/cli#72 and #83
   (2026-09) set out to measure it and record it as unsettled (report).
 
 ### 4.2 Claude Code's hooks run in Cursor
@@ -271,6 +288,8 @@ iOS. Its previous dictation feature still supplies text to the chat input. L,
 - Hooks <https://cursor.com/docs/hooks> (2026-09-29, 2026-10-01); third-party hooks
   <https://cursor.com/docs/reference/third-party-hooks> (2026-10-01); headless CLI
   <https://cursor.com/docs/cli/headless> (2026-09-29).
+- Read 2026-12-22 from their Markdown sources, for the passages of §4.1 dated that day:
+  <https://docs.grok.com/build/agents-window/hooks> and <https://docs.grok.com/build/features/hooks>.
 - MCP <https://cursor.com/docs/context/mcp> and permissions
   <https://cursor.com/docs/cli/reference/permissions> (2026-09-27).
 - Editor permissions <https://prod.cursor.com/docs/reference/permissions> and SDK release notes

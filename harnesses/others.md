@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://docs.cline.bot/customization/skills (read 2026-12-22)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8 (read 2026-12-20)
   - https://github.com/anomalyco/opencode/releases/tag/v2.6.6 (read 2026-12-20)
   - https://kiro.dev/changelog/cli/3-13/ (read 2026-12-21)
@@ -71,6 +72,8 @@ sources:
   - https://raw.githubusercontent.com/stacklok/mecatl/a4771a7872a63a4a26f14812998af6dbbc3bc188/README.md
   - https://raw.githubusercontent.com/stacklok/mecatl/a4771a7872a63a4a26f14812998af6dbbc3bc188/user-docs/cloud-native-harness.md
   - https://github.com/stacklok/mecatl/releases/tag/v0.0.47
+  - https://github.com/github/copilot-cli/releases/tag/v1.0.129 (read 2026-12-22)
+  - https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/mcp/client.ts (read 2026-12-22)
 ---
 
 # Other coding harnesses
@@ -224,6 +227,11 @@ skills from `.copilot/skills/` and MCP servers from `.copilot/mcp-config.json`.
 With MCP sandboxing enabled, built-in Computer Use is off by default.
 `sandbox.computerUseBypass` opts in to unsandboxed Computer Use.
 L [refresh-dec20-12].
+
+[as-of 2026-12-22] In 1.0.129, a non-interactive run exits with an error when `settings.json` is
+malformed JSON; earlier releases ignored the file silently. Runtime behavior is UNVERIFIED.
+L [refresh-dec19-7] ([release notes](https://github.com/github/copilot-cli/releases/tag/v1.0.129),
+read 2026-12-22).
 
 ## Antigravity (Google's consumer harness)
 
@@ -423,6 +431,10 @@ README read 2026-09-25 [open-weight-harness, open-weight-f3, open-weight-f4].
   loads as a harmless one-line file.
 - On DeepSWE v1.1 with DeepSeek-V4.1-Flash at max effort it scored 72.6 minimal, 70.5 standard and
   67.6 with programmatic tool calling ([cross-harness.md](cross-harness.md#132-the-documented-direction)).
+- **Always-on design [as-of 2026-12-22].** The same team published an article, dated 2026-11-01, on an
+  always-on, event-driven agent, and a research prototype for it. The article says it does not
+  introduce DeepSeek Harness features. See
+  [always-on-agents.md](../practices/always-on-agents.md). L.
 
 ## OpenCode
 
@@ -494,6 +506,11 @@ where a request already sent to the server fails when OpenCode's own reconnect
 cuts it off. OpenCode does not send that call again. The release removes the
 `mcp_resilience` flag. Runtime behavior is UNVERIFIED. L [refresh-dec6-8].
 
+[as-of 2026-12-22] The tagged source also treats a local server whose working directory does not exist
+as missing, like a missing command. L [refresh-dec5-3]
+([client source](https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/mcp/client.ts),
+read 2026-12-22).
+
 ## Cline
 
 [chk-cline, harness-loading-coverage-25], read 2026-09-25.
@@ -501,7 +518,11 @@ cuts it off. OpenCode does not send that call again. The release removes the
 - `AGENTS.md` at the project root and `~/.agents/AGENTS.md`; also `.clinerules/`, `.cursorrules`
   and `.windsurfrules`, each detected, listed in the Rules panel, togglable and combined; project
   rules over global ones. "Rules consume context tokens. Avoid lengthy explanations or pasting
-  entire style guides". Skills directory not documented.
+  entire style guides".
+- **Skills [as-of 2026-12-22].** Cline documents project skills in `.cline/skills/` and personal
+  skills in `~/.cline/skills/`. L, <https://docs.cline.bot/customization/skills>, read 2026-12-22.
+- [cline.md](cline.md) covers the SDK loop, tool approval, folder trust, plugins, the hub and
+  checkpoints.
 
 **Model pickers [as-of 2026-11-29].** The release notes for the extension (4.1.28) and CLI
 (3.0.76) say that the OpenAI lists omit several deprecated IDs, including `gpt-4o`,

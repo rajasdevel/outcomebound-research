@@ -387,10 +387,11 @@ unprotected base, it reads only the default branch's root file. If the service c
 the protection settings, it applies no `REVIEW.md`. The guide gives the paths it reads for
 `CLAUDE.md`. Its branch for that file is UNVERIFIED. (L) [refresh-dec1-6]
 
-For local `/code-review`, the release notes and guides disagree about which
-`REVIEW.md` files apply in 2.1.333 and 2.1.334 [as-of 2026-12-02]. See
-[the version details](../harnesses/claude-code.md#15-local-code-review-instructions-in-21333-and-21334-as-of-2026-12-02).
-(L) [refresh-dec1-5, refresh-dec2-4]
+Local `/code-review` follows the root `REVIEW.md` in 2.1.333 and later, and most subdirectory
+`REVIEW.md` files in 2.1.334 and later [as-of 2026-12-22]. See
+[the version details](../harnesses/claude-code.md#15-local-code-review-instructions-in-21333-and-21334-as-of-2026-12-22).
+(L) [refresh-dec1-5, refresh-dec2-4], [local review guide](https://code.claude.com/docs/en/code-review-local),
+read 2026-12-22.
 
 **Kiro CLI reviewer [as-of 2026-12-02].** In public preview, Kiro documents that
 local `/review` reads root `REVIEW.md` and `REVIEW_RULES.yaml` from the commit

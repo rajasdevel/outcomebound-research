@@ -52,6 +52,8 @@ sources:
   - https://aistudio.google.com/docs/models/gemini-4-neon (read 2026-11-24)
   - https://aistudio.google.com/docs/models/gemini-4-carbon (read 2026-11-24)
   - https://aistudio.google.com/docs/models/gemini-4-hydrogen (read 2026-11-24)
+  - https://aistudio.google.com/docs/caching.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/zdr.md (read 2026-12-22)
 ---
 
 # Google Gemini API and AI Studio
@@ -183,6 +185,18 @@ Projects with an approved zero data retention exception keep RAM-only caching.
 Setting `store=false` on an Interactions request stops conversation storage but
 still permits implicit caching, including SSD storage where eligible.
 L [refresh-dec6-1, refresh-dec6-2].
+
+### Gemini 4 cache window and data handling [as-of 2026-12-22]
+
+Every Gemini 4 request pays the standard input rate on at least its last 2,050 tokens. A follow-up smaller than 2,050 tokens therefore
+also pays that rate on the final 2,050 tokens of the turn before it. L [refresh-dec5-1] ([caching guide](https://aistudio.google.com/docs/caching.md), read
+2026-12-22).
+
+Durable cache data stays isolated to the project. The retention guide names an approved zero data
+retention exception but gives no procedure to get one. Paid use still has abuse monitoring: Google keeps
+prompts and responses for a while to catch breaches of its use policy. The guide sends workloads that need
+guaranteed zero data retention to Vertex AI (Gemini Enterprise Agent Platform). L [refresh-dec5-2]
+([retention guide](https://aistudio.google.com/docs/zdr.md), read 2026-12-22).
 
 ### Gemini 4 cache pricing from January 12, 2027 [as-of 2026-12-20]
 

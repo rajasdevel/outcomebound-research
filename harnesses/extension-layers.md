@@ -2,6 +2,8 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (most of these layers are experimental, in preview or a new major; event names and UI APIs change between releases)
 sources:
+  - https://agentclientprotocol.com/announcements/acp-v2-preview (read 2026-12-22)
+  - https://raw.githubusercontent.com/cline/cline/main/sdk/CHANGELOG.md (read 2026-12-22)
   - https://github.com/anomalyco/opencode/releases/tag/v2.2.0 (read 2026-11-03)
   - https://agent-plugins.org
   - https://agent-plugins.org/compatible-clients
@@ -72,7 +74,7 @@ sources:
 # Harness extension layers compared: hooks, plugins, UI and protocols
 
 Re-check when a harness in the table ships or changes an extension, plugin or hook API, when ACP v2
-or an ACP proxy design leaves draft, when MCP Apps gains a terminal host, and by 2026-11-02.
+leaves Preview or an ACP proxy design leaves draft, when MCP Apps gains a terminal host, and by 2026-11-02.
 
 What third-party code can run inside or beside each coding harness, which lifecycle events it can
 observe, intercept or rewrite, what interface it can draw and on which surface, how it keeps state,
@@ -106,8 +108,8 @@ table means that the reading did not settle it; it never means "no".
 | **Cursor hooks + plugins + canvases** | Subprocess command or `prompt` (LLM) hook | preToolUse (allow/deny, `updated_input`), postToolUse (MCP output, context), beforeShell/MCP/ReadFile, afterFileEdit, beforeSubmitPrompt (block only), sessionStart (context, fire-and-forget), stop (follow-up), preCompact (observe), Tab hooks, `workspaceOpen` | `user_message` text; canvases are agent-authored React views beside chat (not plugin code); CLI status line booleans only | Files | Trusted workspaces (cursor.md) | ? |
 | **Copilot CLI hooks + extensions + `statusLine`** | Hooks: subprocess command/exec, `http`, `prompt` (sessionStart). Extensions: separate Node.js process joined via SDK | preToolUse (allow/deny/`modifiedArgs`), postToolUse (modify result), userPromptTransformed (rewrite model-facing text), agentStop/subagentStop (continue), sessionStart (context, auto-submit prompt), preCompact (observe), notification; extensions subscribe to session events | Hook progress lines (persistent or transient); `statusLine` command (Claude Code shape) with `refreshInterval`; footer item toggles; extensions add tools, slash commands, `session.log` | Extension process memory; status line timer | Extensions: experimental flag, `/extensions mode`; first-party plugins auto-update at session start; other marketplaces opt in with `autoUpdate: true` | Extensions experimental; SDK hooks GA |
 | **VS Code (agent hooks, extension API, Agent Host)** | Local harness hooks: subprocess; extension API: in-process extension host | Local hooks: SessionStart, UserPromptSubmit, PreToolUse (block, approve, change input), PostToolUse, PreCompact, SubagentStart/Stop, Stop | Extension API: chat participants, LM tools, webviews; renders MCP Apps; Agent Host runs Copilot, Claude and Codex harnesses | ? | Trusted workspace, `chat.useHooks` | Hooks Preview |
-| **Cline SDK plugins** | In process, TS (`AgentPlugin`) | `beforeRun/afterRun/beforeModel/afterModel/beforeTool/afterTool/onEvent` | None documented | ? | ? | SDK, CLI, Kanban only; not VS Code/JetBrains extension |
-| **ACP (Agent Client Protocol)** | Agent is a subprocess of the client, JSON-RPC 2.0 | Client sends prompts, cancel; agent streams messages, tool calls, plans, state, usage; asks permission, elicitation | Client (editor) renders all; agent supplies data only | Agent sessions; list/resume | Client mediates permissions | v1 current; v2 baseline described as stable but the v2 surface "labeled draft"; proxies RFD draft |
+| **Cline SDK plugins** | Worker thread by default, or a subprocess sandbox [as-of 2026-12-22]; TS (`AgentPlugin`) | `beforeRun/afterRun/beforeModel/afterModel/beforeTool/afterTool/onEvent` | None documented | ? | ? | SDK, CLI, Kanban only; not VS Code/JetBrains extension |
+| **ACP (Agent Client Protocol)** | Agent is a subprocess of the client, JSON-RPC 2.0 | Client sends prompts, cancel; agent streams messages, tool calls, plans, state, usage; asks permission, elicitation | Client (editor) renders all; agent supplies data only | Agent sessions; list/resume | Client mediates permissions | v1 current; v2 in Preview since 2026-11-20 [as-of 2026-12-22]; proxies RFD draft |
 | **MCP Apps (MCP-UI)** | MCP server supplies HTML (`ui://`); host renders in sandboxed iframe | Bound to a tool call; app can call tools, send messages, update model context | Inline, fullscreen, picture-in-picture; the listed hosts are web and desktop products | Host-managed | Sandboxed iframe, CSP, sandbox permissions the host MAY grant | Spec 2026-01-26 stable; opt-in extension |
 | **Agent Plugins 1.0** | Package format, not a runtime | Portable: skills and MCP servers only; hooks only as client extensions | None portable | — | Client-controlled | Spec 1.0.0 |
 | **Claude Agent SDK / Codex SDK** | Embedding library, in the host program (TS/Python) | SDK hooks as callbacks (tool, session, stop), `canUseTool`; Codex SDK starts, continues, resumes threads | Host program draws | Host | Host | Stable releases |
@@ -511,6 +513,10 @@ comparison are listed.
 - Cline also runs as an ACP agent in Zed, JetBrains, Neovim and Emacs (L,
   https://docs.cline.bot/llms.txt, 2026-10-03).
 - No UI API for plugins was found (L, the three pages above, 2026-10-03).
+- **[as-of 2026-12-22]** SDK 0.0.94 removed the in-process mode that 0.0.93 had introduced. Plugins
+  run in worker threads by default, or in a subprocess sandbox (L,
+  https://raw.githubusercontent.com/cline/cline/main/sdk/CHANGELOG.md, 2026-12-22). See
+  [cline.md](cline.md).
 
 ### 3.11 Agent Client Protocol (ACP)
 
@@ -524,8 +530,11 @@ comparison are listed.
   `elicitation/create` (optional, structured user input) (L, v2 overview URL above, 2026-10-03).
 - "v2 removes the entire v1 Client-provided execution surface" (file system and terminal methods);
   clients should offer such tools as an MCP server instead (L, migration URL above, 2026-10-03).
-- "The v2 protocol surface as a whole is still labeled draft"; unstable features sit in a separate
-  schema behind capabilities (L, same URL, 2026-10-03).
+- Unstable v2 features sit in a separate schema behind capabilities (L, same URL, 2026-10-03).
+- **[as-of 2026-12-22]** ACP v2 moved from Draft to Preview on 2026-11-20. The project says the design is
+  settled enough to build on (L, https://agentclientprotocol.com/announcements/acp-v2-preview,
+  2026-12-22). [agent-protocols.md](../practices/agent-protocols.md) compares ACP with the other
+  protocols.
 - Extensibility: a `_meta` field on many types and method names starting with `_` (L,
   https://agentclientprotocol.com/protocol/v1/extensibility, 2026-10-03).
 - Session Notices (advisory notices outside conversation history) moved to Preview on 2026-09-24,
@@ -677,7 +686,7 @@ or a command status line elsewhere.
 - Experimental or preview: Claude Code mods (the early, `latest`-only tag reading was on 2026-10-03; current channel state was not re-verified, per claude-code-mods.md),
   Amp `experimental` APIs including status items, OpenCode `experimental.*` hooks and 2.x as a new
   major, Copilot CLI extensions, VS Code hooks, Codex app-server experimental surface, ACP v2
-  ("labeled draft"), ACP proxies (RFD), MCP interceptors.
+  (Preview since 2026-11-20 [as-of 2026-12-22]), ACP proxies (RFD), MCP interceptors.
 - Marked stable: Codex Python SDK, MCP Apps spec 2026-01-26, Agent Plugins 1.0.0, Copilot SDK hooks
   (GA per VS Code). No page read labels ACP v1 stable.
 

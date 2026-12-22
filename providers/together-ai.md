@@ -16,6 +16,9 @@ sources:
   - https://docs.together.ai/docs/batch-inference
   - https://docs.together.ai/docs/privacy-and-security
   - https://docs.together.ai/docs/inference/pricing
+  - https://docs.together.ai/docs/inference/messages-api (read 2026-12-22)
+  - https://docs.together.ai/docs/inference/responses-api (read 2026-12-22)
+  - https://docs.together.ai/docs/changelog (read 2026-12-22)
 ---
 
 # Together AI
@@ -61,7 +64,16 @@ L [refresh-dec20-8, refresh-dec20-15, refresh-dec20-16].
 
 ## API surface
 
-- **Protocol.** OpenAI-compatible: `https://api.together.ai/v1`, usable with the OpenAI SDK by changing the base URL, plus Together's own REST API. No Anthropic-compatible endpoint was found in the pages read. [quick]
+- **Protocol.** OpenAI-compatible: `https://api.together.ai/v1`, usable with the OpenAI SDK by changing the base URL, plus Together's own REST API. [quick] [as-of 2026-12-22] Together also serves the Anthropic-style
+  `POST /v1/messages` and the OpenAI-style `POST /v1/responses`. The two support tables list the same
+  models. `zai-org/GLM-5.2`, `zai-org/GLM-5.3`, `zai-org/GLM-5.3-Flash` and
+  `deepseek-ai/DeepSeek-V4.1-Flash-1017` are marked for serverless and dedicated inference, and
+  `moonshotai/Kimi-K3.1-Pro` (added 2026-12-04) for serverless only. A request for any other serverless
+  model may go through, but Together does not support it and warns that the output can be broken. Account access is
+  UNVERIFIED. L [refresh-dec5-7]
+  ([Messages API](https://docs.together.ai/docs/inference/messages-api),
+  [Responses API](https://docs.together.ai/docs/inference/responses-api) and
+  [changelog](https://docs.together.ai/docs/changelog), read 2026-12-22).
 - **Auth.** A bearer key (`TOGETHER_API_KEY`, which the SDKs read). [quick]
 - **SDKs.** `together` (Python) and `together-ai` (TypeScript). [quick]
 - **Model ids.** `org/model`, taken from the Hugging Face style namespace, for example `MiniMaxAI/MiniMax-M3`, `openai/gpt-oss-120b` or `meta-llama/Llama-3.3-70B-Instruct-Turbo`. [quick, models]

@@ -23,6 +23,8 @@ sources:
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/references/faq.mdx
   - https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/entrypoints/openai/protocol.py
   - https://github.com/sgl-project/sglang/tree/main/docs/docs/supported-models
+  - https://github.com/sgl-project/sglang/releases/tag/v1.0.0 (read 2026-12-22)
+  - https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/parser/reasoning_parser.py (read 2026-12-22)
 ---
 
 # SGLang
@@ -40,7 +42,7 @@ Models in this library that SGLang's release notes or parser lists name:
 | Model file | What the SGLang sources say |
 | --- | --- |
 | [DeepSeek V4.1-Flash](../models/deepseek/deepseek-flash.md) | added in v0.5.21, with a cookbook page |
-| [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | GLM-5.3-Flash added in v0.5.20; the Anthropic-route tutorial uses a GLM-5.2 FP8 launch with `glm45` and `glm47` parsers |
+| [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | GLM-5.3-Flash added in v0.5.20; the Anthropic-route tutorial uses a GLM-5.2 FP8 launch with `glm45` (reasoning) and `glm47` (tool-call) parsers. 1.0 removes `glm45` only as a `--tool-call-parser` value, replaced by `glm`; the tagged source still has the `glm45` reasoning parser [as-of 2026-12-22] [refresh-dec5-6] |
 | [MiMo-V2.6-Pro](../models/other/mimo-v2.6-pro.md) (the note says "MiMo-V2.6 / MiMo-V2.6-Pro"; whether that covers [MiMo-V2.6-Flash](../models/other/mimo-v2.6-flash.md) is not stated) | added in v0.5.21, with a cookbook page; `mimo` reasoning and tool-call parsers exist |
 | [Hy4-Preview](../models/other/hy4-preview.md) | added in v0.5.20 |
 | [Qwen3.8 2.4T-A95B](../models/alibaba/qwen3.8-2.4t-a95b.md), [Qwen3.8 27B](../models/alibaba/qwen3.8-27b.md), [Qwen3.8-Flash-Next](../models/alibaba/qwen3.8-flash-next.md) | added in v0.5.19 (the first two) and v0.5.20 |
@@ -107,6 +109,10 @@ Free, open-source software; no charge, plans or cloud. Cost is hardware and oper
   fail at startup or return a 4xx response. Equivalent settings and behavior in
   the new router are UNVERIFIED.
   L [refresh-dec6-4].
+  [as-of 2026-12-22] One removed value is `--tool-call-parser glm45`, and `glm` replaces it. The
+  release notes also say that `sgl-router` does not yet have some `sgl-model-gateway` features.
+  L [refresh-dec5-6] ([release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.0),
+  read 2026-12-22).
 - **Parsers decide structure.** Reasoning and tool calls come back structured only when `--reasoning-parser` and `--tool-call-parser` suit the model; `auto` detects them from the chat template. The Anthropic guide says that without a tool-call parser the tool schemas are still accepted but tool calls come back as raw text, which a client such as Claude Code cannot execute. [sg-args, sg-tools, sg-reason, sg-ant]
 - **gpt-oss tool parser drops the analysis channel.** The tool parser filters out analysis-channel events and keeps only normal text, which can leave `content` empty when the model's explanation went to the analysis channel; the docs describe a workaround on the same page. [sg-tools]
 - **Reasoning effort is two mechanisms.** `reasoning_effort` and `chat_template_kwargs` are separate paths, and the docs say to set `reasoning_effort` in either the server defaults or the request, not both. [sg-oai]
