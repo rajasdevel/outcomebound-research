@@ -266,16 +266,26 @@ and, for some models, to the account. Send each assistant turn back exactly as r
 `system` and `tools` fixed for a conversation, and put each update in a new message at the end.
 [as-of 2026-12-22] (L) [preserved-thinking, prefix-checks]
 
+#### A turn with a server-side fallback
+
 One kind of turn is not sent back as it came: a turn in which a server-side fallback took over partway.
-Keep the `fallback` block where it was, everything after the last one, all text, and any server tool use
-that has its result. Leave out what came before that block of these kinds: `tool_use`, thinking,
-`redacted_thinking`, `connector_text` and server tool use with no result. Such a turn needs a
-server-side-fallback beta on the later request too ([send the turn
-back](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back)).
-[as-of 2026-12-22] (L) [fallback-responses]
+The last `fallback` block is the cutoff ([source table](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back)):
+
+| Block | On the next request |
+| --- | --- |
+| `fallback` | keep it in its place |
+| anything after the last `fallback` | keep |
+| `text` before it | keep |
+| `server_tool_use` before it | keep it together with its result; leave it out if it has none |
+| `tool_use` before it | leave it out, and send no `tool_result` for it |
+| `thinking`, `redacted_thinking` or `connector_text` before it | leave it out |
+
+The next request needs a `server-side-fallback` beta because it holds a `fallback` block, even when it
+does not set `fallbacks`. [as-of 2026-12-22] (L) [fallback-responses]
 
 **Reading across models.** A model drops a block it cannot read, without an error or a charge, so keep
-sending the whole history; switching back restores it. The same table holds on every platform.
+sending the whole history (a turn with a `fallback` block follows [its own
+table](#a-turn-with-a-server-side-fallback)); switching back restores it. The same table holds on every platform.
 
 | Blocks from | Fable 5.2 reads | Fable 5.1 reads | Opus 5.6 reads | Opus 5.5 reads | Sonnet 5.6 reads | Sonnet 5.5 reads | Haiku 5.5 reads |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -315,7 +325,8 @@ Claude API. Claude Code, claude.ai and Managed Agents manage history for you.
 
 ### Structured output
 
-`output_config.format` takes a JSON schema, and `strict: true` covers tool inputs. No version accepts
+`output_config.format` takes a JSON schema, and `strict: true` covers tool inputs. Fable 5.2 and Mythos 5.2
+have neither when the organization uses customer-managed encryption keys [newfable52]. No version accepts
 recursive `$defs` schemas, `oneOf`, `not` or numeric constraints; `additionalProperties` must be
 `false` and `minItems` only 0 or 1. `minLength` and `maxLength` are accepted but not enforced.
 Citations return a 400 with JSON outputs, and prefill cannot be combined with them.
@@ -324,7 +335,7 @@ Citations return a 400 with JSON outputs, and prefill cannot be combined with th
 "Later than Claude 5.5" means a version number above 5.5, so it covers Opus 5.6 and Sonnet 5.6 and
 not Fable 5.2. [as-of 2026-12-22] (L) [later-models]
 
-| | 5.5 and earlier (Fable 5.2 included) | Opus 5.6 and Sonnet 5.6 |
+| | 5.5 and earlier (Fable 5.2 included, unless customer-managed keys are in use) | Opus 5.6 and Sonnet 5.6 |
 | --- | --- | --- |
 | Schema match | grammar-constrained; a refusal or `max_tokens` can still break it, and `enum` case can differ | may never match: `stop_reason: "schema_enforcement_failed"` (Bedrock: 400 or an `error` event); `enum` values match exactly |
 | Limits per request | 20 strict tools, 24 optional and 16 union-typed parameters, 180-second compile timeout | 256 strict tools; no optional or union limits, internal limits remain |
@@ -359,7 +370,7 @@ depends on the model. [as-of 2026-12-22] (L) [prompt-caching, pricing]
 | Tool | Header | Where it works |
 | --- | --- | --- |
 | Compaction on demand (returns a signed summary block) | `compact-2026-09-04` | beta; every 1M model in the table; route limits below |
-| Task budgets (a countdown the model sees; advisory, minimum 20,000) | `task-budgets-2026-03-13` | beta; every 1M model in the table; no Amazon Bedrock platform listed |
+| Task budgets (a countdown the model sees; advisory, minimum 20,000) | `task-budgets-2026-03-13` | beta; every 1M model in the table; no Amazon Bedrock platform listed; route limits below |
 | Mid-conversation `system` messages | none | every 1M model in the table; route limits below |
 | Turn-scoped `system` messages (`clear_at`) | `mid-conversation-system-clear-at-2026-08-21` | beta; same models |
 | Tool addition and removal, in-message definitions | `inline-tools-2026-09-15` | beta; same models, Anthropic-operated routes and Foundry |
@@ -374,9 +385,10 @@ fallback-models, fallback-requests]
 
 **Route limits for Fable 5.2, Opus 5.6 and Sonnet 5.6.** On `bedrock-runtime`, system messages and
 compaction on demand work through `InvokeModel`, not Converse, and a beta goes in the `anthropic_beta`
-array of the request body, not in a header. Foundry hosted on Anthropic lists all three models for both
-features; Foundry hosted on Azure lists only Sonnet 5.6. [as-of 2026-12-22] (L) [mid-conversation,
-compaction-on-demand, bedrock-runtime]
+array of the request body, not in a header. For system messages, compaction on demand and task budgets,
+Foundry hosted on Anthropic lists all three models and Foundry hosted on Azure lists only Sonnet 5.6
+([task budget platforms](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-availability)).
+[as-of 2026-12-22] (L) [mid-conversation, compaction-on-demand, task-budgets, bedrock-runtime]
 
 Server-side threshold compaction and context editing shorten what the model reads without counting as
 edits. Claude 5.5 and earlier are warned before context editing clears tool results; Opus 5.6 and

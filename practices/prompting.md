@@ -123,7 +123,7 @@ wording, which stays in the guides. The figures below are Anthropic's own tests.
   [Sonnet 5.6](../models/anthropic/claude-sonnet-5-6.md#tools-and-agents).
 - **Long runs and caching.** Opus 5.6 can spend much of a task waiting for tests and builds.
   Anthropic's remedy is a system message, sent again while commands stay slow, that tells it to split them
-  and run the parts together. Runs took about 15 percent less time on average, for a little more money and
+  into parts that do not depend on each other and run those in one tool call. Runs took about 15 percent less time on average, for a little more money and
   no clear quality change. The 1-hour cache cut the cost of such tasks by about 20 to
   25 percent [cl-o56]
   ([prompt-caching.md](prompt-caching.md#2-anthropic-volatile)). Compaction (beta) needs more output

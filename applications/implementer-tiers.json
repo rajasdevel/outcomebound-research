@@ -111,7 +111,7 @@
           "confidence": "high"
         }
       ],
-      "basis": "Inferred: Scale 25.5 against 88.2 for Sonnet 5, both in the HARD view [scale-swe-pro-v2]; Anthropic places it for high-volume work with checkable outputs, GPQA 63 against 92 for Opus 5.5 [anthropic-optimizing-cost]. Its retirement floor, 2026-10-15, has passed, but Anthropic still listed it as active on 2026-12-22; Haiku 5.5 is unplaced. The Scale effort label (xhigh) is unexplained for a model with no effort parameter.",
+      "basis": "Inferred: Scale 25.5 against 88.2 for Sonnet 5, both in the HARD view [scale-swe-pro-v2]; Anthropic places it for high-volume work with checkable outputs, GPQA 63 against 92 for Opus 5.5 [anthropic-optimizing-cost]. Its retirement floor on Anthropic-operated platforms, 2026-10-15, has passed, but Anthropic still listed it as active on 2026-12-22 (https://platform.claude.com/docs/en/about-claude/model-deprecations); Haiku 5.5 is unplaced. The Scale effort label (xhigh) is unexplained for a model with no effort parameter.",
       "notes": []
     },
     "claude-opus-5-5": {

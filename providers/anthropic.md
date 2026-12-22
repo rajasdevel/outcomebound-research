@@ -333,8 +333,10 @@ in the future. L [refresh-dec20-18].
   checked; those of Opus 5 and other models without it are not. Message Batches items are the exception: with
   `prefix_mismatch_behavior` unset they get no error. Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 are
   marked as a possible 400. Keep the conversation append-only. After a server-side fallback in the middle of a stream, the turn has
-  replay rules of its own: keep the `fallback` block in place and leave out the tool calls and thinking
-  that came before it [sfb56]. A block that the target model cannot
+  [replay rules of its own](../models/anthropic/README.md#a-turn-with-a-server-side-fallback): before the last
+  `fallback` block, drop thinking and your own tools' calls, send no result for a dropped call, and keep
+  a server tool call that has its result. The next request needs the fallback beta even if it sets no
+  `fallbacks` [sfb56]. A block that the target model cannot
   read is dropped without an error or a charge: no other model reads Opus 5.6's blocks, only Opus 5.6
   also reads Sonnet 5.6's, and Fable 5.2's blocks are read by the 5.2 pair and by Opus 5.6. Besides
   its own, Opus 5.6 reads blocks from Fable 5.2, Mythos 5.2, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5

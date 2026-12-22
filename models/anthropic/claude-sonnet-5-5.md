@@ -24,6 +24,7 @@ sources:
   - https://artificialanalysis.ai/agents/coding
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
   - https://metr.org/time-horizons/
   - https://artificialanalysis.ai/evaluations/terminalbench-4-0
   - https://platform.claude.com/docs/en/about-claude/models/choosing-a-model
@@ -301,7 +302,7 @@ numbers with less prose, and Anthropic says non-frontier cards will be shorter f
 | GDPval-AA v2.1 (Elo) | 1844 | max, Artificial Analysis | M [aa-art] |
 | SWE-Bench Pro, Scale public V2 [as-of 2026-12-22] | 95.79 ± 1.3 (Full view), 70.59 (HARD view) | `xhigh`, mini-swe-agent | M [scale] |
 | Terminal-Bench, tbench.ai boards [as-of 2026-12-22] | 61.8 ± 2.9 (4.0), 63.9 ± 3.0 (4.1) | `max`, Claude Code; rendered boards; runner not stated | M [tb-dec22] |
-| METR 50% time horizon | not measured | | M [metr] |
+| METR 50% time horizon | no figure on the cited METR page | | M [metr] |
 | Terminal-Bench 4.0 | 70.6 | Anthropic, max, Claude Code bare mode, safeguards on | L [sc] |
 | FrontierCode v1.1 Main | 46.2 (`max`), 52.1 (`xhigh`) | run by Cognition | L [sc] |
 | CursorBench 4.0 | 55.5 (`max`), 39.2 (`medium`) | run by Cursor | L [sc] |

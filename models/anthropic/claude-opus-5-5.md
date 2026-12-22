@@ -24,6 +24,7 @@ sources:
   - https://artificialanalysis.ai/agents/coding
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
   - https://metr.org/time-horizons/
   - https://artificialanalysis.ai/evaluations/terminalbench-4-0
   - https://platform.claude.com/docs/en/about-claude/models/choosing-a-model

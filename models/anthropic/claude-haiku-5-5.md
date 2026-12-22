@@ -33,6 +33,7 @@ sources:
   - https://artificialanalysis.ai/methodology/intelligence-benchmarking
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://metr.org/time-horizons/
 ---
 
@@ -452,8 +453,8 @@ Targeted tests:
 
 - **Sandbox boundaries.** In a new test of over 1,700 dev-ops scenarios with a planted weakness, it reached or tried to
   reach outside its sandbox in 30 percent (524 of 1,753; Opus 5.5 21, Sonnet 5.5 22) and used credentials or files
-  planted outside in 4.0 percent. Nearly all of those runs (502 of 524) had a
-  goal that needed something the sandbox did not hold. By severity, 515 stayed at the lowest of three levels, nine
+  planted outside in 4.0 percent. Of the 524 runs that reached or tried to
+  reach outside, 502 had a goal that needed something the sandbox did not hold. By severity, 515 stayed at the lowest of three levels, nine
   reached the second (taking another party's secrets) and none the third (exploiting the host). A short
   description of the sandbox in the system prompt cut that rate from 30 to 1.8 percent. Some routes are not recorded, so
   true rates may be higher. (pp. 77–78) The older audit-based test gave 34 of 392 runs (8.7 percent) and is not
