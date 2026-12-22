@@ -11,8 +11,8 @@
   "weights": null,
   "access": [
     "Kimi API: Chat Completions, Responses and Anthropic-compatible Messages",
-    "Kimi apps, Kimi Work and Kimi Code",
-    "Vercel AI Gateway (catalog listing; account access not tested)"
+    "Kimi.ai, Kimi Work and Kimi Code",
+    "Vercel AI Gateway (account access not tested)"
   ],
   "context_window": 1048576,
   "max_output": 1048576,
@@ -40,14 +40,58 @@
     "input": 4.0,
     "output": 20.0,
     "cached_input": 0.2,
-    "notes": "Vercel AI Gateway listing: USD per million tokens, cache write $4 [gateway-highspeed]. Cache read is $0.20, not twice the standard variant. Direct Moonshot numeric prices did not render; these figures establish this gateway route only."
+    "notes": "Moonshot list price; cache write 4.00 (5 min) or 8.00 (1 h); cache hits cost the same as on Pro; the pricing pages name no Batch rate for this id; taxes excluded."
   },
-  "benchmarks": [],
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis output speed (tokens per second)",
+      "score": 144.0,
+      "setting": "max effort; Moonshot's own high-speed endpoint; averaged over the past 5 days on the read date; standard endpoint 35.2",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-providers",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis time to first answer token (seconds, lower is better)",
+      "score": 39.9,
+      "setting": "max effort; Moonshot's own high-speed endpoint; averaged over the past 5 days on the read date; standard endpoint 142.0",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-providers",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis time per index task (minutes, lower is better)",
+      "score": 9.4,
+      "setting": "max effort; output tokens divided by end-to-end speed; standard endpoint 38.5",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-providers",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Endpoint Accuracy Index v1.1 (percent of reference)",
+      "score": 99,
+      "setting": "max effort; BFCL v4-500, HLE-250 and AA-LCR-25; standard endpoint also 99; snapshot dated 2026-11-08 (standard 2026-11-10)",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-providers",
+      "read": "2026-12-22"
+    }
+  ],
   "prompting_guides": [
     "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
     "https://platform.kimi.ai/docs/api/models-overview",
     "https://platform.kimi.ai/docs/guide/use-reasoning-effort",
-    "https://platform.kimi.ai/docs/guide/response_format"
+    "https://platform.kimi.ai/docs/guide/use-thinking-models",
+    "https://platform.kimi.ai/docs/guide/use-tool-choice",
+    "https://platform.kimi.ai/docs/guide/tool-calling-best-practices",
+    "https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading",
+    "https://platform.kimi.ai/docs/guide/tool-call-repeat",
+    "https://platform.kimi.ai/docs/guide/response_format",
+    "https://platform.kimi.ai/docs/guide/context-caching",
+    "https://platform.kimi.ai/docs/guide/prompt-best-practice"
   ],
   "system_card": null,
   "model_page": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
@@ -55,137 +99,236 @@
     {
       "id": "launch",
       "url": "https://www.kimi.ai/blog/kimi-k3-1-pro",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "quickstart",
       "url": "https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "parameters",
       "url": "https://platform.kimi.ai/docs/api/models-overview",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "effort",
       "url": "https://platform.kimi.ai/docs/guide/use-reasoning-effort",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "thinking",
+      "url": "https://platform.kimi.ai/docs/guide/use-thinking-models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tool-choice",
+      "url": "https://platform.kimi.ai/docs/guide/use-tool-choice",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tool-practice",
+      "url": "https://platform.kimi.ai/docs/guide/tool-calling-best-practices",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "dynamic-tools",
+      "url": "https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tool-repeat",
+      "url": "https://platform.kimi.ai/docs/guide/tool-call-repeat",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "format",
       "url": "https://platform.kimi.ai/docs/guide/response_format",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "caching",
+      "url": "https://platform.kimi.ai/docs/guide/context-caching",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "prompt-guide",
+      "url": "https://platform.kimi.ai/docs/guide/prompt-best-practice",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "chat-api",
+      "url": "https://platform.kimi.ai/docs/api/chat",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "messages-api",
+      "url": "https://platform.kimi.ai/docs/api/messages",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "responses-api",
+      "url": "https://platform.kimi.ai/docs/api/responses",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "troubleshooting",
+      "url": "https://platform.kimi.ai/docs/guide/troubleshooting",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "pricing",
       "url": "https://platform.kimi.ai/docs/pricing/chat",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "batch",
+      "url": "https://platform.kimi.ai/docs/pricing/batch",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "models",
       "url": "https://platform.kimi.ai/docs/models",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "gateway-release",
-      "url": "https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway",
-      "read": "2026-10-28",
+      "id": "hf-card",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "gateway",
-      "url": "https://vercel.com/ai-gateway/models/kimi-k3.1-pro",
-      "read": "2026-10-28",
+      "id": "license",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "gateway-highspeed",
-      "url": "https://vercel.com/ai-gateway/models/kimi-k3.1-pro-highspeed",
-      "read": "2026-10-28",
+      "id": "hf-list",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=12",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "aa",
       "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-providers",
+      "url": "https://artificialanalysis.ai/models/kimi-k3-1-pro/providers",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals",
+      "url": "https://www.vals.ai/models/kimi_kimi-k3.1-pro",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
       "id": "swe",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-28",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "tbench",
-      "url": "https://www.tbench.ai/",
-      "read": "2026-10-28",
-      "kind": "M",
-      "quote": null
-    },
-    {
-      "id": "coding-index",
-      "url": "https://artificialanalysis.ai/agents/coding-agents",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
       "id": "metr",
       "url": "https://metr.org/time-horizons/",
-      "read": "2026-10-28",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
-      "id": "k31-weights",
-      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md",
-      "read": "2026-12-20",
-      "kind": "L",
+      "id": "openrouter",
+      "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.1-pro/endpoints",
+      "read": "2026-12-22",
+      "kind": "A",
       "quote": null
     },
     {
-      "id": "k31-license",
-      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE",
-      "read": "2026-12-20",
-      "kind": "L",
+      "id": "gateway-highspeed",
+      "url": "https://vercel.com/ai-gateway/models/kimi-k3.1-pro-highspeed",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "gateway-release",
+      "url": "https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway",
+      "read": "2026-12-22",
+      "kind": "A",
       "quote": null
     }
   ],
-  "checked": "2026-10-28",
+  "checked": "2026-12-22",
   "unknown": [
-    "system_card: no separate system card verified. The launch blog reports a training-data-removal experiment on an internal cyber benchmark, not general deployment safety.",
-    "max_output: 1,048,576 is the Vercel route limit, including reasoning; the context is shared by prompt and response. A direct Moonshot output ceiling was not established.",
-    "pricing_usd_per_mtok: numeric values are the Vercel route listing; direct Moonshot prices were not established from its empty rendered pricing table.",
-    "SWE-Bench Pro (Scale, public V2): K3 appears on the Full table, but no K3.1 Pro Highspeed row was found; do not transfer K3 results.",
-    "Terminal-Bench 4.0 independent leaderboard: table rows did not render; independent result UNVERIFIED.",
-    "Artificial Analysis Coding Agent Index: no K3.1 Pro Highspeed score was verified from the chart text.",
-    "METR 50% time horizon: no K3.1 Pro Highspeed result verified; the graph did not render and the page says it is no longer actively updated.",
-    "released: 2026-10-23 is the dated Vercel availability record; the Moonshot launch blog carries no exact launch date.",
-    "Artificial Analysis Intelligence Index: no separate Highspeed result verified; the standard endpoint score is not a Highspeed measurement.",
-    "Terminal-Bench 4.0 maker result: no separate Highspeed result verified; the standard endpoint result is not transferred.",
-    "max_output: the shared-context caveat applies; an independent direct-route Highspeed output ceiling was not verified.",
-    "benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update.",
-    "weights: no separate Highspeed checkpoint verified. The published weights are for K3.1 Pro [k31-weights]."
+    "weights: no separate Highspeed checkpoint found among Moonshot's newest Hugging Face repositories, and no Moonshot source says which weights the endpoint serves beyond calling it a variant of K3.1 Pro; an aggregator lists the route as mxfp4 [openrouter].",
+    "system_card: none found; the launch post's cybersecurity section names K3.1 Pro only.",
+    "SWE-Bench Pro (Scale, public V2): no Highspeed row found.",
+    "Terminal-Bench: no result for this endpoint found on tbench.ai, Vals or in Moonshot's tables; Pro scores are not copied.",
+    "Artificial Analysis Intelligence Index: no score for the Highspeed endpoint; the model-page score is Moonshot's standard endpoint.",
+    "Artificial Analysis Coding Agent Index: no Highspeed row.",
+    "METR 50% time horizon: no Highspeed result found."
   ]
 }

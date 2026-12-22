@@ -10,7 +10,10 @@
   "retires": null,
   "weights": "closed",
   "access": [
-    "Gemini Live API over WebSocket"
+    "Gemini Live API over WebSocket",
+    "Google Cloud Gemini platform (global)",
+    "Google Translate",
+    "Google Meet"
   ],
   "context_window": 16384,
   "max_output": 32768,
@@ -25,16 +28,16 @@
   },
   "voice": {
     "duplex": null,
-    "input_audio": "16 kHz mono PCM16",
-    "output_audio": "24 kHz PCM",
-    "voices": "Instant replication or over 2,000 presets",
+    "input_audio": "Raw 16-bit PCM, 16 kHz mono, little-endian",
+    "output_audio": "Raw 16-bit PCM, 24 kHz mono, little-endian",
+    "voices": "Replication of each speaker's voice by default, or one of over 2,000 preset voices",
     "languages": [
       "More than 70 languages"
     ],
-    "turn_detection": "Continuous translation without waiting for a pause",
+    "turn_detection": "Continuous translation while the speaker talks; does not wait for conversation turns [guide]",
     "interruption": null,
-    "latency": "Google reports a start in under two seconds [gemini-4-live-translate]",
-    "session_limit": "60 minutes. Idle timeout 120 seconds."
+    "latency": "Google: start offset 1.83 s and word-level lag (S2S YAAL) 4.81 s [eval]. A competing vendor: median 1.80 s to first translated speech on short English clips [livelingo]",
+    "session_limit": "60 minutes; 120 seconds of client inactivity closes the session"
   },
   "reasoning": {
     "control": "none",
@@ -45,56 +48,195 @@
     "input": 3.5,
     "output": 21,
     "cached_input": null,
-    "notes": "Audio tokens. Google uses 25 tokens per second on each side."
+    "notes": "Audio tokens, 25 per second on each side; Google estimates $0.0368 per minute. A free tier exists and its data is used to improve Google's products."
   },
-  "benchmarks": [],
+  "benchmarks": [
+    {
+      "name": "S2S AutoMQM (0 to 1, higher is better)",
+      "score": 0.64,
+      "setting": "1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026",
+      "harness": "Google internal implementations on Gemini Live API output",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "UTMOSv2 MOS (1 to 5, higher is better)",
+      "score": 3.08,
+      "setting": "1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026",
+      "harness": "Google internal implementations on Gemini Live API output",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "WavLM speaker similarity (-1 to 1, higher is better)",
+      "score": 0.24,
+      "setting": "1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026",
+      "harness": "Google internal implementations on Gemini Live API output",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "WavLM consistency (-1 to 1, higher is better)",
+      "score": 0.7,
+      "setting": "1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026",
+      "harness": "Google internal implementations on Gemini Live API output",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Start offset (seconds, lower is better)",
+      "score": 1.83,
+      "setting": "1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026",
+      "harness": "Google internal implementations on Gemini Live API output",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "S2S YAAL word-level latency (seconds, lower is better)",
+      "score": 4.81,
+      "setting": "1,500 segments, 12 language pairs (FLORAS, ACL 60/60, MCIF), December 2026",
+      "harness": "Google internal implementations on Gemini Live API output",
+      "measured_by": "maker",
+      "source": "eval",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "LiveLingo 2026 meaning score (0 to 5, higher is better)",
+      "score": 4.91,
+      "setting": "30 short clean English sentences into es, zh-CN, ja and de; one run, 2026-12-03; GPT-4o and Gemini 2.5 Flash judged the output transcript",
+      "harness": "LiveLingo's own test through the Live API; LiveLingo sells a competing product",
+      "measured_by": "third-party-vendor",
+      "source": "livelingo",
+      "read": "2026-12-22"
+    }
+  ],
   "prompting_guides": [
     "https://aistudio.google.com/docs/live-api/live-translate.md"
   ],
-  "system_card": null,
-  "model_page": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
+  "system_card": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
   "sources": [
     {
-      "id": "gemini-4-live-translate",
-      "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate",
-      "read": "2026-12-20",
+      "id": "model",
+      "url": "https://aistudio.google.com/docs/models/gemini-4-live-translate.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "gc",
-      "url": "https://aistudio.google.com/docs/changelog.md",
-      "read": "2026-12-20",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "gl",
-      "url": "https://aistudio.google.com/docs/live-api.md",
-      "read": "2026-12-20",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "gtr",
+      "id": "guide",
       "url": "https://aistudio.google.com/docs/live-api/live-translate.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "best",
+      "url": "https://aistudio.google.com/docs/live-api/best-practices.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sessions",
+      "url": "https://aistudio.google.com/docs/live-api/session-management.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://aistudio.google.com/docs/deprecations.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "limits",
+      "url": "https://aistudio.google.com/docs/rate-limits.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-live-translate",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "card",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "eval",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-4-live-translate/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "livelingo",
+      "url": "https://www.livelingo.io/guides/gemini-4-live-translate",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "forum-replay",
+      "url": "https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-audio-replays-previous-turn-mumbles-on-repeated-sentence-prefixes-outputtranscription-is-right/212159",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "forum-first-words",
+      "url": "https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-drops-or-misrecognizes-first-words-after-pauses-regression-from-3-5/215384",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "forum-1008",
+      "url": "https://discuss.ai.google.dev/t/paid-tier-project-hitting-websocket-1008-request-rejected-in-accordance-with-our-terms-of-use-and-policies-on-gemini-4-live-translate-while-text-models-return-200-ok/214602",
+      "read": "2026-12-22",
+      "kind": "A",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "pricing_usd_per_mtok: no separate cached input price verified for this route",
-    "voice.duplex: not established in the cited session or model documentation",
-    "voice.interruption: not established in the cited session or model documentation",
-    "system_card: no separate assessment for this exact model verified in the sources below",
-    "reasoning: no separate effort levels or default documented for this task",
-    "SWE-Bench Pro: no comparable result verified for this voice task",
-    "Terminal-Bench: no comparable result verified for this voice task",
-    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
-    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
-    "METR: no comparable result verified for this voice task",
-    "benchmarks: no verified result for this variant in the comparison set"
+    "pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported",
+    "voice.duplex: the guide describes translation that continues while the speaker talks but gives no full- or half-duplex classification",
+    "voice.interruption: no translation-specific barge-in or cancellation behaviour is documented",
+    "reasoning: the model page lists thinking as not supported, so there are no levels or default",
+    "SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read",
+    "Terminal-Bench: a coding-agent benchmark; no result for this speech model in the sources read",
+    "Artificial Analysis Intelligence Index: no entry for this speech model in the pages read",
+    "Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read",
+    "METR 50% time horizon: no measurement for this speech model in the sources read"
   ]
 }

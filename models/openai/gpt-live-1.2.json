@@ -10,7 +10,8 @@
   "retires": null,
   "weights": "closed",
   "access": [
-    "OpenAI Live sessions over WebRTC"
+    "OpenAI Live API, v1/live/sessions (video over WebRTC only)",
+    "ChatGPT and Codex (default voice model for Plus, Pro, Business and Enterprise)"
   ],
   "context_window": 128000,
   "max_output": null,
@@ -27,16 +28,26 @@
   },
   "voice": {
     "duplex": "full",
-    "input_audio": "WebRTC microphone",
-    "output_audio": "WebRTC speech",
-    "voices": "38 options in the GPT-Live guide, selected at startup [ol]",
+    "input_audio": "WebRTC negotiated track; WebSocket PCM16 mono 24 or 16 kHz, or G.711 mu-law or A-law 8 kHz [ws]",
+    "output_audio": "WebRTC negotiated track; WebSocket uses the same format as input [ws]",
+    "voices": "38 presets in the guide table plus the default marin, which the table omits; the launch post says 40 API voices; custom voices also possible [ls] [launch]",
     "languages": [
-      "Voice table: Arabic, English, French, German, Hindi, Japanese, Korean, Mandarin Chinese, Portuguese, Spanish and Turkish [ol]"
+      "Arabic",
+      "English",
+      "French",
+      "German",
+      "Hindi",
+      "Japanese",
+      "Korean",
+      "Mandarin Chinese",
+      "Portuguese",
+      "Spanish",
+      "Turkish"
     ],
-    "turn_detection": "Speech eagerness controls pauses",
-    "interruption": "Can listen while speaking. Backend work continues independently.",
-    "latency": null,
-    "session_limit": null
+    "turn_detection": "Model decides when to speak; speech_eagerness low, medium (default) or high, fixed at start; separate wake VAD for WebRTC standby [ls] [ref]",
+    "interruption": "Barge-in by talking over the model; yielding is steered by prompt; backend work continues [lp]",
+    "latency": "1.40 s time to first audio on Big Bench Audio with an Astra high backend (independent) [aa]; the maker publishes no figure",
+    "session_limit": "2 hours for a connected outbound SIP call [sip]; none published for WebRTC or WebSocket"
   },
   "reasoning": {
     "control": "none",
@@ -47,66 +58,263 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "USD per minute. Active audio $0.05, active video $0.07, standby $0.02. Backend models and tools cost extra."
+    "notes": "USD per minute, billed per second: active audio 0.05, with video 0.07, WebRTC standby 0.02. By default, WebRTC creation bills 15 s up front, counted toward the session. Backend models and tools are extra."
   },
-  "benchmarks": [],
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech to Speech Index",
+      "score": 88.3,
+      "setting": "Astra backend (version not stated), high effort",
+      "harness": "Artificial Analysis speech-to-speech suite, four equal components",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Big Bench Audio (speech reasoning, percent)",
+      "score": 97.4,
+      "setting": "Astra backend (version not stated), high effort",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Full Duplex Bench v1 and v1.5 subset (conversational dynamics, percent)",
+      "score": 93.8,
+      "setting": "Astra backend (version not stated), high effort",
+      "harness": "Artificial Analysis implementation",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Speech Agent Arena preference Elo",
+      "score": 995,
+      "setting": "Astra backend (version not stated), high effort",
+      "harness": "Artificial Analysis arena; GPT Realtime 1.5 anchored at 1000",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Speech Agent Arena task success rate (percent)",
+      "score": 91.3,
+      "setting": "Astra backend (version not stated), high effort",
+      "harness": "Artificial Analysis arena",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau-Voice 2.0 English (percent)",
+      "score": 91.3,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau-Voice 2.0 multilingual (percent)",
+      "score": 88.3,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau-Entity multilingual, pass^3 (percent)",
+      "score": 60.8,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Full-Duplex-Bench 1.5 interruptions and backchannels, equal weight (percent)",
+      "score": 95.5,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Full-Duplex-Bench 1.5 side conversations and background speech, equal weight (percent)",
+      "score": 94.0,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "ProactiveVideoQA PAUC@0.5 (percent)",
+      "score": 52.3,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; streaming evaluation",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Charades mean temporal IoU (percent)",
+      "score": 37.7,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; streaming evaluation",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "RepCount-A accuracy within one repetition (percent)",
+      "score": 44.7,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; streaming evaluation",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "OmniInteract global IA-QTF1 (percent)",
+      "score": 61.5,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; its notes state no protocol for this test",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AV-SpeakerBench multiple choice, adapted for streaming (percent)",
+      "score": 80.0,
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "harness": "Maker's launch table; streaming evaluation",
+      "measured_by": "maker",
+      "source": "launch",
+      "read": "2026-12-22"
+    }
+  ],
   "prompting_guides": [
     "https://developers.openai.com/api/docs/guides/live-prompting.md",
-    "https://developers.openai.com/api/docs/guides/live-conversations.md"
+    "https://developers.openai.com/api/docs/guides/live-conversations.md",
+    "https://developers.openai.com/api/docs/guides/live-delegation.md"
   ],
-  "system_card": null,
+  "system_card": "https://deploymentsafety.openai.com/gpt-live-1-2",
   "model_page": "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
   "sources": [
     {
-      "id": "gpt-live-1.2",
+      "id": "mp",
       "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "oc",
+      "id": "cl",
       "url": "https://developers.openai.com/api/docs/changelog.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "ol",
-      "url": "https://developers.openai.com/api/docs/guides/live-conversations.md",
-      "read": "2026-12-20",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "op",
+      "id": "lp",
       "url": "https://developers.openai.com/api/docs/guides/live-prompting.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "otl",
-      "url": "https://developers.openai.com/api/docs/guides/live.md",
-      "read": "2026-12-20",
+      "id": "ls",
+      "url": "https://developers.openai.com/api/docs/guides/live-conversations.md",
+      "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ld",
+      "url": "https://developers.openai.com/api/docs/guides/live-delegation.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "wr",
+      "url": "https://developers.openai.com/api/docs/guides/voice-webrtc.md?api=live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ws",
+      "url": "https://developers.openai.com/api/docs/guides/voice-websockets.md?api=live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sip",
+      "url": "https://developers.openai.com/api/docs/guides/voice-sip.md?api=live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "lc",
+      "url": "https://developers.openai.com/api/docs/guides/voice-latency-cost.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pr",
+      "url": "https://developers.openai.com/api/docs/pricing.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ref",
+      "url": "https://developers.openai.com/api/reference/typescript/resources/live/methods/create.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "launch",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "card",
+      "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "context_window: GPT-Live family default [ol]. A separate limit for 1.2 was not verified.",
-    "max_output: no per-reply ceiling verified",
-    "pricing_usd_per_mtok: session billing, no equivalent token rate for the call",
-    "voice.latency: not established in the cited session or model documentation",
-    "voice.session_limit: not established in the cited session or model documentation",
-    "system_card: no separate assessment for this exact model verified in the sources below",
-    "reasoning: no separate effort levels or default documented for this task",
-    "SWE-Bench Pro: no comparable result verified for this voice task",
-    "Terminal-Bench: no comparable result verified for this voice task",
-    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
-    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
-    "METR: no comparable result verified for this voice task",
-    "benchmarks: no verified result for this variant in the comparison set"
+    "context_window: the 128000 value is the GPT-Live family default; no separate figure for 1.2 is published",
+    "max_output: the maker publishes no per-reply ceiling for the voice model",
+    "pricing_usd_per_mtok: the unit differs; sessions are billed by duration",
+    "reasoning: the voice model has no effort setting; levels and default belong to the backend model",
+    "SWE-Bench Pro: a coding benchmark; no result for a voice frontend",
+    "Terminal-Bench: a terminal agent benchmark; no result for a voice frontend",
+    "voice.languages: the list is the language labels of preset voices; no list of languages the model understands is published",
+    "Artificial Analysis Intelligence Index: no GPT-Live entry seen on the Artificial Analysis pages read; its Speech to Speech Index is a different measure",
+    "Artificial Analysis Coding Agent Index: the coding-agents page read names no GPT-Live entry",
+    "METR: the time-horizons page read names no GPT-Live entry"
   ]
 }

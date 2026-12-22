@@ -16,6 +16,7 @@ sources:
   - https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live
   - https://developers.openai.com/api/docs/pricing#live-session-duration
   - https://deploymentsafety.openai.com/gpt-live
+  - https://deploymentsafety.openai.com/gpt-live-1-1 (read 2026-12-22)
   - https://artificialanalysis.ai/speech-to-speech
   - https://artificialanalysis.ai/speech-to-speech/arena
   - https://scale.com/leaderboard/audiomc?tab=audio
@@ -58,10 +59,10 @@ GPT-Live 1.1 (`gpt-live-1.1`) is OpenAI's full-duplex voice model for multilingu
 | Key benchmarks | none recorded |
 | Other benchmarks | none recorded |
 | Prompting guides | [developers.openai.com/api/docs/guides/live-prompting](https://developers.openai.com/api/docs/guides/live-prompting); [developers.openai.com/api/docs/guides/live-delegation](https://developers.openai.com/api/docs/guides/live-delegation); [developers.openai.com/api/docs/guides/live-conversations](https://developers.openai.com/api/docs/guides/live-conversations) |
-| System card | unknown |
+| System card | [deploymentsafety.openai.com/gpt-live-1-1](https://deploymentsafety.openai.com/gpt-live-1-1) |
 | Model page | [developers.openai.com/api/docs/models/gpt-live-1.1](https://developers.openai.com/api/docs/models/gpt-live-1.1) |
 | Card checked | 2026-11-24 |
-| Not found | max_output: OpenAI lists no voice-model output-token cap [openai-live-model]; voice.languages: named presets and launch examples cover several languages, but the sources read give no complete model language list [openai-live-sessions] [openai-chatgpt-notes]; voice.latency: no numerical GPT-Live-1.1 figure found in OpenAI’s release or model page, or in the Artificial Analysis speech results [openai-live-release] [openai-live-model] [aa-speech-to-speech]; voice.session_limit: the sessions guide defines the expired close reason without giving a duration [openai-live-sessions]; pricing_usd_per_mtok: voice billing is by duration [openai-live-pricing]; system_card: no GPT-Live-1.1 system card found in the Deployment Safety Hub [openai-live-safety]; benchmarks: no score for GPT-Live-1.1 found on the Artificial Analysis speech leaderboard or Arena, the Scale AudioMultiChallenge audio leaderboard, or in the cited τ-voice and Full-Duplex-Bench-v2 papers [aa-speech-to-speech] [aa-speech-arena] [scale-audiomc] [tau-voice] [full-duplex-bench]; SWE-Bench Pro (Scale, public V2): not applicable to the voice frontend; Terminal-Bench 4.0: not applicable to the voice frontend; Artificial Analysis Intelligence Index: not applicable to the voice frontend; Artificial Analysis Coding Agent Index: not applicable to the voice frontend; METR 50% time horizon: not applicable to the voice frontend |
+| Not found | max_output: OpenAI lists no voice-model output-token cap [openai-live-model]; voice.languages: named presets and launch examples cover several languages, but the sources read give no complete model language list [openai-live-sessions] [openai-chatgpt-notes]; voice.latency: no numerical GPT-Live-1.1 figure found in OpenAI’s release or model page, or in the Artificial Analysis speech results [openai-live-release] [openai-live-model] [aa-speech-to-speech]; voice.session_limit: the sessions guide defines the expired close reason without giving a duration [openai-live-sessions]; pricing_usd_per_mtok: voice billing is by duration [openai-live-pricing]; benchmarks: no score for GPT-Live-1.1 found on the Artificial Analysis speech leaderboard or Arena, the Scale AudioMultiChallenge audio leaderboard, or in the cited τ-voice and Full-Duplex-Bench-v2 papers [aa-speech-to-speech] [aa-speech-arena] [scale-audiomc] [tau-voice] [full-duplex-bench]; SWE-Bench Pro (Scale, public V2): not applicable to the voice frontend; Terminal-Bench 4.0: not applicable to the voice frontend; Artificial Analysis Intelligence Index: not applicable to the voice frontend; Artificial Analysis Coding Agent Index: not applicable to the voice frontend; METR 50% time horizon: not applicable to the voice frontend |
 <!-- card:end -->
 
 ## How to instruct it
@@ -115,7 +116,12 @@ Use `gpt-live-1.1` in the existing Live configuration. Express handoff rules in 
 
 ## What the system card reports
 
-The Deployment Safety Hub page covers the earlier GPT-Live 1 and GPT-Live 1 mini. A system card for GPT-Live 1.1 was not found [openai-live-safety].
+**[as-of 2026-12-22]** OpenAI published a card for GPT-Live-1.1 on 2026-10-15 and added the API model on 2026-11-19. It covers GPT-Live-1.1 and GPT-Live-1.1 Quip in ChatGPT, and GPT-Live-1.1 API. An earlier version of this file said that no card existed. L [openai-live-11-card].
+
+- **API model, unsafe content.** The tests ran with delegation off, so they show the voice model alone. On hard real prompts, its scores on mental health, emotional reliance and self-harm are above those of GPT-Live-1 API, and sexual content, illicit behaviour and personal data are level. On synthetic prompts it is higher in all eight categories; gore moves most, from 0.74 to 0.85. The prompts were chosen to be difficult, so the scores do not give real-world rates.
+- **ChatGPT model.** On synthetic prompts, GPT-Live-1.1 is significantly worse than GPT-Live-1 on sexual content, mental health, emotional reliance and gore. OpenAI does not yet know the cause.
+- **Alignment.** The ChatGPT versions get around environmental restrictions slightly more often than their predecessors. GPT-Live-1.1 also admits a missing search tool slightly less often, and hides a blocker in coding work slightly less often.
+- **What the API model inherits.** OpenAI ran no alignment tests on it, because it calls no tools and passes the request on. For delegated work, the safeguards and the alignment behaviour are those of the backend model that you choose, so read that model's card too.
 
 ## Behaviour observed in practice
 
@@ -147,6 +153,7 @@ No GPT-Live 1.1 scores were found in the Artificial Analysis speech leaderboard 
 - [openai-live-cost] Live billing and cost. L, read 2026-11-24. <https://developers.openai.com/api/docs/guides/voice-latency-cost?api=live>
 - [openai-live-pricing] Live duration rates. L, read 2026-11-24. <https://developers.openai.com/api/docs/pricing#live-session-duration>
 - [openai-live-safety] GPT-Live Deployment Safety Hub. L, read 2026-11-24. <https://deploymentsafety.openai.com/gpt-live>
+- [openai-live-11-card] GPT-Live-1.1 system card. L, read 2026-12-22. <https://deploymentsafety.openai.com/gpt-live-1-1>
 - [aa-speech-to-speech] Speech to Speech leaderboard. M, read 2026-11-24. <https://artificialanalysis.ai/speech-to-speech>
 - [aa-speech-arena] Speech Agent Arena. M, read 2026-11-24. <https://artificialanalysis.ai/speech-to-speech/arena>
 - [scale-audiomc] AudioMultiChallenge audio leaderboard. M, read 2026-11-24. <https://scale.com/leaderboard/audiomc?tab=audio>

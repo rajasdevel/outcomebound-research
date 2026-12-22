@@ -149,6 +149,12 @@ def _voice_marker(card: dict[str, Any]) -> str:
     )
 
 
+def _is_text_model(card: dict[str, Any]) -> bool:
+    """True unless the card is for a voice model or a model that makes images."""
+    output = (card.get("modalities") or {}).get("output") or []
+    return card.get("voice") is None and "image" not in output
+
+
 def _status(card: dict[str, Any]) -> str:
     """The status cell. A retirement date before the card's `checked` date had passed when the card
     was verified, so the cell says "retired <date>" instead of a date still to come."""
@@ -423,7 +429,7 @@ def render_tiers(cards: list[dict[str, Any]], tiers: dict[str, Any]) -> str:
             rows.append("| " + " | ".join(_cell(c) for c in cells) + " |\n")
     if not rows:
         rows.append("\nNo placements yet; every model takes the spec tier.\n")
-    unplaced = [c for c in cards if c.get("voice") is None and c.get("id") not in placed]
+    unplaced = [c for c in cards if _is_text_model(c) and c.get("id") not in placed]
     if unplaced:
         rows.append("\n## Text models without a placement\n\n"
                     "These models use the spec tier by default. No placement was recorded.\n\n")

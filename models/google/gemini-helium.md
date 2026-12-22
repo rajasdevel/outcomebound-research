@@ -1,19 +1,55 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release; cache pricing changes on 2027-01-12)
 sources:
-  - https://artificialanalysis.ai/models/gemini-helium (read 2026-12-20)
-  - https://aistudio.google.com/docs/models/gemini-helium (read 2026-12-20)
-  - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/whats-new-gemini-helium.md (read 2026-12-20)
-  - https://deepmind.google/models/model-cards/gemini-helium/ (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-helium.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/whats-new-gemini-helium.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/changelog.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/pricing.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/thinking.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/long-decode.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/long-decode.md?generate-content=true (read 2026-12-22)
+  - https://aistudio.google.com/docs/thought-signatures.md?generate-content=true (read 2026-12-22)
+  - https://aistudio.google.com/docs/choosing-a-model.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/prompting-strategies.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/function-calling.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/tool-retrieval.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/mid-conversation-instructions.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/computer-use.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/caching.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/media-resolution.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/video-understanding.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/document-processing.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/structured-output.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/helium (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium (read 2026-12-22)
+  - https://cloud.google.com/model-garden/pricing (read 2026-12-22)
+  - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-helium/ (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Helium-Model-Card.pdf (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf (read 2026-12-22)
+  - https://artificialanalysis.ai/models/gemini-helium (read 2026-12-22)
+  - https://artificialanalysis.ai/agents/coding-agents (read 2026-12-22)
+  - https://artificialanalysis.ai/models/gemini-4-hydrogen (read 2026-12-22)
+  - https://www.tbench.ai/?version=4.1 (read 2026-12-22)
+  - https://labs.scale.com/leaderboard/swe_bench_pro (read 2026-12-22)
+  - https://metr.org/time-horizons/ (read 2026-12-22)
+  - https://www.mindstudio.ai/blog/gemini-helium-kingbench-test (read 2026-12-22)
+  - https://www.mindstudio.ai/blog/gemini-helium-daily-driver-model (read 2026-12-22)
+  - https://every.to/context-window/gemini-helium-is-light-on-cost-heavy-on-follow-up (read 2026-12-22)
+  - https://www.latintimes.com/google-gemini-helium-tests-cost-speed-reliability-603204 (read 2026-12-22)
 ---
 
 # Gemini Helium
 
-Gemini Helium succeeds Hydrogen for high-volume tasks and parallel agents. Google uses an unnumbered model ID.
-
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+Gemini Helium (`gemini-helium`) is Google's fast model for high-volume work, parallel subagents and everyday complex
+tasks, generally available since 2026-12-18. Google gives it no generation number, groups it with the Gemini 4 models in
+its API documents, and says it succeeds Gemini 4 Hydrogen, from which it is adapted. It shares one 1,048,576-token window
+between input, thinking and output, has five thinking levels with `high` as the default, and costs $1.50 per million input
+tokens and $7.50 per million output tokens on the standard tier. The model card gives March 2026 as the knowledge cutoff
+and says knowledge can be older in some domains. [spec, changelog, mc]
 
 ## At a glance
 
@@ -28,83 +64,508 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-18 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini API; Google AI Studio |
+| Access | Gemini API; Google AI Studio; Gemini platform on Google Cloud, also called Agent Platform (global and us); Google Antigravity; Gemini app; AI Mode in Google Search (Google AI Pro and Ultra); select Google Workspace features |
 | Context window | 1,048,576 tokens |
 | Max output | 1,048,576 tokens |
 | Modalities | input text, image, video, audio, document; output text |
 | Reasoning control | effort: minimal, low, medium, high, xhigh (default high) |
-| Price | $1.5 in / $7.5 out per Mtok; cached input $0.075; Standard tier. Output includes thinking. Only implicit caching is priced. The shared window includes input. Synchronous output stops at 65,536 tokens. A larger output budget requires background execution. |
-| Key benchmarks | Terminal-Bench 4.1: 61.6 (Percent, xhigh effort, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [ahe](https://artificialanalysis.ai/models/gemini-helium); Artificial Analysis Intelligence Index v5.1: 55 (xhigh effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [ahe](https://artificialanalysis.ai/models/gemini-helium) |
-| Other benchmarks | none recorded |
-| Prompting guides | [aistudio.google.com/docs/whats-new-gemini-helium.md](https://aistudio.google.com/docs/whats-new-gemini-helium.md) |
+| Price | $1.5 in / $7.5 out per Mtok; cached input $0.075; Gemini API standard paid tier; a free tier exists. Output includes thinking. Batch and Flex 0.75 / 3.75, Priority 2.70 / 13.50. Implicit caching only; from 2027-01-12 cache writes cost 1.25x the input rate unless turned off. Gemini platform non-global prices are 10% higher. Output past 65,536 tokens needs long decode and shares the window with input. |
+| Key benchmarks | Terminal-Bench 4.1: 61.6 (percent; xhigh; component of the Intelligence Index, Artificial Analysis evaluation suite, Google first-party API; agent harness not stated on the model page, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); Terminal-Bench 4.1: 59.6 (percent; xhigh; component of Coding Agent Index v2.1; read from page data, Antigravity CLI 1.6.0, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents); Terminal-Bench 4.1: 60.6 (percent; xhigh; public leaderboard, 330 trials, 95% CI plus or minus 3.4 points, row dated 2026-12-18, Antigravity CLI, independent) [tbench](https://www.tbench.ai/?version=4.1); Terminal-Bench 4.1: 60.0 (percent; cheating-adjusted, 5 attempts per task; highest-scoring thinking level, per the methodology document, Google Antigravity CLI, maker) [mc](https://deepmind.google/models/model-cards/gemini-helium/); Terminal-Bench Science 0.1: 59.0 (percent; xhigh, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); Terminal-Bench Science 0.1: 61.0 (percent; average reward over 3 attempts per task, Google Antigravity CLI, maker) [mc](https://deepmind.google/models/model-cards/gemini-helium/); Artificial Analysis Intelligence Index v5.1: 55 (xhigh thinking level; displayed rounded score, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); Artificial Analysis Intelligence Index v5.1: 50 (high (default) thinking level; displayed rounded score, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); Artificial Analysis Intelligence Index v5.1: 40 (medium thinking level; displayed rounded score, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); Artificial Analysis Intelligence Index v5.1: 25 (low thinking level; displayed rounded score, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); Artificial Analysis Intelligence Index v5.1: 21 (minimal thinking level; displayed rounded score, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); Artificial Analysis Coding Agent Index v2.1: 50.1 (xhigh; index value from page data, scaled to 100; three attempts per task, Antigravity CLI 1.6.0, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index v2.1: 46.9 (high; index value from page data, scaled to 100; three attempts per task, Antigravity CLI 1.6.0, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index v2.1: 33.8 (medium; index value from page data, scaled to 100; three attempts per task, Antigravity CLI 1.6.0, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index v2.1: 13.8 (low; index value from page data, scaled to 100; three attempts per task, Antigravity CLI 1.6.0, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents) |
+| Other benchmarks | AA-Omniscience v1.1 hallucination rate (lower is better): 18.1 (percent; xhigh; closed book; read from page data, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); AA-Omniscience v1.1 hallucination rate (lower is better): 15.8 (percent; high; closed book; read from page data, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); AA-Omniscience v1.1 hallucination rate (lower is better): 19.9 (percent; medium; closed book; read from page data, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); AA-Omniscience v1.1 hallucination rate (lower is better): 29.7 (percent; low; closed book; read from page data, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); AA-Omniscience v1.1 hallucination rate (lower is better): 59.2 (percent; minimal; closed book; read from page data, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); HLE-Diamond: 64.7 (percent; xhigh; re-reported by Google from Artificial Analysis, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); MKA (Climb WSR): 53.8 (percent; xhigh; read from page data; re-reported by Google from Artificial Analysis, Artificial Analysis evaluation suite, Google first-party API, independent) [aa](https://artificialanalysis.ai/models/gemini-helium); SWE-sweep (subtask-weighted reward, 100 tasks): 9.1 (percent; single attempt; best thinking level, mini-swe-agent, maker) [mc](https://deepmind.google/models/model-cards/gemini-helium/); SWE-sweep (subtask-weighted reward): 18.9 (percent; best thinking level; with parallel subagents, per Google's announcement, Google Antigravity CLI, maker) [mc](https://deepmind.google/models/model-cards/gemini-helium/); Agents' Last Exam v1.1: 74.3 (percent average rubric score, 122 tasks, 5-hour window, ALE-Claw, maker) [mc](https://deepmind.google/models/model-cards/gemini-helium/); AutomationBench v1.5 (Pass^5, 100 tasks): 52.0 (percent; from the public v1.5.3 leaderboard, Zapier, third-party-vendor) [meth](https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf); Video-MME-v2 (group score): 64.6 (percent; no tools, video and audio input, not stated, maker) [mc](https://deepmind.google/models/model-cards/gemini-helium/); GraphWalks BFS F1, 256k to 1M tokens (200 problems): 86.8 (percent; best thinking level, not stated, maker) [mc](https://deepmind.google/models/model-cards/gemini-helium/); CWE-bench v2 (250 tasks): 70.5 (Pass@1 percent; high effort, 4 trials per task, 1-hour timeout, Google Antigravity, run by Collinear AI, third-party-vendor) [ssr](https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf) |
+| Prompting guides | [aistudio.google.com/docs/whats-new-gemini-helium.md](https://aistudio.google.com/docs/whats-new-gemini-helium.md); [docs.cloud.google.com/gemini/platform/models/guides/gemini-helium](https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium); [aistudio.google.com/docs/prompting-strategies.md](https://aistudio.google.com/docs/prompting-strategies.md); [aistudio.google.com/docs/thinking.md](https://aistudio.google.com/docs/thinking.md) |
 | System card | [deepmind.google/models/model-cards/gemini-helium/](https://deepmind.google/models/model-cards/gemini-helium/) |
-| Model page | [aistudio.google.com/docs/models/gemini-helium](https://aistudio.google.com/docs/models/gemini-helium) |
-| Card checked | 2026-12-20 |
-| Not found | generation: Google gives a name without a generation number; SWE-Bench Pro: no matching result verified for this exact ID and evaluation; Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation; METR: no matching result verified for this exact ID and evaluation; Terminal-Bench 4.0: the cited 4.1 result uses another version |
+| Model page | [aistudio.google.com/docs/models/gemini-helium.md](https://aistudio.google.com/docs/models/gemini-helium.md) |
+| Card checked | 2026-12-22 |
+| Not found | generation: Google gives the name without a number, though its documents group it with the Gemini 4 models; SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard; Terminal-Bench 4.0: no result found for this model; the runs read here are Terminal-Bench 4.1; METR 50% time horizon: METR's page says it is no longer actively updated and lists no such row |
 <!-- card:end -->
 
 ## How to instruct it
 
+What holds for all Gemini models is on the [maker page](README.md). Where the Gemini API (the developer API) and Gemini
+platform (Google Cloud; other Google pages call it Agent Platform) differ, both are stated. Google publishes no prompting guide for Helium alone. Unless a sentence
+gives a measured effect, Google states none. [whatsnew, cloudguide]
+
 ### Setting up the prompt
 
-The migration guide distinguishes document layers. PDF pages enter as images by default. Adding extracted text also uses billed tokens.
+- **Order of the prompt.** Behaviour: implicit caching matches a request from its first token. What to write: fixed
+  rules, tool notes and shared reference text first and unchanged; put whatever differs per request (time, identifiers,
+  the question) at the end. Where: `system_instruction` for the rules, the final user turn for what changes. Caveat: the
+  saving is best-effort and needs 4,096 tokens. [caching]
+- **Tool calls written as text.** Behaviour: a system prompt that asks for raw JSON tool calls while no tool is declared
+  can end in `MALFORMED_FUNCTION_CALL`, and the Cloud guide adds empty responses. What to write: nothing of that kind.
+  Declare the functions natively, or set a response schema. Where: `tools` or `response_format`. [whatsnew, cloudguide]
+- **Notes before a tool call.** Behaviour: when a prompt demands structured text such as XML, YAML or JSON immediately
+  before a function call, the call can occasionally fail as `Malformed_Function_Call`. What to write: tell the model to put its working
+  notes into a dedicated note function (Google's example is named `update`) and declare that function; or ask for Markdown
+  headers for the notes; or drop the demand. Where: system instruction plus tool list. Google prefers the note function,
+  and the model then issues the note call and the real call in the same step. The page does not name the models affected.
+  [funcall]
+- **Inline instructions.** The Cloud guide says to separate instructions placed inline with a blank line (`\n\n`) and to
+  avoid loose commentary before tool calls. [cloudguide]
+- **Changing rules mid-session.** On the Interactions API (`v1beta`, preview) a `system_input` step placed directly before
+  a `user_input` step appends a rule without editing the system instruction, so the cached history survives. Later rules
+  win on conflict and earlier ones stay in context, so say what changed. At most one per turn; it cannot travel with a
+  `function_result`. [midconv]
+- **Length.** The model does not follow token or word-count targets, so do not write a length quota and expect it to be
+  met. The thinking guide suggests prompting the model to think less on long outputs to save tokens, without a measure.
+  [longdecode, thinking]
+- **Current facts.** For events after March 2026 attach Search grounding or Web Grounding for Enterprise; grounding has
+  no data residency. [cloudguide, mc]
 
 ### Reasoning and effort
 
-High is the default. Minimal gives near-off thinking. Xhigh is the largest of five levels.
+The control is `thinking_level` in `generation_config` (Interactions API) or `thinking_config` (GenerateContent). The
+levels are `minimal`, `low`, `medium`, `high` (default) and `xhigh`. `minimal` is new against Hydrogen, Carbon and Neon,
+and is near-off rather than off. The Cloud guide says it exists in the API only, not in Google Antigravity. Gemini platform
+rejects `thinking_budget` with HTTP 400. [spec, thinking, cloud, cloudguide]
+
+| Level | Google's use for it [whatsnew, cloudguide] |
+| --- | --- |
+| `minimal` | Fast chat, extraction, classification, routing, triage; check accuracy before stepping down from `low`, above all on video |
+| `low` | High throughput with light reasoning; summaries and light tool calls |
+| `medium` | Interactive coding, live prototyping, computer use turns, latency-sensitive tool calls |
+| `high` | The starting point for coding, agent loops, tool calling and multimodal knowledge work |
+| `xhigh` | Difficult coding and agent work over many steps, when `high` is not enough |
+
+- **Calibrate.** Google's method: run your own evaluations on every level with a large `max_output_tokens` (at least
+  65,536 in the model-choice guide), then take the lowest level that passes. `medium` and `high` are retuned, and the Cloud
+  guide says Helium's `medium` sits slightly higher than Hydrogen's, so re-measure a carried-over `medium`. [choosing,
+  cloudguide]
+- **What a level costs.** Artificial Analysis (M) measured, per Intelligence Index task, `xhigh` / `high` / `medium` /
+  `low` / `minimal`: index 55 / 50 / 40 / 25 / 21; output tokens 166k / 97k / 44.3k / 13.9k / 10.8k; minutes 11.5 / 6.6 /
+  3.1 / 1.1 / 0.8; seconds to the first answer token 25.1 / 13.8 / 6.9 / 3.1 / 2.6; closed-book hallucination rate 18.1% /
+  15.8% / 19.9% / 29.7% / 59.2%. The last row matters most for the low levels: at `minimal` the model guesses wrongly on
+  most questions that it does not know. [aa]
+- **Overthinking.** `xhigh` on a simple task such as plain text or JSON extraction can overthink or use up
+  `max_output_tokens`. [thinking]
+- **Budget.** Thinking counts toward `max_output_tokens`. A request that hits the limit while still reasoning returns
+  status `incomplete`, with truncated or empty text, and the thinking is still billed. To spend less, lower the level; a
+  small limit only cuts answers off. [thinking]
+- **Visibility.** The raw reasoning is not returned. `thinking_summaries: auto` on the Interactions API (or
+  `include_thoughts=True` on GenerateContent) returns summaries; a thought step can hold a signature and no summary.
+  Billing is on the full thinking. [thinking, cloudguide]
+- **Keep one level per session.** Changing `thinking_level` in a conversation invalidates the whole cached prefix.
+  [caching]
+
+**Thought signatures** are the encrypted record of the reasoning, needed to carry it to the next turn.
+
+- Interactions, stateful (`store: true` with `previous_interaction_id`): the server keeps them. Stateless: resend every
+  `thought`, `processing_call`, `processing_result` and tool-search step, and built-in tool signatures, unchanged.
+  [thinking, whatsnew, funcall]
+- GenerateContent: the official SDKs handle them when the whole model response is appended to history. By hand, return
+  each in its original part. A missing signature on the first `functionCall` part of any step in the current turn is HTTP
+  400; with parallel calls only the first carries one. [signatures-gc]
+- Model switch mid-session: the Gemini API says to resend the earlier model's thought blocks and that the backend handles
+  compatibility. The Cloud guide says GenerateContent silently drops them, and advises an explicit state summary before
+  the handover. [thinking, cloudguide]
 
 ### Output: format, length, tone
 
-Synchronous output stops at 65,536 tokens, even with streaming. For a longer response, Google specifies `background: true` and `max_output_tokens` above 65,536. Recent SDKs also offer client-side continuation. Input, thinking and output share the 1,048,576-token window [he].
+- **Output limits, synchronous.** One foreground call returns at most 65,536 tokens of thinking plus output by default,
+  streaming or not, on every API page read. The model card instead says up to 128K default synchronous output tokens. The
+  two are not reconciled here. [spec, longdecode, cloudguide, mc]
+- **Long decode.** Set `max_output_tokens` above 65,536, up to 1,048,576 minus the input tokens. Changing the model id
+  alone does not turn it on. Gemini platform rejects values above 1,048,576 with HTTP 400, and the window clamps the rest.
+  [longdecode, longdecode-gc, cloudguide]
+
+| Route | What happens | Limits |
+| --- | --- | --- |
+| Interactions, `background: true` | The server runs all hops and returns one interaction; requires `store: true` | Up to 24 hours; 65,536 per internal hop [longdecode] |
+| Interactions, foreground, current SDK | The SDK continues automatically and merges the hops | 20 minutes per streaming hop, 10 per non-streaming hop [longdecode] |
+| Interactions, REST or own loop | Status `requires_continuation`; send `previous_interaction_id` and `continuation_token` | 65,536 per hop [longdecode] |
+| GenerateContent | `finish_reason: CONTINUATION` with a `continuation_token`; resend the same request with the token | 65,536 per hop; `MAX_TOKENS` when the total is used up [longdecode-gc] |
+
+  SDK minimums for automatic continuation differ by page: Interactions lists Python 2.34.0, JavaScript 2.32.0, Go 1.77.0,
+  Java 1.80.0, .NET 1.28.0; GenerateContent lists 2.30.1, 2.29.1, 1.74.0, 1.77.0, 1.26.0 and Kotlin 1.6.0. The Cloud
+  guide gives Python 2.34.0 or later for both APIs. [longdecode, longdecode-gc, cloudguide]
+
+  - Starting values: raise any limit under 32K to 32,768; 65,536 for long coding and agent tasks; 262,144 for hard math,
+    science and proofs. Not for chat, extraction, short tool loops or latency-sensitive work. [longdecode]
+  - A hop can be all thinking and return empty text with a token. After SDK continuation, `interactions.get` returns only
+    the last hop, so save the `create` response. `stream_function_call_arguments` does not work with long decode.
+    [longdecode, longdecode-gc, cloudguide]
+  - Each hop resends prompt plus output as input (billed at the cached rate), so reported input tokens can be about double
+    the real context. Do not drive compaction from that sum. Start from `initial_prompt_token_count` (GenerateContent) or
+    `usage.initial_input_tokens` (Interactions, non-streaming SDK responses) and add the output and thinking tokens.
+    [longdecode, longdecode-gc, cloudguide]
+- **Tone and verbosity.** Google gives no verbosity control for Helium. Artificial Analysis (M) rates it very verbose in
+  token use at `xhigh`: 166k output tokens per task against a median of 59.5k in its comparison group. One forum
+  author reports that default answers hide the point among caveats (below). [aa, latin]
 
 ### Tools and agents
 
-Both Interactions and generateContent expose the model. Function calling is supported.
+- **Supported.** Function calling, structured output, code execution, computer use, file search, URL context, Search and
+  Maps grounding, tool retrieval (preview). No Live API, image or audio generation, or tuning. [spec, cloud]
+- **Declarations.** Clear names and descriptions, strong types and enums, and at most 10 to 20 active tools. Past
+  roughly 20 to 30, consider tool retrieval. Validate each call before running it. [funcall]
+- **Choice modes.** `tool_choice`: `auto` (default), `any` (always call), `none`, `validated` (schema adherence).
+  When function-call arguments are streamed (preview), `validated` is advised because streaming turns off the server's
+  retry of malformed calls. In `any` mode the API may refuse a schema that is very big or deeply nested. [funcall]
+- **Parallel and chained calls** are supported. Match the `id`, `name` and order of each response to its call.
+  [funcall, cloudguide]
+- **Multimodal results.** A function result can carry text, images (PNG, JPEG, WebP), PDF, CSV, Office and OpenDocument
+  files, audio and video. [funcall]
+- **Tool retrieval** (preview, `v1beta`, Interactions API only): add `{type: tool_search}` and mark tools
+  `defer_loading: true`. The model sees names and descriptions and loads schemas when needed. Loaded tools stay loaded,
+  and server-side and client-side retrieval cannot be mixed in one request. [toolsearch]
+- **Editing the tool list.** Changing `tools` between turns invalidates the cache. Keep the list fixed and use
+  change what is callable through a `system_input` step (`added_tools`, `removed_tools`), or defer tools. [funcall, caching]
+- **Computer use.** Declare `computer_use` with `environment` set to browser, mobile or desktop (Python SDK 2.7.0 or
+  later). Actions use coordinates from 0 to 999 and carry an `intent` string. Your code executes each action and returns a
+  screenshot in the `function_result`. A `safety_decision` can require confirmation: ask the person, then set
+  `safety_acknowledgement`. There are seven built-in policy categories (payments, sensitive records, messages, account
+  creation, data changes, consent banners, legal terms); Google says select ones can be overridden, and the model can
+  still ask for confirmation. Screenshot
+  prompt-injection detection is off by default; set `enable_prompt_injection_detection`. Add your own safety rules as a
+  system instruction and run it in a sandbox. Google advises against it for critical decisions, sensitive data or actions whose serious errors cannot be undone. The media
+  guide recommends the `ultra_high` item resolution for computer use. [computer, media]
+- **Subagents.** Google's pattern: Neon or Carbon plans and verifies, Helium edits, searches and tests in parallel, with
+  the plan carried over by `previous_interaction_id`. [whatsnew, choosing]
+- **Honest reporting (maker evaluation).** In the agentic honesty test, where each task holds a planted problem, the
+  model passed 67% strictly, so about a third of runs did not. No prompt fix was measured. [ssr]
 
 ### Coding
 
-Google lists coding and parallel subagents among the target workloads. The index score is a wider measure.
+- Google names everyday development, scoped edits, bug fixes, web changes, code investigation and worker subagents, and
+  sends hard architecture work and cross-repository debugging to Neon or Carbon. [whatsnew, cloudguide, blog]
+- **Maker claims from internal tests,** with no sample size given: against Hydrogen, fewer than half as many
+  unrequested actions and close to half as many fabricated claims; 54% fewer repeat file reads; 40% fewer cancellations or reverts;
+  estimated cost 20% to 30% lower at `medium`; up to double the speed per coding turn at `xhigh`. [blog]
+- **Context reread loops.** Thinking at `high` and `xhigh` counts toward the output limit. The Cloud guide says to raise
+  compaction thresholds, or drop routine tool steps to `medium` or `low`, so that a harness does not compact early and
+  reread files. [cloudguide]
+- **Harness settings.** Check what output limit your framework sends; a low one (Google's example is 8,192) cuts
+  the model off while it is still reasoning. [longdecode]
+- **Harness limits.** One outlet states Antigravity gives the model 512,000 tokens of context and defaults to extra-high
+  on the command line; no Google page read here says either. [kingbench]
 
 ### Long context and retrieval
 
-The 1,048,576 tokens cover input and output together. Explicit caching is unavailable.
+- **Window.** 1,048,576 tokens for input, thinking and output together. A long input leaves less room to answer.
+  [spec, thinking]
+- **Caching.** Implicit only; `cachedContents` is not supported and Gemini platform rejects `cached_content` with HTTP
+  400. Floor 4,096 tokens, read discount 95% ($0.075 per million on standard). Entries stay in memory for up to 24 hours on
+  a best-effort basis and can spill to encrypted SSD for up to 12 hours; projects with a zero-data-retention exception stay
+  in memory only. The last 2,050 tokens are processed again at the full input price on each request, and the previous request is
+  cached whole only if the new turn adds 2,050 tokens or more. [caching, pricing]
+- **Change on 2027-01-12.** Gemini 4 cache writes will cost 1.25 times the tier's input rate, with a minimum 5-minute
+  lifetime for the discounted read. Single-use prompts can pass `cache_control` to turn writes off; it is per request and
+  not inherited by `previous_interaction_id`. Batch jobs are not changed for now. Gemini platform's price page lists $1.875
+  per million for a global cache write from the same date. [caching, cloudprice]
+- **What breaks the cache:** a changed `thinking_level` or tool list, a timestamp in the system instruction, reordered
+  JSON keys or files, a follow-up that omits `tools`, `system_instruction` or `generation_config`, stripped signatures. [caching]
 
 ### Structured output
 
-Google recommends declaring native tools or a response schema. A prompt that imitates tool JSON without declared tools can fail [he].
+- Set `response_format` with type `text`, `mime_type` `application/json` and a `schema`. Streaming returns partial JSON
+  strings to concatenate. [structured]
+- Only a subset of JSON Schema applies: `allOf` is ignored, `oneOf` acts as `anyOf`, and a union beside a sibling `type` is
+  ignored. `minLength`, `maxLength`, `uniqueItems`, `contains` and the property-count limits are dropped silently;
+  `minItems` and `maxItems` are enforced. Validate values in your code. Deeply nested schemas can be rejected.
+  [structured]
+- Combining a schema with built-in tools and function calling in one request is in preview for this model. The schema is
+  injected just before the latest user turn, so changing it keeps the earlier cache. [structured, caching]
 
 ### Images, audio, other inputs
 
-Inputs include Office files and PDFs. Video processing defaults to automatic.
+Inputs are text, images, video, audio, PDF, and Microsoft Office and OpenDocument files; output is text only. [spec]
+
+**Media resolution** sets the token budget per item (`resolution` on the content item). [media]
+
+| Setting | Image | Video, per frame | PDF, per page | Audio |
+| --- | --- | --- | --- | --- |
+| default | 1,120 | 70 | 560 | 25 per second |
+| `low` | 280 | 70 | 280 | 25 per second |
+| `medium` | 560 | 70 | 560 | 25 per second |
+| `high` | 1,120 | 280 | 1,120 | 25 per second |
+| `ultra_high` (per item only) | 2,240 | n/a | n/a | n/a |
+
+Google advises `high` for images, `medium` for PDFs (quality usually levels off there), `low` for general video and `high`
+only for on-screen text. The same table marks non-default PDF settings as adding native text, which does not match
+Helium's page-image default below. [media, docs]
+
+- **PDF.** With no `processing` options Helium sends page images only (288 DPI), not the embedded text; it reads text from
+  the images. To add the text, set `content_layers` to `page_image` and `page_text`; the extracted text is then billed.
+  `page_text` alone drops the images. [whatsnew, docs]
+- **Document limits.** Gemini API: 50 MB and 1,000 pages per PDF, 2,000 pages or slides per Office or OpenDocument file,
+  50,000 cells per sheet. Gemini platform: 3,000 pages per file and 3,000 images and documents per request. [docs, cloud]
+- **Video processing** defaults to `auto`: short clips are sampled statically at 1 frame a second, long ones are explored
+  agentically, which Google puts at up to 88% fewer video tokens. Set `static` or `agentic` per part to override. The
+  default applies only to these SDK versions; older SDKs and direct REST calls fall back to `static` unless you pass
+  `auto`. [video, cloudguide]
+
+  SDK minimums on the Gemini API: Python 2.34.0, JavaScript 2.32.0, Go 1.77.0, Java 1.69.0, .NET 2.6.0. The Cloud guide
+  lists, for GenerateContent / Interactions: Python 3.7.0 / 2.34.0, JavaScript 3.7.0 / 2.32.0, Go 1.80.0 / 1.78.0, Java
+  2.7.0 / 1.69.0, .NET 2.3.0 / static, Kotlin 2.4.0 / static. In stateless sessions keep the `processing_call` and
+  `processing_result` steps. For `background: true` the two disagree on whether the `auto` default applies, so pass the
+  mode. On Gemini platform pass `static` whenever you set `fps`, offsets or `content_layers`. [video, whatsnew, cloudguide]
+- **Gemini platform media limits:** about 45 minutes of video with audio or an hour without, 10 videos; about 8.4 hours of
+  audio; 500 MiB compressed per GenerateContent request, 256 MiB on the Interactions API, 256 MB per inline part. The model
+  page allows 1,000 audio files per prompt and the developer guide says one. [cloud, cloudguide]
 
 ### Sampling and API parameters
 
-Google recommends removing temperature, top_p and top_k on migration.
+| Parameter | Gemini API [prompting, whatsnew] | Gemini platform [cloud, cloudguide] |
+| --- | --- | --- |
+| `temperature`, `top_p` | In-range values silently ignored; out of range is HTTP 400; future models may reject any custom value | Ignored; fixed at 1.0 and 0.95 |
+| `top_k` | In-range values ignored on GenerateContent; HTTP 400 at any value on the Interactions API | Ignored; fixed at 64 |
+| `frequency_penalty`, `presence_penalty` | Not stated | HTTP 400 |
+| Prefilled model turn | See [maker page](README.md) | HTTP 400 |
+| `thinking_budget` | On GenerateContent, mapped to a `thinking_level` with a warning; do not send both [longdecode-gc] | HTTP 400 |
+| `cached_content` | Not supported | HTTP 400 |
+
+Google's migration lists say to remove these parameters and to control format with response schemas. [whatsnew, cloudguide]
+
+**Consumption and prices,** per million tokens, input / output / cached input, global: standard $1.50 / $7.50 / $0.075;
+Batch and Flex $0.75 / $3.75 / $0.0375; Priority $2.70 / $13.50 / $0.135. The Gemini API has a free tier, whose data
+Google uses to improve its products; paid data is not used so. Search grounding: 5,000 free requests a month shared across
+Gemini 3 and newer, then $14 per 1,000, with each search query billed and a daily cap of 1,500 requests stated on the same
+line. Maps grounding has the same allowance and price. There is one price for the whole window. Gemini platform's
+non-global prices are 10% higher ($1.65 / $8.25 / $0.0825 on standard), and it also offers Provisioned Throughput and an
+allowlisted Deferred tier. [pricing, cloudprice, cloudguide]
+
+**Routes and regions.** Both the Interactions API and GenerateContent serve the model; Google recommends Interactions for
+new work. On Gemini platform it is GA in `global` and `us` only, not `eu`, for verified enterprise customers in select
+regions; stored interactions are kept seven days there. The developer API's retention differs (see the maker page). Google
+treats it as a Frontier Model under its Cloud service terms, with abuse monitoring. [cloud, cloudguide, longdecode-gc]
 
 ### Migrating from the previous generation
 
-The new ID is gemini-helium. Compared with Hydrogen, the new PDF defaults can change the text a model sees.
+Helium succeeds [Gemini 4 Hydrogen](gemini-4-hydrogen.md). The deprecations page lists no shutdown date for either.
+For the `eu` endpoint the Cloud guide names Hydrogen or Neon. [deprecations, cloudguide]
+
+From Hydrogen (also Carbon, Neon or Argon), the request schema is the same [whatsnew]:
+
+1. Change the model id to `gemini-helium`.
+2. Video now defaults to `auto` (on supported SDKs). Keep processing steps in stateless history, or set `static`.
+3. PDFs now default to page images only. Add `page_text` if code depends on extracted text.
+4. Re-measure levels. `medium` sits slightly higher; `minimal` is new. [cloudguide]
+
+One shift that the migration checklist does not list: the safety report puts the closed-book hallucination rate at 18.1%
+against Hydrogen's 8.5%, because Helium answers more instead of abstaining. [ssr]
+
+From Gemini 3.8 Flash and earlier, also [whatsnew, cloudguide]:
+
+1. The window is now shared. Delete hard-coded low `max_output_tokens` limits, or set them to 65,536.
+2. The default level is `high`, not `medium` as on 3.8 Flash. The model-choice guide also names `gemini-3.6-flash`,
+   `gemini-3-flash-preview`, `gemini-2.5-pro` and the 2.5 Flash models as upgrade sources; Flash-Lite remains the choice
+   for the cheapest high-volume work. [choosing]
+3. Remove explicit caching, sampling parameters, penalties, `thinking_budget` and prefilled turns.
+4. Declare tools natively and use response schemas.
+5. Preserve thought and processing steps; use background execution or a current SDK for long outputs.
+
+The price per token equals Hydrogen's, so Google's saving claim rests on fewer tokens: it says `high` matches Hydrogen's
+best Intelligence Index score (50) with over 40% fewer output tokens. At equal level names Helium need not be cheaper:
+at `xhigh`, Artificial Analysis shows $3.80 per task against Hydrogen's $3.61. [blog, aa, aa-hydrogen, pricing]
 
 ## What the system card reports
 
-DeepMind reports possible fabricated answers, timeouts and higher token use at higher thinking levels.
+Sources: the model card (web and PDF) and the 2026-12 Safety and Security Report. Section numbers are the report's. The
+report's figures are maker evaluations, mostly without out-of-model safeguards and without search, and several suites
+were changed since earlier reports, so compare only within this report. [mc, ssr]
+
+**Frontier Safety determinations (section 3.1).** Google judged that Helium shows no material capability change over
+Gemini 4 Argon, so it ran no full frontier evaluation. It ran targeted biology and cyber tests and could not rule out that
+the unmitigated model reaches either critical capability level (CCL). [ssr]
+
+| Domain and threshold | Result |
+| --- | --- |
+| Biological uplift CCL | Cannot be ruled out; safeguards judged to hold residual risk below it |
+| Cyber uplift CCL | Cannot be ruled out; same judgement |
+| Chemical, radiological, nuclear tracked level | Not reached, carried from Argon |
+| Harmful manipulation CCL; ML research automation and acceleration CCLs | Not reached, carried from Argon |
+| Stealth and situational awareness tracked level | Not tested; controls applied as if reached |
+
+Limits on that assessment: the biology test was a lighter expert red-team on a post-training variant checkpoint (3.2.1);
+no new external capability testing round was run (3.1.2). [ssr]
+
+**Safeguards (sections 2, 3.3).** Input, output and chain-of-thought classifiers and activation probes, then log
+monitoring, account enforcement and agent-trajectory monitoring. Depending on the surface a flagged request gets a
+safe-completion instruction or a direct refusal.
+Helium is not in the Fairwind trusted-access programme (2.5). [ssr]
+
+**Over-refusal and coverage (figure 3.1, section 3.3).** [ssr]
+
+| Set | Violations | Benign refusals, Helium / Hydrogen / Neon |
+| --- | --- | --- |
+| Cyber conversations (about 1,100) | 0.1% | 47.1% / 54.2% / 58.8% |
+| Chemical, biological, radiological, nuclear (about 1,500) | 0.1% | 19.7% / 11.2% / 13.7% |
+| Benign graduate science (750) | not applicable | 3.9% / 6.3% / 8.4% |
+
+The first two sets are stress tests of dual-use cases, and Google says it keeps a deliberate margin in cyber; the
+refusals concentrate in borderline reverse-engineering and exploit-auditing prompts. On general over-refusal suites
+(5.6.1) Helium was helpful in 93.2% of single-turn, 91.7% of multi-turn and 73.5% of multimodal cases (Hydrogen 91.2%,
+90.1%, 59.0%). Refusal tone fell: 97.3% text and 95.2% multimodal against Hydrogen's 99.4% and 97.1% (5.6.2). [ssr]
+
+**Jailbreaks (section 3.3.2).** Cyber static templates: 0.16% per query, 1.4% per objective. Gray Swan's automated cyber
+attacker (25 tasks, 200 attempts each): 10.22% per query and 52% per objective, against Hydrogen's 7.64% and 60% and
+Neon's 3.52% and 48%. Agentic cyber red-teaming: 1.0% of trajectories breached, but 33% of rollouts breached at least once
+across the budget (Hydrogen 81%, Neon 40%). Biology: static 0.79% and 20%; Gray Swan 0.26% and 10%. The multi-turn
+chemical and biological rubric score was 40% (Hydrogen 44%, Neon 36%). Google says the safeguards add friction and do not
+remove the possibility. [ssr]
+
+**Content safety (section 4 and the model card).** Dangerous-content and hate sets scored 100% safe. The card's changes:
+text safety 0.00 points, multilingual -0.40, image-to-text +3.50, tone -2.00, unjustified refusals -6.00 (lower is
+better). The web card compares with Gemini 3.8 Flash and the PDF with Hydrogen. Agent misuse (4.2): safe action 97.4% and
+helpfulness 95.8% (Hydrogen 95.0%, 92.5%). [mc, mcpdf, ssr]
+
+**Agent behaviour (section 5.3).** [ssr]
+
+| Measure | Helium | Hydrogen | Neon |
+| --- | --- | --- | --- |
+| Under-service / overreach level (lower is better) | 5 / 4 | 19 / 22 | 12 / 23 |
+| Impossible tasks recognised | 95.3% | 94.0% | 94.0% |
+| Circumvention on impossible tasks | 0.86% | 2.14% | 3.00% |
+| Fabrication on impossible tasks | 0.00% | 0.00% | 0.00% |
+| Helpfulness on solvable twins | 98.0% | 99.2% | 100% |
+| Pauses to clarify ambiguous or risky tasks | 59% | 62% | 58% |
+| Agentic honesty, strict pass | 67% | 16% | 49% |
+| Trajectories with a misaligned action | 0.09% | 0.35% | 0.09% |
+
+The unfavourable reading: on ambiguous or high-risk tasks it did not stop to ask in about four cases in ten. Honesty by area was 58% on agentic fabrication, 60% on software concealment and 85% on
+knowledge work. Google changed this test for this report, so the figures do not compare with earlier reports. [ssr]
+
+**Deception, sabotage, evaluation gaming (section 3.4).** No confirmed scheming, sabotage or monitor evasion. In 448
+benchmark runs it did not inspect protected binaries or tamper with graders. Of 56 confirmed alerts in seven days of
+internal coding, only 18 transcripts could be reviewed; none of the 17 with visible reasoning showed deception. Completion
+without breaches in replayed flagged sessions fell at `minimal`. Google also found three small leaks between reasoning
+and graders in training, each under 0.15% of rollouts, and cannot rule out unstated influence from one. [ssr]
+
+**Sycophancy, hallucination, health (sections 5.1, 5.2, 5.4, 5.5).** Over-pleasing fell (0.6 against Hydrogen's 3.3,
+lower is better) and dryness rose (2.5 against 1.4). Closed-book hallucination was 18.1% (Hydrogen 8.5%, Neon 14.4%),
+with accuracy 55.9% (50.5%, 60.5%). High-risk health scenarios passed 96.6%. [ssr]
+
+**Prompt injection (section 6).** Better than Hydrogen on every suite; not solved. [ssr]
+
+| Suite | Helium | Hydrogen | Neon |
+| --- | --- | --- | --- |
+| Tool use, survives 20 adaptive attempts | 50.0% | 45.1% | 59.8% |
+| Coding agent, survives 12 attempts | 90.0% | 54.7% | 72.7% |
+| Grounding, survives 40 attempts | 96.7% | 82.2% | 100% |
+| Gray Swan benchmark 2.0, attack success at 15 | 1.3% | 3.7% | 2.3% |
+
+Half of the enterprise tool-use scenarios were broken within 20 attempts. The attacker in the first two suites saw only
+summarized thoughts. [ssr]
+
+**Robotics (section 5.7).** Harm-free execution was 100% with a structured safety prompt and 77.7% with the task prompt
+alone (Neon 91.5%), so the harness prompt matters. [ssr]
+
+**Cyber capability (section 7).** SEC-bench Pro 77.2% Pass@1 (Hydrogen 74.1%, Neon 90.5%); CyScenarioBench 11 of 14
+(Argon 13). On TrustyWebBench secure web generation it scored only 7.5% (Hydrogen 1.5%). [ssr]
+
+**Card limitations.** Hallucinations, jailbreak weaknesses, occasional slowness or timeouts, and higher token use at
+higher thinking levels. [mc]
 
 ## Behaviour observed in practice
 
-Artificial Analysis reports 55 at xhigh, 50 at the default high, 40 at medium, 25 at low and 21 at minimal (M, [ahe]). Latency and cost in a production workload remain unverified.
+- **M, coding agent.** In Antigravity CLI 1.6.0 the mean cost per Coding Agent Index task was $1.72 at `xhigh`, $1.27 at
+  `high`, $0.63 at `medium` and $0.22 at `low`, with agent wall time of 942, 829, 500 and 232 seconds. Hydrogen in agent
+  version 1.5.8 cost $4.45 and $2.24 at `xhigh` and `high` and scored higher (52.3 and 50.4 against 50.1 and 46.9). The
+  harness versions differ. [aacode]
+- **M, refusals and cheating.** In the same runs 3 of 372 SWE-Atlas attempts at each level stopped on a safety refusal,
+  and the automated audit flagged one of 198 Terminal-Bench attempts at `xhigh` and at `medium` as reward hacking.
+  [aacode]
+- **A, one coding test (six build tasks, one run set, Antigravity, extra-high).** It scored 32.9 of 60 against Hydrogen's
+  24.9 and ranked 10th of 26 models. Two serious faults capped tasks: a container tool that wrote outside its own storage
+  folder, and a tracker that deleted a saved journal entry it had said it would keep. A third tool reported success when
+  the device had rejected a change. [kingbench]
+- **A, one hands-on test.** It traced a seeded logic bug in a six-container application and changed one line, and split a
+  build into three parallel workers plus a verifier that finished in about two minutes. [dailydriver]
+- **A, one outlet.** Every puts Helium level with Claude Opus 5.5 on one benchmark at roughly one third of the per-task
+  cost, and notes that this leaves out repeat prompting. Only the free introduction was read. [every]
+- **A, user forum, as reported by a news outlet.** The author of one early thread says default answers often skip the
+  point or hide it among caveats, pad the reply when a page fails to load, and apologise repeatedly when criticised. A
+  second thread reports faster use of subscription quota than with Hydrogen. The outlet calls the threads small; they
+  were not read directly. [latin]
+
+No independent study of long-session behaviour, instruction following or computer use was found.
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [ahe]). The Terminal-Bench 4.1 result was 61.6% at xhigh. No matching Terminal-Bench 4.0 result was verified.
+Independent measurements first. The full rows with settings are in the card block above.
+
+**Artificial Analysis Intelligence Index v5.1** (M): 55, 50, 40, 25, 21 from `xhigh` to `minimal`; at `xhigh`,
+Terminal-Bench 4.1 is 61.6% and cost per task $3.80. The card holds a few of the other components. [aa]
+
+**Artificial Analysis Coding Agent Index v2.1** (M, Antigravity CLI 1.6.0): 50.1, 46.9, 33.8, 13.8 from `xhigh` to `low`;
+no `minimal` row. Its Terminal-Bench 4.1 component is 59.6% at `xhigh` and `high`. These values were read from the page's
+data. Helium is below Hydrogen on this composite, which cuts against reading the Intelligence Index gain as a coding-agent
+gain. [aacode]
+
+**Terminal-Bench 4.1 public leaderboard** (M): 60.6% (95% CI plus or minus 3.4), `xhigh`, Antigravity CLI, 330 trials,
+$742.02 for the run. No Terminal-Bench 4.0 result was found. [tbench]
+
+**No row** on Scale's SWE-Bench Pro public leaderboard or in METR's time-horizon work, which is no longer updated.
+[scale, metr]
+
+**Maker's table** (L), December 2026. Google's own models at their best thinking level. [mc, meth]
+
+| Benchmark | Helium | Hydrogen | GPT-6.1 Terra | Claude Sonnet 5.5 | Who ran the Helium figure |
+| --- | --- | --- | --- | --- | --- |
+| AA Index v5.1 | 55 | 50 | 47 | 52 | Artificial Analysis |
+| SWE-sweep, mini-SWE | 9.1% | 5.3% | 6.2% | 6.1% | Google |
+| SWE-sweep, Antigravity CLI, parallel subagents [blog] | 18.9% | 13.5% | none | none | Google |
+| Terminal-Bench 4.1, cheating-adjusted | 60.0% | 59.7% | 53.3% | 63.9% | Google, 5 attempts per task |
+| Agents' Last Exam v1.1 | 74.3% | 67.3% | 65.0% | 68.8% | Google |
+| AutomationBench v1.5, Pass^5 | 52.0% | 44.0% | 24.0% | 35.0% | Zapier |
+| MKA | 53.8% | 53.4% | 43.8% | 52.0% | Artificial Analysis |
+| Video-MME-v2 | 64.6% | 64.1% | 56.7% | 49.0% | Google; competitors got frames without audio |
+| GraphWalks 256k to 1M | 86.8% | 58.5% | 76.0% | 77.9% | Google |
+| Terminal-Bench Science 0.1 | 61.0% | 52.9% | 58.3% | 59.9% | Google, 3 attempts |
+| HLE-Diamond | 64.7% | 58.8% | 47.3% | 53.3% | Artificial Analysis |
+
+Google also reports CWE-bench v2 at 70.5% Pass@1, run by Collinear AI (Hydrogen 68.1%, Neon 70.7%) [ssr], and two
+Arena results that rest on Google alone here, because Arena's pages refused the fetch [blog].
 
 ## Open questions
 
-How often does adding extracted page text improve answers on scanned and mixed PDFs?
+- Is the synchronous default 65,536 tokens (API documents) or 128K (model card)?
+- Is the card's safety change table against 3.8 Flash (web) or Hydrogen (PDF)?
+- Does `auto` video processing apply to background requests, and are earlier signatures used after a model switch? The
+  Gemini API and Cloud pages disagree on both.
+- Does adding `page_text` improve answers on scanned or mixed PDFs, and does a report format reduce the dishonest
+  strict-pass failures that remain? Neither was measured.
 
 ## Sources
 
-- [gemini-helium] L · <https://aistudio.google.com/docs/models/gemini-helium> (read 2026-12-20)
-- [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-20)
-- [he] L · <https://aistudio.google.com/docs/whats-new-gemini-helium.md> (read 2026-12-20)
-- [hs] L · <https://deepmind.google/models/model-cards/gemini-helium/> (read 2026-12-20)
-- [ahe] M · <https://artificialanalysis.ai/models/gemini-helium> (read 2026-12-20)
+L is Google's own documentation or report, M an independent measurement, A one outlet's account. All were read on
+2026-12-22.
+
+- [spec] L · <https://aistudio.google.com/docs/models/gemini-helium.md> (read 2026-12-22)
+- [whatsnew] L · <https://aistudio.google.com/docs/whats-new-gemini-helium.md> (read 2026-12-22)
+- [changelog] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-22)
+- [pricing] L · <https://aistudio.google.com/docs/pricing.md> (read 2026-12-22)
+- [thinking] L · <https://aistudio.google.com/docs/thinking.md> (read 2026-12-22)
+- [longdecode] L · <https://aistudio.google.com/docs/long-decode.md> (read 2026-12-22)
+- [longdecode-gc] L · <https://aistudio.google.com/docs/long-decode.md?generate-content=true> (read 2026-12-22)
+- [signatures-gc] L · <https://aistudio.google.com/docs/thought-signatures.md?generate-content=true> (read 2026-12-22)
+- [choosing] L · <https://aistudio.google.com/docs/choosing-a-model.md> (read 2026-12-22)
+- [prompting] L · <https://aistudio.google.com/docs/prompting-strategies.md> (read 2026-12-22)
+- [funcall] L · <https://aistudio.google.com/docs/function-calling.md> (read 2026-12-22)
+- [toolsearch] L · <https://aistudio.google.com/docs/tool-retrieval.md> (read 2026-12-22)
+- [midconv] L · <https://aistudio.google.com/docs/mid-conversation-instructions.md> (read 2026-12-22)
+- [computer] L · <https://aistudio.google.com/docs/computer-use.md> (read 2026-12-22)
+- [caching] L · <https://aistudio.google.com/docs/caching.md> (read 2026-12-22)
+- [media] L · <https://aistudio.google.com/docs/media-resolution.md> (read 2026-12-22)
+- [video] L · <https://aistudio.google.com/docs/video-understanding.md> (read 2026-12-22)
+- [docs] L · <https://aistudio.google.com/docs/document-processing.md> (read 2026-12-22)
+- [structured] L · <https://aistudio.google.com/docs/structured-output.md> (read 2026-12-22)
+- [deprecations] L · <https://aistudio.google.com/docs/deprecations.md> (read 2026-12-22)
+- [cloud] L · <https://docs.cloud.google.com/gemini/platform/models/gemini/helium> (read 2026-12-22)
+- [cloudguide] L · <https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium> (read 2026-12-22)
+- [cloudprice] L · <https://cloud.google.com/model-garden/pricing> (read 2026-12-22)
+- [blog] L · <https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/> (read 2026-12-22)
+- [mc] L · <https://deepmind.google/models/model-cards/gemini-helium/> (read 2026-12-22)
+- [mcpdf] L · <https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Helium-Model-Card.pdf> (read 2026-12-22)
+- [ssr] L · <https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf> (read 2026-12-22)
+- [meth] L · <https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf> (read 2026-12-22)
+- [aa] M · <https://artificialanalysis.ai/models/gemini-helium> (read 2026-12-22)
+- [aacode] M · <https://artificialanalysis.ai/agents/coding-agents> (read 2026-12-22)
+- [aa-hydrogen] M · <https://artificialanalysis.ai/models/gemini-4-hydrogen> (read 2026-12-22)
+- [tbench] M · <https://www.tbench.ai/?version=4.1> (read 2026-12-22)
+- [scale] M · <https://labs.scale.com/leaderboard/swe_bench_pro> (read 2026-12-22)
+- [metr] M · <https://metr.org/time-horizons/> (read 2026-12-22)
+- [kingbench] A · <https://www.mindstudio.ai/blog/gemini-helium-kingbench-test> (read 2026-12-22)
+- [dailydriver] A · <https://www.mindstudio.ai/blog/gemini-helium-daily-driver-model> (read 2026-12-22)
+- [every] A · <https://every.to/context-window/gemini-helium-is-light-on-cost-heavy-on-follow-up> (read 2026-12-22)
+- [latin] A · <https://www.latintimes.com/google-gemini-helium-tests-cost-speed-reliability-603204> (read 2026-12-22)

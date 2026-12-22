@@ -1,0 +1,226 @@
+{
+  "id": "gpt-image-2.6-flare",
+  "name": "GPT-Image-2.6 Flare",
+  "maker": "OpenAI",
+  "family": "GPT Image",
+  "class": "GPT Image Flare",
+  "generation": "2.6",
+  "released": "2026-11-04",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "OpenAI Image API (generations and edits)",
+    "OpenAI Responses API image generation tool (listed in the API reference)",
+    "ChatGPT and Codex, as Images 2.6 (the announcement does not say which of the two models serves them)"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "image"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": "high"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 8.0,
+    "output": 30.0,
+    "cached_input": 2.0,
+    "notes": "The numbers are image-token rates, standard tier; text tokens are $5 in and $1.25 cached; no text output rate is listed [pricing]. The pricing page also lists Batch at half these rates, while the model page says the Batch endpoint is not supported [pricing] [model-page]. The pages read limit cached rates to Responses API use for GPT Image 2 and 2.5 and do not say how caching applies to 2.6 [pricing]. Output-only estimates per image from the formula in the script of the guide calculator, the same for Sunburst and Flare [token-calculator]: 1024x1024 low $0.025 (824 tokens), medium $0.043 (1,449), high $0.053 (1,756), xhigh $0.094 (3,122), max $0.211 (7,024); 1024x1536 or 1536x1024 low $0.020 (664), medium $0.034 (1,132), high $0.041 (1,372), xhigh $0.074 (2,459), max $0.165 (5,488). Input tokens are extra, and each streamed partial image adds 100 output tokens [image-guide]."
+  },
+  "benchmarks": [
+    {
+      "name": "AA-Image-T2I v2.1 (Elo)",
+      "score": 1228,
+      "setting": "quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1217 to 1239; 8,156 samples",
+      "harness": "Artificial Analysis blind pairwise votes, OpenAI Images API",
+      "measured_by": "independent",
+      "source": "aa-t2i",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Image-Editing v2.1 (Elo)",
+      "score": 1207,
+      "setting": "quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1195 to 1219; 8,203 samples",
+      "harness": "Artificial Analysis blind pairwise votes, OpenAI Images API",
+      "measured_by": "independent",
+      "source": "aa-edit",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Arena Text-to-Image (Elo, board of 2026-12-16)",
+      "score": 1376,
+      "setting": "labelled Medium quality; rank 6; no interval or model vote count retrieved; median cost per image $0.02 as shown",
+      "harness": "Arena blind pairwise votes; rows read through a fetch summary after a direct 403",
+      "measured_by": "independent",
+      "source": "arena-t2i",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Arena Single-Image Edit (Elo, board of 2026-12-16)",
+      "score": 1455,
+      "setting": "labelled Medium quality; rank 8; no interval or model vote count retrieved; median cost per image $0.03 as shown",
+      "harness": "Arena blind pairwise votes; rows read through a fetch summary after a direct 403",
+      "measured_by": "independent",
+      "source": "arena-edit",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://developers.openai.com/api/docs/guides/image-prompting",
+    "https://developers.openai.com/api/docs/guides/image-generation"
+  ],
+  "system_card": "https://deploymentsafety.openai.com/chatgpt-images-2-6",
+  "model_page": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare",
+  "sources": [
+    {
+      "id": "model-page",
+      "url": "https://developers.openai.com/api/docs/models/gpt-image-2.6-flare",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "image-guide",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "prompting-guide",
+      "url": "https://developers.openai.com/api/docs/guides/image-prompting",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://developers.openai.com/api/docs/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://developers.openai.com/api/docs/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://developers.openai.com/api/docs/deprecations",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ref-generate",
+      "url": "https://developers.openai.com/api/reference/resources/images/methods/generate",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ref-edit",
+      "url": "https://developers.openai.com/api/reference/resources/images/methods/edit",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ref-responses",
+      "url": "https://developers.openai.com/api/reference/resources/responses/methods/create",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "token-calculator",
+      "url": "https://developers.openai.com/api/docs/guides/image-generation#calculating-costs",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "announcement",
+      "url": "https://openai.com/index/introducing-images-2-6/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "system-card",
+      "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "system-card-pdf",
+      "url": "https://deploymentsafety.openai.com/chatgpt-images-2-6/chatgpt-images-2-6.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-t2i",
+      "url": "https://artificialanalysis.ai/image/leaderboard/text-to-image",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-edit",
+      "url": "https://artificialanalysis.ai/image/leaderboard/editing",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "arena-t2i",
+      "url": "https://arena.ai/leaderboard/image/text-to-image",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "arena-edit",
+      "url": "https://arena.ai/leaderboard/image-edit",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "frameloop",
+      "url": "https://frameloop.ai/research/gpt-image-2-6-vs-2-5-comprehensive-benchmark",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: the maker publishes no token window for this image model; the Image API reference limits a generation or edit prompt to 32,000 characters and a standard edit to 16 input images",
+    "max_output: the maker publishes no output token limit; output is bounded by the size rules and by 1 to 10 images per request",
+    "SWE-Bench Pro (Scale, public V2): not applicable to an image model",
+    "Terminal-Bench 4.0: not applicable to an image model",
+    "Artificial Analysis Intelligence Index: not applicable to an image model",
+    "Artificial Analysis Coding Agent Index: not applicable to an image model",
+    "METR 50% time horizon: not applicable to an image model"
+  ]
+}

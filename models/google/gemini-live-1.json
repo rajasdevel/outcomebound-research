@@ -10,8 +10,10 @@
   "retires": null,
   "weights": "closed",
   "access": [
-    "Gemini Live API (BidiGenerateContent)",
-    "Live Interactions"
+    "Gemini API: Live API (BidiGenerateContent WebSocket)",
+    "Gemini API: Live Interactions API (v1beta, WebRTC and WebSocket)",
+    "Google AI Studio",
+    "Gemini app"
   ],
   "context_window": 131072,
   "max_output": 65536,
@@ -29,16 +31,16 @@
   },
   "voice": {
     "duplex": "half",
-    "input_audio": "BidiGenerateContent PCM16 at 16 kHz",
-    "output_audio": "BidiGenerateContent PCM16 at 24 kHz",
-    "voices": "More than 2,000 presets",
+    "input_audio": "raw 16-bit PCM, 16 kHz little-endian (8 kHz telephony on BidiGenerateContent); Opus over WebRTC",
+    "output_audio": "raw 16-bit PCM, 24 kHz; Opus over WebRTC",
+    "voices": "more than 2,000 presets; replicated voices for Tier 3 projects; no designed voices",
     "languages": [
-      "More than 70 languages"
+      "more than 70 languages (the capabilities guide lists 99 entries with regional variants)"
     ],
-    "turn_detection": "Turn-based voice activity detection",
-    "interruption": "Barge-in supported",
-    "latency": null,
-    "session_limit": "Without compression on BidiGenerateContent, 15 min audio or 2 min with video [gs]"
+    "turn_detection": "server voice activity detection with tunable settings, or manual activity signals (WebSocket only on Live Interactions)",
+    "interruption": "barge-in; the server reports the interruption; Live Interactions can be set to no interruption",
+    "latency": "0.55 s average time to first audio on Big Bench Audio at high thinking (Artificial Analysis) [aa]; Google's pages read give no figure",
+    "session_limit": "BidiGenerateContent without compression: 15 min audio, 2 min with video; connection about 60 min. Live Interactions: state up to 24 h while active, 1 h detached"
   },
   "reasoning": {
     "control": "effort",
@@ -54,67 +56,289 @@
     "input": 0.75,
     "output": 4.5,
     "cached_input": 0.0375,
-    "notes": "Text rates. Audio costs $3 input and $12 output per million. Image and video input cost $1. Implicit cache reads cost $0.15 for audio and $0.05 for image or video."
+    "notes": "Paid-tier text rates. Audio $3.00 in ($0.005/min), $12.00 out ($0.018/min); image or video in $1.00. Implicit cached audio $0.15, image or video $0.05. Free tier available."
   },
-  "benchmarks": [],
+  "benchmarks": [
+    {
+      "name": "AA Speech-to-Speech Index v2.1",
+      "score": 89.6,
+      "setting": "high thinking",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Big Bench Audio (Artificial Analysis)",
+      "score": 96.9,
+      "setting": "high thinking",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau-Voice 2.0 (Artificial Analysis, English, 3 trials)",
+      "score": 86.9,
+      "setting": "high thinking",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Full-Duplex-Bench subset (Artificial Analysis, v1 and v1.5 tasks)",
+      "score": 96.2,
+      "setting": "high thinking",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Speech Agent Arena preference Elo (live rating)",
+      "score": 1021.73,
+      "setting": "high thinking",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Speech Agent Arena task success rate (%)",
+      "score": 95.8,
+      "setting": "high thinking",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Sierra tau-Voice 3.0 as named by Google, overall pass@1 (%)",
+      "score": 88.0,
+      "setting": "high thinking, 6 languages, 900 tasks, 1 trial each",
+      "harness": "tau-bench Voice 2.0 (voice-v2) over Live Interactions; Google calls it tau-Voice 3.0",
+      "measured_by": "maker",
+      "source": "tau",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "LiveAV-Bench overall (maker's benchmark)",
+      "score": 66.6,
+      "setting": "medium thinking, proactive video on",
+      "harness": "LiveAV-Bench",
+      "measured_by": "maker",
+      "source": "ev",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Hume Real-World VoiceEQ mean (1 to 5)",
+      "score": 4.01,
+      "setting": "high thinking",
+      "harness": "Hume Real-World VoiceEQ, speech-to-speech, mean of five human-rated scores",
+      "measured_by": "third-party-vendor",
+      "source": "hume",
+      "read": "2026-12-22"
+    }
+  ],
   "prompting_guides": [
-    "https://aistudio.google.com/docs/live-api.md",
-    "https://aistudio.google.com/docs/live-api/thinking.md"
+    "https://aistudio.google.com/docs/live-api/best-practices.md",
+    "https://aistudio.google.com/docs/live-api/capabilities.md",
+    "https://aistudio.google.com/docs/live-api/thinking.md",
+    "https://aistudio.google.com/docs/live-api/tools.md"
   ],
   "system_card": "https://deepmind.google/models/model-cards/gemini-live-1/",
-  "model_page": "https://aistudio.google.com/docs/models/gemini-live-1",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-live-1.md",
   "sources": [
     {
-      "id": "gemini-live-1",
-      "url": "https://aistudio.google.com/docs/models/gemini-live-1",
-      "read": "2026-12-20",
+      "id": "gm",
+      "url": "https://aistudio.google.com/docs/models/gemini-live-1.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "gl",
       "url": "https://aistudio.google.com/docs/live-api.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "gc",
-      "url": "https://aistudio.google.com/docs/changelog.md",
-      "read": "2026-12-20",
+      "id": "gi",
+      "url": "https://aistudio.google.com/docs/live-api/live-interactions.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gcap",
+      "url": "https://aistudio.google.com/docs/live-api/capabilities.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gbp",
+      "url": "https://aistudio.google.com/docs/live-api/best-practices.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gth",
+      "url": "https://aistudio.google.com/docs/live-api/thinking.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gtl",
+      "url": "https://aistudio.google.com/docs/live-api/tools.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "gs",
       "url": "https://aistudio.google.com/docs/live-api/session-management.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "gos",
-      "url": "https://aistudio.google.com/docs/live-api/thinking.md",
-      "read": "2026-12-20",
+      "id": "get",
+      "url": "https://aistudio.google.com/docs/live-api/ephemeral-tokens.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "ls",
+      "id": "gc",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gd",
+      "url": "https://aistudio.google.com/docs/deprecations.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gr",
+      "url": "https://aistudio.google.com/docs/rate-limits.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mc",
       "url": "https://deepmind.google/models/model-cards/gemini-live-1/",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ev",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-live-1/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hc",
+      "url": "https://deepmind.google/models/model-cards/gemini-4-hydrogen/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aam",
+      "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tb",
+      "url": "https://taubench.com/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tau",
+      "url": "https://github.com/sierra-research/tau2-bench/pull/903",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tp",
+      "url": "https://thunderphone.com/blog/gemini-live-duplex-1-first-impressions",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "su",
+      "url": "https://news.sulat.com/2026/12/17/gemini-live-duplex-1/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "gh3577",
+      "url": "https://github.com/googleapis/python-genai/issues/3577",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "gh3584",
+      "url": "https://github.com/googleapis/python-genai/issues/3584",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "hume",
+      "url": "https://www.hume.ai/benchmark",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "liveav",
+      "url": "https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "voice.latency: not established in the cited session or model documentation",
-    "SWE-Bench Pro: no comparable result verified for this voice task",
-    "Terminal-Bench: no comparable result verified for this voice task",
-    "Artificial Analysis Intelligence Index: no comparable result verified for this voice task",
-    "Artificial Analysis Coding Agent Index: no comparable result verified for this voice task",
-    "METR: no comparable result verified for this voice task",
-    "benchmarks: no verified result for this variant in the comparison set"
+    "SWE-Bench Pro (Scale, public V2): no row for this voice model in the leaderboard page read; it is a coding benchmark",
+    "Terminal-Bench 4.0: no row for this voice model in the pages read; it is a terminal coding benchmark",
+    "Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index",
+    "Artificial Analysis Coding Agent Index: no entry for this model in the pages read",
+    "METR 50% time horizon: no run for this model in the pages read"
   ]
 }

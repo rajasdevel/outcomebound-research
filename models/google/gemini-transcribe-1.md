@@ -1,19 +1,34 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release, and independent results for these December releases are still moving)
 sources:
-  - https://artificialanalysis.ai/speech-to-text/non-streaming (read 2026-12-20)
-  - https://aistudio.google.com/docs/models/gemini-transcribe-1 (read 2026-12-20)
-  - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/transcribe.md (read 2026-12-20)
-  - https://deepmind.google/models/model-cards/gemini-transcribe-1/ (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-transcribe-1.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/transcribe.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/transcribe.md?generate-content=true (read 2026-12-22)
+  - https://aistudio.google.com/docs/changelog.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/pricing.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/rate-limits.md (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1 (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/capabilities.md (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf (read 2026-12-22)
+  - https://deepmind.google/models/evals-methodology/gemini-transcribe-1/ (read 2026-12-22)
+  - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/ (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-text/non-streaming (read 2026-12-22)
+  - https://artificialanalysis.ai/methodology/speech-to-text (read 2026-12-22)
+  - https://computingforgeeks.com/gemini-transcribe-1-api-test/ (read 2026-12-22)
+  - https://flaviocopes.com/gemini-transcribe/ (read 2026-12-22)
 ---
 
 # Gemini Transcribe 1
 
-Gemini Transcribe 1 converts recordings into text with optional word and speaker annotations. It follows the 3.5 version.
+Gemini Transcribe 1 (`gemini-transcribe-1`) turns recorded speech into text, with optional word timestamps and speaker
+labels. It is the first numbered generation of the Gemini Transcribe class, generally available since 2026-12-10, and it
+replaces [Gemini 3.5 Transcribe](gemini-3.5-transcribe.md). Live streams go to
+[Gemini Transcribe Live 1](gemini-transcribe-live-1.md). [model, changelog]
 
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+Statements are Google's documentation (L) unless marked. All sources were read on 2026-12-22. Where a fact is for the
+Google Cloud route only, it says Cloud.
 
 ## At a glance
 
@@ -28,92 +43,221 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-10 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini API |
+| Access | Gemini API (Interactions and generateContent); Google Cloud Gemini platform; Google AI Studio |
 | Context window | 1,048,576 tokens |
 | Max output | 262,144 tokens |
 | Modalities | input audio; output text |
 | Voice duplex | none |
-| Voice input audio | Audio files including WAV |
+| Voice input audio | Files: WAV, MP3, AIFF, AAC, OGG, FLAC, MPEG, M4A, Opus, WebM, and little-endian 16-bit PCM (audio/l16; the Interactions guide requires a stated rate) |
 | Voice output audio | No audio output |
 | Voices | No synthesized voice |
-| Voice languages | Up to 93 languages |
-| Turn detection | File request |
+| Voice languages | Up to 93 languages (Gemini API); the Google Cloud guide says 85+ |
+| Turn detection | None: one request per file |
 | Interruption | No generated speech to interrupt |
-| Voice latency | unknown |
-| Session limit | 8 hours, or 15 minutes with diarization |
+| Voice latency | Throughput only: median 152.2 seconds of audio per second of processing over 7 days on 10-minute files [aa] |
+| Session limit | 8 hours of audio per request; 15 minutes with speaker diarization |
 | Reasoning control | none |
-| Price | $1.25 in / $7.5 out per Mtok; Audio input and text output per million tokens. Per-minute estimates depend on transcript length. |
+| Price | $1.25 in / $7.5 out per Mtok; Audio input, text output. Google estimates $0.0032 per minute at 25 audio tokens a second and 175 output tokens a minute. A free tier exists and its data is used to improve Google's products. |
 | Key benchmarks | none recorded |
-| Other benchmarks | AA-WER v2.2 (percent, lower is better): 2.14 (Non-streaming, AA-AgentTalk 50%, VoxPopuli-Cleaned-AA and Earnings22-Cleaned-AA 25% each, Artificial Analysis file transcription, independent) [asr](https://artificialanalysis.ai/speech-to-text/non-streaming) |
-| Prompting guides | [aistudio.google.com/docs/models/gemini-transcribe-1](https://aistudio.google.com/docs/models/gemini-transcribe-1); [aistudio.google.com/docs/transcribe.md](https://aistudio.google.com/docs/transcribe.md) |
-| System card | [deepmind.google/models/model-cards/gemini-transcribe-1/](https://deepmind.google/models/model-cards/gemini-transcribe-1/) |
-| Model page | [aistudio.google.com/docs/models/gemini-transcribe-1](https://aistudio.google.com/docs/models/gemini-transcribe-1) |
-| Card checked | 2026-12-20 |
-| Not found | pricing_usd_per_mtok: no separate cached input price verified for this route; voice.latency: not established in the cited session or model documentation; reasoning: no separate effort levels or default documented for this task; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task |
+| Other benchmarks | AA-WER v2.2 (percent, lower is better): 2.14 (Non-streaming; AA-AgentTalk 50%, VoxPopuli-Cleaned-AA 25%, Earnings22-Cleaned-AA 25%; read from page data, Artificial Analysis file transcription, independent) [aa](https://artificialanalysis.ai/speech-to-text/non-streaming); Artificial Analysis Speed Factor (audio seconds per second, higher is better): 152.2 (Median of the last 7 days, 10-minute audio, network time included; read from page data, Artificial Analysis file transcription, independent) [aa](https://artificialanalysis.ai/speech-to-text/non-streaming); WER on AMI headset mix (percent, lower is better): 15.39 (AMI meeting ES2004a, 17.5 minutes, four speakers, Vertex AI, verbatim with word timestamps, language en-GB, 2026-12-11; one recording, One practitioner's script, jiwer with Whisper's English normalizer, independent) [cfg](https://computingforgeeks.com/gemini-transcribe-1-api-test/); WER on AMI far-field microphone (percent, lower is better): 22.46 (AMI meeting ES2004a, 17.5 minutes, four speakers, Vertex AI, verbatim with word timestamps, language en-GB, 2026-12-11; one recording, One practitioner's script, jiwer with Whisper's English normalizer, independent) [cfg](https://computingforgeeks.com/gemini-transcribe-1-api-test/); Voice Arena WER, seven English accents (percent, lower is better): 6.0 (December 2026, as published by Google; mode not stated, Voice Arena, reported by Google, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-transcribe-1/); Voice Arena entity accuracy, seven English accents (percent, higher is better): 72.7 (December 2026, as published by Google; mode not stated, Voice Arena, reported by Google, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-transcribe-1/); FLEURS en-US WER (percent, lower is better): 2.71 (Batch, December 2026, Google's local evaluation, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-transcribe-1/) |
+| Prompting guides | [aistudio.google.com/docs/transcribe.md](https://aistudio.google.com/docs/transcribe.md); [aistudio.google.com/docs/transcribe.md?generate-content=true](https://aistudio.google.com/docs/transcribe.md?generate-content=true) |
+| System card | [storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf) |
+| Model page | [aistudio.google.com/docs/models/gemini-transcribe-1.md](https://aistudio.google.com/docs/models/gemini-transcribe-1.md) |
+| Card checked | 2026-12-22 |
+| Not found | pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported; reasoning: the model page lists thinking as not supported, so there are no levels or default; SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read; Terminal-Bench: a coding-agent benchmark; no result for this speech model in the sources read; Artificial Analysis Intelligence Index: no entry for this speech model in the pages read; Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read; METR 50% time horizon: no measurement for this speech model in the sources read |
 <!-- card:end -->
 
 ## How to instruct it
 
+You do not write a prompt in the usual sense. Send the audio; steer recognition with fields in the transcription
+configuration. To analyse, summarise or question a recording, use a general Gemini model instead. [guide]
+
 ### Setting up the prompt
 
-Custom vocabulary biases recognition toward up to 1,000 terms. Smart transcription can edit dictated text.
+In the Interactions API the fields are in `generation_config.transcription_config`. In `generateContent` they are in
+`audio_transcription_config`. [guide, guide-gc]
+
+| Behaviour wanted | What to set | Effect and caveat |
+| --- | --- | --- |
+| Correct rare names, acronyms and product terms | `custom_vocabulary`: up to 1,000 terms; list distinctive terms, not common words | Biases recognition, also with diarization and timestamps; no spelling guarantee |
+| Better accuracy when the language is known | `language_codes`, BCP-47; omit for automatic detection and code-switching | Google says it improves accuracy; no figure |
+| Clean, readable text | `mode` `smart` (`SMART`) | Drops fillers and false starts, applies spoken self-corrections, formats lists, dates and numbers |
+| Literal record, timestamps or speakers | `mode` `verbatim`, the default | Keeps fillers and repetitions |
+
+Spelling differs between the two APIs. Interactions takes a `mode` object with `type`, `diarization_mode: "speaker"`
+and `timestamp_granularities: ["word"]`. `generateContent` takes booleans `diarization` and `word_timestamp`, and `mode`
+as the string `VERBATIM` or `SMART`. [guide, guide-gc]
+
+On vocabulary size, the Live API page for Google's conversational models' input transcription says results are usually
+best with up to 100 terms; neither transcription page says so for this model. [caps]
+
+**Voice editing** is on by default in smart mode. Spoken commands in the recording, such as a request to replace a time
+or make a list, are applied instead of transcribed. To edit existing text, pass it as `source_text` (up to 64 KiB) and
+send the spoken instruction as audio. Each request is independent: pass the returned text back as `source_text` for
+the next edit. [guide, guide-gc]
+
+One practitioner found vocabulary terms fixed product names in a two-voice podcast (error rate 0.95% to 0.82%) but did
+not rescue an invented word [practitioner-test]. Another moved a meeting from 15.39% to 14.68% with four phrases, and judged that
+the gain was mostly not from those phrases [cfg]. Both are single recordings (A).
 
 ### Reasoning and effort
 
-There is no thinking mode for this speech recognition task.
+Thinking is not supported and there is no effort control. [model]
 
 ### Output: format, length, tone
 
-Word timestamps require verbatim mode. Diarization identifies up to eight speakers in short recordings.
+The full text is in `response.output_text` (Interactions). In verbatim mode, `word_info` annotations carry text,
+speaker (`spk:0`, `spk:1`) and language. Start and end offsets appear only with word timestamps; without them each entry
+is a segment. `start_index` and `end_index` are UTF-8 byte offsets, so slice the encoded bytes, not characters. [guide]
+
+In `generateContent`, diarized and code-switched transcripts span several parts, and one tester on Vertex AI also got
+three parts for a 30-second clip with word timestamps on [cfg] (A). Iterate all parts and join them with spaces;
+`response.text` joins speaker turns without spaces. A smart-mode command that deletes everything leaves the text unset,
+so default it to an empty string. [guide-gc]
+
+The model applies capitalisation, punctuation and inverse text normalisation (spoken amounts become figures) [guide].
+There is no tone, length or prefill control; smart mode is the only formatting switch.
 
 ### Tools and agents
 
-Function calling is not supported.
+No function calling, search grounding, code execution or file search. In an agent, treat it as a component: the
+application reads the text and calls another model. [model]
 
 ### Coding
 
-This is a transcription interface. It does not execute spoken commands.
+It does not write or run code. Verbatim mode returns a dictated request as text; smart mode applies spoken editing
+commands. [model, guide]
 
 ### Long context and retrieval
 
-A request covers up to eight hours with timestamps. Diarization lowers the cap to 15 minutes.
+| Limit | Value |
+| --- | --- |
+| Tokens | 1,048,576 input, 262,144 output |
+| Transcription and word timestamps | up to 8 hours a request |
+| Speaker diarization | up to 8 speakers, recordings up to 15 minutes (the card says under 15) |
+| File input | Files API; external or signed URL up to 15 MB; registered Cloud Storage URI up to 2 GB; or inline base64 |
+
+For recordings of one to eight hours, set `background=True` on the interaction and poll until it completes, to avoid
+HTTP timeouts [guide]. For diarization of longer audio, split it into pieces of 15 minutes or less [model]. Speaker
+numbers are per request, so match them across pieces yourself [cfg] (A). Caching is not supported. [model]
 
 ### Structured output
 
-Word annotations can include timestamps and speaker labels. Both require verbatim mode.
+Google Cloud lists structured (JSON-schema) output as not supported. The structure available is the annotation list: words
+or segments, times, speaker and language. [model, guide, cloud]
 
 ### Images, audio, other inputs
 
-Google accepts container-wrapped G.711 in WAV. Raw headerless A-law and mu-law are excluded.
+Audio only. Listed MIME types: `audio/wav`, `mp3`, `aiff`, `aac`, `ogg`, `flac`, `mpeg`, `m4a`, `opus`, `webm`, and
+`audio/l16` for little-endian 16-bit PCM (the Interactions guide requires `;rate=<Hz>`; the `generateContent` guide makes
+it optional). A-law or mu-law works inside a WAV or AU
+container; raw headerless `audio/alaw` and `audio/mulaw` do not. Google advises clear speaker separation and no heavy
+clipping. [guide]
 
 ### Sampling and API parameters
 
-The generateContent spelling of verbatim mode is VERBATIM.
+No temperature or other sampling control is documented. Batch, Flex and Priority are not offered. Transcribe
+models are served on API version `v1beta` in Google's samples. Cloud serves them only in the `us` and `eu` multi-regions,
+not `global`. [model, guide, cloud]
+
+Gemini API rate limits (requests per minute / tokens per minute / requests per day): Free 30 / 100,000 / 300; Tier 1 150 /
+1,000,000 / 1,500; Tier 2 1,000 / 2,000,000 / unlimited; Tier 3 4,000 / 5,000,000 / unlimited. [limits]
+
+**Cloud differences.** The Cloud guide marks smart transcription, voice editing and diarization of three or more
+speakers as Experimental. It lists 85+ languages for the two Transcribe models and, by this file's count of its
+language table, marks 57 of 86 rows Experimental. The Gemini API pages do not mark them so. [cloud]
 
 ### Migrating from the previous generation
 
-Google documents the switch from gemini-3.5-transcribe. Vocabulary hints can accompany speaker labels.
+- Change `gemini-3.5-transcribe` to `gemini-transcribe-1`; the request schema is the same. No shutdown date is
+  announced for the old id. [model, deprecations]
+- Price falls from $2.00 and $12.00 to $1.25 and $7.50 per million tokens [pricing]. Google says processing is about
+  30% faster than 3.5 [blog]; one practitioner measured about 10% on a 5-minute file and about 2x on a diarized
+  9-minute file [practitioner-test] (A).
+- Longer audio: up to 8 hours with timestamps, up to 93 languages. [model]
+- Re-run a scored sample. Speaker counts and spellings can change. [cfg, practitioner-test]
 
 ## What the system card reports
 
-The shared DeepMind card warns about inaccurate transcripts, especially with noise or poorly represented dialects. It also reports possible delays.
+Google's [shared card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf)
+(December 2026) covers this model and the Live model. Page numbers are PDF pages.
+
+- **Basis.** Audio-to-text fine-tune of Gemini 3 Pro; knowledge cutoff January 2025. [card pp.2–3, 5]
+- **Limitations.** Inaccuracies and hallucinated text, latency or timeouts, and variable accuracy for low-resource
+  dialects and noisy audio. Diarizing recordings over the limit may truncate, split one speaker into several or drift
+  timestamps. Google says it recently strengthened jailbreak mitigations across speech-to-text tasks and is still working
+  on resistance. [card p.5]
+- **Evaluation.** Automated, human and child-safety evaluations are named; no results are given. [card pp.6–7]
+- **Thresholds.** Frontier Safety Framework 3.1; not tested separately. Google relies on 3.1 Pro and 3.7 Flash, which
+  reached no Tracked or Critical Capability Level. [card p.7]
+- **Not reported.** No refusal rate, no result for spoken prompt injection, no sycophancy or reward-hacking finding, no
+  invented-text rate. Policies and mitigations are deferred to the 3 Pro card; see
+  [system-card practice](README.md#system-card-practice). [card]
+
+**Deployment reading (this file's inference).** The guide documents that smart mode applies spoken editing commands,
+and no source says whose voice counts. Use verbatim mode for legal or evidential records. Treat a transcript as
+untrusted input to the next model. Free-tier audio is used to improve Google's products;
+paid-tier audio is not. [model]
 
 ## Behaviour observed in practice
 
-The measured speed factor was 151.4 seconds of input per processing second (M, [asr]). That is throughput, not time to the first word.
+Two practitioner tests (A), each on few recordings:
+
+- **Meeting audio is much harder than the leaderboard.** On one 17.5-minute, four-person meeting through Vertex AI, word
+  error was 15.39% on headset audio and 22.46% on one far-field microphone; errors were mostly deletions in overlapping
+  speech. Five repeats on the headset file gave the same score. Whisper large-v3 (faster-whisper, int8, CPU, greedy
+  decoding) scored 21.23% and 29.88%. [cfg]
+- **Diarization past the limit fails silently.** The 17.5-minute file with diarization returned success with three of
+  four speakers; the fourth's words were assigned to the others and no flag was raised. A 10-minute headset slice found all four,
+  with 97.9% of matched words on the right speaker and a median 40 ms start-time drift. [cfg]
+- **It can invent speakers.** A clip with a single reader, with diarization on, came back with five speaker labels. [cfg]
+- **Clean speech is very good.** On a 5-minute single speaker with many product names, one error in 817 words (0.12%);
+  0.61% after adding phone-band filtering and noise. In a two-voice synthetic podcast without vocabulary, 36 of one
+  speaker's words went to the other. [practitioner-test]
+- **Capacity.** One tester hit HTTP 429 errors on first calls on Vertex AI. [cfg]
 
 ## Benchmarks
 
-Artificial Analysis reports 2.14% word error for files (M, [asr]). The mix gives half its weight to AA-AgentTalk. It does not test streaming partials.
+**Independent** (M, [aa], values read from page data on 2026-12-22):
+
+- AA-WER v2.2 (non-streaming): 2.14%, 9th of the 64 rows in the page's summary table; 3.5 Transcribe 2.54%. By dataset: AA-AgentTalk 1.53%,
+  VoxPopuli-Cleaned 1.46%, Earnings22-Cleaned 4.04%. [aa]
+- Speed Factor: 152.2, a 7-day median on 10-minute audio that includes network time. It measures throughput, not time to
+  a first word. [aa, aa-method]
+
+The practitioner error rates are in the card; their datasets and normalisation differ from the above, so do not compare
+the numbers across tests.
+
+**Maker's own** (L, [eval, blog], December 2026). Google's chart quotes AA at 2.2%. AA's version history says it changed
+its text normalizer in December 2026; no source ties the gap to that. [aa-method] Voice Arena, seven English accents:
+word error 6.0%, entity accuracy 72.7% (from 5.4% to 6.5% word error by accent). More than a quarter of entities were
+missed in that test. FLEURS: 1.35% (Italian) to 17.79% (Tamil) word or character error across 25 languages; English
+2.71%, Hindi 6.09%, Bengali 12.71%, Telugu 14.90%. Google says these were local runs against competitors' default APIs.
 
 ## Open questions
 
-How often are uncommon names wrong in noisy audio with vocabulary hints enabled?
+- How often does it insert words that were not spoken? No source measures it on long silent or noisy audio.
+- In smart mode, can any speaker on a recording issue an editing command?
+- Do the Cloud "Experimental" labels apply in practice to the Gemini API route?
+- How well does diarization work between 10 and 15 minutes, and with five to eight speakers?
+- How large a vocabulary helps before it causes false matches? Google's blog says unspoken terms are left out; no
+  measurement is published. [blog]
 
 ## Sources
 
-- [gemini-transcribe-1] L · <https://aistudio.google.com/docs/models/gemini-transcribe-1> (read 2026-12-20)
-- [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-20)
-- [gt] L · <https://aistudio.google.com/docs/transcribe.md> (read 2026-12-20)
-- [ts] L · <https://deepmind.google/models/model-cards/gemini-transcribe-1/> (read 2026-12-20)
-- [asr] M · <https://artificialanalysis.ai/speech-to-text/non-streaming> (read 2026-12-20)
+- [model] L · <https://aistudio.google.com/docs/models/gemini-transcribe-1.md> (read 2026-12-22)
+- [guide] L · <https://aistudio.google.com/docs/transcribe.md> (read 2026-12-22)
+- [guide-gc] L · <https://aistudio.google.com/docs/transcribe.md?generate-content=true> (read 2026-12-22)
+- [changelog] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-22)
+- [deprecations] L · <https://aistudio.google.com/docs/deprecations.md> (read 2026-12-22)
+- [pricing] L · <https://aistudio.google.com/docs/pricing.md> (read 2026-12-22)
+- [limits] L · <https://aistudio.google.com/docs/rate-limits.md> (read 2026-12-22)
+- [cloud] L · <https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1> (read 2026-12-22)
+- [caps] L · <https://aistudio.google.com/docs/live-api/capabilities.md> (read 2026-12-22)
+- [card] L · <https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf> (read 2026-12-22)
+- [eval] L · <https://deepmind.google/models/evals-methodology/gemini-transcribe-1/> (read 2026-12-22)
+- [blog] L · <https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/> (read 2026-12-22)
+- [aa] M · <https://artificialanalysis.ai/speech-to-text/non-streaming> (read 2026-12-22)
+- [aa-method] M · <https://artificialanalysis.ai/methodology/speech-to-text> (read 2026-12-22)
+- [cfg] A · <https://computingforgeeks.com/gemini-transcribe-1-api-test/> (read 2026-12-22)
+- [practitioner-test] A · <https://flaviocopes.com/gemini-transcribe/> (read 2026-12-22)

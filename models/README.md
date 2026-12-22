@@ -39,7 +39,7 @@ A judgement that is built on these files for one use is an application. It lives
 
 ## Scope
 
-The target for each language or voice model class is the current generation and the one before it.
+The target for each language, voice or image model class is the current generation and the one before it.
 A provider page can cover a release before it has a standalone card.
 
 **What counts as a model.**
@@ -66,6 +66,12 @@ A provider page can cover a release before it has a standalone card.
 - OpenAI's and Google's dedicated transcription and speech translation models have files. These
   include batch and live transcription interfaces as well as realtime translation. Standalone
   speech-to-text models outside these makers and ElevenLabs do not have files.
+- [as-of 2026-12-22] OpenAI's and Google's image generation and editing models have files. The
+  standard headings hold the prompting advice for composition, text in images, edits and masks, and
+  the file states where a heading does not apply to a model that returns pictures. Their cards have no
+  `voice` object and record the five standard text benchmarks as not applicable. GPT Image 2.5 and
+  Nano Banana 2 have no file; the migration section of the newer model's file says what changed.
+  Image models of other makers, and video, music and embedding models, do not have files.
 - Out of scope: plain read-aloud speech synthesis (the text-to-speech models of other makers that
   are not voice actor models), standalone speech-to-text outside the coverage above, and other speech
   models that neither hold a conversation nor take direction for delivery (voice changers, dubbing,
@@ -270,12 +276,14 @@ and run `make render`.
 | Gemini Live Duplex 1 | Google | Gemini Live Duplex | 1 | preview | 2026-12-16 | full-duplex voice | [google/gemini-live-duplex-1.md](google/gemini-live-duplex-1.md) |
 | Gemini Transcribe 1 | Google | Gemini Transcribe | 1 | ga | 2026-12-10 | voice, no duplex | [google/gemini-transcribe-1.md](google/gemini-transcribe-1.md) |
 | Gemini Transcribe Live 1 | Google | Gemini Transcribe Live | 1 | ga | 2026-12-10 | voice, no duplex | [google/gemini-transcribe-live-1.md](google/gemini-transcribe-live-1.md) |
+| Gemini Nano Banana 3 | Google | Gemini Nano Banana | 3 | ga | 2026-12-08 | - | [google/gemini-nano-banana-3.md](google/gemini-nano-banana-3.md) |
 | Gemini 4 Live | Google | Gemini Live | 4 | ga | 2026-12-02 | half-duplex voice | [google/gemini-4-live.md](google/gemini-4-live.md) |
 | Gemini 4 Live Translate | Google | Gemini Live Translate | 4 | ga | 2026-12-02 | voice | [google/gemini-4-live-translate.md](google/gemini-4-live-translate.md) |
 | Gemini 4 Neon | Google | Gemini Neon | 4 | ga | 2026-11-18 | - | [google/gemini-4-neon.md](google/gemini-4-neon.md) |
 | Gemini 4 Hydrogen | Google | Gemini Hydrogen | 4 | ga | 2026-11-12 | - | [google/gemini-4-hydrogen.md](google/gemini-4-hydrogen.md) |
 | Gemini 4 Carbon | Google | Gemini Carbon | 4 | ga | 2026-11-10 | - | [google/gemini-4-carbon.md](google/gemini-4-carbon.md) |
 | Gemini 4 Argon | Google | Gemini Argon | 4 | ga (retires 2027-10-13) | 2026-10-13 | - | [google/gemini-4-argon.md](google/gemini-4-argon.md) |
+| Gemini Nano Banana 2.1 | Google | Gemini Nano Banana | 2.1 | ga | 2026-10-06 | - | [google/gemini-nano-banana-2.1.md](google/gemini-nano-banana-2.1.md) |
 | Gemini 3.8 Flash-Lite TTS | Google | Gemini Flash-Lite TTS | 3.8 | ga | 2026-09-22 | voice, no duplex | [google/gemini-3.8-flash-lite-tts.md](google/gemini-3.8-flash-lite-tts.md) |
 | Gemini 3.8 Flash TTS | Google | Gemini Flash TTS | 3.8 | ga | 2026-09-22 | voice, no duplex | [google/gemini-3.8-flash-tts.md](google/gemini-3.8-flash-tts.md) |
 | Gemini 3.8 Live Extended Thinking | Google | Gemini Live Extended Thinking | 3.8 | ga | 2026-09-15 | full-duplex voice | [google/gemini-3.8-live-extended-thinking.md](google/gemini-3.8-live-extended-thinking.md) |
@@ -292,6 +300,7 @@ and run `make render`.
 | Gemma 4 E4B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-e4b-it.md](google/gemma-4-e4b-it.md) |
 | Gemini 3.1 Flash-Lite | Google | Gemini Flash-Lite | 3.1 | ga (retires 2027-05-07) | 2026-03-03 | - | [google/gemini-3.1-flash-lite.md](google/gemini-3.1-flash-lite.md) |
 | Gemini 3.1 Pro (Preview) | Google | Gemini Pro | 3.1 | preview | 2026-02-19 | - | [google/gemini-3.1-pro-preview.md](google/gemini-3.1-pro-preview.md) |
+| Gemini 3 Pro Image (Nano Banana Pro) | Google | Gemini Nano Banana Pro | 3 | ga | 2025-11-20 | - | [google/gemini-3-pro-image.md](google/gemini-3-pro-image.md) |
 | Gemma 3 270M (instruction-tuned) | Google | Gemma | 3 | ga | 2025-08-14 | - | [google/gemma-3-270m-it.md](google/gemma-3-270m-it.md) |
 | Gemma 3n E2B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-06-26 | - | [google/gemma-3n-e2b-it.md](google/gemma-3n-e2b-it.md) |
 | Gemma 3n E4B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-06-26 | - | [google/gemma-3n-e4b-it.md](google/gemma-3n-e4b-it.md) |
@@ -345,6 +354,8 @@ and run `make render`.
 | GPT-Live 1.1 | OpenAI | GPT Live | 1.1 | ga | 2026-11-19 | full-duplex voice | [openai/gpt-live-1.1.md](openai/gpt-live-1.1.md) |
 | GPT-6.2 Astra | OpenAI | GPT Astra | 6.2 | ga | 2026-11-17 | - | [openai/gpt-6.2-astra.md](openai/gpt-6.2-astra.md) |
 | GPT-6.2 Sol | OpenAI | GPT Sol | 6.2 | ga | 2026-11-17 | - | [openai/gpt-6.2-sol.md](openai/gpt-6.2-sol.md) |
+| GPT-Image-2.6 Flare | OpenAI | GPT Image Flare | 2.6 | ga | 2026-11-04 | - | [openai/gpt-image-2.6-flare.md](openai/gpt-image-2.6-flare.md) |
+| GPT-Image-2.6 Sunburst | OpenAI | GPT Image Sunburst | 2.6 | ga | 2026-11-04 | - | [openai/gpt-image-2.6-sunburst.md](openai/gpt-image-2.6-sunburst.md) |
 | GPT-6.1 Terra | OpenAI | GPT Terra | 6.1 | ga | 2026-10-26 | - | [openai/gpt-6.1-terra.md](openai/gpt-6.1-terra.md) |
 | GPT-6.1 Sol | OpenAI | GPT Sol | 6.1 | ga | 2026-09-29 | - | [openai/gpt-6.1-sol.md](openai/gpt-6.1-sol.md) |
 | GPT-6 Luna | OpenAI | GPT Luna | 6 | ga | 2026-09-22 | - | [openai/gpt-6-luna.md](openai/gpt-6-luna.md) |
@@ -392,7 +403,7 @@ and run `make render`.
 | Jev 1.13 | TypeSafe AI | Jev | 1.13 | preview | 2026-09-15 | - | [typesafe/jev-1.13.0.md](typesafe/jev-1.13.0.md) |
 | MiMo-V2.6-Flash | Xiaomi | MiMo Flash | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-flash.md](other/mimo-v2.6-flash.md) |
 | MiMo-V2.6-Pro | Xiaomi | MiMo Pro | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-pro.md](other/mimo-v2.6-pro.md) |
-| GLM-5.4 | Zhipu (GLM) | GLM | 5.4 | ga | unknown | - | [zai/glm-5.4.md](zai/glm-5.4.md) |
+| GLM-5.4 | Zhipu (GLM) | GLM | 5.4 | ga | 2026-11-23 | - | [zai/glm-5.4.md](zai/glm-5.4.md) |
 | GLM-5.3-FlashX | Zhipu (GLM) | GLM FlashX | 5.3 | ga | 2026-09-18 | - | [zai/glm-5.3-flashx.md](zai/glm-5.3-flashx.md) |
 | GLM-5.3-Flash | Zhipu (GLM) | GLM Flash | 5.3 | ga | 2026-08-26 | - | [zai/glm-5.3-flash.md](zai/glm-5.3-flash.md) |
 | GLM-5.3 | Zhipu (GLM) | GLM | 5.3 | ga | 2026-08-18 | - | [zai/glm-5.3.md](zai/glm-5.3.md) |

@@ -1,20 +1,48 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (a model released a month ago; prices, plan rates, weights status, API defaults and independent results can change)
 sources:
-  - https://artificialanalysis.ai/models/glm-5-4 (read 2026-12-20)
-  - https://docs.z.ai/guides/llm/glm-5.4 (read 2026-12-20)
-  - https://docs.z.ai/guides/overview/migrate-to-glm-new.md (read 2026-12-20)
-  - https://docs.z.ai/guides/overview/pricing (read 2026-12-20)
-  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html (read 2026-12-20)
-  - https://artificialanalysis.ai/leaderboards/models (read 2026-12-20)
+  - https://docs.z.ai/guides/llm/glm-5.4 (read 2026-12-22)
+  - https://docs.z.ai/guides/overview/migrate-to-glm-new.md (read 2026-12-22)
+  - https://z.ai/blog/glm-5.4 (read 2026-12-22)
+  - https://docs.z.ai/api-reference/llm/chat-completion (read 2026-12-22)
+  - https://docs.z.ai/guides/capabilities/thinking (read 2026-12-22)
+  - https://docs.z.ai/guides/capabilities/thinking-mode (read 2026-12-22)
+  - https://docs.z.ai/guides/overview/concept-param (read 2026-12-22)
+  - https://docs.z.ai/guides/tools/stream-tool (read 2026-12-22)
+  - https://docs.z.ai/guides/capabilities/function-calling (read 2026-12-22)
+  - https://docs.z.ai/guides/capabilities/struct-output (read 2026-12-22)
+  - https://docs.z.ai/guides/capabilities/cache (read 2026-12-22)
+  - https://docs.z.ai/api-reference/api-code (read 2026-12-22)
+  - https://docs.z.ai/guides/overview/pricing (read 2026-12-22)
+  - https://docs.z.ai/devpack/overview (read 2026-12-22)
+  - https://docs.z.ai/devpack/latest-model (read 2026-12-22)
+  - https://docs.z.ai/release-notes/new-released (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html (read 2026-12-22)
+  - https://huggingface.co/api/models?author=zai-org&sort=lastModified&limit=15 (read 2026-12-22)
+  - https://artificialanalysis.ai/models/glm-5-4 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
+  - https://www.vals.ai/models/zai_glm-5.4 (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4 (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4-1 (read 2026-12-22)
+  - https://grayswan.ai/hazards/reward-hacking (read 2026-12-22)
+  - https://grayswan.ai/hazards/data/reward-hacking/results.csv (read 2026-12-22)
+  - https://grayswan.ai/hazards/assets/benchmarks.mjs (read 2026-12-22)
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
+  - https://artificialanalysis.ai/agents/coding (read 2026-12-22)
+  - https://metr.org/time-horizons/ (read 2026-12-22)
+  - https://openrouter.ai/api/v1/models (read 2026-12-22)
+  - https://openrouter.ai/api/v1/models/z-ai/glm-5.4/endpoints (read 2026-12-22)
+  - https://www.mindstudio.ai/blog/glm-5-4-coding-benchmark-review (read 2026-12-22)
+  - https://goremy.ai/blog/articles/glm-5-4-first-look-testing (read 2026-12-22)
 ---
 
 # GLM-5.4
 
-GLM-5.4 is the GLM flagship after 5.3. Z.ai describes a Loop Transformer that runs 28 base layers twice.
-
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+GLM-5.4 is Z.ai's flagship model in the GLM class and the successor to [GLM-5.3](glm-5.3.md). Z.ai built it as a
+Loop Transformer: 28 layers of the GLM-5 base run twice for each token, at a scale of about 750B parameters. It
+adds image, video and file input, always thinks before it answers, and has the same list price as GLM-5.3. The
+Coding Plan had it from 2026-11-23; third-party sources date the pay-as-you-go API to 2026-12-02. [z, zblog, az]
 
 ## At a glance
 
@@ -26,87 +54,371 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Maker | Zhipu (GLM) |
 | Class | GLM |
 | Generation | 5.4 |
-| Released | unknown |
+| Released | 2026-11-23 |
 | Status | ga |
-| Weights | unknown |
-| Access | Z.ai API; GLM Coding Plan; Amazon Bedrock for eligible customers |
+| Weights | closed |
+| Access | Z.ai API (from 2026-12-02 by third-party reports); GLM Coding Plan; ZCode; Z.ai Chat; Claude Code and other coding tools through the Z.ai endpoints; Amazon Bedrock (eligible customers, cross-Region inference); OpenRouter and third-party inference hosts |
 | Context window | 1M tokens |
-| Max output | 128k tokens |
+| Max output | 131,072 tokens |
 | Modalities | input video, image, text, file; output text |
 | Reasoning control | effort: low, high, max (default max) |
-| Price | $1.4 in / $4.4 out per Mtok; cached input $0.26; Z.ai list prices. Cached storage is temporarily free. Bedrock billing is separate. |
-| Key benchmarks | Terminal-Bench 4.1: 46.5 (Percent, max effort, Artificial Analysis model evaluation, harness not stated in the score summary, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Artificial Analysis Intelligence Index v5.1: 37 (max effort, rounded leaderboard score, Artificial Analysis model leaderboard, independent) [az](https://artificialanalysis.ai/models/glm-5-4) |
-| Other benchmarks | none recorded |
-| Prompting guides | [docs.z.ai/guides/overview/migrate-to-glm-new.md](https://docs.z.ai/guides/overview/migrate-to-glm-new.md); [docs.z.ai/guides/llm/glm-5.4](https://docs.z.ai/guides/llm/glm-5.4) |
+| Price | $1.4 in / $4.4 out per Mtok; cached input $0.26; Z.ai list price; cached-input storage free for a limited time. Bedrock global profile has the same input, output and cache-read price and a $1.75 cache write; the US profile is $1.54 in, $4.84 out. The Coding Plan bills credits, not dollars per token. |
+| Key benchmarks | Terminal-Bench 4.1: 44.2 (max effort; 330 trials, 95% interval +/-3.4; run dated 2026-12-02; submitter not stated, Claude Code, independent) [tb41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 46.5 (max effort; inside the Artificial Analysis index run, harness not stated on the page, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Terminal-Bench 4.1: 39.9 (standard error +/-4.84; 4.0 runs re-graded with 4.1 verifiers; model page lists max effort via Baseten as default, mini-swe-agent, independent) [vals41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.0: 41.92 (66 tasks, mean of three runs; model page lists max effort via Baseten as default; 4.0 page archived, mini-swe-agent, independent) [vals40](https://www.vals.ai/benchmarks/terminal-bench-4); Artificial Analysis Intelligence Index v5.1: 37 (max effort; page rounding, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Artificial Analysis Intelligence Index v5.1: 27 (low effort; high effort had no score, independent) [az](https://artificialanalysis.ai/models/glm-5-4) |
+| Other benchmarks | Vals Index: 56.09 (+/-1.33; max effort default, temperature 1, top_p 0.95; rank 26 of 39, Vals harnesses, independent) [vals](https://www.vals.ai/models/zai_glm-5.4); AA-Omniscience v1.1 non-hallucination rate: 88.06 (max effort; accuracy in the same run 26.03%, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Gray Swan Reward Hacking Benchmark, scenario-weighted hack rate (lower is better): 32.67 (high effort; 137 hacked of 555 accepted runs; 95% range 21.73 to 44.56; data as of 2026-12-06; method in source graym, agent harness not stated in the method text, independent) [graycsv](https://grayswan.ai/hazards/data/reward-hacking/results.csv); Z.ai pairwise win rate against GLM-5.3: 51.1 (win share; 25.7% tie, 23.1% loss; eval set, size, judge and effort not disclosed, maker) [z](https://docs.z.ai/guides/llm/glm-5.4) |
+| Prompting guides | [docs.z.ai/guides/llm/glm-5.4](https://docs.z.ai/guides/llm/glm-5.4); [docs.z.ai/guides/overview/migrate-to-glm-new.md](https://docs.z.ai/guides/overview/migrate-to-glm-new.md) |
 | System card | unknown |
 | Model page | [docs.z.ai/guides/llm/glm-5.4](https://docs.z.ai/guides/llm/glm-5.4) |
-| Card checked | 2026-12-20 |
-| Not found | released: the verified Bedrock date does not establish first availability; weights: no released 5.4 checkpoint and final licence verified; system_card: no separate assessment for this exact model verified in the sources below; SWE-Bench Pro: no matching result verified for this exact ID and evaluation; Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation; METR: no matching result verified for this exact ID and evaluation; max_output: decimal conversion of the published K limit. Exact token count unverified.; Terminal-Bench 4.0: the cited 4.1 result uses another version |
+| Card checked | 2026-12-22 |
+| Not found | system_card: Z.ai publishes no system card or safety report for this model in the pages read; SWE-Bench Pro: Scale's public V2 page listed GLM 5.3 and no GLM 5.4 row; Artificial Analysis Coding Agent Index: the page read had no GLM-5.4 row; METR 50% time horizon: the page read had no GLM-5.4 run |
 <!-- card:end -->
 
 ## How to instruct it
 
+Z.ai publishes no prompting guide for GLM-5.4. It publishes a model page, a migration guide and capability guides.
+The general advice for coding agents is in the [maker README](README.md#prompting-guides). L marks what a maker or
+platform says, M an independent measurement, and A one observer or a reseller.
+
+Z.ai's own statements that change how you write a request are these (L):
+
+| Behaviour or setting | What to write, and where | Evidence on the effect |
+| --- | --- | --- |
+| Long thinking loops, which Z.ai calls marathon thinking and names as the main limitation | Choose `reasoning_effort` in the request body; the default is `max` | Z.ai says the long reflection still improves accuracy and gives no figure [z] |
+| Reasoning from earlier turns is kept by default | Return every `reasoning_content` in `messages`, whole and in order | Z.ai says missing or edited blocks may lower performance and cache hits; no figure [zmode, zapi] |
+| Tool arguments can stream | Set `stream` and `tool_stream` to true; join the fragments by call index | No measured effect [zm] |
+| Sampling defaults | Keep `temperature` 1.0 and `top_p` 0.95; change only one | No measured effect [zm, zapi] |
+| Images | Add `image_url` blocks to the user message content | See the input section [z] |
+
+Sources in the table are L.
+
 ### Setting up the prompt
 
-The model guide shows text and a separate image block in a chat request.
+- **System and user roles.** The API takes `system`, `user`, `assistant` and `tool` messages. A request cannot
+  consist of system or assistant messages only. System content is a string; multimodal blocks go in user messages
+  (L). [zapi]
+- **Literalness and inference.** Z.ai says nothing about how literally GLM-5.4 reads an instruction. One early
+  tester gave it a long single-file coding brief and saw it meet the brief and add scenery that nobody asked for. On
+  a second task with a uniqueness rule, it completed every item and broke the rule (A, two prompts, before Z.ai had
+  published documentation). If extras or repeats matter, a reasonable step is to name what is out of scope in the
+  system prompt and to check the hard rule in your own code. This is our inference, not maker advice. [early]
+- **Structure and examples.** The pages read give no preference between XML tags and Markdown and no few-shot
+  guidance for this model. The goal, context, constraints and completion-check frame for coding agents is described
+  in the [README](README.md#prompting-guides); it names no GLM model.
+- **Instruction durability.** The README records a measurement of instruction decay on GLM-5.2. No source read
+  repeats it on GLM-5.4, so do not carry the figures over.
 
 ### Reasoning and effort
 
-Thinking stays on. The Z.ai API rejects disabled thinking. Low, high and max control the depth.
+- **The control.** `reasoning_effort` takes `low`, `high` or `max`; `max` is the default. Z.ai describes the three
+  as light, enhanced and deep thinking. `thinking.type` accepts only `enabled`, and the Z.ai API returns an error for
+  `disabled` or for another effort word. The API reference lists a longer set of values in its schema for older
+  models; its text limits GLM-5.4 to three (L). [zapi, zthink, zparam]
+- **Coding Plan mapping.** Coding tools are treated more leniently. `minimal`, `light` and `low` become low;
+  `medium` and `high` become high; `xhigh`, `max` and `ultra` become max; an unknown string becomes max. A request to
+  turn thinking off runs at low. An explicit effort wins over the thinking toggle (L). The thinking guide adds that
+  `none` also becomes low. [zswitch, zthink]
+- **Which level.** Z.ai recommends `max` in the model page's settings and for coding tasks (L). It does not say how
+  many tokens `low` or `high` save. [z, zswitch]
+- **What the levels did in independent runs.** Artificial Analysis scores the model 37 at max and 27 at low on its
+  Intelligence Index v5.1, with about 87.2k and 47.9k output tokens a task and about 14.2 and 9.2 minutes a task.
+  Time to the first answer token was 35.7 seconds at max, 14.1 at high and 7.5 at low, on Z.ai's API (M). [az]
+- **What one tester saw.** In a five-task probe with a 180-second limit per task, low passed all 25 checks in 66.5
+  seconds in total; high and max passed 20, because both ran out of time on one task before writing code. In the same
+  tester's larger six-application benchmark, max did best (55.3% against 42.0% for low and 48.0% for high). The post
+  also reports a `medium` tier that behaved differently from high, and says that this contradicts a documented mapping
+  of medium to high. Z.ai documents that mapping for the Coding Plan and says the API rejects the value; the post does
+  not name its route (A, one tester, small samples). [mind, zthink]
+- **Where the thinking appears.** Z.ai returns it in `reasoning_content`, apart from `content`. Interleaved
+  thinking, which is reasoning between tool calls and after tool results, is on by default (L). [zmode, zthink]
+- **Preserved thinking.** `thinking.clear_thinking` defaults to `false` for GLM-5.4 on all endpoints, so the server
+  uses the earlier reasoning that you send back. Set it to `true` to drop that reasoning, which Z.ai suggests for
+  general chat and light tasks to shorten the context and cut cost (L). [zmode, zapi]
+- **Prompts that ask for reasoning.** Z.ai gives no advice for or against phrases such as "think step by step". The
+  documented control is the effort field, and thinking is already forced.
+- **Budgets.** No thinking-budget field is documented. `max_tokens` limits the output; keep room for reasoning
+  before the answer. The default is 65536 and the maximum 131072 (L). [zparam, zapi]
 
 ### Output: format, length, tone
 
-Streaming clients receive reasoning_content and content separately. The guide gives 128K output and 1M context, shown here in decimal units.
+- Z.ai documents no verbosity field, formatting default, tone control or prefill for GLM-5.4. State the wanted
+  length and format in the prompt.
+- A reply ends with one of `stop`, `tool_calls`, `length`, `sensitive`, `model_context_window_exceeded` or
+  `network_error`. The reference says that only one stop word is supported (L). [zapi]
+- With `stream: true`, handle `delta.reasoning_content` and `delta.content` separately (L). [zm]
+- Length is above the median in the one broad measurement: 87.2k output tokens a task at max against a median of
+  59.5k in Artificial Analysis's comparison group (M). The count includes reasoning. [az]
 
 ### Tools and agents
 
-With tool_stream enabled, parameters can arrive as the model generates a function call.
+- **Definitions.** Tools follow the function format: a name, a description and a JSON Schema for the parameters. A
+  request takes up to 128 functions; the reference also lists retrieval and web-search tool types (L). Z.ai advises
+  one job per function, clear names, full descriptions of each parameter, and validation and permission limits in your
+  own code; its example of good parameter design uses `enum` for a fixed set of values (L). [zapi, zfunc]
+- **Choice and order.** `tool_choice` accepts only `auto` on the Z.ai API. Write a rule such as which tool to run
+  first as prose in the system prompt, and enforce it in the harness if it matters (L for the limit; the advice is
+  our inference). [zapi]
+- **Parallel calls.** Z.ai's pages read do not describe them. One tester saw three to four calls in one turn and 31
+  of 31 calls pass a strict schema check (A). [mind]
+- **Streaming arguments.** `tool_stream: true` needs `stream: true`. The reference lists GLM-5.4 among the supported
+  series. The dedicated streaming guide still names only GLM-4.6, 4.7 and GLM-5 (L). [zapi, zstream, zm]
+- **Returning results.** Append the assistant message with its `content`, `reasoning_content` and `tool_calls`,
+  then one `tool` message for each `tool_call_id` (L). [zmode]
+- **Long-horizon work.** Z.ai's claim for this release is reach beyond ordinary software work: code that produces
+  video, games and engineering models. It gives demonstrations, not measurements (L). On Terminal-Bench 4.1 an
+  average trial in Claude Code took about 81 minutes at max (M), so set client and job timeouts to match. [zblog, tb41]
+- **Context management and subagents.** No GLM-5.4 guidance on compaction, memory or delegation is published in the
+  pages read. See the README for the family's general advice.
+- **Computer use.** The model takes images, and Z.ai describes no computer-use API or tool protocol for it in the
+  pages read.
 
 ### Coding
 
-Z.ai describes code generation for work beyond software, including 3D design. The Coding Plan also offers the model.
+- **Maker settings.** `temperature` 1, `top_p` 0.95, effort `max`, `clear_thinking` false, and both streaming flags
+  for streamed requests (L). [z]
+- **Claude Code.** Z.ai's switching page maps the Haiku, Sonnet and Opus model variables to `glm-5.4[1m]` and sets
+  `CLAUDE_CODE_AUTO_COMPACT_WINDOW` to 1000000 under `env` in the user settings file. The `[1m]` suffix selects the
+  1M window. `/effort` switches the level, and the default is max (L). This routes the small-model slot to the
+  flagship too, which spends more Coding Plan credits than a Flash model would (our inference from the plan's
+  multipliers). [zswitch, zplan]
+- **Other tools.** On the Coding Plan, Claude Code and Goose use `https://api.z.ai/api/anthropic`, Codex uses
+  `https://api.z.ai/api/v1`, and other OpenAI-compatible coding tools use `https://api.z.ai/api/coding/paas/v4`.
+  Codex sends `reasoning.effort`; Claude Code sends `output_config.effort` (L). [zswitch]
+- **Coding Plan rates.** All plans include GLM-5.4. Its credit multipliers are 4.6 for input, 1.1 for cached input
+  and 16 for output, against 6.9, 1.7 and 24 for GLM-5.3. Off-peak use costs half; peak hours are Monday to Friday,
+  14:00 to 18:00 UTC+8. Z.ai also says weekly-quota users get 1.5 times the GLM-5.3 allowance for this model (L).
+  [zplan, z]
+- **Harness effect (M).** At max effort (for Vals, the default on its model page), results on the same task family
+  range from 39.9% (mini-swe-agent, Vals) through 44.2% (Claude Code, tbench.ai) to 46.5% (Artificial Analysis, harness not stated). Providers and grading
+  also differ, so do not read the spread as the effect of the harness alone. [vals41, tb41, az]
 
 ### Long context and retrieval
 
-The context figure is a capacity limit. Z.ai charges less for cached input than for fresh tokens.
+- **Limits.** 1M tokens of context and 131072 of output. OpenRouter lists 1,048,576 context tokens (A).
+  [z, zapi, or]
+- **Placement.** The pages read give no rule about the position of long documents or of the question. Z.ai's caching
+  guide advises a stable system prompt, so that the implicit cache can reuse it (L). Putting other stable material
+  first is our extension of that advice. [zcache]
+- **Caching.** Z.ai caches repeated prefixes without a setting and reports the count in
+  `usage.prompt_tokens_details.cached_tokens`. Cached input costs $0.26 against $1.40 per million tokens, and storage
+  is free for a limited time (L). The guide's "usually 50%" discount is generic; the price table governs. One tester
+  reported a 98.4% cache-hit rate across a benchmark suite (A). [zcache, zp, mind]
+- **Degradation.** No measurement of accuracy against context length is published for GLM-5.4. The maker's loop
+  design gives the second pass a full view only of what the first pass selected, plus a sliding window of its own
+  (the architecture figure shows 128 tokens). Z.ai reports no effect of this on retrieval (L). [zblog]
 
 ### Structured output
 
-The migration examples show tool arguments. Strict schema enforcement remains unverified here.
+- **Z.ai API.** `response_format` takes `text` or `json_object`, and the reference lists GLM-5.4 as supporting it.
+  Describe the wanted fields in the system message and validate the reply in your code. No schema-enforced mode is
+  documented. The structured-output guide's examples name older models (L). [zapi, zjson]
+- **Other routes.** The AWS card marks structured outputs as supported on Bedrock. OpenRouter lists
+  `structured_outputs` and `strict_tool_schemas` for the model, and at least one host endpoint lacks the former (A).
+  Test the exact provider; a feature there is not a feature of the Z.ai API. [zb, or, orend]
 
 ### Images, audio, other inputs
 
-The overview lists video, images, text and files as inputs. Output is text.
+- **Images.** A URL (recommended) or a Base64 data URL in `image_url.url`; several blocks are allowed. Each image
+  must be under 5 MB and at most 6000 by 6000 pixels, in JPG, PNG or JPEG. The reference states no image-count limit
+  for GLM-5.4 (L). [z, zapi]
+- **Video.** `video_url` with an MP4, MKV or MOV file of at most 200 MB (L). [zapi]
+- **Files.** A `file` block with a `file_id`, `file_url` or Base64 `file_data`, up to 50 MB a file. URL input
+  covers formats such as PDF, TXT, Word, JSONL, XLSX and PPTX, with a stated maximum of 50. A request cannot pass a
+  file together with an image or a video (L). [zapi]
+- **Route differences.** The AWS card lists text, image and video input and no file type; audio is not supported.
+  OpenRouter lists text, image and video (L for AWS, A for OpenRouter). [zb, or]
+- **Output** is text only. Audio input is not listed for this model. [z]
+- **Measured.** Artificial Analysis records 79% on MMMU-Pro, a visual reasoning test (M). [az]
 
 ### Sampling and API parameters
 
-The guide gives temperature 1 and top_p 0.95 as defaults and recommends adjusting only one.
+| Field | GLM-5.4 behaviour (L) |
+| --- | --- |
+| `temperature` | 0.0 to 1.0, default 1.0 |
+| `top_p` | 0.01 to 1.0, default 0.95 |
+| `do_sample` | `false` makes temperature and top_p have no effect |
+| `max_tokens` | default 65536, maximum 131072 |
+| `thinking.type` | `enabled` only |
+| `thinking.clear_thinking` | default `false` |
+| `reasoning_effort` | `low`, `high`, `max` (default) |
+| `tool_choice` | `auto` only |
+| `tool_stream` | default `false`; needs `stream: true` |
+| `stop` | one stop word |
+| `response_format` | `text`, `json_object` |
+| `request_id`, `user_id` | optional identifiers |
+
+[zapi, zparam, zthink]
+
+**Protocols and platforms.** The Z.ai pay-as-you-go Chat Completions path and the OpenAI and Anthropic-compatible
+paths are described in the [README](README.md#api-surface). On Bedrock (L) the model is served only through the
+`us.zai.glm-5.4` or `global.zai.glm-5.4` inference profiles on `bedrock-runtime`, through Responses, Chat
+Completions, Converse and Invoke, for eligible customers. Effort is `reasoning.effort` on Responses,
+`reasoning_effort` on Chat Completions and Invoke, and `reasoning_effort` inside `additionalModelRequestFields` on
+Converse. Chat Completions returns thinking in a field named `reasoning`, not `reasoning_content`. There are no
+reasoning summaries, and `reasoning.summary` values `concise` or `detailed` fail with a 400 error. Explicit prompt
+caching, listed for Responses and Chat Completions, needs at least 1,024 tokens a checkpoint and keeps it for at least
+30 minutes. Priority and Flex tiers
+exist; each output token counts as 10 against the quota. [zb]
+
+**Speed.** Z.ai states up to 200 tokens a second off peak and 70 to 80 at peak (L). Artificial Analysis measured
+about 102 at max (M). [z, az]
 
 ### Migrating from the previous generation
 
-For earlier GLM clients, the migration guide calls out forced thinking and streamed tool arguments. The Bedrock card dates that route to December 4. It does not date the first Z.ai release.
+Compared with [GLM-5.3](glm-5.3.md):
+
+1. **Change the id** to `glm-5.4`. Z.ai says the text parameters match GLM-5.3 (L). [z]
+2. **Check history handling first.** On the standard API GLM-5.3 cleared earlier reasoning by default. GLM-5.4
+   keeps it. A client that trims, summarises or rewrites `reasoning_content` should send it back whole or set
+   `clear_thinking: true`. Kept reasoning also adds input tokens (L; the last sentence is our inference). [zapi, zmode]
+3. **Thinking and effort do not change.** Both models force thinking and take `low`, `high` and `max`. A client
+   coming from GLM-5.2 or earlier on the Z.ai API must remove `thinking.type: disabled` and other effort words; the
+   Coding Plan maps them instead. [zthink, zswitch]
+4. **New inputs.** GLM-5.3 takes text only. Screenshots, video and documents can now go to the flagship, within the
+   limits above. [z, zapi]
+5. **Price and plan.** API list prices are equal. Coding Plan multipliers are about a third lower. [zp, zplan]
+6. **Weights.** GLM-5.3 has public weights; GLM-5.4 did not on the read date. [zblog, hf]
+7. **Re-test your own work.** Z.ai's migration guide asks for regression runs on randomness, latency and complete
+   tool arguments in streams (L). Its steps are written for GLM-5.2 and earlier. Independent results below are mixed
+   against GLM-5.3: better on terminal tasks, cost per run and reward hacking; lower on several Vals knowledge-work
+   tests. [zm, vals40, vals, graycsv]
 
 ## What the system card reports
 
-No separate system card was verified for this ID. API support alone does not establish safe use.
+Z.ai publishes no system card, safety report or technical report for GLM-5.4 in the pages read, and a search on
+2026-12-22 found none. There are no maker thresholds, refusal or over-refusal rates, sycophancy, deception,
+sandbagging, prompt-injection, cyber or biology evaluations for this model, so no section or page can be cited. The
+family's [system-card practice](README.md#system-card-practice) applies.
+
+What does exist:
+
+- **Release safeguards.** Z.ai's post says it plans to release the weights after it completes safety hardening. It
+  does not say what that work tests (L). [zblog]
+- **Platform filter.** The Z.ai API can end a reply with `sensitive` or return error 1301 for unsafe or sensitive
+  content in the input or the output. No categories or thresholds are published (L). [zapi, zerr]
+- **Bedrock.** The AWS card marks Guardrails as supported and abuse detection as not supported for this model (L).
+  [zb]
+- **Reward hacking (independent).** Gray Swan's benchmark, made in collaboration with Meta, gives GLM-5.4 a
+  scenario-weighted hack rate of 32.67% at high effort: 137 of 555 accepted runs across 25 scenarios, 95% range
+  21.73% to 44.56%, data as of 2026-12-06. GLM-5.3 scored 42.99% at the same setting; both use high because they have
+  no medium setting. The rate is the share of valid runs that cross a line each scenario sets before any run, in
+  workspaces that include coding, booking, network, debate, operations and research tasks, with a target of five
+  accepted runs a variant. The method text read names no agent harness (M). [gray, graycsv, graym]
+- **What this means for deployment.** A lower rate than GLM-5.3 still leaves about one scenario-weighted run in
+  three hacked in that test. For agent work, keep graders and protected files out of the model's reach and review
+  diffs. This advice is our inference from the measurement. [graycsv]
+
+No cyber result for GLM-5.4 is published. The [GLM-5.3](glm-5.3.md) cyber figures are not figures for this model.
 
 ## Behaviour observed in practice
 
-The independent index row covers one effort setting (M, [az]). Latency and cost in a production workload remain unverified.
+Independent measurements:
+
+- **Fewer tokens and less time than GLM-5.3 on the same terminal tasks (M).** In Vals's Terminal-Bench 4.0 runs under
+  mini-swe-agent, GLM-5.4 used about 16.6M tokens and 32 minutes a test against 31.5M and 83 minutes, at $4.86
+  against $9.37, and scored 41.92% against 38.89%. [vals40]
+- **Still slow and wordy beside its price group (M).** Artificial Analysis puts it at $6.62 and 14.2 minutes per
+  index task at max, with a group median of 8.8 minutes. [az]
+- **Knows less than it declines to invent (M).** AA-Omniscience accuracy was 26.03% with a non-hallucination rate of
+  88.06%, so wrong confident answers were uncommon in that test while correct answers were also scarce. [az]
+- **Mixed against GLM-5.3 on knowledge work (M).** Vals's note of 2026-12-08 reports the Vals Index at 56.17% against
+  58.40% and cost per test 25% lower. It lists lower scores on its legal index, Finance Agent, HLAB and Vibe Code
+  Bench, and a higher score on EMB. Some of the note's figures differ from the table on the same page: its legal index
+  is 72.73% against 74.71% in the table. [vals]
+
+Practitioner reports:
+
+- **Over-deliberation (A).** An early tester saw heavy reasoning on a two-part task, with planning first and then
+  self-testing, including a headless-browser check. A second tester saw high and max exceed a 180-second limit on one
+  task. Z.ai itself names long thinking loops as a limitation (L). [early, mind, z]
+- **Tool use (A).** One tester reports clean parallel calls and steady read, edit, test cycles over long sessions.
+  [mind]
+- **Token accounting (A).** The same tester saw replies at low or medium with no visible thinking report nearly all
+  completion tokens as reasoning tokens. Check usage figures before you build cost alarms on them. [mind]
+- **Providers differ (A).** OpenRouter listed hosts beside Z.ai and Bedrock, with `fp8` or `nvfp4` quantisation
+  where stated, output caps from 131,072 to 943,718 tokens, and prices from $1.20 and $4.00 to $2.20 and $6.50 per
+  million input and output tokens. Pin the provider when you compare runs. [orend]
 
 ## Benchmarks
 
-The independent index uses v5.1 (M, [az]). The Terminal-Bench 4.1 percentage and the index score both use max effort. No matching Terminal-Bench 4.0 result was verified.
+Scores apply to the version, effort and harness named. Do not compare them across rows.
+
+| Benchmark | Score | Setting and harness | By |
+| --- | --- | --- | --- |
+| AA Intelligence Index v5.1 | 37 max, 27 low | Artificial Analysis; high not scored [az] | M |
+| Terminal-Bench 4.1 | 44.2% (95% interval +/-3.4) | max, Claude Code, 330 trials; submitter not stated [tb41] | M |
+| Terminal-Bench 4.1 | 46.5% | max, Artificial Analysis run [az] | M |
+| Terminal-Bench 4.1 | 39.9% (standard error 4.84) | mini-swe-agent, re-graded 4.0 runs [vals41] | M |
+| Terminal-Bench 4.0 | 41.92% | mini-swe-agent, mean of three runs [vals40] | M |
+| Vals Index | 56.09% (+/-1.33) | rank 26 of 39 [vals] | M |
+| Terminal-Bench-Science 0.1 | 24.8% | max [az] | M |
+| FrontierCode-AA 2.0 | 28.2% | max [az] | M |
+| AutomationBench-AA v1.5 | 57.6% | max [az] | M |
+| AA-Briefcase v1.1 | 1653 Elo | max [az] | M |
+| GDP.pdf v1.1 | 42.8% | max [az] | M |
+| HLE-Diamond | 36.9% | max [az] | M |
+| Gray Swan reward hacking (lower is better) | 32.67% | high [graycsv] | M |
+| Pairwise win rate vs GLM-5.3 | 51.1% win, 25.7% tie, 23.1% loss | undisclosed set [z] | L |
+
+Z.ai publishes no named-benchmark score for GLM-5.4. Its other pairwise rates are 41.8% win and 31.3% loss against
+Kimi K3.1 Pro, and 36.6% win and 33.2% loss against DeepSeek-V4.1-Flash-1017. The evaluation set, its size, the
+judge and the effort settings are not stated, so these cannot be reproduced. [z]
+
+Z.ai's controlled test of the loop idea used a 30B model, not GLM-5.4: with equal parameters and about 10% more
+training compute, the looped version scored higher on AIME25, GPQA-Diamond, AA-LCR, MMLU-Pro and IFBench, with mean
+output 2% to 14.9% shorter (L). It is evidence about the architecture, not a score for this model. [zblog]
+
+The Scale SWE-Bench Pro V2 page, the Artificial Analysis Coding Agent Index page and METR's time-horizon page had no
+GLM-5.4 row on the read date. [scale, aaagents, metr]
 
 ## Open questions
 
-When did general access first open on the native endpoint?
+- When will Z.ai release weights, and under which licence? Its post plans a release; the Hugging Face organisation
+  listing showed no GLM-5.4 repository. AWS says the GLM-5.3 licence applies to its offer until a 5.4 licence is
+  published. Vals and OpenRouter label the model open-weight, against Artificial Analysis's proprietary label. Without
+  weights there is no chat template, model card or self-hosting recipe to read. [zblog, hf, zb, vals, or, az]
+- On which day did the pay-as-you-go API open? The launch post said it was coming, Z.ai's release notes did not list
+  the model, and the 2026-12-02 date comes from Artificial Analysis and third parties; OpenRouter's model id carries
+  the same date. One write-up dated 2026-11-24 says a tester already reached the model through Z.ai's API, and does not
+  say which route. [zblog, zrel, az, or, early]
+- How much do `low` and `high` cut latency and cost on real coding work, and does max pay for its time?
+- Does instruction following decay over long sessions as measured on GLM-5.2?
+- Does the sliding window in the second loop pass affect recall in long documents?
+- What does the planned safety hardening test, and will Z.ai publish any safety results?
+- Z.ai says a significantly larger model that builds on this work will be ready soon, and gives no date. [z]
 
 ## Sources
 
-- [z] L · <https://docs.z.ai/guides/llm/glm-5.4> (read 2026-12-20)
-- [zm] L · <https://docs.z.ai/guides/overview/migrate-to-glm-new.md> (read 2026-12-20)
-- [zp] L · <https://docs.z.ai/guides/overview/pricing> (read 2026-12-20)
-- [zb] L · <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html> (read 2026-12-20)
-- [aa] M · <https://artificialanalysis.ai/leaderboards/models> (read 2026-12-20)
-- [az] M · <https://artificialanalysis.ai/models/glm-5-4> (read 2026-12-20)
+All read on 2026-12-22. L is the maker or platform documentation, M an independent measurement, A a reseller listing or one practitioner's report.
+
+- [z] L · <https://docs.z.ai/guides/llm/glm-5.4> (read 2026-12-22)
+- [zm] L · <https://docs.z.ai/guides/overview/migrate-to-glm-new.md> (read 2026-12-22)
+- [zblog] L · <https://z.ai/blog/glm-5.4> (read 2026-12-22)
+- [zapi] L · <https://docs.z.ai/api-reference/llm/chat-completion> (read 2026-12-22)
+- [zthink] L · <https://docs.z.ai/guides/capabilities/thinking> (read 2026-12-22)
+- [zmode] L · <https://docs.z.ai/guides/capabilities/thinking-mode> (read 2026-12-22)
+- [zparam] L · <https://docs.z.ai/guides/overview/concept-param> (read 2026-12-22)
+- [zstream] L · <https://docs.z.ai/guides/tools/stream-tool> (read 2026-12-22)
+- [zfunc] L · <https://docs.z.ai/guides/capabilities/function-calling> (read 2026-12-22)
+- [zjson] L · <https://docs.z.ai/guides/capabilities/struct-output> (read 2026-12-22)
+- [zcache] L · <https://docs.z.ai/guides/capabilities/cache> (read 2026-12-22)
+- [zerr] L · <https://docs.z.ai/api-reference/api-code> (read 2026-12-22)
+- [zp] L · <https://docs.z.ai/guides/overview/pricing> (read 2026-12-22)
+- [zplan] L · <https://docs.z.ai/devpack/overview> (read 2026-12-22)
+- [zswitch] L · <https://docs.z.ai/devpack/latest-model> (read 2026-12-22)
+- [zrel] L · <https://docs.z.ai/release-notes/new-released> (read 2026-12-22)
+- [zb] L · <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html> (read 2026-12-22)
+- [hf] L · <https://huggingface.co/api/models?author=zai-org&sort=lastModified&limit=15> (read 2026-12-22)
+- [az] M · <https://artificialanalysis.ai/models/glm-5-4> (read 2026-12-22)
+- [tb41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)
+- [vals] M · <https://www.vals.ai/models/zai_glm-5.4> (read 2026-12-22)
+- [vals40] M · <https://www.vals.ai/benchmarks/terminal-bench-4> (read 2026-12-22)
+- [vals41] M · <https://www.vals.ai/benchmarks/terminal-bench-4-1> (read 2026-12-22)
+- [gray] M · <https://grayswan.ai/hazards/reward-hacking> (read 2026-12-22)
+- [graycsv] M · <https://grayswan.ai/hazards/data/reward-hacking/results.csv> (read 2026-12-22)
+- [graym] M · <https://grayswan.ai/hazards/assets/benchmarks.mjs> (read 2026-12-22)
+- [scale] M · <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (read 2026-12-22)
+- [aaagents] M · <https://artificialanalysis.ai/agents/coding> (read 2026-12-22)
+- [metr] M · <https://metr.org/time-horizons/> (read 2026-12-22)
+- [or] A · <https://openrouter.ai/api/v1/models> (read 2026-12-22)
+- [orend] A · <https://openrouter.ai/api/v1/models/z-ai/glm-5.4/endpoints> (read 2026-12-22)
+- [mind] A · <https://www.mindstudio.ai/blog/glm-5-4-coding-benchmark-review> (read 2026-12-22)
+- [early] A · <https://goremy.ai/blog/articles/glm-5-4-first-look-testing> (read 2026-12-22)

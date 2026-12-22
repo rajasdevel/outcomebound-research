@@ -10,7 +10,7 @@
   "retires": null,
   "weights": "open (Apache-2.0)",
   "access": [
-    "Hugging Face weights (thinkingmachines/Inkling-2-Small)",
+    "Hugging Face weights (thinkingmachines/Inkling-2-Small, plus an MXFP8 checkpoint)",
     "Tinker API and Playground",
     "NVIDIA",
     "Fireworks",
@@ -18,7 +18,10 @@
     "Baseten",
     "Nebius",
     "Modal",
-    "Cloudflare"
+    "Cloudflare",
+    "OpenRouter",
+    "Ollama (local and cloud tags)",
+    "self-hosting with vLLM, SGLang, TokenSpeed, Unsloth or Transformers"
   ],
   "context_window": 1000000,
   "max_output": null,
@@ -46,55 +49,82 @@
   },
   "pricing_usd_per_mtok": {
     "input": 0.3,
-    "output": 1,
+    "output": 1.0,
     "cached_input": 0.03,
-    "notes": "Tinker paid sampling prices, including cached prefill. Both paid training options list a 1M-token sampling limit."
+    "notes": "Tinker list price for prefill and sampling; training $1.50 (64K) or $3.00 (256K) per Mtok. The serving id is 256K. Resellers differ."
   },
   "benchmarks": [
     {
-      "name": "Artificial Analysis Intelligence Index",
-      "score": 31,
-      "setting": "rounded score displayed on the model page",
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 27.8,
+      "setting": "xhigh; page value rounded from 27.76",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
       "source": "aa-model",
-      "read": "2026-11-29"
+      "read": "2026-12-22"
     },
     {
       "name": "SWE-Bench Pro (Scale public V2 Hard)",
       "score": 86.27,
-      "setting": "xhigh on the Hard leaderboard",
+      "setting": "xhigh",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale",
-      "read": "2026-11-29"
+      "read": "2026-12-22"
     },
     {
       "name": "SWE-Bench Pro (Scale public V2 Full)",
       "score": 97.66,
-      "setting": "xhigh on the Full leaderboard",
+      "setting": "xhigh; interval ±1.46",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale",
-      "read": "2026-11-29"
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0",
       "score": 13.1,
-      "setting": "maker model-card result",
-      "harness": "mini-swe-agent 2.4.6",
-      "measured_by": "maker",
-      "source": "card",
-      "read": "2026-11-29"
+      "setting": "xhigh, 66 tasks, pass@1 over three repeats",
+      "harness": "mini-swe-agent (Artificial Analysis)",
+      "measured_by": "independent",
+      "source": "aa-tb",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.1",
-      "score": 13,
-      "setting": "xhigh, 95% confidence interval ±2.8 percentage points",
+      "score": 13.0,
+      "setting": "xhigh; 330 trials, interval ±2.8; row labelled Inkling Small 2 and linked to the Inkling 2 Small post; the row does not say who ran it; its agent organization is SWE-agent, the harness author",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
-      "source": "terminal-leaderboard",
-      "read": "2026-11-29"
+      "source": "tbench",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 2.1",
+      "score": 81.3,
+      "setting": "xhigh; the maker card names the harness as terminus v2, and its post says the card score for this benchmark comes from Artificial Analysis",
+      "harness": "Artificial Analysis, terminus v2",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "DeepSWE v1.1",
+      "score": 72.1,
+      "setting": "score from the maker card; the maker post names Datacurve as the source and states effort 0.99 and temperature 1.0 for its evaluations; Datacurve page not read",
+      "harness": "mini-swe-agent 2.4.6",
+      "measured_by": "maker",
+      "source": "card",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 (index)",
+      "score": 16.1,
+      "setting": "xhigh; hallucination rate 26.7%",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -107,93 +137,190 @@
     {
       "id": "card",
       "url": "https://thinkingmachines.ai/model-card/inkling-2-small/",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "release",
       "url": "https://thinkingmachines.ai/news/inkling-2-small/",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "weights",
       "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "aa-model",
-      "url": "https://artificialanalysis.ai/models/inkling-2-small",
-      "read": "2026-11-29",
-      "kind": "M",
+      "id": "template",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/raw/main/chat_template.jinja",
+      "read": "2026-12-22",
+      "kind": "L",
       "quote": null
     },
     {
-      "id": "overview",
-      "url": "https://thinkingmachines.ai/inkling/",
-      "read": "2026-11-29",
+      "id": "gen-config",
+      "url": "https://huggingface.co/thinkingmachines/Inkling-2-Small/raw/main/generation_config.json",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "cookbook",
       "url": "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "effort",
       "url": "https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "pricing",
       "url": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "features",
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/serving/features/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "chat-api",
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/reference/openai/chat-completions/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "anthropic-api",
+      "url": "https://tinker-docs.thinkingmachines.ai/tinker/reference/anthropic/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "vllm",
+      "url": "https://recipes.vllm.ai/thinkingmachines/Inkling-2-Small",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sglang",
+      "url": "https://docs.sglang.io/cookbook/autoregressive/ThinkingMachines/Inkling-2-Small",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ollama",
+      "url": "https://ollama.com/library/inkling-2-small",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "unsloth",
+      "url": "https://unsloth.ai/docs/models/tutorials/inkling-2-small.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "openrouter",
+      "url": "https://openrouter.ai/api/v1/models",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "aa-model",
+      "url": "https://artificialanalysis.ai/models/inkling-2-small",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-tb",
+      "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     },
     {
       "id": "scale",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
-      "id": "terminal-leaderboard",
-      "url": "https://www.tbench.ai/",
-      "read": "2026-11-29",
+      "id": "tbench",
+      "url": "https://www.tbench.ai/?version=4.1",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
-      "id": "coding-index",
+      "id": "aa-coding",
       "url": "https://artificialanalysis.ai/agents/coding-agents",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
       "id": "metr",
       "url": "https://metr.org/time-horizons/",
-      "read": "2026-11-29",
+      "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-article",
+      "url": "https://artificialanalysis.ai/articles/thinking-machines-releases-inkling-2-small-highest-scoring-open-weights-model-outside-of-chinia-upon-weights-release-it",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "mini-release",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "baseten",
+      "url": "https://labs.baseten.co/articles/nibbling-open-source-post-training",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "hn-thread",
+      "url": "https://news.ycombinator.com/item?id=50386338",
+      "read": "2026-12-22",
+      "kind": "A",
       "quote": null
     }
   ],
-  "checked": "2026-11-29",
+  "checked": "2026-12-22",
   "unknown": [
-    "max_output: the maker gives a context limit but no separate maximum output length in the sources read.",
-    "Artificial Analysis Coding Agent Index: no row found on the index page read.",
-    "METR 50% time horizon: no result found on the public time-horizons page read.",
-    "Terminal-Bench 4.0 independent result: the requested leaderboard redirected to 4.1."
+    "max_output: the maker gives a context window but no separate maximum output length; reseller listings cap it differently.",
+    "Artificial Analysis Coding Agent Index: no row found on the Coding Agents page read today.",
+    "METR 50% time horizon: no result found on the time-horizons page read today; the page says it is no longer actively updated."
   ]
 }

@@ -271,6 +271,11 @@ class RenderTiersTest(unittest.TestCase):
         self.assertNotIn("Example Model 1", summary)
         self.assertNotIn("Example Voice 1", summary)
 
+    def test_an_image_model_is_not_listed_as_an_unplaced_text_model(self) -> None:
+        for output in (["image"], ["text", "image"]):
+            painter = card(id="painter", name="Painter", modalities={"input": ["text"], "output": output})
+            self.assertNotIn("painter", render.render_tiers([painter], TIERS))
+
     def test_no_placements_gives_the_rules_and_no_rows(self) -> None:
         text = render.render_tiers([], {"version": 1, "placements": {}})
         self.assertIn("last_checked: none\n", text)

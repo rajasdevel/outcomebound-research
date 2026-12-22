@@ -2,7 +2,7 @@
   "id": "gemini-helium",
   "name": "Gemini Helium",
   "maker": "Google",
-  "family": "Gemini Helium",
+  "family": "Gemini 4",
   "class": "Gemini Helium",
   "generation": null,
   "released": "2026-12-18",
@@ -11,7 +11,12 @@
   "weights": "closed",
   "access": [
     "Gemini API",
-    "Google AI Studio"
+    "Google AI Studio",
+    "Gemini platform on Google Cloud, also called Agent Platform (global and us)",
+    "Google Antigravity",
+    "Gemini app",
+    "AI Mode in Google Search (Google AI Pro and Ultra)",
+    "select Google Workspace features"
   ],
   "context_window": 1048576,
   "max_output": 1048576,
@@ -43,76 +48,545 @@
     "input": 1.5,
     "output": 7.5,
     "cached_input": 0.075,
-    "notes": "Standard tier. Output includes thinking. Only implicit caching is priced. The shared window includes input. Synchronous output stops at 65,536 tokens. A larger output budget requires background execution."
+    "notes": "Gemini API standard paid tier; a free tier exists. Output includes thinking. Batch and Flex 0.75 / 3.75, Priority 2.70 / 13.50. Implicit caching only; from 2027-01-12 cache writes cost 1.25x the input rate unless turned off. Gemini platform non-global prices are 10% higher. Output past 65,536 tokens needs long decode and shares the window with input."
   },
   "benchmarks": [
     {
       "name": "Artificial Analysis Intelligence Index v5.1",
       "score": 55,
-      "setting": "xhigh effort, rounded leaderboard score",
-      "harness": "Artificial Analysis model leaderboard",
+      "setting": "xhigh thinking level; displayed rounded score",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
       "measured_by": "independent",
-      "source": "ahe",
-      "read": "2026-12-20"
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 50,
+      "setting": "high (default) thinking level; displayed rounded score",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 40,
+      "setting": "medium thinking level; displayed rounded score",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 25,
+      "setting": "low thinking level; displayed rounded score",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 21,
+      "setting": "minimal thinking level; displayed rounded score",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1",
+      "score": 50.1,
+      "setting": "xhigh; index value from page data, scaled to 100; three attempts per task",
+      "harness": "Antigravity CLI 1.6.0",
+      "measured_by": "independent",
+      "source": "aacode",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1",
+      "score": 46.9,
+      "setting": "high; index value from page data, scaled to 100; three attempts per task",
+      "harness": "Antigravity CLI 1.6.0",
+      "measured_by": "independent",
+      "source": "aacode",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1",
+      "score": 33.8,
+      "setting": "medium; index value from page data, scaled to 100; three attempts per task",
+      "harness": "Antigravity CLI 1.6.0",
+      "measured_by": "independent",
+      "source": "aacode",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index v2.1",
+      "score": 13.8,
+      "setting": "low; index value from page data, scaled to 100; three attempts per task",
+      "harness": "Antigravity CLI 1.6.0",
+      "measured_by": "independent",
+      "source": "aacode",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.1",
       "score": 61.6,
-      "setting": "Percent, xhigh effort",
-      "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
+      "setting": "percent; xhigh; component of the Intelligence Index",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API; agent harness not stated on the model page",
       "measured_by": "independent",
-      "source": "ahe",
-      "read": "2026-12-20"
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 59.6,
+      "setting": "percent; xhigh; component of Coding Agent Index v2.1; read from page data",
+      "harness": "Antigravity CLI 1.6.0",
+      "measured_by": "independent",
+      "source": "aacode",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 60.6,
+      "setting": "percent; xhigh; public leaderboard, 330 trials, 95% CI plus or minus 3.4 points, row dated 2026-12-18",
+      "harness": "Antigravity CLI",
+      "measured_by": "independent",
+      "source": "tbench",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 60.0,
+      "setting": "percent; cheating-adjusted, 5 attempts per task; highest-scoring thinking level, per the methodology document",
+      "harness": "Google Antigravity CLI",
+      "measured_by": "maker",
+      "source": "mc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 hallucination rate (lower is better)",
+      "score": 18.1,
+      "setting": "percent; xhigh; closed book; read from page data",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 hallucination rate (lower is better)",
+      "score": 15.8,
+      "setting": "percent; high; closed book; read from page data",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 hallucination rate (lower is better)",
+      "score": 19.9,
+      "setting": "percent; medium; closed book; read from page data",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 hallucination rate (lower is better)",
+      "score": 29.7,
+      "setting": "percent; low; closed book; read from page data",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 hallucination rate (lower is better)",
+      "score": 59.2,
+      "setting": "percent; minimal; closed book; read from page data",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "HLE-Diamond",
+      "score": 64.7,
+      "setting": "percent; xhigh; re-reported by Google from Artificial Analysis",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "MKA (Climb WSR)",
+      "score": 53.8,
+      "setting": "percent; xhigh; read from page data; re-reported by Google from Artificial Analysis",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench Science 0.1",
+      "score": 59.0,
+      "setting": "percent; xhigh",
+      "harness": "Artificial Analysis evaluation suite, Google first-party API",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench Science 0.1",
+      "score": 61.0,
+      "setting": "percent; average reward over 3 attempts per task",
+      "harness": "Google Antigravity CLI",
+      "measured_by": "maker",
+      "source": "mc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-sweep (subtask-weighted reward, 100 tasks)",
+      "score": 9.1,
+      "setting": "percent; single attempt; best thinking level",
+      "harness": "mini-swe-agent",
+      "measured_by": "maker",
+      "source": "mc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-sweep (subtask-weighted reward)",
+      "score": 18.9,
+      "setting": "percent; best thinking level; with parallel subagents, per Google's announcement",
+      "harness": "Google Antigravity CLI",
+      "measured_by": "maker",
+      "source": "mc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Agents' Last Exam v1.1",
+      "score": 74.3,
+      "setting": "percent average rubric score, 122 tasks, 5-hour window",
+      "harness": "ALE-Claw",
+      "measured_by": "maker",
+      "source": "mc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AutomationBench v1.5 (Pass^5, 100 tasks)",
+      "score": 52.0,
+      "setting": "percent; from the public v1.5.3 leaderboard",
+      "harness": "Zapier",
+      "measured_by": "third-party-vendor",
+      "source": "meth",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Video-MME-v2 (group score)",
+      "score": 64.6,
+      "setting": "percent; no tools, video and audio input",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "mc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "GraphWalks BFS F1, 256k to 1M tokens (200 problems)",
+      "score": 86.8,
+      "setting": "percent; best thinking level",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "mc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "CWE-bench v2 (250 tasks)",
+      "score": 70.5,
+      "setting": "Pass@1 percent; high effort, 4 trials per task, 1-hour timeout",
+      "harness": "Google Antigravity, run by Collinear AI",
+      "measured_by": "third-party-vendor",
+      "source": "ssr",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
-    "https://aistudio.google.com/docs/whats-new-gemini-helium.md"
+    "https://aistudio.google.com/docs/whats-new-gemini-helium.md",
+    "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
+    "https://aistudio.google.com/docs/prompting-strategies.md",
+    "https://aistudio.google.com/docs/thinking.md"
   ],
   "system_card": "https://deepmind.google/models/model-cards/gemini-helium/",
-  "model_page": "https://aistudio.google.com/docs/models/gemini-helium",
+  "model_page": "https://aistudio.google.com/docs/models/gemini-helium.md",
   "sources": [
     {
-      "id": "gemini-helium",
-      "url": "https://aistudio.google.com/docs/models/gemini-helium",
-      "read": "2026-12-20",
+      "id": "spec",
+      "url": "https://aistudio.google.com/docs/models/gemini-helium.md",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "gc",
-      "url": "https://aistudio.google.com/docs/changelog.md",
-      "read": "2026-12-20",
-      "kind": "L",
-      "quote": null
-    },
-    {
-      "id": "he",
+      "id": "whatsnew",
       "url": "https://aistudio.google.com/docs/whats-new-gemini-helium.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "hs",
+      "id": "changelog",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://aistudio.google.com/docs/pricing.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "thinking",
+      "url": "https://aistudio.google.com/docs/thinking.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "longdecode",
+      "url": "https://aistudio.google.com/docs/long-decode.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "longdecode-gc",
+      "url": "https://aistudio.google.com/docs/long-decode.md?generate-content=true",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "signatures-gc",
+      "url": "https://aistudio.google.com/docs/thought-signatures.md?generate-content=true",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "choosing",
+      "url": "https://aistudio.google.com/docs/choosing-a-model.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "prompting",
+      "url": "https://aistudio.google.com/docs/prompting-strategies.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "funcall",
+      "url": "https://aistudio.google.com/docs/function-calling.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "toolsearch",
+      "url": "https://aistudio.google.com/docs/tool-retrieval.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "midconv",
+      "url": "https://aistudio.google.com/docs/mid-conversation-instructions.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "computer",
+      "url": "https://aistudio.google.com/docs/computer-use.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "caching",
+      "url": "https://aistudio.google.com/docs/caching.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "media",
+      "url": "https://aistudio.google.com/docs/media-resolution.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "video",
+      "url": "https://aistudio.google.com/docs/video-understanding.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "docs",
+      "url": "https://aistudio.google.com/docs/document-processing.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "structured",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://aistudio.google.com/docs/deprecations.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/helium",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloudguide",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloudprice",
+      "url": "https://cloud.google.com/model-garden/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mc",
       "url": "https://deepmind.google/models/model-cards/gemini-helium/",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "ahe",
+      "id": "mcpdf",
+      "url": "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Helium-Model-Card.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ssr",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "meth",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
       "url": "https://artificialanalysis.ai/models/gemini-helium",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aacode",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/?version=4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "kingbench",
+      "url": "https://www.mindstudio.ai/blog/gemini-helium-kingbench-test",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "dailydriver",
+      "url": "https://www.mindstudio.ai/blog/gemini-helium-daily-driver-model",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "every",
+      "url": "https://every.to/context-window/gemini-helium-is-light-on-cost-heavy-on-follow-up",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "latin",
+      "url": "https://www.latintimes.com/google-gemini-helium-tests-cost-speed-reliability-603204",
+      "read": "2026-12-22",
+      "kind": "A",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "generation: Google gives a name without a generation number",
-    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
-    "Artificial Analysis Coding Agent Index: no matching result verified for this exact ID and evaluation",
-    "METR: no matching result verified for this exact ID and evaluation",
-    "Terminal-Bench 4.0: the cited 4.1 result uses another version"
+    "generation: Google gives the name without a number, though its documents group it with the Gemini 4 models",
+    "SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard",
+    "Terminal-Bench 4.0: no result found for this model; the runs read here are Terminal-Bench 4.1",
+    "METR 50% time horizon: METR's page says it is no longer actively updated and lists no such row"
   ]
 }

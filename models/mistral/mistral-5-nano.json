@@ -11,6 +11,8 @@
   "weights": "open (Mistral 5 Ecosystem Open-Weight License)",
   "access": [
     "Mistral API",
+    "Mistral Vibe (paid plans)",
+    "OpenRouter",
     "Self-hosted preview weights"
   ],
   "context_window": 1000000,
@@ -38,92 +40,263 @@
     "input": 0.105,
     "output": 0.3,
     "cached_input": 0.0125,
-    "notes": "Mistral hosted USD list prices. The weights have separate licence conditions."
+    "notes": "Mistral hosted USD list prices during public preview; batch jobs are billed at a 50% discount per the batch guide. Self-hosted weights have separate licence conditions."
   },
   "benchmarks": [
     {
       "name": "Artificial Analysis Intelligence Index v5.1",
-      "score": 33,
-      "setting": "max effort, rounded leaderboard score",
-      "harness": "Artificial Analysis model leaderboard",
+      "score": 33.3,
+      "setting": "max effort, Mistral first-party API",
+      "harness": "Artificial Analysis evaluation runs",
       "measured_by": "independent",
-      "source": "amn",
-      "read": "2026-12-20"
+      "source": "aam",
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis Coding Agent Index v2.1",
-      "score": 31.1,
-      "setting": "Max effort, maker-reported result. The card does not identify the operator",
-      "harness": "Mistral Vibe",
-      "measured_by": "maker",
-      "source": "mnh",
-      "read": "2026-12-20"
-    },
-    {
-      "name": "Terminal-Bench 4.1",
-      "score": 25.8,
-      "setting": "Max effort, maker-reported result. The card does not identify the operator",
-      "harness": "Mistral Vibe",
-      "measured_by": "maker",
-      "source": "mnh",
-      "read": "2026-12-20"
+      "score": 31.3,
+      "setting": "max effort; equal mean of Terminal-Bench 4.1, SWE-Atlas-QnA and FrontierCode 2.0",
+      "harness": "Mistral Vibe 2.26.0-ml5-5-0-nano-max-r13, run by Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aacode",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.1",
       "score": 32.8,
-      "setting": "Percent, max effort",
-      "harness": "Artificial Analysis model evaluation, harness not stated in the score summary",
+      "setting": "percent, max effort, pass@1 over three repeats of 66 tasks",
+      "harness": "mini-swe-agent, Artificial Analysis",
       "measured_by": "independent",
-      "source": "amn",
-      "read": "2026-12-20"
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 26.3,
+      "setting": "percent, max effort, coding-agent component",
+      "harness": "Mistral Vibe 2.26.0-ml5-5-0-nano-max-r13, run by Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aacode",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Cyber Index v1",
+      "score": 64.4,
+      "setting": "max effort; defensive-security evaluations from source code",
+      "harness": "Artificial Analysis evaluation runs",
+      "measured_by": "independent",
+      "source": "aacyber",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Briefcase v1.1",
+      "score": 1591,
+      "setting": "Elo, max effort",
+      "harness": "Artificial Analysis evaluation runs",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AutomationBench-AA v1.5",
+      "score": 75.2,
+      "setting": "percent (the page data calls it a partial score), max effort",
+      "harness": "Artificial Analysis evaluation runs",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "GDP.pdf v1.1",
+      "score": 45.6,
+      "setting": "percent all-pass, max effort",
+      "harness": "Artificial Analysis evaluation runs",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 Accuracy",
+      "score": 19.7,
+      "setting": "percent, max effort",
+      "harness": "Artificial Analysis evaluation runs",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 Non-hallucination rate",
+      "score": 82.4,
+      "setting": "percent, max effort",
+      "harness": "Artificial Analysis evaluation runs",
+      "measured_by": "independent",
+      "source": "aam",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "CyberSecEval 4 refusal rate",
+      "score": 81.8,
+      "setting": "percent refused; effort not stated",
+      "harness": "maker evaluation, harness not stated",
+      "measured_by": "maker",
+      "source": "ann",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
-    "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md"
+    "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md",
+    "https://docs.mistral.ai/llms/inference/prompting/llms.txt",
+    "https://docs.mistral.ai/llms/inference/conversations/reasoning/llms.txt",
+    "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md"
   ],
   "system_card": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md",
   "model_page": "https://docs.mistral.ai/llms/models/mistral-5-nano/llms.txt",
   "sources": [
     {
-      "id": "mn",
+      "id": "mf",
       "url": "https://docs.mistral.ai/llms/models/mistral-5-nano/llms.txt",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "mr",
       "url": "https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "mnh",
+      "id": "ann",
+      "url": "https://mistral.ai/news/mistral-5",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf",
       "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/README.md",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
-      "id": "aa",
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "read": "2026-12-20",
+      "id": "vllm",
+      "url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mp",
+      "url": "https://docs.mistral.ai/llms/inference/prompting/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mreas",
+      "url": "https://docs.mistral.ai/llms/inference/conversations/reasoning/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tek",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/main/tekken.json",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "lic",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/main/LICENSE.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aam",
+      "url": "https://artificialanalysis.ai/models/mistral-5-0-nano",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
     {
-      "id": "amn",
-      "url": "https://artificialanalysis.ai/models/mistral-5-0-nano",
-      "read": "2026-12-20",
+      "id": "aaart",
+      "url": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+      "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aacode",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aatb",
+      "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aacyber",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aatb40",
+      "url": "https://artificialanalysis.ai/evaluations/terminalbench-4-0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tb",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "or",
+      "url": "https://openrouter.ai/api/v1/models",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "mbatch",
+      "url": "https://docs.mistral.ai/llms/inference/batch-processing/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
       "quote": null
     }
   ],
-  "checked": "2026-12-20",
+  "checked": "2026-12-22",
   "unknown": [
-    "SWE-Bench Pro: no matching result verified for this exact ID and evaluation",
-    "METR: no matching result verified for this exact ID and evaluation",
-    "Terminal-Bench 4.0: the cited 4.1 result uses another version"
+    "SWE-Bench Pro: Scale's public V2 leaderboard page showed no Mistral 5 row on 2026-12-22",
+    "Terminal-Bench 4.0: neither the Artificial Analysis nor the tbench.ai 4.0 page named a Mistral 5 model; the runs found use 4.1",
+    "METR: the time-horizons page named no Mistral 5 model on 2026-12-22"
   ]
 }

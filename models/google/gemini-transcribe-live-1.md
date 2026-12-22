@@ -1,19 +1,32 @@
 ---
-last_checked: 2026-12-20
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
+last_checked: 2026-12-22
+volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release, and independent results for these December releases are still moving)
 sources:
-  - https://aistudio.google.com/docs/models/gemini-transcribe-live-1 (read 2026-12-20)
-  - https://aistudio.google.com/docs/changelog.md (read 2026-12-20)
-  - https://aistudio.google.com/docs/transcribe.md (read 2026-12-20)
-  - https://deepmind.google/models/model-cards/gemini-transcribe-1/ (read 2026-12-20)
-  - https://aistudio.google.com/docs/live-api.md (read 2026-12-20)
+  - https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/live-transcribe.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/changelog.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/pricing.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/rate-limits.md (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1 (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf (read 2026-12-22)
+  - https://deepmind.google/models/evals-methodology/gemini-transcribe-1/ (read 2026-12-22)
+  - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/ (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-text/streaming (read 2026-12-22)
+  - https://artificialanalysis.ai/methodology/speech-to-text (read 2026-12-22)
+  - https://flaviocopes.com/gemini-transcribe/ (read 2026-12-22)
 ---
 
 # Gemini Transcribe Live 1
 
-Gemini Transcribe Live 1 converts live audio into interim and final transcripts. It follows the 3.5 version.
+Gemini Transcribe Live 1 (`gemini-transcribe-live-1`) streams speech to text over the Live API, with interim and final
+transcripts, for captions, dictation and voice-agent front ends. It is the first numbered generation of the Gemini
+Transcribe Live class, generally available since 2026-12-10, and it replaces
+[Gemini 3.5 Transcribe Live](gemini-3.5-transcribe-live.md). For files, timestamps and speaker labels use
+[Gemini Transcribe 1](gemini-transcribe-1.md). [model, changelog]
 
-Unless marked otherwise, the descriptions below are vendor guidance (L), read 2026-12-20. The source list gives the scope of this review.
+Statements are Google's documentation (L) unless marked. All sources were read on 2026-12-22. Where a fact is for the
+Google Cloud route only, it says Cloud.
 
 ## At a glance
 
@@ -28,92 +41,193 @@ Unless marked otherwise, the descriptions below are vendor guidance (L), read 20
 | Released | 2026-12-10 |
 | Status | ga |
 | Weights | closed |
-| Access | Gemini Live API |
+| Access | Gemini Live API; Google Cloud Gemini platform (us, eu); Google AI Studio |
 | Context window | 32,768 tokens |
 | Max output | 8,192 tokens |
 | Modalities | input audio; output text |
 | Voice duplex | none |
-| Voice input audio | Raw 8 or 16 kHz PCM16 |
+| Voice input audio | Raw 16-bit PCM, mono, little-endian, 8 or 16 kHz |
 | Voice output audio | No audio output |
 | Voices | No synthesized voice |
 | Voice languages | 88 languages |
-| Turn detection | Automatic, hybrid or manual |
+| Turn detection | Automatic server VAD by default; hybrid (client sends audio_stream_end) or manual activity signals |
 | Interruption | No generated speech to interrupt |
-| Voice latency | unknown |
-| Session limit | 10 minutes per stream |
+| Voice latency | 0.33 s to final transcript and 0.22 s to first partial, both after end of speech [aa] |
+| Session limit | 10 minutes per continuous stream |
 | Reasoning control | none |
-| Price | $2.5 in / $15 out per Mtok; Audio input and text output per million tokens. Per-minute estimates depend on transcript length. |
+| Price | $2.5 in / $15 out per Mtok; Audio input, text output. Google estimates $0.0064 per minute at 25 audio tokens a second and 175 output tokens a minute. A free tier exists and its data is used to improve Google's products. |
 | Key benchmarks | none recorded |
-| Other benchmarks | none recorded |
-| Prompting guides | [aistudio.google.com/docs/models/gemini-transcribe-live-1](https://aistudio.google.com/docs/models/gemini-transcribe-live-1); [aistudio.google.com/docs/transcribe.md](https://aistudio.google.com/docs/transcribe.md) |
-| System card | [deepmind.google/models/model-cards/gemini-transcribe-1/](https://deepmind.google/models/model-cards/gemini-transcribe-1/) |
-| Model page | [aistudio.google.com/docs/models/gemini-transcribe-live-1](https://aistudio.google.com/docs/models/gemini-transcribe-live-1) |
-| Card checked | 2026-12-20 |
-| Not found | pricing_usd_per_mtok: no separate cached input price verified for this route; voice.latency: not established in the cited session or model documentation; reasoning: no separate effort levels or default documented for this task; SWE-Bench Pro: no comparable result verified for this voice task; Terminal-Bench: no comparable result verified for this voice task; Artificial Analysis Intelligence Index: no comparable result verified for this voice task; Artificial Analysis Coding Agent Index: no comparable result verified for this voice task; METR: no comparable result verified for this voice task; benchmarks: no verified result for this variant in the comparison set |
+| Other benchmarks | AA-WER Streaming, final transcript (percent, lower is better; no version on the page): 2.43 (Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data, Artificial Analysis streaming transcription, independent) [aa](https://artificialanalysis.ai/speech-to-text/streaming); AA-WER Streaming, first partial after speech end (percent, lower is better): 3.28 (Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data, Artificial Analysis streaming transcription, independent) [aa](https://artificialanalysis.ai/speech-to-text/streaming); Time to final transcript after speech end (seconds, lower is better): 0.33 (Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data, Artificial Analysis streaming transcription, Silero VAD end of speech, independent) [aa](https://artificialanalysis.ai/speech-to-text/streaming); Time to first partial transcript after speech end (seconds, lower is better): 0.22 (Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data, Artificial Analysis streaming transcription, Silero VAD end of speech, independent) [aa](https://artificialanalysis.ai/speech-to-text/streaming); Voice Arena streaming WER (percent, lower is better): 6.1 (December 2026, as published by Google, Voice Arena, reported by Google, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-transcribe-1/); Voice Arena streaming entity accuracy (percent, higher is better): 72.7 (December 2026, as published by Google, Voice Arena, reported by Google, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-transcribe-1/); SVQ WER with background speech (percent, lower is better): 11.88 (Streaming, 12 locales, December 2026, Google's local evaluation, maker) [eval](https://deepmind.google/models/evals-methodology/gemini-transcribe-1/) |
+| Prompting guides | [aistudio.google.com/docs/live-api/live-transcribe.md](https://aistudio.google.com/docs/live-api/live-transcribe.md); [docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1](https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1) |
+| System card | [storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf) |
+| Model page | [aistudio.google.com/docs/models/gemini-transcribe-live-1.md](https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md) |
+| Card checked | 2026-12-22 |
+| Not found | pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported; reasoning: the model page lists thinking as not supported, so there are no levels or default; SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read; Terminal-Bench: a coding-agent benchmark; no result for this speech model in the sources read; Artificial Analysis Intelligence Index: no entry for this speech model in the pages read; Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read; METR 50% time horizon: no measurement for this speech model in the sources read |
 <!-- card:end -->
 
 ## How to instruct it
 
+There is no system prompt or reply to shape. Configure recognition in `input_audio_transcription`, turn detection in
+`realtime_input_config`, and set `response_modalities` to `TEXT`. [guide]
+
 ### Setting up the prompt
 
-Custom vocabulary biases recognition toward up to 1,000 terms. Smart transcription can edit dictated text.
+| Behaviour wanted | What to set | Caveat |
+| --- | --- | --- |
+| Correct names, codes and jargon | `custom_vocabulary`: up to 1,000 distinctive terms | A bias, not a guarantee |
+| Known language | `language_codes`, BCP-47; omit for automatic detection and code-switching | No measured effect published |
+| Literal transcript | `mode` `VERBATIM` (default) | Keeps fillers and false starts; each final is one new segment to append |
+| Cleaned, formatted text | `mode` `SMART` | Each final is the whole session text so far; replace your buffer, do not append |
+| Spoken editing of existing text | `SMART` plus `source_text` (up to 64 KiB), at setup only | Voice editing is on by default in smart mode |
+
+Google's guide warns about the `SMART` replacement rule: appending would repeat earlier turns. A command that
+clears everything leaves the text unset; treat it as empty. Interim text in smart mode shows the literal spoken command,
+so update the document only from final transcripts. The server carries the last final text into the next turn. After a
+manual keyboard edit, reconnect with the new `source_text`. [guide]
+
+Voice editing has an effective output cap of 8,192 tokens per turn, so Google warns that documents over about 30 KiB may
+be truncated, although 64 KiB of `source_text` is accepted. [model]
+
+A vocabulary of the expected terms helped one practitioner's runs: word error on a 5-minute clip went from 0.37% to
+0.12% at 16 kHz, and a phone-band spelling error on one product name stopped. One speaker, one recording (A). [practitioner-test]
 
 ### Reasoning and effort
 
-There is no thinking mode for this speech recognition task.
+Thinking is not supported. [model]
 
 ### Output: format, length, tone
 
-Interim text can change. The stream also emits final transcripts.
+`server_content.interim_input_transcription` carries fast, speculative partials that can change; use it for on-screen
+captions. `server_content.input_transcription` carries the final text with a language code when available; use it for
+storage and for actions. The Gemini API guide says these transcripts carry no timestamp offsets. The Cloud guide says each
+final there has utterance start and end offsets. [guide, cloud]
 
 ### Tools and agents
 
-Function calling is not supported.
+No function calling or grounding. In a cascaded voice agent, pass final transcripts to the reasoning model and keep the
+tools there. The conversational [Gemini 4 Live](gemini-4-live.md) and [Gemini Live 1](gemini-live-1.md) models are the
+alternative when one session must hear, act and answer. [model, guide]
+
+Confirm identifiers before acting on them. One practitioner streamed twenty synthetic-voice order codes over noisy
+8 kHz audio: 13 of 20 were exactly right (9 for 3.5), and agreement between the two models did not prove a code correct.
+Read codes back to the caller (A). [practitioner-test]
 
 ### Coding
 
-This is a transcription interface. It does not execute spoken commands.
+It writes no code; it transcribes what is said. [model]
 
 ### Long context and retrieval
 
-A stream lasts ten minutes. Longer recordings require a new connection.
+32,768 input and 8,192 output tokens. A stream lasts up to 10 minutes; on the Gemini API, reconnect for longer audio.
+The Cloud guide says Cloud can continue with session resumption. The model page lists no context caching. [model, guide, cloud]
 
 ### Structured output
 
-The stream has interim and final results. Speaker labels are unavailable.
+Two text channels and a language code. No speaker labels, no word timestamps; setting `word_timestamp=true` or
+`diarization=true` returns `400 INVALID_ARGUMENT`. [guide]
 
 ### Images, audio, other inputs
 
-The stream accepts raw PCM16, including 8 kHz telephony and 16 kHz audio.
+Raw 16-bit little-endian mono PCM at 16 kHz or 8 kHz, with `audio/pcm;rate=16000` or `audio/pcm;rate=8000`. Google
+suggests 100 ms chunks (800 frames at 8 kHz). Google claims good handling of telephony, background chatter, short replies
+and alphanumerics. No other input type. [guide, model]
+
+**Turn detection.** Choose one [guide]:
+
+- **Automatic (default).** The server finds speech start and end. The Cloud guide offers
+  `start_of_speech_sensitivity`, `end_of_speech_sensitivity`, `prefix_padding_ms` and `silence_duration_ms` in
+  `AutomaticActivityDetection`, and warns that eager end-of-speech settings can cut off a speaker who pauses. [cloud]
+- **Hybrid.** Keep server detection; when a client detector hears silence, send `audio_stream_end` for an immediate
+  final. The server remains the fallback.
+- **Manual.** Set `automatic_activity_detection.disabled` to true and send `activity_start` and `activity_end`, for
+  push-to-talk.
+
+For smart mode, the Cloud guide says to use manual detection; the Gemini API guide suggests it for voice editing, so that
+a thinking pause does not split a command. [cloud, guide]
 
 ### Sampling and API parameters
 
-Automatic voice activity detection is the default. Hybrid and manual modes expose explicit stream or activity events.
+No sampling control is documented. No Batch, Flex or Priority. For client apps use ephemeral tokens; a raw WebSocket
+client with such a token must connect to `BidiGenerateContentConstrained`, or the server closes with 1008. Cloud uses
+the `us` or `eu` multi-region and marks smart transcription and voice editing Experimental. [guide, model, cloud]
+
+Gemini API rate limits are tokens per minute, with requests per minute and per day not set: Free 50,000, Tier 1 200,000,
+Tier 2 1,000,000 and Tier 3 2,000,000. [limits]
 
 ### Migrating from the previous generation
 
-The Live version follows 3.5 Transcribe Live. For speaker labels Google points to the file model.
+- Change `gemini-3.5-transcribe-live` to `gemini-transcribe-live-1`; the Live API schema is the same. No shutdown date
+  is announced for the old id. [model, deprecations]
+- Price falls from $3.50 and $21.00 to $2.50 and $15.00 per million tokens. [pricing]
+- Google claims lower turn-taking latency and better 8 kHz, noisy, short-reply and alphanumeric accuracy. [model]
+- Check turn handling: on 16 kHz audio one practitioner saw 14 final turns where 3.5 gave 6, and interim text about
+  0.5 s behind the speaker against 0.36 s for 3.5 (A). [practitioner-test]
 
 ## What the system card reports
 
-The shared DeepMind card warns about inaccurate transcripts, especially with noise or poorly represented dialects. It also reports possible delays.
+Google's [shared card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf)
+(December 2026) covers this and the file model. It names hallucinated or inaccurate text, latency and timeouts, weaker
+accuracy for low-resource dialects and noisy audio, connection duration limits, and ongoing work on jailbreak resistance
+(PDF p.5). Knowledge cutoff January 2025. It gives no refusal, spoken-injection or invented-text figures. Its
+frontier-safety conclusion rests on 3.1 Pro and 3.7 Flash, not on a test of this model, and finds no Tracked or Critical
+Capability Level (p.7). See [the file model](gemini-transcribe-1.md#what-the-system-card-reports) and
+[system-card practice](README.md#system-card-practice). [card]
+
+**Deployment reading (this file's inference).** Google says the model suppresses background chatter, and smart mode
+applies spoken editing commands. No source tests whether another voice on the line can issue one. Do not act on a
+transcript without checks. Free-tier audio is used to improve Google's products. [model, guide]
 
 ## Behaviour observed in practice
 
-The cited pages describe vendor behavior. No independent runtime trial of this route was verified.
+One practitioner (A), 2026-12, one speaker's 5-minute recording streamed in real time [practitioner-test]:
+
+| Audio | Live 1 word error | 3.5 Live word error |
+| --- | --- | --- |
+| 16 kHz | 0.37% | 1.22% |
+| 8 kHz phone band with noise | 1.10% | 4.41% |
+
+The median time from end of speech to final text was 0.11 to 0.32 s per Live 1 run, taken from the server's own
+end-of-speech signal. In a long monologue with few pauses, one turn still ran almost two minutes before it was final, so do not wait
+for finals to show progress.
 
 ## Benchmarks
 
-No independent benchmark for this task was verified. A coding score would not measure recognition or delivery.
+**Independent** (M, [aa], read from page data on 2026-12-22). The page shows no index version; the method's version
+history lists its streaming changes under AA-WER v2.2. [aa-method]
+
+- Final transcript word error: 2.43%, 4th of 49 streaming entries. 3.5 Transcribe Live: 2.68%. [aa]
+- First partial after speech end: 3.28% word error. [aa]
+- Time to final after speech end: 0.33 s, 27th fastest of 49. Time to first partial: 0.22 s. End of speech is set by
+  Artificial Analysis with Silero VAD, so your own endpointing changes the figure. [aa, aa-method]
+
+**Maker's own** (L, [eval, blog], December 2026). Google's launch post quotes AA streaming word error at 2.6% and third
+place, which differs from the page read today. AA's version history says that in December 2026 it changed its text
+normalizer and moved streaming scoring to corrected reference transcripts. Google's evaluation chart also shows 3.5
+Transcribe Live at 4.0%, against 2.68% on the page now. No source ties either gap to those changes. [eval, aa-method] Voice Arena streaming: 6.1% word error and 72.7% entity accuracy, first
+among the systems shown. SVQ streaming, 12 locales: 10.34% clean, 11.88% with background speech, 11.18% media noise and
+13.78% traffic noise, where one competitor was better (13.42%). FLEURS: 1.41% (Italian) to 20.91% (Tamil) word or
+character error across 25 languages; English 2.99%.
 
 ## Open questions
 
-No independent test of this session configuration was verified. How often are uncommon names wrong in noisy audio with vocabulary hints enabled?
+- How often does it emit words during silence or from background speech? Not measured independently.
+- Can a background voice issue a smart-mode editing command?
+- The Gemini API guide and the Cloud guide disagree on utterance timestamps. Which holds on each route?
+- What happens to an unfinished turn at the 10-minute limit? The Gemini API pages say only to reconnect.
+- How do accuracy and latency hold on real telephone calls in languages other than English?
 
 ## Sources
 
-- [gemini-transcribe-live-1] L · <https://aistudio.google.com/docs/models/gemini-transcribe-live-1> (read 2026-12-20)
-- [gc] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-20)
-- [gt] L · <https://aistudio.google.com/docs/transcribe.md> (read 2026-12-20)
-- [ts] L · <https://deepmind.google/models/model-cards/gemini-transcribe-1/> (read 2026-12-20)
-- [gl] L · <https://aistudio.google.com/docs/live-api.md> (read 2026-12-20)
+- [model] L · <https://aistudio.google.com/docs/models/gemini-transcribe-live-1.md> (read 2026-12-22)
+- [guide] L · <https://aistudio.google.com/docs/live-api/live-transcribe.md> (read 2026-12-22)
+- [changelog] L · <https://aistudio.google.com/docs/changelog.md> (read 2026-12-22)
+- [deprecations] L · <https://aistudio.google.com/docs/deprecations.md> (read 2026-12-22)
+- [pricing] L · <https://aistudio.google.com/docs/pricing.md> (read 2026-12-22)
+- [limits] L · <https://aistudio.google.com/docs/rate-limits.md> (read 2026-12-22)
+- [cloud] L · <https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1> (read 2026-12-22)
+- [card] L · <https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf> (read 2026-12-22)
+- [eval] L · <https://deepmind.google/models/evals-methodology/gemini-transcribe-1/> (read 2026-12-22)
+- [blog] L · <https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/> (read 2026-12-22)
+- [aa] M · <https://artificialanalysis.ai/speech-to-text/streaming> (read 2026-12-22)
+- [aa-method] M · <https://artificialanalysis.ai/methodology/speech-to-text> (read 2026-12-22)
+- [practitioner-test] A · <https://flaviocopes.com/gemini-transcribe/> (read 2026-12-22)
