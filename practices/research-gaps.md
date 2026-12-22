@@ -3,11 +3,11 @@ last_checked: 2026-12-22
 volatility: STABLE (established statistical mechanisms; transfer to a new model or task needs new evidence)
 sources:
   - https://papers.nips.cc/paper_files/paper/2017/file/4a8423d5e91fda00bb7e46540e2b0cf1-Paper.pdf
-  - https://arxiv.org/abs/1506.02629v2
+  - https://arxiv.org/html/1506.02629v2
   - https://proceedings.mlr.press/v119/perdomo20a.html
   - https://www.cs.cornell.edu/home/kleinber/kdd17-selective.pdf
-  - https://arxiv.org/abs/2408.03314v1
-  - https://arxiv.org/abs/2507.14417v2
+  - https://arxiv.org/html/2408.03314v1
+  - https://arxiv.org/html/2507.14417v2
 ---
 
 # Research gaps: selective decisions, evaluation reuse and feedback
@@ -17,7 +17,10 @@ that is missing before they carry over to current ones. They connect
 [evaluation](agent-evals.md), [decision models](decision-models.md),
 [cost](cost-optimization.md) and [memory](agent-memory.md).
 
-All sources were read on 2026-12-22 [as-of 2026-12-22]. **M** marks a study with experiments or a
+All sources were read on 2026-12-22 [as-of 2026-12-22]. Some findings are in the body of a paper and not
+in its abstract: section 5 of the holdout paper has the synthetic experiment, section 3.2 and appendix C
+of the test-time compute paper have the difficulty estimate and its cost, and sections 3 and 4 of the
+inverse scaling paper have the two setups. **M** marks a study with experiments or a
 stated theorem. **Inference** marks a decision implication drawn here. No experiment was run for
 this page; transfer to current models is UNVERIFIED.
 
@@ -37,7 +40,7 @@ do not show that a useful low-risk region exists. See
 
 ## 2. A held-out set can become development data through its scores
 
-[Generalization in Adaptive Data Analysis and Holdout Reuse](https://arxiv.org/abs/1506.02629v2)
+[Generalization in Adaptive Data Analysis and Holdout Reuse](https://arxiv.org/html/1506.02629v2)
 (Dwork and others, 2015) shows that choosing later hypotheses from earlier holdout results makes
 them depend on the holdout, which can then overfit. It gives a reusable-holdout algorithm with
 formal conditions and a synthetic experiment (M).
@@ -83,13 +86,13 @@ stated assumptions.
 
 ## 4. More inference has a strategy cost and can lower accuracy
 
-[Scaling LLM Test-Time Compute Optimally](https://arxiv.org/abs/2408.03314v1) (2024) compares
+[Scaling LLM Test-Time Compute Optimally](https://arxiv.org/html/2408.03314v1) (2024) compares
 verifier-guided search with revision on MATH using fine-tuned PaLM 2 models. The better strategy
 depends on how hard the question is for the base model. That difficulty is estimated from 2,048
 samples per question, and the experiments do not count this cost (M). It is evidence for
 conditional allocation, not a demonstrated production saving.
 
-[Inverse Scaling in Test-Time Compute](https://arxiv.org/abs/2507.14417v2) (TMLR, December 2025)
+[Inverse Scaling in Test-Time Compute](https://arxiv.org/html/2507.14417v2) (TMLR, December 2025)
 builds tasks, such as counting with distractors, on which longer reasoning lowers accuracy in
 models of 2025. It runs both set budgets and naturally longer responses. Several task and model
 pairs stay flat or improve (M). The natural-length comparison alone would not show that length

@@ -37,14 +37,17 @@ Defaults that changed, or that matter for authority
 - `Browser()` is now a Browser Use Cloud browser. A local browser must be asked for.
 - With no model given, the agent uses the maker's `bu-4.0` model through its gateway.
 - A cloud browser cannot reach localhost or private addresses.
-- `Browser('chrome')` drives the person's open Chrome with its logins.
-- `sensitive_data` hides values from output, but model-written Python can read them. The README
-  states that it is not a sandbox.
+- `Browser('chrome')` drives the person's open Chrome with its logins, after remote debugging is turned
+  on in that Chrome.
+- `sensitive_data` replaces a value in named text outputs: cell output, checkpoints, tool results, the
+  task and the result. Model-written Python can read the value, and a screenshot, a read of the page or
+  the cloud live view can show it. The README states that it is not a sandbox.
 - `allowed_domains` limits a cooperative model and does not contain a hostile one: what an allowed
-  page itself fetches from other hosts goes through. The README says to run untrusted tasks in a
-  container or VM.
-- A judge runs by default after each run: one more request to the same model. A model that judges
-  its own run is not independent evidence of success (inference).
+  page itself fetches from other hosts goes through, and in an attached Chrome the browser does not
+  block navigations itself. The README says to run untrusted tasks in a container or VM.
+- A judge runs by default after each run that took a step: one more request to the same model. With vision
+  on, it gets recent screenshots that are not redacted. If the model rejects images, it is asked again with
+  text only. A model that judges its own run is not independent evidence of success (inference).
 
 ## 2. Stagehand v4 moved control into the browser
 
@@ -54,8 +57,9 @@ creates Stagehand with it. The v3 `agent()` call is removed
 ([maker post](https://www.browserbase.com/blog/stagehand-v4)). The calling program or an outer agent
 therefore owns the task loop (inference).
 
-Other clients can share the browser. Two clients that navigate the same page or set cookies write
-to the same state, and the protocol does not monitor it (same post).
+Stagehand and a second browser client have separate protocol sessions, so they do not read each other's
+messages. They still act on one browser: if both change the same page, its cookies or its requests, the
+changes can conflict, and the protocol does not coordinate them (same post).
 
 ## 3. A successful action is not a successful task
 

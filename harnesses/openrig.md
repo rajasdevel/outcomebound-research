@@ -73,6 +73,12 @@ before an install (L, all items below):
   pre-approve file tools, web access and operating commands, and this covers reading files in the
   user's home directory. A permission policy, a seat setting or a Codex profile replaces the
   default. The `workshop` team, for example, also ships with broad access.
+- A newly created Claude team starts in Claude Code's own auto mode when no policy of the rig or the
+  member, no native rule of the member and no saved seat choice says otherwise. Auto mode can still ask,
+  and user, project and managed settings still apply. If auto mode is not available, that launch uses the
+  earlier defaults, which pre-approve ordinary project commands. Existing Claude seats without a saved
+  choice, and Codex seats without a policy or profile, keep those earlier defaults
+  ([RigSpec](https://github.com/mvschwarz/openrig/blob/v0.8.1/docs/reference/rig-spec.md#team-launch-defaults)).
 - Setup and launch write trust settings and hooks for the providers and pre-trust the workspace.
   Pointing `OPENRIG_HOME` elsewhere still leaves the provider files shared.
 - When Codex's `config.toml` cannot be read, the step that records workspace trust may handle it as

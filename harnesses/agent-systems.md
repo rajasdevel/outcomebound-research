@@ -39,7 +39,7 @@ given. Nothing was installed or run.
 | Google ADK | Resume is configured with `ResumabilityConfig`. Custom agents do not support it by default. On resume, a tool runs at least once and may run again ([resume](https://adk.dev/runtime/resume/)) | Resume code for custom agents; a duplicate check in tools with effects |
 | Mastra | `suspend()` saves a snapshot in the configured storage, and `resume()` restarts from the suspended step with `resumeData` ([suspend and resume](https://mastra.ai/docs/workflows/suspend-and-resume)) | Code before the suspension point in that step must be safe to repeat (inference) |
 | Temporal | A failed Activity attempt is retried by its retry policy; the documentation recommends idempotent Activities ([activities](https://docs.temporal.io/activities)) | Duplicate prevention at the remote service |
-| Restate | `ctx.run` stores the result of a non-deterministic step in an execution log; a failure in it is retried unless configured otherwise ([durable steps](https://docs.restate.dev/develop/ts/durable-steps)) | A repeat before the result is stored (inference) |
+| Restate | `ctx.run` stores the result of a non-deterministic step in an execution log; a failure in it is retried unless the retry policy ends it or the step throws a `TerminalError` ([durable steps](https://docs.restate.dev/develop/ts/durable-steps)) | A repeat before the result is stored (inference) |
 | DBOS | Steps are checkpointed inside a workflow; automatic retries are optional and off by default ([steps](https://docs.dbos.dev/python/tutorials/step-tutorial)) | A duplicate rule for external operations (inference) |
 
 The OpenAI Agents SDK and Pydantic AI point to external engines for durable runs. The OpenAI guide

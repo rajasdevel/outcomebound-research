@@ -123,8 +123,9 @@ tokens as a limitation, and warns that low-resource languages may perform worse 
 
 Azure's [agentic retrieval](https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-overview)
 can have a language model split a request into subqueries, using chat history, run them in
-parallel and rerank each; at minimal effort it skips model planning. Some capabilities are
-generally available and others preview, by API version (L).
+parallel and rerank each. Ordinary `minimal` effort skips model planning and searches every candidate
+source; Microsoft Retriever 1, in the `2026-11-01-preview` API, behaves differently. The generally
+available contract is `2026-10-01`, with a smaller feature set than the preview (L).
 [BRIGHT](https://arxiv.org/abs/2407.12883) (v4) tests retrieval that needs reasoning, and explicit
 reasoning about the query raised retrieval scores there (M). Neither shows that rewriting every
 query helps. Compare the original query with a rewrite and, for multi-fact tasks, a
@@ -140,9 +141,9 @@ questions, and finding one source of several is not complete coverage (inference
 
 [ALCE](https://aclanthology.org/2023.emnlp-main.398.pdf) (EMNLP 2023) scores answer correctness
 apart from citation quality: an entailment model checks that cited passages support each statement
-and flags irrelevant citations. Its agreement with people was substantial for citation recall and
-moderate for precision (section 6), and the model misses partial support (M, stated in the paper's
-body). A working link or a relevant
+and flags irrelevant citations (section 3.3). Cohen's kappa against people was 0.698 for citation recall and
+0.525 for citation precision (section 6). The precision score misses a citation that supports only part of
+a statement (section 3.3, Limitations and appendix E) (M). A working link or a relevant
 title does not show support (inference).
 
 [Sufficient Context](https://arxiv.org/abs/2411.06037) separates missing evidence from failure to
@@ -186,8 +187,10 @@ applies to one-to-many indexing, where entries are deleted through the API (L). 
 file therefore does not prove that its chunks are gone (inference).
 
 [Qdrant's migration guide](https://qdrant.tech/documentation/tutorials-operations/embedding-model-migration/)
-re-embeds into a parallel collection or a second named vector while writing to both. It says
-deletes and partial updates have to pause during the migration or get extra logic (L).
+gives two paths. The blue-green path fills a second collection while writes go to both; deletes and
+partial updates have to pause or get extra logic. The other path adds a second named vector to the same
+collection. It needs Qdrant 1.18 or later and a collection that was created with named vectors; new
+inserts continue during the backfill, and updates and deletes of existing points have to pause (L).
 
 One lifecycle check follows a synthetic document through add, update, revocation and delete, then
 queries every serving path, including summaries and caches made from it (inference).

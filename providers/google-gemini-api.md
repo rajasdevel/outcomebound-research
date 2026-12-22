@@ -188,15 +188,22 @@ L [refresh-dec6-1, refresh-dec6-2].
 
 ### Gemini 4 cache window and data handling [as-of 2026-12-22]
 
-Every Gemini 4 request pays the standard input rate on at least its last 2,050 tokens. A follow-up smaller than 2,050 tokens therefore
-also pays that rate on the final 2,050 tokens of the turn before it. L [refresh-dec5-1] ([caching guide](https://aistudio.google.com/docs/caching.md), read
-2026-12-22).
+Implicit caching on Gemini 4 needs at least 4,096 input tokens. A follow-up turn can reuse the whole
+previous request from the cache only when it adds 2,050 tokens or more. Model output, thinking, tool
+calls, tool results and the new user message all count. With a smaller addition, the last 2,050 tokens
+of the previous request are billed at the uncached input rate together with the new tokens. L
+[refresh-dec5-1] ([caching guide](https://aistudio.google.com/docs/caching.md), read 2026-12-22).
 
-Durable cache data stays isolated to the project. The retention guide names an approved zero data
-retention exception but gives no procedure to get one. Paid use still has abuse monitoring: Google keeps
-prompts and responses for a while to catch breaches of its use policy. The guide sends workloads that need
-guaranteed zero data retention to Vertex AI (Gemini Enterprise Agent Platform). L [refresh-dec5-2]
-([retention guide](https://aistudio.google.com/docs/zdr.md), read 2026-12-22).
+Durable cache data stays inside its project, and a project with an approved zero data retention exception
+keeps implicit caching in RAM. The guide gives no procedure to get that exception. Paid Services still log
+prompts and responses for a limited time to monitor abuse. For a workload that needs guaranteed zero data
+retention, the guide points to Gemini Enterprise Agent Platform (formerly Vertex AI). That move is not enough
+by itself: the Google Cloud guide sets separate conditions for abuse logging, Advanced AI models, grounding,
+caching and stored state, and some features keep data with no off switch. Check the model, each feature and
+the project settings against those conditions. L [refresh-dec5-2]
+([Developer API retention guide](https://aistudio.google.com/docs/zdr.md) and
+[Google Cloud retention guide](https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention), read
+2026-12-22).
 
 ### Gemini 4 cache pricing from January 12, 2027 [as-of 2026-12-20]
 

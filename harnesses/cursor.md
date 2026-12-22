@@ -92,7 +92,8 @@ re-read 2026-10-01 from its Markdown source. Marks: *doc*, *report*, `UNVERIFIED
 
 | Finish event | Holds the finish and returns a reason | Loop guard | Time limit | Project configuration |
 | --- | --- | --- | --- | --- |
-| `stop` (doc) | no hold: `followup_message` is submitted as the next user message after the loop ends (doc) | `loop_count`; `loop_limit`, default 5 (doc) | `timeout`, seconds, default not stated (`UNVERIFIED`) | `.cursor/hooks.json`, trusted workspaces and cloud agents (doc); also Claude Code's `.claude/settings*.json` hooks, on by default, with `loop_limit` `null`, no limit, which only Cursor's own format can set (doc); in the Terminal UI, `Stop` is not listed as blocking (doc) [as-of 2026-12-22] |
+| Agents Window: `stop` (doc) | no hold: `followup_message` is submitted as the next user message after the loop ends (doc) | `loop_count`; `loop_limit`, default 5 (doc) | `timeout`, seconds, default not stated (`UNVERIFIED`) | `.cursor/hooks.json`, trusted workspaces and cloud agents (doc); also Claude Code's `.claude/settings*.json` hooks, on by default, with `loop_limit` `null`, no limit, which only Cursor's own format can set (doc) |
+| Terminal UI: `Stop`, at the end of a turn (doc) | no hold: standard output is ignored, and only `PreToolUse` and `UserPromptSubmit` can block (doc) | none documented (`UNVERIFIED`) | `timeout`, seconds, default 600 (doc) | `.grok/hooks/*.json`, project hooks after trust (doc); `.cursor/hooks.json` and `.claude/settings.json` are read too, on by default (doc) [as-of 2026-12-22] |
 
 - `stop`: "Called when the agent loop ends. Can optionally auto-submit a follow-up user message to
   keep iterating." Input: `status` (`completed`, `aborted`, `error`) and `loop_count`, no `cwd`;

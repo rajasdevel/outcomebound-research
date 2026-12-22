@@ -192,7 +192,7 @@ L (docs read 2026-10-01) and own probes (O, 2026-09-09).
 | [OpenCode](others.md#opencode) | `AGENTS.md` | `CLAUDE.md` only with no `AGENTS.md` | walks up from cwd | none documented | reads `~/.claude/skills` |
 | [Amp](amp.md) | `AGENTS.md` | `AGENT.md`, then `CLAUDE.md` as fallbacks | cwd and parents to `$HOME`; subtree files once read there | none documented | `.agents/skills`, `.claude/skills` and others |
 | [Pi](pi.md) | `AGENTS.md` | `AGENTS.override.md`, `CLAUDE.md`; `.pi/SYSTEM.md` and `.pi/APPEND_SYSTEM.md` (trusted project only) | agent dir, cwd and parents, without project trust | none documented | `.pi/skills` |
-| [Cline](others.md#cline) | `AGENTS.md` | `.clinerules/`, `.cursorrules`, `.windsurfrules` | each source togglable, combined | none documented | `.cline/skills`, `~/.cline/skills` [as-of 2026-12-22] |
+| [Cline](others.md#cline) | `AGENTS.md` | `.clinerules/`, `.cline/rules/` [as-of 2026-12-22], `.cursorrules`, `.windsurfrules` | each source togglable, combined | none documented | `.cline/skills`, `~/.cline/skills` [as-of 2026-12-22] |
 | [Mistral Vibe](others.md#mistral-vibe) | `AGENTS.md` | `~/.vibe/AGENTS.md` | cwd up to the trust root | none documented | `.agents/skills`, `.vibe/skills` |
 | [Windsurf / Devin Desktop](others.md#windsurf-devin-desktop) | rules or `AGENTS.md` | auto-generated Memories (not recommended for durable guidance) | — | 6,000 chars global, 12,000 per workspace rule (over-limit behaviour undocumented) | — |
 | [Kiro](others.md#kiro) | `AGENTS.md` (always included) | steering files | custom agents load steering only if listed | — | — |
@@ -377,7 +377,8 @@ covered selected Claude Code, Codex and Cursor behaviour, not every row.
 | [Claude Code](claude-code.md#71-the-finish-hook) | `Stop` (doc) | `decision: "block"` + `reason`, or exit 2 with stderr; or a `prompt` or `agent` handler's `ok: false` (doc) | `stop_hook_active`; cap of 8 consecutive continuations, reset by each tool call (doc) [as-of 2026-12-22] | `timeout`, seconds, default 600 (doc) | `.claude/settings.json`, committable (doc); runs untrusted under `-p` (doc) |
 | [Codex](codex.md#71-the-finish-hook) | `Stop` (doc) | `decision: "block"` + `reason` becomes a new user prompt, or exit 2 with stderr (doc) | `stop_hook_active`; no cap documented (`UNVERIFIED`) | `timeout`, seconds, default 600 (doc) | `.codex/hooks.json` or inline `[hooks]` in `.codex/config.toml`, after project trust and per-hook review (doc); an open report says project hooks do not fire (report) |
 | [Gemini CLI](gemini-cli.md#6-hooks) | `AfterAgent` (doc) | `decision: "deny"` + `reason`, or exit 2 with stderr (doc) | `stop_hook_active`; no cap documented (`UNVERIFIED`); a loop defect fixed 2026-03 (report) | `timeout`, milliseconds, default 60000 (doc) | `.gemini/settings.json`, fingerprinted, warned on change (doc) |
-| [Cursor](cursor.md#4-hooks) | `stop` (doc) | no hold: `followup_message` is submitted as the next user message after the loop ends (doc) | `loop_count`; `loop_limit`, default 5 (doc) | `timeout`, seconds, default not stated (`UNVERIFIED`) | `.cursor/hooks.json`, trusted workspaces and cloud agents (doc); also Claude Code's `.claude/settings*.json` hooks, on by default, with `loop_limit` `null`, no limit, which only Cursor's own format can set (doc); in the Terminal UI, `Stop` is not listed as blocking (doc) [as-of 2026-12-22] |
+| [Cursor, now the Grok Build Agents Window](cursor.md#4-hooks) | `stop` (doc) | no hold: `followup_message` is submitted as the next user message after the loop ends (doc) | `loop_count`; `loop_limit`, default 5 (doc) | `timeout`, seconds, default not stated (`UNVERIFIED`) | `.cursor/hooks.json`, trusted workspaces and cloud agents (doc); also Claude Code's `.claude/settings*.json` hooks, on by default, with `loop_limit` `null`, no limit, which only Cursor's own format can set (doc) |
+| [Grok Build Terminal UI](cursor.md#4-hooks) | `Stop`, at the end of a turn (doc) | no hold: standard output is ignored, and only `PreToolUse` and `UserPromptSubmit` can block (doc) | none documented (`UNVERIFIED`) | `timeout`, seconds, default 600 (doc) | `.grok/hooks/*.json`, project hooks after trust (doc); `.cursor/hooks.json` and `.claude/settings.json` are read too, on by default (doc) [as-of 2026-12-22] |
 | [Amp](amp.md#4-hooks-the-plugin-api) | `agent.end`, a plugin event (doc) | `action: 'continue'` + `userMessage` starts a new turn (doc) | `maxContinuations`, default 5 (doc) | none documented (`UNVERIFIED`) | a TypeScript program under `.amp/plugins/`, run by Bun (doc); trust rule not found (`UNVERIFIED`) |
 | [Pi](pi.md#4-hooks-extensions) | `agent_before_settle`, an extension event (doc) | `continue: true`, one more model request (doc) | the extension's own condition (doc) | none documented (`UNVERIFIED`) | a TypeScript extension under `.pi/extensions/`; a `project_trust` event precedes loading (doc) |
 
@@ -435,8 +436,9 @@ in [Claude Code §7.1](claude-code.md#71-the-finish-hook) and [Cursor §4.1](cur
   ([codex.md](codex.md#7-hooks)).
 - **An exit code may not block.** In Claude Code only exit 2 blocks by its code; exit 1, and a
   missing or non-executable script (exit 127), are non-blocking errors, so a mistyped path leaves a
-  gate silently disabled, and a timed-out `PreToolUse` hook lets the tool call continue. These are
-  the defaults: `onFailure: "block"` changes them for some events, not for `Stop`
+  gate silently disabled, and a timed-out `PreToolUse` hook lets the tool call continue to the normal
+  permission checks. These are the defaults outside Code Mode, where a timeout refuses the call, and
+  outside Agent SDK callbacks, which block it: `onFailure: "block"` changes them for some events, not for `Stop`
   ([claude-code.md](claude-code.md#72-how-a-hook-fails-or-blocks)) [as-of 2026-12-22].
 - **Failure mode** [as-of 2026-12-22]. In Cursor's Agents Window, runtime failures allow the action
   unless `failClosed: true`, but invalid output from a permission hook blocks it

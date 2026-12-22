@@ -28,7 +28,8 @@ releases without notice.
 ## 1. Committed state drives execution
 
 - A commit is atomic. It can append transcript entries, change typed documents and create tasks
-  together. Nothing is shown to observers before its commit is stored.
+  together. A subscriber to commits sees a commit only after it is stored. A live watch can be ahead of
+  storage: progress such as streamed text can be shown from a deferred commit, and a crash loses it.
 - A conversation is a transcript. An extension bundles tools, prompt sections, hooks, wrappers and
   tasks. A registry holds the extensions that this process installed. A conversation stores the
   names that it selects, not the code. After a restart, the host installs the same extensions again.
@@ -55,10 +56,12 @@ the effect finished (inference).
   submission back.
 - A tool that calls another tool creates a separate task with its own replay policy. A replay-safe
   caller that runs again gets its earlier nested calls back. This relies on an unchanged call
-  sequence or on explicit keys.
-- A task can be created with `abandonOnRestart`. If a restart finds it unfinished, the next harness
-  cancels it and its whole owned subtree instead of resuming them. Nested calls made by a tool that
-  is not replay-safe get this automatically.
+  sequence or on explicit keys; after a wake, explicit keys are required.
+- A task can be created with `abandonOnRestart`. When a new harness starts scheduling and finds it
+  unfinished, it cancels the task and its owned subtree instead of resuming them; opening the storage
+  only to inspect it cancels nothing. A child is kept when its owner is a tool task that had not started
+  to execute or was parked, because that owner runs again. Nested calls and child tasks made by a tool
+  that is not replay-safe get this flag by default.
 
 None of these makes an external write happen once. A tool that writes outside the storage still
 needs an idempotency key or a reconciliation step (inference).
@@ -66,7 +69,12 @@ needs an idempotency key or a reconciliation step (inference).
 ## 3. Waiting, gates and code mode
 
 - A `beforeTool` hook can block a call, change its arguments, or park it until a signal or a time,
-  for example until a person approves it. Each wake runs all `beforeTool` hooks again.
+  for example until a person approves it. Each wake before intent is stored starts the chain again from
+  the first selected hook, and the chain stops at the first block or sleep. Reopening the harness, or
+  installing a different set of extensions, also wakes a parked call, and the hooks installed at that
+  time decide. A later hook can still change the arguments that an earlier hook approved, so an
+  approval guard belongs after the hooks that rewrite arguments (inference). Once intent is stored,
+  a replay uses the stored arguments and does not run `beforeTool` again.
 - Hooks apply only in conversations that select their extension. By default a conversation selects
   every installed extension, but a conversation with a narrower selection can run without a guard. A
   `beforeTool` hook that throws blocks the call. Other hooks that throw are reported and skipped.
@@ -111,8 +119,10 @@ The library assumes a single writing process and provides no lock between proces
 With JSONL and `fsync: true`, an ordinary publication still does not flush `main.jsonl`. The
 specification (section 11.3) says that an acknowledged last commit can disappear.
 
-A storage error ends the harness. The library does not retry it. The host reopens the storage, and
-the same `requestId` settles the doubt about an admitted submission.
+A storage error ends the Session, and the library does not retry it; a backend can retry its own transient
+failures inside a method. Two failed reads end only their own call: an invalid read that raises
+`StorageRequestError`, and a read that its caller cancelled. After a fatal error, the host reopens the
+storage, and the same `requestId` settles the doubt about an admitted submission.
 
 ## Limits and open questions
 

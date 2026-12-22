@@ -116,11 +116,14 @@ base models shut down. L [refresh-dec20-5].
 For a first-party API, parity means differences between endpoints and between OpenAI's own models, and the maker README records what other routes (Amazon Bedrock, Microsoft Foundry) list. [latest]
 
 - **Persistent reasoning beta [as-of 2026-12-22].** In Responses, GPT-6.3 Astra can work on one turn
-  under a deadline. A request turns it on with a `24h` deadline (no other value works)
-  and the hosted `clock` tool, and must not also fix a reasoning effort. The guide says persistent mode does not
-  support the Conversations API, the `truncation` parameter or multi-agent in Responses. Account
-  access and runtime behavior are UNVERIFIED. L [refresh-dec19-2]
-  ([guide](https://developers.openai.com/api/docs/guides/persistent-reasoning), read 2026-12-22).
+  under a deadline. Set `reasoning.experimental.persistent.deadline` to `"24h"` (no other value works),
+  include the hosted `clock` tool and leave out `reasoning.effort`. The deadline is not a hard stop:
+  queue time in background mode and time spent waiting for tools count toward it, and a step already in
+  progress can finish after it. If the time ends before the next step, the response is `incomplete` with the
+  reason `reasoning_deadline_exceeded`. The mode does not support the Conversations API, the `truncation`
+  parameter or multi-agent in Responses. Account access and runtime behavior are UNVERIFIED.
+  L [refresh-dec19-2] ([guide](https://developers.openai.com/api/docs/guides/persistent-reasoning),
+  read 2026-12-22).
 - **GPT-6.2 limits and effort [as-of 2026-11-24].** Each model takes text and images and returns text. Each lists 1,050,000 context tokens, 922,000 maximum input tokens and 128,000 maximum output tokens. OpenAI recommends `medium` to start and `low` to replace `none` or `minimal`. The GPT-6.2 guide lists the sampling parameters to omit. L [gpt62-astra-api, gpt62-sol-api, gpt62-guide]
 - **Reasoning and effort [as-of 2026-11-03].** Astra and 6.1 Sol support `low`, `medium`, `high`, `xhigh` and `max`, but not `none`; 6.1 Terra, GPT-6 Sol and Luna also support `none`. With effort above `none`, remove `temperature`, `top_p` and `top_logprobs`, also `logprobs` in Chat Completions or `message.output_text.logprobs` from `include` in Responses. Reasoning summaries are opt-in; the reasoning guide says raw reasoning is not returned for its reasoning models. The maker README has the persisted-reasoning and `configuration_update` details. L [guide-nov03, reasoning-nov03]
 - **Tools.** In the Responses API the model page lists web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP and tool search for Astra. The maker README describes programmatic tool calling, async tool calling and a multi-agent mode; the multi-agent support list does not cover every model. [astra]

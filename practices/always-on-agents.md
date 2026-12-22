@@ -87,11 +87,10 @@ Each entry gives what the article says, then whether the prototype implements it
 
 - **Article.** Triggers that arrive during one model turn merge into the next call. The article says
   that a larger batch adds little time per request compared with its size [superagent-7]. L.
-- **Experiment.** The lab raised the load of triggers that need a decision from about 1 to about 40 a
-  minute. Batches grew from 1.0 to 2.8 on average, a request took 3.9 s instead of 2.5 s, and the
-  amortized time per decision dropped from 6.4 s to 1.6 s. The router used a real model and the workers
-  were mocks [superagent-8]. M, synthetic. The article calls all its results indicative only
-  [superagent-9].
+- **Experiment.** In a simulation with a real router model and mock workers, the triggers that need a
+  decision went from about 1 to about 40 a minute. The mean batch went from 1.0 to 2.8 triggers and the mean
+  request from 2.5 s to 3.9 s, so the inference time per decision fell from 6.4 s to 1.6 s [superagent-8].
+  M, synthetic. The article calls all its results indicative only [superagent-9].
 - **Prototype: yes.** A thread merges triggers that arrive during an evaluation into the next batch
   (`docs/001-domain.md` L43; also `docs/007-architecture.md` L93) [superagent-36, superagent-50].
   Relays that arrive during a turn reach the main session together at its next step
@@ -146,10 +145,11 @@ Each entry gives what the article says, then whether the prototype implements it
   that is too long or rarely used outside the window and leaves a reference or summary, for example
   truncated text with a pointer. Chain of Recall follows ids across triggers, threads and worker
   sessions, one hop at a time, to recover an old task [superagent-17]. L.
-- **Prototype: partly.** The prototype has preview cards with read pointers: a 160-character
-  preview, the full length and a pointer (`src/app/cards.ts` L8-11) [superagent-18]. Text resources
-  load in pages of 4000 characters by default. Lists default to 20 entries, with a maximum of 50
-  (`src/app/resources.ts` L87-89) [superagent-47]. The prototype does not use the word "spill". This
+- **Prototype: partly.** The prototype has preview cards with read pointers: a preview of at most 160
+  characters with white space collapsed, the full length and a pointer (`src/app/cards.ts` L8-11)
+  [superagent-18]. Text resources load in pages of 4000 characters by default. The general list default is 20
+  entries; a ticket's assignments default to 3 and its inputs to 10. The maximum is 50 for all of them
+  (`src/app/resources.ts` L87-89 and L256) [superagent-47]. The prototype does not use the word "spill". This
   page did not find a dedicated recall tool. The id graph is the cards and
   resource names.
 
@@ -170,10 +170,12 @@ Each entry gives what the article says, then whether the prototype implements it
   this mechanism but it is off by default [superagent-20]. This page did not check whether that
   changed. IM replies are capped at 100 words, a rule the lab says it verified. Asynchronous channels
   such as pull requests get structured, dense text [superagent-23]. L.
-- **Prototype: partly for the loop, yes for the cap.** Foreground shell commands move to the
-  background after 5 seconds. Background work has at most 30 minutes after a turn. Shell jobs held at
-  a handoff to a person are exempt from that limit. A message from a person may use one worker slot over the
-  configured maximum [superagent-21, superagent-22, superagent-43]. The prototype uses the
+- **Prototype: partly for the loop, yes for the cap.** The router and executor presets move a foreground
+  shell command to the background after 5 seconds; the `standard` preset of worker subagents does so after
+  60. After a turn, a ticket waits at most 30 minutes for background work. At that limit the shell jobs are
+  killed and the ticket is reported as waiting, but subagents may continue. At a handoff to a person the
+  reverse holds: subagents stop, and shell jobs may continue outside that limit. A message from a person may
+  use one worker slot over the configured maximum [superagent-21, superagent-22, superagent-43]. The prototype uses the
   host's job tools, not a start and stop pair. Code in `src/infra/text.ts` L12-14 rejects a Feishu reply over
   100 words (the check is applied in `src/app/outbox.ts` L29, to Feishu replies only)
   [superagent-24, superagent-51]. Acknowledgements are limited to 100 words on every channel
@@ -205,9 +207,9 @@ Each entry gives what the article says, then whether the prototype implements it
 - A durable queue holds side effects. A command writes its row inside its transaction, and work runs
   after the commit. Failed items retry with exponential backoff [superagent-29]. The prototype
   saves each outgoing message before it sends it, and retries a failed send with a wait that starts at
-  5 seconds and doubles to at most 300. It keeps the queue order of one ticket's messages to one
-  conversation. That order ends when an earlier message has failed three times in a row: it then counts
-  as a problem, and later messages stop waiting for it [superagent-45]. L.
+  5 seconds and doubles to at most 300. A message waits while an earlier one of the same ticket to the same
+  conversation has not gone out, until that one has failed three times in a row; the earlier one is still
+  retried after that. The overview lists a message as a problem from its first failed attempt [superagent-45]. L.
 - After a restart, an Assignment that was running ends as "host restarted". Its replacement gets a
   recovery note, which asks the worker to look at its directory, git history and GitHub first, so that
   it does not blindly repeat an outside action (`docs/003-execution.md` L146) [superagent-28]. L.

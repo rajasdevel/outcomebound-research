@@ -47,9 +47,10 @@ the engine that a client runs (inference).
   release notes of 1.56.0 to 1.64.0 mention no return of them (read 2026-12-22 in the [release
   list](https://github.com/aaif-goose/goose/releases)). Check older advice that relies on them.
 - **Hermes** lets its agent write its memory files without approval by default
-  (`write_approval: false`). With `write_approval: true`, each save needs approval: inline in the
+  (`write_approval: false`). Even then, a change or a removal that the background review makes is staged
+  for a person. With `write_approval: true`, each save needs approval: inline in the
   interactive CLI, and staged for review elsewhere, including the background review. The gate covers
-  the memory tool, not direct file edits
+  the memory tool: in a foreground turn, the file tools can still edit the memory files
   ([memory guide](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory)).
   A wrong inference that is saved without review can reach later sessions (inference).
 

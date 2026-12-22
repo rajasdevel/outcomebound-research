@@ -146,9 +146,11 @@ normalized text. A safe update keeps what upstream offers, the base last accepte
 bytes apart, and advances the base only on an accepted change. (O, §3)
 
 **C15. Stopping a check and stopping its descendants are separate outcomes.** A timeout that kills
-only the direct child leaves its descendants running. POSIX sessions and process groups, and Windows
-job objects, reach further, each with limits; starting each check in one of them and ending it whole
-at the limit avoids the leftover processes. Variables the runner sets for its own calls stay out of
+only the direct child can leave its descendants running. On POSIX, a runner can start the check in its
+own process group and signal the group at the limit; on Windows, it can put the check in a job object
+and end the job. Each reaches only the processes it covers: a descendant can move to another group or
+session, and some Windows children start outside the job. The runner records what the stop reached, and
+separately whether it saw the descendants exit. Variables the runner sets for its own calls stay out of
 the checks' environment, and each check's evidence goes to a file no other check can overwrite.
 (L, O, inference, §3) [as-of 2026-12-22]
 
@@ -601,7 +603,8 @@ observation each (A).
   runner exited; with the check in its own process group, ended whole at the limit, it timed out at
   2 s with the grandchild gone (O). A check that times out reads UNVERIFIED, with no exit code.
 - **Windows process stopping** [as-of 2026-12-22]. `CREATE_NEW_PROCESS_GROUP` makes a group for
-  console control events and disables CTRL+C in it; by itself it terminates nothing (inference). Python's
+  console control events and disables CTRL+C in it. Windows ignores the flag when it is combined with
+  `CREATE_NEW_CONSOLE`. By itself it terminates nothing (inference). Python's
   `Popen.terminate()` calls `TerminateProcess` on the child, and `kill()` is an alias for it;
   `os.kill` with any signal other than the two console control events also uses `TerminateProcess`.
   L, [process creation flags](https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags),
@@ -754,8 +757,9 @@ check command that a person, a script, CI and an agent all act on. They are not 
    says "a default install should not trigger any brew doctor messages", and chezmoi's sixteen
    secret-manager rows show the cost of listing every optional tool. Such components fit an
    inventory section or `-v` (L, read 2026-09-22 and 2026-10-01).
-9. **Running and writing.** A project's commands run in their own process group or job, ended whole
-   at the limit, and a result does not claim that descendants ended unless that was observed; writing into a project goes through exclusive staging and `os.replace`, after checking
+9. **Running and writing.** A project's commands run in their own POSIX process group, or in a Windows
+   job where one is available. At the limit, the result records what the stop reached and whether the
+   descendants were seen to exit; writing into a project goes through exclusive staging and `os.replace`, after checking
    every destination, and touches only files the tool's records say it owns (C14, C15) [as-of 2026-12-22].
 
 ## Limits and open questions

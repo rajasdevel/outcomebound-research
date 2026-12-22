@@ -32,10 +32,11 @@ A [coding-team study](https://arxiv.org/html/2610.17471) uses a lead agent with 
 one choice at a time (M).
 
 - On ProgramBench, teams made only of strong models did better than a solo agent but cost three to
-  seven times as much.
-- Delegating only planning matched the reward of delegating planning, implementation and
-  verification, at half the cost. With a strong lead and cheap
-  workers, adding implementation or verification workers stopped helping after about four.
+  seven times as much in inference.
+- In a team of one model whose lead chose the number of workers, delegating only planning matched the
+  reward of delegating planning, implementation and verification, at half the cost.
+- In a separate test with a strong lead and 2, 4, 8 or 16 cheap workers, planning workers helped at every
+  size, and implementation or verification workers stopped helping after four.
 - With a strong lead and cheap workers, workers paid off only for planning. Cheap implementation
   workers lowered reward below the solo agent and raised cost.
 - The lead's capability bounded the team.

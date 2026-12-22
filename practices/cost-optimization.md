@@ -61,9 +61,9 @@ not comparable with the public leaderboard (M):
 
 From the same runs it computes, task by task, a policy that runs `low` and re-runs only failures at
 `high`: about 97% solved for about $0.17 a task, failed cheap attempts counted, against 95.3% and
-$0.29 for everything at `high`. The guide states two conditions: a failure signal is needed, here
-the benchmark's own tests, and failed tasks take two runs of wall-clock time. It adds that a
-checker that passes bad work lets those failures through (L).
+$0.29 for everything at `high`. Two conditions apply. The benchmark's own tests decided which
+tasks to run again, and a task that fails first takes the time of both runs. A weaker check in
+production would accept some wrong results, and those tasks would never reach the second run (L).
 
 ## 3. Levers
 
@@ -97,8 +97,10 @@ policy. A hard output cap can discard billed turns, which Anthropic's guide repo
 [Artificial Analysis](https://artificialanalysis.ai/methodology/performance-benchmarking) (method
 3.0.0, 2026-11-03) measures 1k, 10k and 100k-token requests and multi-turn agentic sessions under
 concurrent load from Google Cloud `us-central1`, and averages run medians over five days. Its
-output speed covers the full request, first-token wait included; endpoint failures count as zero
-speed; token counts are the provider's (M method). Its
+output speed covers the full request, first-token wait included, but not the time tools run between
+the requests of a session. A single request that fails at the endpoint counts as zero speed; a session
+that fails or does not finish counts only the requests the endpoint answered. Token counts are the
+provider's (M method). Its
 [time and cost per index task](https://artificialanalysis.ai/methodology) are estimates from token
 counts, speed and list prices, not timed or billed runs (M). Figures taken under its earlier
 method are not comparable (inference).

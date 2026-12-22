@@ -431,10 +431,11 @@ README read 2026-09-25 [open-weight-harness, open-weight-f3, open-weight-f4].
   loads as a harmless one-line file.
 - On DeepSWE v1.1 with DeepSeek-V4.1-Flash at max effort it scored 72.6 minimal, 70.5 standard and
   67.6 with programmatic tool calling ([cross-harness.md](cross-harness.md#132-the-documented-direction)).
-- **Always-on design [as-of 2026-12-22].** The same team published an article, dated 2026-11-01, on an
-  always-on, event-driven agent, and a research prototype for it. The article says it does not
-  introduce DeepSeek Harness features. See
-  [always-on-agents.md](../practices/always-on-agents.md). L.
+- **Always-on design [as-of 2026-12-22].** The same team published a research prototype of an
+  event-driven agent for one GitHub repository. Its README names the design article and says that the
+  prototype leaves out some of the designs in it. See
+  [always-on-agents.md](../practices/always-on-agents.md). L,
+  [README](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/README.md).
 
 ## OpenCode
 
@@ -515,7 +516,8 @@ read 2026-12-22).
 
 [chk-cline, harness-loading-coverage-25], read 2026-09-25.
 
-- `AGENTS.md` at the project root and `~/.agents/AGENTS.md`; also `.clinerules/`, `.cursorrules`
+- `AGENTS.md` at the project root and `~/.agents/AGENTS.md`; also `.clinerules/`, `.cline/rules/`
+  (both are read when present [as-of 2026-12-22], [rules guide](https://docs.cline.bot/customization/cline-rules)), `.cursorrules`
   and `.windsurfrules`, each detected, listed in the Rules panel, togglable and combined; project
   rules over global ones. "Rules consume context tokens. Avoid lengthy explanations or pasting
   entire style guides".

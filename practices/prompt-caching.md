@@ -238,9 +238,12 @@ rest of the Foundry route is in [`../providers/microsoft-foundry.md`](../provide
   exception use RAM only. The Interactions API's `store=false` selects conversation storage
   behavior. Implicit caching continues on that request. L [refresh-dec6-1, refresh-dec6-2].
 
-- **Gemini 4 trailing window [as-of 2026-12-22].** Every request pays the standard input rate on at
-  least its last 2,050 tokens. A follow-up smaller than 2,050 tokens therefore
-  also pays that rate on the final 2,050 tokens of the turn before it. L [refresh-dec5-1]
+- **Gemini 4 trailing window [as-of 2026-12-22].** Implicit caching needs at least 4,096 input tokens.
+  A follow-up turn can reuse the whole previous request only when it adds 2,050 tokens or more, counting
+  model output, thinking, tool calls, tool results and the new user message. With a smaller addition,
+  the last 2,050 tokens of the previous request are billed at the uncached input rate together with the
+  new tokens. In Google's example, 400 new tokens after a 10,000-token turn bill 2,450 tokens at that
+  rate. L [refresh-dec5-1]
   ([caching guide](https://aistudio.google.com/docs/caching.md), read 2026-12-22).
 
 - **Gemini 4 writes [as-of 2026-12-20].** Google plans to start charging

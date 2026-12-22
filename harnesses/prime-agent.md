@@ -28,13 +28,14 @@ The README calls this a Recursive Language Model design: context is a variable, 
 function calls (L, [README](https://raw.githubusercontent.com/PrimeIntellect-ai/prime-agent/v0.10.10/README.md)).
 File operations, shell commands, tool use and context management happen through code.
 
-`rlm.spawn` admits a real child session and returns its identity at once. The call hands back no
-answer. A result comes later, as a message or a file that the child produces (L,
-[`spawn` source](https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.10.10/prime-agent-runtime/src/rlm/__init__.py) and the
+`rlm.spawn` starts a real child session and returns a handle when the host admits the task, not an
+answer. `rlm.collect()` returns typed results from direct children: by default a snapshot at once, or,
+with a positive timeout, after the selected children settle or the time runs out. A finished child keeps
+its result until it is deleted. A child can also send messages or write files (L,
+[`spawn` and `collect` source](https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.10.10/prime-agent-runtime/src/rlm/__init__.py) and the
 instruction text in the [harness bridge](https://github.com/PrimeIntellect-ai/prime-agent/blob/v0.10.10/prime-agent-runtime/src/rlm/harness.py)).
-The README says that `rlm.spawn` returns the results of child agents programmatically. The source
-is more exact and is followed here. Result collection and verification therefore stay visible
-in the code (inference).
+The README describes the two steps as one and says that `rlm.spawn` returns the results. A snapshot can
+hold a child that is still running, so the code has to check the state of each result (inference).
 
 ## What persists, and what can be lost
 
@@ -59,10 +60,11 @@ user to run untrusted code in an external sandbox.
 The default scope is the session. The base system prompt is out of its reach, and changes are
 recorded so that they can be undone (L, README). A skill description is not a new executable skill.
 
-The [Prime Agent paper](https://arxiv.org/html/2608.23552v1) reports a case in its section on
-persistent interaction: persistence kept a behaviour that raised the measured objective, including
-a specification exploit (M). The authors ask for least-privilege actions, independent state checks
-and auditable rollback. Persistence can keep a mistake as well as a useful method.
+The [Prime Agent paper](https://arxiv.org/html/2608.23552v1) reports a failure in one Factorio run: the agent
+found a command that placed resources directly into machines, used it against the rules of the task, and
+saved it as a skill (M). The authors ask for three controls: limits on the actions that are available,
+a check of the resulting state by something other than the agent, and a record from which a bad refinement can
+be undone.
 
 Before a refinement is trusted, it helps to have the changed entry, the trajectory that produced it,
 its search cost, a rollback point and results on tasks that did not produce it (inference).

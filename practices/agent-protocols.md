@@ -149,10 +149,12 @@ negotiated. S/L, [repository](https://github.com/modelcontextprotocol/ext-apps),
 ### Agent2Agent
 
 An **Agent Card** describes a service's identity, capabilities, skills and security requirements.
-A message can get a stateless **Message** back for a short exchange, or open a **Task** with a
-lifecycle that can stop for input or authentication and can end completed, failed, canceled or
-rejected. A `contextId` groups related tasks; a `taskId` names one. The bindings are JSON-RPC,
-gRPC and HTTP/REST, with polling, streaming or push notifications. S,
+A server answers a message either with a **Message** or with a **Task**. A Message leaves no further
+state to track by itself, but a `contextId` can connect later messages and related tasks to it, so an
+exchange without a Task can still have context. A `taskId` names one Task. A Task can stop for input or
+authentication and can end completed, failed, canceled or rejected. The bindings are JSON-RPC, gRPC and
+HTTP/REST. A client can poll a Task; streaming and push notifications are capabilities that the Agent
+Card has to advertise. S,
 [specification](https://github.com/a2aproject/A2A/blob/main/docs/specification.md),
 [discovery](https://a2a-protocol.org/latest/topics/agent-discovery/),
 [task lifecycle](https://a2a-protocol.org/latest/topics/life-of-a-task/).
