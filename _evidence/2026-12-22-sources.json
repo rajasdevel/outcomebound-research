@@ -1,0 +1,94 @@
+{
+  "scope": {
+    "read_date": "2026-12-22",
+    "repository_commit": "f94513e",
+    "read_scope": "Releases since the December 21 sweep, with priority to harness and runtime changes that alter how an operator runs them. Only the twelve ledger claims received detailed checks.",
+    "coverage_limit": "Release screening used excerpts. Full release coverage, whole documents, model cards, runtime behavior and account access remain UNVERIFIED. Model releases found by the sweep are listed as leads and were not written up here. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids. Its December entries were read by hand."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://docs.x.ai/developers/release-notes",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.z.ai/release-notes/new-released.md",
+        "https://platform.minimax.io/docs/release-notes/models.md",
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "read_scope": "Model and API release headings and excerpts."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://inference-docs.cerebras.ai/support/change-log.md",
+        "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+        "https://console.groq.com/docs/changelog",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=6",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=5",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=6",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=6",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=6",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=5"
+      ],
+      "read_scope": "Cloud, gateway and runtime release excerpts."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=6",
+        "https://api.github.com/repos/openai/codex/releases?per_page=6",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=6",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=6",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=6",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=6",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=6",
+        "https://api.github.com/repos/OpenHands/OpenHands/releases?per_page=6",
+        "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=6",
+        "https://api.github.com/repos/cline/cline/releases?per_page=6",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=5",
+        "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=5",
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=5",
+        "https://cursor.com/changelog",
+        "https://kiro.dev/changelog/",
+        "https://ampcode.com/news",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.factory.ai/changelog.md",
+        "https://vercel.com/changelog",
+        "https://github.blog/changelog/feed/"
+      ],
+      "read_scope": "Harness and workflow release lists and excerpts, including previews."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.CL/recent"
+      ],
+      "read_scope": "Recent paper titles only. No paper was read."
+    },
+    {
+      "urls": [
+        "https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md",
+        "https://code.claude.com/docs/en/headless.md",
+        "https://code.claude.com/docs/en/settings-reference.md",
+        "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
+        "https://raw.githubusercontent.com/earendil-works/pi/v1.11.0/packages/coding-agent/docs/models.md",
+        "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/get-started/install.mdx",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/advanced_features/server_arguments.mdx",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/python/pyproject.toml",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0",
+        "https://github.com/QwenLM/qwen-code/pull/21673",
+        "https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts",
+        "https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/core/coreToolScheduler.ts"
+      ],
+      "read_scope": "Checked the twelve ledger claims against these sources."
+    }
+  ],
+  "unread": []
+}

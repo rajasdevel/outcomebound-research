@@ -4,6 +4,8 @@ volatility: VOLATILE (Pi's documentation lives on its main branch and changes wi
 sources:
   - https://api.github.com/repos/earendil-works/pi/releases/tags/v1.10.0 (read 2026-12-21)
   - https://raw.githubusercontent.com/earendil-works/pi/v1.10.0/packages/coding-agent/docs/extensions.md (read 2026-12-21)
+  - https://github.com/earendil-works/pi/releases/tag/v1.11.0 (read 2026-12-22)
+  - https://raw.githubusercontent.com/earendil-works/pi/v1.11.0/packages/coding-agent/docs/models.md (read 2026-12-22)
   - https://raw.githubusercontent.com/earendil-works/pi/v1.8.0/packages/coding-agent/docs/mcp.md (read 2026-12-04)
   - https://github.com/earendil-works/pi/releases/tag/v1.7.0 (read 2026-11-28)
   - https://raw.githubusercontent.com/earendil-works/pi/v1.7.0/packages/coding-agent/docs/terminal-setup.md (read 2026-11-28)
@@ -319,6 +321,22 @@ for tools that will register later. L [refresh-dec21-1].
 A script can call a tool while its namespace is pending. Pi waits up to one
 minute for the namespace to leave that state. Runtime timing is UNVERIFIED.
 L [refresh-dec21-2].
+
+## 17. Model types, paths and tool calls in Pi 1.11.0 [as-of 2026-12-22]
+
+From the [release notes](https://github.com/earendil-works/pi/releases/tag/v1.11.0) and the [tagged models guide](https://raw.githubusercontent.com/earendil-works/pi/v1.11.0/packages/coding-agent/docs/models.md). Runtime behavior is UNVERIFIED.
+
+- **Decision and image models in `models.json`.** An entry can set `"type": "classifier"` or
+  `"type": "image"` on any provider. A new entry needs its own `api`, because the provider-level `api`
+  applies to chat models. Earlier Pi versions ignore `type` and read the entry as a chat model. If it
+  shares an ID with a chat model, it replaces that model, so a `models.json` that two Pi versions share
+  can lose the chat model on the older one (inference). L [refresh-dec22-5].
+- **Leading `@` in paths.** File tools now keep a leading `@`, as in `@types/global.d.ts`. Before,
+  `read` removed it and failed, and `write` created a new `types/` directory. Custom tools no longer
+  need to remove it. L [refresh-dec22-6].
+- **Schema keywords.** Claude Opus 5.6 and Sonnet 5.6 reject a whole request when a tool schema has a
+  keyword outside JSON Schema, such as OpenAPI's `nullable`. Pi now sends such a tool as non-strict and
+  tries the request again. L [refresh-dec22-7].
 
 ## Sources
 

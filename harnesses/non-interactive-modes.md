@@ -7,6 +7,8 @@ sources:
   - https://github.com/openai/codex/releases/tag/rust-v0.174.0 (read 2026-12-04)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.314 (read 2026-10-31)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.316 (read 2026-10-31)
+  - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md (read 2026-12-22)
+  - https://code.claude.com/docs/en/headless.md (read 2026-12-22)
   - https://code.claude.com/docs/en/cli-reference
   - https://learn.chatgpt.com/docs/non-interactive-mode
   - https://cursor.com/docs/cli/headless
@@ -74,6 +76,18 @@ Source: the [CLI reference](https://code.claude.com/docs/en/cli-reference).
   `claude -p --resume` or `--continue` entered. From 2.1.316, text output says why auto mode stopped
   a turn while a background agent was still running. The CLI reference was not re-read for these
   items.
+- **Release changes in 2.1.354 [as-of 2026-12-22].** These are vendor texts (L), not a runtime check.
+  - **False success.** In 2.1.353, a `--json-schema` run could report success when the content filter
+    had stopped the reply. 2.1.354 fixes it. The [headless guide](https://code.claude.com/docs/en/headless.md) says that a run can end
+    without the `structured_output` field and tells scripts to check for it first. [refresh-dec22-1]
+  - **Named agent.** 2.1.354 fixes `--json-schema` returning no structured output when `--agent` names
+    an agent that has a `tools` list. [refresh-dec22-2]
+  - **Subagent hooks.** 2.1.353 let a `SubagentStop` hook block structured output and read it in
+    `last_assistant_message`. 2.1.354 removes both. The note says to use a `PreToolUse` hook on
+    `StructuredOutput` instead. [refresh-dec22-3]
+  - **Paths that need approval.** A print run blocks a path listed in `sandbox.filesystem.ask` and
+    shows no prompt. See [Sandbox and permissions](claude-code.md#9-sandbox-and-permissions).
+    [refresh-dec22-4]
 
 ## 3. Codex
 

@@ -6,6 +6,9 @@ sources:
   - https://github.com/sgl-project/sglang/releases/tag/v1.0.0 (read 2026-12-06)
   - https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx (read 2026-12-06)
   - https://docs.sglang.io/
+  - https://github.com/sgl-project/sglang/releases/tag/v1.0.1 (read 2026-12-22)
+  - https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/get-started/install.mdx (read 2026-12-22)
+  - https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/advanced_features/server_arguments.mdx (read 2026-12-22)
   - https://github.com/sgl-project/sglang
   - https://github.com/sgl-project/sglang/releases
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/get-started/install.mdx
@@ -64,9 +67,23 @@ Models in this library that SGLang's release notes or parser lists name:
 - **Native routes.** A native generate API with its own sampling parameters, an offline engine API in Python, and Prometheus metrics (`--enable-metrics`). [sg-overview, sg-args]
 - **Authentication in 1.0.0 [as-of 2026-12-06].** The tagged argument guide says sensitive controls, such as weight updates, require an admin key and return HTTP 403 when it is unset. Cache flush and request abort use the admin key when set and otherwise use `--api-key` if set. Inference and `/server_info` check only `--api-key`. The admin key can come from `--admin-api-key` or, when that flag is absent, `SGLANG_ADMIN_API_KEY`. Runtime behavior is UNVERIFIED. L [refresh-dec6-3].
 - **Bind and media controls.** `--host` and `--port` set the bind address (defaults 127.0.0.1 and 30000). `--allowed-media-domains` restricts remote image, video and audio URLs for a multimodal server that takes untrusted input. [sg-args]
+  [as-of 2026-12-22] From 1.0.1 the server returns HTTP 400 for a media URL whose host resolves to a
+  private, loopback or link-local address, which includes cloud metadata addresses. To fetch from an
+  internal host, pass `--allow-private-media-hosts` or name the host in `--allowed-media-domains`. The
+  diffusion server always blocks these addresses. L [refresh-dec22-10]
+  ([argument guide](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/advanced_features/server_arguments.mdx), read 2026-12-22).
 - **SDKs.** The Python package and an offline `Engine`; no client SDK beyond the OpenAI and Anthropic SDKs. [sg-overview, sg-readme]
 - **Model ids.** The path used at start; `--served-model-name` overrides what `/v1/models` returns. [sg-args]
-- **Install.** Docker (`lmsysorg/sglang`, CUDA 13 images; the last CUDA 12 tag is v0.5.19-cu129), `uv pip install --prerelease=allow sglang` with Python 3.10 or newer and CUDA 13, or source. [sg-install, sg-readme]
+- **Install [as-of 2026-12-22].** Docker, `uv pip` or source. SGLang 1.0.1 needs Python 3.11 or newer
+  and PyTorch 2.15 built for CUDA 13.4. PyPI's PyTorch 2.15 is a CUDA 13.2 build, so the release notes
+  add an index:
+  `uv pip install --prerelease=allow --extra-index-url https://download.pytorch.org/whl/cu134 sglang==1.0.1`.
+  SGLang warns at startup when the PyTorch build is a different one. NVIDIA images stay in
+  `lmsysorg/sglang`. From 1.0.1, images for AMD (`lmsysorg/sglang-rocm`), Intel GPU
+  (`lmsysorg/sglang-xpu`), Ascend (`lmsysorg/sglang-npu`) and CPU (`lmsysorg/sglang-cpu`), the runtime
+  image and the nightly images have their own repositories. Older tags stay where they were. The last
+  CUDA 12 tag is v0.5.19-cu129. L [refresh-dec22-8, refresh-dec22-9]
+  ([release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.1) and [install page](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/get-started/install.mdx), read 2026-12-22).
 
 ## Feature parity
 
@@ -120,6 +137,13 @@ Free, open-source software; no charge, plans or cloud. Cost is hardware and oper
 - **Memory tuning.** The FAQ's advice for out-of-memory errors is to lower `--chunked-prefill-size` (to 4096 or 2048) for prefill failures, `--max-running-requests` for decode failures and `--mem-fraction-static` for both; requesting input logprobs for a long prompt is a common cause, avoided by `logprob_start_len`. [sg-faq, sg-args]
 - **Not deterministic at temperature 0.** The FAQ says repeated identical requests can differ slightly even at temperature 0, and attributes about 95% of this to dynamic batching and the rest to prefix caching; `--disable-radix-cache` with one request at a time makes output mostly deterministic, and `--enable-deterministic-inference` is a separate mode. [sg-faq]
 - **Schema in the prompt too.** The structured-outputs page advises describing the wanted format in the prompt in addition to constraining it, for output quality. For reasoning models, the native API needs `require_reasoning` set to true for the model to think before the constrained output; chat completions do not. [sg-struct, sg-structr]
+- **Upgrade from 1.0.0 to 1.0.1 [as-of 2026-12-22].** `sgl-router` now defaults `--chat-routing` to
+  `reorg`, so a flag that only the legacy routing supports stops startup unless `--chat-routing legacy`
+  is also set. The router now retries a failed request once; `--retry-max-attempts 1` turns this off.
+  `--schedule-policy priority` is removed. `--grpc-port` fails at startup without
+  `SGLANG_RUST_SERVER=1`. Control routes of the diffusion server return HTTP 403 until an admin key is
+  set. The LoRA flags have new names, and the old names still work on the command line with a warning.
+  Runtime behavior is UNVERIFIED. L [refresh-dec22-11] ([release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.1), read 2026-12-22).
 - **Docs moved.** The old `docs.sglang.ai` address redirects to `docs.sglang.io`, which is where the project's README now points. [sg-docs, sg-readme]
 - **Version drift.** Each release adds models and parsers, and the install page itself recommends a specific release or dated nightly tag for reproducible deployments; a test that relies on parser behaviour is only reproducible against one. [sg-rel, sg-install]
 
