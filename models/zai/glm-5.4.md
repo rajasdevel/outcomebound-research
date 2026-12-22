@@ -2,6 +2,9 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (a model released a month ago; prices, plan rates, weights status, API defaults and independent results can change)
 sources:
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/vals_index (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.md (read 2026-12-22)
   - https://docs.z.ai/guides/llm/glm-5.4 (read 2026-12-22)
   - https://docs.z.ai/guides/overview/migrate-to-glm-new.md (read 2026-12-22)
   - https://z.ai/blog/glm-5.4 (read 2026-12-22)
@@ -64,8 +67,8 @@ Coding Plan had it from 2026-11-23; third-party sources date the pay-as-you-go A
 | Modalities | input video, image, text, file; output text |
 | Reasoning control | effort: low, high, max (default max) |
 | Price | $1.4 in / $4.4 out per Mtok; cached input $0.26; Z.ai list price; cached-input storage free for a limited time. Bedrock Standard tier: global profile $1.40 in, $4.40 out, $0.26 cache read, $1.75 cache write (30 min); US profile $1.54 in, $4.84 out, $0.286 cache read, $1.925 cache write. The Coding Plan bills credits, not dollars per token. |
-| Key benchmarks | Terminal-Bench 4.1: 44.2 (max effort; 330 trials, 95% interval +/-3.4; release date 2026-12-02 on the board; the board does not name who ran the row; no row on the 4.0 board, Claude Code, independent) [tb41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 46.5 (max effort; inside the Artificial Analysis index run, harness not stated on the page, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Terminal-Bench 4.1: 39.9 (standard error +/-4.84; 4.0 runs re-graded with 4.1 verifiers; model page lists max effort via Baseten as default, mini-swe-agent, independent) [vals41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.0: 41.92 (66 tasks, mean of three runs; model page lists max effort via Baseten as default; 4.0 page archived, mini-swe-agent, independent) [vals40](https://www.vals.ai/benchmarks/terminal-bench-4); Artificial Analysis Intelligence Index v5.1: 37 (max effort; page rounding, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Artificial Analysis Intelligence Index v5.1: 27 (low effort; high effort had no score, independent) [az](https://artificialanalysis.ai/models/glm-5-4) |
-| Other benchmarks | Vals Index: 56.09 (+/-1.33; max effort default, temperature 1, top_p 0.95; rank 26 of 39, Vals harnesses, independent) [vals](https://www.vals.ai/models/zai_glm-5.4); AA-Omniscience v1.1 non-hallucination rate: 88.06 (max effort; accuracy in the same run 26.03%, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Gray Swan Reward Hacking Benchmark, scenario-weighted hack rate (lower is better): 32.67 (high effort; 137 hacked of 555 accepted runs; 95% range 21.73 to 44.56; data as of 2026-12-06; method in source graym, agent harness not stated in the method text, independent) [graycsv](https://grayswan.ai/hazards/data/reward-hacking/results.csv); Z.ai pairwise win rate against GLM-5.3: 51.1 (win share; 25.7% tie, 23.1% loss; eval set, size, judge and effort not disclosed, maker) [z](https://docs.z.ai/guides/llm/glm-5.4) |
+| Key benchmarks | Terminal-Bench 4.1: 44.2 (max effort; 330 trials, 95% interval +/-3.4; release date 2026-12-02 on the board; the board does not name who ran the row; no row on the 4.0 board, Claude Code, independent) [tb41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 46.5 (max effort; inside the Artificial Analysis index run; 66 tasks, pass@1 over three repeats, 500-step cap (methodology page, https://artificialanalysis.ai/methodology/intelligence-benchmarking), mini-swe-agent (Artificial Analysis), independent) [az](https://artificialanalysis.ai/models/glm-5-4); Terminal-Bench 4.1: 39.9 (standard error +/-4.84; 4.0 runs re-graded with 4.1 verifiers; model page lists max effort via Baseten as default, mini-swe-agent, independent) [vals41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.0: 41.92 (66 tasks, mean of three runs; model page lists max effort via Baseten as default; 4.0 page archived, mini-swe-agent, independent) [vals40](https://www.vals.ai/benchmarks/terminal-bench-4); Artificial Analysis Intelligence Index v5.1: 37 (max effort; page rounding, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Artificial Analysis Intelligence Index v5.1: 27 (low effort; high effort had no score, independent) [az](https://artificialanalysis.ai/models/glm-5-4) |
+| Other benchmarks | Vals Index: 56.09 (index v2.3 (board https://www.vals.ai/benchmarks/vals_index); +/-1.33; max effort default, temperature 1, top_p 0.95; rank 26 of 39, Vals harnesses, independent) [vals](https://www.vals.ai/models/zai_glm-5.4); AA-Omniscience v1.1 non-hallucination rate: 88.06 (max effort; accuracy in the same run 26.03%, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Gray Swan Reward Hacking Benchmark, scenario-weighted hack rate (lower is better): 32.67 (high effort; 137 hacked of 555 accepted runs; 95% range 21.73 to 44.56; data as of 2026-12-06; method in source graym, agent harness not stated in the method text, independent) [graycsv](https://grayswan.ai/hazards/data/reward-hacking/results.csv); Z.ai pairwise win rate against GLM-5.3: 51.1 (win share; 25.7% tie, 23.1% loss; eval set, size, judge and effort not disclosed, maker) [z](https://docs.z.ai/guides/llm/glm-5.4) |
 | Prompting guides | [docs.z.ai/guides/llm/glm-5.4](https://docs.z.ai/guides/llm/glm-5.4); [docs.z.ai/guides/overview/migrate-to-glm-new.md](https://docs.z.ai/guides/overview/migrate-to-glm-new.md) |
 | System card | unknown |
 | Model page | [docs.z.ai/guides/llm/glm-5.4](https://docs.z.ai/guides/llm/glm-5.4) |
@@ -187,9 +190,9 @@ Sources in the table are L.
   and 16 for output, against 6.9, 1.7 and 24 for GLM-5.3. Off-peak use costs half; peak hours are Monday to Friday,
   14:00 to 18:00 UTC+8. Z.ai also says weekly-quota users get 1.5 times the GLM-5.3 allowance for this model (L).
   [zplan, z]
-- **Harness effect (M).** At max effort (for Vals, the default on its model page), results on the same task family
-  range from 39.9% (mini-swe-agent, Vals) through 44.2% (Claude Code, tbench.ai) to 46.5% (Artificial Analysis, harness not stated). Providers and grading
-  also differ, so do not read the spread as the effect of the harness alone. [vals41, tb41, az]
+- **Scores across evaluators (M).** At max effort (for Vals, the default on its model page), results on the same task family
+  range from 39.9% (mini-swe-agent, Vals) through 44.2% (Claude Code, tbench.ai) to 46.5% (mini-swe-agent, Artificial Analysis). Providers and grading
+  also differ, so do not read the spread as the effect of the harness. [vals41, tb41, az]
 
 ### Long context and retrieval
 
@@ -263,8 +266,8 @@ Converse. The model returns no reasoning summaries. Read its reasoning here:
 
 On Responses, `reasoning.summary` takes only `auto`; any other value fails with a 400 error.
 `include: ["reasoning.encrypted_content"]` is accepted and returns no encrypted content. Explicit prompt
-caching, listed for Responses and Chat Completions, needs at least 1,024 tokens a checkpoint and keeps it for at least
-30 minutes. Priority and Flex tiers
+caching, listed for Responses and Chat Completions, needs a prefix of at least 1,024 tokens up to each checkpoint and keeps it for
+at least 30 minutes ([caching guide](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.md), read 2026-12-22). Priority and Flex tiers
 exist; each output token counts as 10 against the quota. Standard-tier prices per million tokens [zb]:
 
 | Profile | Input | Output | Cache read | Cache write (30 min) |
@@ -359,10 +362,10 @@ Scores apply to the version, effort and harness named. Do not compare them acros
 | --- | --- | --- | --- |
 | AA Intelligence Index v5.1 | 37 max, 27 low | Artificial Analysis; high not scored [az] | M |
 | Terminal-Bench 4.1 | 44.2% (95% interval +/-3.4) | tbench.ai 4.1 board: max, Claude Code, 330 trials; the board does not name who ran the row [tb41] | M |
-| Terminal-Bench 4.1 | 46.5% | max, Artificial Analysis run [az] | M |
+| Terminal-Bench 4.1 | 46.5% | max, mini-swe-agent, Artificial Analysis run, 66 tasks, three repeats, 500-step cap [az] ([methodology](https://artificialanalysis.ai/methodology/intelligence-benchmarking), read 2026-12-22) | M |
 | Terminal-Bench 4.1 | 39.9% (standard error 4.84) | mini-swe-agent, re-graded 4.0 runs [vals41] | M |
 | Terminal-Bench 4.0 | 41.92% | mini-swe-agent, mean of three runs [vals40] | M |
-| Vals Index | 56.09% (+/-1.33) | rank 26 of 39 [vals] | M |
+| Vals Index v2.3 | 56.09% (+/-1.33) | rank 26 of 39 [vals] ([board](https://www.vals.ai/benchmarks/vals_index), read 2026-12-22) | M |
 | Terminal-Bench-Science 0.1 | 24.8% | max [az] | M |
 | FrontierCode-AA 2.0 | 28.2% | max [az] | M |
 | AutomationBench-AA v1.5 | 57.6% | max [az] | M |

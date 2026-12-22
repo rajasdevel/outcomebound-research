@@ -31,6 +31,7 @@ sources:
   - https://ai.google.dev/gemini-api/docs/deprecations (read 2026-10-31)
   - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-7-flash (read 2026-10-31)
   - https://ai.google.dev/gemini-api/docs/computer-use (read 2026-10-31)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini 3.7 Flash

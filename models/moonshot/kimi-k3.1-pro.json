@@ -119,7 +119,7 @@
     {
       "name": "Vals Index",
       "score": 61.15,
-      "setting": "max effort, temperature 1, top_p 0.95; 1.33 spread as shown; rank 18 of 39",
+      "setting": "index v2.3 (board https://www.vals.ai/benchmarks/vals_index); max effort, temperature 1, top_p 0.95; 1.33 spread as shown; rank 18 of 39",
       "harness": null,
       "measured_by": "independent",
       "source": "vals",

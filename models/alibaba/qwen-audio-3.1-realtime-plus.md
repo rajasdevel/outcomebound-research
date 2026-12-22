@@ -13,6 +13,7 @@ sources:
   - https://docs.qwencloud.com/developer-guides/speech/qwen-audio-realtime (read 2026-10-31)
   - https://docs.qwencloud.com/api-reference/qwen-audio-realtime/client-events (read 2026-10-31)
   - https://docs.qwencloud.com/developer-guides/speech/voice-cloning (read 2026-10-31)
+  - https://www.qwencloud.com/models/qwen-audio-3.0-realtime-plus (read 2026-10-03)
 ---
 
 # Qwen-Audio-3.1-Realtime-Plus

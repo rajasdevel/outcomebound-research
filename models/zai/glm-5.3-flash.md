@@ -34,6 +34,7 @@ sources:
   - https://zcode.z.ai/en/docs/agents
   - https://artificialanalysis.ai/agents/coding-agents (read 2026-12-22)
   - https://docs.z.ai/api-reference/llm/chat-completion (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # GLM-5.3-Flash

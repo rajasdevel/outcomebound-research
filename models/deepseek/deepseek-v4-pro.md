@@ -33,6 +33,7 @@ sources:
   - https://github.com/anomalyco/opencode/issues/24122
   - https://forum.cursor.com/t/deepseek-v4-pro-error-report/159983
   - https://api-docs.deepseek.com/quick_start/agent_integrations/codex
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # DeepSeek V4-Pro (0813)

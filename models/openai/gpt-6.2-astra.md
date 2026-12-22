@@ -21,6 +21,8 @@ sources:
   - https://metr.org/time-horizons/
   - https://metr.org/assets/benchmark_results_1_1.yaml
   - https://artificialanalysis.ai/models/gpt-6-2-astra
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # GPT-6.2 Astra

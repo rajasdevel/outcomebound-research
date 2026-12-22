@@ -37,6 +37,7 @@ sources:
   - https://artificialanalysis.ai/models/
   - https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra.md
   - https://developers.openai.com/api/docs/guides/ultrafast-mode
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # GPT-6.1 Sol

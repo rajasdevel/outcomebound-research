@@ -33,6 +33,8 @@ sources:
   - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-11-24)
   - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon (read 2026-11-24)
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini 4 Argon

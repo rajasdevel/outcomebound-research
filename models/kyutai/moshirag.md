@@ -7,6 +7,7 @@ sources:
   - https://arxiv.org/abs/2604.12928
   - https://huggingface.co/api/models?author=kyutai&sort=lastModified&direction=-1&limit=60
   - https://artificialanalysis.ai/speech-to-speech
+  - https://github.com/kyutai-labs/moshi (read 2026-10-03)
 ---
 
 # MoshiRAG

@@ -38,6 +38,8 @@ sources:
   - https://openrouter.ai/api/v1/models
   - https://huggingface.co/Qwen/Qwen3.8-27B
   - https://docs.qwencloud.com/developer-guides/accuracy-tuning/text-generation
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Qwen3.8-Max

@@ -22,6 +22,7 @@ sources:
   - https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/
   - https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/ (read 2026-12-22)
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://artificialanalysis.ai/models/inkling-small (read 2026-10-03)
 ---
 
 # NVIDIA Nemotron 3 Ultra

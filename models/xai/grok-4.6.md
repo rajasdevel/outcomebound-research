@@ -29,6 +29,10 @@ sources:
   - https://artificialanalysis.ai/articles/grok-4-5-brings-spacexai-to-the-the-intelligence-frontier
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
+  - https://docs.x.ai/developers/advanced-api-usage/prompt-caching/multi-turn.md (read 2026-10-03)
+  - https://artificialanalysis.ai/articles/gpt-6-sol-and-luna-push-the-cost-efficiency-frontier (read 2026-10-03)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Grok 4.6

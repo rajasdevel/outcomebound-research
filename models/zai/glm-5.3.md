@@ -44,6 +44,7 @@ sources:
   - https://z.ai/blog/glm-5.3-flash
   - https://docs.z.ai/guides/vlm/glm-5.3-flash
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # GLM-5.3

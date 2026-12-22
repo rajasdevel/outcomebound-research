@@ -22,6 +22,7 @@ sources:
   - https://artificialanalysis.ai/articles/cursor-composer-2-5-coding-agent-index
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
+  - https://docs.x.ai/developers/advanced-api-usage/prompt-caching/multi-turn.md (read 2026-10-03)
 ---
 
 # Grok 4.7 Fast

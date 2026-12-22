@@ -66,7 +66,7 @@ earlier Ergo model. [ergo-bedrock, ergo-launch, ergo-weights]
 | Reasoning control | always-on |
 | Price | $1 in / $3 out per Mtok; cached input $0.03; Bedrock Global profile: the input and output rates are the same on Standard, Flex and Batch. Cache read $0.03 and cache write $1.25 (30 minutes) are Standard-tier on-demand rates; AWS says the batch inference API has no prompt caching. US profile, Standard tier: $1.10 input, $3.30 output, $0.033 cache read, $1.375 cache write. |
 | Key benchmarks | Terminal-Bench 4.0: 42.93 (percent, mean of three pass@1 runs, 8-hour task limit, no step cap; labelled max effort on the model page (AWS says effort values do not change how much Ergo reasons on Bedrock); archived board, mini-swe-agent (Vals AI), independent) [vals-tb40](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench 4.0: 46.2 (percent, pass@1, Amazon run; harness not named, maker) [ergo-weights](https://huggingface.co/Amazon-FMR/Ergo); Terminal-Bench 4.1: 49.0 (percent; the model page states no effort, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, 500-step cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); Terminal-Bench 4.1: 33.94 (percent, plus or minus 3.8 (95% interval), 112 successes in 330 trials, labelled max effort; the board does not name who ran the row, mini-swe-agent, tbench.ai leaderboard, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 43.94 (percent, entry "Ergo 1.0" (provider Bedrock, max effort label); its 4.0 runs regraded with 4.1 verifiers; mean of three pass@1 runs, 8-hour task limit, no step cap, mini-swe-agent (Vals AI), independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.1: 48.99 (percent, entry "Ergo 1.0 (12/11/26)"; no effort label on its model page; absent from the 4.0 archive; mean of three pass@1 runs, 8-hour task limit, no step cap, mini-swe-agent (Vals AI), independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench-Science 0.1: 19.5 (percent; the model page states no effort, mini-swe-agent (Artificial Analysis), 70 tasks, pass@1 over three repeats, 1,000-step cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); Artificial Analysis Intelligence Index (v5.1): 34.8 (page shows 35; no effort stated, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo) |
-| Other benchmarks | Vals Index (v2.3): 56.59 (percent, entry "Ergo 1.0" (provider Bedrock, max effort label); index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1, Vals AI benchmark harnesses, independent) [vals-index](https://www.vals.ai/benchmarks/vals_index); Vals Index (v2.3): 57.48 (percent, entry "Ergo 1.0 (12/11/26)"; index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1, Vals AI benchmark harnesses, independent) [vals-index](https://www.vals.ai/benchmarks/vals_index); FrontierCode-AA 2.0: 28.8 (percent; the model page states no effort, Stirrup (Artificial Analysis), 132 tasks, three attempts, 500-turn cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); AutomationBench-AA v1.5: 70.1 (percent; the model page states no effort, AutomationBench multi-turn environment (Artificial Analysis), 100 private tasks, three runs, 50-turn cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); AA-Omniscience v1.1 non-hallucination rate (higher is better): 77.37 (percent; the model page states no effort, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); DeepSWE: 74.2 (percent, pass@1, Amazon run; harness not named, maker) [ergo-report](https://www.aboutamazon.com/amazon-ergo); FrontierSWE v2: 31.5 (score; the AI Service Card gives 32.0, Amazon run; harness not named, maker) [ergo-report](https://www.aboutamazon.com/amazon-ergo) |
+| Other benchmarks | Vals Index (v2.3): 56.59 (percent, entry "Ergo 1.0" (provider Bedrock, max effort label); index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1, Vals AI benchmark harnesses, independent) [vals-index](https://www.vals.ai/benchmarks/vals_index); Vals Index (v2.3): 57.48 (percent, entry "Ergo 1.0 (12/11/26)"; index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1, Vals AI benchmark harnesses, independent) [vals-index](https://www.vals.ai/benchmarks/vals_index); FrontierCode-AA 2.0: 28.8 (percent; the model page states no effort, Stirrup (Artificial Analysis), 132 tasks, three attempts per task, 500-turn cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); AutomationBench-AA v1.5: 70.1 (percent; the model page states no effort, AutomationBench multi-turn environment (Artificial Analysis), 100 private tasks, three runs per task, 50-turn cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); AA-Omniscience v1.1 non-hallucination rate (higher is better): 77.37 (percent; the model page states no effort, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); DeepSWE: 74.2 (percent, pass@1, Amazon run; harness not named, maker) [ergo-report](https://www.aboutamazon.com/amazon-ergo); FrontierSWE v2: 31.5 (score; the AI Service Card gives 32.0, Amazon run; harness not named, maker) [ergo-report](https://www.aboutamazon.com/amazon-ergo) |
 | Prompting guides | unknown |
 | System card | [docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html](https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html) |
 | Model page | [docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) |
@@ -294,10 +294,12 @@ covers downloaded weights. It is free and allows commercial use, changes and red
 [ergo-license, ergo-license-faq]
 
 - **Copies.** Include the licence in every copy or substantial portion of the model.
-- **Model-as-a-service.** A separate written agreement is needed before offering Ergo, or a customized version, in such
-  a business if two things hold: you or an affiliate operates one, and your combined gross revenue with affiliates
-  passes US$20 million in any 12 consecutive months. Internal use, research, other commercial activity and use as a
-  component of your own product outside such a business are excepted.
+- **Model-as-a-service.** The licence means a business that gives third parties inference or fine-tuning through an API
+  or a hosted endpoint, where they control the inputs or the training data and receive the outputs. You need a separate
+  written agreement with Amazon before you offer Ergo, or a customized version, in such a business if two things hold:
+  you or an affiliate operates one, and your combined gross revenue with affiliates passes US$20 million in any 12
+  consecutive months. Internal use, research, other commercial activity and use as a component of your own product need
+  no such agreement when they are not part of such a business.
 - **Training data.** No attempt to reverse engineer or reconstruct it.
 - **Acceptable use (Exhibit A).** Among other limits, no illegal use and no intentional disinformation or deception. No
   intentional bypass of safety measures to enable functions that Amazon disabled or that otherwise break the policy.
@@ -323,7 +325,8 @@ sections. A Frontier Model Safety Report is announced as forthcoming; none was f
   with harmless ones. It says training aims to make Ergo resist hostile instructions hidden in material that it reads.
   It publishes no injection attack success rate. [ergo-weights]
 - **Frontier risks (service card).** CBRN: benchmarks and a review with Alice.io; Amazon concludes that non-experts gain
-  nothing beyond what public sources give. Harmful manipulation: an influence-campaign test with Alice.io. Loss of
+  nothing beyond what public sources give. Harmful manipulation: a test with Alice.io in which Ergo ran a covert influence campaign with several agents; Amazon
+  concludes that Ergo does not let bad actors distort beliefs or behaviour systematically. Loss of
   control: deception benchmarks, judged within Amazon's threshold. Cyber ("Security" section): Amazon experts and Gray
   Swan red-teaming; Amazon concludes that Ergo does not push offensive capability forward and remains useful for defence
   and penetration testing. No scores are published for any of these, and the card does not define the threshold.
@@ -381,12 +384,12 @@ are subject to the fixed-effort note above.
 | Vibe Code Bench v1.1.1 | 68.51; 65.97 | Vals AI, same order | M [vals-1211, vals] |
 | Terminal-Bench-Science 0.1 | 19.5 | mini-swe-agent, Artificial Analysis, 70 tasks, three repeats, 1,000-step cap | M [ergo-aa, aa-meth] |
 | Terminal-Bench-Science (version not stated) | 15.71; 14.29 | Vals AI, first entry; 12/11 entry | M [vals, vals-1211] |
-| FrontierCode-AA 2.0 | 28.8 | Stirrup, Artificial Analysis, three attempts, 500-turn cap | M [ergo-aa, aa-meth] |
-| AutomationBench-AA v1.5 | 70.1 | AutomationBench environment, Artificial Analysis, three runs, 50-turn cap | M [ergo-aa, aa-meth] |
+| FrontierCode-AA 2.0 | 28.8 | Stirrup, Artificial Analysis, 132 tasks, three attempts per task, 500-turn cap | M [ergo-aa, aa-meth] |
+| AutomationBench-AA v1.5 | 70.1 | AutomationBench environment, Artificial Analysis, 100 private tasks, three runs per task, 50-turn cap | M [ergo-aa, aa-meth] |
 | AA-Briefcase v1.1 | 1628 Elo | Stirrup, Artificial Analysis, up to 500 turns | M [ergo-aa, aa-meth] |
-| GDP.pdf v1.1 | 24.6% | Stirrup, Artificial Analysis, five attempts, up to 100 turns | M [ergo-aa, aa-meth] |
+| GDP.pdf v1.1 | 24.6% | Stirrup, Artificial Analysis, 100 tasks, five attempts per task, up to 100 turns | M [ergo-aa, aa-meth] |
 | HLE-Diamond | 20.5% | Artificial Analysis, all 1,000 questions; a text-only model gets the 272 image questions as text alone | M [ergo-aa, aa-meth] |
-| FrontierPhysics | 1.4% | Stirrup, Artificial Analysis, three runs, up to 750 turns | M [ergo-aa, aa-meth] |
+| FrontierPhysics | 1.4% | Stirrup, Artificial Analysis, 54 private tasks, three runs per task, up to 750 turns | M [ergo-aa, aa-meth] |
 | AA-Omniscience v1.1 | accuracy 34.0%; non-hallucination 77.37% | Artificial Analysis | M [ergo-aa] |
 | DeepSWE | 74.2 | maker, pass@1 | L [ergo-report] |
 | Terminal-Bench 4.0 | 46.2 | maker, pass@1 | L [ergo-weights] |

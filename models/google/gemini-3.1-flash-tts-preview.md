@@ -18,6 +18,7 @@ sources:
   - https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice
   - https://arxiv.org/abs/2607.14846
   - https://www.eesel.ai/blog/gemini-3-8-flash-tts-review
+  - https://ai.google.dev/gemini-api/docs/models (read 2026-10-04)
 ---
 
 # Gemini 3.1 Flash TTS Preview

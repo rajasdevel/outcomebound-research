@@ -2,6 +2,8 @@
 last_checked: 2026-10-31
 volatility: VOLATILE (a recent model: its prices, served checkpoint and guidance can change; the technical report was not published at the last full read)
 sources:
+  - https://docs.mistral.ai/inference/conversations/responses (read 2026-12-22)
+  - https://docs.mistral.ai/inference/conversations/reasoning (read 2026-12-22)
   - https://docs.mistral.ai/models/mistral-large-4-0 (read 2026-10-31)
   - https://docs.mistral.ai/llms/models/mistral-large-4-0/llms.txt (read 2026-12-22)
   - https://mistral.ai/news/mistral-large-4-oss/ (read 2026-10-31)
@@ -21,6 +23,7 @@ sources:
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-10-31)
   - https://metr.org/time-horizons/ (read 2026-10-31)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-10-31)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Mistral Large 4
@@ -46,13 +49,13 @@ says what is specific to Large 4.
 | Released | 2026-10-06 |
 | Status | ga |
 | Weights | open (Mistral Ecosystem Open-Weight License, a modified MIT licence) |
-| Access | Mistral API and Mistral Studio (ids mistral-large-4, mistral-large-4-0 and mistral-large-latest; GA on the model page read 2026-12-22); Hugging Face weights (Mistral-Large-4-1T-A52B in FP8, published 2026-10-29; Mistral-Large-4-1T-A52B-NVFP4 for Blackwell GPUs); Mistral Vibe (select mistral-large-4); Microsoft Foundry (per Mistral's launch post); OpenRouter (per Mistral's launch post); NVIDIA-hosted endpoints and a NIM container (per Mistral's launch post); vLLM, SGLang, Transformers and llama.cpp GGUF files (per the model card) |
+| Access | Mistral API (Chat Completions and Responses) and Mistral Studio (ids mistral-large-4, mistral-large-4-0 and mistral-large-latest; GA on the model page read 2026-12-22); Hugging Face weights (Mistral-Large-4-1T-A52B in FP8, published 2026-10-29; Mistral-Large-4-1T-A52B-NVFP4 for Blackwell GPUs); Mistral Vibe (select mistral-large-4); Microsoft Foundry (per Mistral's launch post); OpenRouter (per Mistral's launch post); NVIDIA-hosted endpoints and a NIM container (per Mistral's launch post); vLLM, SGLang, Transformers and llama.cpp GGUF files (per the model card) |
 | Context window | 1M tokens |
 | Max output | unknown |
 | Modalities | input text, image; output text |
 | Reasoning control | effort: low, medium, high (default high) |
 | Price | $0.7 in / $2.1 out per Mtok; cached input $0.07; List price on Mistral's model page and in the 2026-10-29 launch post; Artificial Analysis shows the same input and output prices. The changelog entry of 2026-10-06 gave a launch price 50% lower for two weeks. Batch requests are 50% cheaper per Mistral's pricing page (maker README) |
-| Key benchmarks | Terminal-Bench 4.0 (tbench.ai leaderboard): 27.9 (max; +/-3.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row, Claude Code, independent) [tbench-40-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 27.6 (max; +/-3.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row, Claude Code, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v5.0): 24.7 (high effort; resolved-task percentage in Artificial Analysis's own agent setup, not the Coding Agent Index run; read from the page's embedded data, Artificial Analysis, independent) [aa-large-4](https://artificialanalysis.ai/models/mistral-large-4); Artificial Analysis Intelligence Index (v5.0): 26 (high effort; the open-weight release of 2026-10-29, which Artificial Analysis lists apart from the deprecated preview; not comparable with v4.3.2 scores, Artificial Analysis, independent) [aa-large-4](https://artificialanalysis.ai/models/mistral-large-4); Artificial Analysis Coding Agent Index (v2.0): 48.3 (high effort; components FrontierCode v1.1 44.5, Terminal-Bench 4.0 41.4, SWE-Atlas-QnA 58.9, each the mean of three attempts per task; mean cost US$1.26 per task; read from the leaderboard's chart data, Mistral Vibe, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (v2.0): 35.4 (medium effort; components FrontierCode v1.1 35.3, Terminal-Bench 4.0 26.3, SWE-Atlas-QnA 44.6; mean cost US$0.78 per task; read from the leaderboard's chart data, Mistral Vibe, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents) |
+| Key benchmarks | Terminal-Bench 4.0 (tbench.ai leaderboard): 27.9 (the board labels the row max and dates it 2026-10-06; Mistral says Large 4 does not accept max, so the checkpoint and effort are UNVERIFIED; +/-3.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row, Claude Code, independent) [tbench-40-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 27.6 (the board labels the row max and dates it 2026-10-06; Mistral says Large 4 does not accept max, so the checkpoint and effort are UNVERIFIED; +/-3.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row, Claude Code, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v5.0): 24.7 (high effort; resolved-task percentage in Artificial Analysis's own agent setup, not the Coding Agent Index run; read from the page's embedded data, Artificial Analysis, independent) [aa-large-4](https://artificialanalysis.ai/models/mistral-large-4); Artificial Analysis Intelligence Index (v5.0): 26 (high effort; the open-weight release of 2026-10-29, which Artificial Analysis lists apart from the deprecated preview; not comparable with v4.3.2 scores, Artificial Analysis, independent) [aa-large-4](https://artificialanalysis.ai/models/mistral-large-4); Artificial Analysis Coding Agent Index (v2.0): 48.3 (high effort; components FrontierCode v1.1 44.5, Terminal-Bench 4.0 41.4, SWE-Atlas-QnA 58.9, each the mean of three attempts per task; mean cost US$1.26 per task; read from the leaderboard's chart data, Mistral Vibe, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (v2.0): 35.4 (medium effort; components FrontierCode v1.1 35.3, Terminal-Bench 4.0 26.3, SWE-Atlas-QnA 44.6; mean cost US$0.78 per task; read from the leaderboard's chart data, Mistral Vibe, independent) [aa-coding-agents](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | FrontierCode 2.0 (Cognition, private): 19.7 (reported in Mistral's launch post; effort and who ran the evaluation are not stated, maker) [mistral-large-4-post](https://mistral.ai/news/mistral-large-4-oss/); BrowseComp: 84.5 (reported in Mistral's launch post; effort and harness are not stated, maker) [mistral-large-4-post](https://mistral.ai/news/mistral-large-4-oss/); FinWorkBench (Finch): 73.3 (reported in Mistral's launch post; effort and harness are not stated, maker) [mistral-large-4-post](https://mistral.ai/news/mistral-large-4-oss/) |
 | Prompting guides | [huggingface.co/mistralai/Mistral-Large-4-1T-A52B](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B); [docs.mistral.ai/models/mistral-large-4-0](https://docs.mistral.ai/models/mistral-large-4-0); [docs.mistral.ai/capabilities/completion/prompting_capabilities/](https://docs.mistral.ai/capabilities/completion/prompting_capabilities/) |
 | System card | [huggingface.co/mistralai/Mistral-Large-4-1T-A52B](https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B) |
@@ -92,7 +95,9 @@ coding-agent or agent-design guide for it [hf-large-4, mistral-large-4-docs].
   (input and output, most of the input from cache) and `medium` about 5.76 million, at US$1.26 and US$0.78 per task [aa-coding-agents].
 - **Reasoning output.** Under vLLM, `--reasoning-parser mistral` puts the reasoning in `message.reasoning`. The chat
   template turns a `reasoning` or `reasoning_content` field of an earlier assistant turn into a leading thinking chunk.
-  Thus the history keeps the reasoning when the client sends it back [hf-large-4, hf-large-4-template]. The replay rule
+  Thus the history keeps the reasoning when the client sends it back [hf-large-4, hf-large-4-template]. On Mistral's
+  Responses API, send all earlier `output` items back in `input`, reasoning included [as-of 2026-12-22]
+  ([guide](https://docs.mistral.ai/inference/conversations/responses), read 2026-12-22). For Chat Completions, the replay rule
   on the [Mistral page](README.md#family-wide-behaviour) is written for Small 4 and Medium 3.5; no Large 4 page states
   it.
 - **Token limits.** The card says `max_completion_tokens` counts reasoning tokens and visible output tokens together
@@ -113,6 +118,10 @@ coding-agent or agent-design guide for it [hf-large-4, mistral-large-4-docs].
   back as a `tool` message with the matching `tool_call_id`. The shared rules are on the
   [Mistral page](README.md#family-wide-behaviour). vLLM needs `--tool-call-parser mistral` and
   `--enable-auto-tool-choice`; SGLang uses `--tool-call-parser auto` [hf-large-4].
+- **Responses API [as-of 2026-12-22].** Mistral's [Responses guide](https://docs.mistral.ai/inference/conversations/responses) (read
+  2026-12-22) uses `mistral-large-4` in its examples. The API is stateless, and the fields differ from the Chat
+  Completions form in this file: effort is `reasoning.effort`, the cap is `max_output_tokens` and a schema goes in
+  `text.format`. Return a tool result as a `function_call_output` item with the matching `call_id`. L; not run.
 - **Agent security.** The launch post reports that the model resisted 97.1% of attacks on the B3 agent security
   benchmark, against 93.3% for the preview. This is the maker's figure [mistral-large-4-post].
 - **Not documented.** Context management, persistence over long runs and subagents.
@@ -137,7 +146,7 @@ coding-agent or agent-design guide for it [hf-large-4, mistral-large-4-docs].
 
 ### Structured output
 
-- `response_format` with `text`, `json_object` or `json_schema`. The card says the model enforces strict JSON schemas
+- On Chat Completions, `response_format` with `text`, `json_object` or `json_schema`; on Responses, `text.format`. The card says the model enforces strict JSON schemas
   natively, and its example sets `"strict": True`. The chat template passes a schema to the model in a settings block,
   and raises an error for a `json_schema` format with no schema [hf-large-4, hf-large-4-template].
 
@@ -227,7 +236,10 @@ Independent (Artificial Analysis, class M):
   Index run, so the two Terminal-Bench numbers are not comparable [aa-large-4].
 - Scale's SWE-Bench Pro (public V2) and METR's time horizons held no entry for it on 2026-10-31 [scale-swe-pro-v2,
   metr-horizons].
-- tbench.ai boards, Claude Code at `max`: 27.9% ± 3.9 on Terminal-Bench 4.0 and 27.6% ± 3.9 on 4.1. The board does not name who ran a row.
+- tbench.ai boards, Claude Code: 27.9% ± 3.9 on Terminal-Bench 4.0 and 27.6% ± 3.9 on 4.1. The boards label the row `max` and
+  date it 2026-10-06, before the weights of 2026-10-29. Mistral's [reasoning guide](https://docs.mistral.ai/inference/conversations/reasoning)
+  (read 2026-12-22) says that Large 4 does not accept `max`, so the checkpoint and the effort behind the row are
+  UNVERIFIED. The board does not name who ran a row.
   An earlier version of this file said there was no entry. [as-of 2026-12-22] M [tbench-40-dec22, tbench-41-dec22]
 
 Maker-reported (Mistral's launch post and card, class L): FrontierCode 2.0 (Cognition's private benchmark) 19.7%;
@@ -245,7 +257,7 @@ state the effort level or harness for most of these numbers.
   [as-of 2026-12-22] [mistral-large-4-page-dec22].
 - The knowledge cut-off and a maximum output length.
 - The content of the announced technical report, and whether it includes safety evaluations beyond cyber.
-- Whether the replay rule for reasoning on the Mistral reasoning page applies to Large 4.
+- Whether the replay rule for reasoning on the Mistral reasoning page applies to Large 4 on Chat Completions.
 
 ## Sources
 

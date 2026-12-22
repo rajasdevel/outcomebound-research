@@ -241,8 +241,8 @@ The licence is a modified MIT licence [lic]:
 There is no earlier Flash generation. Coming from another Mistral model, check these differences: [hf, mf, mreas, mfeat]
 
 - **Effort values.** Small 4 and Medium 3.5 take `none` or `high`; Large 4 takes `low`, `medium` or `high`; Flash takes
-  `low`, `high` or `max`. Replace `none` or `medium` with one of the three. Requests that relied on reasoning being off
-  now pay for thinking.
+  `low`, `high` or `max`. The weights card and the fork document only these three, so use them on a self-hosted copy. How
+  the hosted API handles `none` or `medium`, and what it bills then, is UNVERIFIED.
 - **Token budget.** Thinking counts toward output. Raise `max_tokens` on short-answer calls (inferred).
 - **Sampling.** The Large 3 card advises a temperature below 0.1 in production and the Small 4 card values up to 0.7, while
   the Large 4 card already gives 1.0. [ml3, ms4, ml4]

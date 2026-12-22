@@ -33,6 +33,8 @@ sources:
   - https://api-docs.deepseek.com/quick_start/agent_integrations/codex
   - https://arize.com/blog/llm-instruction-following-benchmark-2026/
   - https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-kimi-k3
+  - https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017 (read 2026-11-03)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # DeepSeek V4.1-Flash

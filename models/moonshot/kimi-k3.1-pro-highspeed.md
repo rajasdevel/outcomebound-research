@@ -126,8 +126,9 @@ See [long context](kimi-k3.1-pro.md#long-context-and-retrieval).
 ### Structured output
 
 The fields and cautions are those of [Pro](kimi-k3.1-pro.md#structured-output): `response_format` (Chat Completions),
-`text.format` (Responses) and `output_config.format` (Messages). With `json_object` the prompt must ask for JSON. No
-source measures schema reliability for this endpoint. Moonshot states that Partial Mode works with simple
+`text.format` (Responses) and `output_config.format` (Messages). With `json_object`, on Chat Completions only, the prompt must ask for JSON. The
+fields to read and the cut-off signal differ by protocol, as listed there. No
+source measures schema reliability for this endpoint. Moonshot states that Partial Mode (Chat Completions) works with simple
 `json_schema` output for `kimi-k3.1-pro` and `kimi-k3`; the combination on this id is UNVERIFIED. L [chat-api]
 [format] [partial].
 

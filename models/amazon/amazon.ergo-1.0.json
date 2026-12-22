@@ -125,7 +125,7 @@
       "name": "FrontierCode-AA 2.0",
       "score": 28.8,
       "setting": "percent; the model page states no effort",
-      "harness": "Stirrup (Artificial Analysis), 132 tasks, three attempts, 500-turn cap",
+      "harness": "Stirrup (Artificial Analysis), 132 tasks, three attempts per task, 500-turn cap",
       "measured_by": "independent",
       "source": "ergo-aa",
       "read": "2026-12-22"
@@ -134,7 +134,7 @@
       "name": "AutomationBench-AA v1.5",
       "score": 70.1,
       "setting": "percent; the model page states no effort",
-      "harness": "AutomationBench multi-turn environment (Artificial Analysis), 100 private tasks, three runs, 50-turn cap",
+      "harness": "AutomationBench multi-turn environment (Artificial Analysis), 100 private tasks, three runs per task, 50-turn cap",
       "measured_by": "independent",
       "source": "ergo-aa",
       "read": "2026-12-22"

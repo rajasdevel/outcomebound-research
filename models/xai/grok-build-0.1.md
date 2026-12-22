@@ -23,6 +23,8 @@ sources:
   - https://cursor.com/docs/models-and-pricing
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
+  - https://x.ai/news/grok-4-5 (read 2026-10-03)
+  - https://docs.x.ai/developers/grok-4-7 (read 2026-10-03)
 ---
 
 # Grok Build 0.1

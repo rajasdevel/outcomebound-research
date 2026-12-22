@@ -41,6 +41,8 @@ sources:
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://research.meta.ai/blog (read 2026-10-03)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Muse Spark 1.3

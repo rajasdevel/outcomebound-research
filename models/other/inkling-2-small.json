@@ -93,8 +93,8 @@
     {
       "name": "Terminal-Bench 4.1 (Artificial Analysis)",
       "score": 13.6,
-      "setting": "xhigh; value from the model page's data field terminalBench41, not shown in the page text; repeats and harness for this field not read",
-      "harness": "Artificial Analysis",
+      "setting": "xhigh; 66 tasks, passhttps://artificialanalysis.ai/methodology/intelligence-benchmarking1 over three repeats, 500-step cap; for models that it had run on 4.0, Artificial Analysis scores the saved 4.0 runs with the 4.1 verifiers [https://artificialanalysis.ai/methodology/intelligence-benchmarking]",
+      "harness": "mini-swe-agent (Artificial Analysis)",
       "measured_by": "independent",
       "source": "aa-model",
       "read": "2026-12-22"

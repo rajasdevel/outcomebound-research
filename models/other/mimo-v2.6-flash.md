@@ -24,6 +24,10 @@ sources:
   - https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf
   - https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/config.json
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://mimo.mi.com/docs/zh-CN/quick-start/summary/first-api-call (read 2026-10-03)
+  - https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/audio-understanding (read 2026-10-03)
+  - https://mimo.mi.com/docs/en-US/quick-start/usage-guide/multimodal-understanding/video-understanding (read 2026-10-03)
+  - https://ofox.ai/blog/mimo-2-6-api-python-opencode-setup/ (read 2026-10-03)
 ---
 
 # MiMo-V2.6-Flash

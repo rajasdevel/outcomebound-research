@@ -176,7 +176,7 @@
     {
       "name": "Vals Index",
       "score": 61.9,
-      "setting": "max effort (model page default; the page says some benchmarks use other parameters), temperature 1, top_p 0.95, 262,144 max output tokens; index version not stated on the page",
+      "setting": "max effort (model page default; the page says some benchmarks use other parameters), temperature 1, top_p 0.95, 262,144 max output tokens; index v2.3 (board https://www.vals.ai/benchmarks/vals_index)",
       "harness": "Vals AI benchmark harnesses",
       "measured_by": "independent",
       "source": "vals",

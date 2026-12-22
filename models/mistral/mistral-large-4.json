@@ -10,7 +10,7 @@
   "retires": null,
   "weights": "open (Mistral Ecosystem Open-Weight License, a modified MIT licence)",
   "access": [
-    "Mistral API and Mistral Studio (ids mistral-large-4, mistral-large-4-0 and mistral-large-latest; GA on the model page read 2026-12-22)",
+    "Mistral API (Chat Completions and Responses) and Mistral Studio (ids mistral-large-4, mistral-large-4-0 and mistral-large-latest; GA on the model page read 2026-12-22)",
     "Hugging Face weights (Mistral-Large-4-1T-A52B in FP8, published 2026-10-29; Mistral-Large-4-1T-A52B-NVFP4 for Blackwell GPUs)",
     "Mistral Vibe (select mistral-large-4)",
     "Microsoft Foundry (per Mistral's launch post)",
@@ -76,7 +76,7 @@
     {
       "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
       "score": 27.9,
-      "setting": "max; +/-3.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "setting": "the board labels the row max and dates it 2026-10-06; Mistral says Large 4 does not accept max, so the checkpoint and effort are UNVERIFIED; +/-3.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
       "harness": "Claude Code",
       "measured_by": "independent",
       "source": "tbench-40-dec22",
@@ -85,7 +85,7 @@
     {
       "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
       "score": 27.6,
-      "setting": "max; +/-3.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "setting": "the board labels the row max and dates it 2026-10-06; Mistral says Large 4 does not accept max, so the checkpoint and effort are UNVERIFIED; +/-3.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
       "harness": "Claude Code",
       "measured_by": "independent",
       "source": "tbench-41-dec22",

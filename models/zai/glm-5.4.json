@@ -78,8 +78,8 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 46.5,
-      "setting": "max effort; inside the Artificial Analysis index run",
-      "harness": "harness not stated on the page",
+      "setting": "max effort; inside the Artificial Analysis index run; 66 tasks, pass@1 over three repeats, 500-step cap (methodology page, https://artificialanalysis.ai/methodology/intelligence-benchmarking)",
+      "harness": "mini-swe-agent (Artificial Analysis)",
       "measured_by": "independent",
       "source": "az",
       "read": "2026-12-22"
@@ -105,7 +105,7 @@
     {
       "name": "Vals Index",
       "score": 56.09,
-      "setting": "+/-1.33; max effort default, temperature 1, top_p 0.95; rank 26 of 39",
+      "setting": "index v2.3 (board https://www.vals.ai/benchmarks/vals_index); +/-1.33; max effort default, temperature 1, top_p 0.95; rank 26 of 39",
       "harness": "Vals harnesses",
       "measured_by": "independent",
       "source": "vals",

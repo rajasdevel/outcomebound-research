@@ -47,6 +47,7 @@ sources:
   - https://artificialanalysis.ai/models/kimi-k2-7-code
   - https://artificialanalysis.ai/models/comparisons/deepseek-v4-pro-vs-kimi-k3
   - https://blog.frontier.security/chinese-model-kimi-k3-breaks-uk-ai-safety-institute-benchmark-evaluations/
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Kimi K3

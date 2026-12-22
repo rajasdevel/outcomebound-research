@@ -34,6 +34,7 @@ sources:
   - https://developers.openai.com/api/docs/guides/deployment-checklist
   - https://rits.shanghai.nyu.edu/ai/openai-launches-gpt-5-6-family-sol-terra-and-luna-reach-general-availability/
   - https://developers.openai.com/api/docs/models/gpt-6.1-terra
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # GPT-5.6 Terra
