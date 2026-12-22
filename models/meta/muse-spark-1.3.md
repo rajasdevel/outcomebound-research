@@ -113,7 +113,7 @@ harness documentation say that bears on a prompt. Where Meta is silent the secti
 - **The control.** `minimal`, `low`, `medium`, `high`, `xhigh` and `max`, passed as described on the [Meta
   page](README.md#api-surface). `none` returns HTTP 400; there is no way to switch reasoning off [meta-api-reasoning].
   Meta's reasoning page calls `low` recommended for direct-answer tasks [meta-api-reasoning]. A request that sets no
-  level runs at `high` [as-of 2026-12-22] [meta-api-reasoning].
+  level runs at `high` [as-of 2026-12-22] [meta-api-reasoning-1222].
 - **What Meta recommends for agents.** The coding-agent page sets `high`, with `xhigh` and `max` for deeper analysis, a
   `reasoning.summary` of `auto`, and `include: ["reasoning.encrypted_content"]` so reasoning survives multi-turn
   tool loops [meta-api-coding]. Muse Code defaults to `high`; its `ultra` tier delegates to the provider's highest tier
@@ -373,6 +373,7 @@ URLs are on the [Meta page](README.md#sources).
 - [meta-api-models] Models. L. https://dev.meta.ai/docs/models
 - [meta-api-pricing] Pricing and rate limits (read again in full on 2026-10-31). L. https://dev.meta.ai/docs/pricing-rate-limits
 - [meta-api-reasoning] Reasoning. L. https://dev.meta.ai/docs/reasoning
+- [meta-api-reasoning-1222] Reasoning, read 2026-12-22. L. https://dev.meta.ai/docs/reasoning
 - [meta-api-tools] Tool calling. L. https://dev.meta.ai/docs/tool-calling
 - [meta-api-tool-search] Tool search. L. https://dev.meta.ai/docs/tool-search
 - [meta-api-structured] Structured output. L. https://dev.meta.ai/docs/structured-output

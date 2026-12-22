@@ -420,7 +420,7 @@ and run `make render`.
 | Inkling-Small | Thinking Machines Lab | Inkling | unknown | ga | 2026-07-30 | - | [other/inkling-small.md](other/inkling-small.md) |
 | Inkling | Thinking Machines Lab | Inkling | unknown | deprecated (retires 2026-12-14) | 2026-07-15 | - | [other/inkling.md](other/inkling.md) |
 | Jev 1.16 | TypeSafe AI | Jev | 1.16 | preview | 2026-12-16 | - | [typesafe/jev-1.16.0.md](typesafe/jev-1.16.0.md) |
-| Jev 1.14 | TypeSafe AI | Jev | 1.14 | preview | 2026-10-14 | - | [typesafe/jev-1.14.0.md](typesafe/jev-1.14.0.md) |
+| Jev 1.14 | TypeSafe AI | Jev | 1.14 | ga | 2026-10-14 | - | [typesafe/jev-1.14.0.md](typesafe/jev-1.14.0.md) |
 | MiMo-V2.6-Flash | Xiaomi | MiMo Flash | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-flash.md](other/mimo-v2.6-flash.md) |
 | MiMo-V2.6-Pro | Xiaomi | MiMo Pro | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-pro.md](other/mimo-v2.6-pro.md) |
 | GLM-5.4 | Zhipu (GLM) | GLM | 5.4 | ga | 2026-11-23 | - | [zai/glm-5.4.md](zai/glm-5.4.md) |

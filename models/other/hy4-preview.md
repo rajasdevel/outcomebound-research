@@ -72,7 +72,8 @@ workspace); how they load instruction files was not read.
 ### Reasoning and effort
 
 - **Control.** `reasoning_effort` in `chat_template_kwargs`, with `high` as the default for complex tasks and `no_think` for direct answers [hf-hy4].
-  The card names no other level. Its predecessor accepted `no_think`, `low` and `high` with `no_think` the default [hf-hy3].
+  The card names no other level, and the chat template rejects any other value [hf-preview-template]. [as-of 2026-12-22] TokenHub
+  lists `none` and `high` for `hy4-preview`, with `high` the default [tc-reasoning]. Its predecessor accepted `no_think`, `low` and `high` with `no_think` the default [hf-hy3].
 - **Cost of thinking.** The card's known-issues paragraph says the model spends longer than necessary reasoning on complex tasks and tends to
   over-verify its own work; a gateway vendor's blog post says that makes it a poor fit for latency-sensitive use (A) [hf-hy4] [orcarouter-hy4-vllm].
 - **Interleaving and history [as-of 2026-12-22].** The chat template has a `preserved_thinking` variable. Unset, it is true when the request has tools and false when it does not [hf-preview-template]. TokenHub takes `reasoning_effort` `none` or `high` for this model [tc-reasoning]. The serving recipes use a `hy_v4` reasoning parser [hf-hy4].
@@ -172,7 +173,6 @@ comparator and the pair not defined on the card); on DeepSWE it is above DeepSee
 ## Open questions
 
 - Independent runs beyond the two Terminal-Bench rows [as-of 2026-12-22].
-- Whether `low` or other effort levels exist for the preview. The Hy4 weights take only `no_think` and `high` [hf-template] [as-of 2026-12-22].
 - Whether Hy4 fixes the over-verification issue. Its card does not list it and does not say that it is fixed; [hy4.md](hy4.md) records the other differences [hf-hy4-full] [as-of 2026-12-22].
 - Structured-output and tool-choice behaviour. [as-of 2026-12-22] Tencent's pages now give the preview a 64k output cap and a list price of US$0.834 in, 2.501 out and 0.042 cached per million tokens [tc-models] [tc-pricing].
 - Safety behaviour: nothing published.

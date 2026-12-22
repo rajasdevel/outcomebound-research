@@ -107,7 +107,7 @@ AWS says 2.5 has the same API surface as Nova 2 Sonic [L: nova25-service-card]. 
 - Audio: linear PCM, 16-bit, mono, base64. Sample rate 8,000, 16,000 or 24,000 Hz. Frames of about 32 ms [L: nova2-sonic-input-events].
 - Connection: at most 8 minutes. The client renews it and sends saved chat history to continue. Chat history goes in once, after the system prompt and before audio, up to 200 KB in total and 50 KB for one text input [L: nova2-sonic-getting-started, nova2-sonic-chat-history].
 - Concurrency [as-of 2026-12-22]: 20 sessions per AWS account in each Region by default. For Nova 2 Sonic, AWS says the quota cannot be raised. For Nova 2.5 Sonic, its card says to ask the AWS account team for a higher limit. The first Nova Sonic allowed 20 concurrent connections for each customer [L: bedrock-card-nova-2-5-sonic, bedrock-card-nova-2-sonic, nova1-model-specs].
-- Regions [as-of 2026-12-22]: Nova 2.5 Sonic and Nova 2 Sonic in us-east-1, us-west-2, eu-north-1 and ap-northeast-1. Nova 2 Sonic is also offered through Amazon Connect in four more Regions. The first Nova Sonic in us-east-1, eu-north-1 and ap-northeast-1 [L: nova2-release-notes, bedrock-card-nova-sonic, bedrock-card-nova-2-5-sonic].
+- Regions [as-of 2026-12-22]: Nova 2.5 Sonic and Nova 2 Sonic in us-east-1, us-west-2, eu-north-1 and ap-northeast-1. Nova 2 Sonic is also offered through Amazon Connect in four more Regions. The first Nova Sonic was in us-east-1, eu-north-1 and ap-northeast-1 until its end-of-life date, 2026-09-14; access after that date is UNVERIFIED [L: nova2-release-notes, bedrock-card-nova-sonic, bedrock-card-nova-2-5-sonic, bedrock-lifecycle-legacy].
 
 ### Nova 2 Lite [as-of 2026-12-22]
 

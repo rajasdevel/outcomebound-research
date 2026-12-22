@@ -96,7 +96,7 @@ models and name 1.2 only where behaviour differs (the `max` tier and audio). The
 - Levels are `minimal`, `low`, `medium`, `high` and `xhigh`. `max` is listed for 1.3 on the standard tier only, and Meta's
   own 1.2 methodology treats `xhigh` as the maximum available reasoning strength for the model [meta-api-reasoning,
   meta-1-2-methodology]. `none` is unsupported (HTTP 400) [meta-api-reasoning]. A request that sets no level runs at
-  `high` [as-of 2026-12-22] [meta-api-reasoning].
+  `high` [as-of 2026-12-22] [meta-api-reasoning-1222].
 - Muse Code defaults to `high`; Meta's 1.2 benchmarks ran at `xhigh` [meta-muse-code-config, meta-1-2-methodology].
 - Reasoning shares the output budget and is billed as output, and the raw chain of thought is private; see the [Meta
   page](README.md#api-surface) [meta-api-reasoning].
@@ -254,6 +254,7 @@ the [Meta page](README.md#sources).
 - [meta-api-models] Models. L. https://dev.meta.ai/docs/models
 - [meta-api-pricing] Pricing and rate limits. L. https://dev.meta.ai/docs/pricing-rate-limits
 - [meta-api-reasoning] Reasoning. L. https://dev.meta.ai/docs/reasoning
+- [meta-api-reasoning-1222] Reasoning, read 2026-12-22. L. https://dev.meta.ai/docs/reasoning
 - [meta-api-tools] Tool calling. L. https://dev.meta.ai/docs/tool-calling
 - [meta-api-structured] Structured output. L. https://dev.meta.ai/docs/structured-output
 - [meta-api-coding] Coding agents. L. https://dev.meta.ai/docs/coding-agents

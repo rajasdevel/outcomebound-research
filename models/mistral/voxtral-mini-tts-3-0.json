@@ -27,7 +27,7 @@
   },
   "voice": {
     "duplex": "none",
-    "input_audio": "Text with optional inline tags; optional audio: a ref_audio clip for zero-shot cloning (MP3 or WAV, base64, [as-of 2026-12-22] up to 30 seconds [ms-limits-1222]; a few seconds to a few minutes on 2026-10-31). conversation_history turns for contextual delivery are deprecated [ms-apiref-1222] [mistral-tts-formats] [mistral-tts-generate]",
+    "input_audio": "Text with optional inline tags; optional audio: a ref_audio clip for zero-shot cloning (MP3 or WAV, base64, a few seconds to a few minutes on 2026-10-31; [as-of 2026-12-22] the limits page shared between versions gives up to 30 seconds, not confirmed for the 3.0 id [ms-limits-1222]). conversation_history (contextual delivery) is no longer supported [ms-apiref-1222] [mistral-tts-formats] [mistral-tts-generate]",
     "output_audio": "mp3 (offline default), wav (realtime default), pcm, flac or opus; mono at 24 kHz [mistral-tts-formats] [mistral-tts-realtime]",
     "voices": "36 Voxtral 3 preset voices (realtime default voice_447), the 30 Voxtral 2 preset IDs (4 speakers, one ID per emotion), zero-shot clones and saved voices, and professional voice cloning from 30 minutes to 3 hours of audio [mistral-tts-voices] [mistral-voices-concept]",
     "languages": [

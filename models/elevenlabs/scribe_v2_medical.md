@@ -101,7 +101,7 @@ As for Scribe v2. The model is HIPAA-eligible. Business Associate Agreements are
 
 ### Migrating from the previous generation
 
-There is no earlier medical model. To move from Scribe v2, change `model_id`. The price is the same as for Scribe v2: [as-of 2026-12-22] US$0.20 per hour (US$0.22 on 2026-10-03) [el-models] [el-pricing-1222].
+There is no earlier medical model. To move from Scribe v2, change `model_id`. The price is the same as for Scribe v2: [as-of 2026-12-22] US$0.20 per hour on self-serve and Business plans (US$0.22 on 2026-10-03) [el-models] [el-pricing-1222].
 
 ## What the system card reports
 

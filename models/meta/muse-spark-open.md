@@ -26,7 +26,7 @@ model with 816 billion parameters (42 billion active per token), text, image, vi
 1,048,576-token context. Meta builds it for coding and agent work. It is a class of its own here (Muse Spark Open),
 because Meta does not give it a Muse Spark version number and does not serve it on its own API. It does not replace a
 model; Muse Glimmer stays Meta's small open model line, now at [version 1.5](muse-glimmer-1.5-30b.md) [as-of
-2026-12-22]. L [meta-spark-open-post]
+2026-12-22] (<https://dev.meta.ai/docs/muse-glimmer>, read 2026-12-22). L [meta-spark-open-post]
 [meta-spark-open-docs] [meta-api-models]
 
 ## At a glance

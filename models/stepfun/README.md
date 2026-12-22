@@ -85,7 +85,7 @@ StepFun publishes technical reports on arXiv for the 2.5 family (2026-05-22) and
 ## Family-wide behaviour
 
 - Real-time conversation supports Chinese and English only. StepFun labels other languages as preview for its speech synthesis and recognition models. The 2.5 model page says English only [step-audio-models] [step-realtime-api] [step-25-realtime].
-- The realtime models share seven system voices. The API reference also accepts cloned voices; the 2.5 model page says only the seven listed IDs are valid for that model. The voice must be set before the model speaks and cannot change after. A value outside the list gives a 400 error [step-realtime-api] [step-25-realtime].
+- The realtime models share seven system voices. The API reference also accepts a cloned voice that the session model supports. [as-of 2026-12-22] For `stepaudio-2.5-realtime` the two pages disagree: the reference says to clone with `stepaudio-2.5-tts`, and the model page says only the seven listed IDs are valid. Whether 2.5 accepts a cloned ID is UNVERIFIED. The voice must be set before the model speaks and cannot change after. A value outside the list gives a 400 error [step-realtime-api] [step-25-realtime].
 - On the realtime API, server VAD is off by default, with a silence setting of 100 ms [step-realtime-api].
 - [as-of 2026-12-22] The preview ids of StepAudio 3 Realtime, Chat, Gen and Music stop working on 2026-12-31 (UTC+8) [step-release].
 - [as-of 2026-12-22] StepFun's lifecycle page lists retirements on 2026-07-08 (text, vision and image models) and 2026-10-10 (image models), and scheduled retirements on 2026-12-24 (`stepaudio-2.5-realtime`, expected) and 2026-12-31 (the four StepAudio 3 preview ids) [step-lifecycle].

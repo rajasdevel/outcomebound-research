@@ -143,7 +143,7 @@ This folder holds the models of makers that have no folder of their own. Six mak
 | Maker | Class | Generation | Model | Status | Notes |
 | --- | --- | --- | --- | --- | --- |
 | Tencent | Tencent Hy | 3 | [Hy3](hy3.md) | GA, open weights | 295B total, 21B active, 256K context, text only; the generation before Hy4 |
-| Tencent | Tencent Hy | 4 | [Hy4](hy4.md) (`hy4`) | GA, open weights (Tencent Hy License 1.0) | 770B backbone, 49B active, 1M context; text, image and video in; first served 2026-11-04, weights 2026-11-20 [hf-hy4-full] [technode-hy4] [as-of 2026-12-22] |
+| Tencent | Tencent Hy | 4 | [Hy4](hy4.md) (`hy4`) | GA, open weights (Tencent Hy License 1.0) | 770B backbone, 49B active, 1M context; text and image in, video with SGLang but not listed on TokenHub [sglang-hy4] [tc-models]; first served 2026-11-04, weights 2026-11-20 [hf-hy4-full] [technode-hy4] [as-of 2026-12-22] |
 | Tencent | Tencent Hy Flash | 4 | [Hy4 flash](hy4-flash.md) (`hy4-flash`) | GA, open weights (Tencent Hy License 1.0) | 220B total (64B of it Engram tables), about 12B active, 1M context; text and image in; 2026-11-16 [hf-hy4-flash] [technode-hy4-flash] [as-of 2026-12-22] |
 | Tencent | Tencent Hy | 4 | [Hy4 preview](hy4-preview.md) | deprecated preview, replaced by Hy4; TokenHub marks it to be discontinued; open weights | 770B total, 49B active, 1M context, text only; 2026-08-28; follows Hy3 [tc-models] [as-of 2026-12-22] |
 | Thinking Machines Lab | Inkling | none numbered | [Inkling](inkling.md) | GA, open weights; Tinker retired it on 2026-12-14 [tinker-deprecations] [as-of 2026-12-22] | 975B total, 41B active; text, image and audio in |
@@ -249,7 +249,7 @@ For the six makers of language and speech-to-speech models, one guide section on
 | OpenMOSS | the Hugging Face model card | required `instruction` field, decoding settings |
 | Soul AI Lab | the GitHub README, the Hugging Face cards and example scripts | JSON script of turns, five paralinguistic tags, dialect prompt |
 
-How the advice has moved: Tencent's default flipped from direct answers (Hy3) to thinking (Hy4 preview) [hf-hy3] [hf-hy4], and Hy4 and Hy4 flash keep thinking as the default [as-of 2026-12-22] [hf-hy4-full] [hf-hy4-flash] [tc-reasoning]; Xiaomi's docs treat V2.5 and V2.6 alike (thinking on by default, sampling fixed while thinking is on) [mimo-docs-thinking]. Nothing in this folder compares guides across releases beyond that.
+How the advice has moved: in Tencent's weights the default flipped from direct answers (Hy3) to thinking (Hy4 preview) [hf-hy3] [hf-hy4], and Hy4 and Hy4 flash keep thinking as the default [as-of 2026-12-22] [hf-hy4-full] [hf-hy4-flash], while on TokenHub `hy3` too defaults to `high` [tc-reasoning]; Xiaomi's docs treat V2.5 and V2.6 alike (thinking on by default, sampling fixed while thinking is on) [mimo-docs-thinking]. Nothing in this folder compares guides across releases beyond that.
 
 ## System-card practice
 

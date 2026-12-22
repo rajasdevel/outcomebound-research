@@ -554,10 +554,10 @@ L.
   its older AI speech classifier on unmodified ElevenLabs audio. It gives no figure for the watermark check
   [vd-el-detector]. L.
 - **Gaps.** The statement on SynthID was found on the Google launch post and not on the three Google
-  documentation pages [vd-g-tts, vd-g-design, vd-g-repl, vd-g-blog]. The xAI, Mistral and MiniMax pages
-  read give no watermark statement [vd-xai-tts, vd-mistral, vd-mm-t2a]. L.
-- **Voxtral Mini TTS 3.1 [as-of 2026-12-22].** A `watermarking` request field adds a mark that says the audio
-  is AI-generated. It is off by default (<https://docs.mistral.ai/studio/audio/text-to-speech/generate-speech>, read 2026-12-22). L.
+  documentation pages [vd-g-tts, vd-g-design, vd-g-repl, vd-g-blog]. The xAI and MiniMax pages
+  read, and the Mistral pages read before 2026-12-22, give no watermark statement [vd-xai-tts, vd-mistral, vd-mm-t2a]. L.
+- **Mistral speech generation [as-of 2026-12-22].** A `watermarking` request field adds an inaudible watermark, and Content
+  Credentials in WAV, MP3 and FLAC files. It is off by default. The guide is shared between Voxtral versions (<https://docs.mistral.ai/studio/audio/text-to-speech/generate-speech>, read 2026-12-22). L.
 - **European Union.** Article 50 of the AI Act says that people must be told when they interact with an AI
   system, unless this is obvious. It says providers of systems that generate synthetic audio must mark the
   output in a machine-readable form that is detectable, where this is technically feasible. It applies from

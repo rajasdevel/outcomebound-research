@@ -157,7 +157,7 @@ the text tagged [as-of 2026-10-31] or [as-of 2026-12-22].
 | Qwen Omni | 3.5 | [Qwen3.5-Omni-Flash](qwen3.5-omni-flash.md) | closed, hosted; text, image, audio and video in, text and speech out; no thinking mode [qwencloud-page-35omni-flash] |
 | Qwen Omni Realtime | 3.8 | [Qwen3.8-Omni-Flash-Realtime](qwen3.8-omni-flash-realtime.md) | closed, hosted; realtime audio and video in, speech and text out over WebSocket, WebRTC and AOQ; Alibaba calls it full-duplex [qwencloud-page-38rt] |
 | Qwen Omni Realtime | 3.5 | [Qwen3.5-Omni-Plus-Realtime](qwen3.5-omni-plus-realtime.md) | closed, hosted; the Plus tier; the Flash tier's realtime endpoint is covered in the Qwen3.5-Omni-Flash file [qwencloud-page-35plus-rt] |
-| Qwen Audio Live | 3.1 | [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) | [as-of 2026-12-22] `qwen-audio-3.1-live`, hosted full-duplex voice that hands work to a backend (the application, or a Responses API model); a press report calls it a preview, and the QwenCloud guide read gives no such label; 2026-11-23 [qc-changelog-1222] [qc-live-1222] [dataconomy-live] |
+| Qwen Audio Live | 3.1 | [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) | [as-of 2026-12-22] `qwen-audio-3.1-live`, hosted voice that hands work to a backend (the application, or a Responses API model); full duplex needs `qwen-audio-4.0-realtime-preview` as the speaking model with `turn_detection.type` set to `duplex` [qc-live-events-1222]; a press report calls it a preview, and the QwenCloud guide read gives no such label; 2026-11-23 [qc-changelog-1222] [qc-live-1222] [dataconomy-live] |
 | Qwen Audio Realtime | 3.1 | [Qwen-Audio-3.1-Realtime-Plus](qwen-audio-3.1-realtime-plus.md) | closed, hosted; audio and text in, speech and text out; full-duplex per Alibaba; 2026-09-20 [qwencloud-page-audio31] |
 | Qwen Audio Realtime | 3.0 | [Qwen-Audio-3.0-Realtime-Plus](qwen-audio-3.0-realtime-plus.md) | closed, hosted; 2026-08-10 [qwencloud-page-audio30plus] |
 | Qwen Audio Realtime Flash | 3.1 | [Qwen-Audio-3.1-Realtime-Flash](qwen-audio-3.1-realtime-flash.md) | [as-of 2026-10-31] closed, hosted; the lower-cost tier, 2026-10-27; 262K context; the one Qwen-Audio realtime model on which tools and web search run together [qwencloud-changelog-1031] [qwencloud-page-audio31flash] |
@@ -326,12 +326,14 @@ joined before parsing; tool descriptions are billed as input. QwenCloud's best p
 that tracks tool selection and argument accuracy, refine tool descriptions and the system prompt before changing
 models, pass no more than 20 tools (with a routing layer in front of a larger library), default to read-only
 tools, ask a person to confirm irreversible actions, and give each step its own timeout [qwencloud-fn-calling]. Built-in tools (web search, web
-extractor, code interpreter, image search, PDF parsing, web fetch) are switched on, for the 3.x models, with `enable_search` on Chat
-Completions or entries in the `tools` array on Responses; Chat Completions returns no search sources;
-Qwen3.8 models do not support the `agent` search strategy on Chat Completions; the agent strategy costs
-US$10 per 1,000 calls [qwencloud-search]. [as-of 2026-12-22] `qwen4-max` and `qwen4-35b-a3b` do not support the `agent` or
-`agent_max` strategies that the guide gives for Chat Completions and DashScope; search with them runs through the
-`web_search` tool on Responses or Anthropic Messages [qc-search-1222].
+extractor, code interpreter, image search, PDF parsing, web fetch) are entries in the `tools` array on Responses;
+Chat Completions returns no search sources; the agent search strategy costs US$10 per 1,000 calls [qwencloud-search].
+[as-of 2026-12-22] Web search depends on the model and the protocol. `enable_search` with the `agent` or `agent_max`
+strategy (Chat Completions and DashScope) turns on web search only, for models such as the Qwen3.7 Max, Plus and Flash
+models; Qwen3.8-Omni-Flash takes `agent` only. The guide marks it not supported for `qwen4-max`, `qwen4-35b-a3b`,
+Qwen3.8-Max, Max-0902, Flash, 2.4T-A95B and 27B: with these, use the `web_search` tool on Responses or Anthropic
+Messages. In Singapore, `qwen4-35b-a3b` and `qwen3.8-max` search only in an International workspace. The guide has a
+table for each region [qc-search-1222].
 
 **Structured output.** JSON Object mode needs the word "JSON" in a message and is offered on most Qwen models,
 the open Qwen3.8 models and Coder models among them. JSON Schema mode (strict) is limited to the Qwen3.8-Max,
@@ -357,8 +359,9 @@ mode, session cache, caches a Responses API conversation when the request carrie
 `x-dashscope-session-cache: enable` [qwencloud-cache].
 
 **Images and video.** Image tokens are height times width divided by 32 times 32, plus 2; most models take
-up to 16 million pixels per image. [as-of 2026-12-22] On the Qwen4 Max, Plus and Flash models `detail` defaults to `high` (up to 16,777,216 pixels) and `low` or
-`auto` cap at 2,621,440 [qc-chat-1222]. By default an image on the 3.x Max, Flash, 3.7, 3.6 and 3.5 models is scaled to at most 2,621,440 pixels; raising
+up to 16 million pixels per image. [as-of 2026-12-22] On `qwen4-max`, when `max_pixels` is not set, `detail` defaults to `high` (up to 16,777,216 pixels) and `low` or
+`auto` cap at 2,621,440; an explicit `max_pixels` takes priority. The reference gives the `detail` rule for Max, Plus and Flash
+models from Qwen4 on; Max is the only one released [qc-chat-1222] [qc-changelog-1222]. By default an image on the 3.x Max, Flash, 3.7, 3.6 and 3.5 models is scaled to at most 2,621,440 pixels; raising
 `max_pixels` (up to 16,777,216) or setting `vl_high_resolution_images` keeps more detail at a higher token cost.
 Video frames are sampled at `fps` 2 by default (range 0.1 to 10) [aliyun-vision] [qwencloud-vision]. The two sites
 differ on image counts: Model Studio gives 2,048 images per request for Max, Max-0902, Flash and 3.7-Plus, while
@@ -369,11 +372,17 @@ to 2 hours or 2 GB for these models and Omni-Flash, and up to 64 videos per requ
 **Batch, limits and data.** The Batch API charges 50% of the real-time price, takes up to 50,000 requests
 or 500 MB per file with a 24-hour to 14-day window; its page names `qwen-max`, `qwen-plus`, `qwen-flash` and
 `qwen-turbo`, so whether a Qwen3.8 id can be batched under that name is not stated there [qwencloud-batch].
-[as-of 2026-12-22] The pricing page gives `qwen4-max` batch prices for China North 2 (Beijing) only [qc-pricing-1222].
+[as-of 2026-12-22] The 50% rate is the standing price of Batch File, which is asynchronous and runs in Singapore
+(International scope) and China North 2 (Beijing). Batch Chat waits for the result; its list price equals the real-time
+price, with a limited-time 50% discount, in Beijing only. The page gives `qwen4-max` batch prices for Beijing only
+[qc-pricing-1222].
 Rate limits sit on the model pages (for example 2M tokens and 15K requests per minute for Max). QwenCloud's
 security page states TLS 1.2 or later in transit, AES-256 for stored account data and automatic
 content moderation of every request and response; it does not state retention periods, whether prompts
-train models, data residency or zero-retention options [qwencloud-security]. [as-of 2026-12-22] A blocked request returns HTTP
+train models, data residency or zero-retention options [qwencloud-security]. [as-of 2026-12-22] The Regions page does
+give the location: the region is where requests are received and data is stored, and the deployment scope of the workspace
+(in Beijing, of the model) sets where inference runs. The Global scope can use any node, including the Chinese mainland
+[qc-regions-1222]. A blocked request returns HTTP
 400 with a code such as `data_inspection_failed` or `custom_role_blocked` [qc-safety-1222].
 
 **Realtime API.** The Omni and Qwen-Audio realtime models share one WebSocket endpoint, `wss://maas.qwencloudapi.com/api-ws/v1/realtime?model=<id>`, with a bearer key and OpenAI-style events (`session.update`, `input_audio_buffer.append`, `response.audio.delta`). The Omni and Qwen-Audio realtime models also run over WebRTC and AOQ, a QUIC-based transport whose client platforms are Android, iOS and HarmonyOS. The guide says WebRTC access is by allowlist only. Audio is PCM, 16 kHz in and 24 kHz out. Turn detection is `server_vad`, `semantic_vad` (Omni) or `smart_turn` (Qwen-Audio), or manual. A Qwen-Audio realtime call needs a Singapore-region key. Billing for these models is per token with separate audio, text and image rates; each page lists its own [qwencloud-rt-overview] [qwencloud-rt-guide] [qwencloud-audio-guide].

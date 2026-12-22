@@ -36,7 +36,7 @@
     "turn_detection": "none: a batch model for finished recordings; [as-of 2026-12-22] Scribe v3 Live serves live audio [el-stt-1222]",
     "interruption": "not applicable to a transcription model",
     "latency": "Batch model, so no latency figure; [as-of 2026-12-22] Artificial Analysis measures a median speed factor of 100.9 seconds of audio per second of processing [aa-stt-board-1222]. Files over 8 minutes are split into chunks, at most three at a time [el-stt-1222]",
-    "session_limit": "[as-of 2026-12-22] Up to 15 hours per file (all channels combined in multichannel mode), file under 5 GB, up to 5 channels [el-stt-1222] [el-api-stt-1222]"
+    "session_limit": "[as-of 2026-12-22] Up to 15 hours per file in standard mode, and under 15 hours for all channels combined in multichannel mode (up to 5 channels); file under 5 GB, or below 2 GB through the deprecated cloud_storage_url field [el-stt-1222] [el-api-stt-1222]"
   },
   "reasoning": {
     "control": "none",
@@ -47,7 +47,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "Per hour of audio, not per token. [as-of 2026-12-22] US$0.20 per hour; keyterm prompting US$0.050 and transcript editing US$0.066 per hour (US$0.22, 0.05 for keyterms and 0.07 for entity detection on 2026-10-03) [el-pricing-1222]. The 2026-11-17 changelog limits the base price to self-serve and Business plans [el-changelog-1222]. The API reference states surcharges of 20% for keyterms, 30% for transcript editing and 10% for speaker roles [el-api-stt-1222]. Artificial Analysis lists US$3.67 per 1,000 minutes, the earlier rate [aa-stt-board-1222]"
+    "notes": "Per hour of audio, not per token. [as-of 2026-12-22] US$0.20 per hour; keyterm prompting US$0.050 and transcript editing US$0.066 per hour (US$0.22, 0.05 for keyterms and 0.07 for entity detection on 2026-10-03) [el-pricing-1222]. The 2026-11-17 changelog limits the base price to self-serve and Business plans [el-changelog-1222]. The API reference states surcharges of 20% for keyterms, 30% for transcript editing and 10% for speaker roles [el-api-stt-1222]; at US$0.20 the first two give US$0.040 and US$0.060, not the pricing page's US$0.050 and US$0.066, so which one is billed is UNVERIFIED. Artificial Analysis lists US$3.67 per 1,000 minutes, the earlier rate [aa-stt-board-1222]"
   },
   "benchmarks": [
     {

@@ -84,7 +84,7 @@ rate for either behaviour. L [meta-wonder-post]
 
 The control is `reasoning_effort` (Chat Completions) or `reasoning.effort` (Responses), with the levels `minimal`,
 `low`, `medium`, `high`, `xhigh` and `max`. `none` returns HTTP 400. When the parameter is omitted the level is `max`
-[as-of 2026-12-22]. `max` goes beyond `xhigh`, bills at the same per-token price, and gives a larger share of output to reasoning
+[as-of 2026-12-22] [meta-api-reasoning-1222]. `max` goes beyond `xhigh`, bills at the same per-token price, and gives a larger share of output to reasoning
 tokens, so Meta advises a generous output limit. Meta suggests `max` on Muse Wonder for the hardest problems, such as a
 concurrency bug or a large migration. `max` on `muse-wonder-1.0` does not select Muse Wonder Full. L [meta-api-reasoning]
 
@@ -209,6 +209,7 @@ All read on 2026-10-31. Kinds: L lab, M independent measurement, A reseller or p
 - [meta-api-models] Meta Model API, models. L. https://dev.meta.ai/docs/models
 - [meta-api-pricing] Pricing and rate limits. L. https://dev.meta.ai/docs/pricing-rate-limits
 - [meta-api-reasoning] Reasoning. L. https://dev.meta.ai/docs/reasoning
+- [meta-api-reasoning-1222] Reasoning, read 2026-12-22. L. https://dev.meta.ai/docs/reasoning
 - [meta-api-coding] Coding agents. L. https://dev.meta.ai/docs/coding-agents
 - [meta-api-computer-use] Computer use. L. https://dev.meta.ai/docs/computer-use
 - [meta-api-frameworks] Agent frameworks. L. https://dev.meta.ai/docs/agent-frameworks

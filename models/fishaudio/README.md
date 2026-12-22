@@ -38,7 +38,7 @@ Fish Audio sells a text-to-speech API, speech-to-text APIs, a full-duplex speech
 | --- | --- | --- | --- |
 | Fish Audio S Pro | [S3 Pro](s3-pro.md) (`s3-pro`) | 2026-12-02 | GA, hosted; recommended and default text-to-speech model; 68 languages [fish-s3] [fish-changelog] [as-of 2026-12-22] |
 | Fish Audio Drama | [Drama 3](drama-3.md) (`drama-3`) | 2026-10-13 | GA, hosted and open weights; directed performances and multiple speakers [fish-drama3-docs] [fish-changelog] [as-of 2026-12-22] |
-| Fish Audio Live | [Live 3](live-3.md) (`live-3`) | 2026-11-10 (Agent Platform); Duplex API 2026-12-07 | GA, hosted; full duplex, your own language model [fish-duplex] [fish-changelog] [as-of 2026-12-22] |
+| Fish Audio Live | [Live 3](live-3.md) (`live-3`) | 2026-11-10 (Agent Platform); Duplex API 2026-12-07 | GA, hosted; full duplex; the Duplex API needs your own language model, and the Agent Platform offers one of Fish Audio's too [fish-duplex] [fish-changelog] [as-of 2026-12-22] |
 | Fish Audio Realtime Mini | [Realtime1-Mini](realtime-1-mini.md) (`realtime-1-mini`) | 2026-12-14 | GA, hosted; speech-to-speech voice agent; open weights for the reasoning model and the turn detector only [fish-realtime] [fish-hf-thinker] [fish-changelog] [as-of 2026-12-22] |
 | Fish Audio S Pro | [S2.1 Pro](s2.1-pro.md) (`s2.1-pro`) | 2026-06-23 | listed as legacy, still served; 83 languages [fish-models-1222] [fish-blog-s21] [as-of 2026-12-22] |
 | Fish Audio S Pro | [S2 Pro](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/fishaudio/s2-pro.md) (`s2-pro`) | 2026-03-09 | listed as legacy, still served; open weights under a research licence. Its file was removed from this library (two generations of each class); the link is the last revision [fish-models-1222] [fish-hf-s2] [as-of 2026-12-22] |
@@ -49,13 +49,13 @@ Fish Audio sells a text-to-speech API, speech-to-text APIs, a full-duplex speech
 
 ## API surface
 
-- **Text to speech [as-of 2026-12-22].** `POST /v1/tts` (and the with-timestamps routes and the `/v1/tts/live` WebSocket) with a Bearer key and the model in a `model` header, not in the body. A missing or unknown header value is served and billed as `s3-pro`; before 2026-12-08 it was `s2.1-pro`. Send `model: s2.1-pro` to keep S2.1 Pro [fish-openapi-1222] [fish-changelog]. The overview lists only `POST /v1/tts` for Drama 3; the WebSocket schema also accepts it [fish-models-1222] [fish-openapi-1222].
+- **Text to speech [as-of 2026-12-22].** `POST /v1/tts` (and the with-timestamps routes and the `/v1/tts/live` WebSocket) with a Bearer key and the model in a `model` header, not in the body. On a WebSocket from a browser or client app, use `?model=<id>` or the `"model", "<id>"` subprotocol pair. A request that selects no model, or an unknown one, is served and billed as `s3-pro`; before 2026-12-08 it was `s2.1-pro`. Select `s2.1-pro` to keep S2.1 Pro [fish-openapi-1222] [fish-changelog]. The overview lists only `POST /v1/tts` for Drama 3; the WebSocket schema also accepts it [fish-models-1222] [fish-openapi-1222].
 - **Live 3 [as-of 2026-12-22].** The Duplex API, `wss://api.fish.audio/v1/duplex/converse`, in 8 languages; also the Agent Platform (`voice.engine: "live3"`) [fish-models-1222] [fish-duplex].
 - **Realtime1-Mini [as-of 2026-12-22].** `wss://api.fish.audio/v1/realtime?model=realtime-1-mini` (OpenAI Realtime protocol, GA event names) or `POST /v1/chat/completions` [fish-realtime].
 - **Text-to-speech WebSocket events.** The text-to-speech WebSocket takes `start`, `text`, `flush` and `stop` events [fish-openapi].
 - **Voices.** Saved voice models, inline references, a voice library, and voice design candidates (`voice-design-1`) [fish-openapi] [fish-voice-design].
-- **Price basis [as-of 2026-12-22].** Text to speech is per million UTF-8 bytes of input text: US$15 for `s3-pro`, `s2.1-pro`, `s2-pro` and `s1`, US$50 for `drama-3`, US$0 for `s3-pro-free`. With a pronunciation dictionary that has alias rules, the bill counts the text after replacement. `live-3` is US$1.00 per session hour. The Realtime WebSocket is US$1.20 per session hour; Chat Completions is billed per token [fish-pricing-1222].
-- **Concurrency [as-of 2026-12-22].** The limit follows the plan: 5 requests pay as you go, 10 Starter, 15 Growth, 50 Scale, custom for Enterprise. Topping up credit does not raise it [fish-pricing-1222].
+- **Price basis [as-of 2026-12-22].** Text to speech is per million UTF-8 bytes of input text: US$15 for `s3-pro`, `s2.1-pro`, `s2-pro` and `s1`, US$50 for `drama-3`, US$0 for `s3-pro-free`. With a pronunciation dictionary that has alias rules, the bill counts the text after replacement. `live-3` on the Duplex API is US$1.00 per session hour. The Realtime WebSocket is US$1.20 per session hour; Chat Completions is billed per token [fish-pricing-1222].
+- **Concurrency [as-of 2026-12-22].** API concurrent requests follow the plan: 5 pay as you go, 10 Starter, 15 Growth, 50 Scale, custom for Enterprise. Agent Platform calls have their own limits. Topping up credit does not raise it [fish-pricing-1222].
 
 ## Prompting guides
 

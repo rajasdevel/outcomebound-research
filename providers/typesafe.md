@@ -87,8 +87,10 @@ First-party, so the full feature set. Against a generative API, much does not ex
 - **Vision, audio.** **[as-of 2026-10-27]** Images (PNG or JPEG) are accepted by 1.13 and 1.14 as a
   preview behind the header `TypeSafe-Danger-Zone-Images: true`, and 1.14 adds a preview Box question;
   TypeSafe calls neither ready for production. The System One concept page said text only on
-  2026-10-28. No audio. [images, jev114, system-one-oct28] [as-of 2026-12-22] 1.16 reads images and
-  Box too, and the concept page now says Jev understands images. [models-dec22, system-one-dec22]
+  2026-10-28. No audio. [images, jev114, system-one-oct28] [as-of 2026-12-22] 1.16 takes images and
+  Box questions too, behind the same header on each request and still not called ready for production
+  (<https://docs.typesafe.ai/images.md>, read 2026-12-22); the concept page now says Jev understands
+  images. [models-dec22, system-one-dec22]
 - **Streaming.** Not found in the pages read.
 
 ## Pricing

@@ -10,7 +10,7 @@
   "retires": null,
   "weights": "closed",
   "access": [
-    "Fish Audio API: POST /v1/tts and a WebSocket live endpoint, `model` header s2.1-pro; legacy free tier `s2.1-pro-free`, replaced by `s3-pro-free` and still served (2026-12-22) [fish-deprecations]",
+    "Fish Audio API: POST /v1/tts and a WebSocket live endpoint, `model` header s2.1-pro (or the `model` query parameter or subprotocol pair on a WebSocket from a browser or client app); legacy free tier `s2.1-pro-free`, replaced by `s3-pro-free` and still served (2026-12-22) [fish-deprecations]",
     "Fish Audio web app and Voice Agents platform"
   ],
   "context_window": null,
