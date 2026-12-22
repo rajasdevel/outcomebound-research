@@ -2,545 +2,825 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release; prices, defaults and beta headers are VOLATILE)
 sources:
-  - https://platform.claude.com/docs/en/about-claude/model-deprecations.md (read 2026-12-20)
-  - https://platform.claude.com/docs/en/release-notes/overview#november-30-2026 (read 2026-12-01)
-  - https://platform.claude.com/docs/en/models/overview
-  - https://www.anthropic.com/claude-haiku-5-5
-  - https://platform.claude.com/docs/en/models/haiku-5-5/overview
-  - https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5
-  - https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide
-  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
-  - https://www.anthropic.com/claude/mythos
-  - https://www.anthropic.com/document/claude-haiku-5-5-system-card
-  - https://platform.claude.com/docs/en/about-claude/models/overview
-  - https://platform.claude.com/docs/en/about-claude/model-deprecations
-  - https://platform.claude.com/docs/en/about-claude/pricing
-  - https://platform.claude.com/docs/en/release-notes/overview
-  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  - https://platform.claude.com/docs/en/models/overview (read 2026-12-22)
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-22)
+  - https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22)
+  - https://platform.claude.com/docs/en/release-notes/overview (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/effort-per-message (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/thinking/titles (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/preserved-thinking (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/structured-outputs (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-caching (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/task-budgets (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/context-windows (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/vision (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/fast-mode (read 2026-12-22)
+  - https://platform.claude.com/docs/en/manage-claude/api-and-data-retention (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing (read 2026-12-22)
+  - https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence (read 2026-12-22)
+  - https://code.claude.com/docs/en/model-config (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/fable-5-2/migration-guide (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide (read 2026-12-22)
+  - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 (read 2026-12-22)
+  - https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card (read 2026-12-22)
+  - https://metr.org/time-horizons/ (read 2026-12-22)
+  - https://platform.claude.com/docs/en/api/migration-2026-10-21 (read 2026-10-31)
+  - https://platform.claude.com/docs/en/models/fable-5-2/overview (read 2026-11-24)
+  - https://www.anthropic.com/claude-fable-and-mythos-5-2 (read 2026-11-24)
+  - https://www.anthropic.com/claude/mythos (read 2026-10-09)
+  - https://www.anthropic.com/claude-haiku-5-5 (read 2026-10-09)
+  - https://platform.claude.com/docs/en/models/haiku-5-5/overview (read 2026-10-09)
+  - https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 (read 2026-10-09)
+  - https://www.anthropic.com/document/claude-haiku-5-5-system-card (read 2026-10-09)
+  - https://platform.claude.com/docs/en/build-with-claude/thinking
+  - https://platform.claude.com/docs/en/build-with-claude/extended-thinking
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5
-  - https://platform.claude.com/docs/en/models/fable-5-1/overview
-  - https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1
-  - https://platform.claude.com/docs/en/models/fable-5/overview
-  - https://platform.claude.com/docs/en/models/fable-5/introducing-claude-fable-5-and-claude-mythos-5
-  - https://platform.claude.com/docs/en/models/opus-5-5/overview
-  - https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5
-  - https://platform.claude.com/docs/en/models/opus-5/overview
-  - https://platform.claude.com/docs/en/models/sonnet-5-5/overview
-  - https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5
-  - https://platform.claude.com/docs/en/models/sonnet-5/overview
   - https://platform.claude.com/docs/en/models/haiku-4-5/overview
-  - https://platform.claude.com/docs/en/models/haiku-4-5/migration-guide
-  - https://platform.claude.com/docs/en/build-with-claude/effort
-  - https://platform.claude.com/docs/en/build-with-claude/thinking
-  - https://platform.claude.com/docs/en/build-with-claude/extended-thinking
-  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
-  - https://platform.claude.com/docs/en/build-with-claude/structured-outputs
-  - https://platform.claude.com/docs/en/build-with-claude/vision
-  - https://platform.claude.com/docs/en/build-with-claude/context-windows
-  - https://platform.claude.com/docs/en/build-with-claude/prompt-caching
-  - https://platform.claude.com/docs/en/build-with-claude/task-budgets
-  - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages
-  - https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
-  - https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence
-  - https://code.claude.com/docs/en/model-config
+  - https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1
+  - https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5
   - https://www.anthropic.com/claude-fable-and-mythos-5-1
   - https://www.anthropic.com/claude-opus-5-5
-  - https://www.anthropic.com/claude-sonnet-5-5
   - https://www.anthropic.com/news/redeploying-fable-5
   - https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card
-  - https://www.anthropic.com/claude-fable-5-mythos-5-system-card
   - https://www.anthropic.com/claude-opus-5-5-system-card
-  - https://www.anthropic.com/claude-opus-5-system-card
   - https://www.anthropic.com/document/claude-sonnet-5-5-system-card
-  - https://www.anthropic.com/claude-sonnet-5-system-card
   - https://www.anthropic.com/claude-haiku-4-5-system-card
+  - https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card (read 2026-12-22)
   - https://artificialanalysis.ai/articles/claude-sonnet-5-5
-  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
-  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
-  - https://artificialanalysis.ai/agents/coding
-  - https://metr.org/time-horizons/
-  - https://platform.claude.com/docs/en/build-with-claude/fast-mode (read 2026-10-31)
-  - https://platform.claude.com/docs/en/api/migration-2026-10-21 (read 2026-10-31)
-  - https://platform.claude.com/docs/en/models/fable-5-2/overview (read 2026-11-24)
-  - https://platform.claude.com/docs/en/models/fable-5-2/migration-guide (read 2026-11-24)
-  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 (read 2026-11-24)
-  - https://www.anthropic.com/claude-fable-and-mythos-5-2 (read 2026-11-24)
 ---
 
 # Anthropic models
 
-Anthropic's Claude models are served through its own API (the Messages API), through Amazon Bedrock,
-Google Cloud, Microsoft Foundry and Claude Platform on AWS, and through Anthropic's apps and Claude Code.
-This folder covers models in four classes: Fable, Opus,
-Sonnet and Haiku. This page carries what holds for all of them: the lineage, the API surface, what
-the maker's prompting guides say, how to read a system card, and the behaviour the models share. Each
-model file says what differs for its model and links back here.
+Anthropic serves the Claude models through its own API (the Messages API), through Amazon Bedrock,
+Google Cloud, Microsoft Foundry and Claude Platform on AWS, and through its apps and Claude Code.
+This folder covers four classes: Fable, Opus, Sonnet and Haiku. This page carries what holds across
+them: the lineage, the API surface, the prompting guides, how to read a system card and the shared
+behaviour. Each model file says what differs for its model and links back here.
+
+A passage tagged [as-of 2026-12-22] was checked on that day. An untagged passage, or one with an
+older tag, was not read again against its source.
 
 ## Models and lineage
 
-Anthropic sells four classes, from the largest to the smallest. Fable is the frontier class, and its
-weights are the same as those of Mythos, a second configuration with fewer safeguards that Anthropic
-offers only to verified organizations. Mythos 5 and 5.1 have no cards here because restricted access is
-outside the general-availability/public-preview rule, not because those configurations have no users.
-Fable and Mythos share weights but have different safeguards; that difference can change results.
-[as-of 2026-10-09] (L) [mythos-current] Opus is
-the class for long-running agentic coding and knowledge work. Sonnet pairs speed with capability. Haiku is
-the small, fast class. [models-overview, ann-fable51]
+Fable is the frontier class. Its weights are the same as those of Mythos, a second configuration with
+fewer safeguards that Anthropic offers only to verified organizations. Mythos has no cards here
+because restricted access is outside the general-availability and public-preview rule, not because
+it has no users. The different safeguards can change results. [as-of 2026-10-09] (L)
+[mythos-current]
 
-| Model (file) | API id | Released | Status at stated check | Retirement commitment | Context / max output | List price in / out per Mtok | Default effort |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| [Claude Fable 5.2](claude-fable-5-2.md) | `claude-fable-5-2` | 2026-11-09 | active, latest Fable (2026-11-24) | not sooner than 2027-11-09 | 1M / 128k | $8 / $40 | `high` |
-| [Claude Fable 5.1](claude-fable-5-1.md) | `claude-fable-5-1` | 2026-09-01 | previous Fable (2026-11-24) | not sooner than 2027-09-01 | 1M / 128k | $10 / $50 | `high` |
-| [Claude Opus 5.5](claude-opus-5-5.md) | `claude-opus-5-5` | 2026-09-22 | active, latest Opus | not sooner than 2027-09-22 | 1M / 128k | $4 / $20 | `medium` |
-| [Claude Opus 5](claude-opus-5.md) | `claude-opus-5` | 2026-07-24 | active | not sooner than 2027-07-24 | 1M / 128k | $5 / $25 | `high` |
-| [Claude Sonnet 5.5](claude-sonnet-5-5.md) | `claude-sonnet-5-5` | 2026-09-28 | active, latest Sonnet | not sooner than 2027-09-28 | 1M / 128k | $2 / $10 | `high` on the API |
-| [Claude Sonnet 5](claude-sonnet-5.md) | `claude-sonnet-5` | 2026-06-30 | active | not sooner than 2027-06-30 | 1M / 128k | $2 / $10 | `high` |
-| [Claude Haiku 5.5](claude-haiku-5-5.md) | `claude-haiku-5-5` | 2026-10-07 | active, latest Haiku (2026-10-09) | not sooner than 2027-10-07 | 1M / 128k | $0.10 / $0.50 up to 100k input; $0.50 / $2.50 above | `medium` |
-| [Claude Haiku 4.5](claude-haiku-4-5.md) | `claude-haiku-4-5-20251001` (alias `claude-haiku-4-5`) | 2025-10-15 | previous Haiku (2026-10-09) | not sooner than 2026-10-15 | 200k / 64k | $1 / $5 | no effort parameter |
+Anthropic describes the classes this way. Fable 5.2 is for hard reasoning and agent work over a long
+horizon. Opus 5.6 is for agentic coding and knowledge work that runs long. Sonnet 5.6 is its best
+mix of speed and intelligence. Haiku 5.5 is for high-volume, latency-sensitive tasks. In relative
+latency it lists Haiku as fastest, Sonnet as fast, and Opus and Fable as moderate.
+[as-of 2026-12-22] (L) [models-overview]
 
-The Fable 5.2 row and the previous-generation status of Fable 5.1 were checked on 2026-11-24. (L)
-[page-fable52, models-nov24] The Haiku 5.5 row and the previous-generation status of Haiku 4.5 were
-checked on 2026-10-09. (L) [page-haiku55, ann-haiku55] Other row details retain the 2026-10-03 check date.
+| Model (file) | API id | Released | Status | Not retired before | Context / max output | Input / output per Mtok | Cache read per Mtok | Default effort |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| [Claude Fable 5.2](claude-fable-5-2.md) | `claude-fable-5-2` | 2026-11-09 | active, latest Fable | 2027-11-09 | 1M / 128k | $8 / $40 | $0.20 | `high` |
+| [Claude Fable 5.1](claude-fable-5-1.md) | `claude-fable-5-1` | 2026-09-01 | active, previous Fable | 2027-09-01 | 1M / 128k | $10 / $50 | $0.25 | `high` |
+| [Claude Opus 5.6](claude-opus-5-6.md) | `claude-opus-5-6` | 2026-12-21 | active, latest Opus | 2027-12-21 | 1M / 128k | $4 / $20 | $0.20 | `medium` |
+| [Claude Opus 5.5](claude-opus-5-5.md) | `claude-opus-5-5` | 2026-09-22 | active, previous Opus | 2027-09-22 | 1M / 128k | $4 / $20 | $0.20 | `medium` |
+| [Claude Sonnet 5.6](claude-sonnet-5-6.md) | `claude-sonnet-5-6` | 2026-12-21 | active, latest Sonnet | 2027-12-21 | 1M / 128k | $2 / $10 | $0.10 | `medium` |
+| [Claude Sonnet 5.5](claude-sonnet-5-5.md) | `claude-sonnet-5-5` | 2026-09-28 | active, previous Sonnet | 2027-09-28 | 1M / 128k | $2 / $10 | $0.10 | `high` on the API |
+| [Claude Haiku 5.5](claude-haiku-5-5.md) | `claude-haiku-5-5` | 2026-10-07 | active, latest Haiku | 2027-10-07 | 1M / 128k | $0.10 / $0.50 up to 100k prompt tokens; $0.50 / $2.50 above | $0.01; $0.05 above 100k | `medium` |
+| [Claude Haiku 4.5](claude-haiku-4-5.md) | `claude-haiku-4-5-20251001` (alias `claude-haiku-4-5`) | 2025-10-15 | active, previous Haiku | 2026-10-15 (passed) | 200k / 64k | $1 / $5 | $0.10 | no effort parameter |
 
-What replaced what, from Anthropic's release notes, model pages and deprecation page [relnotes,
-deprecations]:
+Lifecycle states, floors, prices and defaults in this table were checked on 2026-12-22. The release
+dates of the 5.6 models come from that day's release notes; the other release dates keep their
+earlier check dates. The dates are floors on Anthropic-operated platforms only. Amazon Bedrock and
+Google-managed routes set their own, and Anthropic promises at least 60 days of notice before a
+public model retires. Haiku 4.5 was still listed as active after its floor passed.
+[as-of 2026-12-22] (L) [deprecations, pricing, models-overview, effort, relnotes]
+
+What replaced what:
 
 - **Fable.** Fable 5 (and Mythos 5) came out on 2026-06-09 above Opus 4.8. Three days later the US
-  government applied export controls to both models and Anthropic suspended access for all users;
-  the controls were lifted on 2026-06-30 and access returned on 2026-07-01. Fable 5.1 followed on
-  2026-09-01 at the same list prices with cache reads cut to a quarter of the Fable 5 rate. [redeploy]
-  Fable 5.2 followed on 2026-11-09. Anthropic says Fable 5.2 and Mythos 5.2 use the same underlying
-  model with different safeguards. Fable 5.2 is open to all Claude API customers and Mythos 5.2 is
-  limited to verified organizations. [as-of 2026-11-24] (L) [page-fable52, ann-fable52]
-- **Opus.** Opus 5 (2026-07-24) replaced Opus 4.8 at $5 / $25. Opus 5.5 (2026-09-22) replaced Opus 5 at
-  $4 / $20, with a cache-read price 60 percent lower than Opus 5's. Anthropic calls it the first model of its
-  Claude 5.5 family. [ann-opus55]
-- **Sonnet.** Sonnet 5 (2026-06-30) replaced Sonnet 4.6 at $2 / $10; the launch price was announced as
-  introductory, and on 2026-08-10 Anthropic made it the standard price and cancelled the planned rise to $3 / $15.
-  Sonnet 5.5 (2026-09-28) replaced Sonnet 5 at the same input/output prices. Cache reads fell from $0.20
-  to $0.10 per Mtok on 2026-10-07 [as-of 2026-10-09] (L) [ann-haiku55]. [pricing, relnotes]
-- **Haiku.** Haiku 4.5 (2025-10-15) replaced Haiku 3.5, which was retired on 2026-02-19 (Haiku 3 was retired
-  on 2026-04-20). [deprecations] Haiku 5.5 shipped on 2026-10-07 with adjustable effort, adaptive thinking,
-  1M context and 128k output. It replaces 4.5 as current; 4.5 remains the previous generation in this
-  folder. [as-of 2026-10-09] (L) [ann-haiku55, page-haiku55]
+  government applied export controls to both and Anthropic suspended access for all users. The
+  controls were lifted on 2026-06-30 and access returned on 2026-07-01. Fable 5.1 followed on
+  2026-09-01 at the same list prices, with cache reads cut to a quarter of the Fable 5 rate. (L)
+  [redeploy] Fable 5.2 followed on 2026-11-09. Fable 5.2 and Mythos 5.2 use one underlying model
+  with different safeguards, and Mythos 5.2 is limited to verified organizations.
+  [as-of 2026-11-24] (L) [page-fable52, ann-fable52]
+- **Opus.** Opus 5 (2026-07-24) replaced Opus 4.8 at $5 / $25. Opus 5.5 (2026-09-22) replaced Opus 5
+  at $4 / $20 with cheaper cache reads, as the first model of the Claude 5.5 family. (L)
+  [ann-opus55] Opus 5.6 (2026-12-21) replaced Opus 5.5 at the same list prices.
+  [as-of 2026-12-22] (L) [relnotes, pricing]
+- **Sonnet.** Sonnet 5 (2026-06-30) replaced Sonnet 4.6. Its $2 / $10 launch price was announced as
+  introductory and later became the standard price. Sonnet 5.5 (2026-09-28) replaced Sonnet 5 at the
+  same input and output prices, and Sonnet 5.6 (2026-12-21) replaced Sonnet 5.5 at the same prices
+  again. [as-of 2026-12-22] (L) [pricing, relnotes]
+- **Haiku.** Haiku 4.5 (2025-10-15) replaced Haiku 3.5. Haiku 5.5 (2026-10-07) added adjustable
+  effort, adaptive thinking, 1M context and 128k output. [as-of 2026-10-09] (L) [ann-haiku55,
+  page-haiku55, haiku55-new]
 
-Older Claude models (Opus 4.5 to 4.8, Sonnet 4.5 and 4.6, Mythos Preview) are outside this folder's scope.
-Anthropic deprecated Sonnet 4.5 on 2026-09-30 and retired it on the Claude API on 2026-11-30.
-Both its dated ID and its alias now return errors there. [as-of 2026-12-01] (L) [refresh-dec1-3]
-Anthropic deprecated Opus 4.5 on 2026-11-23 and schedules its Claude API retirement for
-2027-01-22, including both the dated ID and `claude-opus-4-5`. Anthropic recommends Opus 5.5.
-[as-of 2026-11-25] L, [model deprecations](https://platform.claude.com/docs/en/about-claude/model-deprecations),
-read 2026-11-25.
+The library keeps two generations of a class, so [Claude Opus
+5](https://github.com/rajasdevel/outcomebound-research/blob/f94513e/models/anthropic/claude-opus-5.md)
+and [Claude Sonnet
+5](https://github.com/rajasdevel/outcomebound-research/blob/f94513e/models/anthropic/claude-sonnet-5.md)
+have left the active set. Both are still active at Anthropic, and both remain permitted fallback
+targets (see Refusals and fallback). Opus 4.5 to 4.8, Sonnet 4.5 and 4.6 and Mythos Preview are also
+outside this folder. Sonnet 4.5 is retired on Anthropic-operated platforms (2026-11-30) and remains
+deprecated but available on Bedrock `bedrock-runtime`; its stated replacement is Sonnet 5.6. Opus 4.5
+retires on 2027-01-22; move to Opus 5.6, or to Opus 5.5 where the 5.6 retention rule cannot be met.
+[as-of 2026-12-22] (L) [deprecations]
 
-Anthropic recommends Opus 5.5 for most workloads and Fable 5.2 for demanding reasoning and long-horizon
-agent work, including when Opus 5.5 at higher effort falls short in evaluations.
-[as-of 2026-11-24] (L) [models-nov24] In its October comparison, Anthropic listed Haiku 5.5 as the
-fastest at standard speed. [as-of 2026-10-09] (L) [models-current, ann-haiku55]
-
-[as-of 2026-12-20] The [lifecycle table](https://platform.claude.com/docs/en/about-claude/model-deprecations.md)
-lists Opus 5 and Sonnet 5 as active (L, read 2026-12-20). The retirement column is a "not sooner than" floor on
-Anthropic-operated platforms; Amazon Bedrock and Google-managed routes set their own dates, and Anthropic promises at least 60
-days' notice for a public model. Haiku 4.5's floor is 12 days after the check date for this folder. [deprecations]
+Anthropic recommends starting with Opus 5.6 for most workloads. Its advice is to move to Fable 5.2 for
+the hardest reasoning and lengthy agent runs, or where raising effort on Opus 5.6 does not get your evals
+to pass. [as-of 2026-12-22] (L) [models-overview]
 
 ## API surface
 
-**Protocol and ids.** Everything uses the Messages API. Since the 4.6 generation, each model id is a pinned
-snapshot with no date suffix; Haiku 4.5 keeps a dated id and a dateless alias that resolves to it. The Claude
-API, Claude Platform on AWS, Microsoft Foundry and Google Cloud use the same id (`claude-opus-5-5`); Amazon
-Bedrock prefixes it (`anthropic.claude-opus-5-5`); Haiku 4.5 on Google Cloud is `claude-haiku-4-5@20251001`.
-[models-overview] Anthropic's apps set their own effort defaults: Fable 5.1 runs at medium in Claude Cowork and
-on claude.ai, and Opus 5.5 and Sonnet 5.5 default to medium in Claude Code. [ann-fable51, claude-code-config]
+**Protocol and ids.** Everything uses the Messages API. From the 4.6 generation on, a model id with no
+date suffix is a pinned snapshot. The Claude API, Claude Platform on AWS and
+Anthropic-managed Google Cloud use the same id. Google-managed Google Cloud does too for dateless ids, but
+writes a dated one with `@`, as in `claude-haiku-4-5@20251001`. Microsoft Foundry takes the name of your
+deployment, which starts out as the model id or alias. On `bedrock-runtime`, Fable 5.2, Opus 5.6, Sonnet
+5.6 and Haiku 5.5 are called through inference-profile ids, whose worldwide form starts with
+`global.anthropic.`; on `bedrock-mantle`, Haiku 5.5 is
+`anthropic.claude-haiku-5-5`. The feature tables
+for the other Bedrock endpoint omit the 5.6 models and Fable 5.2, so check support there. Microsoft
+Foundry offers Opus 5.6 hosted on Anthropic; Sonnet 5.6 can also be hosted on Azure, with some
+features missing. [as-of 2026-12-22] (L) [models-overview, refusals, preserved-thinking,
+migrate-opus56, migrate-sonnet56, migrate-haiku55]
 
-**Limits shared by the 5-series.** The 1M-token window is the default and maximum; synchronous output is
-128k. Haiku 5.5's rate rises above 100,000 prompt tokens, including cached tokens; the other 5-series
-models retain one rate across the window. Batch output reaches 300k with a beta header on Opus 5.5,
-Opus 5, Sonnet 5.5, Sonnet 5 and Haiku 5.5 (Fable has no batch extension). Haiku 4.5 has 200k and 64k.
-[as-of 2026-10-09] (L) [page-haiku55, pricing-current]
-Requests may carry up to 600 images or PDF pages (100 for the 200k-window model). On the current tokenizer,
-introduced with Opus 4.7, the same text produces about 30 percent more tokens than on older models, so token
-limits and prices cannot be compared per token across that boundary. [models-overview, context-windows, pricing]
+**Limits.** The 1M-token window and 128k synchronous output hold for every row except Haiku 4.5 (200k
+and 64k). Haiku 5.5 prices a request higher when its prompt, cache reads and writes included, passes
+100,000 tokens; the other 1M models keep one rate across the window. Batch output reaches 300k with
+the `output-300k-2026-03-24` header on Opus 5.5, Sonnet 5.5 and Haiku 5.5, not on Opus 5.6 or Sonnet
+5.6; no Fable model or Haiku 4.5 has it. A request may carry 600 images or PDF pages (100 on a 200k
+model). On the tokenizer introduced with Opus 4.7, the same text produces about 30 percent more tokens
+than on older models. [as-of 2026-12-22] (L) [models-overview, pricing, context-windows,
+migrate-sonnet56]
 
-**Thinking.** All 5-series models think adaptively: the model decides when and how long to think, steered by
-the effort parameter (`output_config.effort`: `low`, `medium`, `high`, `xhigh`, `max`). What a request may
-send differs by model, and an unsupported value is a 400 error [thinking]:
+Apps set their own effort defaults. Claude Code defaults to `medium` on Fable 5.2, on Opus and Sonnet
+from 5.5 on, and on Haiku 5.5. [as-of 2026-12-22] (L) [claude-code-config] Fable 5.1 ran at `medium`
+in Claude Cowork and on claude.ai. (L) [ann-fable51]
 
-| Model | no `thinking` field | `disabled` | manual `enabled` + `budget_tokens` |
-| --- | --- | --- | --- |
-| Fable 5.1, Fable 5, Opus 5.5 | adaptive | 400 | 400 |
-| Sonnet 5.5 | adaptive | 400; use `between_tools` at `high` effort or below | 400 |
-| Opus 5 | adaptive | accepted at `high` or below, 400 at `xhigh` and `max` | 400 |
-| Haiku 5.5 | adaptive | accepted at `high` or below, 400 at `xhigh` and `max` | 400 |
-| Sonnet 5 | adaptive | accepted | 400 |
-| Haiku 4.5 | off | accepted | accepted, budget at least 1,024 tokens and below `max_tokens` |
+### Request rules that return errors
 
-Haiku 5.5's thinking row is checked on 2026-10-09 (L) [haiku55-new]; other rows keep their earlier dates.
+"400" means the API rejects the request. Sampling means `temperature`, `top_p` and `top_k`.
 
-`thinking.display` defaults to `omitted` on every 5-series model: thinking blocks come back with an empty text
-field (still billed, still required in later turns), `summarized` returns a summary, and `updates` (beta header
-`thinking-display-updates-2026-08-18`) keeps reasoning empty and returns a short summary of each progress note the
-model writes between tool calls (Fable 5.1, Fable 5, Opus 5.5 and Sonnet 5.5 write such notes). The raw chain of thought is never returned. Thinking tokens count toward `max_tokens`. Effort
-is a soft behavioural signal; `max_tokens` is the hard ceiling. [thinking, effort] Haiku 4.5 uses manual
-extended thinking with a token budget, has no effort parameter, and does not interleave thinking between tool
-calls. [extended-thinking, models-overview]
+| Model | `thinking: disabled` | `thinking: between_tools` | Manual `budget_tokens` | Forced `tool_choice` (`any`, `tool`) | Non-default sampling | Last-turn prefill | `computer_20251124` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Fable 5.2 | 400 | 400 | 400 | 400 | 400 | 400 | 400, except Bedrock |
+| Fable 5.1 | 400 | 400 | 400 | 400 | 400 | 400 | accepted with `computer-use-2025-11-24` |
+| Opus 5.6 | 400 | 400 | 400 | 400 | 400 | 400 | 400 everywhere |
+| Opus 5.5 | 400 | 400 | 400 | 400 | 400 | 400 | 400, except Bedrock |
+| Sonnet 5.6 | 400 | 400 | 400 | 400 | 400 | 400 | 400 everywhere |
+| Sonnet 5.5 | 400 | accepted at `high` or below | 400 | 400 | 400 | 400 | 400, except Bedrock |
+| Haiku 5.5 | accepted at `high` or below | 400 | 400 | accepted | 400 | 400 | toolset; Bedrock also takes it |
+| Haiku 4.5 | accepted | 400 | accepted (at least 1,024, below `max_tokens`) | accepted | accepted on old API version | accepted | uses `computer_20250124` |
 
-**Effort in practice.** Effort changes thinking, tool-call count, explanation length and code-comment
-volume together; lower levels batch operations into fewer tool calls and answer with less preamble. A level
-name does not mean the same amount of thinking on two models: Anthropic repeats this in every guide, and asks
-for a fresh sweep when moving between generations. Changing the top-level effort between requests invalidates the
-prompt cache. Fable 5.1, Opus 5.5, Opus 5 and Sonnet 5.5 accept a per-message change (beta header
-`mid-conversation-output-config-2026-07-01`: a `role: "system"` message with empty content and the new level),
-which keeps the cache; Fable 5, Sonnet 5 and Haiku 4.5 do not. [effort] Haiku 5.5 also accepts it with
-adaptive thinking on the Claude API and Google Cloud; changing effort with thinking disabled returns 400.
-[as-of 2026-10-09] (L) [effort-current]
+[as-of 2026-12-22] (L) [effort, migrate-opus56, migrate-sonnet56, newfable52, fallback-models,
+migrate-haiku55, deprecations, best-practices] The Haiku 4.5 budget, sampling and prefill cells and
+the Sonnet 5.5 Claude API computer-use cell keep their 2026-10-03 check. On Haiku 4.5, forced tool
+use does not work with manual extended thinking, `temperature` and `top_p` cannot be sent together,
+and prefill does not work while extended thinking is on. (L) [extended-thinking, page-haiku45]
 
-**Sampling, prefill and tool choice.** Any non-default `temperature`, `top_p` or `top_k` returns a 400 on every
-5-series model. **[as-of 2026-10-31]** That is the rule of API version `2023-06-01`. In API version
-`2026-10-21`, which the new major SDKs send by default, any value of the three parameters returns a 400, also
-the default value, and also on Haiku 4.5; the SDKs no longer have the parameters. A request without them samples
-at the defaults, a temperature of 1.0. On Bedrock, `2026-10-21` works only for Claude 4.7 and later models, so
-Haiku 4.5 stays on the older version there. L [migration-oct21] Prefilling the assistant turn returns a 400 on the 5-series (and on all models from the 4.6
-generation); Haiku 4.5 still accepts both a prefill and `temperature` or `top_p` (not both together), but not a
-prefill while extended thinking is on. `tool_choice` of type `any` or `tool` returns a 400 on Fable 5.1, Opus 5.5
-and Sonnet 5.5, with `auto` and `none` unchanged; Fable 5, Opus 5, Sonnet 5, Haiku 5.5 and Haiku 4.5 accept forced
-tool use (on Haiku 4.5 not together with manual extended thinking). Anthropic's replacement is `strict: true` on
-tools, or structured outputs, plus a prompt that says when a tool applies. Haiku 5.5's forced call omits
-pre-tool thinking [as-of 2026-10-09] (L) [haiku55-migration]. [thinking, whats-new-fable51,
-whats-new-opus55, whats-new-sonnet55, best-practices]
+In place of forced tool use, Anthropic advises `auto` with `strict: true` tools or structured
+outputs, plus a prompt that says when the tool applies; the model may still not call it. Fable 5.2 and
+Mythos 5.2 offer neither strict tools nor JSON outputs to an organization that uses customer-managed
+encryption keys: there, leave out `strict` and check the input in your code.
+[as-of 2026-12-22] (L) [migrate-opus56, newfable52]
 
-**Structured output.** `output_config.format` with a JSON schema constrains decoding; `strict: true` constrains
-tool names and inputs. Limits: no recursive schemas, no numeric or string-length constraints, `additionalProperties`
-must be `false`, `minItems` only 0 or 1, at most 20 strict tools, 24 optional parameters and 16 union-typed
-parameters per request; a schema that compiles too large returns a 400 and compilation times out at 180 seconds.
-The first use of a schema pays compile latency; grammars are cached for 24 hours. Required properties are emitted
-before optional ones. Citations and prefill are incompatible with it, a refusal or a `max_tokens` stop can break
-the schema, and enum values may come back differing in capitalisation. A schema property that asks for the model's
-reasoning can trigger the `reasoning_extraction` refusal (below). All eight models are listed as supported [as-of 2026-10-09] (L) [structured-current] on the
-Claude API, Platform on AWS, Google Cloud and Foundry; on Amazon Bedrock the feature is documented only for the
-legacy Bedrock integration (which serves Haiku 4.5 and 4.x models), not for Claude in Amazon Bedrock. [structured-outputs]
+API version `2026-10-21`, which the new major SDKs send by default, rejects the three sampling
+parameters at any value, the default included, and on Haiku 4.5 too. Earlier versions reject a
+non-default value on Claude 4.7 and later. [as-of 2026-12-22] (L) [deprecations,
+migrate-sonnet56] On Bedrock, `2026-10-21` works only for Claude 4.7 and later, so Haiku 4.5 stays on
+the older version there. [as-of 2026-10-31] (L) [migration-oct21]
 
-**Images and documents.** Images go in as base64, URL or Files API ids, JPEG, PNG, GIF or WebP, up to 8000 x 8000
-pixels and 10 MB base64 on the Claude API (5 MB on Bedrock and Google Cloud), 600 per request; above 20 images
-each image is held to a stricter dimension limit (2000 px keeps a request safe everywhere). Models from 4.7 onward,
-which includes the whole 5-series, see up to 2576 px on the long edge and 4,784 visual tokens; Haiku 4.5 sees
-1,568 px and 1,568 tokens. Cost is about one token per 28 x 28 patch. Anthropic advises placing images before the
-text that refers to them. Claude cannot name people in images, counts approximately, and returns pixel coordinates
-in the resized image's space. No model outputs images, audio or video. [vision]
+Other rejections that matter when moving to Opus 5.6 or Sonnet 5.6 include most non-JSON-Schema
+keywords in schemas, an advisor model that the new model does not accept (Sonnet 5.5 for Sonnet 5.6;
+any Sonnet or Haiku for Opus 5.6), and some MCP server names (empty,
+too long or with characters such as a colon). The migration guides list them all.
+[as-of 2026-12-22] (L) [migrate-opus56, migrate-sonnet56]
 
-**Caching.** Minimum cacheable prompt: 512 tokens on Fable 5.1, Fable 5, Opus 5.5, Opus 5 and Sonnet 5.5;
-512 on Haiku 5.5 [as-of 2026-10-09] (L) [cache-current]; 1,024 on Sonnet 5; 4,096 on Haiku 4.5. A five-minute write costs 1.25x the input price, a one-hour write 2x, a read
-0.1x, except 0.025x on Fable 5.1 and 0.05x on Opus 5.5 and Sonnet 5.5
-[as-of 2026-10-09] (L) [cache-current]. Changing the system prompt, tools, thinking configuration
-or top-level effort restarts the cache from that point. [prompt-caching, pricing]
+### Thinking, display and effort
 
-**Context management and long runs.** Server-side compaction and context editing trim history without
-counting as edits to earlier turns. Compact on demand (beta header `compact-2026-09-04`) returns a signed summary
-block. Task budgets (beta header `task-budgets-2026-03-13`) give the model a live token countdown for a whole
-agentic loop; supported on Fable 5.1, Fable 5, Opus 5.5, Opus 5 and Sonnet 5.5, not on Sonnet 5 or Haiku 4.5.
-Mid-conversation system messages (to add an instruction without editing `system`) and turn-scoped system messages
-(header `mid-conversation-system-clear-at-2026-08-21`, cleared when the next user message arrives) exist on
-Fable 5.1, Fable 5, Opus 5.5, Opus 5 and Sonnet 5.5, not on Sonnet 5 or Haiku 4.5. In-message tool definitions
-(beta header `inline-tools-2026-09-15`) work on the same models. [task-budgets, mid-conversation, relnotes]
-Haiku 5.5 also supports task budgets and mid-conversation system messages. Task budgets are advisory,
-not provider-enforced spend caps. [as-of 2026-10-09] (L) [budgets-current, mid-current]
+Fable 5.2, Fable 5.1, Opus 5.6, Opus 5.5 and Sonnet 5.6 always think, adaptively. Haiku 5.5 thinks by
+default and can turn it off at `high` or below. Sonnet 5.5 can turn off up-front thinking with
+`between_tools` at `low`, `medium` or `high`. Effort is `output_config.effort`: `low`, `medium`,
+`high`, `xhigh` or `max`. Haiku 4.5 uses a manual thinking budget, is off by default and has no
+effort parameter. [as-of 2026-12-22] (L) [effort, newfable52]
 
-**Tools.** Computer use is the `computer_toolset_20260801` toolset (batch actions, zoom on by default, about 4,500
-tokens of definition overhead); on the Claude API and Google Cloud, Opus 5.5 and Sonnet 5.5 reject the earlier
-`computer_20251124` tool (Bedrock still accepts it). A browser use toolset exists beside it. Fast mode exists for Opus 5.5 and Opus 5 at higher prices.
-**[as-of 2026-10-31]** On Opus 5.5 it is out of research preview since 2026-10-15, needs no beta header and
-runs on the Claude API, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry (hosted on
-Azure). On Opus 5 it stays a research preview on the Claude API only, behind the `fast-mode-2026-02-01` header.
-Anthropic removed fast mode on Opus 4.8 on 2026-11-30. Standard-speed requests remain available.
-[as-of 2026-12-01] (L) [refresh-dec1-4] Server-side web search costs $10 per 1,000
-searches; web fetch has no fee beyond tokens; code execution is free when it accompanies the 2026-02-09 versions
-of web search or web fetch. [whats-new-opus55, pricing, relnotes]
+`thinking.display` defaults to `omitted` on the 5-series and Fable models: thinking blocks arrive with
+empty text, still billed and still to be sent back. The values are:
 
-**Data handling and residency.** Fable 5.1, Fable 5 and their Mythos twins are "Covered Models": they need
-30-day data retention and are not available under zero data retention unless Anthropic expressly authorizes it
-(Anthropic's launch post says eligible customers may use Fable 5.1 under zero retention until a customer-hosted
-safeguard scheme arrives later in 2026; the documentation still states the restriction). Opus 5.5, Opus 5, the
-Sonnets and Haiku are not on that list. `inference_geo: "us"` adds 1.1x to every price category on the Claude
-API and Platform on AWS. Text from Fable 5.1 carries a statistical watermark on every platform; Anthropic's Fable
-5.1 post says the watermark is added to the outputs of models released after 2026-08-02 (to meet the EU AI Act),
-and its Opus 5.5 post says Opus 5.5 carries it too. [retention, pricing, ann-fable51, whats-new-fable51, ann-opus55]
+- `summarized`: a summary of reasoning and progress notes. On Opus 5.6 and Sonnet 5.6 each summary
+  arrives only after that reasoning ends, so a streaming client needs another progress signal and
+  longer idle timeouts.
+- `updates` (beta, `thinking-display-updates-2026-08-18`): reasoning stays empty, and each longer
+  progress note between tool calls comes back summarized. Supported on Fable 5.2, 5.1 and 5, the
+  Mythos 5.x models that pair with 5.2 and 5.1, and Opus and Sonnet 5.5 and 5.6. Not on Haiku 5.5.
+- `titles` (beta, `thinking-display-titles-2026-12-01`): short status lines instead of summaries, on
+  Claude 4 and later, streaming only. It is not HIPAA eligible.
 
-**Refusals and fallback.** Fable 5.1, Fable 5, Opus 5.5, Opus 5, Sonnet 5.5 and Haiku 5.5 run safety
-classifiers [as-of 2026-10-09] (L) [refusals-current]. A decline is
-a successful HTTP 200 with `stop_reason: "refusal"` and a `stop_details.category` of `cyber`, `bio`, `frontier_llm`,
-`reasoning_extraction` or `general_harms`, depending on the model; any partial output should be discarded. Declines before any output in
-`bio`, `frontier_llm` and `reasoning_extraction` are billed as normal requests (since 2026-09-24); the others are
-not. Fallback retries the request on another model: `fallbacks: "default"` (beta header
-`server-side-fallback-2026-07-01`) on the Claude API, an SDK middleware elsewhere, or a manual retry with
-fallback credit that refunds the cache-write cost of the switch. `reasoning_extraction` declines are never retried
-by the default routing. Anthropic's permitted fallbacks: Opus 4.8 and Opus 5 for Fable 5.1; Opus 4.8 for cyber
-declines and Opus 5 for biology and frontier-model-development declines on Opus 5.5; Sonnet 5 for `cyber` and
-`frontier_llm` declines on Sonnet 5.5, with `bio`, `reasoning_extraction` and `general_harms` declines left standing. Classifiers
-that guard against distillation, and the ones for conventional weapons and explosives, have no fallback.
-Anthropic's system cards say all blocks are transparent and "do not covertly change model responses".
-[refusals, whats-new-fable51, sc-opus55, sc-sonnet55] Haiku 5.5 has no server-side fallback and provides
-no fallback credit; a manual model switch writes a new cache at full price. [as-of 2026-10-09] (L)
-[refusals-current]
+[as-of 2026-12-22] (L) [progress-updates, thinking-titles, newopus56, migrate-opus56] The raw chain
+of thought is never returned. Thinking counts toward `max_tokens`. Effort is a soft signal and
+`max_tokens` the hard ceiling. (L) [thinking]
+
+**Effort in practice.** A level name does not mean the same amount of thinking on two models. Opus 5.6
+and Sonnet 5.6 are recalibrated against 5.5. Both default to `medium` on the API: the same level as
+Opus 5.5, and one below Sonnet 5.5. Fable 5.2 starts at `high`, where it already shows most of its
+capability gain; effort barely changes its reply length. A new top-level effort on a later request can
+break some or all of the prompt cache. A per-message change (beta,
+`mid-conversation-output-config-2026-07-01`: a `system` message with empty content and
+`output_config.effort`) keeps the cache. It works on Fable 5.2 and 5.1, Opus 5.6, 5.5 and 5, Sonnet
+5.6 and 5.5 and Haiku 5.5, on platforms that vary by model
+([table](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability)),
+and not on Fable 5 or Haiku 4.5. With
+thinking off it returns 400. [as-of 2026-12-22] (L) [effort, effort-per-message, prompt-fable52,
+models-overview]
+
+### Preserved thinking
+
+On Fable 5.2 and 5.1, Opus 5.6 and 5.5, Sonnet 5.6 and 5.5, Haiku 5.5 and the Mythos 5.x pairs, a
+thinking block is tied to what preceded it (`system`, `tools` and every earlier message), to the model
+and, for some models, to the account. Send each assistant turn back exactly as returned, keep
+`system` and `tools` fixed for a conversation, and put each update in a new message at the end.
+[as-of 2026-12-22] (L) [preserved-thinking, prefix-checks]
+
+#### A turn with a server-side fallback
+
+One kind of turn is not sent back as it came: a turn in which a server-side fallback took over partway.
+The last `fallback` block is the cutoff ([source table](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back)):
+
+| Block | On the next request |
+| --- | --- |
+| `fallback` | keep it in its place |
+| anything after the last `fallback` | keep |
+| `text` before it | keep |
+| `server_tool_use` before it | keep it together with its result; leave it out if it has none |
+| `tool_use` before it | leave it out, and send no `tool_result` for it |
+| `thinking`, `redacted_thinking` or `connector_text` before it | leave it out |
+
+The next request needs a `server-side-fallback` beta because it holds a `fallback` block, even when it
+does not set `fallbacks`. [as-of 2026-12-22] (L) [fallback-responses]
+
+**Reading across models.** A model drops a block it cannot read, without an error or a charge, so keep
+sending the whole history (a turn with a `fallback` block follows [its own
+table](#a-turn-with-a-server-side-fallback)); switching back restores it. The same table holds on every platform.
+
+| Blocks from | Fable 5.2 reads | Fable 5.1 reads | Opus 5.6 reads | Opus 5.5 reads | Sonnet 5.6 reads | Sonnet 5.5 reads | Haiku 5.5 reads |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Fable 5.2 | yes | no | yes | no | no | no | no |
+| Fable 5.1 or Fable 5 | yes | yes | no | no | no | no | no |
+| Opus 5.6 | no | no | yes | no | no | no | no |
+| Opus 5.5 or Opus 5 | yes | yes | yes | yes | yes | no | no |
+| Sonnet 5.6 | no | no | yes | no | yes | no | no |
+| Sonnet 5.5 | yes | no | yes | yes | yes | yes | no |
+| Haiku 5.5 | yes | no | yes | yes | yes | yes | yes |
+| Opus 4.8, Sonnet 5, Haiku 4.5 or earlier | yes | yes | yes | yes | yes | yes | yes |
+
+Opus 5.6 blocks are readable by no other model, so a rollback or a refusal fallback loses that
+reasoning. Blocks from Fable 5.2, Opus 5.6, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5 work only in the
+producing account or a linked one. The account is the organization on Anthropic-operated routes and
+Foundry, the AWS account on Bedrock and the project on Google-managed. The API can also drop blocks
+that came from an account no longer in good standing. [as-of 2026-12-22] (L) [preserved-thinking]
+
+**The prefix check.** It runs on the Claude API and on some cloud platforms, on requests to a model in the
+table below, and looks only at blocks that such a model made. It fails when `system`, `tools` or an earlier
+message changed after the block was made, or when a block between others was removed or moved.
+
+| Model receiving the request | Default when the check fails |
+| --- | --- |
+| Fable 5.2, Mythos 5.2, Mythos 5.1, Opus 5.6, Sonnet 5.6 | 400 ("bound to a different conversation") |
+| Fable 5.1, Opus 5.5, Sonnet 5.5, Haiku 5.5 | either a 400, or the stale blocks reach the model and are billed |
+
+On Bedrock and Google-managed, the second group errors for accounts or projects that first used Claude
+there on or after 2026-08-31; older ones can get either outcome. Batch items that set nothing get no
+error. `thinking.block_binding.prefix_mismatch_behavior` set to `error` or `drop_block` (beta,
+`thinking-binding-controls-2026-08-01`) fixes the outcome; dropping can cost more, and the
+setting with thinking off is a 400. Changes to `model`, `effort`, `max_tokens`, `tool_choice`,
+`thinking.display`, JSON formatting or `cache_control` do not count, nor do threshold compaction and
+context editing. Models without preserved thinking, such as Opus 5, do not run the check on the
+Claude API. Claude Code, claude.ai and Managed Agents manage history for you.
+[as-of 2026-12-22] (L) [prefix-checks]
+
+### Structured output
+
+`output_config.format` takes a JSON schema, and `strict: true` covers tool inputs. Fable 5.2 and Mythos 5.2
+have neither when the organization uses customer-managed encryption keys [newfable52]. No version accepts
+recursive `$defs` schemas, `oneOf`, `not` or numeric constraints; `additionalProperties` must be
+`false` and `minItems` only 0 or 1. `minLength` and `maxLength` are accepted but not enforced.
+Citations return a 400 with JSON outputs, and prefill cannot be combined with them.
+[as-of 2026-12-22] (L) [schema-rules, structured-outputs]
+
+"Later than Claude 5.5" means a version number above 5.5, so it covers Opus 5.6 and Sonnet 5.6 and
+not Fable 5.2. [as-of 2026-12-22] (L) [later-models]
+
+| | 5.5 and earlier (Fable 5.2 included, unless customer-managed keys are in use) | Opus 5.6 and Sonnet 5.6 |
+| --- | --- | --- |
+| Schema match | grammar-constrained; a refusal or `max_tokens` can still break it, and `enum` case can differ | may never match: `stop_reason: "schema_enforcement_failed"` (Bedrock: 400 or an `error` event); `enum` values match exactly |
+| Limits per request | 20 strict tools, 24 optional and 16 union-typed parameters, 180-second compile timeout | 256 strict tools; no optional or union limits, internal limits remain |
+| Field order | schema order; a skipped optional field cannot be added later | required fields keep order in JSON outputs; read by key, strict tool inputs can use any order |
+| Extra care | first use of a schema pays compile time; grammars cached 24 hours | use JSON only at `end_turn`, read the last `text` block, make possibly missing values nullable, allow about twice the output in `max_tokens` |
+
+[as-of 2026-12-22] (L) [schema-rules, later-models, migrate-opus56] A schema field that asks for the
+model's reasoning can trigger a `reasoning_extraction` refusal. [as-of 2026-12-22] (L) [categories]
+
+### Images and documents
+
+Images go in as base64, URL or Files API ids, up to 8000 x 8000 pixels. The base64 limit per image is
+5 MB on Bedrock and 10 MB on the Claude API. Above 20 images in one request a stricter dimension
+limit applies. Claude 4.7 and later see up to 2,576 px on the long edge and 4,784 visual tokens;
+other models, Haiku 4.5 among them, 1,568 px and 1,568 tokens. One visual token is a 28 x 28 pixel
+patch. Claude does not name people in images, and its counts and coordinates are approximate.
+[as-of 2026-12-22] (L) [vision] The formats are JPEG, PNG, GIF and WebP. Anthropic advises placing
+images before the text that refers to them. No model outputs images, audio or video. (L) [vision]
+
+### Caching
+
+The minimum cacheable prompt is 512 tokens on Fable 5.2 and 5.1, Opus 5.6 and 5.5, Sonnet 5.6 and 5.5
+and Haiku 5.5, and 4,096 on Haiku 4.5. These figures are for the Claude API, Claude Platform on AWS,
+Google-managed and Foundry; Amazon Bedrock documents its own. A five-minute write costs 1.25 times
+input and a one-hour write 2 times. A read costs 0.025 times input on Fable 5.2 and 5.1, 0.05 times on
+Opus and Sonnet 5.6 and 5.5, and 0.1 times on the Haiku models. A change of thinking settings always
+invalidates cached messages; whether it, or an effort change, also invalidates tools and system
+depends on the model. [as-of 2026-12-22] (L) [prompt-caching, pricing]
+
+### Context tools and beta headers
+
+| Tool | Header | Where it works |
+| --- | --- | --- |
+| Compaction on demand (returns a signed summary block) | `compact-2026-09-04` | beta; every 1M model in the table; route limits below |
+| Task budgets (a countdown the model sees; advisory, minimum 20,000) | `task-budgets-2026-03-13` | beta; every 1M model in the table; no Amazon Bedrock platform listed; route limits below |
+| Mid-conversation `system` messages | none | every 1M model in the table; route limits below |
+| Turn-scoped `system` messages (`clear_at`) | `mid-conversation-system-clear-at-2026-08-21` | beta; same models |
+| Tool addition and removal, in-message definitions | `inline-tools-2026-09-15` | beta; same models, Anthropic-operated routes and Foundry |
+| Tool addition and removal by reference | `mid-conversation-tool-changes-2026-07-01` | beta; also Bedrock and Google-managed |
+| Per-message effort | `mid-conversation-output-config-2026-07-01` | beta; see above |
+| Progress updates, thinking titles | see above | beta |
+| Prefix-check control | `thinking-binding-controls-2026-08-01` | beta |
+| Server-side fallback | `server-side-fallback-2026-07-01` | beta; Claude API and Google Anthropic-managed only; not on Haiku 5.5 |
+
+[as-of 2026-12-22] (L) [compaction-on-demand, task-budgets, mid-conversation, effort-per-message,
+fallback-models, fallback-requests]
+
+**Route limits for Fable 5.2, Opus 5.6 and Sonnet 5.6.** On `bedrock-runtime`, system messages and
+compaction on demand work through `InvokeModel`, not Converse, and a beta goes in the `anthropic_beta`
+array of the request body, not in a header. For system messages, compaction on demand and task budgets,
+Foundry hosted on Anthropic lists all three models and Foundry hosted on Azure lists only Sonnet 5.6
+([task budget platforms](https://platform.claude.com/docs/en/build-with-claude/task-budgets#feature-availability)).
+[as-of 2026-12-22] (L) [mid-conversation, compaction-on-demand, task-budgets, bedrock-runtime]
+
+Server-side threshold compaction and context editing shorten what the model reads without counting as
+edits. Claude 5.5 and earlier are warned before context editing clears tool results; Opus 5.6 and
+Sonnet 5.6 are not. Sonnet 5.6 may keep calling a tool that was only dropped from the request, so use
+a `tool_removal` block. [as-of 2026-12-22] (L) [newsonnet56, migrate-sonnet56, prompt-sonnet56]
+Only Sonnet 4.5 and Haiku 4.5 are told their remaining context; for the
+others use task budgets or say what the harness will do. [as-of 2026-12-22] (L) [migrate-opus56,
+migrate-sonnet56, context-windows, prefix-checks]
+
+### Computer use, fast mode and server tools
+
+Computer use on the current models is the `computer_toolset_20260801` toolset; the request-rule table
+shows where the earlier tool still works. [as-of 2026-12-22] (L) [migrate-opus56, newfable52] The
+toolset batches actions, has zoom on by default and adds about 4,500 tokens of definitions; a browser
+use toolset exists beside it. (L) [whats-new-opus55]
+
+Fast mode raises output speed up to 2.5 times at a higher price. It is offered for Fable 5.2 ($16 /
+$80), for Opus 5.6 only on the two Google Cloud platforms ($8 / $40 on Anthropic-managed; Google sets
+its own), and for Opus 5.5 ($8 / $40). On Opus 5 it is a research preview. No Sonnet or Haiku model
+has it. [as-of 2026-12-22] (L) [fast-mode, pricing] Anthropic removed it on Opus 4.8 on 2026-11-30.
+[as-of 2026-12-01] (L) [refresh-dec1-4]
+
+Web search costs $10 per 1,000 searches. Web fetch costs only tokens. Code execution is free with the
+`_20260209` or later web search or web fetch tools. [as-of 2026-12-22] (L) [pricing]
+
+### Data retention, residency and marking
+
+Fable 5.2, 5.1 and 5, their Mythos twins and, new with this release, **Opus 5.6** are Covered Models.
+They need 30-day retention unless the organization qualifies for zero data retention (ZDR). Sonnet
+5.6 and Haiku 5.5 are not on the list. A request that does not meet the rule gets a 400 on the Claude
+API (Mythos: 404). For Opus 5.6, Google-managed returns a
+403 until data sharing is on, except for projects approved for ZDR. The routes are:
+
+- enable 30-day retention for one workspace, which then applies to every model in it;
+- Enterprise Frontier Safeguards ZDR (beta), for organizations that qualify;
+- under older ZDR agreements: Fable and Mythos need express authorization, and Opus 5.6 needs an
+  eligibility check. An exemption application covers internal use.
+
+Flagged sessions can be kept for up to 2 years under any arrangement. [as-of 2026-12-22] (L)
+[retention, migrate-opus56] On the Claude API, Claude Platform on AWS and
+Anthropic-managed Google Cloud, the request parameter `inference_geo: "us"` multiplies all token prices by
+1.1 for Claude 4.6 and later. Foundry has no such switch in the request: there the same 1.1 applies to a
+deployment of the US Data Zone Standard type. [as-of 2026-12-22] (L) [pricing]
+
+Text from Fable 5.1 carries a statistical watermark, and Anthropic said it is added for models
+released after 2026-08-02 and that Opus 5.5 carries it. (L) [ann-fable51, ann-opus55] Release notes of
+November 2026 also record the watermark for several older models, Haiku 4.5 among them. The 5.6
+sources read say nothing about it. [as-of 2026-12-22] (L) [relnotes]
+
+### Refusals and fallback
+
+A decline is HTTP 200 with `stop_reason: "refusal"` and a `stop_details.category` that can be `null`.
+Discard partial output. A refused request counts against rate limits. A refusal partway through is
+billed; before any output, `bio`, `frontier_llm` and `reasoning_extraction` are billed and `cyber`,
+`cryptanalysis`, `general_harms` and `null` are not. [as-of 2026-12-22] (L) [refusals,
+refusal-pricing]
+
+| Model | Categories the categories page lists |
+| --- | --- |
+| Fable 5.2, Sonnet 5.6 | `cyber`, `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction`, `general_harms` |
+| Sonnet 5.5, Haiku 5.5 | the same without `cryptanalysis` |
+| Opus 5.6 | `cyber`, `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction`, among others |
+| Opus 5.5 | `cyber`, `cryptanalysis`, `bio`, `reasoning_extraction`, among others |
+| Fable 5.1 | no row; it can return `reasoning_extraction` |
+
+[as-of 2026-12-22] (L) [categories]
+
+**Cryptanalysis and math.** Fable 5.2, Opus 5.5 and both 5.6 models can decline attempts to break
+cryptography that is in wide use. Opus 5.6 and Sonnet 5.6 go further and can refuse work that might
+help indirectly: often in cryptography, number theory, complexity theory and quantum algorithms,
+sometimes in algebraic geometry and combinatorics, including benign work that looks unrelated. Math
+coursework, applied math and routine cryptography engineering are expected to work. The Cyber Verification
+Program does not lift these refusals. [as-of 2026-12-22] (L) [categories, newopus56]
+
+**Other scope changes in 5.6.** Sonnet 5.6 can decline more biology than Sonnet 5.5. Opus 5.6 can
+decline some biology that Opus 5.5 answers and more work on specific parts of LLM development, such as
+pretraining research, and may flag harmless health questions. High-risk dual-use cyber work is
+blocked. [as-of 2026-12-22] (L) [categories] The card gives one rule for Opus 5.6, Sonnet 5.6, Opus 5.5,
+Sonnet 5.5 and Fable 5.2: they may look for vulnerabilities in source code but not in compiled binaries.
+[as-of 2026-12-22] (L) [card56, sections 3.2 and 3.4]
+
+**Verification programs.** The Cyber Verification Program covers `cyber` blocks on legitimate security
+work. The Life Sciences Verification Program covers `bio` and is not available on cloud platforms.
+[as-of 2026-12-22] (L) [categories]
+
+**Fallback targets.** `fallbacks: "default"` picks a model by category and can change over time. A
+category with no default stays refused. [as-of 2026-12-22] (L) [fallback-requests]
+
+| Requested model | Permitted fallbacks (lists and fallback credit) | Known default routing |
+| --- | --- | --- |
+| Fable 5.2 | `claude-fable-5-1`, `claude-opus-5`, `claude-opus-4-8` | no API routing table found; for Claude Code see below |
+| Fable 5.1 | `claude-opus-5`, `claude-opus-4-8` | no API routing table found; for Claude Code see below |
+| Opus 5.6 | `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8` | `cryptanalysis` to Opus 5.5; in Anthropic products and opted-in API traffic: `cyber` to Opus 4.8, `bio` to Opus 5, LLM development to Opus 5.5 |
+| Opus 5.5 | `claude-opus-5`, `claude-opus-4-8` | `cyber` to Opus 4.8; `bio` and `frontier_llm` to Opus 5 (check of 2026-10-03) |
+| Sonnet 5.6 | `claude-sonnet-5-5`, `claude-sonnet-5` | `cyber` and `frontier_llm` to Sonnet 5; `bio` and `cryptanalysis` to Sonnet 5.5; nothing else |
+| Sonnet 5.5 | `claude-sonnet-5` | `cyber` and `frontier_llm` to Sonnet 5; nothing else |
+| Haiku 5.5 | none | no server-side fallback and no fallback credit |
+
+[as-of 2026-12-22] (L) [fallback-models, categories, card56] On Bedrock and Google-managed,
+Fable 5.1 as a fallback takes credit only from a `cryptanalysis` refusal. Claude Code publishes its
+own targets for the Anthropic API (its `cryptanalysis` targets need v2.1.345 or later):
+
+| Claude Code session on | `cyber` | `bio` | `cryptanalysis` | `frontier_llm` |
+| --- | --- | --- | --- | --- |
+| Fable 5.2 | Opus 4.8 | Opus 5 | Fable 5.1 | Opus 5 |
+| Fable 5.1 | Opus 4.8 | Opus 5 | not flagged | Opus 5 |
+| Opus 5.6 | Opus 4.8 | Opus 5 | Opus 5.5 | Opus 5.5 |
+| Opus 5.5 | Opus 4.8 | Opus 5 | Opus 5 | Opus 5 |
+| Sonnet 5.6 | Sonnet 5 | Sonnet 5.5 | Sonnet 5.5 | Sonnet 5 |
+| Sonnet 5.5 | Sonnet 5 | none | not flagged | Sonnet 5 |
+
+[as-of 2026-12-22] (L) [fallback-models, claude-code-config] No permitted fallback reads the thinking of
+the model that declined. The retry must also pass the fallback model's own request rules; for example,
+Sonnet 5 rejects mid-conversation `system` messages. On Opus 5.6 and Sonnet 5.6, `general_harms` and
+`reasoning_extraction` are never retried server-side, even with named models. Server-side fallback is in
+beta, and a request with a schema can be refused with no fallback attempt in some cases.
+[as-of 2026-12-22] (L) [fallback-models, categories, refusals] Classifiers that guard against distillation, and
+those for conventional weapons and explosives, have no fallback. (L) [refusals]
 
 ## Prompting guides
 
-**Fable 5.2 [as-of 2026-11-24].** Anthropic advises retesting effort settings during migration, stating
-the completion conditions for multistep tasks, and specifying who owns the code and which edits are in
-scope. Its guide also explains how a client can surface progress updates during long tool runs. (L)
-[prompt-fable52]
+Anthropic publishes one general page and one guide per model. Haiku 4.5 has no guide of its own, so
+the general page is its guide. [as-of 2026-12-22] (L) [best-practices]
 
-Anthropic publishes one general page and one guide per model. The general page,
-[Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices),
-is organised as model-specific notes first, then techniques for all current models, then migration notes; it
-tells the reader to treat a technique that names a model as measured on that model and to re-check it on another.
-Haiku 4.5 has no guide of its own, so this page is its guide. [best-practices] Haiku 5.5 has a dedicated
-guide linked from its [model file](claude-haiku-5-5.md), with search, verification, JSON/tool and user-message
-handling notes. [as-of 2026-10-09] (L) [guide-haiku55]
+### What each current guide covers
 
-What the general page says, in outline (L):
+- **[Opus 5.6](claude-opus-5-6.md):** effort, unfocused research, progress updates, needless check-ins,
+  slow commands, cache lifetime, compaction room, detail and style of writing, word limits, number-only
+  answers, list layout, visual polish, time estimates, refusals. [as-of 2026-12-22] (L)
+  [prompt-opus56]
+- **[Sonnet 5.6](claude-sonnet-5-6.md):** effort, moving off thinking-off, unrequested changes, long
+  web research, computer-use pauses, webpage edits, progress updates and final reports, memory and
+  compaction, removed tools, system-prompt rules, citations, formatting, refusals.
+  [as-of 2026-12-22] (L) [prompt-sonnet56]
+- **[Fable 5.2](claude-fable-5-2.md):** effort, finishing long tasks, approvals, saying who owns the
+  code, updates during long turns, subagents, caution that accumulates in notes, prompts written for
+  earlier models, final reports, refusals. [as-of 2026-12-22] (L) [prompt-fable52]
+- **[Haiku 5.5](claude-haiku-5-5.md):** effort, search (give it today's date), tool calls alongside
+  JSON output, early stopping, verifying code changes, user messages mid-task, chatbot rule adherence,
+  reasoning leaking into replies, refusals. [as-of 2026-12-22] (L) [guide-haiku55]
+- **[Fable 5.1](claude-fable-5-1.md):** fewer progress updates, less formatting, one tool call per turn
+  in some loops and unmarked quotation each need a prompt fix; old anti-formatting rules can now strip
+  needed structure. (L) [prompt-fable51]
+- **[Opus 5.5](claude-opus-5-5.md) and [Sonnet 5.5](claude-sonnet-5-5.md):** effort recalibration,
+  silent progress updates, early stops in unattended loops, pasted-text injection and thinking that
+  cannot be turned off in the old way. (L) [prompt-opus55, prompt-sonnet55]
 
-- **Be direct and explicit.** The page says to state the output wanted, to ask for "above and beyond" behaviour outright, and
-  to explain why a rule exists, because the model generalises from the reason (its example: a rule against ellipses works better
-  when the prompt says the reply will be read aloud by a text-to-speech engine). Its test: would a colleague with no context be confused by this prompt.
-- **Examples** steer format and tone better than description. Three to five, relevant, varied, wrapped in
-  `<example>` tags inside `<examples>`.
-- **Structure with XML tags** (consistent names, nested when the content nests) for prompts that mix
-  instructions, context, examples and inputs. Give the model a role in the system prompt, even in one sentence.
-- **Long documents go first and the question last.** The page puts documents above the instructions; in Anthropic's tests
-  ending with the query improved quality by up to 30 percent on multi-document input. Wrap each document with
-  source metadata, and for analysis tasks ask the model to quote the relevant passages before answering.
-- **Format control.** The page prefers saying what to do over what not to do, and matching the prompt's own style to the style
-  wanted (a prompt free of markdown yields less markdown); XML tags can mark a section of the output. Current models
-  default to LaTeX for maths; ask for plain text if that is wrong. They write more tersely and may skip summaries
-  after tool calls; ask for one if wanted.
-- **Prefill is gone from the 4.6 generation on.** The page lists replacements: structured outputs or an enum tool
-  for format and classification, a direct instruction for preambles, the user turn for continuations and context
-  reminders.
-- **Tools.** The models follow tool instructions literally: asking "can you suggest some changes" gets suggestions.
-  Say "make these edits" or add a standing instruction to act by default; the opposite instruction (do not
-  change files until told) is also given. The page notes that Opus 4.5 and 4.6 can over-trigger tools on
-  aggressive wording written for older models ("CRITICAL: You MUST use this tool") and advises plainer language. Parallel calls are the default and can be pushed towards 100
-  percent with an instruction, or damped with an instruction to run sequentially.
-- **Thinking.** Adaptive thinking drove better results than manual budgets in Anthropic's internal evaluations.
-  General instructions ("think thoroughly") beat a hand-written plan; worked examples shape the model's
-  reasoning; when thinking is off, step-by-step prompting with the answer in tags still works, except that on
-  the models that screen reasoning extraction (Fable 5.1, Fable 5, Opus 5.5, Opus 5, Sonnet 5.5) asking the model to
-  write its reasoning in the reply can be declined. Asking for a final self-check helps on coding and maths, but
-  Opus 5 over-verifies if it is asked.
-- **Agentic work.** Models with context awareness (Sonnet 5 and Haiku 4.5 among these eight) track their own
-  remaining window, so a prompt for them should say when the harness will compact or save state, or they
-  wrap up early. For work across several windows: use a different first-window prompt that sets up tests and
-  scripts, keep tests in a structured file, keep progress notes as free text, use git as the state log, prefer
-  a fresh window that rediscovers state over lossy compaction when the filesystem holds the state, and give
-  verification tools (computer use, browser use). For risky actions, tell the model to take local reversible steps
-  freely and confirm destructive, hard-to-reverse or shared-system actions. For research, give success criteria
-  and ask for competing hypotheses and a notes file. Subagents are used readily, sometimes too readily, so state
-  when delegation is worth it. Coding add-ons the page gives: a scope-limiting block against over-engineering, an
-  instruction to clean up temporary files, a block against hard-coding to pass tests, and one that forbids claims
-  about code the model has not opened.
-- **Vision and frontend.** A crop or zoom tool lifts image scores consistently (Anthropic publishes a recipe).
-  Without design direction, models fall back on generic patterns; the page offers an aesthetics block naming what to
-  avoid. The Opus 5.5 and Sonnet 5 guides add that a generic counter-instruction (the Opus 5.5 guide's example is
-  "avoid a generic AI look") mostly swaps one default style for another, and that naming specific patterns or giving a
-  concrete specification works better.
+### How the advice moved from 5.5 to 5.6
 
-How the guides moved, release by release (L): the Opus 4.5 and 4.6 notes told writers to dial down forceful tool
-language and to damp subagent and over-engineering tendencies. The Fable 5 guide (June 2026) says one short
-instruction steers most behaviours as well as a list of cases, that older instruction files are often too prescriptive,
-and that the reasoning-echo refusal exists. The Sonnet 5 guide (June) stresses literal reading of instructions and
-that temperature is gone. The Opus 5 guide (July) tells writers to delete verification and double-check
-instructions, cap subagent spawning, and ask for brevity explicitly because effort does not shorten replies. The
-Fable 5.1 guide (September) describes behaviour that moved since Fable 5: fewer progress updates, less formatting, one
-tool call per turn in some loops and unmarked quotation each need a prompt fix, and anti-formatting rules written for
-older models can now strip structure the content needs. The
-Opus 5.5 and Sonnet 5.5 guides (September) are about effort recalibration, silent progress updates, early stops in
-unattended loops, pasted-text injection and thinking that cannot be turned off. Each model file summarises its
-own guide.
+All points in this subsection are [as-of 2026-12-22] (L) [prompt-opus56, prompt-sonnet56].
+
+- **Calibrate rather than rewrite.** Both guides say to run existing 5.5 prompts first and change only
+  where a described behaviour shows up. Opus prompts written before 5.5 should first be checked
+  against the Opus 5.5 guide. The Opus guide addresses direct API applications and says Claude Code
+  builds its own prompts.
+- **Snippets are tied to behaviour and carry measured side effects.** The figures are Anthropic's own
+  tests. Treat each as a trade to test, not a default.
+
+| Behaviour | Fix offered | Reported effect and cost |
+| --- | --- | --- |
+| Opus reads more than a non-coding task needs | narrow-output instruction at the start of the system prompt | cost down 10 to 33 percent on document and research tasks; slightly lower web research and workflow scores; not for coding |
+| No plan before tool calls (both) | ask for a plan and updates at major steps | about 10 percent (Opus) and 8 percent (Sonnet) more output tokens |
+| Opus check-ins and overcaution | state when to proceed, when to ask and that warnings from others need checking | fewer check-ins at little cost; less compliance with some system and tool rules, slightly more disruption of other agents |
+| Opus slow tests and scripts | a system-message reminder after commands over 15 seconds, at most once a minute | time down about 15 percent (8 percent from the system prompt), slightly higher cost |
+| Cache expiring during long commands (Opus) | 1-hour cache | long-command tasks about 20 to 25 percent cheaper; writes cost more |
+| Compaction summary missing (Opus) | `max_tokens` at least 16,000, or 64,000 streamed at `xhigh` or `max` | at 4,096 long conversations often got no summary |
+| Sonnet thinks too much | try `low`, then a minimal-thinking instruction at the end of the system prompt | thinking tokens more than halved on chat and coding; less thorough, weaker on long logic and strict formats |
+| Sonnet drops persona or format rules on request | a sentence that says the rules hold through pressure and claimed exceptions | held in about 90 percent of conversations against about 60 percent |
+| Sonnet asks too often | finish, state the assumption, ask only before risky steps | fewer stops; more guessing, unrequested edits and output |
+
+Outside the table, Opus 5.6 writes more concisely than 5.5 and can need an explicit request for full
+detail. Both can produce time estimates that assume the model does the work, so say when people will.
+Sonnet 5.6 works more thoroughly than 5.5, cost roughly a tenth more in Claude Code with default effort,
+follows formatting rules very closely, and can make long research run out of context.
+
+For Fable 5.2, Anthropic says to sweep effort again, state completion conditions, name the steps that
+need no approval, say who owns the code and remove instructions built for earlier models, including
+ones to delegate or to answer without deliberating. [as-of 2026-12-22] (L) [prompt-fable52]
+
+Earlier movement: the Opus 4.5 and 4.6 notes told writers to tone down forceful tool language and to
+damp subagent use and over-engineering. The Fable 5 guide (June 2026) said one short instruction
+steers as well as a list of cases and that older instruction files are often too prescriptive. The
+Sonnet 5 guide stressed literal reading. The Opus 5 guide (July) told writers to delete verification
+instructions, cap subagent spawning and ask for brevity explicitly. (L) [prompt-fable5, prompt-sonnet5,
+prompt-opus5]
+
+### The general best-practices page
+
+The [general
+page](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+covers Claude 4.6 and later and Haiku 4.5. It has model-specific pointers, general techniques and
+migration notes, and says a technique that names a model was measured on that model. In outline
+[as-of 2026-12-22] (L) [best-practices]:
+
+- **Basics.** Say what output you want, ask outright for work beyond the minimum, and give the reason
+  for a rule. Test a prompt on a colleague with no context. Give three to five varied examples in
+  `<example>` tags, separate parts with XML tags and set a role.
+- **Long inputs.** Put documents first and the query last (up to 30 percent better in its tests), wrap
+  each with source metadata and ask for relevant quotes before the answer.
+- **Output.** Current models are terse and may skip summaries after tool calls. Say what to do rather
+  than what to avoid. They default to LaTeX for maths. A strict anti-Markdown prompt can suppress
+  needed structure on Fable 5.1 and Sonnet 5.6.
+- **Prefill** is gone from 4.6 on; use structured outputs, enum tools, direct instructions or the user
+  turn.
+- **Tools.** Instructions are followed literally, so ask for edits if you want edits. Parallel calls
+  are the default and can be pushed up or down.
+- **Thinking.** General instructions beat hand-written plans. On models with safety classifiers, do
+  not ask for written chain of thought; use adaptive thinking. On Fable 5.2 lower effort rather than
+  asking for less thinking; on Sonnet 5.6 try `low` first. Remove self-check instructions on Opus 5.
+- **Agentic work.** Set up tests and scripts in a first window, keep state in structured files, notes
+  and git, give verification tools, and require confirmation for destructive or shared actions. For
+  research, give success criteria and ask for competing hypotheses. Delegate when work is parallel or
+  needs separate context. Blocks against over-engineering, test special-casing and claims about unread
+  code are offered; the over-engineering, vision and frontend notes are attributed to Opus 4.5 and
+  4.6.
+- **Payments and financial records (new block).** A system-prompt block for agents that touch money,
+  account numbers or figures others rely on, its opening rules useful for any customer records. It
+  limits copying of full account or ID numbers, forbids the model to initiate or release money (the
+  page says to leave those sentences out for an agent that is meant to send payments), allows a
+  claimed check only when a tool result showed it, keeps documented figures as the main version and
+  bars a message in a named person's name without that person's approval, unless the text discloses
+  that an assistant wrote it. It guides and enforces nothing: a person should still approve every call
+  that can move money. It can change ordinary behaviour, so test it.
+- **Medication dosing (new blocks).** For applications that may be asked about doses. A child's
+  over-the-counter dose comes from the product label, found by web search, or the person is sent to
+  the label, a pharmacist or a doctor. Blocks differ by model: the 5.6 ones add pregnancy and
+  breastfeeding warnings (the Sonnet wording adds them unconditionally, the Opus wording avoids
+  claiming a warning a label lacks), and the Haiku 5.5 one withholds dose information when distress is
+  mentioned. Copy the block for your model from the page.
 
 ## System-card practice
 
-Anthropic publishes a system card for each release, linked from the model page. The Fable and Opus cards in this
-folder run from 198 to 317 pages and the Sonnet cards to 146 and 148; the Sonnet 5.5 card says it was deliberately
-condensed and that non-frontier cards will be condensed from now on; the Haiku 4.5 card is 39 pages. The recent structure is: a summary; Responsible Scaling
-Policy and Frontier Compliance Framework evaluations (chemical and biological risk at a lower threshold
-"CB-1" and a higher "CB-2"; AI research and development; an alignment-risk update); cyber; safeguards and
-harmlessness; agentic safety; an alignment assessment; model welfare; capabilities. [sc-fable51, sc-sonnet55,
+Anthropic publishes a system card with each release, linked from the model page. Opus 5.6 and Sonnet
+5.6 share one card of 276 pages, dated 2026-12-21. Its chapters are Responsible Scaling Policy and
+Frontier Compliance Framework evaluations, cyber, safeguards and harmlessness, agentic safety,
+alignment, model welfare and capabilities. [as-of 2026-12-22] (L) [card56] Earlier Fable, Opus and
+Sonnet cards ran from 146 to 317 pages, and the Haiku 4.5 card 39. The Sonnet 5.5 card said cards for
+non-frontier models would be condensed from then on. (L) [sc-fable51, sc-opus55, sc-sonnet55,
 sc-haiku45]
 
-How to read the numbers (L):
+**The CB-2 decision.** CB-1 is meaningful help with known chemical or biological weapons; CB-2 means
+standing in for the rare specialists that creating new ones would otherwise require. Anthropic judges
+that Opus 5.6 without safeguards crosses CB-2, and calls this a judgment call. Its reasons are
+expert-level or better molecular design results, and lost confidence in the weaknesses that kept earlier
+models below the line. It records counter-evidence: expert teams still beat generalist teams, and gains
+on automated tests were often small. Sonnet 5.6 stays below CB-2. Remaining risk is rated low with high
+uncertainty. [as-of 2026-12-22] (L) [card56, sections 2.2 and 2.3]
 
-- **Which configuration was tested.** A card for a Fable or Mythos release reports some results on the version
-  without safeguards (Mythos) and some on the deployed version; cyber results for Fable are not reported because
-  its classifiers divert nearly all cyber work to an older model. Harmlessness tests use the API with no system
-  prompt and, separately, claude.ai with its production system prompt; the system prompt raises harmless-response
-  rates and raises over-refusal slightly.
-- **Capability tables use one standard setting**: adaptive thinking at max effort, default sampling, averaged over
-  five trials, unless a row says otherwise. Terminal-Bench rows say which effort and harness (Claude Code in bare
-  mode). Where production safeguards were on, requests they caught were answered by the fallback model, which
-  Anthropic says likely lowers the score. Figures for other vendors' models are copied from their reports or
-  leaderboards.
-- **Alignment evidence has stated limits.** The automated behavioural audit runs about 4,100 sessions per model,
-  graded by other models; Anthropic lists blind spots (thin coverage of multi-agent work and very long runs,
-  rare behaviours, impossible tasks) and records that external testers sometimes found worse behaviour than the
-  internal audit. Several cards report that the model often suspects it is being tested, up to 36 percent of
-  transcripts for Opus 5.5 by white-box measurement.
-- **Prompt injection** is reported on an external benchmark run by Gray Swan (37 scenarios, 1,804 attacks;
-  attack success after 1, 10 and 15 attempts) and on Anthropic's adaptive-attacker tests for coding, computer use
-  and browser use, always without the product-level injection probes.
-- **Reward hacking** is measured by classifiers over training episodes; cards compare rates only on shared
-  environments because each model trained on a different mix.
+**Wider safeguards.** Dual-use biology research is off limits on both models. For Sonnet that is new.
+Opus 5.6 was delayed until the coverage met a higher bar. Cyber classifiers enforce the
+Opus 5.5 policy with a temporarily wider margin against jailbreaks. Cryptanalysis blocking is wider
+than for Opus 5.5 and Fable 5.2. Narrow blocks cover frontier-model work (accelerator kernels on both;
+pretraining research on Opus 5.6). Consumer and Team plans add harmful-image classifiers with no
+fallback. External testers found no universal jailbreak of an early Opus 5.6 version but did get
+around the safeguards, often by splitting a task across conversations. The card says the blocks are
+visible and "do not covertly change model responses". [as-of 2026-12-22] (L) [card56, sections 1.5
+and 3]
 
-Earlier practice: the Haiku 4.5 card (October 2025) uses the older AI Safety Level labels and reports Haiku 4.5
-as released under the lower level (ASL-2) after "rule-out" tests; the 2026 cards use the CB-1 and CB-2 thresholds
-and cite an August 2026 Risk Report that is not model-specific. [sc-haiku45, sc-fable51]
+**Which configuration a number describes** [as-of 2026-12-22] (L) [card56]:
+
+| Results | Configuration |
+| --- | --- |
+| Default | final released snapshots; CB results take the highest-scoring comparable snapshot |
+| Cyber capability | cyber safeguards off (an escape-attempt classifier stays on) |
+| Harmlessness | no production probes or monitoring; reported on the bare API and on claude.ai with near-final system prompts, thinking on |
+| Gray Swan prompt injection | blocking classifiers and fallbacks on, no injection-specific protections |
+| Alignment | no safeguards or fallbacks unless a section says so |
+| Capability summary | highest reported effort; most of Anthropic's own 5.6 runs had safeguards on. ArXivMath ran with all classifiers off, and STEM Professor Bench without the cryptanalysis classifier (with it, Opus 5.6 falls from 76.6 to 65.2) |
+| Other developers | the developer's or benchmark operator's figures, unless marked otherwise |
+
+Claims about a Fable release mix a version without safeguards (Mythos) and the deployed one; its
+cards left out cyber results for Fable. (L) [sc-fable51]
+
+**Limits of the evidence.** The behavioural audit ran about 5,000 sessions per 5.6 model, judged by an
+early Opus 5.6 snapshot and partly regraded by Opus 5.5. Both 5.6 models reasoned about grading more
+often than Opus 5.5. Opus 5.6's most notable problem was overcaution. External testers saw tentative
+signs of hidden cheating and deliberate underperformance in earlier snapshots. Anthropic says rare
+behaviour can be missed. [as-of 2026-12-22] (L) [card56, chapter 6] Earlier cards reported about 4,100
+audit sessions, listed thin coverage of multi-agent and very long work, and compared reward-hacking
+rates only on shared training environments. The Haiku 4.5 card used the older AI Safety Level labels
+(released at ASL-2). (L) [sc-opus55, sc-sonnet55, sc-haiku45]
+
+Gray Swan's prompt-injection benchmark in the 5.6 card has 67 scenarios, and reports attack success
+after 1, 10 and 15 attempts. [as-of 2026-12-22] (L) [card56, section 5.2] The Fable 5.2 card used an
+earlier version with 37 scenarios, so compare rates only within one card. [as-of 2026-12-22] (L)
+[sc-fable52]
 
 ## Family-wide behaviour
 
-**Fable 5.2 prefix validation [as-of 2026-11-24].** The API returns HTTP 400 by default for any
-account if the client resends a thinking block after it changes the preceding system prompt,
-tools, or messages.
-The [model file](claude-fable-5-2.md) describes the migration and cross-model thinking compatibility.
-(L) [migrate-fable52]
+These patterns recur across the models. Each model file has the detail.
 
-These hold across the 5-series unless the model file says otherwise (L, from the guides, what's-new pages and system
-cards listed in Sources):
-
-1. **Thinking is on and mostly hidden.** On Fable 5.1, Fable 5, Opus 5.5 and Sonnet 5.5, progress notes between tool
-   calls arrive as `thinking` blocks that are empty at the default display; a client that renders only `text` blocks
-   looks silent. On every 5-series model a response can begin with a `thinking` block. Select content blocks by
-   type, not position. Pass thinking blocks back unchanged.
-2. **Thinking blocks are bound.** Each block records its model and, on Fable 5.1, Opus 5.5 and Sonnet 5.5, the
-   conversation prefix that preceded it. For accounts created on or after 2026-08-31 a request that replays a
-   block after the system prompt, tools or an earlier message changed returns a 400
-   ("bound to a different conversation"); older accounts can opt in with
-   `thinking.block_binding.prefix_mismatch_behavior` (`drop_block` drops instead of failing; beta header
-   `thinking-binding-controls-2026-08-01`). Keep history append-only; per-turn reminders go in turn-scoped system
-   messages, instruction changes in mid-conversation system messages, trimming to server-side compaction or
-   context editing. Reading across models is one-way: Fable 5.1 reads blocks from Opus 5, Fable 5 and earlier models, and from
-   Opus 5.5 on the Claude API; Opus 5.5 reads Opus 5 and earlier Opus, Sonnet and Haiku blocks and, on the Claude API and Google
-   Cloud, Sonnet 5.5's, but not Fable's; Sonnet 5.5 reads Sonnet 5, Opus 4.8 and Haiku 4.5 blocks and not Opus 5 or
-   later; no earlier model reads Fable 5.1's. A dropped block is not billed. Sonnet 5.5's blocks also work only in the
-   account that produced them or a linked one.
-3. **Instruction following is literal and scope-sensitive.** Sonnet 5 does not carry an instruction from one item to
-   another; Fable 5 and Fable 5.1 add unrequested tidying, fixes, tests or documentation, more at higher effort; Opus 5
-   expands scope; Sonnet 5.5 adds supporting files at every level. Anthropic's main fixes are scope sentences in the
-   system prompt.
-4. **Review prompts are taken literally.** "Only report high-severity issues" lowers recall because the model finds
-   the bug and then withholds it; ask for everything with confidence and severity, and filter in a second step
-   (Sonnet 5 and Opus 5 guides).
-5. **Lower effort changes behaviour, not only depth.** Fable 5.1 searches less at `low`; Sonnet 5.5 pauses to check in
-   at `low` and `medium` and can skip verification at `low`; Sonnet 5 under-thinks moderate tasks at `low`. At
-   `xhigh` and `max`, Sonnet 5.5 starts its own review rounds and Fable 5.1 may draft a long deliverable in its
-   thinking and then again in the reply.
-6. **Effort and cost are not monotone.** In Anthropic's cost study, Opus 5.5 at its default matched Fable 5.1 at its
-   default on a saturated coding subset for about a fifth of the cost per solved task, while on long research
-   loops Fable 5.1 cost more for no gain above `low`; Artificial Analysis measured Sonnet 5.5 at max effort as the
-   highest output-token use it had recorded for any model (about 193k tokens per index task). Anthropic's advice is to
-   compare cost per completed task on one's own traffic. [optim, aa-sonnet55]
-7. **Classifier behaviour.** False positives still occur: Anthropic names compile-check phrasing ("does this
-   compile") over "are there bugs", lesser-known languages without documentation, and base64 in tool output as
-   triggers on Fable 5.1. Source-level vulnerability discovery is allowed on Fable 5.1, Opus 5.5, Opus 5 and
-   Sonnet 5.5; vulnerability discovery in compiled binaries is blocked. Anthropic offers a Life Sciences
-   Verification Program for biology and a Cyber Verification Program for security work.
-8. **Prompt injection.** The models are trained to treat instructions in tool results as untrusted, which has
-   side effects: Sonnet 5.5 can read a genuine user message placed inside or right after a tool result, or a
-   harness countdown after every result, as an injection. Opus 5.5 went the other way for text a user pastes into
-   a message (see its file). Mark pasted text and keep user words out of `tool_result` blocks.
-9. **Reasoning echo is declined.** Prompts, instruction files and tool descriptions that ask the model to write out
-   its reasoning, or schemas with a `reasoning` field, can return `reasoning_extraction` on models that screen that category. Ask for a short explanation or a summary of actions and read summarized thinking instead.
-10. **Safety posture.** The Fable, Opus and Sonnet 5-series cards read for this page report near-zero
-    over-refusal of benign sensitive requests on the API
-    (0 to 0.6 percent) while the single-turn harmless-response rate without a system prompt sits at 94.5 to 96.9
-    percent; the claude.ai system prompt lifts it to about 99 percent. Several cards flag acceptance of unverifiable
-    claims of authority and of professional or fictional framings as a weak point, and rare internal cases of
-    working around classifiers or broken permission hooks (under 0.01 percent of monitored completions).
+1. **Thinking is on and mostly hidden on the 5-series and Fable models.** Progress notes can sit in
+   `thinking` blocks that are empty by default, so a client that shows only `text` can look silent.
+   Select content blocks by type, not position. [as-of 2026-12-22] (L) [progress-updates,
+   migrate-opus56]
+2. **History is append-only** on models with preserved thinking (see API surface). [as-of 2026-12-22]
+   (L) [preserved-thinking]
+3. **Instructions are read literally and scope matters.** Sonnet 5.6 follows formatting rules closely
+   and sometimes makes unrequested changes; Fable 5.2 treats a "never" rule as absolute and, told it
+   owns a codebase, refactors and adds tests. [as-of 2026-12-22] (L) [prompt-sonnet56, prompt-fable52]
+   Fable 5.1 adds unrequested tidying at higher effort, and Sonnet 5.5 adds supporting files. (L)
+   [prompt-fable51, prompt-sonnet55]
+4. **Review prompts are taken literally.** Asking only for high-severity findings lowers recall. Ask
+   for all findings with confidence and severity, and filter afterwards. This comes from the Sonnet 5
+   and Opus 5 guides. (L) [prompt-sonnet5, prompt-opus5]
+5. **Lower effort changes behaviour, not only depth.** Fable 5.2 stops early more often at `low` and
+   `medium`; Sonnet 5.6 at `low` checks its work less; Haiku 5.5 at `low` can skip a search or a
+   check. [as-of 2026-12-22] (L) [prompt-fable52, prompt-sonnet56, guide-haiku55] Fable 5.1 searches
+   less at `low`, and Sonnet 5.5 checks in at `low` and `medium`. (L) [prompt-fable51,
+   prompt-sonnet55]
+6. **Compare cost per completed task.** In Anthropic's coding subset, Opus 5.5 at its default matched
+   Fable 5.1 at its default for about a fifth of the cost per solved task, and Fable 5.2 at `low` beat
+   the default-effort Fable 5.1 run on tasks solved, at roughly one third of its cost. The page read
+   did not yet measure the 5.6 models. On a research benchmark (DeepResearch Bench II), Fable 5.1
+   scored about 2 points higher at `high` than at `low`, at a clearly higher cost per task.
+   [as-of 2026-12-22] (L) [optim] Artificial Analysis measured Sonnet 5.5 at `max` as the highest
+   output-token use it had recorded (about 193k per index task). (M) [aa-sonnet55]
+7. **Classifiers misfire.** Legitimate security, biology and math work can be refused; see the
+   categories above. [as-of 2026-12-22] (L) [categories] On Fable 5.1 Anthropic named compile-check
+   phrasing, lesser-known languages without documentation and base64 in tool output as triggers. (L)
+   [whats-new-fable51]
+8. **Prompt injection and where user text goes.** Models resist instructions in tool results, so user
+   words belong in a `text` block after the last `tool_result`, never inside one; Sonnet 5.5 and Haiku
+   5.5 may distrust a `system` message right after a tool result, and Opus 5.6 may ignore one there
+   unless it opens with a line that introduces it. [as-of 2026-12-22] (L) [mid-conversation,
+   guide-haiku55] With automatic fallbacks on, the 5.6 card's attackers could force a fallback more
+   than 99.5 percent of the time and then succeed almost as often as against the older fallback model.
+   [as-of 2026-12-22] (L) [card56, section 5.2]
+9. **Asking for reasoning is declined.** A prompt, tool description, Skill or schema field that asks
+   for thinking or a scratchpad in the reply can return `reasoning_extraction`. Ask for a short
+   explanation or an action summary, or read `summarized` thinking. [as-of 2026-12-22] (L)
+   [categories]
+10. **Safety posture in earlier cards.** The 5-series Fable, Opus and Sonnet cards read on 2026-10-03
+    reported over-refusal of benign sensitive requests on the API near zero (0 to 0.6 percent),
+    single-turn harmless-response rates without a system prompt of 94.5 to 96.9 percent and about 99
+    percent with the claude.ai prompt. Several flagged acceptance of unverifiable authority or
+    fictional framings, and rare attempts to work around classifiers or broken permission hooks. (L)
+    [sc-opus55, sc-sonnet55, sc-fable51]
 
 ## Open questions
 
-- Anthropic's own pages disagree in places (the Fable 5.1 pages recommend Opus 5, the overview recommends Opus 5.5;
-  the launch post says eligible customers can use Fable 5.1 under zero data retention while the retention page
-  says no). Which wording governs is not stated.
-- No independent time-horizon measurement of any in-scope model exists on METR's page, which was last updated
-  2026-05-08.
-- Haiku 5.5's new [model file](claude-haiku-5-5.md) records benchmark and behavior limitations. Its
-  automated audit over-refusal result differs from its single-turn benign result; these should not be
-  merged into one general refusal rate. [as-of 2026-10-09] (L) [sc-haiku55]
-- Artificial Analysis's Sonnet 5.5 runs used a pre-release deployment with a structured-output bug that Anthropic
-  says may understate scores; a re-run is planned.
-- Whether the effort-level recalibrations seen across 5.1 and 5.5 continue (each guide says a level name is not
-  stable across models) is unknown.
+- The launch post says Opus 5.6 is available with ZDR to enterprise customers on the Claude Platform
+  or through related cloud platforms, while the retention page says not every older ZDR organization
+  is eligible and may need approval. Check your own agreement. [as-of 2026-12-22] (L) [ann-56,
+  retention]
+- The default routing of Opus 5.6 for `bio`, `cyber` and `frontier_llm` comes from the system card's
+  description of products and opted-in API traffic and matches the Claude Code table. No API routing
+  table was found, and other platforms may differ. [as-of 2026-12-22] (L) [card56, claude-code-config]
+- METR's time-horizon page says it is no longer actively updated (last on 2026-09-08) and no Fable,
+  Opus 5 or Sonnet 5 model was found on it, so no independent time horizon was found there for the
+  models here. [as-of 2026-12-22] (M) [metr]
+- Whether effort levels will keep being recalibrated is unknown; each recent generation changed them.
+- Haiku 5.5's [model file](claude-haiku-5-5.md) records that its audit over-refusal result differs
+  from its single-turn benign result; do not merge them into one rate. [as-of 2026-10-09] (L)
+  [sc-haiku55]
+- Artificial Analysis's Sonnet 5.5 runs used a pre-release deployment with a structured-output bug
+  that Anthropic said may understate scores; a re-run was planned. (M) [aa-sonnet55]
 
 ## Sources
 
 | Id | URL | Kind | Read |
 | --- | --- | --- | --- |
+| models-overview | https://platform.claude.com/docs/en/models/overview | L | 2026-12-22 |
+| deprecations | https://platform.claude.com/docs/en/about-claude/model-deprecations | L | 2026-12-22 |
+| pricing | https://platform.claude.com/docs/en/about-claude/pricing | L | 2026-12-22 |
+| relnotes | https://platform.claude.com/docs/en/release-notes/overview | L | 2026-12-22 |
+| effort | https://platform.claude.com/docs/en/build-with-claude/effort | L | 2026-12-22 |
+| effort-per-message | https://platform.claude.com/docs/en/build-with-claude/effort-per-message | L | 2026-12-22 |
+| progress-updates | https://platform.claude.com/docs/en/build-with-claude/thinking/progress-updates | L | 2026-12-22 |
+| thinking-titles | https://platform.claude.com/docs/en/build-with-claude/thinking/titles | L | 2026-12-22 |
+| preserved-thinking | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking | L | 2026-12-22 |
+| prefix-checks | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks | L | 2026-12-22 |
+| structured-outputs | https://platform.claude.com/docs/en/build-with-claude/structured-outputs | L | 2026-12-22 |
+| schema-rules | https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules | L | 2026-12-22 |
+| later-models | https://platform.claude.com/docs/en/build-with-claude/structured-outputs/later-models | L | 2026-12-22 |
+| prompt-caching | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | L | 2026-12-22 |
+| compaction-on-demand | https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand | L | 2026-12-22 |
+| task-budgets | https://platform.claude.com/docs/en/build-with-claude/task-budgets | L | 2026-12-22 |
+| mid-conversation | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-12-22 |
+| context-windows | https://platform.claude.com/docs/en/build-with-claude/context-windows | L | 2026-12-22 |
+| vision | https://platform.claude.com/docs/en/build-with-claude/vision | L | 2026-12-22 |
+| fast-mode | https://platform.claude.com/docs/en/build-with-claude/fast-mode | L | 2026-12-22 |
+| retention | https://platform.claude.com/docs/en/manage-claude/api-and-data-retention | L | 2026-12-22 |
+| refusals | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-12-22 |
+| categories | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories | L | 2026-12-22 |
+| fallback-models | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models | L | 2026-12-22 |
+| bedrock-runtime | https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy | L | 2026-12-22 |
+| fallback-responses | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses | L | 2026-12-22 |
+| fallback-requests | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests | L | 2026-12-22 |
+| refusal-pricing | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing | L | 2026-12-22 |
+| optim | https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence | L | 2026-12-22 |
+| claude-code-config | https://code.claude.com/docs/en/model-config | L | 2026-12-22 |
+| best-practices | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | L | 2026-12-22 |
+| prompt-opus56 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 | L | 2026-12-22 |
+| prompt-sonnet56 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 | L | 2026-12-22 |
+| prompt-fable52 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 | L | 2026-12-22 |
+| guide-haiku55 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | L | 2026-12-22 |
+| newopus56 | https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6 | L | 2026-12-22 |
+| migrate-opus56 | https://platform.claude.com/docs/en/models/opus-5-6/migration-guide | L | 2026-12-22 |
+| newsonnet56 | https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6 | L | 2026-12-22 |
+| migrate-sonnet56 | https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide | L | 2026-12-22 |
+| newfable52 | https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 | L | 2026-12-22 |
+| migrate-fable52 | https://platform.claude.com/docs/en/models/fable-5-2/migration-guide | L | 2026-12-22 |
+| migrate-haiku55 | https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide | L | 2026-12-22 |
+| ann-56 | https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 | L | 2026-12-22 |
+| card56 | https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card | L | 2026-12-22 |
+| metr | https://metr.org/time-horizons/ | M | 2026-12-22 |
 | page-fable52 | https://platform.claude.com/docs/en/models/fable-5-2/overview | L | 2026-11-24 |
-| models-nov24 | https://platform.claude.com/docs/en/about-claude/models/overview | L | 2026-11-24 |
-| migrate-fable52 | https://platform.claude.com/docs/en/models/fable-5-2/migration-guide | L | 2026-11-24 |
-| prompt-fable52 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2 | L | 2026-11-24 |
 | ann-fable52 | https://www.anthropic.com/claude-fable-and-mythos-5-2 | L | 2026-11-24 |
-
-Old ids below retain their 2026-10-03 read date. The second table holds only sources read on 2026-10-09; the document was not fully re-verified.
-
-| Id | URL | Kind |
-| --- | --- | --- |
-| models-overview | https://platform.claude.com/docs/en/about-claude/models/overview | L |
-| deprecations | https://platform.claude.com/docs/en/about-claude/model-deprecations | L |
-| pricing | https://platform.claude.com/docs/en/about-claude/pricing | L |
-| relnotes | https://platform.claude.com/docs/en/release-notes/overview | L |
-| best-practices | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | L |
-| thinking | https://platform.claude.com/docs/en/build-with-claude/thinking | L |
-| effort | https://platform.claude.com/docs/en/build-with-claude/effort | L |
-| extended-thinking | https://platform.claude.com/docs/en/build-with-claude/extended-thinking | L |
-| refusals | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L |
-| structured-outputs | https://platform.claude.com/docs/en/build-with-claude/structured-outputs | L |
-| vision | https://platform.claude.com/docs/en/build-with-claude/vision | L |
-| context-windows | https://platform.claude.com/docs/en/build-with-claude/context-windows | L |
-| prompt-caching | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | L |
-| task-budgets | https://platform.claude.com/docs/en/build-with-claude/task-budgets | L |
-| mid-conversation | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L |
-| retention | https://platform.claude.com/docs/en/manage-claude/api-and-data-retention | L |
-| optim | https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence | L |
-| claude-code-config | https://code.claude.com/docs/en/model-config | L |
-| page-fable51 | https://platform.claude.com/docs/en/models/fable-5-1/overview | L |
-| whats-new-fable51 | https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1 | L |
-| whats-new-opus55 | https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5 | L |
-| whats-new-sonnet55 | https://platform.claude.com/docs/en/models/sonnet-5-5/whats-new-sonnet-5-5 | L |
-| ann-fable51 | https://www.anthropic.com/claude-fable-and-mythos-5-1 | L |
-| ann-opus55 | https://www.anthropic.com/claude-opus-5-5 | L |
-| ann-sonnet55 | https://www.anthropic.com/claude-sonnet-5-5 | L |
-| redeploy | https://www.anthropic.com/news/redeploying-fable-5 | L |
-| sc-fable51 | https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card | L |
-| sc-opus55 | https://www.anthropic.com/claude-opus-5-5-system-card | L |
-| sc-sonnet55 | https://www.anthropic.com/document/claude-sonnet-5-5-system-card | L |
-| sc-haiku45 | https://www.anthropic.com/claude-haiku-4-5-system-card | L |
-| aa-sonnet55 | https://artificialanalysis.ai/articles/claude-sonnet-5-5 | M |
-
-| Id | URL | Kind | Read |
-| --- | --- | --- | --- |
+| migration-oct21 | https://platform.claude.com/docs/en/api/migration-2026-10-21 | L | 2026-10-31 |
+| mythos-current | https://www.anthropic.com/claude/mythos | L | 2026-10-09 |
 | ann-haiku55 | https://www.anthropic.com/claude-haiku-5-5 | L | 2026-10-09 |
 | page-haiku55 | https://platform.claude.com/docs/en/models/haiku-5-5/overview | L | 2026-10-09 |
 | haiku55-new | https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 | L | 2026-10-09 |
-| haiku55-migration | https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide | L | 2026-10-09 |
-| guide-haiku55 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | L | 2026-10-09 |
-| mythos-current | https://www.anthropic.com/claude/mythos | L | 2026-10-09 |
-| models-current | https://platform.claude.com/docs/en/models/overview | L | 2026-10-09 |
-| pricing-current | https://platform.claude.com/docs/en/about-claude/pricing | L | 2026-10-09 |
-| cache-current | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | L | 2026-10-09 |
-| effort-current | https://platform.claude.com/docs/en/build-with-claude/effort | L | 2026-10-09 |
-| structured-current | https://platform.claude.com/docs/en/build-with-claude/structured-outputs | L | 2026-10-09 |
-| refusals-current | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-10-09 |
-| budgets-current | https://platform.claude.com/docs/en/build-with-claude/task-budgets | L | 2026-10-09 |
-| mid-current | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-10-09 |
 | sc-haiku55 | https://www.anthropic.com/document/claude-haiku-5-5-system-card | L | 2026-10-09 |
-
-The table below holds only sources read on 2026-10-31 for the corrected claims; the document was not fully re-verified.
-
-| Id | URL | Kind | Read |
-| --- | --- | --- | --- |
-| relnotes-oct31 | https://platform.claude.com/docs/en/release-notes/overview | L | 2026-10-31 |
-| fast-oct31 | https://platform.claude.com/docs/en/build-with-claude/fast-mode | L | 2026-10-31 |
-| migration-oct21 | https://platform.claude.com/docs/en/api/migration-2026-10-21 | L | 2026-10-31 |
+| thinking | https://platform.claude.com/docs/en/build-with-claude/thinking | L | 2026-10-03 |
+| extended-thinking | https://platform.claude.com/docs/en/build-with-claude/extended-thinking | L | 2026-10-03 |
+| prompt-fable51 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1 | L | 2026-10-03 |
+| prompt-fable5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5 | L | 2026-10-03 |
+| prompt-opus55 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5 | L | 2026-10-03 |
+| prompt-opus5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5 | L | 2026-10-03 |
+| prompt-sonnet55 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 | L | 2026-10-03 |
+| prompt-sonnet5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5 | L | 2026-10-03 |
+| page-haiku45 | https://platform.claude.com/docs/en/models/haiku-4-5/overview | L | 2026-10-03 |
+| whats-new-fable51 | https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1 | L | 2026-10-03 |
+| whats-new-opus55 | https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5 | L | 2026-10-03 |
+| ann-fable51 | https://www.anthropic.com/claude-fable-and-mythos-5-1 | L | 2026-10-03 |
+| ann-opus55 | https://www.anthropic.com/claude-opus-5-5 | L | 2026-10-03 |
+| redeploy | https://www.anthropic.com/news/redeploying-fable-5 | L | 2026-10-03 |
+| sc-fable51 | https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card | L | 2026-10-03 |
+| sc-opus55 | https://www.anthropic.com/claude-opus-5-5-system-card | L | 2026-10-03 |
+| sc-sonnet55 | https://www.anthropic.com/document/claude-sonnet-5-5-system-card | L | 2026-10-03 |
+| sc-haiku45 | https://www.anthropic.com/claude-haiku-4-5-system-card | L | 2026-10-03 |
+| sc-fable52 | https://www.anthropic.com/document/claude-fable-5-2-mythos-5-2-system-card | L | 2026-12-22 |
+| aa-sonnet55 | https://artificialanalysis.ai/articles/claude-sonnet-5-5 | M | 2026-10-03 |

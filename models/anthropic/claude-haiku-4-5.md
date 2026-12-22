@@ -58,13 +58,13 @@ folder and the only one that predates the 5-series tokenizer, adaptive thinking 
 | Modalities | input text, image; output text |
 | Reasoning control | budget |
 | Price | $1 in / $5 out per Mtok; cached input $0.1; List price, standard rate. 5-minute cache write 1.25, 1-hour write 2; batch 0.50/2.50. The pinned API id is claude-haiku-4-5-20251001; claude-haiku-4-5 is an alias. Minimum cacheable prompt 4,096 tokens. |
-| Key benchmarks | SWE-Bench Pro (Scale, public V2): 25.5 (xhigh (as Scale labels it; Anthropic lists no effort parameter for Haiku 4.5), Claude Code, independent) [scale-swe-pro-v2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2); Artificial Analysis Intelligence Index (v4.3.2): 16.9 (reasoning variant (AA page data 16.88), Artificial Analysis, independent) [aa-model-haiku-4-5](https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning); Artificial Analysis Intelligence Index (v4.3.2): 15.4 (non-reasoning variant (AA page data 15.41), Artificial Analysis, independent) [aa-model-haiku-4-5](https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning) |
+| Key benchmarks | SWE-Bench Pro (Scale, public V2, HARD view): 25.5 (xhigh (as Scale labels it; Anthropic lists no effort parameter for Haiku 4.5), Claude Code, independent) [scale-swe-pro-v2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2); Artificial Analysis Intelligence Index (v4.3.2): 16.9 (reasoning variant (AA page data 16.88), Artificial Analysis, independent) [aa-model-haiku-4-5](https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning); Artificial Analysis Intelligence Index (v4.3.2): 15.4 (non-reasoning variant (AA page data 15.41), Artificial Analysis, independent) [aa-model-haiku-4-5](https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning) |
 | Other benchmarks | SWE-bench Verified (launch figure, October 2025): 73.3 (128K thinking budget, 50 trials, bash and file-edit tools, maker) [haiku-4-5-announcement](https://www.anthropic.com/news/claude-haiku-4-5); GPQA Diamond: 63 (not stated, maker) [anthropic-optimizing-cost](https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence); Violative-request harmless response rate (single-turn, percent): 99.38 (default and extended thinking combined, maker) [system-card-haiku-4-5](https://www.anthropic.com/claude-haiku-4-5-system-card) |
 | Prompting guides | [platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
 | System card | [www.anthropic.com/claude-haiku-4-5-system-card](https://www.anthropic.com/claude-haiku-4-5-system-card) |
 | Model page | [platform.claude.com/docs/en/models/haiku-4-5/overview](https://platform.claude.com/docs/en/models/haiku-4-5/overview) |
 | Card checked | 2026-10-03 |
-| Not found | retires: no retirement date announced; the maker's earliest possible date is 2026-10-15 ('not sooner than'); SWE-Bench Pro (Scale V2) at any other setting: one row only, and its xhigh label conflicts with Haiku 4.5 having no effort parameter; Artificial Analysis Coding Agent Index: no row for this model; the page shows the composite as 'Not publicly available'; Terminal-Bench 4.0: no Haiku 4.5 row in Anthropic's tables or on the tbench.ai leaderboard (read from the page's data); AA's page data carries a value of 0 for Haiku 4.5 that its page does not display, so it is not recorded; METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08); Prompting guide: none specific to Haiku 4.5; the launch figures are from October 2025 and use older benchmark versions; Claude Code effort default for Haiku 4.5: Haiku 4.5 has no effort parameter, and the Claude Code docs read state no separate default |
+| Not found | retires: no retirement date announced; the maker's earliest possible date is 2026-10-15 ('not sooner than'); SWE-Bench Pro (Scale V2) in the Full view or at any other setting: one row only, in the HARD view (read 2026-12-22), and its xhigh label conflicts with Haiku 4.5 having no effort parameter; Artificial Analysis Coding Agent Index: no row for this model; the page shows the composite as 'Not publicly available'; Terminal-Bench 4.0: no Haiku 4.5 row in Anthropic's tables or on the tbench.ai leaderboard (read from the page's data); AA's page data carries a value of 0 for Haiku 4.5 that its page does not display, so it is not recorded; METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08); Prompting guide: none specific to Haiku 4.5; the launch figures are from October 2025 and use older benchmark versions; Claude Code effort default for Haiku 4.5: Haiku 4.5 has no effort parameter, and the Claude Code docs read state no separate default |
 <!-- card:end -->
 
 ## How to instruct it
@@ -127,8 +127,8 @@ blocks, bound thinking blocks) does not apply to this model. [bp]
 
 - Anthropic reports 73.3 percent on SWE-bench Verified (bash and file-edit tools, 50 trials, 128K thinking budget, default sampling,
   with a prompt addition that told the model to use tools as much as possible and to write its own tests first), and describes strong
-  agentic coding and computer use for its class. The Scale AI public SWE-Bench Pro V2 row is 25.5, against 88.2 for Sonnet 5 and 92.2 for
-  Fable 5.1; Anthropic's cost study also places it outside long agentic loops (below). [ann, scale, optim]
+  agentic coding and computer use for its class. In the HARD view of Scale AI's public SWE-Bench Pro V2 it
+  scores 25.5, against 88.2 for Sonnet 5 and 92.2 for Fable 5.1 [as-of 2026-12-22]; Anthropic's cost study also places it outside long agentic loops (below). [ann, scale, optim]
 - Claude Code: its `haiku` alias selects a Haiku model for simple tasks [ccmc]. The card's Claude Code malicious-use test: without mitigations it
   refused 69.39 percent of malicious requests and helped with 88.85 percent of dual-use and benign ones (Sonnet 4.5: 66.94 and 97.54);
   two standard prompting mitigations raised refusal to 96.33 percent but cut dual-use and benign allowance to 81.48 percent,
@@ -211,7 +211,8 @@ The Haiku 4.5 card (October 2025, 39 pages) is the oldest card in this folder an
   Sonnet 5 at max; the reasoning run cost about $0.28 and 18.5k output tokens per index task. Its GPQA score on AA's run is 0.67 (reasoning).
   AA's page data carries a Terminal-Bench 4.0 value of 0 for the reasoning variant that the page does not display, so no Terminal-Bench 4.0
   figure is recorded. [aa]
-- **M.** Scale's SWE-Bench Pro V2 lists it last of 11 rows at 25.50 with Claude Code, labelled `xhigh` although Haiku 4.5 has no effort parameter. The
+- **M.** Scale's SWE-Bench Pro V2 lists it last in the HARD view, at 25.50 with Claude Code, labelled `xhigh` although Haiku 4.5 has no effort
+  parameter. The Full view has no row for it [as-of 2026-12-22]. The
   Terminal-Bench 4.0 leaderboard, AA's coding-agent page and METR's page have no Haiku 4.5 row. [scale, tb, aa-code, metr]
 - **L.** Anthropic's cost study: on a graduate-level science question set Haiku 4.5 answered at about a fifth of Opus 5.5's cost per question with
   63 percent accuracy against 92 percent, and fell much further behind on long coding tasks; Anthropic says it fits high-volume work whose output
@@ -222,7 +223,7 @@ The Haiku 4.5 card (October 2025, 39 pages) is the oldest card in this folder an
 
 | Benchmark | Score | Setting and harness | Class and source |
 | --- | --- | --- | --- |
-| SWE-Bench Pro, Scale public V2 | 25.5 | `xhigh` as Scale labels it, Claude Code | M [scale] |
+| SWE-Bench Pro, Scale public V2, HARD view [as-of 2026-12-22] | 25.5 | `xhigh` as Scale labels it, Claude Code | M [scale] |
 | Artificial Analysis Intelligence Index v4.3.2 | 16.9 (reasoning), 15.4 (non-reasoning) | AA | M [aa] |
 | Terminal-Bench 4.0 | no row | AA's page holds an undisplayed 0 | M [tb, aa] |
 | METR 50% time horizon | not measured | | M [metr] |
@@ -261,7 +262,7 @@ The Haiku 4.5 card (October 2025, 39 pages) is the oldest card in this folder an
 | sc | https://www.anthropic.com/claude-haiku-4-5-system-card | L | 2026-10-03 |
 | aa | https://artificialanalysis.ai/models/claude-4-5-haiku-reasoning | M | 2026-10-03 |
 | aa-code | https://artificialanalysis.ai/agents/coding | M | 2026-10-03 |
-| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-03 |
+| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
 | tb | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-10-03 |
 | metr | https://metr.org/time-horizons/ | M | 2026-10-03 |
 | ann-haiku55 | https://www.anthropic.com/claude-haiku-5-5 | L | 2026-10-09 |

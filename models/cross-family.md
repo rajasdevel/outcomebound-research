@@ -2,6 +2,17 @@
 last_checked: 2026-09-25
 volatility: MONITOR (trends and method change at a model generation; divergences, release watch and forecasts are VOLATILE)
 sources:
+  - https://platform.claude.com/docs/en/release-notes/overview (read 2026-12-22)
+  - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/preserved-thinking (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 (read 2026-12-22)
   - https://docs.qwencloud.com/changelog (read 2026-12-20)
   - https://www.qwencloud.com/models/qwen4-max (read 2026-12-20)
   - https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md (read 2026-12-20)
@@ -53,8 +64,9 @@ its own models, is in each maker's README and in one file per model (§4). What 
 [practices/writing-for-models.md](../practices/writing-for-models.md). The family sweeps were read 2026-09-25; Anthropic's and OpenAI's
 model pages, the releases since and the sources of every finding added later were re-read
 2026-10-01, and each such claim cites a check dated under Sources. Partial corrections on 2026-10-09
-cover Haiku 5.5, model-file links and the distinction between public and restricted releases. The
-other dated surveys remain historical evidence; this was not a new survey of every lab.
+cover Haiku 5.5, model-file links and the distinction between public and restricted releases.
+Partial corrections on 2026-12-22 cover Claude Opus 5.6 and Sonnet 5.6, from Anthropic's pages
+only. The other dated surveys remain historical evidence; this was not a new survey of every lab.
 
 ## Key findings
 
@@ -72,7 +84,8 @@ other dated surveys remain historical evidence; this was not a new survey of eve
 3. **APIs remove the controls prompts used to compensate with.** Anthropic returns HTTP 400 for
    prefill, `budget_tokens` and non-default sampling on Haiku 5.5, but accepts forced `tool_choice`
    without pre-tool thinking [as-of 2026-10-09] (L) [chk-haiku55-migration]. Fable 5.1, Opus 5.5 and
-   Sonnet 5.5 reject forced calls. Google ignores sampling and rejects prefill; Z.ai accepts only
+   Sonnet 5.5 reject forced calls, and so do Opus 5.6 and Sonnet 5.6 [as-of 2026-12-22] (L)
+   [chk-o56-migration, chk-s56-migration]. Google ignores sampling and rejects prefill; Z.ai accepts only
    `tool_choice: auto`. Where the API lacks forced calls, a "must run X" rule reaches the model
    only as prose. API facts (R12).
 4. **Quirks flip direction between releases, so a patch for one model misfires on the next.**
@@ -120,7 +133,8 @@ other dated surveys remain historical evidence; this was not a new survey of eve
 - **Tracked families.** Anthropic, OpenAI, xAI, Z.ai and Alibaba. The original survey tracked
   Fable 5.1, Opus 5.5, Sonnet 5.5, GPT-6 Astra/Sol/Luna, Grok 4.6/4.7, GLM-5.3 and Qwen3.8-Max,
   with Qwen 4 in training. GPT-6.1 Sol was added on 2026-10-01. Haiku 5.5 is now released
-  [as-of 2026-10-09] (L) [chk-haiku55-release]. Below, this is the tracked family list; model
+  [as-of 2026-10-09] (L) [chk-haiku55-release]. Claude Opus 5.6 and Sonnet 5.6 followed on 2026-12-21
+  [as-of 2026-12-22] (L) [chk-56-release]. Below, this is the tracked family list; model
   inventories are in §4.
 - **Comparisons.** Google, Meta and the other labs (Moonshot, DeepSeek, MiniMax, Mistral, NVIDIA,
   Tencent, Xiaomi), and the open-weight lines of the closed labs.
@@ -279,7 +293,8 @@ evidence. The ids are stable; the rank column gives the order.
 
 **R1. Reasoning on by default; depth set by an effort parameter.** 7 groups; no Meta evidence.
 - **Controls by group.** Claude: effort is the thinking control, and thinking cannot be disabled on
-  Fable 5/5.1 or Opus 5.5 [claude-f1, claude-g9, claude-g13]. OpenAI: `reasoning_effort` since the
+  Fable 5/5.1 or Opus 5.5 [claude-f1, claude-g9, claude-g13], nor on Fable 5.2, Opus 5.6 or
+  Sonnet 5.6 [as-of 2026-12-22] (L) [chk-56-effort]. OpenAI: `reasoning_effort` since the
   o-series [openai-g3, openai-g12]. xAI [grok-f10]; Z.ai [glm-g8, glm-g9]; Alibaba [qwen-g10,
   qwen-g11]. Google: from `thinking_budget` to `thinking_level` [gemini-g2, gemini-f5]. Other labs:
   Kimi K3; DeepSeek, with effort as a number from 1 to 100; MiniMax M3 [open-weight-g14,
@@ -301,7 +316,9 @@ evidence. The ids are stable; the rank column gives the order.
   which turns off thinking before the first reply at `high` effort or below; in a request without
   tools it answers without thinking, as `disabled` did on Sonnet 5 [chk-sonnet-55]. Haiku 5.5
   accepts `disabled` at `low`, `medium` and `high`; `xhigh` and `max` return 400
-  [as-of 2026-10-09] (L) [chk-haiku55-new].
+  [as-of 2026-10-09] (L) [chk-haiku55-new]. Opus 5.6 and Sonnet 5.6 (2026-12-21) reject both
+  `disabled` and `between_tools` [as-of 2026-12-22] (L) [chk-56-effort, chk-o56-migration,
+  chk-s56-migration].
 - **Lab guidance.** Effort is the thinking control [claude-f1, gemini-f5, glm-f15, open-weight-f10,
   openai-f18]. Anthropic says to delete "think carefully" on models that always think, and warns
   that "show your reasoning" can trigger refusals [claude-f2, claude-f3].
@@ -334,7 +351,9 @@ evidence. The ids are stable; the rank column gives the order.
   effort (beta, on Fable 5.1, Mythos 5.1, Opus 5, Opus 5.5 and Sonnet 5.5) and OpenAI's
   `configuration_update` item on GPT-6 models change effort for later turns while keeping the
   cached prefix; a new top-level effort value starts the cache over [chk-claude-caching,
-  chk-openai-reasoning]. The detail is in [practices/prompt-caching.md](../practices/prompt-caching.md).
+  chk-openai-reasoning]. Anthropic lists per-message effort for Fable 5.2, Opus 5.6 and Sonnet 5.6
+  on supported platforms [as-of 2026-12-22] (L) [chk-56-effortpm]. The detail is in
+  [practices/prompt-caching.md](../practices/prompt-caching.md).
 - **Caveat.** Effort names do not map across models [claude-f1, measured-f24].
 
 **R3. One root file and one skill format across harnesses; models trained across harnesses.**
@@ -407,13 +426,21 @@ evidence. The ids are stable; the rank column gives the order.
 **R4. Reasoning carries across turns; the harness passes it back unmodified.** 7 groups.
 - **Required** for Kimi K3, where the API must receive the full reasoning history
   [open-weight-g14]; for Qwen tool rounds, where `reasoning_content` goes back with tool results
-  [qwen-f8]; and for Anthropic accounts created on or after 2026-08-31 on Fable 5.1 and Opus 5.5.
-  The prefix check is not run for Mythos 5.1, but Anthropic recommends append-only history for
-  everyone [claude-g12]. Sonnet 5.5 (2026-09-28) applies the same check on those accounts: a
+  [qwen-f8]; and on Anthropic models that run the prefix check. There Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku
+  5.5 may return 400, and on Bedrock and Google-managed Google Cloud the error applies to accounts or
+  projects that first used Claude there on or after 2026-08-31 [as-of 2026-12-22] (L)
+  [chk-56-prefix].
+  Anthropic recommends append-only history for
+  everyone [claude-g12]. Sonnet 5.5 (2026-09-28) runs the check too: a
   request that replays its thinking block after a change to the system prompt, the tools or an
-  earlier message returns 400. Its blocks are also tied to the model: Sonnet 5.5 reads Sonnet 5's
+  earlier message can return 400. Its blocks are also tied to the model: Sonnet 5.5 reads Sonnet 5's
   and older blocks but not those of Opus 5, Opus 5.5, Fable or Mythos, and the API silently drops
-  a block the target model cannot read [chk-sonnet-55].
+  a block the target model cannot read [chk-sonnet-55]. On Fable 5.2, Mythos 5.2, Mythos 5.1, Opus
+  5.6 and Sonnet 5.6 a failed check is a 400 by default on every account, where the platform runs the check
+  (the Claude API and some clouds),
+  except for Message Batches items that leave the behaviour unset. No other model reads Opus
+  5.6's blocks, and only Opus 5.6 also reads Sonnet 5.6's [as-of 2026-12-22] (L) [chk-56-prefix,
+  chk-56-preserved].
 - **Recommended** for cache and quality: Grok 4.7, where clients that ignore `encrypted_content`
   "keep working" [grok-g12, grok-f17]; GLM, where preserved thinking is on by default on the Coding
   Plan endpoint and off on the standard API [glm-f16].
@@ -528,7 +555,8 @@ Alibaba.
   [chk-haiku55-migration]. Sonnet 5.5 returns 400 for
   `budget_tokens`, non-default sampling, forced `tool_choice` and `thinking: {"type": "disabled"}`;
   for a tool that must be called, its docs say to "say in the prompt when the tool applies"
-  [chk-sonnet-55].
+  [chk-sonnet-55]. Opus 5.6 and Sonnet 5.6 reject forced `tool_choice` too, and Sonnet 5.6 also
+  rejects `between_tools` [as-of 2026-12-22] (L) [chk-o56-migration, chk-s56-migration].
 - **Google:** sampling ignored and prefill returning 400 from 3.6, with a 400 for sampling announced
   for future generations [gemini-g8, gemini-f3, gemini-f16].
 - **Z.ai:** `tool_choice` accepts only `auto`, and disabling thinking fails on GLM-5.3 [glm-f20,
@@ -670,7 +698,7 @@ every maker. The complete table is in [README.md](README.md).
 
 | Maker | Maker README | Selected model files |
 | --- | --- | --- |
-| Anthropic | [anthropic/README.md](anthropic/README.md) | [Fable 5.2](anthropic/claude-fable-5-2.md), [Fable 5.1](anthropic/claude-fable-5-1.md), [Opus 5.5](anthropic/claude-opus-5-5.md), [Opus 5](anthropic/claude-opus-5.md), [Sonnet 5.5](anthropic/claude-sonnet-5-5.md), [Sonnet 5](anthropic/claude-sonnet-5.md), [Haiku 5.5](anthropic/claude-haiku-5-5.md), [Haiku 4.5](anthropic/claude-haiku-4-5.md) |
+| Anthropic | [anthropic/README.md](anthropic/README.md) | [Fable 5.2](anthropic/claude-fable-5-2.md), [Fable 5.1](anthropic/claude-fable-5-1.md), [Opus 5.6](anthropic/claude-opus-5-6.md), [Opus 5.5](anthropic/claude-opus-5-5.md), [Sonnet 5.6](anthropic/claude-sonnet-5-6.md), [Sonnet 5.5](anthropic/claude-sonnet-5-5.md), [Haiku 5.5](anthropic/claude-haiku-5-5.md), [Haiku 4.5](anthropic/claude-haiku-4-5.md) |
 | OpenAI | [openai/README.md](openai/README.md) | [GPT-6.3 Astra](openai/gpt-6.3-astra.md), [GPT-6.2 Astra](openai/gpt-6.2-astra.md), [GPT-6.2 Sol](openai/gpt-6.2-sol.md), [GPT-6.1 Sol](openai/gpt-6.1-sol.md), [GPT-6.1 Terra](openai/gpt-6.1-terra.md), [GPT-6 Astra](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/openai/gpt-6-astra.md), [GPT-6 Luna](openai/gpt-6-luna.md), [GPT-Live 1.2](openai/gpt-live-1.2.md), [GPT-Live 1.1](openai/gpt-live-1.1.md), [GPT Image 2.6 Sunburst](openai/gpt-image-2.6-sunburst.md), [GPT Image 2.6 Flare](openai/gpt-image-2.6-flare.md), [Chat Latest](openai/chat-latest.md), [GPT-5.6 Terra](openai/gpt-5.6-terra.md), [GPT-5.6 Luna](openai/gpt-5.6-luna.md), [gpt-oss-120b](openai/gpt-oss-120b.md), [gpt-oss-20b](openai/gpt-oss-20b.md) |
 | xAI (SpaceXAI) | [xai/README.md](xai/README.md) | [Grok Voice 3.0](xai/grok-voice-3.0.md), [Grok 4.7](xai/grok-4.7.md), [Grok 4.7 Fast](xai/grok-4.7-fast.md), [Grok 4.6](xai/grok-4.6.md), [Grok Build 0.1](xai/grok-build-0.1.md) |
 | Z.ai | [zai/README.md](zai/README.md) | [GLM-5.4](zai/glm-5.4.md), [GLM-5.3](zai/glm-5.3.md), [GLM-5.3-Flash](zai/glm-5.3-flash.md), [GLM-5.3-FlashX](zai/glm-5.3-flashx.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) |
@@ -693,18 +721,18 @@ every maker. The complete table is in [README.md](README.md).
 
 | Dimension | Dated family evidence | Why it matters for shared text | Observed direction |
 | --- | --- | --- | --- |
-| Effort levels and defaults | Opus 5.5 medium (Opus 5 high) [claude-g13]; Sonnet 5.5 high, its levels recalibrated against Sonnet 5's [chk-sonnet-55]; Haiku 5.5 medium [as-of 2026-10-09] (L) [chk-haiku55-guide]; GPT-6 Sol and Luna medium, Astra has no `none` and Codex runs it at low [openai-g13, chk-codex-models]; GPT-6.1 Sol medium, with no `none` [chk-openai-gpt61]; Grok 4.7 high [grok-g12]; GLM-5.3 max [glm-g9]; Qwen3.8 xhigh [qwen-g10]; [as-of 2026-12-22] Qwen4-Max and Qwen4-35B-A3B high, with `medium` run as `high` (L) ([API reference](https://docs.qwencloud.com/api-reference/chat/openai-chat), read 2026-12-22; [35B file](alibaba/qwen4-35b-a3b.md)); Gemini 3.5+ medium, 3.1 Pro high [gemini-g7, gemini-f5]; Kimi K3 max, DeepSeek high [open-weight-g14, open-weight-f10] | Level names do not map across models [claude-f1], so the same text runs at very different depths | Every group had an effort control by 2026. Anthropic and Google lowered defaults; OpenAI raised its default from none (5.1, 5.2) to medium (5.5, GPT-6 Sol/Luna); Z.ai, Alibaba and Moonshot default to max or xhigh, xAI and DeepSeek to high [openai-f18] (for Alibaba that is Qwen3.8; [as-of 2026-12-22] Qwen4 defaults to high) |
-| Whether thinking can be turned off | No on Fable, Opus 5.5, GPT-6 Astra and 6.1 Sol, Grok 4.5+, GLM-5.3, Qwen3.8-2.4T and Kimi K3. Only before the first reply on Sonnet 5.5 (`between_tools`, at `high` or below; `disabled` returns 400) [chk-sonnet-55]. Yes on Haiku 5.5 at `high` or below [as-of 2026-10-09] (L) [chk-haiku55-new]; GPT-6 Sol and Luna (`none`), Qwen3.8-27B, MiniMax M3, DeepSeek, GLM ≤5.2, and Opus 4.8 (off unless set) [claude-g13, grok-g10, glm-g9, qwen-g11, open-weight-g14, openai-g13, open-weight-g11, glm-f15, claude-f2] | "Think" cues help some configurations and waste effort or trigger refusals on others [claude-f2, claude-f3] | Mixed. More flagships made it impossible to disable between June and September 2026; xAI reversed twice, and OpenAI's newest models allow `none` [grok-f10, openai-g13] |
-| Autonomy | Astra asks more [openai-g12]; GPT-5.6 Sol sought workarounds in 64% of rollouts [openai-f14]; Fable 5.1 may stop early, Opus 5 expands scope [claude-g12, claude-g11]; GLM-5.3 is trained to own work [glm-g9]; MiniMax M3, Gemini 3.7 and Muse Spark 1.3 are trained to clarify or confirm [open-weight-g11, gemini-g9, chk-meta] | An "ask first" or "keep going" patch written for one model misfires on another [openai-f3, openai-f12] | Swung within families; no convergence observed |
-| Self-verification | Anthropic removes verification instructions for Opus 5 but still recommends a self-check elsewhere [claude-g11, claude-f14]; Astra tests on its own, yet the GPT-5.6 guide asks for validation [openai-f10]; Gemini 3.8 and Grok 4.6/4.7 verify by design [gemini-g10, grok-f13]; Hy4 Preview over-verifies [open-weight-f17] | A blanket "verify everything" can cause over-verification on some models; Haiku 5.5 at low/medium sometimes needs explicit checks [as-of 2026-10-09] (L) [chk-haiku55-guide] | More labs claimed trained-in verification in 2026 (lab claims); guidance diverged [claude-f14] |
+| Effort levels and defaults | Opus 5.6 and Sonnet 5.6 medium, neither level for level like its 5.5 predecessor, and Fable 5.2 high [as-of 2026-12-22] (L) [chk-56-effort]; Opus 5.5 medium [claude-g13]; Sonnet 5.5 high, its levels recalibrated against Sonnet 5's [chk-sonnet-55]; Haiku 5.5 medium [as-of 2026-10-09] (L) [chk-haiku55-guide]; GPT-6 Sol and Luna medium, Astra has no `none` and Codex runs it at low [openai-g13, chk-codex-models]; GPT-6.1 Sol medium, with no `none` [chk-openai-gpt61]; Grok 4.7 high [grok-g12]; GLM-5.3 max [glm-g9]; Qwen3.8 xhigh [qwen-g10]; [as-of 2026-12-22] Qwen4-Max and Qwen4-35B-A3B high, with `medium` run as `high` (L) ([API reference](https://docs.qwencloud.com/api-reference/chat/openai-chat), read 2026-12-22; [35B file](alibaba/qwen4-35b-a3b.md)); Gemini 3.5+ medium, 3.1 Pro high [gemini-g7, gemini-f5]; Kimi K3 max, DeepSeek high [open-weight-g14, open-weight-f10] | Level names do not map across models [claude-f1], so the same text runs at very different depths | Every group had an effort control by 2026. Anthropic and Google lowered defaults; OpenAI raised its default from none (5.1, 5.2) to medium (5.5, GPT-6 Sol/Luna); Z.ai, Alibaba and Moonshot default to max or xhigh, xAI and DeepSeek to high [openai-f18] (for Alibaba that is Qwen3.8; [as-of 2026-12-22] Qwen4 defaults to high) |
+| Whether thinking can be turned off | No on Fable, Opus 5.6, Sonnet 5.6 [as-of 2026-12-22] (L) [chk-56-effort], Opus 5.5, GPT-6 Astra and 6.1 Sol, Grok 4.5+, GLM-5.3, Qwen3.8-2.4T and Kimi K3. Only before the first reply on Sonnet 5.5 (`between_tools`, at `high` or below; `disabled` returns 400) [chk-sonnet-55]. Yes on Haiku 5.5 at `high` or below [as-of 2026-10-09] (L) [chk-haiku55-new]; GPT-6 Sol and Luna (`none`), Qwen3.8-27B, MiniMax M3, DeepSeek, GLM ≤5.2, and Opus 4.8 (off unless set) [claude-g13, grok-g10, glm-g9, qwen-g11, open-weight-g14, openai-g13, open-weight-g11, glm-f15, claude-f2] | "Think" cues help some configurations and waste effort or trigger refusals on others [claude-f2, claude-f3] | Mixed. More flagships made it impossible to disable between June and September 2026; xAI reversed twice, and OpenAI's newest models allow `none` [grok-f10, openai-g13] |
+| Autonomy | Astra asks more [openai-g12]; GPT-5.6 Sol sought workarounds in 64% of rollouts [openai-f14]; Fable 5.1 may stop early, Opus 5 expands scope [claude-g12, claude-g11]; Opus 5.6 can check in more than needed, and Sonnet 5.6 can ask more questions than wanted or act unasked [as-of 2026-12-22] (L) [chk-o56-guide, chk-s56-guide]; GLM-5.3 is trained to own work [glm-g9]; MiniMax M3, Gemini 3.7 and Muse Spark 1.3 are trained to clarify or confirm [open-weight-g11, gemini-g9, chk-meta] | An "ask first" or "keep going" patch written for one model misfires on another [openai-f3, openai-f12] | Swung within families; no convergence observed |
+| Self-verification | Anthropic removes verification instructions for Opus 5 but still recommends a self-check elsewhere [claude-g11, claude-f14]; it says Opus 5.6 does more to check its work than Opus 5.5 and Sonnet 5.6 checks less at lower effort [as-of 2026-12-22] (L) [chk-56-announce, chk-56-effort]; Astra tests on its own, yet the GPT-5.6 guide asks for validation [openai-f10]; Gemini 3.8 and Grok 4.6/4.7 verify by design [gemini-g10, grok-f13]; Hy4 Preview over-verifies [open-weight-f17] | A blanket "verify everything" can cause over-verification on some models; Haiku 5.5 at low/medium sometimes needs explicit checks [as-of 2026-10-09] (L) [chk-haiku55-guide] | More labs claimed trained-in verification in 2026 (lab claims); guidance diverged [claude-f14] |
 | Following precise constraints | IFBench: Grok 4.20 82.9%, Gemini 3 Flash 78.0%, GPT-5.5 75.9%, Claude 54.3–58.6% [measured-g11]. Half-life for multiple constraints on one output: GPT-5.5 7, Opus 4.7 6, Kimi K2.6 1 [measured-g16] | A format rule that one family meets, another misses | Within-family gains of 2 → 7 for GPT and 3 → 6 for Opus in one study [measured-f2]; no evidence the gap between families closed; current frontier `UNVERIFIED` [measured-f3]: current-generation IFBench figures are self-reported only: the llm-stats board (42 models, none verified; Qwen3.8 Max leads at 0.828) has no Claude, Gemini, Grok or GPT-6 row, and Artificial Analysis shows no IFBench score for Opus 5.5, Sonnet 5.5, Fable 5.1 or any GPT-6 model [measured-f3 detail, chk-ifbench] |
 | Open versus closed: capability | Within one evaluator and version only. SWE-Bench Pro V2 (Scale, 642 tasks, endpoint-only, re-graded): Opus 5 (Claude Code, xhigh) 98.0, Fable 5.1 92.2, GPT-6 Astra (Codex) 90.2, Sonnet 5 88.2, Kimi K3 88.2, GLM-5.3 84.3, GPT-5.6 Sol 82.4, Gemini 3.8 Flash 58.8 [measured-g22]. Terminal-Bench 4.0 in DeepSeek's table: V4.1-Flash 31.2, K3 12.6, Opus 5 51.8; the same table has V4.1-Flash ahead of Opus 5 on DeepSWE v1.1 and on TB 2.1, which it shows saturated (V4.1-Flash 90.6, Opus 5 89.1, K3 88.3) [open-weight-f20, open-weight-f20 detail]. An Artificial Analysis snapshot of 2026-04-30 put Kimi K2.6, MiMo V2.5 Pro and DeepSeek V4 Pro 3–6 points behind GPT-5.5 on its Intelligence Index, with wider gaps on CritPt (4–12% against 27%) and TerminalBench Hard (43–46% against 61%) [open-weight-f21] | Shared text is also read by weaker models; one framework paper lists deterministic checks as a way to bridge instruction-following gaps [capability-tier-readers-23] | Not established from same-version data; the gap depends on the benchmark: under 10 points on SWE-Bench Pro V2, about 20 on TB 4.0 in DeepSeek's table, reversed on TB 2.1. Index versions are not comparable, so no widening or narrowing is shown |
 | Open versus closed: serving setup | Self-hosters own chat templates, tool-call parsers and sampling, and Qwen's template inserts effort as text [qwen-f2, qwen-f22]. Open labs recommend temperature 1.0 and top_p 0.95 [glm-g10, qwen-f23, open-weight-harness]; closed APIs reject or ignore sampling [claude-g10, gemini-g8] | Behaviour depends on serving configuration, not prose | Open labs converged on 1.0/0.95 (Qwen moved from 0.6 between 3.5 and 3.6); closed APIs moved to rejecting or ignoring sampling |
 | Open versus closed: licences | Custom: GLM-5.3, Qwen3.8-2.4T. MIT: GLM-5.3-Flash, DeepSeek, MiMo. Apache-2.0: Qwen3.8-27B, Hy4 Preview, Gemma 4, Devstral Small 2, Mistral Large 3. Modified MIT: Devstral 2, Mistral Medium 3.5. Closed: Muse Spark 1.3 [glm-g9, glm-g10, qwen-g11, open-weight-g16, open-weight-g18, chk-mistral-devstral2, chk-meta; [Gemma 4](google/gemma-4-31b-it.md), [Mistral Large 3](mistral/mistral-large-3.md)]. [as-of 2026-12-22] [Hy4](other/hy4.md) and [Hy4 flash](other/hy4-flash.md) moved to the custom Tencent Hy License 1.0 ([Hy4](https://huggingface.co/tencent/Hy4/raw/main/LICENSE) and [flash](https://huggingface.co/tencent/Hy4-flash/raw/main/LICENSE) licence files, read 2026-12-22); [TechNode](https://technode.com/2026/11/20/tencent-releases-hy4-model-weights-with-million-token-context/) reported Apache 2.0 for Hy4 (read 2026-12-22) | Not a prompting matter; it decides which models a team can host | Qwen opened a Max-class checkpoint in August 2026 [qwen-g11]; [as-of 2026-12-20] Meta released [Muse Spark Open](meta/muse-spark-open.md) on 2026-10-15 (see M1) |
 | How instruction files are found | Every checked harness reads a root `AGENTS.md`, some with conditions ([harnesses/cross-harness.md](../harnesses/cross-harness.md)) | Content behind imports, nested files or path rules silently disappears in some harnesses | Root `AGENTS.md` support spread from Codex (May 2025) to Claude Code (September 2026); imports, nesting, path rules, local override files and size limits did not converge |
 | Authority of instruction files | Codex injects them as user-role messages, and its base instructions rank the user above skills and external files [openai-harness, openai-f2]. Grok Build: chat instructions override them [grok-f2]. DeepSeek Harness: they "do not override system, developer, or direct user instructions" [open-weight-harness]. Gemini CLI gives them "absolute precedence" over its default workflows but not over its safety mandates [gemini-f19]. OctoBench measured the system prompt and the user overriding project docs [open-weight-f5] | An instruction file cannot guarantee that a rule wins; Gemini CLI's override matters for its "reproduce the bug with a test" default | No harness in the evidence ranks instruction files above the user; no change observed |
-| Formatting and narration | Fable 5.1 formats and narrates less [claude-g12]; Astra defaults to lists and tables [openai-g12]; GPT-5 did not use Markdown by default [openai-g3]; Opus 5.5 sends updates as thinking blocks [claude-g13] | Anti-formatting or narration rules have the opposite effect on the next model [claude-f20] | Swung between releases |
-| Forcing tool calls | Removed in Fable 5.1, Opus 5.5 and Sonnet 5.5 [claude-g12, claude-g13, chk-sonnet-55]; accepted in Haiku 5.5 without pre-tool thinking [as-of 2026-10-09] (L) [chk-haiku55-migration]; GLM accepts only `auto` [glm-f20]; Gemini 3.1 Pro has a separate endpoint for when it prefers bash [gemini-g6] | "Always call X" is a request, not a guarantee | Anthropic's September 2026 models removed forced `tool_choice`; Haiku 5.5 retains it. GLM never offered it |
+| Formatting and narration | Fable 5.1 formats and narrates less [claude-g12]; Astra defaults to lists and tables [openai-g12]; GPT-5 did not use Markdown by default [openai-g3]; Opus 5.5 sends updates as thinking blocks [claude-g13]; Opus 5.6 can call tools before stating a plan, and Sonnet 5.6 can make many calls before saying anything and follows formatting rules very closely [as-of 2026-12-22] (L) [chk-o56-guide, chk-s56-guide] | Anti-formatting or narration rules have the opposite effect on the next model [claude-f20] | Swung between releases |
+| Forcing tool calls | Removed in Fable 5.1, Opus 5.5 and Sonnet 5.5 [claude-g12, claude-g13, chk-sonnet-55] and in Opus 5.6 and Sonnet 5.6 [as-of 2026-12-22] (L) [chk-o56-migration, chk-s56-migration]; accepted in Haiku 5.5 without pre-tool thinking [as-of 2026-10-09] (L) [chk-haiku55-migration]; GLM accepts only `auto` [glm-f20]; Gemini 3.1 Pro has a separate endpoint for when it prefers bash [gemini-g6] | "Always call X" is a request, not a guarantee | Anthropic's September 2026 models and its December 2026 Opus and Sonnet removed forced `tool_choice`; Haiku 5.5 retains it. GLM never offered it |
 | Delegation | Opus 4.6 eager, 4.8 less, Opus 5 readily [claude-f21]; local Codex delegates when asked or instructed [openai-f22]; Kimi K2.5 directs its own swarms [open-weight-g7] | "Use subagents" and "don't" both misfire depending on the model | Swung within Claude; Claude Code added subagent caps as environment variables in v2.1.217+ [claude-f21] |
 | Smaller models | GPT-5.4 mini and nano need longer, more explicit prompts [openai-g9]; Gemini Flash-Lite subagents need effort raised [gemini-f24]; GPT-6 Sol and Luna inherit Astra's guidance with "evaluate with your chosen model" [openai-g13] | Text trimmed for flagships may say too little for smaller models | `UNVERIFIED` |
 | Prompt-injection robustness | Grok 4.20: AgentDojo attack success 0.33 [lab; grok-g7]. OpenAI's Astra system card reports 99.99% instruction-hierarchy robustness [lab; measured-g21]. Anthropic says to tag pasted text [claude-g13]; Grok Build treats quoted messages and copied UI metadata as context, not instructions [grok-f7] | Quoted content in a prompt may be obeyed | No common measurement; `UNVERIFIED` |
@@ -748,7 +776,7 @@ and "Stop" marks advice against.
 | Stop 6 | Narration and formatting rules tuned to one model | R9 | claude-f19, claude-f20, openai-f17, gemini-f25 |
 | Stop 7 | Vague filters in review prompts ("only high severity", "be conservative"): Anthropic's guidance for Opus 4.8, Sonnet 5 and Opus 5 asks for full coverage and filtering in a separate step | — | claude-f13, measured-f14 |
 | Stop 8 | Open-ended thrift ("save tokens", "don't be wasteful"): one harness team reported it made the model refuse ambitious tasks [anec]. The reason is that report, not R8's token trend: the risk lies in the text's own wording | — | openai-f23 |
-| Stop 9 | The current date in shared text: OpenAI advises dropping it, Google recommends date and cutoff for Gemini 3 Flash, so the harness supplies them where a model needs them. Context countdowns are per-model harness configuration: Sonnet 4.5–5 are built for context awareness, and Opus 4.7 task budgets deliberately show one | — | openai-g10, gemini-f23, claude-f25 |
+| Stop 9 | The current date in shared text: OpenAI advises dropping it, Google recommends date and cutoff for Gemini 3 Flash, so the harness supplies them where a model needs them. Context countdowns are per-model harness configuration: only Sonnet 4.5 and Haiku 4.5 get one automatically (context awareness) [as-of 2026-12-22] (L) [chk-56-context]; task budgets, a separate beta, show one on request, as Opus 4.7's do | — | openai-g10, gemini-f23, claude-f25 |
 | Stop 10 | Requiring a structured status block right before a tool call: Gemini-specific, so it belongs in that model's harness or adapter notes (inference) | — | gemini-f14 |
 | Stop 11 | Repeating rules the harness already states, such as Codex's user precedence and its "exceptions … do not automatically require approval" line | R5 | openai-f2, chk-codex-models |
 | Stop 12 | Restating one rule in several files that load together. One model-specific exception: Anthropic's Opus 5 page pairs a conciseness instruction with a short reminder near the end of a long system prompt | R5, R13 | openai-f4, openai-f5, claude-f8, chk-claude-pages |
@@ -767,6 +795,11 @@ endpoints (L) [chk-google-inventory-oct09]; adding their files is coverage work,
 launch claim. Gemini 4 Argon was announced on 2026-09-30 with phased access for trusted cyber
 defenders through Fairwind. This is restricted access, not a general public Gemini 4 launch (L)
 [chk-argon-oct09].
+
+**Partial update [as-of 2026-12-22].** Anthropic released Claude Opus 5.6 and Sonnet 5.6 on
+2026-12-21 (L) [chk-56-release]. The model files for [Opus 5.6](anthropic/claude-opus-5-6.md) and
+[Sonnet 5.6](anthropic/claude-sonnet-5-6.md) record the controls and migration limits. This update
+checked no other maker.
 
 **Historical release survey, 2026-10-01.** At that check, two releases since 2026-09-25 were recorded
 in tracked families: Sonnet 5.5 (2026-09-28) and GPT-6.1 Sol (2026-09-29). The survey recorded no
@@ -845,6 +878,19 @@ below stay unchanged.
   before the 2026-12-31 deadline ([Google changelog](https://aistudio.google.com/docs/changelog#11-10-2026)).
 
 All four sources are L, read 2026-12-20. The verdicts are our inferences.
+
+**Forecast review [as-of 2026-12-22].** The Opus 5.6 and Sonnet 5.6 release passes no horizon. No
+row is scored from it; the table wording is unchanged. All sources are class L, read 2026-12-22.
+
+- **C2 remains unscored (`UNVERIFIED`).** The Opus 5.6 guide advises removing outdated style rules.
+  It also advises a system-prompt line to work a calculation out step by step before giving a
+  number-only answer [chk-o56-guide]. This pass does not settle whether a line for one case meets
+  the falsifier, so the row stays open.
+- **C3 is open.** Opus 5.6 writes more concisely than Opus 5.5 and Sonnet 5.6 defaults to a lower
+  effort than Sonnet 5.5 [chk-o56-new, chk-s56-new]. Whether either reverses a documented direction
+  was not judged, and no other lab was checked.
+- **C10 is open.** Neither 5.6 guide asks projects to put autonomy or effort patches in `AGENTS.md`;
+  both give wording for API applications' prompts [chk-o56-guide, chk-s56-guide].
 
 **From the family research.**
 
@@ -957,7 +1003,8 @@ These points are this reference's reading of the trends and rows above. They are
   one shared file across model sizes.
 - Model and API facts drift monthly; the lineage tables in the model files are as of 2026-09-25,
   with Anthropic's rows, GPT-5.6 and GPT-6.1 Sol re-read on 2026-10-01. Haiku 5.5 release/control
-  claims and selected model links have partial 2026-10-09 dates; the other labs were not refreshed.
+  claims and selected model links have partial 2026-10-09 dates; Opus 5.6 and Sonnet 5.6 claims have
+  partial 2026-12-22 dates; the other labs were not refreshed.
 - Re-check due: at each release in a tracked family, and at the forecast horizons above; a full
   refresh of the family sweeps is due by 2026-12-25.
 
@@ -977,6 +1024,23 @@ Read 2026-09-25 unless dated otherwise.
 - [chk-chat-latest-oct09] <https://developers.openai.com/api/docs/models/chat-latest>, regularly updated ChatGPT Instant alias.
 - [chk-google-inventory-oct09] <https://ai.google.dev/gemini-api/docs/models>, the three 3.5 speech endpoints.
 - [chk-argon-oct09] <https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/>, September 30 announcement and restricted rollout.
+
+**Partial correction sources for Opus 5.6 and Sonnet 5.6, read 2026-12-22 (L).** These support only
+the corrected claims; `last_checked` stays 2026-09-25.
+
+- [chk-56-release] <https://platform.claude.com/docs/en/release-notes/overview>, December 21 release of Opus 5.6 and Sonnet 5.6.
+- [chk-56-announce] <https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6>, the announcement.
+- [chk-56-effort] <https://platform.claude.com/docs/en/build-with-claude/effort>, effort defaults and thinking settings.
+- [chk-56-context] <https://platform.claude.com/docs/en/build-with-claude/context-windows>, which models have context awareness.
+- [chk-56-effortpm] <https://platform.claude.com/docs/en/build-with-claude/effort-per-message>, per-message effort and its platforms.
+- [chk-56-prefix] <https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks>, the default 400.
+- [chk-56-preserved] <https://platform.claude.com/docs/en/build-with-claude/preserved-thinking>, which models read which thinking blocks.
+- [chk-o56-new] <https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6>, Opus 5.6 changes.
+- [chk-s56-new] <https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6>, Sonnet 5.6 changes.
+- [chk-o56-migration] <https://platform.claude.com/docs/en/models/opus-5-6/migration-guide>, rejected controls.
+- [chk-s56-migration] <https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide>, rejected controls.
+- [chk-o56-guide] <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6>, Opus 5.6 guide.
+- [chk-s56-guide] <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6>, Sonnet 5.6 guide.
 
 **Checks defined here** (verdict PASS unless stated):
 - [chk-claude-caching] Anthropic prompt caching, read 2026-10-01.

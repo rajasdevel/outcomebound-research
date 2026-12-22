@@ -1,0 +1,473 @@
+{
+  "id": "claude-sonnet-5-6",
+  "name": "Claude Sonnet 5.6",
+  "maker": "Anthropic",
+  "family": "Claude 5.6",
+  "class": "Claude Sonnet",
+  "generation": "5.6",
+  "released": "2026-12-21",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Claude API",
+    "Claude apps (claude.ai)",
+    "Claude Code",
+    "Amazon Bedrock (bedrock-runtime)",
+    "Google Cloud",
+    "Microsoft Foundry",
+    "Claude Platform on AWS"
+  ],
+  "context_window": 1000000,
+  "max_output": 128000,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "medium"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 2.0,
+    "output": 10.0,
+    "cached_input": 0.1,
+    "notes": "List price on the Claude API: 5-minute cache write 2.50, 1-hour cache write 4, cache read 0.10 (0.05x input); batch 1 in / 5 out. Thinking is always on and billed as output. Tentative retirement not sooner than 2027-12-21 on Anthropic-operated platforms; partner-operated platforms set their own [deprecations]."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 59.1,
+      "setting": "max, default fallback",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 57.4,
+      "setting": "xhigh, default fallback",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 54.2,
+      "setting": "high, default fallback",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 49.1,
+      "setting": "medium, default fallback",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 45.9,
+      "setting": "low, default fallback",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index (v2.1)",
+      "score": 57.3,
+      "setting": "max, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index (v2.1)",
+      "score": 57.2,
+      "setting": "xhigh, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index (v2.1)",
+      "score": 53.6,
+      "setting": "high, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index (v2.1)",
+      "score": 50.2,
+      "setting": "medium, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index (v2.1)",
+      "score": 48.5,
+      "setting": "low, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis coding-agent component)",
+      "score": 67.7,
+      "setting": "max, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis coding-agent component)",
+      "score": 64.6,
+      "setting": "xhigh, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis coding-agent component)",
+      "score": 58.1,
+      "setting": "high, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis coding-agent component)",
+      "score": 56.6,
+      "setting": "medium, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis coding-agent component)",
+      "score": 54.0,
+      "setting": "low, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
+      "harness": "Claude Code 2.1.351",
+      "measured_by": "independent",
+      "source": "aa-code",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component)",
+      "score": 62.6,
+      "setting": "max, default fallback; the model page names no agent harness",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component)",
+      "score": 61.6,
+      "setting": "xhigh, default fallback; the model page names no agent harness",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component)",
+      "score": 57.1,
+      "setting": "high, default fallback; the model page names no agent harness",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component)",
+      "score": 52.0,
+      "setting": "medium, default fallback; the model page names no agent harness",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component)",
+      "score": 46.0,
+      "setting": "low, default fallback; the model page names no agent harness",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Vals AI)",
+      "score": 62.63,
+      "setting": "effort not stated on the benchmark page",
+      "harness": "Mini-SWE-agent",
+      "measured_by": "independent",
+      "source": "vals-tb",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Anthropic run)",
+      "score": 67.9,
+      "setting": "max; 660 trials, standard error 1.8 with trials treated as independent; no internet; safeguards on, fallback on 4.8 percent of requests (6.2 percent of trials); 10 trials (1.5 percent) stopped by safeguards and failed",
+      "harness": "Claude Code (bare mode)",
+      "measured_by": "maker",
+      "source": "sc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench-Science 0.1 (Anthropic run)",
+      "score": 74.9,
+      "setting": "max; 700 trials, standard error 4.4 clustered by task; no internet; safeguards on, fallback on 5.4 percent of requests (7.3 percent of trials)",
+      "harness": "Claude Code (bare mode)",
+      "measured_by": "maker",
+      "source": "sc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "FrontierCode 2.0",
+      "score": 52.1,
+      "setting": "xhigh; run by Cognition, five attempts per task, no fallback",
+      "harness": "Claude Code",
+      "measured_by": "third-party-vendor",
+      "source": "sc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "FrontierCode 2.0",
+      "score": 42.1,
+      "setting": "low; run by Cognition, five attempts per task, no fallback",
+      "harness": "Claude Code",
+      "measured_by": "third-party-vendor",
+      "source": "sc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "CursorBench 4.1",
+      "score": 58.9,
+      "setting": "max; run by Cursor; runs where another model stepped in are not counted",
+      "harness": "Cursor production agent",
+      "measured_by": "third-party-vendor",
+      "source": "sc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "CursorBench 4.1",
+      "score": 48.5,
+      "setting": "low; run by Cursor; runs where another model stepped in are not counted; level read from the point order in the card's Figure 8.7.A",
+      "harness": "Cursor production agent",
+      "measured_by": "third-party-vendor",
+      "source": "sc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "OSWorld 2.1 (offline set, 82 tasks, partial score)",
+      "score": 89.1,
+      "setting": "max; Anthropic run; no fallbacks; strict pass rate 56.1; grading code or answers for at least 22 tasks leaked into training (without them partial is about 2 points lower, strict within 1)",
+      "harness": "Claude API with context compaction",
+      "measured_by": "maker",
+      "source": "sc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "HLE-Diamond (with tools)",
+      "score": 84.3,
+      "setting": "max; safeguards on; blocked questions (5-8 percent, both models) went to a fallback model or, under 1 percent, scored incorrect",
+      "harness": "Anthropic",
+      "measured_by": "maker",
+      "source": "sc",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "GDPval-AA v2.1 (Elo)",
+      "score": 1804.3,
+      "setting": "max, default fallback; the system card records 1801 for the same benchmark",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Briefcase v1.1 (Elo)",
+      "score": 1731.63,
+      "setting": "max, default fallback; the system card records 1733 for the same benchmark",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Harvey Legal Agent Benchmark 2.0 (Elo, standard error 23)",
+      "score": 2109,
+      "setting": "max; run by Harvey; one of 100 tasks blocked",
+      "harness": "Harvey",
+      "measured_by": "third-party-vendor",
+      "source": "sc",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+  ],
+  "system_card": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+  "model_page": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+  "sources": [
+    {
+      "id": "guide",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "whats-new",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "migration",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "model-page",
+      "url": "https://platform.claude.com/docs/en/models/sonnet-5-6/overview",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "announcement",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sc",
+      "url": "https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "effort",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/effort",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "best-practices",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "claude-code",
+      "url": "https://code.claude.com/docs/en/model-config",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/models/claude-sonnet-5-6",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-code",
+      "url": "https://artificialanalysis.ai/agents/coding",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "SWE-Bench Pro (Scale, public V2): no Sonnet 5.6 row on Scale's page on 2026-12-22; the system card says Anthropic retired SWE-bench for contamination and memorization",
+    "Terminal-Bench 4.0: no Sonnet 5.6 row on the tbench.ai leaderboard page on 2026-12-22; the recorded runs use version 4.1",
+    "METR 50% time horizon: no figure for Sonnet 5.6 on metr.org/time-horizons, and the system card gives none"
+  ]
+}
