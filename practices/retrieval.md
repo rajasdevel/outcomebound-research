@@ -142,8 +142,8 @@ questions, and finding one source of several is not complete coverage (inference
 [ALCE](https://aclanthology.org/2023.emnlp-main.398.pdf) (EMNLP 2023) scores answer correctness
 apart from citation quality: an entailment model checks that cited passages support each statement
 and flags irrelevant citations (section 3.3). Cohen's kappa against people was 0.698 for citation recall and
-0.525 for citation precision (section 6). The precision score misses a citation that supports only part of
-a statement (section 3.3, Limitations and appendix E) (M). A working link or a relevant
+0.525 for citation precision (section 6). The precision score can mark a citation as irrelevant although it
+supports part of the statement (section 3.3, Limitations and appendix E) (M). A working link or a relevant
 title does not show support (inference).
 
 [Sufficient Context](https://arxiv.org/abs/2411.06037) separates missing evidence from failure to
@@ -189,8 +189,9 @@ file therefore does not prove that its chunks are gone (inference).
 [Qdrant's migration guide](https://qdrant.tech/documentation/tutorials-operations/embedding-model-migration/)
 gives two paths. The blue-green path fills a second collection while writes go to both; deletes and
 partial updates have to pause or get extra logic. The other path adds a second named vector to the same
-collection. It needs Qdrant 1.18 or later and a collection that was created with named vectors; new
-inserts continue during the backfill, and updates and deletes of existing points have to pause (L).
+collection. It needs Qdrant 1.18 or later and a collection that was created with named vectors. New
+inserts continue during the backfill and must write both named vectors; updates and deletes of existing
+points have to pause (L).
 
 One lifecycle check follows a synthetic document through add, update, revocation and delete, then
 queries every serving path, including summaries and caches made from it (inference).

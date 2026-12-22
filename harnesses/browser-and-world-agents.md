@@ -39,14 +39,14 @@ Defaults that changed, or that matter for authority
 - A cloud browser cannot reach localhost or private addresses.
 - `Browser('chrome')` drives the person's open Chrome with its logins, after remote debugging is turned
   on in that Chrome.
-- `sensitive_data` replaces a value in named text outputs: cell output, checkpoints, tool results, the
-  task and the result. Model-written Python can read the value, and a screenshot, a read of the page or
+- `sensitive_data` hides a value in text only: in saved checkpoints, in the task and result text, and in what
+  cells and tools return. Model-written Python can read the value, and a screenshot, a read of the page or
   the cloud live view can show it. The README states that it is not a sandbox.
 - `allowed_domains` limits a cooperative model and does not contain a hostile one: what an allowed
   page itself fetches from other hosts goes through, and in an attached Chrome the browser does not
   block navigations itself. The README says to run untrusted tasks in a container or VM.
-- A judge runs by default after each run that took a step: one more request to the same model. With vision
-  on, it gets recent screenshots that are not redacted. If the model rejects images, it is asked again with
+- By default the agent's own model is used a second time, as a judge, when a run had at least one step. With
+  vision on, the judge gets recent screenshots that are not redacted. If the model rejects images, it is asked again with
   text only. A model that judges its own run is not independent evidence of success (inference).
 
 ## 2. Stagehand v4 moved control into the browser

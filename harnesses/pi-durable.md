@@ -58,8 +58,9 @@ the effect finished (inference).
   caller that runs again gets its earlier nested calls back. This relies on an unchanged call
   sequence or on explicit keys; after a wake, explicit keys are required.
 - A task can be created with `abandonOnRestart`. When a new harness starts scheduling and finds it
-  unfinished, it cancels the task and its owned subtree instead of resuming them; opening the storage
-  only to inspect it cancels nothing. A child is kept when its owner is a tool task that had not started
+  unfinished, it marks the task for abort instead of resuming it, and the mark reaches the ordinary work the
+  task owns. The abort handler runs afterwards, and it waits if the task's definition is missing. Opening the
+  storage only to inspect it marks nothing. A child is kept when its owner is a tool task that had not started
   to execute or was parked, because that owner runs again. Nested calls and child tasks made by a tool
   that is not replay-safe get this flag by default.
 
@@ -71,10 +72,10 @@ needs an idempotency key or a reconciliation step (inference).
 - A `beforeTool` hook can block a call, change its arguments, or park it until a signal or a time,
   for example until a person approves it. Each wake before intent is stored starts the chain again from
   the first selected hook, and the chain stops at the first block or sleep. Reopening the harness, or
-  installing a different set of extensions, also wakes a parked call, and the hooks installed at that
-  time decide. A later hook can still change the arguments that an earlier hook approved, so an
+  installing a different set of extensions, also wakes a parked call. The hooks that then decide are those of
+  the installed extensions that the conversation selects at that time. A later hook can still change the arguments that an earlier hook approved, so an
   approval guard belongs after the hooks that rewrite arguments (inference). Once intent is stored,
-  a replay uses the stored arguments and does not run `beforeTool` again.
+  an admitted replay of an interrupted call uses the stored arguments and does not run `beforeTool` again.
 - Hooks apply only in conversations that select their extension. By default a conversation selects
   every installed extension, but a conversation with a narrower selection can run without a guard. A
   `beforeTool` hook that throws blocks the call. Other hooks that throw are reported and skipped.

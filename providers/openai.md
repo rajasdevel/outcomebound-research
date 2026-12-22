@@ -118,8 +118,8 @@ For a first-party API, parity means differences between endpoints and between Op
 - **Persistent reasoning beta [as-of 2026-12-22].** In Responses, GPT-6.3 Astra can work on one turn
   under a deadline. Set `reasoning.experimental.persistent.deadline` to `"24h"` (no other value works),
   include the hosted `clock` tool and leave out `reasoning.effort`. The deadline is not a hard stop:
-  queue time in background mode and time spent waiting for tools count toward it, and a step already in
-  progress can finish after it. If the time ends before the next step, the response is `incomplete` with the
+  queue time in background mode and time spent waiting for tools count toward it, and OpenAI can finish a model
+  step that began before it. If the time ends before the next step, the response is `incomplete` with the
   reason `reasoning_deadline_exceeded`. The mode does not support the Conversations API, the `truncation`
   parameter or multi-agent in Responses. Account access and runtime behavior are UNVERIFIED.
   L [refresh-dec19-2] ([guide](https://developers.openai.com/api/docs/guides/persistent-reasoning),

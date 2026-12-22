@@ -382,13 +382,15 @@ covered selected Claude Code, Codex and Cursor behaviour, not every row.
 | [Amp](amp.md#4-hooks-the-plugin-api) | `agent.end`, a plugin event (doc) | `action: 'continue'` + `userMessage` starts a new turn (doc) | `maxContinuations`, default 5 (doc) | none documented (`UNVERIFIED`) | a TypeScript program under `.amp/plugins/`, run by Bun (doc); trust rule not found (`UNVERIFIED`) |
 | [Pi](pi.md#4-hooks-extensions) | `agent_before_settle`, an extension event (doc) | `continue: true`, one more model request (doc) | the extension's own condition (doc) | none documented (`UNVERIFIED`) | a TypeScript extension under `.pi/extensions/`; a `project_trust` event precedes loading (doc) |
 
-**Across the rows.** Three rows export the project root to the hook process (Claude Code, Gemini
-CLI, Cursor); Codex runs the hook in the session's working directory, and Cursor's stop input has no
+**Across the rows.** Four rows export the project root to the hook process (Claude Code, Gemini
+CLI, Cursor and the Grok Build Terminal UI, whose variable is `GROK_WORKSPACE_ROOT`
+[as-of 2026-12-22]); Codex runs the hook in the session's working directory, and Cursor's stop input has no
 `cwd`. The three holding rows show `systemMessage` to the person without it reaching the model, and
 Codex's `Stop` takes JSON on stdout only. Three rows carry a `stop_hook_active` flag and one a
 count; three document a cap (Claude Code, Cursor, Amp). Two rows expose the finish only to a program
-in another language. One committed file can drive two rows: Cursor runs the `Stop` hooks in Claude
-Code's settings files.
+in another language. One committed file can reach three rows: Cursor runs the `Stop` hooks in Claude
+Code's settings files, and the Grok Build Terminal UI also reads hooks from `.claude/settings.json`,
+where a `Stop` hook cannot hold the finish [as-of 2026-12-22].
 
 **Execution roots** [as-of 2026-12-22]. In a Claude Code desktop worktree session, hook commands run
 in the main checkout and the input's `cwd` points into the worktree. Cursor project hooks run from the
@@ -437,8 +439,10 @@ in [Claude Code §7.1](claude-code.md#71-the-finish-hook) and [Cursor §4.1](cur
 - **An exit code may not block.** In Claude Code only exit 2 blocks by its code; exit 1, and a
   missing or non-executable script (exit 127), are non-blocking errors, so a mistyped path leaves a
   gate silently disabled, and a timed-out `PreToolUse` hook lets the tool call continue to the normal
-  permission checks. These are the defaults outside Code Mode, where a timeout refuses the call, and
-  outside Agent SDK callbacks, which block it: `onFailure: "block"` changes them for some events, not for `Stop`
+  permission checks. `onFailure: "block"` changes these defaults for some events, not for `Stop`. Two cases
+  have their own rule: in Code Mode a timed-out command or HTTP hook refuses a call from code unless it sets
+  `onFailure: "continue"`, and the refusal can also reach calls outside code after Claude has run code; an
+  Agent SDK callback that times out blocks the call
   ([claude-code.md](claude-code.md#72-how-a-hook-fails-or-blocks)) [as-of 2026-12-22].
 - **Failure mode** [as-of 2026-12-22]. In Cursor's Agents Window, runtime failures allow the action
   unless `failClosed: true`, but invalid output from a permission hook blocks it

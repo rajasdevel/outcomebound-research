@@ -87,10 +87,10 @@ Each entry gives what the article says, then whether the prototype implements it
 
 - **Article.** Triggers that arrive during one model turn merge into the next call. The article says
   that a larger batch adds little time per request compared with its size [superagent-7]. L.
-- **Experiment.** In a simulation with a real router model and mock workers, the triggers that need a
-  decision went from about 1 to about 40 a minute. The mean batch went from 1.0 to 2.8 triggers and the mean
-  request from 2.5 s to 3.9 s, so the inference time per decision fell from 6.4 s to 1.6 s [superagent-8].
-  M, synthetic. The article calls all its results indicative only [superagent-9].
+- **Experiment.** Inference time, amortized over the routing decisions, was 6.4 s for each decision at the low
+  test load and 1.6 s at the high one. The loads were about 1 and about 40 decision triggers a minute, with a
+  real router model and mock workers. One request took 2.5 s on average with 1.0 trigger in a batch, and 3.9 s
+  with 2.8; one decision can take several requests [superagent-8]. M, synthetic. The article calls all its results indicative only [superagent-9].
 - **Prototype: yes.** A thread merges triggers that arrive during an evaluation into the next batch
   (`docs/001-domain.md` L43; also `docs/007-architecture.md` L93) [superagent-36, superagent-50].
   Relays that arrive during a turn reach the main session together at its next step
@@ -172,10 +172,10 @@ Each entry gives what the article says, then whether the prototype implements it
   such as pull requests get structured, dense text [superagent-23]. L.
 - **Prototype: partly for the loop, yes for the cap.** The router and executor presets move a foreground
   shell command to the background after 5 seconds; the `standard` preset of worker subagents does so after
-  60. After a turn, a ticket waits at most 30 minutes for background work. At that limit the shell jobs are
-  killed and the ticket is reported as waiting, but subagents may continue. At a handoff to a person the
-  reverse holds: subagents stop, and shell jobs may continue outside that limit. A message from a person may
-  use one worker slot over the configured maximum [superagent-21, superagent-22, superagent-43]. The prototype uses the
+  60. Ordinary background work has 30 minutes after a turn. Then the prototype stops the remaining shell jobs
+  and reports the ticket as waiting, while subagents may go on. At a handoff to a person the
+  reverse holds: subagents stop, and shell jobs may continue outside that limit. A message from a person, or a
+  status request, may use one worker slot over the configured maximum [superagent-21, superagent-22, superagent-43]. The prototype uses the
   host's job tools, not a start and stop pair. Code in `src/infra/text.ts` L12-14 rejects a Feishu reply over
   100 words (the check is applied in `src/app/outbox.ts` L29, to Feishu replies only)
   [superagent-24, superagent-51]. Acknowledgements are limited to 100 words on every channel
@@ -207,9 +207,10 @@ Each entry gives what the article says, then whether the prototype implements it
 - A durable queue holds side effects. A command writes its row inside its transaction, and work runs
   after the commit. Failed items retry with exponential backoff [superagent-29]. The prototype
   saves each outgoing message before it sends it, and retries a failed send with a wait that starts at
-  5 seconds and doubles to at most 300. A message waits while an earlier one of the same ticket to the same
-  conversation has not gone out, until that one has failed three times in a row; the earlier one is still
-  retried after that. The overview lists a message as a problem from its first failed attempt [superagent-45]. L.
+  5 seconds and doubles to at most 300. Within one ticket and one conversation, an unsent message holds back
+  the later ones. Its third counted failure in a row ends that hold, but the message itself stays in the
+  queue and is retried. A deferral only moves the next attempt and does not count as a failure. The overview
+  already shows the message as a problem after the first counted failure [superagent-45]. L.
 - After a restart, an Assignment that was running ends as "host restarted". Its replacement gets a
   recovery note, which asks the worker to look at its directory, git history and GitHub first, so that
   it does not blindly repeat an outside action (`docs/003-execution.md` L146) [superagent-28]. L.

@@ -66,16 +66,15 @@ the URLs above. Source links to `main` can be ahead of a release. Nothing was in
   folder that is not trusted, for each folder of a multi-root window, and does not load hooks from an
   untrusted one. The reason they give is that a folder's rules, skills, hooks and plugins load without a
   further step ([changelog](https://raw.githubusercontent.com/cline/cline/main/CHANGELOG.md)). The notes do not say
-  whether both extension bundles behave alike. SDK 0.2.3 adds a trusted-folder list; trust applies to the
-  exact folder, not to its children, and folders inside Cline's own directories are always trusted ([SDK
+  whether both extension bundles behave alike. SDK 0.2.3 adds a trusted-folder list. Approving a directory
+  does not approve its subfolders, and Cline trusts its own directory trees without asking ([SDK
   changelog](https://raw.githubusercontent.com/cline/cline/main/sdk/CHANGELOG.md)).
 - **Plugins.** SDK 0.0.94 removed in-process plugin execution and its silent fallback. Plugins run
   in worker threads (the default) or in an opt-in subprocess mode (`CLINE_PLUGIN_MODE=sandbox`)
   ([SDK changelog](https://raw.githubusercontent.com/cline/cline/main/sdk/CHANGELOG.md)). The [plugin
   reference](https://docs.cline.bot/sdk/plugins) calls the worker crash isolation and not a security boundary: it shares the
-  memory limit, environment and native addons of the host. The subprocess mode does not apply the
-  per-session plugin policy and does not report plugin status, so it can load a plugin that a session
-  left out (inference). Without the runtime bootstrap, both modes refuse to load plugins. Tool approval
+  memory limit, environment and native addons of the host. The subprocess mode loads every plugin that it
+  discovers: it ignores the session's plugin selection and reports no plugin status. Without the runtime bootstrap, both modes refuse to load plugins. Tool approval
   is a separate control.
 - **Agent Plugins.** The hub host discovers packages under `~/.agents/plugins/` automatically. It
   does not scan a workspace's `.agents/plugins` directory by default

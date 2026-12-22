@@ -413,9 +413,12 @@ Source: <https://code.claude.com/docs/en/hooks>, read 2026-09-29 from the page s
   schema validation is a non-blocking error on every exit code but 2. Stderr from a hook that exits
   0 goes to the debug log only. A hook that reaches its `timeout` is cancelled and its output
   discarded, so a timed-out `PreToolUse` command, HTTP or MCP hook passes the call on to the normal
-  permission checks ("don't count on a stalled hook to act as a gate"). Two cases differ [as-of
-  2026-12-22]: in Code Mode, after Claude has run code, a `PreToolUse` timeout refuses the call unless the
-  hook sets `onFailure: "continue"` (L, [Code Mode](https://code.claude.com/docs/en/code-mode.md#tool-call-refused-by-a-hook)), and an
+  permission checks ("don't count on a stalled hook to act as a gate"), unless its failure policy is `"block"`. Two
+  cases differ [as-of 2026-12-22]. In Code Mode, on v2.1.329 or later, a `command` or `http` hook that
+  times out on a call from code refuses the call when `onFailure` is unset or `"block"`; only `"continue"`
+  sends it on to the permission checks. Any other failure of such a hook with `onFailure` unset goes on to
+  those checks, with rare exceptions. After Claude has run code, the timeout refusal can also reach calls
+  outside code (L, [Code Mode](https://code.claude.com/docs/en/code-mode.md#tool-call-refused-by-a-hook)). An
   Agent SDK callback on `PreToolUse` that times out blocks the call (L, [hooks](https://code.claude.com/docs/en/hooks#pretooluse)). A
   timed-out `PreModelSwitch` hook blocks the switch;
   `WorktreeCreate` fails on any non-zero exit. Lab-guidance, hooks reference read 2026-09-29 and
@@ -423,13 +426,14 @@ Source: <https://code.claude.com/docs/en/hooks>, read 2026-09-29 from the page s
 - **Explicit failure policy** [as-of 2026-12-22]. `onFailure: "block"` on a `command`, `http` or
   `mcp_tool` hook makes a failure block: the hook cannot start, exits with a code other than 0 or 2,
   gets an HTTP error or a failed MCP call, times out or returns invalid JSON output. It needs
-  v2.1.295, or v2.1.328 for `mcp_tool` hooks. On a gate such as `PreToolUse`, a non-empty answer from an
-  `mcp_tool` hook also counts as a failure unless it is `{}` or JSON that sets a hook output field other
-  than `reason`. Left unset, a missing script is a non-blocking error.
+  v2.1.295, or v2.1.328 for `mcp_tool` hooks. With `"block"` set on a gate such as `PreToolUse`, the reply of
+  an `mcp_tool` hook is checked as well: an empty reply or `{}` passes, and any other reply is a failure
+  unless it is JSON that sets a hook output field besides `reason`. Left unset, a missing script is a non-blocking error.
   2.1.353 made an `mcp_tool` hook block in some cases when its server's connection or session
   is lost, unless set to `"continue"`. 2.1.354 changed that to a retry when the server restarts or the
   connection keeps dropping, so such a hook can run twice; only `onFailure: "block"` blocks the action
-  if the retry fails (L, [changelog](https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md), read 2026-12-22).
+  if the retry fails. 2.1.354 also fixed `mcp_tool` hooks that were sometimes skipped just after the
+  server's session expired, or that stayed off after a remote HTTPS server had refused connections (L, [changelog](https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md), read 2026-12-22).
   `onFailure` has no effect on
   `Stop`, `SubagentStop`, `TaskCompleted` or `TeammateIdle` hooks, nor on command hooks with `async`
   or `asyncRewake`, so a `Stop` hook whose command is missing still holds nothing. On Windows

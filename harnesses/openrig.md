@@ -75,9 +75,11 @@ before an install (L, all items below):
   default. The `workshop` team, for example, also ships with broad access.
 - A newly created Claude team starts in Claude Code's own auto mode when no policy of the rig or the
   member, no native rule of the member and no saved seat choice says otherwise. Auto mode can still ask,
-  and user, project and managed settings still apply. If auto mode is not available, that launch uses the
-  earlier defaults, which pre-approve ordinary project commands. Existing Claude seats without a saved
-  choice, and Codex seats without a policy or profile, keep those earlier defaults
+  and user, project and managed settings still apply. If auto mode is not available, that launch falls back
+  to the earlier defaults. Existing Claude seats outside the kernel without an explicit choice keep those
+  defaults too, and so do Codex seats without a policy, a native selection or a named profile. For Claude the
+  earlier default is `acceptEdits` with allowances for project reads, ordinary `rig` commands and common test
+  commands; lifecycle commands such as `rig up` and `rig down` still ask
   ([RigSpec](https://github.com/mvschwarz/openrig/blob/v0.8.1/docs/reference/rig-spec.md#team-launch-defaults)).
 - Setup and launch write trust settings and hooks for the providers and pre-trust the workspace.
   Pointing `OPENRIG_HOME` elsewhere still leaves the provider files shared.

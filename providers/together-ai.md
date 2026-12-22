@@ -71,9 +71,10 @@ L [refresh-dec20-8, refresh-dec20-15, refresh-dec20-16].
   `moonshotai/Kimi-K3.1-Pro` (added 2026-12-04) for serverless only. A request for any other serverless
   model may go through, but Together does not support it and warns that the output can be broken. For dedicated
   inference, the base URL is `https://api-inference.together.ai` for the Messages API and
-  `https://api-inference.together.ai/v1` for the Responses API, with the endpoint string as `model`. Together
-  stores no responses: `previous_response_id` and `conversation` return an error, so a client sends the whole
-  history with each turn. Account access is
+  `https://api-inference.together.ai/v1` for the Responses API, with the endpoint string as `model`. The
+  Responses API keeps no history that a client can fetch: `previous_response_id` and `conversation` return an
+  error, so a client sends the whole history with each turn. This says nothing about retention, which the
+  organization's prompt-storage setting controls ([Limits and data](#limits-and-data)). Account access is
   UNVERIFIED. L [refresh-dec5-7]
   ([Messages API](https://docs.together.ai/docs/inference/messages-api),
   [Responses API](https://docs.together.ai/docs/inference/responses-api) and
@@ -100,7 +101,7 @@ Serverless is per token, from about $0.0015 to $4.50 per million tokens dependin
 ## Limits and data
 
 - **Rate limits.** The rate-limit page gives no tier table or numbers. It says most users do not meet rate limits, that limits can apply at high traffic, that a 429 means lower the request rate and avoid bursts and a 503 means retry with backoff, and that serverless performance is best effort; provisioned throughput with an SLA is arranged through sales. [rate]
-- **Retention and training [as-of 2026-12-22].** New organizations start with zero data retention on, so Together does not store their prompts and responses. If an organization admin turns prompt storage on, Together stores them and may use them for product improvement; stored data can be deleted. Passthrough models, which work only while prompt storage is on, send prompts and responses to the provider that serves them; Together names no other third-party sharing. Use of the data to train models needs a separate opt-in, off by default. The page states the default for new organizations only, so an older organization should check its own setting. L [priv-dec22]
+- **Retention and training [as-of 2026-12-22].** Prompt storage starts off for a new organization. An admin who enables it permits retention and possible use for product improvement. A member can delete the stored data of their own account, but not while the organization owes an outstanding balance. Passthrough models, which work only while prompt storage is on, send prompts and responses to the provider that serves them; Together names no other third-party sharing. Use of the data to train models needs a separate opt-in, off by default. The page states the default for new organizations only, so an older organization should check its own setting. L [priv-dec22]
 - **Regions.** Serverless endpoints have no region selection. Dedicated endpoints and EU-region deployments for enterprise customers are the route for residency. The page says third-party models hosted on Together run in its North American data centres. [priv]
 - **Compliance.** The privacy page read does not state certifications. [priv]
 

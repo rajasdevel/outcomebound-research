@@ -121,8 +121,10 @@ re-read 2026-10-01 from its Markdown source. Marks: *doc*, *report*, `UNVERIFIED
   finish (inference). `failClosed: true` applies to those two events only, a malformed response does
   not block without it, and project hooks need trust (`/hooks-trust` or `--trust`). L,
   [Terminal UI hooks](https://docs.grok.com/build/features/hooks) and the surface comparison on the
-  [Agents Window page](https://docs.grok.com/build/agents-window/hooks), read 2026-12-22. Whether an
-  older Cursor CLI build runs `stop` is `UNVERIFIED`; no client was run. robot-council/cli#72 and #83
+  [Agents Window page](https://docs.grok.com/build/agents-window/hooks), read 2026-12-22. The
+  [settings reference](https://docs.grok.com/build/settings/reference.md) gives the default: scanning of
+  `.cursor/` and Claude hooks is on. Whether a headless run fires `Stop`, and whether an
+  older Cursor CLI build runs `stop`, is `UNVERIFIED`; no client was run. robot-council/cli#72 and #83
   (2026-09) set out to measure it and record it as unsettled (report).
 
 ### 4.2 Claude Code's hooks run in Cursor

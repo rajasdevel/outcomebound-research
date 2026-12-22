@@ -188,10 +188,11 @@ L [refresh-dec6-1, refresh-dec6-2].
 
 ### Gemini 4 cache window and data handling [as-of 2026-12-22]
 
-Implicit caching on Gemini 4 needs at least 4,096 input tokens. A follow-up turn can reuse the whole
-previous request from the cache only when it adds 2,050 tokens or more. Model output, thinking, tool
-calls, tool results and the new user message all count. With a smaller addition, the last 2,050 tokens
-of the previous request are billed at the uncached input rate together with the new tokens. L
+Implicit caching on Gemini 4 needs at least 4,096 input tokens, and every request computes at least its
+last 2,050 tokens again at the uncached input rate. A follow-up turn that matches the cached prefix can
+reuse the whole previous request only when it adds 2,050 tokens or more: the new user message, tool calls
+and their results, thinking and model output together. With a smaller addition, the last 2,050 tokens of
+the previous request are billed at the uncached rate with the new tokens. A cache miss gets no discount. L
 [refresh-dec5-1] ([caching guide](https://aistudio.google.com/docs/caching.md), read 2026-12-22).
 
 Durable cache data stays inside its project, and a project with an approved zero data retention exception
