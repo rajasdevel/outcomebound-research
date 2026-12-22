@@ -7,6 +7,7 @@ sources:
   - https://code.claude.com/docs/en/worktrees.md (read 2026-12-22)
   - https://code.claude.com/docs/en/settings.md (read 2026-12-22)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md (read 2026-12-22)
+  - https://code.claude.com/docs/en/model-config.md (read 2026-12-22)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.353/CHANGELOG.md (read 2026-12-20)
   - https://code.claude.com/docs/en/mcp.md (read 2026-12-20)
   - https://code.claude.com/docs/en/settings-reference.md (read 2026-12-22)
@@ -796,6 +797,36 @@ both controls before January 21 to keep both types off. If the direct-server
 setting stays unset, these skills turn on in terminal, VS Code, and local
 Desktop app sessions on Claude Code 2.1.347 or later. L [refresh-dec20-11].
 
+## 19. Default models and effort with Opus 5.6 and Sonnet 5.6 [as-of 2026-12-22]
+
+The [model configuration page](https://code.claude.com/docs/en/model-config.md), read 2026-12-22,
+says (L; runtime behavior not tested):
+
+- **Minimum version.** Opus 5.6 and Sonnet 5.6 need Claude Code 2.1.354 or later. From that version
+  the `opus` and `sonnet` aliases resolve to them on the Anthropic API, Claude Platform on AWS, both
+  Google Cloud routes, Amazon Bedrock and Microsoft Foundry. A Claude apps gateway sets its own
+  versions. Bedrock sessions on Mantle, some regions (Invoke API sessions in Europe or Asia Pacific may
+  stay on Opus 5.5 and Sonnet 4.5), organization model restrictions and fast mode can give an
+  earlier model.
+- **Default model by account.** Opus 5.6 is the default on Pro, Max, Ultra, Team and the Anthropic
+  API, on Claude Platform on AWS, on both Google Cloud routes and on Amazon Bedrock (an earlier Opus
+  on Mantle or where the region keeps one). Enterprise stays on Opus 5.5; selecting Opus 5.6 there
+  needs the organization to allow it. Microsoft Foundry, and a `claude setup-token` token on a
+  machine with no saved login, default to Sonnet 5.6. With fast mode on, a new Anthropic API or
+  subscription session that would use Opus 5.6 can start on Opus 5.5. An organization default model,
+  managed allowlist rules, `ANTHROPIC_DEFAULT_MODEL` or a model recorded on an Enterprise account can
+  change the result.
+- **Default effort in Claude Code.** `medium` for Fable 5.2, Opus 5.5 and later, Sonnet 5.5 and later
+  and Haiku 5.5; `xhigh` for Opus 4.7; `high` for other models with effort. This is the harness
+  default: on the API, Fable 5.2 and Sonnet 5.5 default to `high`
+  ([Anthropic API](../providers/anthropic.md#feature-parity)). An environment variable, a level picked
+  in the session, `--effort` or saved settings override it. An organization default level does too, but only
+  while the organization default model is the one in use. A
+  top-level `effortLevel` in user settings is ignored for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2
+  and newer models.
+- **Thinking.** It cannot be turned off on Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5 or the
+  Fable models.
+
 ## Sources
 
 - Memory <https://code.claude.com/docs/en/memory> (2026-09-25, 2026-10-01); context window
@@ -869,3 +900,7 @@ not tested):
   read 2026-10-31 for the absence of the new keys only.
 - <https://code.claude.com/docs/en/fast-mode>, read 2026-10-31.
 - <https://code.claude.com/docs/en/server-managed-settings>, read 2026-10-31.
+
+Source for section 19 (L, vendor documentation; runtime behavior not tested):
+
+- <https://code.claude.com/docs/en/model-config.md>, read 2026-12-22.

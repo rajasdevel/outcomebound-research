@@ -49,13 +49,22 @@
   },
   "benchmarks": [
     {
-      "name": "SWE-Bench Pro (Scale, public V2)",
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 99.1,
+      "setting": "high",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
       "score": 92.2,
       "setting": "high",
       "harness": "Claude Code",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
       "name": "SWE-Bench Pro (Anthropic 478-problem subset, near-saturated)",
@@ -233,25 +242,25 @@
       "score": 73.4,
       "setting": "max (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-fable-5-1",
       "read": "2026-10-03"
     },
     {
       "name": "FrontierCode v1.1 (Main)",
       "score": 50.3,
-      "setting": "not stated for this model",
-      "harness": null,
-      "measured_by": "maker",
-      "source": "announce-opus-5-5",
-      "read": "2026-10-03"
+      "setting": "high and max round to the same score (run by Cognition)",
+      "harness": "Claude Code",
+      "measured_by": "third-party-vendor",
+      "source": "system-card-opus-5-5-dec22",
+      "read": "2026-12-22"
     },
     {
       "name": "CursorBench 4.0",
       "score": 51.8,
-      "setting": "max (stated in the announcement text)",
+      "setting": "max (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "announce-opus-5-5",
       "read": "2026-10-03"
     },
@@ -269,7 +278,7 @@
       "score": 50.9,
       "setting": "medium; the card says scores fall from high upward because of the grader's out-of-scope-edit rule",
       "harness": "Claude Code (run by Cognition)",
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-fable-5-1",
       "read": "2026-10-03"
     },
@@ -510,7 +519,7 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
@@ -534,11 +543,18 @@
       "read": "2026-10-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "system-card-opus-5-5-dec22",
+      "url": "https://www.anthropic.com/claude-opus-5-5-system-card",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "SWE-Bench Pro (Scale V2) below or above high: Scale lists one row, at high",
+    "SWE-Bench Pro (Scale V2) at any effort but high: Scale has one row in each view (Full and HARD), both at high in Claude Code (read 2026-12-22)",
     "Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text",
     "METR 50% time horizon: metr.org/time-horizons (last updated 2026-05-08) lists no Fable model; METR contributed to the system card's AI R&D testing but published no horizon",
     "Aider polyglot, LiveCodeBench: no Claude Fable row found"

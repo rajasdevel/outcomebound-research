@@ -43,13 +43,13 @@
   },
   "benchmarks": [
     {
-      "name": "SWE-Bench Pro (Scale, public V2)",
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
       "score": 25.5,
       "setting": "xhigh (as Scale labels it; Anthropic lists no effort parameter for Haiku 4.5)",
       "harness": "Claude Code",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis Intelligence Index (v4.3.2)",
@@ -211,7 +211,7 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
@@ -233,7 +233,7 @@
   "checked": "2026-10-03",
   "unknown": [
     "retires: no retirement date announced; the maker's earliest possible date is 2026-10-15 ('not sooner than')",
-    "SWE-Bench Pro (Scale V2) at any other setting: one row only, and its xhigh label conflicts with Haiku 4.5 having no effort parameter",
+    "SWE-Bench Pro (Scale V2) in the Full view or at any other setting: one row only, in the HARD view (read 2026-12-22), and its xhigh label conflicts with Haiku 4.5 having no effort parameter",
     "Artificial Analysis Coding Agent Index: no row for this model; the page shows the composite as 'Not publicly available'",
     "Terminal-Bench 4.0: no Haiku 4.5 row in Anthropic's tables or on the tbench.ai leaderboard (read from the page's data); AA's page data carries a value of 0 for Haiku 4.5 that its page does not display, so it is not recorded",
     "METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08)",

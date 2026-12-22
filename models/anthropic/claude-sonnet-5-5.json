@@ -49,6 +49,24 @@
   },
   "benchmarks": [
     {
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 95.79,
+      "setting": "xhigh; +/-1.3",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
+      "score": 70.59,
+      "setting": "xhigh",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 70.6,
       "setting": "max",
@@ -152,7 +170,7 @@
       "score": 46.2,
       "setting": "max (scores lower at max than at xhigh: 52.1)",
       "harness": "Claude Code (run by Cognition)",
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -161,7 +179,7 @@
       "score": 55.5,
       "setting": "max (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -179,7 +197,7 @@
       "score": 52.1,
       "setting": "xhigh",
       "harness": "Claude Code (run by Cognition)",
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -188,7 +206,7 @@
       "score": 53.1,
       "setting": "xhigh (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -197,7 +215,7 @@
       "score": 47.8,
       "setting": "high (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -206,7 +224,7 @@
       "score": 39.2,
       "setting": "medium (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -290,6 +308,24 @@
       "measured_by": "independent",
       "source": "aa-coding-agent-index",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Terminal-Bench 4.0",
+      "score": 61.8,
+      "setting": "max; +/-2.9 as the board shows it; the rendered 4.0 board, whose rows differ from the static page data; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-leaderboard-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1",
+      "score": 63.9,
+      "setting": "max; +/-3.0 as the board shows it; the rendered 4.1 board, whose rows differ from the static page data; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     },
     {
       "name": "DeepSWE v1.1 (Artificial Analysis coding-agent component)",
@@ -425,7 +461,7 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
@@ -470,13 +506,25 @@
       "read": "2026-10-09",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-leaderboard-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "SWE-Bench Pro (Scale V2): Sonnet 5.5 is absent from Scale's table (Sonnet 5 is the row)",
     "Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text",
-    "Terminal-Bench 4.0 (tbench.ai leaderboard): read 2026-10-03 from the page's data; it has no Sonnet 5.5 row",
     "METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08)",
     "Artificial Analysis rows: run on a pre-release deployment with a structured-output bug (Anthropic and AA both say so); AA says it will re-run, so the figures may change",
     "Aider polyglot, LiveCodeBench: no Sonnet 5.5 row found"
