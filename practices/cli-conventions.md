@@ -2,6 +2,13 @@
 last_checked: 2026-09-22
 volatility: STABLE (the published guidance of §2 and the traps of §3) / VOLATILE (§1 what each tool does, at its default branch on the day read)
 sources:
+  - https://docs.python.org/3/library/os.html (read 2026-12-22)
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags (read 2026-12-22)
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects (read 2026-12-22)
+  - https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject (read 2026-12-22)
+  - https://learn.microsoft.com/en-us/windows/win32/procthread/nested-jobs (read 2026-12-22)
+  - https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject (read 2026-12-22)
+  - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill (read 2026-12-22)
   - https://clig.dev/
   - https://no-color.org/
   - https://force-color.org/
@@ -15,7 +22,7 @@ sources:
   - https://web.archive.org/web/2019id_/https://medium.com/@jdxcode/12-factor-cli-apps-dd3c227a0e46
   - https://github.com/github/scripts-to-rule-them-all
   - https://code.claude.com/docs/en/commands
-  - https://docs.python.org/3/library/subprocess.html
+  - https://docs.python.org/3/library/subprocess.html (read 2026-12-22)
   - https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file
 ---
 
@@ -28,7 +35,8 @@ and what the published guidance says it should do.
 
 Re-check when a surveyed tool changes its doctor or check command, or a guidance page (clig.dev,
 no-color.org, force-color.org) is revised. The guidance of §2, the corrections, and the sources of
-every finding added after the catalog was read were re-read on 2026-10-01 and carry that date.
+every finding added after the catalog was read were re-read on 2026-10-01 and carry that date,
+except where a passage gives a later date.
 
 This reference covers how a command that checks a project or an installation reports: what
 developer tools' `doctor`, `check` and `diagnose` commands do, and what published CLI guidance says
@@ -137,12 +145,14 @@ into place with `os.replace`; re-checks the bytes it replaces; and compares exac
 normalized text. A safe update keeps what upstream offers, the base last accepted and the project's
 bytes apart, and advances the base only on an accepted change. (O, §3)
 
-**C15. A command that runs a project's checks has to end their whole process group.** A timeout that
-kills only the direct child leaves its descendants running; starting each check in its own session
-or process group and ending the group at the limit avoids that. Variables the runner sets for its own
-calls stay out of the checks' environment, and each check's evidence goes to a file no other check
-can overwrite. (L, O,
-§3)
+**C15. Stopping a check and stopping its descendants are separate outcomes.** A timeout that kills
+only the direct child can leave its descendants running. On POSIX, a runner can start the check in its
+own process group and signal the group at the limit; on Windows, it can put the check in a job object
+and end the job. Each reaches only the processes it covers: a descendant can move to another group or
+session, and some Windows children start outside the job. The runner records what the stop reached, and
+separately whether it saw the descendants exit. Variables the runner sets for its own calls stay out of
+the checks' environment, and each check's evidence goes to a file no other check can overwrite.
+(L, O, inference, §3) [as-of 2026-12-22]
 
 ## 1. What the tools do (VOLATILE)
 
@@ -585,13 +595,34 @@ observation each (A).
 
 ### Running a project's commands (C15)
 
-- **Timeouts kill the process group.** "If the timeout expires, the child process will be killed and
+- **POSIX timeouts and process groups.** "If the timeout expires, the child process will be killed and
   waited for" (L, Python `subprocess`): only the child. On Python 3.14.7 a command that started a
   grandchild and timed out under `subprocess.run(timeout=…)` left the grandchild running, while one
   started with `start_new_session=True` and ended with `os.killpg` left nothing (O) [as-of
   2026-10-01]. In one runner, a check that spawned a 120-second grandchild left it running until the
   runner exited; with the check in its own process group, ended whole at the limit, it timed out at
   2 s with the grandchild gone (O). A check that times out reads UNVERIFIED, with no exit code.
+- **Windows process stopping** [as-of 2026-12-22]. `CREATE_NEW_PROCESS_GROUP` makes a group for
+  console control events and disables CTRL+C in it. Windows ignores the flag when it is combined with
+  `CREATE_NEW_CONSOLE`. By itself it terminates nothing (inference). Python's
+  `Popen.terminate()` calls `TerminateProcess` on the child, and `kill()` is an alias for it;
+  `os.kill` with any signal other than the two console control events also uses `TerminateProcess`.
+  L, [process creation flags](https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags),
+  [subprocess](https://docs.python.org/3/library/subprocess.html#subprocess.Popen.terminate) and
+  [os.kill](https://docs.python.org/3/library/os.html#os.kill), read 2026-12-22.
+- **Windows job objects** [as-of 2026-12-22]. `TerminateJobObject` ends the processes in a job and in
+  its child jobs. With `JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE`, closing the last job handle ends them.
+  A child made with `CreateProcess` joins its parent's job by default; one made with
+  `Win32_Process.Create` does not, and breakaway limits let children leave. Nested jobs need Windows 8
+  or Windows Server 2012, and assignment can still fail on hierarchy, UI limits, access rights or
+  session. L, [job objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects), [TerminateJobObject](https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject),
+  [AssignProcessToJobObject](https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject) and [nested jobs](https://learn.microsoft.com/en-us/windows/win32/procthread/nested-jobs), read 2026-12-22. Creating the command
+  with `CREATE_SUSPENDED`, assigning it to the job and then resuming it closes the gap in which it
+  could start a child before assignment (inference).
+- **A fallback is weaker evidence** [as-of 2026-12-22]. `taskkill /t /f` forcefully ends a process and
+  the child processes it started (L, [taskkill](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill), read 2026-12-22). The call can fail or time
+  out, and a final kill of the direct process contains less; that a stop path ran does not show that
+  the descendants ended (inference).
 - **The runner's environment stays its own.** A runner that set `GIT_OPTIONAL_LOCKS=0` process-wide
   for its own Git calls passed it to every project command it ran; setting such variables in the
   environment of the runner's own calls only avoids that ([git.md](git.md) §9).
@@ -726,12 +757,15 @@ check command that a person, a script, CI and an agent all act on. They are not 
    says "a default install should not trigger any brew doctor messages", and chezmoi's sixteen
    secret-manager rows show the cost of listing every optional tool. Such components fit an
    inventory section or `-v` (L, read 2026-09-22 and 2026-10-01).
-9. **Running and writing.** A project's commands run in their own process group, ended whole at the
-   limit; writing into a project goes through exclusive staging and `os.replace`, after checking
-   every destination, and touches only files the tool's records say it owns (C14, C15).
+9. **Running and writing.** A project's commands run in their own POSIX process group, or in a Windows
+   job where one is available. At the limit, the result records what the stop reached and whether the
+   descendants were seen to exit; writing into a project goes through exclusive staging and `os.replace`, after checking
+   every destination, and touches only files the tool's records say it owns (C14, C15) [as-of 2026-12-22].
 
 ## Limits and open questions
 
+- The Windows points on stopping processes (§3) are documentation and inference. Native Windows
+  cancellation, cleanup after the runner exits and the fallback path were not run [as-of 2026-12-22].
 - The catalog is a reading of documentation and source on 2026-09-22, re-read on 2026-10-01 only for
   the claims added that day; for several tools the run-time exit
   code is UNVERIFIED (Flutter with issues, tauri, wails, React Native non-interactive, storybook,
@@ -761,6 +795,12 @@ check command that a person, a script, CI and an agent all act on. They are not 
 - No source measures whether any of these conventions changes what a person or an agent does next.
 
 ## Sources
+
+Read 2026-12-22 for C15 and its Windows points: Python's
+[subprocess](https://docs.python.org/3/library/subprocess.html) and
+[os.kill](https://docs.python.org/3/library/os.html#os.kill) documentation; Microsoft's
+[process creation flags](https://learn.microsoft.com/en-us/windows/win32/procthread/process-creation-flags), [job objects](https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects), [AssignProcessToJobObject](https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-assignprocesstojobobject),
+[nested jobs](https://learn.microsoft.com/en-us/windows/win32/procthread/nested-jobs), [TerminateJobObject](https://learn.microsoft.com/en-us/windows/win32/api/jobapi2/nf-jobapi2-terminatejobobject) and [taskkill](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/taskkill).
 
 Read 2026-09-22 from docs and source on each project's default branch:
 [clig.dev](https://clig.dev/);

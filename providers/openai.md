@@ -49,6 +49,9 @@ sources:
   - https://developers.openai.com/api/docs/guides/fast-mode.md (read 2026-12-22)
   - https://developers.openai.com/api/docs/guides/background.md (read 2026-12-22)
   - https://developers.openai.com/api/docs/guides/persistent-reasoning.md (read 2026-12-22)
+  - https://developers.openai.com/api/docs/models/gpt-6.3-astra (read 2026-12-22)
+  - https://developers.openai.com/api/docs/guides/persistent-reasoning (read 2026-12-22)
+  - https://developers.openai.com/api/docs/changelog (read 2026-12-22)
 ---
 
 # OpenAI API
@@ -58,6 +61,13 @@ first-party lab API
 OpenAI trains the GPT models and serves them through its own platform at developers.openai.com, with two generative text endpoints, Responses and Chat Completions, a Batch API, and separate model families for images, speech, embeddings and moderation. Chat Completions is the request shape that most other providers imitate when they call themselves OpenAI-compatible; here it is the original, and the Responses API is the one OpenAI steers reasoning models to. [models, latest]
 
 ## Models offered
+
+**GPT-6.3 Astra in the API [as-of 2026-12-22].** OpenAI released `gpt-6.3-astra` in Responses and
+Chat Completions on 2026-12-11. Its model page lists a 1,050,000-token context window, 922,000
+maximum input tokens, 128,000 maximum output tokens and fixed reasoning effort of `low`, `medium`,
+`high`, `xhigh` or `max`. L [refresh-dec19-1]
+([model page](https://developers.openai.com/api/docs/models/gpt-6.3-astra) and
+[changelog](https://developers.openai.com/api/docs/changelog), read 2026-12-22).
 
 The GPT-6.2 guide leads with GPT-6.2 Astra and GPT-6.2 Sol [as-of 2026-11-24] L [gpt62-guide]. The API catalogue still lists GPT-6 Astra and GPT-6.1 Sol [gpt62-catalogue]. Terra has a 1,050,000-token window, 128,000 maximum output tokens and image input [terra-oct27]. The model catalogue also lists specialist models (a cybersecurity set and a life-sciences model, GPT-Rosalind), image generation, realtime, transcription and speech models; embeddings and moderation models are linked from the page's navigation. The main model overview does not list the two open-weight gpt-oss models; the all-models catalogue lists both [as-of 2026-11-03] L [models-all-nov03]. They also have their own model pages. [models, astra, oss120, oss20] The latest-model guide now covers GPT-6.3 Astra [as-of 2026-12-22] [guide63-dec22].
 
@@ -120,6 +130,15 @@ base models shut down. L [refresh-dec20-5].
 
 For a first-party API, parity means differences between endpoints and between OpenAI's own models, and the maker README records what other routes (Amazon Bedrock, Microsoft Foundry) list. [latest]
 
+- **Persistent reasoning beta [as-of 2026-12-22].** In Responses, GPT-6.3 Astra can work on one turn
+  under a deadline. Set `reasoning.experimental.persistent.deadline` to `"24h"` (no other value works),
+  include the hosted `clock` tool and leave out `reasoning.effort`. The deadline is not a hard stop:
+  queue time in background mode and time spent waiting for tools count toward it, and OpenAI can finish a model
+  step that began before it. If the time ends before the next step, the response is `incomplete` with the
+  reason `reasoning_deadline_exceeded`. The mode does not support the Conversations API, the `truncation`
+  parameter or multi-agent in Responses. Account access and runtime behavior are UNVERIFIED.
+  L [refresh-dec19-2] ([guide](https://developers.openai.com/api/docs/guides/persistent-reasoning),
+  read 2026-12-22).
 - **GPT-6.2 limits and effort [as-of 2026-11-24].** Each model takes text and images and returns text. Each lists 1,050,000 context tokens, 922,000 maximum input tokens and 128,000 maximum output tokens. OpenAI recommends `medium` to start and `low` to replace `none` or `minimal`. The GPT-6.2 guide lists the sampling parameters to omit. L [gpt62-astra-api, gpt62-sol-api, gpt62-guide]
 - **Reasoning and effort [as-of 2026-11-03].** Astra and 6.1 Sol support `low`, `medium`, `high`, `xhigh` and `max`, but not `none`; 6.1 Terra, GPT-6 Sol and Luna also support `none`. With effort above `none`, remove `temperature`, `top_p` and `top_logprobs`, also `logprobs` in Chat Completions or `message.output_text.logprobs` from `include` in Responses. Reasoning summaries are opt-in; the reasoning guide says raw reasoning is not returned for its reasoning models. The maker README has the persisted-reasoning and `configuration_update` details. L [guide-nov03, reasoning-nov03] GPT-6.3 Astra takes `low` to `max`, or, in the Responses API, persistent reasoning (beta) with effort unset [as-of 2026-12-22] [astra63-dec22, persistent-dec22].
 - **Tools.** In the Responses API the model page lists web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP and tool search for Astra. The maker README describes programmatic tool calling, async tool calling and a multi-agent mode; the multi-agent support list does not cover every model. [astra]

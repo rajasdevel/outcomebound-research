@@ -2,7 +2,10 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://docs.cline.bot/customization/skills (read 2026-12-22)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8 (read 2026-12-20)
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0 (read 2026-12-22)
+  - https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts (read 2026-12-22)
   - https://github.com/anomalyco/opencode/releases/tag/v2.6.6 (read 2026-12-20)
   - https://kiro.dev/changelog/cli/3-13/ (read 2026-12-21)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.129 (read 2026-12-20)
@@ -71,6 +74,8 @@ sources:
   - https://raw.githubusercontent.com/stacklok/mecatl/a4771a7872a63a4a26f14812998af6dbbc3bc188/README.md
   - https://raw.githubusercontent.com/stacklok/mecatl/a4771a7872a63a4a26f14812998af6dbbc3bc188/user-docs/cloud-native-harness.md
   - https://github.com/stacklok/mecatl/releases/tag/v0.0.47
+  - https://github.com/github/copilot-cli/releases/tag/v1.0.129 (read 2026-12-22)
+  - https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/mcp/client.ts (read 2026-12-22)
 ---
 
 # Other coding harnesses
@@ -225,6 +230,11 @@ With MCP sandboxing enabled, built-in Computer Use is off by default.
 `sandbox.computerUseBypass` opts in to unsandboxed Computer Use.
 L [refresh-dec20-12].
 
+[as-of 2026-12-22] In 1.0.129, a non-interactive run exits with an error when `settings.json` is
+malformed JSON; earlier releases ignored the file silently. Runtime behavior is UNVERIFIED.
+L [refresh-dec19-7] ([release notes](https://github.com/github/copilot-cli/releases/tag/v1.0.129),
+read 2026-12-22).
+
 ## Antigravity (Google's consumer harness)
 
 Launched with Gemini 3 (2025-11-18); Antigravity 2.0 desktop and the Antigravity CLI (written in Go,
@@ -374,6 +384,18 @@ implementation checks the enable flag, publisher authorization, and server name 
 that order. This applies to Managed Agent extensions. Runtime behavior is UNVERIFIED.
 L [refresh-dec7-8].
 
+### Qwen Code 0.31.0 reads outside the workspace [as-of 2026-12-22]
+
+In Auto approval mode, the file read, image zoom, content search, glob and directory list tools now
+need manual approval for a path outside the workspace. An ordinary text run with no person declines
+the call. The [tagged scheduler](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/core/coreToolScheduler.ts) makes two exceptions: a host that uses `stream-json` input,
+which can answer the request, and the experimental Zed integration. The [change description](https://github.com/QwenLM/qwen-code/pull/21673)
+says that `qwen -p` defaults to Auto in a trusted folder when no `--approval-mode` flag is set, and
+that earlier versions approved such a read there with no prompt, for example of an SSH key. A read
+that an explicit allow rule or a built-in read folder covers still runs with no prompt. The change does
+not cover reads through shell commands. Runtime behavior is UNVERIFIED. L [refresh-dec22-12]
+([release notes](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) and [tagged source](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts), read 2026-12-22).
+
 ## Kimi Code (Moonshot)
 
 Source (`context.ts`, main) read 2026-09-25 [open-weight-harness, open-weight-f3, open-weight-f4].
@@ -423,6 +445,11 @@ README read 2026-09-25 [open-weight-harness, open-weight-f3, open-weight-f4].
   loads as a harmless one-line file.
 - On DeepSWE v1.1 with DeepSeek-V4.1-Flash at max effort it scored 72.6 minimal, 70.5 standard and
   67.6 with programmatic tool calling ([cross-harness.md](cross-harness.md#132-the-documented-direction)).
+- **Always-on design [as-of 2026-12-22].** The same team published a research prototype of an
+  event-driven agent for one GitHub repository. Its README names the design article and says that the
+  prototype leaves out some of the designs in it. See
+  [always-on-agents.md](../practices/always-on-agents.md). L,
+  [README](https://github.com/deepseek-ai/dsh-superagent-prototype/blob/6337fc823ce20251c8de8085948165c81aaa701e/README.md).
 
 ## OpenCode
 
@@ -494,14 +521,24 @@ where a request already sent to the server fails when OpenCode's own reconnect
 cuts it off. OpenCode does not send that call again. The release removes the
 `mcp_resilience` flag. Runtime behavior is UNVERIFIED. L [refresh-dec6-8].
 
+[as-of 2026-12-22] The tagged source also treats a local server whose working directory does not exist
+as missing, like a missing command. L [refresh-dec5-3]
+([client source](https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/mcp/client.ts),
+read 2026-12-22).
+
 ## Cline
 
 [chk-cline, harness-loading-coverage-25], read 2026-09-25.
 
-- `AGENTS.md` at the project root and `~/.agents/AGENTS.md`; also `.clinerules/`, `.cursorrules`
+- `AGENTS.md` at the project root and `~/.agents/AGENTS.md`; also `.clinerules/`, `.cline/rules/`
+  (both are read when present [as-of 2026-12-22], [rules guide](https://docs.cline.bot/customization/cline-rules)), `.cursorrules`
   and `.windsurfrules`, each detected, listed in the Rules panel, togglable and combined; project
   rules over global ones. "Rules consume context tokens. Avoid lengthy explanations or pasting
-  entire style guides". Skills directory not documented.
+  entire style guides".
+- **Skills [as-of 2026-12-22].** Cline documents project skills in `.cline/skills/` and personal
+  skills in `~/.cline/skills/`. L, <https://docs.cline.bot/customization/skills>, read 2026-12-22.
+- [cline.md](cline.md) covers the SDK loop, tool approval, folder trust, plugins, the hub and
+  checkpoints.
 
 **Model pickers [as-of 2026-11-29].** The release notes for the extension (4.1.28) and CLI
 (3.0.76) say that the OpenAI lists omit several deprecated IDs, including `gpt-4o`,

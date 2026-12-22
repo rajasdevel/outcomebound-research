@@ -224,6 +224,12 @@ to these calls. The guide warns against replacing another organization's
 credentials with credentials from the session's organization.
 L [refresh-dec20-6].
 
+### OpenTelemetry export [as-of 2026-12-22]
+
+Anthropic made OpenTelemetry export generally available on 2026-12-16. The destinations API no longer
+needs its beta header. A request that still sends the header gets the beta field names. Without it, the
+delivery health of traces is under `delivery_health.traces`. L [refresh-dec19-12].
+
 ### TLS certificate change [as-of 2026-12-20]
 
 Anthropic announced P-384 certificate keys for the Claude API, Claude

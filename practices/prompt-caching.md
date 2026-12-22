@@ -21,6 +21,7 @@ sources:
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.5-transcribe (read 2026-10-09)
   - https://ai.google.dev/gemini-api/docs/models/gemini-3.5-live-translate-preview (read 2026-10-09)
   - https://cursor.com/blog/improved-token-efficiency (read 2026-10-09)
+  - https://aistudio.google.com/docs/caching.md (read 2026-12-22)
 ---
 
 # Prompt caching
@@ -236,6 +237,15 @@ rest of the Foundry route is in [`../providers/microsoft-foundry.md`](../provide
   to 12 hours from creation, with no storage fee. Projects with an approved zero data retention
   exception use RAM only. The Interactions API's `store=false` selects conversation storage
   behavior. Implicit caching continues on that request. L [refresh-dec6-1, refresh-dec6-2].
+
+- **Gemini 4 trailing window [as-of 2026-12-22].** Implicit caching needs at least 4,096 input tokens,
+  and every request computes at least its last 2,050 tokens again at the uncached input rate. A follow-up
+  turn that matches the cached prefix can therefore reuse the whole previous request only when it adds
+  2,050 tokens or more. The new user message counts toward that number, and so do tool calls and their
+  results, thinking and model output. With a smaller addition, the end of the previous request is billed
+  again: in Google's example, 400 new tokens after a 10,000-token turn bill 2,450 tokens at that rate. A
+  request that misses the cache gets no discount, and Google guarantees no hit. L [refresh-dec5-1]
+  ([caching guide](https://aistudio.google.com/docs/caching.md), read 2026-12-22).
 
 - **Gemini 4 writes [as-of 2026-12-20].** Google plans to start charging
   1.25 times the service tier's base input rate for cache writes on January 12,

@@ -2,6 +2,11 @@
 last_checked: 2026-09-29
 volatility: STABLE (the studies behind W0, W2, W3 and W5, and the recorded runs) / VOLATILE (harness facts in §1, §2, §4 and §7)
 sources:
+  - https://learn.chatgpt.com/docs/agent-approvals-security.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/permissions.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/hooks.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/app-server.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/projects.md (read 2026-12-22)
   - https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/long-running-agent-resilience (read 2026-11-03)
   - https://arxiv.org/html/2609.29095 (read 2026-11-03)
   - https://www.anthropic.com/research/managed-agents (read 2026-10-28)
@@ -152,17 +157,28 @@ loaded every session.
 - All three vendors default elsewhere and sweep automatically, so a vendor-neutral folder inside the
   repository trades an approval prompt in one harness for durability. The rule against temporary
   directories rests on anecdote: they are cleared without warning, taking any work kept there (A).
-- **A harness can make the folder read-only.** Codex's default `workspace-write` sandbox protects
-  `<writable_root>/.agents` as read-only, recursively, when it exists as a directory, along with
-  `.git` (and a linked worktree's resolved Git directory) and `.codex` (approvals and security page
-  [as-of 2026-10-01]; no version stated). An agent running in Codex with the repository as its
-  writable root therefore cannot write working files, handoffs or worktrees kept under a `.agents/`
-  folder, nor commit, unless those paths are added as writable directories; a folder under another
-  name is not on the documented list. Under codex-cli 0.159.2's default `workspace-write` sandbox,
-  writing `.agents/work` failed with "Operation not permitted"; started with
-  `--add-dir <repository>/.agents`, the same write succeeded (O, 2026-10-01, one probe each way). The protected paths differ by harness, so a write test in each
-  harness the project uses shows whether a folder name works ([codex.md](../harnesses/codex.md#1-instruction-files-and-precedence)
-  §3, Codex). L.
+- **A harness can make the folder read-only** [as-of 2026-12-22]. Codex's default `workspace-write`
+  sandbox keeps `.agents`, `.codex` and `.aws` (where they exist as directories), `.git` and a linked
+  worktree's resolved Git directory read-only, recursively. A profile that extends `:workspace` keeps
+  `.git`, `.agents`, `.codex` and `.aws` read-only unless it overrides those rules. L,
+  [approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security) and
+  [Permissions](https://learn.chatgpt.com/docs/permissions), read 2026-12-22; no version stated. So
+  an agent cannot write working files, handoffs or worktrees under `.agents/`, nor commit, without
+  added access or an approval (inference); a folder under another name is not on the documented list.
+  Under codex-cli 0.159.2's default `workspace-write`
+  sandbox, writing `.agents/work` failed with "Operation not permitted"; started with
+  `--add-dir <repository>/.agents`, the same write succeeded (O, 2026-10-01, one probe each way). That
+  CLI result does not establish what the desktop app or an IDE allows. The protected paths differ by
+  harness, so a write test in each harness the project uses shows whether a folder name works
+  ([codex.md](../harnesses/codex.md#9-sandbox-permissions-and-isolated-runs) §9).
+- **Session directory and project files** [as-of 2026-12-22]. Codex hook commands run in the session's
+  `cwd`, and the App Server can change it for a turn and later turns. In the app, the primary folder
+  is the default for Git operations and for discovering `AGENTS.md`, skills and `config.toml`;
+  secondary folders can be read and edited, but those files are not discovered from them
+  automatically. L,
+  [Hooks](https://learn.chatgpt.com/docs/hooks), [App Server](https://learn.chatgpt.com/docs/app-server)
+  and [Projects](https://learn.chatgpt.com/docs/projects), read 2026-12-22. A shell command's `cd` or
+  a filesystem grant does not by itself change which project hooks are loaded (inference; not tested).
 - **Placing harness worktrees in a project folder.** A Claude Code `WorktreeCreate` hook replaces its
   `git worktree` creation for `--worktree`, for subagents with `isolation: "worktree"` and for
   background sessions: it receives a name and prints the directory to use, so a project can place
@@ -519,6 +535,10 @@ These points are this reference's reading of the findings above. They are not or
 
 ## Sources
 
+- Read 2026-12-22 for the two Codex bullets of §2 dated that day:
+  <https://learn.chatgpt.com/docs/agent-approvals-security>,
+  <https://learn.chatgpt.com/docs/permissions>, <https://learn.chatgpt.com/docs/hooks>,
+  <https://learn.chatgpt.com/docs/app-server> and <https://learn.chatgpt.com/docs/projects>.
 - AI Organizations are More Effective but Less Aligned than Individual Agents, ICLR Workshop
   version (2026-04-11), <https://arxiv.org/abs/2604.10290>, full paper
   <https://arxiv.org/html/2604.10290v1>, and the authors' report

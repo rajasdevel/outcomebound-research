@@ -33,6 +33,8 @@ sources:
   - https://www.vals.ai/blogs/mimo-reward-hacking
   - https://metr.substack.com/p/2026-10-06-ai-systems-could-cover-up-misbehavior
   - https://github.com/UKGovernmentBEIS/inspect_ai/pull/5566
+  - https://arxiv.org/html/2612.04803v1 (read 2026-12-22)
+  - https://arxiv.org/html/2612.29124v1 (read 2026-12-22)
 ---
 
 # Evaluating agent systems: suites, statistics, error analysis, SQL correctness
@@ -468,6 +470,35 @@ The preprint scopes the result to short step limits. M [refresh-dec7-10].
 Inference: when a deployment uses the work left by a timed-out run, an evaluation of
 that deployment can score the stopped state and report submission before the limit
 as a separate outcome.
+
+### 10.11 Cleanup after a cancelled sandbox create [as-of 2026-12-22]
+
+A preprint ran 18 main trials on one OpenSandbox Docker implementation and host. In all 12
+normal-destroy and known-ID controls, the SDK sent a delete request and the container was absent at
+the first check after return. In all six trials cancelled after the backend accepted the create and
+before the client received the ID, the SDK sent no delete request and the container was still present
+after 30 seconds. Three of these containers then expired under a configured 60-second lifetime.
+The other three had manual lifetimes, stayed through the observation window and were removed by an
+administrator. In three separate trials with the SDK default lifetime, containers expired at about
+600 seconds. The cancellation was injected at a fixed point, so the study does not estimate how often
+this happens in production. M [refresh-dec5-11]
+([preprint](https://arxiv.org/html/2612.04803v1), read 2026-12-22).
+
+Inference: an evaluation can record client cancellation and confirmed release of the remote resource
+as separate events.
+
+### 10.12 API cost of symbol-indexed repository navigation [as-of 2026-12-22]
+
+The SWElsp preprint compares navigation by symbol index with the unchanged agent on three models
+(DeepSeek V4 Flash, DeepSeek V4 Pro and GPT-5.5). With Mini-SWE-Agent on the 300 SWE-bench
+Multilingual instances, the authors report 10.1-21.3% lower estimated API cost, with Pass@1 level or
+higher on all three models. With OpenHands on 144 SWE-QA questions from three Python repositories,
+they report 19.8-29.6% lower estimated API cost and higher scores from an LLM judge. The ranges
+describe these benchmark runs. M [refresh-dec19-10]
+([preprint](https://arxiv.org/html/2612.29124v1), read 2026-12-22).
+
+Inference: an evaluation of repository navigation can report estimated API cost and task performance
+together for each model and harness.
 
 ## What the evidence supports (inference)
 

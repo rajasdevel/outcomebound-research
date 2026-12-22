@@ -1,0 +1,125 @@
+{
+  "scope": {
+    "read_date": "2026-12-05",
+    "repository_commit": "aa93a7f57995327c11a7213c90017d5b588f4fa0",
+    "read_scope": "The stale report guided the sample toward cache retention, instruction loading, runtime upgrades and provider route support. The sweep also sampled factory platforms, voice product changes and evaluation research.",
+    "coverage_limit": "Account access, runtime behavior, billing, other releases and whole-document review remain UNVERIFIED. The sweep did not review all models or change the current model-generation scope.",
+    "carried_forward": "Added to this library on 2026-12-22. The coverage lists below describe the 2026-12-05 sweep. On 2026-12-22 the quoted sources of these records were opened again: refresh-dec5-1, refresh-dec5-2, refresh-dec5-3, refresh-dec5-6, refresh-dec5-7, refresh-dec5-8, refresh-dec5-9, refresh-dec5-10, refresh-dec5-11. Other records of that sweep are not in the ledger: the library already held the finding under a later id, or the source no longer supported it."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog",
+        "https://developers.openai.com/api/docs/models",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://aistudio.google.com/docs/changelog",
+        "https://aistudio.google.com/docs/models",
+        "https://aistudio.google.com/docs/caching.md",
+        "https://aistudio.google.com/docs/zdr.md",
+        "https://aistudio.google.com/docs/changelog#12-04-2026",
+        "https://ai.google.dev/gemini-api/terms"
+      ],
+      "read_scope": "Screened first-party API releases and model catalogs. Read the Gemini cache and zero data retention guides for retention, fees, token accounting and request scope. Read the Developer API terms for the abuse-monitoring policy."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://openrouter.ai/docs/changelog",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.grok.com/developers/release-notes",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://docs.together.ai/docs/changelog",
+        "https://docs.together.ai/docs/inference/messages-api",
+        "https://docs.together.ai/docs/inference/responses-api",
+        "https://docs.fireworks.ai/updates/changelog",
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "read_scope": "Screened cloud, routing, model and voice release entries. Read both Together AI support tables for Kimi K3.1 Pro."
+    },
+    {
+      "urls": [
+        "https://developers.openai.com/codex/changelog/",
+        "https://api.github.com/repos/openai/codex/releases?per_page=12",
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=8",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=8",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=8",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=8",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=8",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=8",
+        "https://api.github.com/repos/cline/cline/releases?per_page=8",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=8",
+        "https://api.github.com/repos/OpenHands/OpenHands/releases?per_page=8",
+        "https://cursor.com/changelog",
+        "https://ampcode.com/chronicle",
+        "https://kiro.dev/changelog/cli/",
+        "https://antigravity.google/docs/changelog",
+        "https://jules.google/docs/changelog/",
+        "https://docs.devin.ai/release-notes/2026",
+        "https://raw.githubusercontent.com/anthropics/claude-code/v2.1.337/CHANGELOG.md",
+        "https://code.claude.com/docs/en/code-review-local.md",
+        "https://code.claude.com/docs/en/code-review-customize.md",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+        "https://raw.githubusercontent.com/anomalyco/opencode/v2.4.5/packages/core/src/mcp/index.ts",
+        "https://raw.githubusercontent.com/anomalyco/opencode/v2.4.5/packages/core/src/mcp/client.ts"
+      ],
+      "read_scope": "Screened current harness entries and release metadata. Read the tagged OpenCode MCP implementation and the Claude Code changelog and review guides."
+    },
+    {
+      "urls": [
+        "https://github.blog/changelog/feed/",
+        "https://vercel.com/changelog",
+        "https://docs.factory.ai/changelog",
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=12",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=12",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=8",
+        "https://github.com/ollama/ollama/releases/tag/v0.40.21",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=8",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=8",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=8",
+        "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=8",
+        "https://vercel.com/changelog/vercel-sandbox-now-supports-arm",
+        "https://vercel.com/changelog/amazon-ergo-1-0-is-now-available-in-token-pass",
+        "https://raw.githubusercontent.com/sgl-project/sglang/v0.5.21/docs/docs/advanced_features/sgl_model_gateway.mdx"
+      ],
+      "read_scope": "Screened platform, workflow, gateway and local runtime releases. Read the Factory Droid SDK changes, SGLang 1.0 upgrade notes, and the Vercel Sandbox and Token Pass announcements. Read the 0.5.21 gateway guide at its tag to preserve the earlier details."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/html/2612.04803v1",
+        "https://arxiv.org/html/2612.04613v1"
+      ],
+      "read_scope": "Screened the arXiv listings and the abstract about code size. Read the cancellation study's method, results and limitations."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "The public release page dated 2026-10-30 did not establish current Microsoft Foundry releases."
+    },
+    {
+      "url": "https://docs.portkey.ai/changelog",
+      "reason": "The changelog returned HTTP 526."
+    },
+    {
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api",
+      "reason": "This guide and the cloud release notes did not establish Cloud availability of the Gemini 4 Live IDs. The Developer API and Cloud routes have separate catalogs.",
+      "read_instead": "https://aistudio.google.com/docs/changelog"
+    },
+    {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-release-notes",
+      "reason": "This URL returned the Model Studio feature update list. It did not establish Model Studio availability for Qwen4-35B-A3B.",
+      "read_instead": "https://github.com/ollama/ollama/releases/tag/v0.40.21"
+    },
+    {
+      "url": "https://api.github.com/repos/aaif-goose/goose/releases?per_page=8",
+      "reason": "The v1.62.0 release payload had no release body. The tag establishes the release date, with changes in this release UNVERIFIED."
+    }
+  ]
+}

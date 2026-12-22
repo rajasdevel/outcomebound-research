@@ -6,6 +6,9 @@ sources:
   - https://github.com/sgl-project/sglang/releases/tag/v1.0.0 (read 2026-12-06)
   - https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx (read 2026-12-06)
   - https://docs.sglang.io/
+  - https://github.com/sgl-project/sglang/releases/tag/v1.0.1 (read 2026-12-22)
+  - https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/get-started/install.mdx (read 2026-12-22)
+  - https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/advanced_features/server_arguments.mdx (read 2026-12-22)
   - https://github.com/sgl-project/sglang
   - https://github.com/sgl-project/sglang/releases
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/get-started/install.mdx
@@ -23,6 +26,8 @@ sources:
   - https://github.com/sgl-project/sglang/blob/main/docs/docs/references/faq.mdx
   - https://github.com/sgl-project/sglang/blob/main/python/sglang/srt/entrypoints/openai/protocol.py
   - https://github.com/sgl-project/sglang/tree/main/docs/docs/supported-models
+  - https://github.com/sgl-project/sglang/releases/tag/v1.0.0 (read 2026-12-22)
+  - https://github.com/sgl-project/sglang/blob/v1.0.0/python/sglang/srt/parser/reasoning_parser.py (read 2026-12-22)
 ---
 
 # SGLang
@@ -40,7 +45,7 @@ Models in this library that SGLang's release notes or parser lists name:
 | Model file | What the SGLang sources say |
 | --- | --- |
 | [DeepSeek V4.1-Flash](../models/deepseek/deepseek-flash.md) | added in v0.5.21, with a cookbook page |
-| [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | GLM-5.3-Flash added in v0.5.20; the Anthropic-route tutorial uses a GLM-5.2 FP8 launch with `glm45` and `glm47` parsers |
+| [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | GLM-5.3-Flash added in v0.5.20; the Anthropic-route tutorial uses a GLM-5.2 FP8 launch with `glm45` (reasoning) and `glm47` (tool-call) parsers. 1.0 removes `glm45` only as a `--tool-call-parser` value, replaced by `glm`; the tagged source still has the `glm45` reasoning parser [as-of 2026-12-22] [refresh-dec5-6] |
 | [MiMo-V2.6-Pro](../models/other/mimo-v2.6-pro.md) (the note says "MiMo-V2.6 / MiMo-V2.6-Pro"; whether that covers [MiMo-V2.6-Flash](../models/other/mimo-v2.6-flash.md) is not stated) | added in v0.5.21, with a cookbook page; `mimo` reasoning and tool-call parsers exist |
 | [Hy4-Preview](../models/other/hy4-preview.md) | added in v0.5.20 |
 | [Qwen3.8 2.4T-A95B](../models/alibaba/qwen3.8-2.4t-a95b.md), [Qwen3.8 27B](../models/alibaba/qwen3.8-27b.md), [Qwen3.8-Flash-Next](../models/alibaba/qwen3.8-flash-next.md) | added in v0.5.19 (the first two) and v0.5.20 |
@@ -62,9 +67,31 @@ Models in this library that SGLang's release notes or parser lists name:
 - **Native routes.** A native generate API with its own sampling parameters, an offline engine API in Python, and Prometheus metrics (`--enable-metrics`). [sg-overview, sg-args]
 - **Authentication in 1.0.0 [as-of 2026-12-06].** The tagged argument guide says sensitive controls, such as weight updates, require an admin key and return HTTP 403 when it is unset. Cache flush and request abort use the admin key when set and otherwise use `--api-key` if set. Inference and `/server_info` check only `--api-key`. The admin key can come from `--admin-api-key` or, when that flag is absent, `SGLANG_ADMIN_API_KEY`. Runtime behavior is UNVERIFIED. L [refresh-dec6-3].
 - **Bind and media controls.** `--host` and `--port` set the bind address (defaults 127.0.0.1 and 30000). `--allowed-media-domains` restricts remote image, video and audio URLs for a multimodal server that takes untrusted input. [sg-args]
+  [as-of 2026-12-22] From 1.0.1 the server returns HTTP 400 for a media URL whose host resolves to a
+  private, loopback or link-local address, which includes cloud metadata addresses. With no
+  `--allowed-media-domains` list, `--allow-private-media-hosts` permits internal hosts. With a list, the
+  first host and the host of every redirect must be on it, even when that flag is set, and a host on the
+  list can resolve to a private address. The
+  sources disagree on the diffusion server: the release notes say that it always blocks these addresses,
+  but its [CLI page](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/sglang-diffusion/api/cli.mdx) and [argument source](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/server_args/server_args.py)
+  at the same tag have the same flag, and its [launch code](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/launch_server.py)
+  applies that policy at startup. Runtime behavior is UNVERIFIED. L [refresh-dec22-10]
+  ([argument guide](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/advanced_features/server_arguments.mdx), read 2026-12-22).
 - **SDKs.** The Python package and an offline `Engine`; no client SDK beyond the OpenAI and Anthropic SDKs. [sg-overview, sg-readme]
 - **Model ids.** The path used at start; `--served-model-name` overrides what `/v1/models` returns. [sg-args]
-- **Install.** Docker (`lmsysorg/sglang`, CUDA 13 images; the last CUDA 12 tag is v0.5.19-cu129), `uv pip install --prerelease=allow sglang` with Python 3.10 or newer and CUDA 13, or source. [sg-install, sg-readme]
+- **Install [as-of 2026-12-22].** Docker, `uv pip` or source. On Linux with NVIDIA GPUs, SGLang 1.0.1
+  needs Python 3.11 or newer and PyTorch 2.15 built for CUDA 13.4. The PyTorch 2.15 build for Linux on
+  PyPI is for CUDA 13.2, so the release notes add an index:
+  `uv pip install --prerelease=allow --extra-index-url https://download.pytorch.org/whl/cu134 sglang==1.0.1`.
+  SGLang warns at startup when the PyTorch build is a different one. Other platforms use other builds:
+  for example, the [tagged manifest](https://github.com/sgl-project/sglang/blob/v1.0.1/python/pyproject_other.toml) pins PyTorch 2.11 for ROCm 7.2.4. NVIDIA images stay in
+  `lmsysorg/sglang`. From 1.0.1, images for AMD (`lmsysorg/sglang-rocm`), Intel GPU
+  (`lmsysorg/sglang-xpu`), Ascend (`lmsysorg/sglang-npu`) and CPU (`lmsysorg/sglang-cpu`), the runtime
+  image and the nightly images have their own repositories. A tag has no platform suffix where the
+  repository names the platform: `sglang-xpu:v1.0.1` replaces the tag `v1.0.1-xpu`. Older tags stay
+  where they were. The last
+  CUDA 12 tag is v0.5.19-cu129. L [refresh-dec22-8, refresh-dec22-9]
+  ([release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.1) and [install page](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/get-started/install.mdx), read 2026-12-22).
 
 ## Feature parity
 
@@ -75,7 +102,7 @@ Parity is against the makers' APIs and the OpenAI and Anthropic APIs SGLang imit
 | Reasoning control | `reasoning_effort` on chat completions accepts `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` or a float from 0.0 to 0.99; `none` defaults `thinking` and `enable_thinking` to false in `chat_template_kwargs`; the source says it is not supported on the harmony (gpt-oss) path. `chat_template_kwargs` such as `enable_thinking` (Qwen3) or `thinking` (DeepSeek-V3) works per request or as a server default (`--default-chat-template-kwargs`, which applies to Chat Completions, Responses and Anthropic requests but not the Ollama route); a per-request value wins. The docs say the reasoning parser only separates reasoning text; it does not turn reasoning on. |
 | Tools | OpenAI-style tool use with a per-family `--tool-call-parser` (or `auto`, detected from the template); the Anthropic route shares the parsers. `parallel_tool_calls` defaults to true in the request schema. |
 | Structured output | JSON schema, regular expression or EBNF constraints, one per request, with xgrammar as the default backend, or outlines (no EBNF) or llguidance; `response_format` with a JSON schema on the OpenAI route. For reasoning models, a `--reasoning-parser` lets the model think freely before the grammar applies. |
-| Vision, audio | vision-language input on the OpenAI route, with media-domain limits and a 64 MiB default cap per remote media download; the protocol source defines a transcription request model for speech. |
+| Vision, audio | vision-language input on the OpenAI route, with media-domain limits and a 64 MiB default cap per remote media download (the diffusion server has its own cap, 512 MiB by default [as-of 2026-12-22], [diffusion CLI page](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/sglang-diffusion/api/cli.mdx), read 2026-12-22); the protocol source defines a transcription request model for speech. |
 | Prompt caching | RadixAttention prefix caching, on unless `--disable-radix-cache` is set; `--enable-cache-report` returns cached-token counts in `usage.prompt_tokens_details`; HiCache adds cache levels in host memory and external storage. No explicit cache markers. |
 | Batch | no batch API described in the pages read (the protocol source defines OpenAI-style file and batch request models); continuous batching and `--max-running-requests`. |
 | Long context | `--context-length` (default: the model's configuration), chunked prefill (`--chunked-prefill-size`), context and prefill parallelism, and a quantised KV cache (`fp8_e4m3`, `fp8_e5m2`, `nvfp4`, `fp4_mx_block16`). |
@@ -107,6 +134,10 @@ Free, open-source software; no charge, plans or cloud. Cost is hardware and oper
   fail at startup or return a 4xx response. Equivalent settings and behavior in
   the new router are UNVERIFIED.
   L [refresh-dec6-4].
+  [as-of 2026-12-22] One removed value is `--tool-call-parser glm45`, and `glm` replaces it. The
+  release notes also say that `sgl-router` does not yet have some `sgl-model-gateway` features.
+  L [refresh-dec5-6] ([release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.0),
+  read 2026-12-22).
 - **Parsers decide structure.** Reasoning and tool calls come back structured only when `--reasoning-parser` and `--tool-call-parser` suit the model; `auto` detects them from the chat template. The Anthropic guide says that without a tool-call parser the tool schemas are still accepted but tool calls come back as raw text, which a client such as Claude Code cannot execute. [sg-args, sg-tools, sg-reason, sg-ant]
 - **gpt-oss tool parser drops the analysis channel.** The tool parser filters out analysis-channel events and keeps only normal text, which can leave `content` empty when the model's explanation went to the analysis channel; the docs describe a workaround on the same page. [sg-tools]
 - **Reasoning effort is two mechanisms.** `reasoning_effort` and `chat_template_kwargs` are separate paths, and the docs say to set `reasoning_effort` in either the server defaults or the request, not both. [sg-oai]
@@ -114,6 +145,15 @@ Free, open-source software; no charge, plans or cloud. Cost is hardware and oper
 - **Memory tuning.** The FAQ's advice for out-of-memory errors is to lower `--chunked-prefill-size` (to 4096 or 2048) for prefill failures, `--max-running-requests` for decode failures and `--mem-fraction-static` for both; requesting input logprobs for a long prompt is a common cause, avoided by `logprob_start_len`. [sg-faq, sg-args]
 - **Not deterministic at temperature 0.** The FAQ says repeated identical requests can differ slightly even at temperature 0, and attributes about 95% of this to dynamic batching and the rest to prefix caching; `--disable-radix-cache` with one request at a time makes output mostly deterministic, and `--enable-deterministic-inference` is a separate mode. [sg-faq]
 - **Schema in the prompt too.** The structured-outputs page advises describing the wanted format in the prompt in addition to constraining it, for output quality. For reasoning models, the native API needs `require_reasoning` set to true for the model to think before the constrained output; chat completions do not. [sg-struct, sg-structr]
+- **Upgrade from 1.0.0 to 1.0.1 [as-of 2026-12-22].** `sgl-router` now defaults `--chat-routing` to
+  `reorg`, so a flag that only the legacy routing supports stops startup unless `--chat-routing legacy`
+  is also set. By default the router can now send a request again once, to a worker that it has not
+  tried, when the request fails before any response reaches the client. `--retry-max-attempts 1` turns
+  this off ([router reference](https://github.com/sgl-project/sglang/blob/v1.0.1/sgl-router/REFERENCE.md#retries), read 2026-12-22).
+  `--schedule-policy priority` is removed. `--grpc-port` fails at startup without
+  `SGLANG_RUST_SERVER=1`. Control routes of the diffusion server return HTTP 403 until an admin key is
+  set. The LoRA flags have new names, and the old names still work on the command line with a warning.
+  Runtime behavior is UNVERIFIED. L [refresh-dec22-11] ([release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.1), read 2026-12-22).
 - **Docs moved.** The old `docs.sglang.ai` address redirects to `docs.sglang.io`, which is where the project's README now points. [sg-docs, sg-readme]
 - **Version drift.** Each release adds models and parsers, and the install page itself recommends a specific release or dated nightly tag for reproducible deployments; a test that relies on parser behaviour is only reproducible against one. [sg-rel, sg-install]
 

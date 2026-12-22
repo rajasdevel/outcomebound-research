@@ -18,6 +18,7 @@ sources:
   - https://vercel.com/docs/ai-gateway/sdks-and-apis
   - https://vercel.com/ai-gateway/models/gpt-6.1-terra
   - https://vercel.com/ai-gateway/models/gpt-6.1-terra-fast
+  - https://vercel.com/changelog/amazon-ergo-1-0-is-now-available-in-token-pass (read 2026-12-22)
 ---
 
 # Vercel AI Gateway
@@ -45,6 +46,10 @@ key uses only the Token Pass provider and fails if the settings omit it. Early A
 teams costs $30 per team per month and supplies $150 in monthly credit for featured
 models at their list rates. Default provider order without Token Pass, account access,
 and realized billing are UNVERIFIED. L [refresh-dec7-4].
+[as-of 2026-12-22] The Token Pass announcement lists Ergo 1.0 with Zero Data Retention. L
+[refresh-dec5-10]
+([announcement](https://vercel.com/changelog/amazon-ergo-1-0-is-now-available-in-token-pass), read
+2026-12-22).
 
 ## API surface
 
