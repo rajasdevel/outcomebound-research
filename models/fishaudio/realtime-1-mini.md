@@ -17,6 +17,7 @@ sources:
   - https://artificialanalysis.ai/speech-to-speech
   - https://benchmarks.cekura.ai/speech-to-speech
   - https://benchmarks.cekura.ai/governance
+  - https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking (read 2026-12-22)
 ---
 
 # Fish Audio Realtime1-Mini
@@ -54,7 +55,7 @@ The hosted agent stacks a turn detector, a reasoning model (speech in, text out)
 | Reasoning control | toggle |
 | Price | $1 in / $3 out per Mtok; cached input $0.15; WebSocket: US$1.20 per session hour. Chat Completions, per 1M tokens: text input 1.00, cached input (text and audio) 0.15, audio input 8.00, text output with reasoning 3.00, audio output 20.00 [pricing] [chat] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech to Speech Index: 85 (production endpoint (turn detector and speech synthesis included, as the maker's weights card states [hf-thinker]); table value as displayed, the maker quotes 84.9, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning, percent): 99.7 (speech output, production endpoint (as the maker's weights card states [hf-thinker]), Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (percent): 80.7 (tau-bench v2.0.0, 50 English tasks per domain, pass@1, 3 trials; airline 78.7, retail 68.0, telecom 95.3; read from the page's data, the displayed Agentic Performance cell is empty, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis speech to speech task success rate (percent): 82.6 (arena task success column, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Cekura CK-Synthetic-Task (speech to speech): scenarios passed in all 3 runs (percent): 86.6 (71 of 82 scenarios over WebRTC, default voice, service turn detection, no reasoning setting; pre-launch checkpoint run 2026-12-01 [cekura-gov]; page updated 2026-12-15, Cekura, one shared Pipecat agent, independent) [cekura](https://benchmarks.cekura.ai/speech-to-speech) |
+| Other benchmarks | Artificial Analysis Speech to Speech Index v2.1: 85 (index version per the methodology page [aa-method]; production endpoint (turn detector and speech synthesis included, as the maker's weights card states [hf-thinker]); table value as displayed, the maker quotes 84.9, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning, percent): 99.7 (speech output, production endpoint (as the maker's weights card states [hf-thinker]), Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (percent): 80.7 (tau-bench v2.0.0, 50 English tasks per domain, pass@1, 3 trials; airline 78.7, retail 68.0, telecom 95.3; read from the page's data, the displayed Agentic Performance cell is empty, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis speech to speech task success rate (percent): 82.6 (arena task success column, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Cekura CK-Synthetic-Task (speech to speech): scenarios passed in all 3 runs (percent): 86.6 (71 of 82 scenarios over WebRTC, default voice, service turn detection, no reasoning setting; pre-launch checkpoint run 2026-12-01 [cekura-gov]; page updated 2026-12-15, Cekura, one shared Pipecat agent, independent) [cekura](https://benchmarks.cekura.ai/speech-to-speech) |
 | Prompting guides | [docs.fish.audio/api-reference/endpoint/websocket/realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime); [docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions); [docs.fish.audio/features/fish-realtime](https://docs.fish.audio/features/fish-realtime) |
 | System card | [huggingface.co/fishaudio/realtime1-mini-thinker](https://huggingface.co/fishaudio/realtime1-mini-thinker) |
 | Model page | [docs.fish.audio/api-reference/endpoint/websocket/realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) |
@@ -191,7 +192,7 @@ The first finding means tool output can steer actions, so permissions need enfor
 
 | Measure (independent) | Result |
 | --- | --- |
-| Artificial Analysis Speech to Speech Index | 85 (maker quotes 84.9 [site]) |
+| Artificial Analysis Speech to Speech Index v2.1 [aa-method] | 85 (maker quotes 84.9 [site]) |
 | Big Bench Audio | 99.7% |
 | tau-Voice 2.0 (τ-bench v2.0.0, 50 English tasks per domain, pass@1, 3 trials; page data, the table cell is empty) | 80.7%: airline 78.7, retail 68.0, telecom 95.3 |
 | Arena task success; arena Elo | 82.6%; 999 |
@@ -222,5 +223,6 @@ WebSocket session length, the hosted synthesis model, quality outside English, a
 - [hf-atd] https://huggingface.co/fishaudio/realtime1-mini-atd (kind L, read 2026-12-22)
 - [atd-report] https://arxiv.org/abs/2612.21921 (kind L, read 2026-12-22)
 - [aa-sts] https://artificialanalysis.ai/speech-to-speech (kind M, read 2026-12-22)
+- [aa-method] https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking (kind M, read 2026-12-22)
 - [cekura] https://benchmarks.cekura.ai/speech-to-speech (kind M, read 2026-12-22)
 - [cekura-gov] https://benchmarks.cekura.ai/governance (kind M, read 2026-12-22)

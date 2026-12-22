@@ -171,7 +171,7 @@ Artificial Analysis found it long-winded: it counted about 120,000 output tokens
 - **Built-in tools** on the model page: web search, web extractor, code interpreter, image search both ways, PDF parsing
   and web fetch, with the API for each listed there [qc-page]. The latest-model page also lists MCP [qc-latest].
 - **Web search.** The `agent` and `agent_max` search strategies are not supported for Qwen4. Use the `web_search` tool on
-  Responses or Anthropic Messages [qc-search]. The README's older rule about `enable_search` does not carry over unchanged.
+  Responses or Anthropic Messages [qc-search]. The [README](README.md) says which models take `enable_search`.
   Per 1,000 searches the list price is US$10 on the International scope and US$0.573411 on Global and Beijing [qc-pricing].
 - **Counting searches.** On Responses, read `tool_usage.web_search.num_requests` (in a stream,
   `response.tool_usage.web_search.num_requests` in the `response.completed` event). On the Anthropic route the field is
@@ -222,7 +222,7 @@ Kimi K3.1 [blog].
   lifetime; only breakpoints sent in the current request are renewed.
 
 Cache writes cost US$1.875 (5 minutes) or US$3 (1 hour) per million tokens on the International route, and reads US$0.075,
-implicit hits included. The README's general percentage rule does not apply to this model [qc-pricing] [qc-cache]. The maker's
+implicit hits included [qc-pricing] [qc-cache]. The maker's
 pages give no advice on where to put long documents for this model beyond the cache rules, and no degradation data.
 
 Rate limits: the Global scope lists 30,000 requests and 5,000,000 tokens per minute; the US scope in Virginia 15,000 and

@@ -52,9 +52,9 @@
   },
   "benchmarks": [
     {
-      "name": "Artificial Analysis Speech to Speech Index",
+      "name": "Artificial Analysis Speech to Speech Index v2.1",
       "score": 85,
-      "setting": "production endpoint (turn detector and speech synthesis included, as the maker's weights card states [hf-thinker]); table value as displayed, the maker quotes 84.9",
+      "setting": "index version per the methodology page [aa-method]; production endpoint (turn detector and speech synthesis included, as the maker's weights card states [hf-thinker]); table value as displayed, the maker quotes 84.9",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
       "source": "aa-sts",
@@ -152,6 +152,13 @@
       "url": "https://huggingface.co/fishaudio/realtime1-mini-atd",
       "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     },
     {

@@ -135,9 +135,7 @@ An alias moves without a change on your side. Pin `jev-1.16.0` when thresholds a
 
 ### Migrating from the previous generation
 
-Netlify's AI Gateway and OpenRouter also serve 1.16 [netlify-jev116] [openrouter-jev116].
-
-From 1.14, change `model`. The standard price is the same [ts-models], and no change to the request shape was found (inference). Code on `jev-latest` or the SDK default has not moved. TypeSafe says answers and probabilities can shift and to re-evaluate tuned thresholds first [ts-changelog]. It expects 1.16 to be strictly better for almost all uses, except where thresholds were tuned closely to old models [ts-blog116]. The changelog names these shifts [ts-changelog]:
+From 1.14, change `model`. Netlify's AI Gateway and OpenRouter also serve 1.16 [netlify-jev116] [openrouter-jev116]. The standard price is the same [ts-models], and no change to the request shape was found (inference). Code on `jev-latest` or the SDK default has not moved. TypeSafe says answers and probabilities can shift and to re-evaluate tuned thresholds first [ts-changelog]. It expects 1.16 to be strictly better for almost all uses, except where thresholds were tuned closely to old models [ts-blog116]. The changelog names these shifts [ts-changelog]:
 
 - Checks actual figures (units, per-unit prices, dates, expiry, time windows) instead of accepting plausible totals.
 - Separates your instructions from untrusted text better.

@@ -72,7 +72,6 @@
     }
   ],
   "prompting_guides": [
-    "https://docs.qwencloud.com/developer-guides/getting-started/latest-model",
     "https://docs.qwencloud.com/developer-guides/text-generation/thinking",
     "https://docs.qwencloud.com/api-reference/chat/openai-chat",
     "https://docs.qwencloud.com/developer-guides/text-generation/structured-output",
