@@ -91,7 +91,8 @@
         "https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/sglang-diffusion/api/cli.mdx",
         "https://github.com/sgl-project/sglang/blob/v1.0.1/sgl-router/REFERENCE.md",
         "https://github.com/sgl-project/sglang/pull/51738",
-        "https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/server_args/server_args.py"
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/server_args/server_args.py",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/launch_server.py"
       ],
       "read_scope": "Checked the twelve ledger claims against these sources."
     }

@@ -561,7 +561,8 @@ section holds what a harness row needs. Permission-modes and sandboxing pages [a
   reads that an applied `allowRead` entry at or inside the path allows and, on Linux and WSL2, reads of
   the starting folder or an added working directory at or inside the path. The key also does not hold
   Claude's file tools or commands that run outside the sandbox, so it does not replace a deny rule
-  (inference). `claude -p` shows no prompt, so access that the key blocks stays blocked. L [refresh-dec22-4]
+  (inference). No prompt appears in some cases, which include `claude -p` runs and entries from the
+  Enterprise Admin Console or parent settings. Access that the key blocks then stays blocked. L [refresh-dec22-4]
   ([settings reference](https://code.claude.com/docs/en/settings-reference.md#sandbox-filesystem-ask), read 2026-12-22); not run.
 - **Credentials.** A `sandbox.credentials` entry with `"mode": "deny"` blocks a credential file or
   unsets a variable for sandboxed commands; `"mode": "mask"` (environment variables from v2.1.199)

@@ -48,7 +48,8 @@ Source: the [CLI reference](https://code.claude.com/docs/en/cli-reference).
 - `-p` / `--print` prints the response and exits. `--output-format` takes `text`, `json` or
   `stream-json`; `--input-format` takes `text` or `stream-json`. With
   `--output-format json`, `--json-schema` (print mode only) puts output that matches a schema in the
-  `structured_output` field. A run that ends without valid output has no such field
+  `structured_output` field. It does not enforce the `format` keyword, such as `"format": "email"`. A
+  run that ends without valid output has no such field
   ([headless guide](https://code.claude.com/docs/en/headless.md), read 2026-12-22) [as-of 2026-12-22].
 - `--bare` skips discovery of hooks, skills, custom commands, subagents, plugins, MCP servers,
   auto memory and `CLAUDE.md`; skills in directories passed with `--add-dir` still load

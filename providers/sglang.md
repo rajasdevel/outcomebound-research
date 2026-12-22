@@ -68,11 +68,14 @@ Models in this library that SGLang's release notes or parser lists name:
 - **Authentication in 1.0.0 [as-of 2026-12-06].** The tagged argument guide says sensitive controls, such as weight updates, require an admin key and return HTTP 403 when it is unset. Cache flush and request abort use the admin key when set and otherwise use `--api-key` if set. Inference and `/server_info` check only `--api-key`. The admin key can come from `--admin-api-key` or, when that flag is absent, `SGLANG_ADMIN_API_KEY`. Runtime behavior is UNVERIFIED. L [refresh-dec6-3].
 - **Bind and media controls.** `--host` and `--port` set the bind address (defaults 127.0.0.1 and 30000). `--allowed-media-domains` restricts remote image, video and audio URLs for a multimodal server that takes untrusted input. [sg-args]
   [as-of 2026-12-22] From 1.0.1 the server returns HTTP 400 for a media URL whose host resolves to a
-  private, loopback or link-local address, which includes cloud metadata addresses. To fetch from an
-  internal host, pass `--allow-private-media-hosts` or name the host in `--allowed-media-domains`. The
+  private, loopback or link-local address, which includes cloud metadata addresses. With no
+  `--allowed-media-domains` list, `--allow-private-media-hosts` permits internal hosts. With a list, the
+  first host and the host of every redirect must be on it, even when that flag is set, and a host on the
+  list can resolve to a private address. The
   sources disagree on the diffusion server: the release notes say that it always blocks these addresses,
   but its [CLI page](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/sglang-diffusion/api/cli.mdx) and [argument source](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/server_args/server_args.py)
-  at the same tag have the same flag. Runtime behavior is UNVERIFIED. L [refresh-dec22-10]
+  at the same tag have the same flag, and its [launch code](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/launch_server.py)
+  applies that policy at startup. Runtime behavior is UNVERIFIED. L [refresh-dec22-10]
   ([argument guide](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/advanced_features/server_arguments.mdx), read 2026-12-22).
 - **SDKs.** The Python package and an offline `Engine`; no client SDK beyond the OpenAI and Anthropic SDKs. [sg-overview, sg-readme]
 - **Model ids.** The path used at start; `--served-model-name` overrides what `/v1/models` returns. [sg-args]
