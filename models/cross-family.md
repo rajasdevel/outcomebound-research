@@ -687,7 +687,7 @@ every maker. The complete table is in [README.md](README.md).
 | Fish Audio | [fishaudio/README.md](fishaudio/README.md) | [S3 Pro](fishaudio/s3-pro.md), [Drama 3](fishaudio/drama-3.md), [Live 3](fishaudio/live-3.md), [Realtime1-Mini](fishaudio/realtime-1-mini.md) |
 | ElevenLabs | [elevenlabs/README.md](elevenlabs/README.md) | [Eleven Realtime v1 Max](elevenlabs/eleven_realtime_v1_max.md), [Eleven Realtime v1 Mini](elevenlabs/eleven_realtime_v1_mini.md), [Scribe v3](elevenlabs/scribe_v3.md), [Scribe v3 Live](elevenlabs/scribe_v3_live.md) |
 | TypeSafe | [typesafe/README.md](typesafe/README.md) | [Jev 1.16](typesafe/jev-1.16.0.md) |
-| Other open-weight labs | [other/README.md](other/README.md) | NVIDIA Nemotron 3 Ultra, [Reflection Beam 1.0](other/Beam-1.0-501B-A23B.md), [Inkling 2 Small](other/inkling-2-small.md) and [Mini](other/inkling-2-mini.md), Tencent [Hy4](other/hy4.md) and [Hy4 flash](other/hy4-flash.md), Xiaomi MiMo V2.6, [Ming-3.0-tts 0.5B](other/ming-3.0-tts-0.5b.md) and others, listed in the maker README |
+| Other open-weight labs | [other/README.md](other/README.md) | NVIDIA Nemotron 3 Ultra and [Nemotron 3.5 Bolt E4B 4GB](other/nemotron-3.5-bolt-e4b-4gb.md), [Reflection Beam 1.0](other/Beam-1.0-501B-A23B.md), [Inkling 2 Small](other/inkling-2-small.md) and [Mini](other/inkling-2-mini.md), Tencent [Hy4](other/hy4.md) and [Hy4 flash](other/hy4-flash.md), Xiaomi MiMo V2.6, [Ming-3.0-tts 0.5B](other/ming-3.0-tts-0.5b.md) and others, listed in the maker README |
 
 ## 5. Divergences that matter for text shared across families (volatile)
 

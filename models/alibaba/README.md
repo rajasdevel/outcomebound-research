@@ -330,9 +330,10 @@ extractor, code interpreter, image search, PDF parsing, web fetch) are entries i
 Chat Completions returns no search sources; the agent search strategy costs US$10 per 1,000 calls [qwencloud-search].
 [as-of 2026-12-22] Web search depends on the model and the protocol. `enable_search` with the `agent` or `agent_max`
 strategy (Chat Completions and DashScope) turns on web search only, for models such as the Qwen3.7 Max, Plus and Flash
-models; Qwen3.8-Omni-Flash takes `agent` only. The guide marks it not supported for `qwen4-max`, `qwen4-35b-a3b`,
-Qwen3.8-Max, Max-0902, Flash, 2.4T-A95B and 27B: with these, use the `web_search` tool on Responses or Anthropic
-Messages. In Singapore, `qwen4-35b-a3b` and `qwen3.8-max` search only in an International workspace. The guide has a
+models; Qwen3.8-Omni-Flash takes `agent` only. The guide marks these two strategies not supported for `qwen4-max`,
+`qwen4-35b-a3b`, Qwen3.8-Max, Max-0902, Flash, 2.4T-A95B and 27B: with these, use the `web_search` tool on Responses or
+Anthropic Messages. The Chat Completions reference also lists the strategies `turbo` (the default) and `max` and does not say
+which models take them, so their use on these seven models is UNVERIFIED [qc-chat-1222]. In Singapore, `qwen4-35b-a3b` and `qwen3.8-max` search only in an International workspace. The guide has a
 table for each region [qc-search-1222].
 
 **Structured output.** JSON Object mode needs the word "JSON" in a message and is offered on most Qwen models,
