@@ -227,13 +227,13 @@ and run `make render`.
 | Amazon Ergo 1.0 | Amazon | Ergo | 1.0 | ga | 2026-12-01 | - | [amazon/amazon.ergo-1.0.md](amazon/amazon.ergo-1.0.md) |
 | Amazon Nova 2 Sonic | Amazon | Nova Sonic | 2 | ga | 2025-12-02 | full-duplex voice | [amazon/nova-2-sonic.md](amazon/nova-2-sonic.md) |
 | Amazon Nova Sonic | Amazon | Nova Sonic | 1 | retired 2026-09-14 | 2025-04-08 | full-duplex voice | [amazon/nova-sonic.md](amazon/nova-sonic.md) |
+| Claude Opus 5.6 | Anthropic | Claude Opus | 5.6 | ga | 2026-12-21 | - | [anthropic/claude-opus-5-6.md](anthropic/claude-opus-5-6.md) |
+| Claude Sonnet 5.6 | Anthropic | Claude Sonnet | 5.6 | ga | 2026-12-21 | - | [anthropic/claude-sonnet-5-6.md](anthropic/claude-sonnet-5-6.md) |
 | Claude Fable 5.2 | Anthropic | Claude Fable | 5.2 | ga | 2026-11-09 | - | [anthropic/claude-fable-5-2.md](anthropic/claude-fable-5-2.md) |
 | Claude Haiku 5.5 | Anthropic | Claude Haiku | 5.5 | ga | 2026-10-07 | - | [anthropic/claude-haiku-5-5.md](anthropic/claude-haiku-5-5.md) |
 | Claude Sonnet 5.5 | Anthropic | Claude Sonnet | 5.5 | ga | 2026-09-28 | - | [anthropic/claude-sonnet-5-5.md](anthropic/claude-sonnet-5-5.md) |
 | Claude Opus 5.5 | Anthropic | Claude Opus | 5.5 | ga | 2026-09-22 | - | [anthropic/claude-opus-5-5.md](anthropic/claude-opus-5-5.md) |
 | Claude Fable 5.1 | Anthropic | Claude Fable | 5.1 | ga | 2026-09-01 | - | [anthropic/claude-fable-5-1.md](anthropic/claude-fable-5-1.md) |
-| Claude Opus 5 | Anthropic | Claude Opus | 5 | ga | 2026-07-24 | - | [anthropic/claude-opus-5.md](anthropic/claude-opus-5.md) |
-| Claude Sonnet 5 | Anthropic | Claude Sonnet | 5 | ga | 2026-06-30 | - | [anthropic/claude-sonnet-5.md](anthropic/claude-sonnet-5.md) |
 | Claude Haiku 4.5 | Anthropic | Claude Haiku | 4.5 | ga | 2025-10-15 | - | [anthropic/claude-haiku-4-5.md](anthropic/claude-haiku-4-5.md) |
 | VoiceSculptor-VD | ASLP-lab | VoiceSculptor | unknown | ga | 2026-01-06 | voice, no duplex | [other/voicesculptor-vd.md](other/voicesculptor-vd.md) |
 | IndexTTS-2.5 | Bilibili (IndexTeam) | IndexTTS | 2.5 | ga | 2026-08-10 | voice, no duplex | [other/indextts-2.5.md](other/indextts-2.5.md) |

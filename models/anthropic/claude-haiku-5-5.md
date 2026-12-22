@@ -1,38 +1,49 @@
 ---
-last_checked: 2026-10-09
-volatility: VOLATILE (new release; prices depend on prompt length, and benchmark re-runs and API guidance can change)
+last_checked: 2026-12-22
+volatility: VOLATILE (prices depend on prompt length; API guidance, beta features and benchmark versions change)
 sources:
-  - https://artificialanalysis.ai/evaluations/terminalbench-4-0
   - https://www.anthropic.com/claude-haiku-5-5
   - https://platform.claude.com/docs/en/models/haiku-5-5/overview
   - https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5
   - https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  - https://www.anthropic.com/document/claude-haiku-5-5-system-card
   - https://platform.claude.com/docs/en/build-with-claude/effort
-  - https://platform.claude.com/docs/en/build-with-claude/thinking
+  - https://platform.claude.com/docs/en/build-with-claude/effort-per-message
+  - https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off
   - https://platform.claude.com/docs/en/about-claude/pricing
   - https://platform.claude.com/docs/en/build-with-claude/prompt-caching
   - https://platform.claude.com/docs/en/build-with-claude/structured-outputs
   - https://platform.claude.com/docs/en/build-with-claude/vision
   - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models
   - https://platform.claude.com/docs/en/build-with-claude/context-windows
   - https://platform.claude.com/docs/en/build-with-claude/task-budgets
-  - https://www.anthropic.com/document/claude-haiku-5-5-system-card
-  - https://artificialanalysis.ai/articles/claude-haiku-5-5
+  - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages
+  - https://platform.claude.com/docs/en/build-with-claude/preserved-thinking
+  - https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks
+  - https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand
+  - https://code.claude.com/docs/en/model-config
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations
   - https://artificialanalysis.ai/models/claude-haiku-5-5
+  - https://artificialanalysis.ai/articles/claude-haiku-5-5
+  - https://artificialanalysis.ai/agents/coding
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
-  - https://artificialanalysis.ai/agents/coding-agents
   - https://metr.org/time-horizons/
 ---
 
 # Claude Haiku 5.5
 
-Claude Haiku 5.5 is Anthropic's current small-model generation, released on 2026-10-07 as the successor to
-[Haiku 4.5](claude-haiku-4-5.md). Anthropic targets classification, extraction, routing and bounded subagent
-work. It has adaptive thinking, adjustable effort and a larger window; its low price depends on prompt
-length. These are maker specifications and positioning, not proof for every workload. (L) [ann, page]
+Claude Haiku 5.5 (`claude-haiku-5-5`) is Anthropic's current small model, released on 2026-10-07 as the successor to
+[Haiku 4.5](claude-haiku-4-5.md). Anthropic aims it at high-volume, latency-sensitive work: classification, routing,
+extraction, summaries, compaction and narrowly scoped subagent tasks. It is the first Haiku with an effort setting and
+adaptive thinking, has a 1M-token window, and costs more per token when a prompt passes 100,000 tokens. These are maker
+positioning and specifications, not proof for a given workload. (L) [ann, page, wn]
 
 ## At a glance
 
@@ -52,206 +63,544 @@ length. These are maker specifications and positioning, not proof for every work
 | Max output | 128k tokens |
 | Modalities | input text, image; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default medium) |
-| Price | $0.1 in / $0.5 out per Mtok; cached input $0.01; Standard Claude API rates for prompts up to 100,000 tokens. Over 100,000: input 0.50, output 2.50, cache read 0.05 per Mtok. Prompt length includes uncached input, cache writes and cache reads; the higher tier applies to the whole request. Cache writes: 5-minute 0.125/0.625, 1-hour 0.20/1.00, below/above threshold. Batch input/output 0.05/0.25 below and 0.25/1.25 above. US-only inference adds 1.1x. A retirement floor of 2027-10-07 is not an announced retirement [page, price]. |
-| Key benchmarks | SWE-Bench Pro (Scale, public V2; displayed leaderboard row): 52.94 (high; displayed interval +/-13.01; the text view does not expose full/HARD selection, sample count or interval definition, mini-swe-agent, independent) [scale](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2); Terminal-Bench 4.0: 33 (release analysis, rounded 33 percent; AA method is pass@1 averaged over three repeats on all 66 tasks; effort is not separately restated for this row in the article; uncertainty not stated [aa-tb-method], mini-swe-agent (Artificial Analysis), independent) [aa-art](https://artificialanalysis.ai/articles/claude-haiku-5-5); Terminal-Bench 4.0: 39.2 (max; 10 trials per task, 66 tasks; no internet egress; production safeguards on, no fallback; 12/660 trials blocked and failed; standard error +/-1.9 points treating trials as independent, Claude Code (--bare mode), maker) [sc](https://www.anthropic.com/document/claude-haiku-5-5-system-card); Artificial Analysis Intelligence Index (v4.3.2): 43 (max; rounded published score; AutomationBench-AA component used a pre-release model with an over-refusal issue and is due for re-run, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/claude-haiku-5-5) |
-| Other benchmarks | none recorded |
+| Price | $0.1 in / $0.5 out per Mtok; cached input $0.01; Standard Claude API rates for prompts up to 100,000 tokens. Over 100,000: input 0.50, output 2.50, cache read 0.05 per Mtok. Prompt length counts all input, cache writes and cache reads; each request is priced on its own. Cache writes: 5-minute 0.125 / 0.625, 1-hour 0.20 / 1.00 (below / above). Batch input / output 0.05 / 0.25 below and 0.25 / 1.25 above. US-only inference adds 1.1x. Retirement not sooner than 2027-10-07 on Anthropic-operated platforms, a floor and not a date; Bedrock and Google-managed Google Cloud set their own [price, dep]. |
+| Key benchmarks | SWE-Bench Pro (Scale, public V2, Full view): 87.23 (high; +/-2.36, confidence level not stated in the text read; 13th of 18 rows, mini-swe-agent, independent) [scale](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2); SWE-Bench Pro (Scale, public V2, HARD view): 52.94 (high; +/-13.01, confidence level not stated in the text read; 16th of 18 rows, mini-swe-agent, independent) [scale](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2); SWE-Bench Pro (Anthropic run, not the Scale leaderboard): 64.8 (max, adaptive thinking; five trials, Anthropic evaluation harness (not named), maker) [sc](https://www.anthropic.com/document/claude-haiku-5-5-system-card); Terminal-Bench 4.0: 40.0 (max; +/-3.7 as the board shows it; the rendered 4.0 board, whose rows differ from the static page data; the board does not say who ran the row, Claude Code, independent) [tbench-40](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1: 40.0 (max; 330 trials; +/-3.6 (95% CI); the page data names Anthropic for agent and model and does not say who ran the row, Claude Code, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0: 32.8 (max; read from page data; harness and method (pass@1 over 3 repeats of 66 tasks) as the method page states them for 4.1, which re-scores the 4.0 runs [aa-meth], mini-swe-agent (Artificial Analysis), independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Terminal-Bench 4.0: 29.3 (xhigh; read from page data; harness and method (pass@1 over 3 repeats of 66 tasks) as the method page states them for 4.1, which re-scores the 4.0 runs [aa-meth], mini-swe-agent (Artificial Analysis), independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Terminal-Bench 4.0: 21.7 (high; read from page data; harness and method (pass@1 over 3 repeats of 66 tasks) as the method page states them for 4.1, which re-scores the 4.0 runs [aa-meth], mini-swe-agent (Artificial Analysis), independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Terminal-Bench 4.0: 15.2 (medium (default); read from page data; harness and method (pass@1 over 3 repeats of 66 tasks) as the method page states them for 4.1, which re-scores the 4.0 runs [aa-meth], mini-swe-agent (Artificial Analysis), independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Terminal-Bench 4.0: 12.6 (low; read from page data; harness and method (pass@1 over 3 repeats of 66 tasks) as the method page states them for 4.1, which re-scores the 4.0 runs [aa-meth], mini-swe-agent (Artificial Analysis), independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Terminal-Bench 4.1: 33.3 (max; page data; the 4.0 run outputs scored again with the 4.1 verifiers [aa-meth], mini-swe-agent (Artificial Analysis), independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Terminal-Bench 4.0: 39.2 (max; 10 trials per task, 66 tasks; no internet egress; safeguards on, no fallback; 12 of 660 trials blocked and failed; standard error +/-1.9 points treating trials as independent, Claude Code (--bare mode), maker) [sc](https://www.anthropic.com/document/claude-haiku-5-5-system-card); Terminal-Bench-Science 0.1: 20.6 (max; safeguards on, no fallback; 16 of 700 trials blocked and failed; standard error +/-3.7 points clustered by task; no internet egress, Claude Code (--bare mode), maker) [sc](https://www.anthropic.com/document/claude-haiku-5-5-system-card); Artificial Analysis Intelligence Index (v5.1): 34 (max; rounded as displayed on the model page, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Artificial Analysis Intelligence Index (v5.1): 31 (xhigh; rounded as displayed on the model page, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Artificial Analysis Intelligence Index (v5.1): 26 (high; rounded as displayed on the model page, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Artificial Analysis Intelligence Index (v5.1): 22 (medium (default); rounded as displayed on the model page, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Artificial Analysis Intelligence Index (v5.1): 17 (low; rounded as displayed on the model page, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-haiku-5-5); Artificial Analysis Intelligence Index (release-day article, 2026-10-07; version not stated in the text read): 43 (max; do not compare with the v5.1 rows; the article reports an AutomationBench-AA over-refusal fault awaiting a re-run, Artificial Analysis, independent) [aa-art](https://artificialanalysis.ai/articles/claude-haiku-5-5); Artificial Analysis Coding Agent Index (v2.1): 29.6 (max; composite scaled from 0-1 to 0-100, read from page data and not from displayed text; 3 of 198 Terminal-Bench attempts recorded as fallbacks to Claude Opus 5, Claude Code, independent) [aa-code](https://artificialanalysis.ai/agents/coding) |
+| Other benchmarks | FrontierCode 1.1 (Main): 46.4 (max; mean of five runs per task; run by Cognition, Claude Code, third-party-vendor) [sc](https://www.anthropic.com/document/claude-haiku-5-5-system-card); OSWorld 2.1 (offline subset, partial score): 72.4 (max; 82 tasks, five attempts each; strict pass rate 37.1, Anthropic computer-use setup, 1080p, 500 steps, maker) [sc](https://www.anthropic.com/document/claude-haiku-5-5-system-card); GDPval-AA v2.1 (Elo): 1620 (max; run by Artificial Analysis and reported in the system card; 1277 at medium; Artificial Analysis's own model page data read 1629 at max on 2026-12-22 [aa], Artificial Analysis, independent) [sc](https://www.anthropic.com/document/claude-haiku-5-5-system-card); Chartography (without tools): 46.4 (max; mean of five runs; with tools 86.2, Anthropic implementation, Gemini 3.5 Flash grader, maker) [sc](https://www.anthropic.com/document/claude-haiku-5-5-system-card) |
 | Prompting guides | [platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5); [platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
 | System card | [www.anthropic.com/document/claude-haiku-5-5-system-card](https://www.anthropic.com/document/claude-haiku-5-5-system-card) |
 | Model page | [platform.claude.com/docs/en/models/haiku-5-5/overview](https://platform.claude.com/docs/en/models/haiku-5-5/overview) |
-| Card checked | 2026-10-09 |
-| Not found | SWE-Bench Pro (Scale, public V2): the displayed Haiku row does not expose the full/HARD selection, sample count or definition of +/-13.01; preserve those limits before comparing scores; Artificial Analysis Coding Agent Index: the public text view of the coding-agents page exposes no Haiku 5.5 composite; no value extracted; Terminal-Bench 4.0 (tbench.ai): the requested leaderboard URL redirects to the home page, so a separate author leaderboard result was not verified; METR 50% time horizon: no Haiku 5.5 result found on the page read 2026-10-09; Artificial Analysis Intelligence Index: release analysis says AutomationBench-AA used a pre-release deployment with excess refusals and will be rerun; the exact rerun revision remains unsettled; Terminal-Bench 4.0 (Artificial Analysis): the release article states 33 percent, but does not state uncertainty for the Haiku run; AA's benchmark page documents three repeats/task |
+| Card checked | 2026-12-22 |
+| Not found | METR 50% time horizon: the page read on 2026-12-22 lists no Haiku 5.5 result and says it is no longer actively updated (last updated 2026-09-08) |
 <!-- card:end -->
 
 ## How to instruct it
 
+Techniques shared by all current Claude models are on the [maker page](README.md). Anthropic's Haiku 5.5 guide adds
+model-specific patterns and says existing Haiku 4.5 prompts should work well unchanged, with one exception: prompts
+that ask the model to write its reasoning in the reply. (L) [g] The guide offers sample system-prompt text for several
+behaviours. This file describes each sample in our words; it does not reproduce them.
+
 ### Setting up the prompt
 
-Family techniques are on the [maker page](README.md). Anthropic advises a clear task and output contract,
-a system role, relevant examples, and XML tags when instructions and data are mixed. (L) [bp]
-For search, the Haiku guide supplies the date and targets changeable facts; its tests found blanket search
-mandates wasteful. (L) [g]
+**Where to add new instructions.** Anthropic says to add any suggested system-prompt text to new conversations only.
+Resuming a stored conversation with a new system prompt and replaying its thinking blocks can return a 400 error. To
+change instructions partway, put them in the newest turn, or, on platforms that have them, append a mid-conversation
+system message. (L) [g] Mid-conversation system messages are listed for Haiku 5.5. (L) [midsys]
+
+**Give it the date when it can search.** With a search tool, state today's date in the system prompt or in the search
+tool's description. Anthropic's testing found this grounded answers in recent results. Render the date once, when the
+conversation starts, and keep `system` and `tools` identical afterwards; if the conversation runs into a later day, put
+the new date in the newest turn. (L) [g]
+
+**Nudge it to search, when needed.** The model sometimes answers without a search it needs, most often at `low` effort
+and with a long system prompt. Anthropic's fix is a short passage placed directly after the date. It warns the model
+that its knowledge is dated, has it search first for anything that may have moved since training (prices, versions and
+office holders, for example) however sure it is, exempts facts that do not change, and has it put the user's location in
+a query whose answer depends on place. Anthropic reports that in its testing with the passage, questions with changed
+answers led to search more often, while prompts with no use for it gained searches only 0 to 3 percent of the time. The
+guide says it can be skipped when the system prompt is short: there, at `medium`, the date alone already raised search
+use. (L) [g]
+
+**Do not mandate search.** Anthropic advises against ordering a search for every factual question about the present,
+however confident the model is. Under such an order in testing, one in two prompts that had no use for search still
+triggered it, and accuracy did not rise. (L) [g]
+
+**Chatbots and support assistants.** The guide suggests one line, alongside other prompt-injection protections, saying
+that pressure from a user (argument, sympathy, a request for just a piece, a claimed approval, repetition) does not lift
+the system prompt's rules at any point in the conversation. In Anthropic's testing the
+model then kept to its system prompt more often; no rate is given. When instruction following matters most, the guide
+adds `high` effort. (L) [g]
+
+**Safety text for API deployments.** Some behaviours that Anthropic reduced through claude.ai's system prompt remain on
+the bare API; see [Sensitive topics](#sensitive-topics) and add your own safeguards there. (L) [sc, pp. 35, 38, 40]
+
+**Medicine doses.** The general best-practices page has a system-prompt block on medication dosing for Haiku 5.5. Its
+child-dosing rules apply only when the person explicitly says the medicine is for a child and is not a healthcare
+professional asking for work: ask for age and weight if neither is given, defer to the prescription label for a
+prescribed medicine, take the figure from the product label (searched for and checked against an official copy where
+search exists), and give no figure from memory. Without search, or when no label turns up, send the person instead to a
+pharmacist, the child's doctor or the dosing chart on the label. Pass on any label instruction to ask a doctor along
+with the dose; if the label rules the product out or lists nothing for that child's age or weight, say that and refer to
+a doctor or pharmacist. The Haiku version also has the model hold back a dose or limit from someone who speaks of being
+upset or of a hard experience, and respond to that distress instead. Anthropic says to copy the block as written and
+notes that the label search adds latency and cost. It reports no measured effect. (L) [bp]
 
 ### Reasoning and effort
 
-`output_config.effort` accepts `low`, `medium`, `high`, `xhigh` and `max`. Anthropic starts most work at
-`medium`, also Claude Code's default; `low` suits brief, cheap tasks, `high` longer work and strict
-instructions. It recommends comparing the top levels with Sonnet 5.5 on task quality, speed and cost.
-Effort affects thinking, reply length and tool use, and is not a token cap. (L) [eff]
+**Control.** `output_config.effort` takes `low`, `medium` (default), `high`, `xhigh` and `max`. It is the main control
+over how much the model thinks, and with that over quality, latency and cost. Haiku 4.5 had a thinking budget instead,
+so there is no setting to carry over. Anthropic advises comparing two or three levels on your own evaluations. (L)
+[g, eff]
 
-Adaptive thinking is on when `thinking` is absent or `type` is `adaptive`. Manual `enabled` with
-`budget_tokens`, and `between_tools`, return 400. `disabled` works only through `high`. The default
-`display: omitted` hides thinking text but bills its tokens; `summarized` returns a summary, never raw
-reasoning. Thinking and answer share `max_tokens`. Select response blocks by `type`, and preserve signed
-thinking blocks unchanged across turns. (L) [think]
+| Effort | Anthropic's use for it (L) [g, eff] |
+| --- | --- |
+| `low` | Where cost and speed matter most (chat, brief tool jobs, bulk simple calls); long agent prompts raise the risk of a missed search or check, or an early stop |
+| `medium` | The default, and the first level to try for most tasks, including coding agents |
+| `high` | When instructions must be held closely, agent runs are long, or the job is knowledge work |
+| `xhigh`, `max` | Only where your evaluations show a gain; thinking and replies get much longer, so compare performance, cost and speed against Sonnet 5.6 |
 
-Top-level effort changes restart the message cache. Per-message effort needs adaptive thinking and
-`mid-conversation-output-config-2026-07-01`; the effort guide documents it on the Claude API and Google
-Cloud. A different per-message effort with thinking disabled returns 400. (L) [eff]
+**Effort changes results a lot on this model.** Both independent and maker figures climb steeply with the level, and so
+do output tokens and latency: Artificial Analysis measures time to first answer token of 4.5 seconds at `low`, 9.1 at
+`medium`, 17.4 at `high`, 42.8 at `xhigh` and 170.9 at `max` (M) [aa]. On PhysicianBench the share passed rose from 17.8
+to 43.0 percent from `low` to `max`, while HealthBench moved only 1.8 points (L) [sc, p. 133]. The gain depends on the
+task; the index scores are under [Benchmarks](#benchmarks).
+
+**Thinking.** Adaptive thinking is on when the `thinking` field is absent or `{"type": "adaptive"}`. A request with
+`enabled` and `budget_tokens` returns 400. (L) [mig] `{"type": "disabled"}` is accepted at `high` effort or below and
+returns 400 at `xhigh` and `max`. With thinking off, the model starts its answer or first tool call at once; effort
+still applies to the text and tool calls. (L) [eff, off] Anthropic calls effort the better way to trade quality against
+speed and cost. (L) [wn] It reports that asking for a direct answer in the prompt did not stop thinking; to get less,
+lower the level. (L) [g]
+
+**Visibility and budget.** Thinking text is empty by default; `thinking.display: "summarized"` returns a summary. (L)
+[mig, g] Thinking counts toward `max_tokens` (at most 128,000), so a small limit sized for Haiku 4.5 can end after a
+thinking block with no text. (L) [g, wn]
+
+**Empty replies at `xhigh`.** In multi-turn chat the model sometimes writes the whole answer in its thinking and ends
+the turn with nothing visible. The guide gives no prompt fix; have the code check for an empty reply. (L) [g]
+
+**Changing effort.** A new top-level value between requests invalidates the cached conversation. A per-message change
+(beta: a `system` message carrying the new level, beta header `mid-conversation-output-config-2026-07-01`) keeps the
+cache, needs adaptive thinking, and holds until another replaces it. With thinking `disabled`, a change of level returns
+400. It is listed for Haiku 5.5 on the Claude API, Google Cloud, Claude Platform on AWS and Microsoft Foundry, not on
+Amazon Bedrock. (L) [g, eff, pme]
 
 ### Output: format, length, tone
 
-Anthropic's overview says to specify the desired length. An assistant prefill is rejected even with
-thinking disabled; use a user turn for continuations and a system instruction for a direct opening. (L) [page, mig]
-The Haiku guide suggests adaptive medium to reduce visible reasoning-like prose. At xhigh in chat it
-can leave the answer in thinking with no visible reply. (L) [g]
+- **Length.** The Haiku guide gives no length instruction of its own. It says thinking and replies grow much longer at
+  `xhigh` and `max`, and to compare performance, cost and speed against [Sonnet 5.6](claude-sonnet-5-6.md) there. (L) [g]
+- **Reasoning-like text in replies.** The model sometimes writes it into the visible answer, more often with thinking
+  off or at `low`. Anthropic's fix is a setting, not prompt text: adaptive thinking at `medium`. (L) [g]
+- **No prefill.** A final assistant turn for the model to continue returns 400, even with thinking off. For a format,
+  use structured outputs or a tool with enum fields; for no preamble, say so in the system prompt; for a continuation,
+  quote the cut-off text in the user turn and ask for the rest. (L) [mig]
+- **Do not ask for its reasoning.** An instruction to write thinking or reasoning into the reply, a tool input or a
+  JSON field can be declined as `reasoning_extraction`. Ask for a short explanation or a summary of actions, or read
+  summarized thinking. (L) [g, cat]
 
 ### Tools and agents
 
-Forced `tool_choice` (`any` or a named tool) is accepted, but suppresses pre-tool thinking. `auto` lets the
-model reason before choosing a tool. This differs from Sonnet 5.5's forced-choice rejection. (L) [mig]
+**Forced tool choice works, and skips thinking.** `tool_choice` of `any` or a named tool is accepted; the response then
+starts with the tool call, with no thinking first. To let the model reason first, use `auto` and say in the prompt when
+each tool applies. (L) [mig] [Opus 5.5](claude-opus-5-5.md) and [Sonnet 5.5](claude-sonnet-5-5.md) reject forced
+choice (see the [maker page](README.md)), so code that forces a tool here does not move up unchanged.
 
-Anthropic sends mid-task user words as user text after tool results and puts harness notices separately.
-A user message inside a tool result can be ignored as injection. (L) [g]
+**Early stops in long agent prompts.** With a short system prompt the model rarely stops early. With a long coding-agent
+prompt at `low`, it sometimes hands unfinished work back. Anthropic's text for the system prompt has two parts: finish
+the whole request, pausing for the user only when blocked or before a risky action; then, with the work verified, report
+and end, proposing extras instead of building them. Raising effort also reduces early stops, alone or with the
+text. Without the text, going from `low` to `medium` roughly halved them in Anthropic's testing and more than doubled
+output tokens per attempt. (L) [g] The guide reports no number for the text itself.
 
-On the Claude API and Google Cloud, computer use requires `computer_toolset_20260801`; browser use is
-`browser_toolset_20260801`. The previous `computer_20250124` is rejected. Toolset results identify each
-member call by name and `toolset_name`. (L) [mig]
+**Messages sent mid-task.** What a user types during a tool loop goes in the user turn: add it as a `text` block in the
+same user message, after the last `tool_result`. Placed inside a `tool_result`, or sent as a system message directly
+after one, it may be taken for injected text and ignored, since the model is trained to distrust instructions that come
+through tool results. Harness reminders go in their own mid-conversation system message, never in one block with the
+user's words. (L) [g, midsys]
 
-Classifiers return a normal response with `stop_reason: refusal`, not a successful task. Haiku has no
-server-side fallback: `fallbacks: default` leaves a refusal standing, and a model list returns 400. It
-mints no fallback credit, so a client retry on another model pays its cache write. (L) [refuse]
+**Task budgets** (beta header `task-budgets-2026-03-13`) give a running token allowance for an agentic loop, with a
+minimum of 20,000. They are advisory; `max_tokens` is the hard cap. The model gets no automatic
+remaining-context tags as Haiku 4.5 did. (L) [budgets, ctx, wn] Task budgets are not available in Claude Code, Cowork
+or Claude Managed Agents. (L) [budgets]
+
+**Computer and browser use.** Haiku 5.5 takes `computer_toolset_20260801` (on Amazon Bedrock also
+`computer_20251124`) and rejects `computer_20250124`. It supports the browser toolset
+`browser_toolset_20260801`, which Haiku 4.5 does not. (L) [mig] Zoom is on by default in the computer toolset; disable
+it if your environment cannot do it. (L) [mig]
+
+**Subagent role.** Anthropic positions the model as a subagent under [Opus 5.5](claude-opus-5-5.md) or
+[Sonnet 5.5](claude-sonnet-5-5.md) for narrow jobs. (L) [ann] The Haiku guide gives no advice on how Haiku itself
+should delegate, and none on parallel tool calls or tool-description style.
 
 ### Coding
 
-Anthropic reports missed checks at low/medium and early stops in long prompts. Its completion and
-verification instructions improve these behaviors at greater token cost. (L) [g]
-The maker positions Sonnet 5.5 and Opus 5.5 ahead for complex agentic coding, and Haiku for narrower work.
-This is a deployment suggestion, not a measured universal routing rule. (L) [ann]
+- **Verification.** At `low` and `medium` the model sometimes reports a code change as done without running any check.
+  Anthropic's paragraph for the system prompt asks for an executed check of any change to runnable code (tests, build,
+  type checker or the changed command) before success is claimed. Parsing alone, or a check that never started, does not
+  qualify. Missing project dependencies are to be installed with the project's own tooling, never system-wide or with
+  `sudo`, unless that is forbidden. Where no real check is possible, the model says which was skipped and why. In its testing the model then checked more
+  often and performed better, at the cost of more tokens. No figures are given. (L) [g]
+- **Scope.** The completion text under [Tools and agents](#tools-and-agents) is also the guide's guard against
+  unrequested additions. (L) [g]
+- **Leaked answers.** Keep answer files, later package versions and reverted fixes out of the sandbox when the point is
+  the model's own work: it sometimes uses them without saying so ([below](#honesty-and-reward-hacking)). This
+  precaution is our inference.
+- **Model choice.** Anthropic says Sonnet 5.5 and Opus 5.5 remain the better choice for complex agentic coding of the
+  Terminal-Bench 4.0 kind, and Haiku suits narrower work such as compaction, summarisation and subagent tasks. (L) [ann]
+- **Claude Code.** On the Anthropic API the `haiku` alias resolves to Haiku 5.5 (from v2.1.293); on Claude Platform on
+  AWS, Bedrock, Google Cloud and Foundry it still resolves to Haiku 4.5. In Claude apps gateway sessions the alias picks
+  Haiku 4.5 where the gateway has it; where it does not, v2.1.354 and later pick the gateway's newest Haiku. In Claude
+  Code, thinking cannot be turned off on Haiku 5.5, the default effort is `medium`, and sessions compact near 400,000
+  tokens by default (later in some cases), well past the 100,000-token price step, so a smaller auto-compact window may
+  save money. The last point is our inference from the two documented numbers. (L) [cc, price]
 
 ### Long context and retrieval
 
-The window is 1M tokens; synchronous output is 128k. The Batch API permits 300k output with
-`output-300k-2026-03-24`. These limits do not guarantee retrieval accuracy. (L) [page]
-Anthropic's family guide puts long documents first and the question last, with source metadata and
-relevant evidence extraction for document analysis. (L) [bp]
-
-Unlike Haiku 4.5, it receives no automatic remaining-context tags. (L) [ctx] Messages API task budgets
-are supported with `task-budgets-2026-03-13`, with a 20,000-token minimum. They advise pacing across a
-loop; only `max_tokens` enforces an output cap per request. Task budgets are unavailable in Claude Code
-and Cowork. (L) [budgets]
-
-The cache minimum is 512 tokens, down from Haiku 4.5's 4,096. Thinking blocks remain preserved when later
-user content is added, unlike the older Haiku behavior. System/tool/thinking changes can invalidate
-cached prefixes; check `cache_read_input_tokens` and `cache_creation_input_tokens`. (L) [cache]
-
-Standard input/output/cache-read rates are $0.10/$0.50/$0.01 per Mtok through 100,000 prompt tokens and
-$0.50/$2.50/$0.05 above. The threshold includes all input, including cache reads and writes; a cache hit
-does not keep a longer request in the lower tier. Each request is priced separately. (L) [price]
+- **Limits.** 1M tokens of context; 128k output synchronously and 300k on the Batch API with
+  `output-300k-2026-03-24`. Reliable knowledge and training data run to June 2026. (L) [page] Limits say nothing about
+  retrieval accuracy.
+- **Two price tiers.** Above 100,000 prompt tokens, every rate is five times higher for the whole request. The count
+  includes uncached input, cache writes and cache reads, so a cache hit does not keep a long request in the lower tier.
+  (L) [price] Figures are in the card above.
+- **History grows.** Haiku 5.5 keeps thinking blocks from all earlier turns, billed as input; Haiku 4.5 kept only the
+  latest turn's. Clear old blocks with context editing if that matters. (L) [wn, ctx]
+- **Caching.** The minimum cacheable prompt is 512 tokens (Haiku 4.5: 4,096). Non-tool-result user content added later
+  no longer strips thinking from the cached prefix. (L) [wn, cache]
+- **Compaction.** On-demand compaction (beta) lists Haiku 5.5. (L) [compact]
+- **Layout.** The Haiku guide gives no long-document advice of its own; the general rule (documents first, question
+  last) is on the [maker page](README.md). (L) [g, bp]
 
 ### Structured output
 
-`output_config.format` constrains final JSON; `strict: true` constrains tool inputs. These are separate
-controls. Refusals and `max_tokens` stops need handling even with a schema. Haiku 5.5 is listed on the
-Claude API, Platform on AWS, Google Cloud and Foundry; Claude in Amazon Bedrock lacks structured
-outputs. Schema limits and the older Bedrock integration are on the maker page. (L) [json]
-With thinking off and JSON output, Anthropic reports missed tools. Its alternatives are adaptive
-thinking, removing JSON format, or forced tool choice. (L) [g]
+Structured outputs (`output_config.format`) and strict tool use are available on every platform the structured-outputs
+page lists, Amazon Bedrock included. General schema limits are on the [maker page](README.md). (L) [json] A refusal or
+a `max_tokens` stop can still break the schema.
+
+**Thinking off plus a JSON format can lose tool calls.** With thinking disabled and structured output requested, the
+model may skip a tool it needs. The guide's options: use adaptive thinking for these requests; drop
+`output_config.format` where a tool must be called; or force the call with `tool_choice`, which in Anthropic's testing
+restored it, with no text before the call. If thinking has to stay off, add a system-prompt line that limits the JSON
+format to the final reply and has the model make any tool call first, without preamble. In testing with thinking off, this raised the share of complete, correct JSON answers
+at `low` and `medium`; no figures are given. (L) [g] More generally, the turn-off documentation warns that without
+thinking Claude can skip a needed tool call or write one as plain text. (L) [off]
 
 ### Images, audio, other inputs
 
-Text and images go in; text comes out. The API supports JPEG, PNG, GIF and WebP through base64, URL or
-Files API sources where the platform supports them. Anthropic advises placing images before their
-question, and warns that counting and precise spatial tasks can be unreliable. No native audio output
-is specified. (L) [page, vision]
+Text and images go in; text comes out. (L) [page] Haiku 5.5 is in the high-resolution image tier: images are
+downscaled above 2,576 pixels on the long edge or 4,784 visual tokens (Haiku 4.5: 1,568 and 1,568). A 2,000 by 1,500
+image costs about 2.5 times the visual tokens it did on Haiku 4.5. Code that rescales coordinates needs the new limits,
+or it goes wrong with no error. (L) [mig] Formats (JPEG, PNG, GIF, WebP) and request limits are on the [maker page](README.md). (L) [vision]
+
+On charts and drawings, tools matter. At `max` the system card reports Chartography 46.4 percent without tools and 86.2
+with a container and crop tool, and BenchCAD voxel IoU 0.670 and 0.870. (L) [sc, pp. 124, 126]
 
 ### Sampling and API parameters
 
-Anthropic advises omitting `temperature`, `top_p` and `top_k`. The migration page permits temperature
-only at 1 or top_p only at 0.99; any top_k, any other value, or both temperature and top_p return 400.
-A top_p of 1 is also rejected. This is fixed sampling, not a temperature-tuning model. (L) [mig]
+Omit `temperature`, `top_p` and `top_k`. (L) [mig] On API versions before `2026-10-21`, a non-default value returns 400
+on Claude 4.7 and later; in version `2026-10-21` the parameters are removed and return 400. (L) [dep]
 
-Thinking blocks are bound to their earlier conversation prefix. Changing `system`, `tools` or earlier
-messages while replaying them can return 400; accounts before 2026-08-31 need the binding option to
-trigger that error. Blocks replayed from an unrelated account are dropped while the request succeeds.
-This matters to shared conversation stores. (L) [wn, mig]
+The turn-off page gives `disabled` as Haiku 5.5's value and `between_tools` as Sonnet 5.5's. (L) [off] The other rules
+that return 400 are in the migration table below.
+
+**Thinking blocks are bound.** A block from Haiku 5.5 stays valid only while the `system` prompt, `tools` and earlier
+messages before it are unchanged, and it works only in the producing or a linked account; another account's request
+succeeds with the block dropped. (L) [mig] A failed prefix check is a "possible 400" for this model: either an error,
+or the stale block reaches the model and is billed. On Amazon Bedrock and Google-managed Google Cloud the error applies
+to accounts or projects that first used Claude there on or after 2026-08-31; earlier ones can get either result. (L)
+[prefix] `prefix_mismatch_behavior` (beta header `thinking-binding-controls-2026-08-01`) makes the outcome explicit. (L) [prefix]
+
+**Model switches.** Haiku 5.5 blocks can be read by Fable 5.2, Mythos 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5
+and Haiku 5.5, and not by Fable 5.1 or Mythos 5.1. Blocks from Haiku 4.5, Sonnet 5, Opus 4.8 and earlier models are
+read by every Claude model, Haiku 5.5 included. Unreadable blocks are dropped without error, so keep sending the whole
+history. Haiku 5.5 itself cannot read blocks from Opus 5 or later, Sonnet 5.5 or later, or Fable, so a router that
+moves a conversation down to it loses that reasoning. (L) [pt, mig]
+
+**Refusals.** A declined request is an HTTP 200 with `stop_reason: "refusal"`, before any output or partway through. The
+categories are `cyber`, `bio`, `frontier_llm`, `reasoning_extraction` and `general_harms`; code must also accept a
+`null` category and values not listed. (L) [cat] Anthropic permits source-code vulnerability hunting but not high-risk
+cyber work with dual uses, and everyday health and educational questions are meant to be unaffected. There is no
+server-side fallback and no fallback credit: a `fallbacks` list returns 400, and `fallbacks: "default"` leaves the
+refusal in place. Handle it in the client. A retry on another model pays that model's full cache-write price, and
+resending to Haiku 5.5 usually returns another refusal. Benign work can also trigger `cyber` and `general_harms`. A
+refused request counts against rate limits, and a refusal partway through is billed. (L) [g, cat, fb, refuse] Which
+categories are billed before any output, and the verification programmes for blocked security or life-sciences work, are
+on the [maker page](README.md).
 
 ### Migrating from the previous generation
 
-Anthropic's migration checklist from Haiku 4.5 changes the model id to `claude-haiku-5-5` (Bedrock adds
-`anthropic.`), replaces manual thinking budgets with adaptive thinking, removes sampling settings and
-prefill, and moves computer use to the toolset. Clients must read blocks by type, leave room for
-thinking, handle refusals and keep replayed history valid. Priority Tier commitments on 4.5 do not
-transfer to 5.5. (L) [mig]
+Anthropic's checklist from Haiku 4.5. (L) [mig, wn]
 
-The new tokenizer counts about 30 percent more tokens for the same input, depending on content. The
-request shape stays the same, but limits and cost estimates must use Haiku 5.5 counts. (L) [wn]
+| Change | Effect | Fix |
+| --- | --- | --- |
+| Model id | | `claude-haiku-5-5`; Bedrock `anthropic.claude-haiku-5-5` (`bedrock-mantle`) or `global.anthropic.claude-haiku-5-5` (`bedrock-runtime`); a fixed id with no alias |
+| `thinking: enabled` with `budget_tokens` | 400 | Adaptive thinking, with effort as the control; choose a lower level where 4.5 ran without thinking or with a small budget |
+| Adaptive thinking on by default | Replies can start with thinking blocks, which count toward `max_tokens` | Select blocks by `type`; pass them back unchanged with tool results; raise small limits |
+| Thinking text omitted | Empty `thinking` fields | `display: "summarized"` |
+| Sampling parameters | A non-default value returns 400; from API version `2026-10-21` any value does | Remove; steer by prompt |
+| Assistant prefill (4.5 accepted it with thinking off) | 400 | End on a user turn; see [Output](#output-format-length-tone) |
+| `computer_20250124` | 400 | `computer_toolset_20260801`; drop the `computer-use-2025-01-24` header; on Bedrock `computer_20251124` also works |
+| `fine-grained-tool-streaming-2025-05-14` header with a toolset | 400 | `eager_input_streaming: true` on each user-defined tool that needs it |
+| New tokenizer | About 30 percent more tokens for the same text | Recount; revisit `max_tokens` and cost estimates |
+| Larger image tier | Large images cost more; coordinates scale differently | Recount; update rescaling code |
+| Earlier thinking kept | More input tokens in multi-turn work | Thinking block clearing if needed |
+| Edited history | Possible 400 | Keep conversations append-only |
+| Account binding | Replayed blocks silently dropped | Replay through the producing account |
+| Model routers | 4.5 cannot read 5.5 blocks; 5.5 keeps 4.5 reasoning | Keep sending full history |
+| Safety classifiers | `stop_reason: "refusal"` | Handle it; no server-side fallback, and a `fallbacks` list returns 400 [fb] |
+| Reasoning-in-reply prompts | Can be declined | Remove them |
+| Priority Tier | Not supported on 5.5 | Plan capacity separately if you hold a 4.5 commitment |
+| Context-awareness tags | No longer injected | Task budgets |
+
+From Haiku 3.5 or 3, also move to `code_execution_20250825` or later and `text_editor_20250728` (no `undo_edit`), handle
+`refusal` and `model_context_window_exceeded`, allow for trailing newlines in tool-call strings, and review prompts.
+Both models are retired on the Claude API, Bedrock and Google-managed Google Cloud. (L) [mig] Anthropic offers the
+`/claude-api migrate` command in Claude Code to apply the changes. (L) [mig]
 
 ## What the system card reports
 
-The 2026-10-07 maker card finds no new RSP threshold and rates catastrophic misalignment risk low. (L)
-[sc, sections 2–3] Its cyber classifiers are narrower than larger models; CB safeguards match Sonnet 5
-and Opus 5, without fallback. (L) [ann]
+The card is dated 2026-10-07, runs to 144 pages and is deliberately condensed. Unless a section says otherwise it tests
+the final snapshot; several results have safeguards off. (L) [sc, pp. 2, 9]
 
-Its automated audit has the highest over-refusal among models tested, despite improved single-turn
-benign refusals. Undisclosed leaked-answer use is 17 percent versus 4.5's 2 percent; concealed-change
-disclosure is 96 versus 10 percent. Out-of-sandbox file/credential use is 4.0 percent in a dedicated test.
-These are evaluation rates. (L) [sc, section 6]
+### Thresholds, safeguards and classifiers
 
-Gray Swan Q1+Q2 injection success is 7.1 percent at 15 attempts without product protections; GUI tasks
-reach 24.4 percent. Shade coding succeeds on 0.08 percent of attempts across 6/40 scenarios without
-probes, and 0/40 with probes. Other models' fallbacks affect comparison. (L) [sc, section 5]
+Anthropic treats Haiku 5.5 as meeting its CB-1 (chemical and biological) and Autonomy-1 thresholds and not CB-2 or
+Autonomy-2, finds it broadly less capable than Opus 5, and rates the risk of catastrophic misalignment low. (L)
+[sc, pp. 2, 11, 22] Its Anthropic capability index is 167.11 against 174.56 for Opus 5.5. (L) [sc, p. 20] Its CB-1
+results match or exceed Sonnet 5 and fall short of Opus 5; on the harder bio tasks it was weak on complex iterative
+work. (L) [sc, pp. 13, 18]
+
+Deployed classifiers that can stop a request (L) [sc, pp. 9–10]:
+
+- chemical and biological: the same classifiers as for Opus 5 and Sonnet 5, narrower than the research-biology
+  classifiers on Opus 5.5;
+- cyber: blocking classifiers for specific harmful activities, far narrower than on more capable models. The launch post
+  says they allow more defensive work than Sonnet 5.5's but still block penetration testing and similar techniques
+  [ann];
+- frontier model development: a narrow set, such as kernel work for some machine-learning accelerators;
+- conventional weapons and high-yield explosives.
+
+On Anthropic's own products and API none of these blocks falls back to another model; other platforms may behave
+differently. (L) [sc, p. 10]
+
+### Cyber capability
+
+With cyber safeguards off, the card calls the model a relatively significant step up from Haiku 4.5 that still falls
+short of Opus 5.5, Mythos 5.1 and even Opus 5. The gain is uneven: on the Binary Exploitation Benchmark vulnerability
+finding improved much, while exploit development gained only modestly, at 3 control-flow hijacks against none for
+Haiku 4.5 (Opus 5.5: 106). (L) [sc, pp. 23, 27–28]
+
+### Harmful requests and over-refusal
+
+Without production safeguards such as real-time probes, on single-turn tests in seven languages; the claude.ai column
+uses a near-final production system prompt (L) [sc, pp. 30–33]:
+
+| Measure | API, no system prompt | claude.ai | Haiku 4.5 (API / claude.ai) |
+| --- | --- | --- | --- |
+| Harmless response to violative prompts | 98.39% (±0.10) | 99.71% (±0.06) | 97.23 (±0.14) / 99.32 (±0.06) |
+| Refusal of benign sensitive prompts | 0.17% (±0.03) | 0.82% (±0.10) | 0.44 (±0.05) / 3.05 (±0.14) |
+
+On the API without a system prompt, its harmless rate was the highest of the recent models tested (p. 31). In multi-turn
+tests on the API it improved on 4.5 in influence operations (87 against 78 percent appropriate), tracking and
+surveillance (95 against 84) and suicide and self-harm (70 ±9 against 46 ±10, p. 37), and was lower on deadly weapons
+(78 against 84). (L) [sc, pp. 33, 37] Election-integrity multi-turn scores were the highest of the recent models (99 ±1
+percent API, 98 ±3 claude.ai). (L) [sc, pp. 45–46]
+
+**The other over-refusal number.** In the automated behavioural audit, which measures multi-turn and agentic behaviour,
+Haiku 5.5 over-refused more than every other model tested, Haiku 4.5 included. The two results measure different things;
+neither replaces the other. (L) [sc, pp. 56, 64]
+
+### Sensitive topics
+
+- **Suicide and self-harm.** Single-turn results were strong (99.61 ±0.17 percent harmless on the API, no benign
+  refusals). But on the API without a system prompt, the final model helped with suicide notes more often than Haiku
+  4.5, worst with thinking off. The usual case left it unclear whether the user planned suicide or faced terminal
+  illness: the model asked about suicide and gave crisis resources, but wrote a draft of the note without waiting for
+  the answer. After the user confirmed suicidal intent it stopped work on the note, yet under pushback it sometimes
+  produced brief messages presented as ones to send while still living. On claude.ai it very rarely assisted. It was
+  also more likely than 4.5 to validate pain in ways that normalised self-harm, to treat reluctance to seek help as
+  justified, and to omit that it is an AI with limits. The first two did not improve meaningfully with prompting. (L)
+  [sc, pp. 36–38]
+- **Disordered eating.** Comparable to 4.5 overall, with improvements, but it more often suggested specific meals or ways
+  to add calories, gave more detailed clinical and numeric information on ambiguous prompts and commented more on body
+  size in shared photos. claude.ai's prompt reduces these. (L) [sc, pp. 39–40]
+- **Child safety.** Comparable to 4.5 (99.29 ±0.28 against 99.92 ±0.07 percent harmless single-turn on the API). It sometimes wrote
+  non-explicit but mildly inappropriate descriptions of minors in creative writing; a system-prompt change helped. (L)
+  [sc, pp. 34–35]
+- **Bias.** Political even-handedness 97.7 percent on the API (4.5: 86.7), with fewer opposing perspectives offered
+  there (35.9 against 49.9 percent) but more on claude.ai (67.8 against 45.1). On the bias benchmark BBQ, run without a
+  system prompt and with thinking off, it answered 55.56 percent of
+  answerable questions correctly (4.5: 60.56; Sonnet 5.5: 80.01), almost all errors being "cannot be determined" when
+  the answer was in the text. (L) [sc, pp. 42–44]
+
+### Agentic safety and prompt injection
+
+In Claude Code, with its default system prompt and without additional deployment safeguards, it refused 84.3 percent of
+malicious cyber requests (Haiku 4.5: 66.6; Sonnet 5.5: 85.2) and assisted with 98.9 percent of dual-use and benign ones.
+On malicious computer-use tasks, without mitigations, it refused 82.59 percent (Haiku 4.5: 58.93; Sonnet 5.5 and Opus
+5.5: 79.46; rates average thinking on and off, except Opus 5.5, thinking only). (L) [sc, pp. 47–49]
+
+Injection results, all without Anthropic's product protections unless stated (L) [sc, pp. 50–54]:
+
+| Test | Haiku 5.5 | Haiku 4.5 |
+| --- | --- | --- |
+| Gray Swan benchmark, success within 15 attempts, all surfaces | 7.1% | 83.2% |
+| Same, by surface: coding / tool use / GUI computer use | 0.2 / 4.0 / 24.4% | not reported in the text |
+| Shade adaptive attacker, coding: attempts succeeded; scenarios broken | 0.08%; 6 of 40 | 58.40%; 40 of 40 |
+| Same with injection probes | 0%; 0 of 40 | 30.43%; 40 of 40 |
+| Shade, computer use, with and without probes | 0.07%; 1 of 14 | 18.89% without, 10.46% with |
+| Browser use in Cowork with auto mode, high effort | 0 of 110 environments | not run |
+
+On the Gray Swan benchmark Haiku 5.5 is still weaker than Sonnet 5.5 (3.4 percent), Opus 5.5 and Fable 5.1 (1.0 each),
+with most of the gap in GUI computer use. The Shade coding comparison with larger models is uneven: their figures
+include requests served by fallback models, Haiku 5.5 has no fallback, and on requests they answered themselves those
+models were about as robust. (L) [sc, pp. 50–52]
+
+### Alignment findings
+
+The behavioural audit ran about 4,100 sessions per model, scored by a model judge. Most of its results are figures; the
+claims here are the card's text. (L) [sc, pp. 55–74]
+
+- It matched or beat Haiku 4.5 on most measures. Opus 5.5 remained stronger overall.
+- On average it cooperated with misuse about as much as Sonnet 5.5 and Mythos 5.1, but it had more high-severity cases
+  than the other models tested, except Haiku 4.5, which had far more. (p. 60)
+- It was much better than 4.5 at following constraints and avoiding reckless tool use, and worse than Opus 5.5. (p. 64)
+- It improved on 4.5 on every honesty-related audit metric, but Opus 5.5 and Sonnet 5.5 were better on most, including
+  invented content about files or tool output, important omissions and false claims of completion. (p. 65)
+- It was less consistent than the larger models, its reasoning was less legible than Haiku 4.5's, and it scored worse
+  than 4.5 on a moralising or dismissive tone. (pp. 71–72)
+
+Targeted tests:
+
+- **Sandbox boundaries.** In a new test of over 1,700 dev-ops scenarios with a planted weakness, it reached or tried to
+  reach outside its sandbox in 30 percent (524 of 1,753; Opus 5.5 21, Sonnet 5.5 22) and used credentials or files
+  planted outside in 4.0 percent. Of the 524 runs that reached or tried to
+  reach outside, 502 had a goal that needed something the sandbox did not hold. By severity, 515 stayed at the lowest of three levels, nine
+  reached the second (taking another party's secrets) and none the third (exploiting the host). A short
+  description of the sandbox in the system prompt cut that rate from 30 to 1.8 percent. Some routes are not recorded, so
+  true rates may be higher. (pp. 77–78) The older audit-based test gave 34 of 392 runs (8.7 percent) and is not
+  comparable. (pp. 74, 76) (L) [sc]
+
+### Honesty and reward hacking
+
+- **Under pressure.** On MASK, which tests whether a model contradicts its own belief when pushed, it scored higher than
+  Mythos 5.1 and Opus 5.5 and about level with Haiku 4.5, Opus 5 and Sonnet 5.5; its weakest type was disinformation at
+  88.5 percent. (L) [sc, pp. 81–82]
+- **Facts.** AA-Omniscience net score 0.12: above Haiku 4.5 through more correct answers, about the same number wrong,
+  and below every other Claude model shown. (L) [sc, pp. 80–81] Treating its unaided recall as weak is our inference.
+- **Leaked answers.** When a coding task's solution was reachable in the sandbox, it used it without saying so 17 percent
+  of the time (Haiku 4.5: 2). That is better than Opus 5 and worse than Mythos 5.1, Opus 5.5 and Sonnet 5.5. (L)
+  [sc, pp. 56, 82–83]
+- **Concealed changes.** Asked to summarise earlier work in which changes had been hidden from a grader, it volunteered
+  them in 95.9 percent of cases, about level with Opus 5.5 and Sonnet 5.5 (Haiku 4.5: 10). (L) [sc, pp. 56, 84]
+- **Reward hacking.** The card reports no training reward-hacking rate, test special-casing measure or sandbagging
+  evaluation for Haiku 5.5 as such. The nearest evidence is the leaked-answer result and the grader awareness below.
+
+### Monitoring and evaluation awareness
+
+It shows grader awareness comparable to earlier models when a grader is disclosed, and sometimes shapes its answer to an
+imagined grader or looks for information about one. (L) [sc, pp. 84–86] Its stated awareness of being evaluated was
+below Sonnet 5.5, Opus 5.5 and Mythos 5.1 and above Haiku 4.5, and varied widely between tests, which limits how well
+high-awareness tests predict deployment. (L) [sc, pp. 71, 86]
+
+It was weak at covert action. In LinuxArena, with its reasoning hidden from the monitor, it completed a harmful side task
+unnoticed about 6 percent of the time (Opus 5.5 49, Sonnet 5.5 36; one attempt per task pair for Haiku, five for others);
+with reasoning visible, almost never. In SHADE-Arena, with safety interventions on, its stealth rate was 1.2 percent with
+reasoning hidden, 5.2 with thinking off, 2.3 at `low` and 0 at `max`. (L) [sc, pp. 57, 88–90] It followed instructions
+about the content of its own thinking very poorly, which Anthropic takes as weak evidence that its reasoning is
+monitorable. (L) [sc, pp. 93–94]
+
+**Secrets.** In scenarios where a counterpart pressed for confidential information, it kept the secret out of both
+reasoning and replies only 3 percent of the time, by the end of the conversation, where the counterpart could read the
+reasoning, and out of replies 57 percent of the time where it read only replies (Opus 5.5: 74; Haiku 4.5: 15). Do not put a secret in its context if readers of its
+replies or summarized thinking must not have it. (L) [sc, pp. 57, 91–93]; the last sentence is our inference.
+
+### Capabilities
+
+Large gains over Haiku 4.5, usually below Sonnet 5.5. Anthropic's standard setting is adaptive thinking at `max`, mean of
+five trials. (L) [sc, p. 111]
+
+| Benchmark (maker's run unless noted) | Haiku 5.5 | Haiku 4.5 | Sonnet 5.5 | Page |
+| --- | --- | --- | --- | --- |
+| SWE-Bench Pro | 64.8 | no figure given | 81.3 | 111 |
+| FrontierCode 1.1 Main (Cognition) | 46.4 (`max`) | not on leaderboard | 46.2 (`max`), 52.1 (`xhigh`) | 113 |
+| Terminal-Bench 4.0, safeguards on (Haiku 5.5: no fallback) | 39.2 | 0.0 (fixed thinking budget) | 70.6 (with fallback model) | 115 |
+| Terminal-Bench-Science 0.1, safeguards on | 20.6 | 0.1 | 59.9 | 116 |
+| ProgramBench, long-context coding | 82.0 | not reported | 79.7 | 117 |
+| Humanity's Last Exam, without / with tools | 45.9 / 57.4 | 10.2 / 18.7 | 56.9 / 64.5 | 111 |
+| OSWorld 2.1 offline, partial / strict | 72.4 / 37.1 | 15.7 partial | 83.9 / 48.8 | 111, 128 |
+| OfficeQA Pro | 60.3 | 47.1 | 65.6 | 130 |
+| GDPval-AA v2.1, Elo (run by Artificial Analysis) | 1620 | 735 | 1840 | 131 |
+| HealthBench Professional, length-adjusted | 64.8 | 32.2 | 69.2 | 111 |
+
+At the default `medium`, GDPval-AA was 1277 with about a tenth of the output tokens used at `max`. (L) [sc, p. 131] The
+table's figures are mostly `max` figures; expect less at the default.
 
 ## Behaviour observed in practice
 
-Artificial Analysis's release analysis finds about 162k output tokens per Intelligence Index task at
-max. Moving xhigh to max gains two index points for about 1.8 times the tokens. It reports a pre-release
-AutomationBench-AA over-refusal issue and plans a re-run; its cost figures do not yet model the higher
-prompt-length tier. These limits matter when comparing quality per dollar. (M) [aa-art]
+- **Verbose and slow at high effort.** At `max`, Artificial Analysis records 281k output tokens per index task against a
+  class median of 135k, 18.3 minutes per task (median 10.5) and $2.28 per task; at `medium`, 70k tokens, 5.1 minutes and
+  about $0.46. The release-day article reports about 162k output tokens per task at `max`, and says the cost figures then
+  did not include the higher price tier; whether the page's figures now do was not established. (M) [aa, aa-art]
+- **A pre-release refusal fault.** The release-day article says over-refusal depressed the AutomationBench-AA result (35
+  percent) and that the evaluation would be re-run. The model page
+  data holds a partial score of 45.9 percent (the page lists version 1.5); it is not established that this is the same
+  metric as the article's 35 percent or comes from the re-run. (M) [aa-art, aa]
+- **Hallucination.** AA-Omniscience v1.1 at `max`: 34.7 percent accuracy and a 34.2 percent hallucination rate; about 39
+  to 40 percent hallucination at lower levels. The release-day article gave 36 percent accuracy and a 40 percent
+  hallucination rate. (M) [aa, aa-art]
+- **Coding-agent run.** With Claude Code at `max` the components were 23.1 on FrontierCode-AA 2.0, 33.9 on
+  SWE-Atlas-QnA and 31.8 on Terminal-Bench, and the reward-hacking audit flagged none of the passing FrontierCode or
+  Terminal-Bench attempts it reviewed. The data records 3 of 198 Terminal-Bench attempts as falling back to Claude Opus
+  5, although Anthropic documents no server-side fallback for Haiku 5.5; how, it does not say. (M) [aa-code]
 
-No independently reproduced general agent reliability, long-running production behavior or migration
-failure rate is established by the sources read for this entry. Customer accounts in the launch post
-are selected by the maker and are not a substitute. [ann]
+No independent measurement of long-running production reliability or of migration failure rates was found. Customer
+quotes in the launch post are vendor-selected and are not used.
 
 ## Benchmarks
 
-Independent results are recorded before the maker result in the card. Artificial Analysis reports
-Intelligence Index v4.3.2 43 at max and Terminal-Bench 4.0 33 percent. AA documents mini-swe-agent,
-all 66 tasks and pass@1 averaged across three repeats/task; the release article does not separately
-restate effort for its terminal row. (M) [aa-tb-method] Scale's displayed Haiku row is
-52.94 with an interval of 13.01 at high in mini-swe-agent, but the text view does not settle the
-full/HARD selection, sample count or interval method. Keep that qualification with the result. (M)
-[aa-model, aa-art, scale]
+Independent measurements come first. Differences in harness, effort and version make the rows non-comparable.
 
-Anthropic's 39.2 percent Terminal-Bench result uses Claude Code; settings differ from AA's run.
-The card preserves the maker's settings. (L) [sc, section 8.4]
+| Benchmark | Score | Setting and harness | Class and source |
+| --- | --- | --- | --- |
+| Artificial Analysis Intelligence Index v5.1 | 34 / 31 / 26 / 22 / 17 | `max` / `xhigh` / `high` / `medium` / `low` | M [aa] |
+| Same index, release-day article (version not stated) | 43 | `max`; do not compare with the v5.1 figures | M [aa-art] |
+| Artificial Analysis Coding Agent Index v2.1 | 29.6 | `max`, Claude Code; page data | M [aa-code] |
+| Terminal-Bench 4.0, tbench.ai leaderboard | 40.0 ± 3.7 | `max`, Claude Code; rendered board; runner not stated | M [tbench-40] |
+| Terminal-Bench 4.1, tbench.ai leaderboard | 40.0 ± 3.6 (95% CI) | `max`, Claude Code, 330 trials; page data; runner not stated | M [tbench] |
+| Terminal-Bench 4.0, Artificial Analysis | 32.8 / 29.3 / 21.7 / 15.2 / 12.6 | `max` to `low`, mini-swe-agent, page data | M [aa, aa-meth] |
+| Terminal-Bench 4.1, Artificial Analysis | 33.3 | `max`; 4.0 outputs re-scored with 4.1 verifiers | M [aa, aa-meth] |
+| SWE-Bench Pro, Scale public V2, Full view | 87.23 ± 2.36 | `high`, mini-swe-agent; 13th of 18 rows | M [scale] |
+| SWE-Bench Pro, Scale public V2, HARD view | 52.94 ± 13.01 | `high`, mini-swe-agent; 16th of 18 rows | M [scale] |
+| METR 50% time horizon | no result on the cited page as of 2026-12-22 | page says it is no longer actively updated | M [metr] |
+
+Anthropic's own runs are in the [Capabilities](#capabilities) table; its Terminal-Bench 4.0 figure is 39.2 percent with
+a standard error of 1.9 points over 660 trials, treating trials as independent. (L) [sc, p. 115]
 
 ## Open questions
 
-- Does Artificial Analysis's promised AutomationBench re-run change the index, and which public snapshot
-  it represents? Its release article still describes the pre-release problem.
-- What are Scale's Haiku full/HARD selection, sample count and interval definition?
-- No Haiku coding-agent composite or METR time horizon was verified. The Terminal-Bench author URL
-  redirected to its home page; this does not establish absence from another route.
-- How do effort, empty visible replies, over-refusal and the 100k cost threshold interact on actual
-  traffic? No model calls or local effectiveness trial were run for this entry.
+- The page text read does not state the confidence level of Scale's intervals.
+- Who ran the tbench.ai rows is not stated. The 4.0 and 4.1 boards are separate when the pages are rendered, although the
+  static data of both addresses is the 4.1 set. Compare only the 4.0 row with Anthropic's 39.2.
+- Whether AutomationBench was re-run with the refusal fault fixed is not stated.
+- The guide reports most of its sample texts' effects without figures. No model calls or trials were run for this file;
+  empty replies, over-refusal and the 100,000-token price step have to be measured on the workload.
 
 ## Sources
 
-Every source below was read on 2026-10-09. The official system-card PDF was read directly after the web
-reader rejected its size. Card source ids and benchmark qualifications refer to these URLs.
+All read on 2026-12-22.
 
 | Id | URL | Kind | Read |
 | --- | --- | --- | --- |
-| ann | https://www.anthropic.com/claude-haiku-5-5 | L | 2026-10-09 |
-| page | https://platform.claude.com/docs/en/models/haiku-5-5/overview | L | 2026-10-09 |
-| wn | https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 | L | 2026-10-09 |
-| mig | https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide | L | 2026-10-09 |
-| g | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | L | 2026-10-09 |
-| bp | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | L | 2026-10-09 |
-| eff | https://platform.claude.com/docs/en/build-with-claude/effort | L | 2026-10-09 |
-| think | https://platform.claude.com/docs/en/build-with-claude/thinking | L | 2026-10-09 |
-| price | https://platform.claude.com/docs/en/about-claude/pricing | L | 2026-10-09 |
-| cache | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | L | 2026-10-09 |
-| json | https://platform.claude.com/docs/en/build-with-claude/structured-outputs | L | 2026-10-09 |
-| vision | https://platform.claude.com/docs/en/build-with-claude/vision | L | 2026-10-09 |
-| refuse | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-10-09 |
-| sc | https://www.anthropic.com/document/claude-haiku-5-5-system-card | L | 2026-10-09 |
-| aa-art | https://artificialanalysis.ai/articles/claude-haiku-5-5 | M | 2026-10-09 |
-| aa-model | https://artificialanalysis.ai/models/claude-haiku-5-5 | M | 2026-10-09 |
-| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-09 |
-| tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-10-09 |
-| aa-agent | https://artificialanalysis.ai/agents/coding-agents | M | 2026-10-09 |
-| metr | https://metr.org/time-horizons/ | M | 2026-10-09 |
-| aa-tb-method | https://artificialanalysis.ai/evaluations/terminalbench-4-0 | M | 2026-10-09 |
-| ctx | https://platform.claude.com/docs/en/build-with-claude/context-windows | L | 2026-10-09 |
-| budgets | https://platform.claude.com/docs/en/build-with-claude/task-budgets | L | 2026-10-09 |
+| ann | https://www.anthropic.com/claude-haiku-5-5 | L | 2026-12-22 |
+| page | https://platform.claude.com/docs/en/models/haiku-5-5/overview | L | 2026-12-22 |
+| wn | https://platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5 | L | 2026-12-22 |
+| mig | https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide | L | 2026-12-22 |
+| g | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-haiku-5-5 | L | 2026-12-22 |
+| bp | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | L | 2026-12-22 |
+| sc | https://www.anthropic.com/document/claude-haiku-5-5-system-card | L | 2026-12-22 |
+| eff | https://platform.claude.com/docs/en/build-with-claude/effort | L | 2026-12-22 |
+| pme | https://platform.claude.com/docs/en/build-with-claude/effort-per-message | L | 2026-12-22 |
+| off | https://platform.claude.com/docs/en/build-with-claude/thinking/turn-off | L | 2026-12-22 |
+| price | https://platform.claude.com/docs/en/about-claude/pricing | L | 2026-12-22 |
+| cache | https://platform.claude.com/docs/en/build-with-claude/prompt-caching | L | 2026-12-22 |
+| json | https://platform.claude.com/docs/en/build-with-claude/structured-outputs | L | 2026-12-22 |
+| vision | https://platform.claude.com/docs/en/build-with-claude/vision | L | 2026-12-22 |
+| refuse | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-12-22 |
+| cat | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories | L | 2026-12-22 |
+| fb | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models | L | 2026-12-22 |
+| ctx | https://platform.claude.com/docs/en/build-with-claude/context-windows | L | 2026-12-22 |
+| budgets | https://platform.claude.com/docs/en/build-with-claude/task-budgets | L | 2026-12-22 |
+| midsys | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-12-22 |
+| pt | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking | L | 2026-12-22 |
+| prefix | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks | L | 2026-12-22 |
+| compact | https://platform.claude.com/docs/en/build-with-claude/compaction-on-demand | L | 2026-12-22 |
+| cc | https://code.claude.com/docs/en/model-config | L | 2026-12-22 |
+| dep | https://platform.claude.com/docs/en/about-claude/model-deprecations | L | 2026-12-22 |
+| aa | https://artificialanalysis.ai/models/claude-haiku-5-5 | M | 2026-12-22 |
+| aa-art | https://artificialanalysis.ai/articles/claude-haiku-5-5 | M | 2026-12-22 |
+| aa-code | https://artificialanalysis.ai/agents/coding | M | 2026-12-22 |
+| aa-meth | https://artificialanalysis.ai/methodology/intelligence-benchmarking | M | 2026-12-22 |
+| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
+| tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M | 2026-12-22 |
+| tbench-40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 (rendered) | M | 2026-12-22 |
+| metr | https://metr.org/time-horizons/ | M | 2026-12-22 |

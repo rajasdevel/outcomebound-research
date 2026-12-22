@@ -5,6 +5,13 @@ sources:
   - https://aistudio.google.com/docs/caching.md (read 2026-12-20)
   - https://aistudio.google.com/docs/caching.md (read 2026-12-06)
   - https://aistudio.google.com/docs/zdr.md (read 2026-12-06)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-caching (read 2026-12-22)
+  - https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/effort-per-message (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 (read 2026-12-22)
   - https://platform.claude.com/docs/en/release-notes/overview (read 2026-11-24)
   - https://platform.claude.com/docs/en/build-with-claude/prompt-caching
   - https://platform.claude.com/docs/en/build-with-claude/effort
@@ -98,12 +105,26 @@ thinking block from a later turn after editing an earlier message, the API retur
 Check whether the client rewrites the prefix before moving a session to these models
 (inference). L, [Anthropic release notes](https://platform.claude.com/docs/en/release-notes/overview).
 
+**Opus 5.6 and Sonnet 5.6 [as-of 2026-12-22].** The minimum cacheable prefix is 512 tokens and a
+cache read costs 0.05 times base input ($0.20 per Mtok on Opus 5.6, $0.10 on Sonnet 5.6). Writes cost
+the usual 1.25 times (5 minutes) and 2 times (1 hour) [cache-dec22, price-dec22]. On both, an edit to
+the system prompt, tools or an earlier message before a replayed thinking block returns HTTP 400 by
+default, except in Message Batches items that leave `prefix_mismatch_behavior` unset [prefix-dec22]. On supported platforms both
+take a mid-conversation system message [mid-dec22] and a per-message effort change (beta)
+[effortpm-dec22]; the platforms are in "What keeps it" below. L.
+
+**Long commands [as-of 2026-12-22].** Anthropic's Opus 5.6 guide says the model may run long commands
+or tests more often, and the 5-minute entry can expire while one runs. Where commands take longer
+than 5 minutes, it advises the 1-hour duration. Anthropic's own tests put the saving on such tasks at 20 to
+25 percent; the higher write price means the duration still has to
+fit the workload [o56-guide-dec22]. L (lab measurement, Opus 5.6 only).
+
 All from Anthropic's prompt-caching, effort, mid-conversation system message and refusal pages, read
 2026-10-01 [chk-claude-caching, chk-claude-mid-system, chk-claude-refusals]. L.
 
 - **Breakpoints.** Up to 4 `cache_control` breakpoints; a write happens only at a breakpoint.
-- **Minimum prefix.** 512 tokens on Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5, Sonnet 5.5, Fable 5,
-  Mythos 5 and Haiku 5.5 [as-of 2026-10-09] [cache-oct9]; 1,024 on Opus 4.8, Sonnet 5, Sonnet 4.6,
+- **Minimum prefix.** 512 tokens on Fable 5.2, Mythos 5.2, Fable 5.1, Mythos 5.1, Opus 5.6, Opus 5.5,
+  Opus 5, Sonnet 5.6, Sonnet 5.5, Fable 5, Mythos 5 and Haiku 5.5 [as-of 2026-12-22] [cache-dec22]; 1,024 on Opus 4.8, Sonnet 5, Sonnet 4.6,
   Sonnet 4.5, Opus 4.1, Opus 4 and Sonnet 4;
   2,048 on Mythos Preview, Opus 4.7 and Haiku 3.5; 4,096 on Opus 4.6, Opus 4.5 and Haiku 4.5. The
   minimum does not fall steadily by generation. A shorter prompt "will be processed without
@@ -116,10 +137,17 @@ All from Anthropic's prompt-caching, effort, mid-conversation system message and
   messages, and system and tools too on models that render the setting ahead of them. Setting effort
   explicitly to the model's default changes nothing. A dropped thinking block changes the prefix
   from its position on. Caches are per model.
-- **What keeps it.** A per-message effort change (beta) on Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5 and
+- **What keeps it.** A per-message effort change (beta) on Fable 5.2, Opus 5.6 and Sonnet 5.6
+  (Claude API, Claude Platform on AWS, both Google Cloud routes, Foundry hosted on Anthropic and
+  `bedrock-runtime`, there with the beta value in the `anthropic_beta` array of an `InvokeModel` body; of
+  the three, only Sonnet 5.6 on Foundry hosted on Azure) [as-of 2026-12-22]
+  [effortpm-dec22, brt-dec22], and on Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5 and
   Sonnet 5.5 (Fable 5 returns 400 for it); a mid-conversation system message, instead of an edit to
-  `system`, on Fable 5.1, Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 4.8, Opus 5 and Sonnet 5.5
-  (not Sonnet 5), on the Claude API, Bedrock and Google Cloud (not Microsoft Foundry); tool additions
+  `system`, on Fable 5.2, Mythos 5.2, Opus 5.6, Sonnet 5.6, Fable 5.1,
+  Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 4.8, Opus 5, Sonnet 5.5 and Haiku 5.5 (not Sonnet 5)
+  [as-of 2026-12-22] [mid-dec22]. Platform tables differ by model: Bedrock support is through
+  `bedrock-runtime` `InvokeModel` for Fable 5.2 and the 5.6 pair, and Microsoft Foundry hosted on
+  Azure lists Sonnet 5.6 but not Opus 5.6 or Fable 5.2 [as-of 2026-12-22] [mid-dec22]; tool additions
   under the `inline-tools-2026-09-15` beta; and thinking blocks passed back unchanged. Claude Code
   keeps its cache across effort changes on Opus 5.5 and Fable 5.1 from v2.1.280, per Latent Space
   ([cross-harness.md](../harnesses/cross-harness.md#3-loading-harness-by-harness)).
@@ -127,7 +155,8 @@ All from Anthropic's prompt-caching, effort, mid-conversation system message and
   Cloud with adaptive thinking and the `mid-conversation-output-config-2026-07-01` beta. A changed
   per-message effort with thinking disabled returns 400 [as-of 2026-10-09] [effort-oct9]. L.
 - **Prices.** A 5-minute write costs 1.25× base input, a 1-hour write 2×, a read 0.1× (0.025× on
-  Fable 5.1 and Mythos 5.1, 0.05× on Opus 5.5 and Sonnet 5.5 [as-of 2026-10-09] [cache-oct9]).
+  Fable 5.2, Mythos 5.2, Fable 5.1 and Mythos 5.1, 0.05× on Opus 5.6, Opus 5.5, Sonnet 5.6 and Sonnet
+  5.5 [as-of 2026-12-22] [price-dec22]).
   Against sending the prefix uncached each time, a
   5-minute entry comes out ahead once one later request reads it, and a 1-hour entry once two do
   (computed from the multipliers). Anthropic estimates that Fable 5.1's read price, 75% below Fable
@@ -318,6 +347,22 @@ These points are this reference's reading of the findings above. They are not or
 
 Read 2026-10-01 unless dated otherwise. Ids in brackets resolve below or in the evidence files.
 
+- [cache-dec22] Anthropic, prompt caching, read 2026-12-22, L
+  <https://platform.claude.com/docs/en/build-with-claude/prompt-caching>.
+- [price-dec22] Anthropic, pricing, read 2026-12-22, L
+  <https://platform.claude.com/docs/en/about-claude/pricing>.
+- [effort-dec22] Anthropic, effort, read 2026-12-22, L
+  <https://platform.claude.com/docs/en/build-with-claude/effort>.
+- [effortpm-dec22] Anthropic, per-message effort, read 2026-12-22, L
+  <https://platform.claude.com/docs/en/build-with-claude/effort-per-message>.
+- [brt-dec22] Anthropic, Claude on Amazon Bedrock (`bedrock-runtime`), read 2026-12-22, L
+  <https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy>.
+- [prefix-dec22] Anthropic, prefix checks, read 2026-12-22, L
+  <https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks>.
+- [mid-dec22] Anthropic, mid-conversation system messages, read 2026-12-22, L
+  <https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages>.
+- [o56-guide-dec22] Anthropic, prompting Claude Opus 5.6, read 2026-12-22, L
+  <https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6>.
 - [cache-oct9] Anthropic, prompt caching, read 2026-10-09, L
   <https://platform.claude.com/docs/en/build-with-claude/prompt-caching>.
 - [effort-oct9] Anthropic, effort, read 2026-10-09, L
