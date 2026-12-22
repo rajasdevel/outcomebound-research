@@ -348,7 +348,7 @@ evidence. The ids are stable; the rank column gives the order.
   `configuration_update` item on GPT-6 models change effort for later turns while keeping the
   cached prefix; a new top-level effort value starts the cache over [chk-claude-caching,
   chk-openai-reasoning]. Anthropic lists per-message effort for Fable 5.2, Opus 5.6 and Sonnet 5.6
-  on supported platforms [as-of 2026-12-22] (L) [chk-56-effort]. The detail is in
+  on supported platforms [as-of 2026-12-22] (L) [chk-56-effortpm]. The detail is in
   [practices/prompt-caching.md](../practices/prompt-caching.md).
 - **Caveat.** Effort names do not map across models [claude-f1, measured-f24].
 
@@ -432,7 +432,8 @@ evidence. The ids are stable; the rank column gives the order.
   earlier message can return 400. Its blocks are also tied to the model: Sonnet 5.5 reads Sonnet 5's
   and older blocks but not those of Opus 5, Opus 5.5, Fable or Mythos, and the API silently drops
   a block the target model cannot read [chk-sonnet-55]. On Fable 5.2, Mythos 5.2, Mythos 5.1, Opus
-  5.6 and Sonnet 5.6 a failed check is a 400 by default on every account,
+  5.6 and Sonnet 5.6 a failed check is a 400 by default on every account, where the platform runs the check
+  (the Claude API and some clouds),
   except for Message Batches items that leave the behaviour unset. No other model reads Opus
   5.6's blocks, and only Opus 5.6 also reads Sonnet 5.6's [as-of 2026-12-22] (L) [chk-56-prefix,
   chk-56-preserved].
@@ -766,7 +767,7 @@ and "Stop" marks advice against.
 | Stop 6 | Narration and formatting rules tuned to one model | R9 | claude-f19, claude-f20, openai-f17, gemini-f25 |
 | Stop 7 | Vague filters in review prompts ("only high severity", "be conservative"): Anthropic's guidance for Opus 4.8, Sonnet 5 and Opus 5 asks for full coverage and filtering in a separate step | — | claude-f13, measured-f14 |
 | Stop 8 | Open-ended thrift ("save tokens", "don't be wasteful"): one harness team reported it made the model refuse ambitious tasks [anec]. The reason is that report, not R8's token trend: the risk lies in the text's own wording | — | openai-f23 |
-| Stop 9 | The current date in shared text: OpenAI advises dropping it, Google recommends date and cutoff for Gemini 3 Flash, so the harness supplies them where a model needs them. Context countdowns are per-model harness configuration: Sonnet 4.5–5 are built for context awareness, and Opus 4.7 task budgets deliberately show one | — | openai-g10, gemini-f23, claude-f25 |
+| Stop 9 | The current date in shared text: OpenAI advises dropping it, Google recommends date and cutoff for Gemini 3 Flash, so the harness supplies them where a model needs them. Context countdowns are per-model harness configuration: only Sonnet 4.5 and Haiku 4.5 get one automatically (context awareness) [as-of 2026-12-22] (L) [chk-56-context]; task budgets, a separate beta, show one on request, as Opus 4.7's do | — | openai-g10, gemini-f23, claude-f25 |
 | Stop 10 | Requiring a structured status block right before a tool call: Gemini-specific, so it belongs in that model's harness or adapter notes (inference) | — | gemini-f14 |
 | Stop 11 | Repeating rules the harness already states, such as Codex's user precedence and its "exceptions … do not automatically require approval" line | R5 | openai-f2, chk-codex-models |
 | Stop 12 | Restating one rule in several files that load together. One model-specific exception: Anthropic's Opus 5 page pairs a conciseness instruction with a short reminder near the end of a long system prompt | R5, R13 | openai-f4, openai-f5, claude-f8, chk-claude-pages |
@@ -1021,6 +1022,8 @@ the corrected claims; `last_checked` stays 2026-09-25.
 - [chk-56-release] <https://platform.claude.com/docs/en/release-notes/overview>, December 21 release of Opus 5.6 and Sonnet 5.6.
 - [chk-56-announce] <https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6>, the announcement.
 - [chk-56-effort] <https://platform.claude.com/docs/en/build-with-claude/effort>, effort defaults and thinking settings.
+- [chk-56-context] <https://platform.claude.com/docs/en/build-with-claude/context-windows>, which models have context awareness.
+- [chk-56-effortpm] <https://platform.claude.com/docs/en/build-with-claude/effort-per-message>, per-message effort and its platforms.
 - [chk-56-prefix] <https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks>, the default 400.
 - [chk-56-preserved] <https://platform.claude.com/docs/en/build-with-claude/preserved-thinking>, which models read which thinking blocks.
 - [chk-o56-new] <https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6>, Opus 5.6 changes.

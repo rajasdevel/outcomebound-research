@@ -157,9 +157,12 @@ to pass. [as-of 2026-12-22] (L) [models-overview]
 ## API surface
 
 **Protocol and ids.** Everything uses the Messages API. From the 4.6 generation on, a model id with no
-date suffix is a pinned snapshot. The Claude API, Claude Platform on AWS, Microsoft Foundry and
-Google Cloud use the same id. The `bedrock-runtime` ids of Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5
-carry a `global.anthropic.` prefix; on `bedrock-mantle`, Haiku 5.5 is
+date suffix is a pinned snapshot. The Claude API, Claude Platform on AWS and
+Anthropic-managed Google Cloud use the same id. Google-managed Google Cloud does too for dateless ids, but
+writes a dated one with `@`, as in `claude-haiku-4-5@20251001`. Microsoft Foundry takes the name of your
+deployment, which starts out as the model id or alias. On `bedrock-runtime`, Fable 5.2, Opus 5.6, Sonnet
+5.6 and Haiku 5.5 are called through inference-profile ids, whose worldwide form starts with
+`global.anthropic.`; on `bedrock-mantle`, Haiku 5.5 is
 `anthropic.claude-haiku-5-5`. The feature tables
 for the other Bedrock endpoint omit the 5.6 models and Fable 5.2, so check support there. Microsoft
 Foundry offers Opus 5.6 hosted on Anthropic; Sonnet 5.6 can also be hosted on Azure, with some
@@ -201,8 +204,10 @@ use does not work with manual extended thinking, `temperature` and `top_p` canno
 and prefill does not work while extended thinking is on. (L) [extended-thinking, page-haiku45]
 
 In place of forced tool use, Anthropic advises `auto` with `strict: true` tools or structured
-outputs, plus a prompt that says when the tool applies; the model may still not call it.
-[as-of 2026-12-22] (L) [migrate-opus56]
+outputs, plus a prompt that says when the tool applies; the model may still not call it. Fable 5.2 and
+Mythos 5.2 offer neither strict tools nor JSON outputs to an organization that uses customer-managed
+encryption keys: there, leave out `strict` and check the input in your code.
+[as-of 2026-12-22] (L) [migrate-opus56, newfable52]
 
 API version `2026-10-21`, which the new major SDKs send by default, rejects the three sampling
 parameters at any value, the default included, and on Haiku 4.5 too. Earlier versions reject a
@@ -247,7 +252,9 @@ capability gain; effort barely changes its reply length. A new top-level effort 
 break some or all of the prompt cache. A per-message change (beta,
 `mid-conversation-output-config-2026-07-01`: a `system` message with empty content and
 `output_config.effort`) keeps the cache. It works on Fable 5.2 and 5.1, Opus 5.6, 5.5 and 5, Sonnet
-5.6 and 5.5 and Haiku 5.5, on platforms that vary by model, and not on Fable 5 or Haiku 4.5. With
+5.6 and 5.5 and Haiku 5.5, on platforms that vary by model
+([table](https://platform.claude.com/docs/en/build-with-claude/effort-per-message#feature-availability)),
+and not on Fable 5 or Haiku 4.5. With
 thinking off it returns 400. [as-of 2026-12-22] (L) [effort, effort-per-message, prompt-fable52,
 models-overview]
 
@@ -258,6 +265,14 @@ thinking block is tied to what preceded it (`system`, `tools` and every earlier 
 and, for some models, to the account. Send each assistant turn back exactly as returned, keep
 `system` and `tools` fixed for a conversation, and put each update in a new message at the end.
 [as-of 2026-12-22] (L) [preserved-thinking, prefix-checks]
+
+One kind of turn is not sent back as it came: a turn in which a server-side fallback took over partway.
+Keep the `fallback` block where it was, everything after the last one, all text, and any server tool use
+that has its result. Leave out what came before that block of these kinds: `tool_use`, thinking,
+`redacted_thinking`, `connector_text` and server tool use with no result. Such a turn needs a
+server-side-fallback beta on the later request too ([send the turn
+back](https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses#send-the-turn-back)).
+[as-of 2026-12-22] (L) [fallback-responses]
 
 **Reading across models.** A model drops a block it cannot read, without an error or a charge, so keep
 sending the whole history; switching back restores it. The same table holds on every platform.
@@ -279,8 +294,9 @@ producing account or a linked one. The account is the organization on Anthropic-
 Foundry, the AWS account on Bedrock and the project on Google-managed. The API can also drop blocks
 that came from an account no longer in good standing. [as-of 2026-12-22] (L) [preserved-thinking]
 
-**The prefix check.** It fails when `system`, `tools` or an earlier message changed after the block
-was made, or when a block between others was removed or moved.
+**The prefix check.** It runs on the Claude API and on some cloud platforms, on requests to a model in the
+table below, and looks only at blocks that such a model made. It fails when `system`, `tools` or an earlier
+message changed after the block was made, or when a block between others was removed or moved.
 
 | Model receiving the request | Default when the check fails |
 | --- | --- |
@@ -342,9 +358,9 @@ depends on the model. [as-of 2026-12-22] (L) [prompt-caching, pricing]
 
 | Tool | Header | Where it works |
 | --- | --- | --- |
-| Compaction on demand (returns a signed summary block) | `compact-2026-09-04` | beta; every 1M model in the table |
+| Compaction on demand (returns a signed summary block) | `compact-2026-09-04` | beta; every 1M model in the table; route limits below |
 | Task budgets (a countdown the model sees; advisory, minimum 20,000) | `task-budgets-2026-03-13` | beta; every 1M model in the table; no Amazon Bedrock platform listed |
-| Mid-conversation `system` messages | none | every 1M model in the table |
+| Mid-conversation `system` messages | none | every 1M model in the table; route limits below |
 | Turn-scoped `system` messages (`clear_at`) | `mid-conversation-system-clear-at-2026-08-21` | beta; same models |
 | Tool addition and removal, in-message definitions | `inline-tools-2026-09-15` | beta; same models, Anthropic-operated routes and Foundry |
 | Tool addition and removal by reference | `mid-conversation-tool-changes-2026-07-01` | beta; also Bedrock and Google-managed |
@@ -355,6 +371,12 @@ depends on the model. [as-of 2026-12-22] (L) [prompt-caching, pricing]
 
 [as-of 2026-12-22] (L) [compaction-on-demand, task-budgets, mid-conversation, effort-per-message,
 fallback-models, fallback-requests]
+
+**Route limits for Fable 5.2, Opus 5.6 and Sonnet 5.6.** On `bedrock-runtime`, system messages and
+compaction on demand work through `InvokeModel`, not Converse, and a beta goes in the `anthropic_beta`
+array of the request body, not in a header. Foundry hosted on Anthropic lists all three models for both
+features; Foundry hosted on Azure lists only Sonnet 5.6. [as-of 2026-12-22] (L) [mid-conversation,
+compaction-on-demand, bedrock-runtime]
 
 Server-side threshold compaction and context editing shorten what the model reads without counting as
 edits. Claude 5.5 and earlier are warned before context editing clears tool results; Opus 5.6 and
@@ -385,7 +407,8 @@ Web search costs $10 per 1,000 searches. Web fetch costs only tokens. Code execu
 Fable 5.2, 5.1 and 5, their Mythos twins and, new with this release, **Opus 5.6** are Covered Models.
 They need 30-day retention unless the organization qualifies for zero data retention (ZDR). Sonnet
 5.6 and Haiku 5.5 are not on the list. A request that does not meet the rule gets a 400 on the Claude
-API (Mythos: 404). For Opus 5.6, Google-managed returns a 403 until data sharing is on. The routes are:
+API (Mythos: 404). For Opus 5.6, Google-managed returns a
+403 until data sharing is on, except for projects approved for ZDR. The routes are:
 
 - enable 30-day retention for one workspace, which then applies to every model in it;
 - Enterprise Frontier Safeguards ZDR (beta), for organizations that qualify;
@@ -393,9 +416,10 @@ API (Mythos: 404). For Opus 5.6, Google-managed returns a 403 until data sharing
   eligibility check. An exemption application covers internal use.
 
 Flagged sessions can be kept for up to 2 years under any arrangement. [as-of 2026-12-22] (L)
-[retention, migrate-opus56] `inference_geo: "us"` multiplies all token prices by 1.1 for Claude 4.6
-and later on the Claude API, Platform on AWS and Google Anthropic-managed, and on Foundry US Data Zone
-deployments. [as-of 2026-12-22] (L) [pricing]
+[retention, migrate-opus56] On the Claude API, Claude Platform on AWS and
+Anthropic-managed Google Cloud, the request parameter `inference_geo: "us"` multiplies all token prices by
+1.1 for Claude 4.6 and later. Foundry has no such switch in the request: there the same 1.1 applies to a
+deployment of the US Data Zone Standard type. [as-of 2026-12-22] (L) [pricing]
 
 Text from Fable 5.1 carries a statistical watermark, and Anthropic said it is added for models
 released after 2026-08-02 and that Opus 5.5 carries it. (L) [ann-fable51, ann-opus55] Release notes of
@@ -429,10 +453,10 @@ Program does not lift these refusals. [as-of 2026-12-22] (L) [categories, newopu
 
 **Other scope changes in 5.6.** Sonnet 5.6 can decline more biology than Sonnet 5.5. Opus 5.6 can
 decline some biology that Opus 5.5 answers and more work on specific parts of LLM development, such as
-pretraining research, and may flag harmless health questions. For the models in general, finding
-vulnerabilities in source code is allowed; high-risk dual-use cyber work is not. [as-of 2026-12-22]
-(L) [categories] Vulnerability discovery in compiled binaries is blocked. [as-of 2026-12-22] (L)
-[card56]
+pretraining research, and may flag harmless health questions. High-risk dual-use cyber work is
+blocked. [as-of 2026-12-22] (L) [categories] The card gives one rule for Opus 5.6, Sonnet 5.6, Opus 5.5,
+Sonnet 5.5 and Fable 5.2: they may look for vulnerabilities in source code but not in compiled binaries.
+[as-of 2026-12-22] (L) [card56, sections 3.2 and 3.4]
 
 **Verification programs.** The Cyber Verification Program covers `cyber` blocks on legitimate security
 work. The Life Sciences Verification Program covers `bio` and is not available on cloud platforms.
@@ -601,8 +625,8 @@ models below the line. It records counter-evidence: expert teams still beat gene
 on automated tests were often small. Sonnet 5.6 stays below CB-2. Remaining risk is rated low with high
 uncertainty. [as-of 2026-12-22] (L) [card56, sections 2.2 and 2.3]
 
-**Wider safeguards.** Both models block dual-use biology research; Sonnet 5.6 is the first Sonnet with
-that block. Opus 5.6 was delayed until the coverage met a higher bar. Cyber classifiers enforce the
+**Wider safeguards.** Dual-use biology research is off limits on both models. For Sonnet that is new.
+Opus 5.6 was delayed until the coverage met a higher bar. Cyber classifiers enforce the
 Opus 5.5 policy with a temporarily wider margin against jailbreaks. Cryptanalysis blocking is wider
 than for Opus 5.5 and Fable 5.2. Narrow blocks cover frontier-model work (accelerator kernels on both;
 pretraining research on Opus 5.6). Consumer and Team plans add harmful-image classifiers with no
@@ -739,6 +763,8 @@ These patterns recur across the models. Each model file has the detail.
 | refusals | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-12-22 |
 | categories | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories | L | 2026-12-22 |
 | fallback-models | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models | L | 2026-12-22 |
+| bedrock-runtime | https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy | L | 2026-12-22 |
+| fallback-responses | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses | L | 2026-12-22 |
 | fallback-requests | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/requests | L | 2026-12-22 |
 | refusal-pricing | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/pricing | L | 2026-12-22 |
 | optim | https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence | L | 2026-12-22 |

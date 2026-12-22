@@ -7,9 +7,12 @@ sources:
   - https://platform.claude.com/docs/en/release-notes/overview (read 2026-12-22)
   - https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22)
   - https://platform.claude.com/docs/en/about-claude/model-deprecations (read 2026-12-22)
-    - https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22)
   - https://platform.claude.com/docs/en/build-with-claude/effort-per-message (read 2026-12-22)
-
+  - https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses (read 2026-12-22)
   - https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6 (read 2026-12-22)
   - https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (read 2026-12-22)
   - https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6 (read 2026-12-22)
@@ -113,7 +116,7 @@ The Opus 5.6 and Sonnet 5.6 prices were checked on 2026-12-22. (L) [price56] The
 checked on 2026-11-24. (L) [price-nov24] Other prices were checked on 2026-11-03. Haiku 5.5 prompt
 length includes uncached input, cache reads and cache writes. (L) [price-nov3]
 
-From the 4.6 generation on, every id is a pinned snapshot with no date suffix; Haiku 4.5 keeps a dated id and a dateless alias that resolves to it. The Models API (`GET /v1/models`) returns `max_input_tokens`, `max_tokens` and a `capabilities` object for each model, so a client can read limits instead of hard-coding them. Anthropic states retirement floors for its own platforms as "not sooner than" a date: Fable 5.1 2027-09-01, Opus 5.5 2027-09-22, Sonnet 5.5 2027-09-28, Haiku 4.5 2026-10-15. Haiku 5.5's floor is 2027-10-07 [as-of 2026-10-09] (L) [haiku-page]. The floor for Opus 5.6 and Sonnet 5.6 is 2027-12-21; Haiku 4.5 was still listed as active although its floor date had passed. [as-of 2026-12-22] (L) [dep56]. Bedrock and Google Cloud set their own dates. The class lineage is in the [maker README](../models/anthropic/README.md). [models]
+From the 4.6 generation on, every id is a pinned snapshot with no date suffix; Haiku 4.5 keeps a dated id and a dateless alias that resolves to it. The Models API (`GET /v1/models`) returns `max_input_tokens`, `max_tokens` and a `capabilities` object for each model, so a client can read limits instead of hard-coding them. Anthropic states retirement floors for its own platforms as "not sooner than" a date: Fable 5.1 2027-09-01, Opus 5.5 2027-09-22, Sonnet 5.5 2027-09-28, Haiku 4.5 2026-10-15. Haiku 5.5's floor is 2027-10-07 [as-of 2026-10-09] (L) [haiku-page]. The floor for Opus 5.6 and Sonnet 5.6 is 2027-12-21; Haiku 4.5 was still listed as active although its floor date had passed. [as-of 2026-12-22] (L) [dep56]. These dates hold for the Claude API, Claude Platform on AWS, Anthropic-managed Google Cloud and Microsoft Foundry; Bedrock and Google-managed Google Cloud set their own. [as-of 2026-12-22] (L) [dep56] The class lineage is in the [maker README](../models/anthropic/README.md). [models]
 
 Fable 5.2 has a retirement floor of 2027-11-09, a 1M-token context window, and a 128k-token synchronous
 output limit. It uses always-on adaptive thinking with API effort defaulting to `high`. The model ID is
@@ -152,7 +155,8 @@ Messages API [as-of 2026-11-03] (L):
 
 - **Structured outputs** are listed on all supported platforms. The current Bedrock Messages guide
   also lists them; the older claim that only `InvokeModel` supports them is no longer supported.
-  [structured-nov3, bed-nov3] **[as-of 2026-12-22]** Claude 5.5 and earlier models guarantee
+  [structured-nov3, bed-nov3] **[as-of 2026-12-22]** With customer-managed encryption keys, Fable 5.2 and
+  Mythos 5.2 have neither JSON outputs nor strict tools (L) [cmek56]. Claude 5.5 and earlier models guarantee
   schema-compliant output, except after a refusal, a `max_tokens` stop or in the letter case of an
   `enum` or `const` value. Opus 5.6 and Sonnet 5.6 do not: a response can end with
   `schema_enforcement_failed` (see the notes below). They accept 256 strict tools per request instead
@@ -187,7 +191,7 @@ Messages API [as-of 2026-11-03] (L):
 Individual pages state model and route restrictions; availability on one route does not establish
 availability on another. [feat-nov3]
 
-Reasoning and effort. The 5-series models think adaptively and take `output_config.effort` with `low`, `medium`, `high`, `xhigh` and `max`; Haiku 4.5 has no effort control and uses manual extended thinking with a token budget. The API default effort is `medium` for Opus 5.6, Opus 5.5, Sonnet 5.6 and Haiku 5.5, and `high` for every other model with effort, Fable 5.2, Fable 5.1 and Sonnet 5.5 among them [as-of 2026-12-22] (L) [effort56]. Anthropic says effort changes thinking, text and tool-call volume together, and that it steers behaviour rather than enforcing a token count. A per-message effort change that keeps the prompt cache needs a beta header. It is supported on Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5 and Haiku 5.5 on the Claude API, Claude Platform on AWS and both Google Cloud routes; Bedrock supports it on Fable 5.1 and Opus 5.5. Sonnet 5.5 with `between_tools` and Haiku 5.5 with `disabled` cannot change effort per message; adaptive thinking permits the change. [as-of 2026-11-03] (L) [effort-nov3] Opus 5.6, Sonnet 5.6 and Fable 5.2 also support it, in beta, on the Claude API, Claude Platform on AWS, both Google Cloud routes, Microsoft Foundry hosted on Anthropic and Bedrock's `bedrock-runtime` route. Of the three, the table for Foundry hosted on Azure lists only Sonnet 5.6. [as-of 2026-12-22] (L) [effortpm56] Changing the top-level value between requests invalidates cached message blocks and can also invalidate tool and system caches, depending on the model; explicitly setting the default is equivalent to omitting it. [as-of 2026-11-03] (L) [cache-nov3] The thinking settings each model accepts, and the fixed-sampling rules, are in the [maker README](../models/anthropic/README.md). [effort, models]
+Reasoning and effort. The 5-series models think adaptively and take `output_config.effort` with `low`, `medium`, `high`, `xhigh` and `max`; Haiku 4.5 has no effort control and uses manual extended thinking with a token budget. The API default effort is `medium` for Opus 5.6, Opus 5.5, Sonnet 5.6 and Haiku 5.5, and `high` for every other model with effort, Fable 5.2, Fable 5.1 and Sonnet 5.5 among them [as-of 2026-12-22] (L) [effort56]. Anthropic says effort changes thinking, text and tool-call volume together, and that it steers behaviour rather than enforcing a token count. A per-message effort change that keeps the prompt cache needs a beta header. It is supported on Fable 5.1, Opus 5.5, Opus 5, Sonnet 5.5 and Haiku 5.5 on the Claude API, Claude Platform on AWS and both Google Cloud routes; Bedrock supports it on Fable 5.1 and Opus 5.5. Sonnet 5.5 with `between_tools` and Haiku 5.5 with `disabled` cannot change effort per message; adaptive thinking permits the change. [as-of 2026-11-03] (L) [effort-nov3] Opus 5.6, Sonnet 5.6 and Fable 5.2 also support it, in beta, on the Claude API, Claude Platform on AWS, both Google Cloud routes, Microsoft Foundry hosted on Anthropic and Bedrock's `bedrock-runtime` route, where the beta value goes in the `anthropic_beta` array of an `InvokeModel` body [brt56]. Of the three, the table for Foundry hosted on Azure lists only Sonnet 5.6. [as-of 2026-12-22] (L) [effortpm56] Changing the top-level value between requests invalidates cached message blocks and can also invalidate tool and system caches, depending on the model; explicitly setting the default is equivalent to omitting it. [as-of 2026-11-03] (L) [cache-nov3] The thinking settings each model accepts, and the fixed-sampling rules, are in the [maker README](../models/anthropic/README.md). [effort, models]
 
 Long context. Every 5-series model has 1M context and 128k synchronous output; Haiku 4.5 has 200k.
 Haiku 5.5 raises prices above 100,000 prompt tokens; the other 5-series models use one rate across the
@@ -281,7 +285,7 @@ Server tools add their own charges: web search is $10 per 1,000 searches, web fe
 - **Rate limits.** Set per organisation and per model class, as requests, input tokens and output tokens per minute, refilled as a token bucket, so a short burst can trip a limit that a per-minute average would not. Tiers are Start, Build, Scale and Custom, with monthly spend caps of $500, $1,000 and $200,000 on the first three; new organisations may begin on a lower Evaluation tier. On 2026-10-03 the Start tier listed 1,000 requests, 2,000,000 input and 400,000 output tokens per minute for each of Opus 5.5, Opus 5, Sonnet 5.5, Sonnet 5 and Haiku 4.5, and one shared bucket of 1,000, 500,000 and 100,000 for Fable 5.1 and Fable 5 together. On 2026-11-03 the Start-tier page lists 4,000 requests per minute for the Fable 5.x shared bucket, Opus 5.5, Sonnet 5.5 and Haiku 5.5; the input and output limits are 500,000 / 100,000 for Fable and 2,000,000 / 400,000 for the other three. (L) [rl-nov3] Uncached input and cache writes count towards the input limit; cache reads do not, on every current model. Reaching a spend cap returns a 429 with no `retry-after`; reaching a cap you set yourself returns a 400. Limits are shared across `inference_geo` values, and a Rate Limits API reads the configured values. Priority Tier capacity is no longer sold. The page excludes Fable 5.1, Haiku 5.5, Opus 5.5, Opus 5, Sonnet 5.5 and Sonnet 5 from Priority Tier, among other models. [as-of 2026-11-03] (L) [st-nov3] [rl, st]
 - **Covered Models [as-of 2026-12-22].** Fable 5.2, 5.1 and 5, Mythos 5.2, 5.1 and 5, and Opus 5.6
   need 30-day retention unless the organization qualifies to use them with zero data retention.
-  Sonnet 5.6 and Haiku 5.5 are not on the list. Under Enterprise Frontier Safeguards ZDR, a
+  Sonnet 5.6 and Haiku 5.5 are not on the list. Under Enterprise Frontier Safeguards ZDR (beta), a
   qualified organization can use the Covered Models. Under the older ZDR arrangement (Legacy ZDR), the listed
   Fable and Mythos models need Anthropic's express authorization. For Opus 5.6 the organization has
   to check its eligibility, and not every one is eligible. An existing Legacy ZDR organization can
@@ -292,7 +296,7 @@ Server tools add their own charges: web search is $10 per 1,000 searches, web fe
   on cloud platforms, where Bedrock and Google keep the retained data in their own environment.
   (L) [ret56, mig-o56]
 - **Regions.** A published list of supported countries and territories (over 150; Ukraine excludes Crimea, Donetsk and Luhansk; the list changes, so read it before relying on it). Inference runs globally by default. `inference_geo: "us"` pins it to US infrastructure on Claude 4.6 and later models, and a workspace can fix `allowed_inference_geos` and `default_inference_geo`. Workspace geo, which sets where data at rest and some tool processing sit, offers only `us`. [reg, dr]
-- **Retention and training.** Conversation content is not retained by default, except for Covered Models [as-of 2026-12-22] (L) [ret56], and Anthropic states that it does not train on commercial inputs and outputs unless the customer explicitly sends feedback or otherwise permits that use. [as-of 2026-11-03] (L) [train-nov3] Content flagged by its safety systems may be kept up to 2 years even under zero retention. Zero data retention is an agreement made per organisation through sales; it does not cover the Console, Managed Agents, the Batch API, the Files API, code execution, Agent Skills or the MCP connector, among others. A HIPAA-ready arrangement with a signed Anthropic BAA covers eligible direct API features and Foundry deployments hosted on Anthropic or Azure when the Azure subscription has the required HIPAA configuration; Claude Platform on AWS is not covered. The API generally rejects ineligible features with a 400, but the eligibility table names client-side tool exceptions that are accepted outside HIPAA readiness. [as-of 2026-11-03] (L) [ret-nov3] JSON schemas used for structured outputs are cached for up to 24 hours and must not hold health information. [ret, train, feat]
+- **Retention and training.** Under the standard commercial policy, Anthropic deletes API inputs and outputs from its systems within 30 days. Four things can change that: a service that lets you hold data longer (such as the Files API), a separate agreement (such as zero data retention), Usage Policy enforcement and the law. [as-of 2026-12-22] (L) [com56] The API documentation also says that conversation content is not retained by default, Covered Models excepted. That sentence is about what each feature stores, so do not read it as zero retention. [as-of 2026-12-22] (L) [ret56] Anthropic states that it does not train on commercial inputs and outputs unless the customer explicitly sends feedback or otherwise permits that use. [as-of 2026-11-03] (L) [train-nov3] Content flagged by its safety systems may be kept up to 2 years even under zero retention. Zero data retention is an agreement made per organisation through sales; it does not cover the Console, Managed Agents, the Batch API, the Files API, code execution, Agent Skills or the MCP connector, among others. A HIPAA-ready arrangement with a signed Anthropic BAA covers eligible features on the Claude API, Claude Platform on AWS and Anthropic-managed Google Cloud, each with its own setup, and Microsoft Foundry when Foundry's own HIPAA requirements are met. [as-of 2026-12-22] (L) [ret56] The API generally rejects ineligible features with a 400, but the eligibility table names client-side tool exceptions that are accepted outside HIPAA readiness. [as-of 2026-11-03] (L) [ret-nov3] JSON schemas used for structured outputs are cached for up to 24 hours and must not hold health information. [ret, train, feat]
 - **Other routes.** On Bedrock and Google-managed Google Cloud the cloud operator is the data processor, and retention and ZDR follow that operator's terms. Anthropic is the data processor on Claude Platform on AWS, Anthropic-managed Google Cloud and Foundry. Claude Platform on AWS and Anthropic-managed Google Cloud follow the direct API's retention policy, with ZDR on request. The present source does not state the previously listed Azure-hosted prompt and metadata exceptions; those details are UNVERIFIED. [as-of 2026-11-03] (L) [ret-nov3, fdy-nov3]
 
 ### Claude API access from limited cloud sandboxes [as-of 2026-12-20]
@@ -322,11 +326,15 @@ in the future. L [refresh-dec20-18].
 
 ## Notes for agents and harnesses
 
-- **Thinking history [as-of 2026-12-22].** On Fable 5.2, Mythos 5.2, Mythos 5.1, Opus 5.6 and
-  Sonnet 5.6, every account gets HTTP 400 by default when a request replays a thinking block after an
-  edit to the preceding system prompt, tools or messages. Message Batches items are the exception: with
+- **Thinking history [as-of 2026-12-22].** On the Claude API and the cloud
+  platforms that run the check, a request to Fable 5.2, Mythos 5.2, Mythos 5.1, Opus 5.6 or Sonnet 5.6
+  gets HTTP 400 by default, on every account, when it replays a thinking block after an edit to the
+  preceding system prompt, tools or messages. Only blocks made by a model with preserved thinking are
+  checked; those of Opus 5 and other models without it are not. Message Batches items are the exception: with
   `prefix_mismatch_behavior` unset they get no error. Fable 5.1, Opus 5.5, Sonnet 5.5 and Haiku 5.5 are
-  marked as a possible 400. Keep the conversation append-only. A block that the target model cannot
+  marked as a possible 400. Keep the conversation append-only. After a server-side fallback in the middle of a stream, the turn has
+  replay rules of its own: keep the `fallback` block in place and leave out the tool calls and thinking
+  that came before it [sfb56]. A block that the target model cannot
   read is dropped without an error or a charge: no other model reads Opus 5.6's blocks, only Opus 5.6
   also reads Sonnet 5.6's, and Fable 5.2's blocks are read by the 5.2 pair and by Opus 5.6. Besides
   its own, Opus 5.6 reads blocks from Fable 5.2, Mythos 5.2, Opus 5.5, Opus 5, Sonnet 5.6, Sonnet 5.5
@@ -354,14 +362,14 @@ server-side fallback and no fallback credit; a retry after its refusal writes th
   `cryptanalysis` goes to Opus 5.5; the pages read give no API target for its other categories. A
   category with no default stays refused. On both, server-side fallback never
   retries `general_harms` or `reasoning_extraction`, even when the request names fallback models. (L) [cat56, mig-s56, mig-o56]
-- **A schema can fail on a 200 [as-of 2026-12-22].** On Opus 5.6 and Sonnet 5.6, check the stop reason
-  first: JSON output is usable only when it is `end_turn`, and a tool call is safe to run only when it is
-  `tool_use`.
-  `schema_enforcement_failed` means the output is missing or unfinished; Bedrock reports a 400 error,
-  or an `error` event when streaming. Discard the output and retry a limited number of times. Read
-  the last `text` block and read fields by key. Allow `null` for a value the source text may lack,
-  and leave about twice the expected output in `max_tokens`. While streaming, expect gaps of up to 30
-  seconds and discard a tool call with no `content_block_stop`. (L) [mig-o56, mig-s56]
+- **A schema can fail on a 200 [as-of 2026-12-22].** A client for Opus 5.6 or Sonnet 5.6 cannot treat
+  success as valid JSON. Parse only after `end_turn` and run a tool only after `tool_use`. On
+  `schema_enforcement_failed` (on Bedrock a 400, or an `error` event in a stream) there is nothing safe
+  to keep, so drop the reply and cap the retries. Four settings make trouble less likely: a `max_tokens`
+  near double the size you expect; `null` permitted wherever the source may have no value; a parser that
+  takes the final `text` block and looks fields up by name; and a stream timeout above 30 seconds. A
+  streamed tool call that never reaches `content_block_stop` is incomplete: do not run it. (L) [mig-o56,
+  mig-s56]
 - **Features differ by route [as-of 2026-11-03].** Batch, Files, code execution, web fetch and the MCP connector differ by route. Anthropic lists structured outputs for the Bedrock Messages integration. [batch-nov3, files-nov3, code-nov3, fetch-nov3, mcp-nov3, bed-nov3]
 - **Caching and throughput.** Cache reads do not count against the input-token limit, so a long shared prefix raises effective throughput. Changes to definitions in the top-level `tools` array invalidate the full prefix; changes to the system prompt invalidate its level and later messages. Changes to thinking settings or top-level effort invalidate message blocks, and can also invalidate tool and system caches depending on the model. An explicit default effort is equivalent to omission. [as-of 2026-11-03] (L) [cache-nov3]
 - **Headers differ by route.** The direct API sends `anthropic-ratelimit-*` headers and may send `retry-after`; not every 429 has that header, and the spend-cap 429 does not. Foundry does not send Anthropic rate-limit headers. [as-of 2026-11-03] (L) [rl-nov3, fdy-nov3]
@@ -383,6 +391,10 @@ The sources below were read on 2026-12-22 for the Opus 5.6 and Sonnet 5.6 change
 | wn-s56 | https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6 | L | 2026-12-22 |
 | mig-s56 | https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide | L | 2026-12-22 |
 | ret56 | https://platform.claude.com/docs/en/manage-claude/api-and-data-retention | L | 2026-12-22 |
+| com56 | https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data (dated 2026-07-01) | L | 2026-12-22 |
+| cmek56 | https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2 | L | 2026-12-22 |
+| brt56 | https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy | L | 2026-12-22 |
+| sfb56 | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/server-side-fallback/responses | L | 2026-12-22 |
 | fast56 | https://platform.claude.com/docs/en/build-with-claude/fast-mode | L | 2026-12-22 |
 | refuse56 | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-12-22 |
 | cat56 | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories | L | 2026-12-22 |

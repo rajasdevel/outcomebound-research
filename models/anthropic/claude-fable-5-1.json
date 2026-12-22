@@ -547,7 +547,7 @@
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "SWE-Bench Pro (Scale V2) below or above high: Scale lists one row, at high",
+    "SWE-Bench Pro (Scale V2) at any effort but high: Scale has one row in each view (Full and HARD), both at high in Claude Code (read 2026-12-22)",
     "Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text",
     "METR 50% time horizon: metr.org/time-horizons (last updated 2026-05-08) lists no Fable model; METR contributed to the system card's AI R&D testing but published no horizon",
     "Aider polyglot, LiveCodeBench: no Claude Fable row found"

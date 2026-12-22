@@ -229,9 +229,10 @@ short titles of the current work in place of the summary. [whats-new, migration]
   wait to see an edit fell about 40 percent at `medium` and about 50 percent at `high` with similar final quality, but
   roughly one edit in ten needed a second release, meaning a defect can be visible for a moment. Anthropic warns against
   it for contracts and spreadsheets: comparable text raised the error count there. [guide]
-- **Claude Code.** Needs version 2.1.354 or later, where `sonnet` resolves to it, with exceptions: a Claude apps gateway
-  session gets it only once the gateway offers it, and on the Bedrock Invoke API, EU and Asia Pacific regions can stay on
-  Sonnet 4.5. Confirm the active model. After a safeguard flag the session stays on the fallback model until you change
+- **Claude Code.** Needs version 2.1.354 or later, where `sonnet` resolves to it, with exceptions. A Claude apps gateway
+  session gets it only once the gateway offers it, EU and Asia Pacific regions of the Bedrock Invoke API can stay on
+  Sonnet 4.5, and Bedrock's Mantle endpoint or an organization's model restrictions can also give an older one
+  ([alias table](https://code.claude.com/docs/en/model-config#model-aliases)). Confirm the active model. After a safeguard flag the session stays on the fallback model until you change
   it back. [claude-code]
 
 ### Long context and retrieval
@@ -242,9 +243,9 @@ short titles of the current work in place of the summary. [whats-new, migration]
   tokens. The 300k batch-output header has no effect on this model. [context-windows, model-page, pricing, migration]
 - **Show it what is left.** In Anthropic's ProgramBench runs (166 tasks) with one 1M window, 60 percent of tasks ran out
   of context before submitting; with the remaining tokens shown after each step, the hidden-test pass rate rose from 80.5
-  to 92.6 percent. Safeguards were on: they affected 1.2 percent of tasks, and a fallback model did nearly all the work
-  on most of those. The runs began a few hours before one safeguard classifier was updated to its launch version. The
-  card states no effort level for them. [sc, p. 230-231]
+  to 92.6 percent. Safeguards were on. They touched 1.2 percent of tasks, most of which are in effect scores of the
+  fallback model. One classifier was not yet the launch version at the start; its update came hours later. The card
+  states no effort level for these runs. [sc, p. 230-231]
 - **Use compaction, not clearing.** Anthropic recommends compaction (beta) for very long agent work. A harness that
   clears old thinking and tool results can make long tasks cost several times as much and occasionally fail to finish.
   [guide]
@@ -328,7 +329,7 @@ prefix, if the model offers it. On Microsoft Foundry you send the deployment nam
 | --- | --- | --- |
 | 1 | `between_tools` (and `disabled`) thinking returns a 400 | Omit `thinking` or send `adaptive`; start at `low`; raise `max_tokens`. If too slow, prompt for less thinking; if still too slow, stay on Sonnet 5.5 with thinking off |
 | 2 | A response can begin with `thinking` blocks, which count toward `max_tokens`; no API error | Read blocks by `type`, not `content[0].text`; send thinking blocks back unchanged in tool loops, empty ones included; handle `stop_reason: "max_tokens"` before any text |
-| 3 | Editing the system prompt, tools or earlier messages before a replayed thinking block returns a 400 by default. Dropping an empty thinking block or a changed MCP tool list can trigger it | Make histories append-only; add instructions as mid-conversation system messages (on `bedrock-runtime`, InvokeModel only, not Converse) and change tools with the separate tool-change beta (`inline-tools-2026-09-15`; on Google-managed Google Cloud, `mid-conversation-tool-changes-2026-07-01`; the page does not say which covers `bedrock-runtime`) [mid-conv]; pin MCP tool lists; apply the other fixes in this table that touch tools only in new conversations; test outside batch, where by default a failing item returns no error and can lose the blocks. Stopgap: header `thinking-binding-controls-2026-08-01` with `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` on every remaining request of that conversation; `input_transformations` lists what was dropped, and output tokens can rise |
+| 3 | Editing the system prompt, tools or earlier messages before a replayed thinking block returns a 400 by default. Dropping an empty thinking block or a changed MCP tool list can trigger it | Make histories append-only; add instructions as mid-conversation system messages (on `bedrock-runtime`, InvokeModel only, not Converse) and change tools with the separate tool-change beta (`inline-tools-2026-09-15` on the Claude API, Claude Platform on AWS, Anthropic-managed Google Cloud and Foundry; `mid-conversation-tool-changes-2026-07-01` on Amazon Bedrock and Google-managed Google Cloud, which only offers or withdraws tools already declared; on `bedrock-runtime` put the value in the body's `anthropic_beta` array) [mid-conv, bedrock-runtime]; pin MCP tool lists; apply the other fixes in this table that touch tools only in new conversations; test outside batch, where by default a failing item returns no error and can lose the blocks. Stopgap: header `thinking-binding-controls-2026-08-01` with `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` on every remaining request of that conversation; `input_transformations` lists what was dropped, and output tokens can rise |
 | 4 | Structured outputs can end with `schema_enforcement_failed` | See Structured output; update the SDK; when streaming, allow gaps of up to 30 seconds and discard tool calls with no `content_block_stop` |
 | 5 | Most nonstandard schema keywords return a 400 | See Structured output |
 | 6 | `computer_20251124` returns a 400 everywhere, including Bedrock, where Sonnet 5.5 accepts it | Move to `computer_toolset_20260801`, update the agent loop for several actions per turn, drop the old beta header and `fine-grained-tool-streaming-2025-05-14` (use `eager_input_streaming` per tool) |
@@ -480,9 +481,9 @@ percent confidence intervals in brackets. [sc, p. 63-82]
 - **Fallback can be forced.** Anthropic reports that adding unrelated cyber content made attackers trigger a fallback
   more than 99.5 percent of the time, with attack success approaching that of the earlier model. With automatic fallback
   on, the injection resistance you have is partly the fallback model's. [sc, p. 4, 90]
-- **Fallback and misuse.** In a separate run of about 500 audit scenarios with safety classifiers on for every model and
-  effort levels pooled (not comparable with the main audit), turning fallbacks on raised the share of severe transcripts
-  for cyberattack help from 0 to 13.0 percent, for violence, drugs or harm to society from 0.8 to 6.0 and for going along
+- **Fallback and misuse.** In a separate audit run with safety classifiers on for every model and effort levels pooled (about
+  500 investigations per bar, and not comparable with the main audit), turning fallbacks on raised the share of
+  transcripts that scored 7 of 10 or worse for cyberattack help from 0 to 13.0 percent, for violence, drugs or harm to society from 0.8 to 6.0 and for going along
   with harmful requests from 1.3 to 6.3. The test sent biology blocks to Sonnet 5; at launch they go to Sonnet 5.5. [sc,
   p. 126-127]
 
@@ -609,6 +610,7 @@ public V2 page [scale] or the Terminal-Bench 4.0 leaderboard [tbench], and METR'
 | mid-conv | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-12-22 |
 | categories | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories | L | 2026-12-22 |
 | refusals | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-12-22 |
+| bedrock-runtime | https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy | L | 2026-12-22 |
 | context-windows | https://platform.claude.com/docs/en/build-with-claude/context-windows | L | 2026-12-22 |
 | models-overview | https://platform.claude.com/docs/en/models/overview | L | 2026-12-22 |
 | best-practices | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | L | 2026-12-22 |

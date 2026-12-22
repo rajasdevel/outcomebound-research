@@ -806,7 +806,8 @@ says (L; runtime behavior not tested):
   and Haiku 5.5; `xhigh` for Opus 4.7; `high` for other models with effort. This is the harness
   default: on the API, Fable 5.2 and Sonnet 5.5 default to `high`
   ([Anthropic API](../providers/anthropic.md#feature-parity)). An environment variable, a level picked
-  in the session, `--effort`, saved settings or an organization default level override it. A
+  in the session, `--effort` or saved settings override it. An organization default level does too, but only
+  while the organization default model is the one in use. A
   top-level `effortLevel` in user settings is ignored for Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2
   and newer models.
 - **Thinking.** It cannot be turned off on Opus 5.5 and later, Sonnet 5.5 and later, Haiku 5.5 or the

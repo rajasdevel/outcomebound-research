@@ -73,7 +73,7 @@ date is given, the text below was read on 2026-10-03. L [next-gen, lifecycle-dec
 | System card | [www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card](https://www.anthropic.com/claude-fable-5-1-mythos-5-1-system-card) |
 | Model page | [platform.claude.com/docs/en/models/fable-5-1/overview](https://platform.claude.com/docs/en/models/fable-5-1/overview) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale V2) below or above high: Scale lists one row, at high; Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text; METR 50% time horizon: metr.org/time-horizons (last updated 2026-05-08) lists no Fable model; METR contributed to the system card's AI R&D testing but published no horizon; Aider polyglot, LiveCodeBench: no Claude Fable row found |
+| Not found | SWE-Bench Pro (Scale V2) at any effort but high: Scale has one row in each view (Full and HARD), both at high in Claude Code (read 2026-12-22); Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text; METR 50% time horizon: metr.org/time-horizons (last updated 2026-05-08) lists no Fable model; METR contributed to the system card's AI R&D testing but published no horizon; Aider polyglot, LiveCodeBench: no Claude Fable row found |
 <!-- card:end -->
 
 ## How to instruct it

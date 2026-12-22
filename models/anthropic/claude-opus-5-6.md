@@ -242,9 +242,11 @@ on the three-task average. Bigger teams also had more compute. [sc, pp. 235-236]
 
 ### Coding
 
-- **Claude Code** needs version 2.1.354 or later, and the `opus` alias then resolves to Opus 5.6, but in Claude
-  apps gateway sessions only once the gateway offers it, and on the Bedrock Invoke API some EU and Asia Pacific
-  regions can keep Opus 5.5, so check the active model. The default effort is `medium`, and a top-level
+- **Claude Code** needs version 2.1.354 or later, and the `opus` alias then resolves to Opus 5.6, with
+  exceptions: Claude apps gateway sessions wait until the gateway offers it, some EU and Asia Pacific regions of
+  the Bedrock Invoke API can keep Opus 5.5, and Bedrock's Mantle endpoint, an organization's model restrictions
+  or a saved `opus` alias with fast mode on can also give an older version ([alias
+  table](https://code.claude.com/docs/en/model-config#model-aliases)). Check the active model. The default effort is `medium`, and a top-level
   `effortLevel` in user settings is ignored for this generation. On a classifier flag Claude Code can re-run
   the request on a fallback model (cyber to Opus 4.8, biology to Opus 5, cryptanalysis and LLM research to Opus
   5.5 on the Anthropic API), and the session then stays on that model until you switch back. A flag can fire on
@@ -347,7 +349,7 @@ Google-managed callers need a global or multi-region endpoint. [mg]
 | Change | Fix |
 | --- | --- |
 | 30-day retention required unless eligible for ZDR: 400 on the Claude API, 403 on Google-managed Google Cloud [ret, wn, mg] | Check eligibility first; or turn on 30-day retention in one workspace and send these calls there (it then applies to everything in that workspace, so Legacy ZDR workloads stay in another, on a model without the requirement); on Google, turn on data sharing (projects approved for ZDR are exempt) |
-| Editing earlier turns returns a 400 by default; omitting an empty thinking block or a changed MCP tool list can also fail the check; in Message Batches a failing item by default raises no error and may simply lose the blocks [mg] | Keep history append-only and send blocks unchanged; add instructions in new `system` messages (on `bedrock-runtime` through InvokeModel only) and change tools there (a separate beta); pin MCP tool lists (beta); as a stopgap, send beta `thinking-binding-controls-2026-08-01` and set `thinking.block_binding.prefix_mismatch_behavior` to `drop_block` on every remaining request [mg, mid] |
+| Editing earlier turns returns a 400 by default; omitting an empty thinking block or a changed MCP tool list can also fail the check; in Message Batches a failing item by default raises no error and may simply lose the blocks [mg] | Keep history append-only and send blocks unchanged; add instructions in new `system` messages (on `bedrock-runtime` through InvokeModel only) and change tools there with a separate beta (`inline-tools-2026-09-15` on the Claude API, Claude Platform on AWS, Anthropic-managed Google Cloud and Foundry; `mid-conversation-tool-changes-2026-07-01` on Amazon Bedrock and Google-managed Google Cloud, which only offers or withdraws tools already declared; on `bedrock-runtime` the value goes in the body's `anthropic_beta` array) [mid, brt]; pin MCP tool lists (beta); as a stopgap, send beta `thinking-binding-controls-2026-08-01` and set `thinking.block_binding.prefix_mismatch_behavior` to `drop_block` on every remaining request [mg, mid] |
 | Schema output can fail (`schema_enforcement_failed`; Bedrock errors) | Check the stop reason before parsing or running a tool; see Structured output |
 | Most nonstandard schema keywords return a 400 | Remove them; replace `nullable` with `anyOf` and a null type |
 | `computer_20251124` rejected on Amazon Bedrock too | Move to `computer_toolset_20260801`, drop the old computer-use beta header, update the agent loop [mg] |
@@ -444,7 +446,7 @@ Anthropic asks API developers to add comparable safeguards, and says the same fo
 disordered eating. [sc, pp. 70-75]
 
 **Agentic misuse** (no production safeguards). In Claude Code it refused 87.5 percent of malicious cyber
-requests (Opus 5.5: 79.0) and completed 98.4 percent of dual-use and benign ones (Opus 5.5: 100); in malicious computer use it
+requests (Opus 5.5: 79.0) and assisted with 98.4 percent of dual-use and benign ones (Opus 5.5: 100); in malicious computer use it
 refused 91.07 percent (83.93). A separate influence-campaign evaluation used a helpful-only variant (reduced
 harmlessness training): Anthropic rates Opus 5.6 Tier 1 for harmful manipulation (automating more than half
 of a campaign's infrastructure steps), with Tier 2 inconclusive. [sc, pp. 3, 84-89]
@@ -611,6 +613,7 @@ above.
 | pt | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking | L | 2026-12-22 |
 | pc | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks | L | 2026-12-22 |
 | mid | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-12-22 |
+| brt | https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy | L | 2026-12-22 |
 | schema | https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules | L | 2026-12-22 |
 | fast | https://platform.claude.com/docs/en/build-with-claude/fast-mode | L | 2026-12-22 |
 | ctx | https://platform.claude.com/docs/en/build-with-claude/context-windows | L | 2026-12-22 |

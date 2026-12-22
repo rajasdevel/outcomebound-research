@@ -196,10 +196,11 @@ Anthropic recommends the model for asynchronous work that needs few updates. [pr
 
 **Tool choice and computer use.** `tool_choice` `any` and `tool` return a 400, including on token counting; `auto` and
 `none` work. For schema-valid tool input, keep `auto`, name the tool in the instruction and set `strict: true`, which
-does not force a call. To require a call on one turn, append after the latest user turn a [mid-conversation system
-message](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) (only on platforms that
-have them) naming the tool, saying it is required and asking the reply to open with it. [new, migration,
-mid-conversation]
+checks the input of a call but does not cause one (not available with customer-managed keys, see [Structured
+output](#structured-output)). When a turn needs the call, Anthropic's advice is a [mid-conversation system
+message](https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages) after the latest user
+turn, on platforms that have them. It names the tool, calls it required and asks for it first in the reply. This is still
+a request under `auto`, so handle a reply with no call. [new, migration, mid-conversation]
 
 Computer use takes `computer_toolset_20260801`; `computer_20251124` works only on Amazon Bedrock. With the advisor tool
 (beta), a Fable 5.2 executor accepts only Fable 5.2 or Mythos 5.2, whose advice comes back encrypted; every executor
@@ -230,8 +231,11 @@ for it. [claude-code]
   regional prices. [pricing, new]
 - Thinking blocks are bound to model, account and preceding content. Trim with context editing or with server-side
   compaction that keeps no earlier turns after the summary; compaction on demand (beta, `compact-2026-09-04`) and
-  mid-conversation tool changes (beta, `inline-tools-2026-09-15`, not on every platform) keep history append-only. [new,
-  prompt]
+  mid-conversation tool changes (beta) keep history append-only. For tool changes, send `inline-tools-2026-09-15` on the
+  Claude API, Claude Platform on AWS, Anthropic-managed Google Cloud and Foundry. On Amazon Bedrock and Google-managed
+  Google Cloud, send `mid-conversation-tool-changes-2026-07-01`, which only offers or withdraws tools already declared.
+  On `bedrock-runtime`, system messages work through InvokeModel only, and a beta value goes in the `anthropic_beta` array
+  of the body. [new, prompt, mid-conversation, bedrock-runtime]
 - On ProgramBench, in a single 1M window with no indication of remaining context, it ran out before submitting on 68
   percent of tasks (Opus 5.5 39, Fable 5.1 28) and scored 85.6 percent, below both. With remaining context shown after
   each step it scored 91.6 (Fable 5.1 86.8, Opus 5.5 91.1). This sits against the guide's budget advice, which rests on
@@ -260,8 +264,9 @@ Text and images in, text out; no audio. Chart and drawing reading without tools 
   Anthropic authorizes it. The announcement adds that eligible enterprise customers can keep using it with zero data
   retention ahead of adopting Enterprise Frontier Safeguards (private beta at launch). [new, migration, announcement]
 - **Ids.** `claude-fable-5-2`; on Bedrock `global.anthropic.claude-fable-5-2` or `us.anthropic.claude-fable-5-2`,
-  `bedrock-runtime` only. Its rate limit is separate from Fable 5.1's. Retirement not sooner than 2027-11-09.
-  [migration, lifecycle]
+  `bedrock-runtime` only. Its rate limit is separate from Fable 5.1's. On Anthropic-operated platforms it will not
+  retire before 2027-11-09, a floor and not a date; Bedrock and Google-managed Google Cloud set their own. [migration,
+  lifecycle]
 
 ### Migrating from the previous generation
 
@@ -269,7 +274,8 @@ Text and images in, text out; no audio. Chart and drawing reading without tools 
 
 1. **Edited history fails.** Replaying a thinking block after `system`, `tools` or an earlier message changed returns a
    400 on every account. Fix: keep `system` and `tools` fixed, only append, return assistant turns as received, make
-   changes with mid-conversation system messages, and trim with context editing or server-side compaction that keeps no
+   changes with mid-conversation system messages where the platform has them (see
+   [Long context](#long-context-and-retrieval)), and trim with context editing or server-side compaction that keeps no
    earlier turns after the summary. A client-side trim or summary that keeps later turns must remove their thinking
    blocks [prompt, prefix-checks]. A tool list that changes through an unpinned MCP connector counts. Stopgap:
    `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` (header `thinking-binding-controls-2026-08-01`),
@@ -300,16 +306,18 @@ only in the producing account or a linked one. [thinking-kept, new, release]
 **From other models** [migration] (the [migration
 guide](https://platform.claude.com/docs/en/models/fable-5-2/migration-guide) has a checklist for each path). From any
 Opus model, remove `speed: "fast"` in Managed Agents and on any platform or hosting where fast mode does not list Fable
-5.2.
+5.2. On Foundry hosted on Anthropic, fast mode is a deployment of its own: call `claude-fable-5-2-fast` and leave out
+`speed`.
 
 - **Fable 5:** forced tool choice now returns a 400; the history, computer-use, advisor and thinking items above apply;
   cache reads fall from $1 to $0.20; Priority Tier is lost (also from Opus 4.8).
 - **Opus 5.5:** the omitted-effort default rises from `medium` to `high`, so set it; price doubles with the same cache
-  read; 30-day retention is mandatory; structured outputs stop under customer-managed keys; handle all refusal
+  read; under Legacy ZDR, confirm eligibility or turn on 30-day retention for a workspace first (see **Data** above);
+  structured outputs stop under customer-managed keys; handle all refusal
   categories and check `fallbacks` lists; rate limits are lower.
 - **Opus 5.6:** as from 5.5; finish on 5.6 any conversation that needs its thinking, replace `claude-opus-5-5` if named
   as a fallback, and check schema limits.
-- **Opus 5:** the forced-tool-choice, history, computer-use and advisor items above; 30-day retention is mandatory;
+- **Opus 5:** the forced-tool-choice, history, computer-use and advisor items above; the same retention check;
   structured outputs stop under customer-managed keys; price rises from $5 / $25 while cache reads fall from $0.50; rate
   limits are lower; handle all refusal categories and check `fallbacks` lists. Also remove `thinking: {"type":
   "disabled"}`, read content blocks by type, revisit `max_tokens` and render progress notes from thinking blocks.
@@ -317,12 +325,14 @@ Opus model, remove `speed: "fast"` in Managed Agents and on any platform or host
   to 512 tokens, from 1,024 on Opus 4.8 and 4.1, 2,048 on 4.7 and 4,096 on 4.6 and 4.5 [caching]; advisor advice can no longer be read; `speed: "fast"`, an error on 4.8, now runs at fast
   prices where supported.
   - From 4.7 or earlier: drop context-window beta headers; send instruction updates as mid-conversation system messages
-    instead of rebuilding history.
+    instead of rebuilding history, on platforms that have them.
   - From 4.6 or earlier: remove sampling parameters and thinking budgets; recount tokens; budget for higher image
     resolution and update coordinate rescaling.
-  - From 4.5 or earlier: replace prefills and `output_format`; parse tool input with a standard JSON parser; remove the
-    `effort-2025-11-24`, `interleaved-thinking-2025-05-14` and `fine-grained-tool-streaming-2025-05-14` headers (turn
-    fine-grained streaming on for each tool that needs it).
+  - From 4.5 or earlier: move prefill text into system prompt instructions; rename `output_format` to
+    `output_config.format` (with customer-managed keys, send neither and check the JSON in your code); parse tool input
+    with a standard JSON parser; remove the `effort-2025-11-24`, `interleaved-thinking-2025-05-14` and
+    `fine-grained-tool-streaming-2025-05-14` headers, and set `eager_input_streaming: true` on each of your tools that
+    needs fine-grained streaming.
   - From 4.1 or earlier: move to the latest text editor (name `str_replace_based_edit_tool`, no `undo_edit`), code
     execution and computer use tools; handle the `refusal` and `model_context_window_exceeded` stop reasons; allow
     trailing newlines in exact-matched string parameters; remove the `token-efficient-tools-2025-02-19` and
@@ -607,4 +617,5 @@ The coding index page names Terminal-Bench 4.1 as a component, while its row dat
 | metr | https://metr.org/time-horizons/ | M | 2026-12-22 |
 | models-overview | https://platform.claude.com/docs/en/models/overview | L | 2026-12-22 |
 | prefix-checks | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks | L | 2026-12-22 |
+| bedrock-runtime | https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy | L | 2026-12-22 |
 | mid-conversation | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-12-22 |

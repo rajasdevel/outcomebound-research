@@ -111,7 +111,7 @@
           "confidence": "high"
         }
       ],
-      "basis": "Inferred: Scale 25.5 against 88.2 for Sonnet 5, both in the HARD view [scale-swe-pro-v2]; Anthropic places it for high-volume work with checkable outputs, GPQA 63 against 92 for Opus 5.5 [anthropic-optimizing-cost]. The row expires: the retirement floor is 2026-10-15 and Haiku 5.5 is unplaced. The Scale effort label (xhigh) is unexplained for a model with no effort parameter.",
+      "basis": "Inferred: Scale 25.5 against 88.2 for Sonnet 5, both in the HARD view [scale-swe-pro-v2]; Anthropic places it for high-volume work with checkable outputs, GPQA 63 against 92 for Opus 5.5 [anthropic-optimizing-cost]. Its retirement floor, 2026-10-15, has passed, but Anthropic still listed it as active on 2026-12-22; Haiku 5.5 is unplaced. The Scale effort label (xhigh) is unexplained for a model with no effort parameter.",
       "notes": []
     },
     "claude-opus-5-5": {
@@ -138,7 +138,7 @@
           "confidence": "medium"
         }
       ],
-      "basis": "Inferred. In Scale's HARD view Sonnet 5 scored 88.2 at xhigh in Claude Code, 4 below Fable 5.1 [scale-swe-pro-v2]. As of 2026-12-22 Scale also lists Sonnet 5.5 at xhigh under mini-swe-agent: 70.59 HARD and 95.79 Full. The HARD figure is between GLM-5.3's 84.3 (design) and Gemini 3.8 Flash's 58.8 (spec); it was read after this placement and the placement was not tested against it. Cursor and Cognition results that Anthropic reports put 5.5 near Opus 5.5 on CursorBench (55.5 against 57.8) and below it on FrontierCode (46.2 against 54.4) [announce-sonnet-5-5]; Anthropic sends the hardest long-horizon work to Opus [sonnet-5-5-guide]. Design is conservative; promotion to outcome waits for an eval (inferred).",
+      "basis": "Inferred. In Scale's HARD view Sonnet 5 scored 88.2 at xhigh in Claude Code, 4 below Fable 5.1 [scale-swe-pro-v2]. As of 2026-12-22 Scale also lists Sonnet 5.5 at xhigh under mini-swe-agent: 70.59 HARD and 95.79 Full. The HARD figure is between GLM-5.3's 84.3 (design) and Gemini 3.8 Flash's 58.8 (spec); it was read after this placement and the placement was not tested against it. Cursor and Cognition results that Anthropic reports put 5.5 near Opus 5.5 on CursorBench (55.5 against 57.8, both at max) and below it on FrontierCode (46.2 at max and 52.1 at xhigh, its best, against 54.4 for Opus 5.5 at max) [announce-sonnet-5-5]; Anthropic sends the hardest long-horizon work to Opus [sonnet-5-5-guide]. Design is conservative; promotion to outcome waits for an eval (inferred).",
       "notes": []
     },
     "composer-2.5": {

@@ -109,8 +109,9 @@ Check whether the client rewrites the prefix before moving a session to these mo
 cache read costs 0.05 times base input ($0.20 per Mtok on Opus 5.6, $0.10 on Sonnet 5.6). Writes cost
 the usual 1.25 times (5 minutes) and 2 times (1 hour) [cache-dec22, price-dec22]. On both, an edit to
 the system prompt, tools or an earlier message before a replayed thinking block returns HTTP 400 by
-default, except in Message Batches items that leave `prefix_mismatch_behavior` unset [prefix-dec22]. Both take a mid-conversation system message [mid-dec22], and a per-message
-effort change (beta) on supported platforms [effortpm-dec22]. L.
+default, except in Message Batches items that leave `prefix_mismatch_behavior` unset [prefix-dec22]. On supported platforms both
+take a mid-conversation system message [mid-dec22] and a per-message effort change (beta)
+[effortpm-dec22]; the platforms are in "What keeps it" below. L.
 
 **Long commands [as-of 2026-12-22].** Anthropic's Opus 5.6 guide says the model may run long commands
 or tests more often, and the 5-minute entry can expire while one runs. Where commands take longer
@@ -138,8 +139,9 @@ All from Anthropic's prompt-caching, effort, mid-conversation system message and
   from its position on. Caches are per model.
 - **What keeps it.** A per-message effort change (beta) on Fable 5.2, Opus 5.6 and Sonnet 5.6
   (Claude API, Claude Platform on AWS, both Google Cloud routes, Foundry hosted on Anthropic and
-  `bedrock-runtime`; of the three, only Sonnet 5.6 on Foundry hosted on Azure) [as-of 2026-12-22]
-  [effortpm-dec22], and on Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5 and
+  `bedrock-runtime`, there with the beta value in the `anthropic_beta` array of an `InvokeModel` body; of
+  the three, only Sonnet 5.6 on Foundry hosted on Azure) [as-of 2026-12-22]
+  [effortpm-dec22, brt-dec22], and on Fable 5.1, Mythos 5.1, Opus 5.5, Opus 5 and
   Sonnet 5.5 (Fable 5 returns 400 for it); a mid-conversation system message, instead of an edit to
   `system`, on Fable 5.2, Mythos 5.2, Opus 5.6, Sonnet 5.6, Fable 5.1,
   Mythos 5.1, Fable 5, Mythos 5, Opus 5.5, Opus 4.8, Opus 5, Sonnet 5.5 and Haiku 5.5 (not Sonnet 5)
@@ -353,6 +355,8 @@ Read 2026-10-01 unless dated otherwise. Ids in brackets resolve below or in the 
   <https://platform.claude.com/docs/en/build-with-claude/effort>.
 - [effortpm-dec22] Anthropic, per-message effort, read 2026-12-22, L
   <https://platform.claude.com/docs/en/build-with-claude/effort-per-message>.
+- [brt-dec22] Anthropic, Claude on Amazon Bedrock (`bedrock-runtime`), read 2026-12-22, L
+  <https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy>.
 - [prefix-dec22] Anthropic, prefix checks, read 2026-12-22, L
   <https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks>.
 - [mid-dec22] Anthropic, mid-conversation system messages, read 2026-12-22, L

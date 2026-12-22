@@ -121,9 +121,10 @@ wording, which stays in the guides. The figures below are Anthropic's own tests.
   make unrequested changes; its guide's fix for questions made wrong guesses and unrequested edits
   more likely in testing [cl-s56]. Models: [Opus 5.6](../models/anthropic/claude-opus-5-6.md#tools-and-agents),
   [Sonnet 5.6](../models/anthropic/claude-sonnet-5-6.md#tools-and-agents).
-- **Long runs and caching.** For slow commands, a repeated reminder in a system message to run
-  independent parts in parallel cut Opus 5.6's average time by about 15 percent, with similar quality
-  and slightly higher cost. The 1-hour cache cut the cost of such tasks by about 20 to
+- **Long runs and caching.** Opus 5.6 can spend much of a task waiting for tests and builds.
+  Anthropic's remedy is a system message, sent again while commands stay slow, that tells it to split them
+  and run the parts together. Runs took about 15 percent less time on average, for a little more money and
+  no clear quality change. The 1-hour cache cut the cost of such tasks by about 20 to
   25 percent [cl-o56]
   ([prompt-caching.md](prompt-caching.md#2-anthropic-volatile)). Compaction (beta) needs more output
   room on Opus 5.6: at least 16,000 tokens, and 64,000 at `xhigh` or `max` [cl-o56]. Sonnet 5.6 can fill the window on long agent tasks, and
@@ -253,7 +254,7 @@ Other open-weight models use their own controls. Inkling takes a number from 0 t
 - Anthropic says not to ask for the reasoning in the reply on its recent Claude models, Opus 5.6 and Sonnet 5.6 included [as-of 2026-12-22] [cl-o56] [cl-s56]. Its classifiers can decline such a request with `reasoning_extraction`. This covers prompts, instruction files, tool descriptions and schema fields that ask for reasoning [cl-so] [Anthropic README](../models/anthropic/README.md#family-wide-behaviour).
 - OpenAI advises against chain-of-thought prompts for o-series models. It says "think step by step" may not help and can sometimes hinder [oa-rbp]. No OpenAI page read says whether this still holds for GPT-6.
 - OpenAI advises against prescribing every step. It says to give the task, the constraints and the output format [oa-reason].
-- Anthropic advises against changing the top-level effort in a cached conversation, because it restarts the cache. Per-message effort keeps the cache on Fable 5.1, Opus 5.5, Opus 5 and Sonnet 5.5 [cl-effort], and on Fable 5.2, Opus 5.6 and Sonnet 5.6 on supported platforms [as-of 2026-12-22] [cl-effort-dec22]. Haiku 5.5 also supports it with adaptive thinking, on the Claude API and Google Cloud through the `mid-conversation-output-config-2026-07-01` beta [as-of 2026-10-09] [cl-effort-oct9]. OpenAI offers `configuration_update` items for the same purpose [oa-reason]. Moonshot says to set effort before the conversation starts [km-tools].
+- Anthropic advises against changing the top-level effort in a cached conversation, because it restarts the cache. Per-message effort keeps the cache on Fable 5.1, Opus 5.5, Opus 5 and Sonnet 5.5 [cl-effort], and on Fable 5.2, Opus 5.6 and Sonnet 5.6 on supported platforms [as-of 2026-12-22] [cl-effortpm-dec22]. Haiku 5.5 also supports it with adaptive thinking, on the Claude API and Google Cloud through the `mid-conversation-output-config-2026-07-01` beta [as-of 2026-10-09] [cl-effort-oct9]. OpenAI offers `configuration_update` items for the same purpose [oa-reason]. Moonshot says to set effort before the conversation starts [km-tools].
 - Anthropic advises against carrying a prompt line across a model change without a test. It says "think carefully" lines in chat prompts can go on Opus 5.5, and removing one made replies start sooner with no clear loss [cl-o55]. For Sonnet 5.5 Anthropic adds an end-of-prompt line, "Think the problem through before you answer", for tasks that need working out but return JSON [cl-s55].
 - Some open-weight makers write the effort setting as text in the prompt. Qwen, DeepSeek and Moonshot do so. See [Qwen3.8-27B](../models/alibaba/qwen3.8-27b.md#reasoning-and-effort), [DeepSeek V4.1-Flash](../models/deepseek/deepseek-flash.md#reasoning-and-effort) and [Kimi K3](../models/moonshot/kimi-k3.md#setting-up-the-prompt).
 
@@ -497,6 +498,7 @@ Every source below was read on 2026-10-03 unless another date is given. Kinds: L
 | cl-o56-mig | https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (read 2026-12-22) | L |
 | cl-s56-mig | https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide (read 2026-12-22) | L |
 | cl-effort-dec22 | https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22) | L |
+| cl-effortpm-dec22 | https://platform.claude.com/docs/en/build-with-claude/effort-per-message (read 2026-12-22) | L |
 | cl-prefix-dec22 | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks (read 2026-12-22) | L |
 | cl-cache-dec22 | https://platform.claude.com/docs/en/build-with-claude/prompt-caching (read 2026-12-22) | L |
 | cl-price-dec22 | https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22) | L |
