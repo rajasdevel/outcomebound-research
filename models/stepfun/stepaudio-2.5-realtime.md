@@ -10,6 +10,8 @@ sources:
   - https://www.llmreference.com/model/step-audio-2-5-realtime/stepfun
   - https://artificialanalysis.ai/speech-to-speech
   - https://platform.stepfun.ai/docs/en/guides/model-migration (read 2026-12-22)
+  - https://platform.stepfun.ai/docs/en/guides/pricing/details (read 2026-12-22)
+  - https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (read 2026-12-22)
 ---
 
 # StepAudio 2.5 Realtime
@@ -105,7 +107,14 @@ The reference documents no sampling parameter. The endpoint is `wss://api.stepfu
 
 ### Migrating from the previous generation
 
-This is the earlier generation of the class in this library. StepFun's pricing page also lists older speech models, such as `step-audio-2` and `step-1o-audio`, which have no file here. Moving to the 3 preview changes the model name, removes the token price for now and adds full-duplex behaviour [step-pricing].
+This is the earlier generation of the class in this library. [as-of 2026-12-22] StepFun names `stepaudio-3-realtime` as the replacement
+([lifecycle](https://platform.stepfun.ai/docs/en/guides/model-migration), read 2026-12-22). The event protocol differs, so change the session
+settings, audio format, interruption handling and tool calls [step-migration-dec22]. Billing changes from tokens to session time: US$0.125 per
+session minute, with user and model speech both counted. Session time is rounded up to the next whole second, with a one-second minimum
+([pricing](https://platform.stepfun.ai/docs/en/guides/pricing/details), read 2026-12-22) [step-pricing-dec22]. Do not move to `stepaudio-3-realtime-preview`: StepFun stops that id on
+2026-12-31 (UTC+8) ([release notice](https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release), read 2026-12-22) [step-release-dec22]. On 2026-10-03 the pricing page also listed older speech
+models, such as `step-audio-2` and `step-1o-audio`, which have no file here [step-pricing]; on 2026-12-22 it no longer listed those two
+[step-pricing-dec22].
 
 ## What the system card reports
 
@@ -135,3 +144,5 @@ None recorded. The technical report claims that the model matches or exceeds spe
 - [llmreference-step25] https://www.llmreference.com/model/step-audio-2-5-realtime/stepfun (kind A, read 2026-10-03)
 - [aa-s2s] https://artificialanalysis.ai/speech-to-speech (kind M, read 2026-10-03)
 - [step-migration-dec22] https://platform.stepfun.ai/docs/en/guides/model-migration (kind L, read 2026-12-22)
+- [step-pricing-dec22] https://platform.stepfun.ai/docs/en/guides/pricing/details (kind L, read 2026-12-22)
+- [step-release-dec22] https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (kind L, read 2026-12-22)

@@ -23,6 +23,7 @@ sources:
   - https://docs.mistral.ai/capabilities/vision/
   - https://docs.mistral.ai/capabilities/guardrailing/
   - https://docs.mistral.ai/inference/model-lifecycle
+  - https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
   - https://docs.mistral.ai/inference/deployment/cloud-deployments/amazon_bedrock
   - https://legal.mistral.ai/ai-governance/models/mistral-large-3
   - https://legal.mistral.ai/documents/Mistral%20Large%203%20-%20Technical%20Documentation%20for%20Downstream%20Providers.pdf
@@ -152,7 +153,8 @@ Mistral's guidance for Large 3 is a short "recommended settings" list in the mod
 - **Temperature.** Below 0.1 for daily-driver and production use; higher values may be tried for creative work. This is much lower
   than the 0.0 to 0.7 range the API reference recommends, and the card tells developers to experiment [hf-large-3, mistral-chat-api].
 - **`n`.** Mistral's sampling page says Large 3 (`mistral-large-2512`) does not support multiple completions [mistral-sampling-docs].
-- **Aliases.** `mistral-large-latest` points to the newest General Availability Large; the pinned id is `mistral-large-2512`
+- **Aliases.** `mistral-large-latest` points to the latest Large version across generations [as-of 2026-12-22] ([lifecycle](https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt), read 2026-12-22),
+  which is now [Large 4](mistral-large-4.md); the pinned id is `mistral-large-2512`
   [mistral-lifecycle, mistral-large-docs].
 - Price $0.50 input and $1.50 output per million tokens; cached input is billed at 10% of input and batch at 50% off
   [mistral-large-docs, mistral-chat-api, mistral-pricing].

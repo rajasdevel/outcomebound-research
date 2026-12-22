@@ -46,7 +46,7 @@ image and music; the paid music APIs have been closed to new users since 2026-08
 | Model file | API id | Note |
 | --- | --- | --- |
 | [MiniMax-M4](../models/minimax/MiniMax-M4.md) | `MiniMax-M4` | [as-of 2026-12-22] 1M context; released 2026-12-03 [release-1222] |
-| [MiniMax-M4-Highspeed](../models/minimax/MiniMax-M4-Highspeed.md) | `MiniMax-M4-Highspeed` | [as-of 2026-12-22] the same performance as M4 and about 2 to 3 times the output speed, by MiniMax's claim; pay-as-you-go only |
+| [MiniMax-M4-Highspeed](../models/minimax/MiniMax-M4-Highspeed.md) | `MiniMax-M4-Highspeed` | [as-of 2026-12-22] the same performance as M4 and about 2 to 3 times the output speed, by MiniMax's claim; pay-as-you-go only [model-list-1222] |
 | [MiniMax-M3.1-Flash](../models/minimax/MiniMax-M3.1-Flash.md) | `MiniMax-M3.1-Flash` | 1M context; pay-as-you-go, M Plan and MiniMax Code; the retired preview id is served by this model |
 | [MiniMax-M3](../models/minimax/MiniMax-M3.md) | `MiniMax-M3` | 1M context; pay-as-you-go |
 | [MiniMax-M2.7](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/minimax/MiniMax-M2.7.md) | `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` | 204,800 context; retired [as-of 2026-12-22] |
@@ -81,8 +81,8 @@ First-party; the field-by-field reference is in the maker README. What the pages
 
 ## Pricing
 
-[as-of 2026-12-22] Per million tokens (input, output, cache read): M4 $0.80, $3.10, $0.05 ($1.20, $4.65, $0.075 on US
-hosting); M4 Highspeed, pay-as-you-go only, $1.60, $6.20, $0.10 ($2.40, $9.30, $0.15 on US hosting). [pricing-1222]
+[as-of 2026-12-22] Pay-as-you-go, per million tokens (input, output, cache read): M4 $0.80, $3.10, $0.05 ($1.20, $4.65, $0.075 on US
+hosting); M4 Highspeed $1.60, $6.20, $0.10 ($2.40, $9.30, $0.15 on US hosting). [pricing-1222]
 
 Per token on pay-as-you-go with separate rates by model and context band: M3 lists $0.30 per million input tokens up to 512k and $0.60 above, with output from $1.20 to $2.40 and cache reads from $0.06 to $0.12, all shown after a "Permanent 50% off" discount. [as-of 2026-10-31] M3.1 Flash lists a flat $0.15 input, $0.60 output and $0.015 cache read, with no context band; the page no longer lists M2.7, M2.5 or M2.1. The priority tier, on M3, multiplies rates by 1.5. Other services bill separately: web search at $0.01 per request, speech recognition at $0.38 per hour, text-to-speech from $60 to $100 per million characters, image generation per image and video from $0.08 to $0.13 per second. Per-model prices are in the model files. [pricing, pricing-1031, models-intro]
 

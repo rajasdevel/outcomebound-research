@@ -153,8 +153,10 @@ coding-agent or agent-design guide for it [hf-large-4, mistral-large-4-docs].
 - **Temperature and top-p.** `temperature=1.0` and `top_p=0.95` at every effort level; the generation config ships the
   same values [hf-large-4, hf-large-4-config]. This is a large change from Large 3, whose card asked for a temperature
   below 0.1.
-- **Ids and aliases.** `mistral-large-4` and `mistral-large-4-0`. On 2026-10-31 the `mistral-large-latest` alias is still
-  listed on the Large 3 page, not on the Large 4 page [mistral-large-4-docs, mistral-large-3-docs].
+- **Ids and aliases.** The model page gives the API ids `mistral-large-4`, `mistral-large-4-0` and
+  `mistral-large-latest`, and the aliases `mistral-large-4-0` and `mistral-large` [as-of 2026-12-22]
+  [mistral-large-4-page-dec22]. On 2026-10-31 `mistral-large-latest` was still listed on the Large 3 page, not on the
+  Large 4 page [mistral-large-4-docs, mistral-large-3-docs].
 - **Speculative decoding.** The checkpoint has an embedded DSpark draft head (three draft layers that propose blocks of
   three tokens). Mistral measured up to 1.9 times the throughput and says the target outputs do not change. Enable it with
   a vLLM `--speculative-config` of method `dspark` and three speculative tokens, or SGLang's
@@ -236,9 +238,11 @@ state the effort level or harness for most of these numbers.
 
 ## Open questions
 
-- Whether the API ids now serve the improved checkpoint of 2026-10-29. The docs page still shows version 26.10 dated
-  2026-10-06.
-- When the model reaches General Availability, and whether `mistral-large-latest` then moves to it.
+- Which checkpoint the API ids serve, and whether it is the improved one of 2026-10-29. The model page gives version
+  26.10 and the release date 2026-10-05 [as-of 2026-12-22] [mistral-large-4-page-dec22]; the changelog dates the public
+  preview 2026-10-06 [mistral-changelog].
+- The date on which General Availability began. The model page gives the status GA and no date for it
+  [as-of 2026-12-22] [mistral-large-4-page-dec22].
 - The knowledge cut-off and a maximum output length.
 - The content of the announced technical report, and whether it includes safety evaluations beyond cyber.
 - Whether the replay rule for reasoning on the Mistral reasoning page applies to Large 4.

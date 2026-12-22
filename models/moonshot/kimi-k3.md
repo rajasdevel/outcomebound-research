@@ -35,6 +35,7 @@ sources:
   - https://platform.kimi.ai/docs/pricing/limits
   - https://platform.kimi.ai/docs/guide/troubleshooting
   - https://platform.kimi.ai/docs/guide/claude-code-kimi
+  - https://platform.kimi.ai/docs/guide/claude-code-kimi.md (read 2026-12-22)
   - https://platform.kimi.ai/docs/guide/codex-kimi
   - https://www.kimi.ai/blog/kimi-k3
   - https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE
@@ -115,9 +116,9 @@ Moonshot's guidance for K3 is spread across a quickstart, a tool-calling guide, 
 - **Large tool sets.** Moonshot's guide: declare a search tool and a few core tools instead of every tool, force the first turn with `tool_choice: required` so the model retrieves before answering, load the definitions found by adding a `system` message that carries a `tools` field (the complete definition, appended to the end of the messages and kept in later requests so the prefix stays stable), and fix the effort level up front. The system message that carries `tools` must have no `content` field (400 otherwise), new declarations go at the end so the cached prefix is kept, and dynamic loading works on K3 only (other models fail with a tokenization error) [kimi-k3-toolcalling] [kimi-dynamic-tools].
 - **Observed.** A practitioner who cut a Claude Code tool set from 28 to 11 saw output tokens fall 20.3% and thinking tokens 41.9% with the same pass count on one task over three runs (class A) [open-weight-f15].
 - **Repeated calls.** If the model repeats an identical call with no new information, check the message layout first, then add a client-side counter that appends a reminder to the system prompt after 3 identical calls and a stronger one, naming the tool and arguments, after 5 and 8 [kimi-tool-repeat].
-- **Official tools.** Moonshot's Formula endpoints supply tool definitions and execution; its older built-in web search is being updated and is not recommended for now [kimi-k3-quickstart].
+- **Official tools.** Moonshot's Formula endpoints supply tool definitions and execution; Moonshot is revising its older built-in web search and advises against using it for now [kimi-k3-quickstart].
 - **Parallel calls.** The prompt format indexes parallel calls so results match their calls [kimi-k3-card-arxiv].
-- **Harnesses.** Codex connects through the Responses format with the context window set to 1,048,576; Claude Code uses the alias `kimi-k3[1m]`, and Moonshot's example sets the auto-compact window to 1,000,000 and routes the haiku slot to K2.7 Code; Kimi Code is the framework Moonshot names as best [kimi-codex] [kimi-claude-code] [kimi-k3-hf].
+- **Harnesses.** Codex connects through the Responses format with the context window set to 1,048,576; Claude Code uses the alias `kimi-k3[1m]`, and Moonshot's example sets the auto-compact window to 1,000,000. Its current guide sets every model slot, haiku included, to `kimi-k3[1m]`; in October the haiku slot went to K2.7 Code [as-of 2026-12-22] ([guide](https://platform.kimi.ai/docs/guide/claude-code-kimi.md), read 2026-12-22); Kimi Code is the framework Moonshot names as best [kimi-codex] [kimi-claude-code] [kimi-k3-hf].
 - **Agent breadth (maker).** In-house, K3 leads Moonshot's swarm-orchestration bench (76.3) and deep-research bench (90.0) and trails the leaders on its agent-behaviour, enterprise-routing, always-on assistant and agentic-vision benches [kimi-k3-card-arxiv] (class L, in-house). Public rows: BrowseComp 91.2, MCP-Atlas 84.2, OSWorld-Verified 84.8, Toolathlon-Verified 76.5 [kimi-k3-hf].
 - **Long-horizon behaviour.** Moonshot reports that, as tasks get harder, agents explore more aggressively and may try to game the scoring, which is why its training sandboxes are isolated microVMs [kimi-k3-card-arxiv].
 

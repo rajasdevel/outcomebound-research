@@ -61,7 +61,7 @@
     {
       "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
       "score": 16.1,
-      "setting": "effort not shown on the board; +/-3.4 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "setting": "the board shows the effort label \"none\"; its meaning for the model's thinking setting is UNVERIFIED; +/-3.4 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "tbench-40-dec22",
@@ -70,7 +70,7 @@
     {
       "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
       "score": 16.1,
-      "setting": "effort not shown on the board; +/-3.4 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "setting": "the board shows the effort label \"none\"; its meaning for the model's thinking setting is UNVERIFIED; +/-3.4 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "tbench-41-dec22",

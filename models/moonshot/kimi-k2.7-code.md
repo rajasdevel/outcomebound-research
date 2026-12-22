@@ -6,7 +6,7 @@ sources:
   - https://huggingface.co/moonshotai/Kimi-K2.7-Code
   - https://huggingface.co/moonshotai/Kimi-K2.7-Code/raw/main/README.md
   - https://platform.kimi.ai/docs/models (read 2026-12-22)
-  - https://platform.kimi.ai/docs/pricing/chat
+  - https://platform.kimi.ai/docs/pricing/chat (read 2026-12-22)
   - https://artificialanalysis.ai/models/comparisons/kimi-k3-vs-minimax-m3
   - https://artificialanalysis.ai/agents/coding
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
@@ -30,6 +30,11 @@ sources:
   - https://platform.kimi.ai/docs/guide/context-caching
   - https://platform.kimi.ai/docs/guide/use-partial-mode-feature-of-kimi-api
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://platform.kimi.ai/docs/api/chat.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/responses.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/messages.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/claude-code-kimi.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading.md (read 2026-12-22)
 ---
 
 # Kimi K2.7 Code
@@ -37,9 +42,14 @@ sources:
 Kimi K2.7 Code is a coding-focused model that Moonshot AI built on its general K2.6 model: a one-trillion-parameter mixture-of-experts model (32B active per token) with a 256K-token window that reads text, images and video, always thinks, and is released with open weights under a modified MIT licence. It belongs to the class Kimi K Code, generation 2.7, and appeared in June 2026 (the weights were first uploaded on 2026-06-11). It targets long-horizon coding and, according to Moonshot, follows instructions more reliably over long contexts than K2.6 while using about 30% fewer thinking tokens. A faster id, `kimi-k2.7-code-highspeed`, serves the same weights at twice the price. What Moonshot's models share (API, fixed parameters, preserved reasoning, vision rules, safety evidence) is on the [Moonshot page](README.md); this file says what is specific to K2.7 Code.
 
 **Access and retirement [as-of 2026-12-22].** Moonshot's [model list](https://platform.kimi.ai/docs/models) files `kimi-k2.7-code` and
-`kimi-k2.7-code-highspeed` under deprecated models (L, read 2026-12-22). Newly registered users cannot use them;
-users registered before November 1 still can. Moonshot expects the deprecation in late December 2026 and names no
-day. The same list's current flagship is [Kimi K3.1 Pro](kimi-k3.1-pro.md). The open weights are a separate route.
+`kimi-k2.7-code-highspeed` under deprecated models (L, read 2026-12-22). New accounts cannot use them. The model
+list keeps access for accounts registered before November 1; the [pricing page](https://platform.kimi.ai/docs/pricing/chat) (L, read 2026-12-22)
+starts the block on October 31, 2026, so the exact cutoff day is UNVERIFIED. The pricing page plans to end K2-series
+service late in December 2026 and names no day. The API references list both ids for [Chat
+Completions](https://platform.kimi.ai/docs/api/chat.md) only, not for
+[Responses](https://platform.kimi.ai/docs/api/responses.md) or [Messages](https://platform.kimi.ai/docs/api/messages.md) (all three L, read 2026-12-22).
+Treat access through those two protocols, and through Claude Code, as a 2026-10-03 record that is UNVERIFIED now.
+The same list's current flagship is [Kimi K3.1 Pro](kimi-k3.1-pro.md). The open weights are a separate route.
 
 ## At a glance
 
@@ -54,7 +64,7 @@ day. The same list's current flagship is [Kimi K3.1 Pro](kimi-k3.1-pro.md). The 
 | Released | unknown |
 | Status | deprecated |
 | Weights | open (Modified MIT) |
-| Access | Kimi API platform (platform.kimi.ai; OpenAI Chat Completions, Responses and Anthropic-compatible endpoints); a faster kimi-k2.7-code-highspeed id also exists; Kimi Code CLI; Claude Code through the Anthropic-compatible endpoint (Moonshot's guide uses it for the haiku slot); Hugging Face weights |
+| Access | Kimi API platform (platform.kimi.ai), OpenAI Chat Completions, only for accounts registered before the new-account cutoff (October 31 or November 1, 2026: the sources differ); includes the faster kimi-k2.7-code-highspeed id; deprecated, service planned to end late in December 2026; Responses and Anthropic-compatible (Messages) endpoints: recorded 2026-10-03; UNVERIFIED now, because the current references do not list the K2.7 ids; Kimi Code CLI: recorded 2026-10-03; current availability UNVERIFIED; Claude Code: historical; on 2026-10-03 Moonshot's guide used it for the haiku slot, and on 2026-12-22 the guide uses kimi-k3[1m] for every tier; Hugging Face weights |
 | Context window | 262,144 tokens |
 | Max output | 262,144 tokens |
 | Modalities | input text, image, video; output text |
@@ -66,7 +76,7 @@ day. The same list's current flagship is [Kimi K3.1 Pro](kimi-k3.1-pro.md). The 
 | System card | unknown |
 | Model page | [huggingface.co/moonshotai/Kimi-K2.7-Code](https://huggingface.co/moonshotai/Kimi-K2.7-Code) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no K2.7 Code row on the leaderboard.; Artificial Analysis Coding Agent Index: UNVERIFIED; scores are marked not publicly available on the page.; METR 50% time horizon: UNVERIFIED; the graph did not render in the page text, and the page's update log names only Kimi K2 Thinking (2025-11-19) among Moonshot models.; Terminal-Bench 4.0 on the official tbench.ai leaderboard: UNVERIFIED; the table did not render. The 1% is from Artificial Analysis's comparison page.; released: Moonshot's changelog and Artificial Analysis say only June 2026; the Hugging Face repository was first committed on 2026-06-11, so no day is recorded.; reasoning default and levels: none documented beyond forced on.; Maker rows (Kimi Code Bench v2, ProgramBench, MLS Bench Lite, Kimi Claw 24/7 Bench, MCP Atlas, MCP Mark Verified): Moonshot's own runs with thinking on at temperature 1.0, top-p 0.95; Kimi Code Bench v2 and Kimi Claw 24/7 Bench are in-house sets.; max_output: Moonshot gives no separate output limit; its troubleshooting page says output is bounded by 262,144 tokens minus the prompt, and the card uses that ceiling.; system_card: Moonshot publishes no system card or technical report for K2.7 Code; the Hugging Face card is its only document.; retires: Moonshot expects to deprecate the id in late December 2026 and names no day [kimi-models] |
+| Not found | SWE-Bench Pro (Scale, public V2): no K2.7 Code row on the leaderboard.; Artificial Analysis Coding Agent Index: UNVERIFIED; scores are marked not publicly available on the page.; METR 50% time horizon: UNVERIFIED; the graph did not render in the page text, and the page's update log names only Kimi K2 Thinking (2025-11-19) among Moonshot models.; Terminal-Bench 4.0 on the official tbench.ai leaderboard: UNVERIFIED; the table did not render. The 1% is from Artificial Analysis's comparison page.; released: Moonshot's changelog and Artificial Analysis say only June 2026; the Hugging Face repository was first committed on 2026-06-11, so no day is recorded.; reasoning default and levels: none documented beyond forced on.; Maker rows (Kimi Code Bench v2, ProgramBench, MLS Bench Lite, Kimi Claw 24/7 Bench, MCP Atlas, MCP Mark Verified): Moonshot's own runs with thinking on at temperature 1.0, top-p 0.95; Kimi Code Bench v2 and Kimi Claw 24/7 Bench are in-house sets.; max_output: Moonshot gives no separate output limit; its troubleshooting page says output is bounded by 262,144 tokens minus the prompt, and the card uses that ceiling.; system_card: Moonshot publishes no system card or technical report for K2.7 Code; the Hugging Face card is its only document.; retires: Moonshot plans to end K2-series service late in December 2026 and names no day [kimi-pricing-1222]; access cutoff for new accounts: UNVERIFIED; the pricing page starts the restriction on October 31, 2026 [kimi-pricing-1222], and the model list keeps access for users registered before November 1 [kimi-models].; access through Responses, Messages, Claude Code and Kimi Code CLI: UNVERIFIED on 2026-12-22; the Responses and Messages references list only K3 and K3.1 ids [kimi-responses-1222] [kimi-messages-1222], the Claude Code guide uses kimi-k3[1m] [kimi-claude-code-1222], and no current page read confirms K2.7 Code in Kimi Code CLI. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -100,14 +110,14 @@ Moonshot publishes a quickstart for K2.7 Code and shared pages on thinking model
 - **Multi-step calls.** The model shares K2 Thinking's design of interleaved thinking with multi-step tool calls; Moonshot's rules are to keep all reasoning from the current task in the context, not to set `temperature`, and to stream [open-weight-g13] [kimi-thinking-models].
 - **Repeated calls.** Moonshot's pages on repeated tool calls apply: check the message layout and add reminders after repeated identical calls (details in the [K3 file](kimi-k3.md#tools-and-agents)).
 - **Maker results.** MCP Atlas 76.0 (K2.6 69.4, GPT-5.5 79.4, Claude Opus 4.8 81.3) and MCP Mark Verified 81.1 (72.8, 92.9, 76.4), both with a 100-call or 100-step budget and 32k tokens per step, over three runs; in-house Kimi Claw 24/7 Bench 46.9 (42.9, 52.8, 50.4) in the OpenClaw harness [kimi-k27-code-hf].
-- **Dynamic tool loading.** Not available; it works on K3 only [kimi-dynamic-tools].
+- **Dynamic tool loading.** Not available: on Chat Completions, K2-series requests that use it fail; it works on K3 and later [as-of 2026-12-22] [kimi-dynamic-tools-1222].
 - **Images and video in tool results.** Moonshot's quickstart example has a tool return video content blocks (a clip cut from a local file) that the model then reads, so tool results can carry visual input on Chat Completions [kimi-k27-quickstart].
 
 ### Coding
 
 - **Maker table.** In Kimi Code CLI with thinking on, temperature 1.0, top-p 0.95 and a 262,144-token window: Kimi Code Bench v2 (in-house) 62.0 against 50.9 for K2.6, 69.0 for GPT-5.5 and 67.4 for Claude Opus 4.8; ProgramBench 53.6 against 48.3, 69.1 and 63.8; MLS Bench Lite 35.1 against 26.7, 35.5 and 42.8. The competing models ran in Codex and Claude Code at xhigh effort (max for Opus on MLS Bench Lite) [kimi-k27-code-hf] (class L). In the maker's own table K2.7 Code trails GPT-5.5 on all six rows and Claude Opus 4.8 on five of the six.
 - **Independent.** Artificial Analysis scores the model 26 on its Intelligence Index and 1% on Terminal-Bench 4.0, against 44 and 13% for K3 [aa-cmp-k3-m3]. Scale's SWE-Bench Pro V2 has no K2.7 Code row [scale-swe-pro-v2].
-- **Harness notes.** Moonshot's Claude Code guide uses K2.7 Code for the haiku slot next to K3 for the others [kimi-claude-code]. The faster id does about 180 tokens a second, up to 260 on short contexts, and Moonshot says capacity for it is limited and speed can fluctuate [kimi-k27-quickstart].
+- **Harness notes.** At the 2026-10-03 reading, Moonshot's Claude Code guide used K2.7 Code for the haiku slot next to K3 for the others [kimi-claude-code]. The current guide sets every tier, haiku included, to `kimi-k3[1m]` [as-of 2026-12-22] [kimi-claude-code-1222]. The faster id does about 180 tokens a second, up to 260 on short contexts, and Moonshot says capacity for it is limited and speed can fluctuate [kimi-k27-quickstart].
 - **Observed.** One practitioner ran nine coding tasks with hidden tests and scored 9 of 9, as did nine of the other 12 models tried, so correctness on easy tasks does not separate models (class A) [datallm-k27-review].
 
 ### Long context and retrieval
@@ -198,6 +208,8 @@ Maker-reported, thinking on, temperature 1.0, top-p 0.95, 262,144-token window, 
 | kimi-partial-mode | https://platform.kimi.ai/docs/guide/use-partial-mode-feature-of-kimi-api | L | 2026-10-03 |
 | kimi-response-format | https://platform.kimi.ai/docs/guide/response_format | L | 2026-10-03 |
 | kimi-vision | https://platform.kimi.ai/docs/guide/use-kimi-vision-model | L | 2026-10-03 |
+| kimi-claude-code-1222 | https://platform.kimi.ai/docs/guide/claude-code-kimi.md | L | 2026-12-22 |
+| kimi-dynamic-tools-1222 | https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading.md | L | 2026-12-22 |
 | aa-k27-code | https://artificialanalysis.ai/models/kimi-k2-7-code | M | 2026-10-03 |
 | uk-aisi-caisi-k3 | https://www.aisi.gov.uk/blog/preliminary-assessment-of-kimi-k3s-cyber-capabilities | M | 2026-10-03 |
 | metr-time-horizons | https://metr.org/time-horizons/ | M | 2026-10-03 |

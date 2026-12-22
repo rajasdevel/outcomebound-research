@@ -135,7 +135,7 @@ No JSON mode or strict-tool setting is documented for this model, as for the res
 
 ### Images, audio, other inputs
 
-Text, image and video input; text output. Images up to 10 MB; video up to 50 MB inline or 512 MB through the Files API
+Text, image and video input; text output. Images up to 10 MB; video up to 50 MB by URL or base64, or 512 MB through the Files API
 (`mm_file://`), at 0.2 to 5 frames a second (default 1); a `detail` field steers image tokens. No audio input. Artificial
 Analysis lists text and image input only, and MiniMax's Codex catalog declares text and image (L, M).
 [minimax-openai-api, minimax-m-plan-codex] [aa-m31-flash]

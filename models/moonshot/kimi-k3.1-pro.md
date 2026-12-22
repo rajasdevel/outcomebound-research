@@ -223,7 +223,7 @@ Responses reports `store` as `false` and `previous_response_id` as `null`, so do
   context or another model cleared it. The reporter captured no raw stream. One user's report, unconfirmed.
   A [kimi-code-issue].
 - **Hosted search.** The Responses API runs a server-side `web_search` tool at $0.005 a call, while the quickstart
-  says, under its official (Formula) tools, that web search is being updated and advises against production use for
+  says, under its official (Formula) tools, that Moonshot is revising web search, and advises against production use for
   now. No page read says whether that caution covers the Responses tool. L [responses-api] [quickstart].
 - **Computer use.** The API pages read document no computer-use tool.
 

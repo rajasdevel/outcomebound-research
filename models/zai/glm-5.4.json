@@ -69,7 +69,7 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 44.2,
-      "setting": "max effort; 330 trials, 95% interval +/-3.4; run dated 2026-12-02; the board does not name who ran the row; no row on the 4.0 board",
+      "setting": "max effort; 330 trials, 95% interval +/-3.4; release date 2026-12-02 on the board; the board does not name who ran the row; no row on the 4.0 board",
       "harness": "Claude Code",
       "measured_by": "independent",
       "source": "tb41",

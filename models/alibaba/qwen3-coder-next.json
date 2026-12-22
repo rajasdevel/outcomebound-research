@@ -11,12 +11,12 @@
   "weights": "open (Apache-2.0)",
   "access": [
     "Hugging Face",
-    "Amazon Bedrock",
-    "OpenRouter",
+    "Amazon Bedrock: 256K context, 16K maximum output [as-of 2026-12-22] [aws-bedrock-coder-next-dec22]",
+    "OpenRouter (Parasail endpoint): 262,144 context, 235,929 maximum completion tokens [as-of 2026-12-22] [openrouter-coder-dec22]",
     "self-hosted via SGLang or vLLM"
   ],
   "context_window": 262144,
-  "max_output": 65536,
+  "max_output": null,
   "modalities": {
     "input": [
       "text"
@@ -263,7 +263,7 @@
     "SWE-Bench Pro (Scale, public V2): no Qwen row among the 18 rows of either view of the Scale leaderboard read on 2026-12-22",
     "Artificial Analysis Coding Agent Index: no row for this model on Artificial Analysis's coding-agent leaderboard (read 2026-10-03), which lists Qwen3.8 Max only",
     "METR 50% time horizon: METR's page (last updated 2026-05-08) mentions only 'Qwen models' (added 2025-06-27) and its chart values are not in the page text, so a Qwen3.x entry is not ruled out",
-    "max_output: 65,536 is the hosted endpoint's limit on QwenCloud's page (64k in its model table); the open weights state none",
+    "max_output: no model-wide cap; the open weights publish none, and each host sets its own (see access). 65,536 was the limit of the retired QwenCloud route (64k in its model table, read 2026-10-03) [qwencloud-page-coder]",
     "cached_input: no cache rate on the QwenCloud page for this model",
     "benchmark rows: the model card carries its benchmark tables as images and its text gives no scores, so the vendor figures rest on a secondary article that attributes them to the Qwen team",
     "system_card: none; the maker may not publish one",

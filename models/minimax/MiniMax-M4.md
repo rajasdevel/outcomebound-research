@@ -204,7 +204,7 @@ MiniMax's references for M4 document no `response_format`, JSON mode or strict t
 
 ### Images, audio, other inputs
 
-- Images: JPEG, PNG, GIF, WEBP, up to 10 MB by URL or base64. Video: MP4, AVI, MOV, MKV, up to 50 MB inline or 512 MB
+- Images: JPEG, PNG, GIF, WEBP, up to 10 MB by URL or base64. Video: MP4, AVI, MOV, MKV, up to 50 MB by URL or base64, or 512 MB
   through the Files API (`mm_file://`), at most 30 minutes. One request is capped at 128 MB, 200 images and 20 videos,
   counting earlier turns. Audio input is not supported. [api-anth, api-oai]
 - `detail` is `low`, `default` or `high`; `max_long_side_pixel` also controls scaling. MiniMax gives rough per-image

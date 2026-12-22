@@ -144,7 +144,7 @@ token-counting endpoint. [mm22-textgen, mm22-anthropic, mm22-openai, mm22-faq]
 | --- | --- |
 | `temperature` | [as-of 2026-12-22] Not supported for M4, M4 Highspeed, M3.1 Flash and M3: fixed at 1. [mm22-matrix] |
 | `top_p` | [as-of 2026-12-22] Not supported for M4, M4 Highspeed, M3.1 Flash and M3: fixed at 0.95. [mm22-matrix] |
-| `max_tokens` / `max_completion_tokens` | Thinking tokens count toward the limit; a value that is too small yields `stop_reason: max_tokens` or `finish_reason: length` with no text. [as-of 2026-12-22] Default and maximum output: M4 and M4 Highspeed 128K and 256K; M3.1 Flash 128K and 512K; M3 64K and 512K. [mm22-matrix] |
+| `max_tokens` / `max_completion_tokens` / `max_output_tokens` | [as-of 2026-12-22] The cap field is `max_tokens` on Messages, `max_completion_tokens` on Chat Completions (`max_tokens` is its legacy form) and `max_output_tokens` on Responses. Thinking uses part of the cap. With a small cap, a Messages reply can stop with `stop_reason: max_tokens` before any text; the Chat reference says the same of `finish_reason: length` for its legacy field. Responses lists `max_output_tokens` as a reason for an incomplete response. [as-of 2026-12-22] [mm22-anthropic, mm22-openai, mm22-resp] Default and maximum output: M4 and M4 Highspeed 128K and 256K; M3.1 Flash 128K and 512K; M3 64K and 512K. [mm22-matrix] |
 | `thinking` | `adaptive`, `enabled` or `disabled`; the effect depends on the model (see below). [as-of 2026-12-22] [mm22-anthropic, mm22-openai] |
 | `output_config.effort` / `reasoning_effort` / `reasoning.effort` | [as-of 2026-12-22] Thinking depth for M4, M4 Highspeed and M3.1 Flash: `low`, `medium`, `high`, `xhigh`, `max`; default `max`; `none` is not supported. M3 has no depth tuning. [mm22-matrix, mm22-anthropic] |
 | `reasoning_split` | [as-of 2026-12-22] No longer named in the OpenAI-compatible references read; they show thinking returned separately in `reasoning_content`. [mm22-openai, mm22-chat] |
@@ -164,10 +164,10 @@ token-counting endpoint. [mm22-textgen, mm22-anthropic, mm22-openai, mm22-faq]
 On the Responses endpoint M3 thinks only when `effort` is set to a value other than none; effort does not tune its depth.
 
 **Multimodal input** [as-of 2026-12-22] (M4, M4 Highspeed, M3.1 Flash and M3). Images: JPEG, PNG, GIF or WEBP, URL
-or base64, up to 10 MB. Video: MP4, AVI, MOV or MKV, up to 50 MB inline, or up to 512 MB through the Files API and an
+or base64, up to 10 MB. Video: MP4, AVI, MOV or MKV, up to 50 MB by URL or base64, or up to 512 MB through the Files API and an
 `mm_file://` id, and no longer than 30 minutes; frame rate defaults to 2 and accepts 0.2 to 5. The request body may
 reach 128 MB, with up to 200 images and 20 videos counted over all messages. A `detail` field (`low`, `default`,
-`high`) steers image tokens. A total video-pixel limit also applies. Audio input is unsupported. [mm22-anthropic, mm22-openai] The references read
+`high`) steers image tokens. A total video-pixel limit applies: scaled frame width × scaled frame height × sampled frames ÷ 2 must not exceed 301,056,000. The sampled frames are `round(duration × fps / 2) × 2`. `detail` or `max_long_side_pixel` sets the scale; the longest side is at most 504 for `low`, 672 for `default` and 1288 for `high`. [mm22-anthropic, mm22-openai, mm22-resp] MiniMax's example for 16:9 video at 2 frames per second is about 19 minutes at `default` and about 5 minutes at `high`. Audio input is unsupported. [mm22-anthropic, mm22-openai] The references read
 earlier gave M2.x models text and tool blocks only. [minimax-anthropic-api, minimax-openai-api]
 
 **Caching.** An earlier reading gave automatic prefix caching a minimum of 512 input tokens; the page read [as-of 2026-12-22] states none. It builds the prefix in the order system prompt, tool list, user messages [mm22-cache]; MiniMax advises putting static content first and dynamic content last. The Anthropic

@@ -120,7 +120,7 @@ the model only through the Chat Completions-compatible protocol for now. Officia
 
 | Field | What the reference says |
 | --- | --- |
-| `thinking.type` | `enabled` or `disabled`. GLM-5.4, GLM-5.3 and Flash accept only `enabled`; GLM-5.2 and earlier accept both. [as-of 2026-12-22] ([guide](https://docs.z.ai/guides/capabilities/thinking), read 2026-12-22) |
+| `thinking.type` | `enabled` or `disabled`. On the standard API, GLM-5.4, GLM-5.3 and Flash accept only `enabled`, and GLM-5.2 and earlier accept both. The Coding Plan handles a disable request differently (route table below). [as-of 2026-12-22] ([guide](https://docs.z.ai/guides/capabilities/thinking), read 2026-12-22) |
 | `thinking.clear_thinking` | From GLM-5.4: default false on all of Z.ai's own endpoints; another host sets its own default. Earlier models: default true on the standard API (earlier reasoning is dropped), false on the Coding Plan endpoint. False keeps it (preserved thinking), which requires sending the earlier `reasoning_content` back whole, unedited and in order. [as-of 2026-12-22] ([guide](https://docs.z.ai/guides/capabilities/thinking-mode), read 2026-12-22) |
 | `reasoning_effort` | `max` (default), `high`, `low`. See the route table below. |
 | `temperature` | 0.0 to 1.0; default 1.0 for the GLM-5.x series. A value above 1 is out of range. |
@@ -131,18 +131,19 @@ the model only through the Chat Completions-compatible protocol for now. Officia
 | `tool_choice` | Only `auto`. |
 | `tool_stream` | Streams tool-call arguments as they form; needs `stream: true`. Off by default. |
 | `stop` | A list, but the reference says one stop word is supported. |
-| `response_format` | `text` or `json_object`. [as-of 2026-12-22] The reference supports it only on the GLM-5.4, GLM-5.3-Flash and GLM-5.3 series, and gives multimodal message content (text, image, video, file) to the GLM-5.4 and GLM-5.3-Flash series only ([reference](https://docs.z.ai/api-reference/llm/chat-completion), read 2026-12-22). |
+| `response_format` | `text` or `json_object`. [as-of 2026-12-22] The reference supports it only on the GLM-5.4, GLM-5.3-Flash and GLM-5.3 series ([reference](https://docs.z.ai/api-reference/llm/chat-completion), read 2026-12-22). |
+| `messages[].content` (user message) | A plain text string, or an array of text, image, video and file parts. Only the GLM-5.4 and GLM-5.3-Flash series take the array; other models take only a string. [as-of 2026-12-22] ([reference](https://docs.z.ai/api-reference/llm/chat-completion), read 2026-12-22) |
 | `request_id`, `user_id` | Optional ids, 6 to 64 and 6 to 128 characters. |
 
 **Reasoning-effort handling differs by route.** [zai-deep-thinking, zai-switch-models, hf-glm53]
 
 | Route | GLM-5.4, 5.3 and Flash | GLM-5.2 |
 | --- | --- | --- |
-| Z.ai API | Only `low`, `high`, `max`; anything else is an error; `thinking.type: disabled` is an error. | `max`, `xhigh` (mapped to max), `high`, `medium` and `low` (both mapped to high); `minimal` and `none` stop thinking; thinking can be disabled. |
+| Z.ai standard API | Only `low`, `high`, `max`; anything else is an error; `thinking.type: disabled` is an error. | `max`, `xhigh` (mapped to max), `high`, `medium` and `low` (both mapped to high); `minimal` and `none` stop thinking; thinking can be disabled. |
 | Coding Plan endpoints | `none`, `minimal`, `low` become low; `medium`, `high` become high; `xhigh`, `max` become max; a request to disable thinking becomes low instead of failing. An explicit effort wins over the thinking toggle; the default is max. | `none` or `minimal` stop thinking; low and medium become high; xhigh becomes max. |
 | Self-hosted (Hugging Face chat template) | GLM-5.3 and Flash: default max when the field is absent or holds any other value; `clear_thinking` defaults to false, so Z.ai tells chat users to pass true. | Not stated on the page read. |
 
-[as-of 2026-12-22] The API and Coding Plan rows cover GLM-5.4 ([thinking guide](https://docs.z.ai/guides/capabilities/thinking), read 2026-12-22; for disabled thinking and priority on the plan, [model switching](https://docs.z.ai/devpack/latest-model), read 2026-12-22). The self-hosted row does not:
+[as-of 2026-12-22] The API and Coding Plan rows cover GLM-5.4 ([thinking guide](https://docs.z.ai/guides/capabilities/thinking), read 2026-12-22; for disabled thinking and priority on the plan, [model switching](https://docs.z.ai/devpack/latest-model), read 2026-12-22). The model switching page documents those two plan rules in its GLM-5.4 setup for Claude Code; for GLM-5.3 and Flash they rest on the 2026-10-03 reading. The self-hosted row does not cover GLM-5.4:
 [GLM-5.4](glm-5.4.md) had no public weights when read.
 
 **Structured output.** Z.ai documents only JSON mode: `response_format: {"type": "json_object"}`, with the
@@ -235,7 +236,7 @@ library. For a release it publishes a blog post, a docs page, a Hugging Face car
 
 ## Family-wide behaviour
 
-- **Thinking is on by default and, from GLM-5.3 (GLM-5.4 included [as-of 2026-12-22], [guide](https://docs.z.ai/guides/capabilities/thinking) and [plan mapping](https://docs.z.ai/devpack/latest-model), read 2026-12-22), cannot be turned off.** On the Z.ai API a request that disables it
+- **Thinking is on by default and, from GLM-5.3 (GLM-5.4 included [as-of 2026-12-22], [guide](https://docs.z.ai/guides/capabilities/thinking) and [plan mapping](https://docs.z.ai/devpack/latest-model), read 2026-12-22), cannot be turned off.** On the Z.ai standard API a request that disables it
   fails; on the Coding Plan it is quietly set to low. Reasoning arrives in `reasoning_content`, separate from
   `content`. [zai-deep-thinking, zai-switch-models]
 - **Tool choice cannot be forced.** Only `auto` is accepted, so a rule such as "always call this tool first" can

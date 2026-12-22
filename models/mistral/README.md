@@ -59,6 +59,7 @@ sources:
   - https://docs.mistral.ai/studio/audio/migrate-from-voxtral-2 (read 2026-10-31)
   - https://docs.mistral.ai/inference/pricing (read 2026-10-31)
   - https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/inference/conversations/advanced/prompt-caching/llms.txt (read 2026-12-22)
   - https://docs.mistral.ai/llms/models/llms.txt (read 2026-12-22)
   - https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt (read 2026-12-22)
   - https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt (read 2026-12-22)
@@ -179,9 +180,12 @@ Sources: [mistral-models-overview], [mistral-changelog], [mistral-deprecations],
   page says the hosted Z.ai GLM 5.3 takes `low`, `high` and `max` [mistral-reasoning-docs, mistral-chat-api,
   vllm-small-4-recipe]. [as-of 2026-10-31] Large 4 takes `low`, `medium` and `high`, with `high` as the default; its chat
   template rejects any other value, `none` included [mistral-large-4-docs, hf-large-4-template].
-- **Model ids and aliases.** Production ids follow `name-major-minor` (`mistral-medium-3-5`); `-latest` and `-major` aliases
-  point at the newest General Availability model and can change behaviour and price silently, so Mistral advises pinning
-  a major-minor id. Older date-style ids exist (`mistral-small-2603`, `mistral-large-2512`) [mistral-lifecycle].
+- **Model ids and aliases.** Ids follow `name-major-minor` (`mistral-medium-3-5`), a fixed version; Public Preview models
+  use this form too, so the form does not show that a model is General Availability. A `name-major` alias points to the
+  latest minor version of that major generation. A `name-latest` alias points to the latest version and can move across
+  generations. Through an alias, behaviour and price can change silently, so Mistral advises pinning a major-minor id
+  [as-of 2026-12-22] [ms-lifecycle-1222]. Older date-style ids exist (`mistral-small-2603`, `mistral-large-2512`)
+  [mistral-lifecycle].
 - **Lifecycle.** General Availability models get no silent updates and six months' notice before retirement; Public
   Preview, Labs and third-party models get one month, and Preview and Labs models may change silently. [as-of 2026-12-22]
   A request to a retired id either fails with 400 `invalid_model` or goes to the listed replacement, which answers at its
@@ -190,10 +194,11 @@ Sources: [mistral-models-overview], [mistral-changelog], [mistral-deprecations],
   [mistral-deprecations].
 - **Pricing and discounts.** Per-token list prices are on each card. Batch requests are 50% cheaper [mistral-pricing,
   mistral-batch-docs]; a batch holds one model and up to a million requests [mistral-batch-docs]. The pricing page says
-  cached input tokens cost up to 90% less, the API reference says cached tokens are billed at 10% of the input price
-  ([as-of 2026-12-22] the Mistral 5 list prices put cached input at about 12% of input: US$0.025 of 0.21 for Flash and
-  US$0.0125 of 0.105 for Nano [ms-m5-flash-1222, ms-m5-nano-1222])
-  and that a shared `prompt_cache_key` raises cache hits for requests with a common prefix [mistral-pricing,
+  cached input tokens cost up to 90% less, the API reference says cached tokens are billed at 10% of the input price,
+  and the caching guide gives 10% for most models, unless the pricing page lists a different cached price
+  [as-of 2026-12-22] [ms-cache-1222]. The Flash and Nano model pages list such prices: cached input is about 12% of input,
+  a reduction of about 88% (US$0.025 against 0.21 for Flash and US$0.0125 against 0.105 for Nano)
+  [ms-m5-flash-1222, ms-m5-nano-1222]. Mistral also says that a shared `prompt_cache_key` raises cache hits for requests with a common prefix [mistral-pricing,
   mistral-chat-api].
 - **Clouds.** Mistral's Azure page lists Medium 3.5 and Large 3 (25.12) among the models available [mistral-azure-docs].
   Its Amazon Bedrock page lists Large 3 but not Medium 3.5 or Small 4, and AWS announced Large 3 on Bedrock on 2025-12-02
@@ -316,9 +321,14 @@ short section on each weights card and refusal charts in the announcement; exter
   above $20 million in the preceding month; such users can ask Mistral for a commercial licence or use Mistral's hosted
   services. The condition extends to derivatives [mistral-medium-license].
   [as-of 2026-12-22] Mistral 5 Flash and Nano also use an Ecosystem licence, a modified MIT: a separate commercial
-  licence is needed, before any use, by a licensee whose group runs a Model-as-a-Service business or has revenue above
-  US$1 billion over any 12 consecutive months. Temporary internal evaluation and use through Mistral's official products
-  are excepted [hf-m5-license].
+  licence is needed, before any use of the model or its derivative works, by a licensee whose group runs a
+  Model-as-a-Service business or has revenue above US$1 billion over any 12 consecutive months. Two uses are excepted:
+  temporary internal use by the licensee and its affiliates, only to test, evaluate or benchmark, that does not make the
+  model or derivatives available to third parties; and any use through Mistral's official products. A Model-as-a-Service
+  business lets a third party run inference or post-training on the model and have real control of what goes in, the
+  settings or the training data. Two things are outside that definition: a product for end users that offers the model
+  only inside particular features or agent harnesses, and a service that only passes requests on to models hosted by
+  others [hf-m5-license].
 - **Aliases move.** `mistral-medium-latest` and other aliases can switch to a newer model and change price silently
   [mistral-lifecycle].
 
@@ -397,6 +407,7 @@ Sources added for the claims dated 2026-10-31 (all L, read 2026-10-31):
 Read on 2026-12-22, for the passages marked [as-of 2026-12-22]:
 
 - [ms-lifecycle-1222] L. https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
+- [ms-cache-1222] L. https://docs.mistral.ai/llms/inference/conversations/advanced/prompt-caching/llms.txt (read 2026-12-22)
 - [ms-models-1222] L. https://docs.mistral.ai/llms/models/llms.txt (read 2026-12-22)
 - [ms-release-m5-1222] L. https://docs.mistral.ai/llms/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview/llms.txt (read 2026-12-22)
 - [ms-m5-flash-1222] L. https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt (read 2026-12-22)

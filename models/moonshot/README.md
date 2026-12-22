@@ -71,8 +71,8 @@ What Moonshot's changelog, model list, blog and model cards record ([kimi-change
 | 2025-07 | Kimi K2 | Open-weight mixture-of-experts model; a `0905` revision followed in 2025-09. |
 | 2025-11 | K2 Thinking | A reasoning model; the `kimi-k2` ids were retired on 2026-05-25. |
 | 2026-01 | K2.5 | Retired from the API on 2026-08-31, together with the `moonshot-v1` models. |
-| 2026-04-20 | K2.6 | General model with text, image and video input, thinking on by default and switchable, 256K context; 1T total parameters and 32B active. Still served to users registered before November 1; deprecated [as-of 2026-12-22]. [k1222-models] |
-| 2026-06 | K2.7 Code | Coding-focused model built on K2.6; thinking always on; a `kimi-k2.7-code-highspeed` id serves the same weights faster at twice the price. Public weights first appeared on 2026-06-11. Deprecated [as-of 2026-12-22]: closed to newly registered users, while users registered before November 1 can keep using it; deprecation expected in late December 2026. [k1222-models] |
+| 2026-04-20 | K2.6 | General model with text, image and video input, thinking on by default and switchable, 256K context; 1T total parameters and 32B active. Deprecated; accounts registered before the new-account cutoff keep it (see [K2 access changes](#k31-release-and-k2-access-changes-as-of-2026-10-28)) [as-of 2026-12-22]. [k1222-models] |
+| 2026-06 | K2.7 Code | Coding-focused model built on K2.6; thinking always on; a `kimi-k2.7-code-highspeed` id serves the same weights faster at twice the price. Public weights first appeared on 2026-06-11. Deprecated [as-of 2026-12-22]: new accounts cannot use it, and Moonshot plans to end service late in December 2026 (see [K2 access changes](#k31-release-and-k2-access-changes-as-of-2026-10-28)). [k1222-models, k1222-pricing] |
 | 2026-07-16 | K3 | 2.8T total parameters, 104B active, 1M-token context, native vision; weights published 2026-07-27. On Amazon Bedrock from 2026-09-18. |
 | 2026-10-23 | K3.1 Pro and Highspeed | Post-trained K3 successor, 1M context; API available; [weights and licence](kimi-k3.1-pro.md) public [as-of 2026-12-22] (Hugging Face repository created 2026-11-02). [k1222-hflist, k1222-lic] Vercel dates availability to October 23. L [kimi-k31-launch] [kimi-k31-release], read 2026-10-28. |
 
@@ -97,7 +97,7 @@ All from Moonshot's documentation read on 2026-10-03 ([kimi-api-overview], [kimi
 
 - Base URL `https://api.moonshot.ai`. OpenAI Chat Completions and the OpenAI Responses format at `/v1`; the Anthropic Messages format at `/anthropic`. Authentication is a bearer key from the Kimi platform console.
 - Ids: [as-of 2026-12-22] `kimi-k3.1-pro` and `kimi-k3.1-pro-highspeed` (Chat Completions, Responses and Messages)
-  [k1222-chat, k1222-resp, k1222-msgs]; `kimi-k3`, and the deprecated `kimi-k2.7-code`, `kimi-k2.7-code-highspeed` (same model as the previous, faster), `kimi-k2.6`. Retired and returning 404: the `kimi-k2` series (2026-05-25), `kimi-k2.5` and `moonshot-v1` (2026-08-31). Claude Code reaches K3 through the alias `kimi-k3[1m]` on the Anthropic endpoint [kimi-claude-code].
+  [k1222-chat, k1222-resp, k1222-msgs]; `kimi-k3` (the same three protocols); and the deprecated `kimi-k2.7-code`, `kimi-k2.7-code-highspeed` (same model as the previous, faster) and `kimi-k2.6`, which appear in the Chat Completions reference only, for accounts registered before the new-account cutoff [k1222-chat, k1222-resp, k1222-msgs, k1222-models]. Retired and returning 404: the `kimi-k2` series (2026-05-25), `kimi-k2.5` and `moonshot-v1` (2026-08-31). Claude Code reaches K3 through the alias `kimi-k3[1m]` on the Anthropic endpoint [kimi-claude-code].
 - K3 is unlocked after a first top-up of at least one dollar; rate limits follow cumulative top-ups, from 1 concurrent request and 3 requests a minute at the lowest level to 100 and 300 at the top [kimi-limits].
 
 **Limits and defaults**
@@ -111,13 +111,17 @@ All from Moonshot's documentation read on 2026-10-03 ([kimi-api-overview], [kimi
 
 **Features**
 
-- Context caching is automatic for repeated prefixes. K3 and K3.1 [as-of 2026-12-22] entries live five minutes by default or one hour when the request asks for it (`prompt_cache_options.ttl` on Chat Completions and Responses, a top-level `cache_control` on the Messages format, where a
-  request without it reads and writes with the five-minute lifetime [as-of 2026-12-22] [k1222-cc, k1222-msgs]); each hit refreshes the entry; caches are isolated per organisation and cannot be cleared by hand. [as-of 2026-12-22] Cache writes are billed separately on K3-series models (K3 and K3.1), not on K2 models
+- Context caching is automatic for repeated prefixes. K3 and K3.1 [as-of 2026-12-22] entries live five minutes by default, or one hour if the request that first writes the entry asks for it (`prompt_cache_options.ttl` on Chat Completions and Responses, a top-level `cache_control` on the Messages format, where a
+  request without it reads and writes with the five-minute lifetime [as-of 2026-12-22] [k1222-cc, k1222-msgs]). [as-of 2026-12-22] The entry keeps that lifetime: a hit renews it for the same duration, new text added to the prefix is written under it, and a different lifetime applies only after the entry expires. The guide also says the two lifetimes do not share entries; how these two statements combine is UNVERIFIED [k1222-cc]. Caches are isolated per organisation and cannot be cleared by hand. [as-of 2026-12-22] K3-series models (K3 and K3.1) price regular input, cache reads and cache writes separately, each for its own portion of the input, and charge a write once; K2 models have no write charge
   [k1222-cc, k1222-pricing].
 - Tool calling with `tool_choice`, which [as-of 2026-12-22] differs by endpoint: Chat Completions takes `auto`, `none`,
   `required` or a named function (which returns 400 with thinking on); Messages takes `auto`, `any`, `none`; Responses
-  lists only `auto` [k1222-chat, k1222-tc, k1222-msgs, k1222-resp]. Dynamic tool loading (K3 and later; K2 models fail)
-  [k1222-dyn], official tools through a Formula endpoint, and a web-search API launched in September 2026. Moonshot says the older built-in web search is being updated and is not recommended for the near term [kimi-k3-quickstart].
+  lists only `auto` [k1222-chat, k1222-tc, k1222-msgs, k1222-resp]. On Messages the value is an object, so forcing a call
+  is `{"type": "any"}`, not a bare string [k1222-msgs]. Official tools come through a Formula endpoint, and a web-search API launched in September 2026. Moonshot says the older built-in search feature is undergoing a revision and advises against using it in the short term [kimi-k3-quickstart].
+- Adding tools partway through a conversation [as-of 2026-12-22] depends on the protocol:
+  - Chat Completions (K3 and later; K2 models fail): append a `system` message that has a `tools` field with complete definitions and no `content`. The server does not keep these declarations, so send the earlier ones again for as long as the tools are needed [k1222-dyn].
+  - Responses: the reference defines an `additional_tools` input item (role `developer`) that adds tools from its position on [k1222-resp]. The dynamic-loading guide does not cover it, and its behaviour was not tested, so dynamic loading on Responses is UNVERIFIED. Do not use the Chat Completions message form or `tool_choice: required` there.
+  - Messages: no way to do this was found in the reference; UNVERIFIED [k1222-msgs].
 - Files API for text extraction, images and videos (referenced as `ms://<file id>`); a Batch API; Zero Data Retention for enterprise customers, which does not cover images or videos sent as direct file uploads. The ZDR page says enterprise data is not used for training by default and that automated content-safety review applies to all traffic [kimi-zdr].
 - Self-hosting: vLLM, SGLang and (K3, and K3.1 Pro [as-of 2026-12-22]) TokenSpeed are listed runtimes; K3.1 Pro replaces
   K3's Gated MLA layers with Gated DeepSeek Sparse Attention [k1222-card]; K3's weights need large accelerator groups, and Moonshot recommends supernode deployments of 64 or more accelerators [kimi-k3-hf] [kimi-k3-blog].
@@ -130,9 +134,9 @@ Moonshot's guides, and what each says:
 | Guide | Content |
 | --- | --- |
 | Best practices for prompts | A general, model-independent guide: give details, assign a role, separate parts with delimiters such as XML tags or triple quotes, write the steps, show examples, ask for lengths in paragraphs or bullets rather than word counts, supply reference text, split complex tasks and summarise long chats. |
-| Kimi API Tool Calling Best Practices (formerly the K3 tool-calling guide; examples use `kimi-k3.1-pro`) [as-of 2026-12-22] [k1222-tools] | For large tool inventories: declare a search tool plus a few core tools, force the first turn with `tool_choice: required`, inject definitions as they are found, set the effort level before the conversation starts. |
+| Kimi API Tool Calling Best Practices (formerly the K3 tool-calling guide; examples use `kimi-k3.1-pro`) [as-of 2026-12-22] [k1222-tools] | For large tool inventories, on Chat Completions: declare a search tool plus a few core tools, force the first turn with `tool_choice: required`, inject definitions as they are found, set the effort level before the conversation starts. |
 | Reasoning effort, thinking models | Effort values and defaults; preserved thinking; keep `reasoning_content`; set `max_tokens` high; stream. |
-| Tool choice, dynamic tool loading | How `tool_choice` works, and how appending tool definitions keeps the prefix cache. |
+| Tool choice, dynamic tool loading | On Chat Completions [as-of 2026-12-22]: how `tool_choice` works, and how appending tool definitions keeps the prefix cache. [k1222-tc, k1222-dyn] |
 | How to fix repeated tool calls | Check the message layout first; detect identical consecutive calls on the client and add a reminder to the system prompt after 3 repeats and a stronger one after 5 and 8. |
 | Structured output, partial mode, vision, context caching | Request formats, limits and cost behaviour. |
 | Benchmarking best practices | [as-of 2026-12-22] Use the official API and current models, stream, set sampling and effort from the current parameter reference, and decide maximum tokens, sample counts and set sizes by evaluating the current model. [k1222-bench] |
@@ -140,7 +144,7 @@ Moonshot's guides, and what each says:
 
 Moonshot names its own Kimi Code command-line tool as the framework each model works best with, and its report trained K3 with environments that can instantiate Kimi Code, Claude Code, Codex, OpenClaw and Hermes [kimi-k3-hf] [kimi-k3-report].
 
-How the advice has moved from K2.6 to K3: K2.6 leaves `reasoning_content` optional across turns (it keeps it when `thinking.keep` is `all`); K2.7 Code made keeping it mandatory; K3 requires the whole assistant message, reasoning and tool calls included, and replaced the `thinking` object with a top-level `reasoning_effort` field that has three levels and a maximum default. Moonshot added a required-tool choice and dynamic tool loading with K3 (K3 and later [as-of 2026-12-22]) [k1222-dyn].
+How the advice has moved from K2.6 to K3: K2.6 leaves `reasoning_content` optional across turns (it keeps it when `thinking.keep` is `all`); K2.7 Code made keeping it mandatory; K3 requires the whole assistant message, reasoning and tool calls included, and replaced the `thinking` object with a top-level `reasoning_effort` field that has three levels and a maximum default. Moonshot added a required-tool choice and dynamic tool loading with K3 (on Chat Completions, for K3 and later [as-of 2026-12-22]) [k1222-dyn].
 
 ## System-card practice
 
@@ -183,9 +187,11 @@ hardest. [k1222-aisi]
 
 ### K3.1 release and K2 access changes [as-of 2026-10-28]
 
-Moonshot applies K3's parameter constraints to both K3.1 variants. The [new model files](kimi-k3.1-pro.md) record the current API details and benchmark limits. [as-of 2026-12-22] The weights are public under the Kimi K3.1-Pro License [k1222-lic, k1222-hflist]. New accounts lose K2-series access from 2026-10-31; existing accounts are unaffected by that cutoff, and all K2 models are planned for retirement by the end of December. No exact retirement day is given. [as-of 2026-12-22]
-The model list marks `kimi-k2.7-code`, its Highspeed id and `kimi-k2.6` deprecated and expects deprecation in late
-December 2026 [k1222-models]. L [kimi-k31-models] [kimi-k31-parameters] [kimi-k31-launch].
+Moonshot applies K3's parameter constraints to both K3.1 variants. The [new model files](kimi-k3.1-pro.md) record the current API details and benchmark limits. [as-of 2026-12-22] The weights are public under the Kimi K3.1-Pro License [k1222-lic, k1222-hflist]. [as-of 2026-12-22]
+The model list labels `kimi-k2.7-code`, its Highspeed id and `kimi-k2.6` deprecated, and keeps access for accounts
+registered before November 1. The pricing page starts the block on new accounts on October 31, 2026; it says existing
+accounts are not affected by that step. The exact cutoff day is therefore UNVERIFIED. The pricing page plans to end
+service for the K2 series late in December 2026 and names no day [k1222-models, k1222-pricing]. L [kimi-k31-models] [kimi-k31-parameters] [kimi-k31-launch].
 
 ## Open questions
 
