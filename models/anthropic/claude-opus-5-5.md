@@ -22,7 +22,7 @@ sources:
   - https://artificialanalysis.ai/articles/claude-opus-5-5
   - https://artificialanalysis.ai/models/claude-opus-5-5
   - https://artificialanalysis.ai/agents/coding
-  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
   - https://metr.org/time-horizons/
@@ -74,7 +74,7 @@ date is given, the text below was read on 2026-10-03. L [next-gen, lifecycle-dec
 | System card | [www.anthropic.com/claude-opus-5-5-system-card](https://www.anthropic.com/claude-opus-5-5-system-card) |
 | Model page | [platform.claude.com/docs/en/models/opus-5-5/overview](https://platform.claude.com/docs/en/models/opus-5-5/overview) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale V2): Opus 5.5 is absent from Scale's table (11 rows, last updated 2026-09-22; Opus 5 is the Claude Opus row); Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text; METR 50% time horizon: none published; METR's findings in the system card give no horizon (a modest, incremental improvement over Fable 5.1 on AI R&D tasks), and the time-horizons page (last updated 2026-05-08) lists no Opus 5.x model; Aider polyglot, LiveCodeBench: no Opus 5.5 row found |
+| Not found | SWE-Bench Pro (Scale V2): no Opus 5.5 row among the 18 rows of either view (Full and HARD) on 2026-12-22; Opus 5 is the Claude Opus row; Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text; METR 50% time horizon: none published; METR's findings in the system card give no horizon (a modest, incremental improvement over Fable 5.1 on AI R&D tasks), and the time-horizons page (last updated 2026-05-08) lists no Opus 5.x model; Aider polyglot, LiveCodeBench: no Opus 5.5 row found |
 <!-- card:end -->
 
 ## How to instruct it
@@ -328,7 +328,7 @@ without production safeguards unless stated. [sc]
   card's conclusion: an incremental improvement over Fable 5.1 on its quantitative tests, slightly higher uplift, unlikely to
   automate AI R&D, with no time horizon published. METR says the work was not meant to verify compliance with any threshold or to
   assess alignment. [metr-report]
-- **M.** Scale's SWE-Bench Pro V2 had no Opus 5.5 row on 2026-10-03. The tbench.ai board for Terminal-Bench 4.0 lists it first
+- **M.** Scale's SWE-Bench Pro V2 has no Opus 5.5 row on its Full or HARD view [as-of 2026-12-22]. The tbench.ai board for Terminal-Bench 4.0 lists it first
   of its models, at 64.8 ± 3.1 with `max` in Claude Code, and its 4.1 board gives 65.8 ± 3.1; an earlier version of this
   file said it had no row, from page data that does not match the rendered board [as-of 2026-12-22] [tb-dec22]. METR's time-horizon page (last updated 2026-05-08) lists no Opus 5.x model. [scale, tb, metr]
 - **L.** Anthropic says benchmark margins have become a less reliable guide to real-world differences, and that in its own
@@ -377,7 +377,7 @@ without production safeguards unless stated. [sc]
 | aa | https://artificialanalysis.ai/models/claude-opus-5-5 | M | 2026-10-03 |
 | aa-art | https://artificialanalysis.ai/articles/claude-opus-5-5 | M | 2026-10-03 |
 | aa-code | https://artificialanalysis.ai/agents/coding | M | 2026-10-03 |
-| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-03 |
+| scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
 | tb | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-10-03 |
 | tb-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 and https://www.tbench.ai/leaderboard/terminal-bench/4.1 (rendered) | M | 2026-12-22 |
 | metr | https://metr.org/time-horizons/ | M | 2026-10-03 |

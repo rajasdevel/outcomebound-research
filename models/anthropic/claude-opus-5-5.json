@@ -502,7 +502,7 @@
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "SWE-Bench Pro (Scale V2): Opus 5.5 is absent from Scale's table (11 rows, last updated 2026-09-22; Opus 5 is the Claude Opus row)",
+    "SWE-Bench Pro (Scale V2): no Opus 5.5 row among the 18 rows of either view (Full and HARD) on 2026-12-22; Opus 5 is the Claude Opus row",
     "Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text",
     "METR 50% time horizon: none published; METR's findings in the system card give no horizon (a modest, incremental improvement over Fable 5.1 on AI R&D tasks), and the time-horizons page (last updated 2026-05-08) lists no Opus 5.x model",
     "Aider polyglot, LiveCodeBench: no Opus 5.5 row found"
