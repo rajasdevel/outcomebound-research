@@ -207,7 +207,7 @@
     {
       "name": "CWE-bench v2",
       "score": 70.7,
-      "setting": "high; pass@1 over four trials of 250 tasks, one-hour limit; safety filters off for cyber; Google's method says it took the figure from the public leaderboard of Collinear AI, the benchmark's developer, which was not read, and that the benchmark was independently evaluated with Artificial Analysis",
+      "setting": "high; pass@1 over four trials of 250 tasks, one-hour limit; safety filters off for cyber; Google's method says it took the figure from the public leaderboard of Collinear AI, the benchmark's developer, which was not read; it also says the benchmark was independently evaluated with Artificial Analysis; who ran this row is UNVERIFIED",
       "harness": "Antigravity",
       "measured_by": "third-party-vendor",
       "source": "safety-report",

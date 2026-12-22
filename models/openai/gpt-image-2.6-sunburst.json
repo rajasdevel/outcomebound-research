@@ -64,7 +64,7 @@
       "name": "Arena Text-to-Image (Elo, board of 2026-12-16)",
       "score": 1415,
       "setting": "labelled Medium quality; rank 2; no interval or model vote count returned; median cost per image $0.05 as shown",
-      "harness": "Arena blind pairwise votes; row read through a page-summary tool, not the raw page",
+      "harness": "Arena blind pairwise votes; row read through a page-summary tool; the original board row is UNVERIFIED",
       "measured_by": "independent",
       "source": "arena-t2i",
       "read": "2026-12-22"

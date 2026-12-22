@@ -230,8 +230,9 @@ rejects `thinking_budget` with HTTP 400. [spec, thinking, cloud, cloudguide]
 - A hop can be all thinking and return empty text with a token. After SDK continuation, `interactions.get` returns only
   the last hop, so save the `create` response. `stream_function_call_arguments` does not work with long decode.
   [longdecode, longdecode-gc, cloudguide]
-- Each hop resends prompt plus output as input (billed at the cached rate), so reported input tokens can be about double
-  the real context. Do not drive compaction from that sum. Start from `initial_prompt_token_count` (GenerateContent) or
+- Each hop counts the prompt and the earlier output as input. A cache hit bills the repeated part at the cached rate;
+  the cache expires after 15 to 20 minutes without use, and a longer pause brings back the full input rate. Reported
+  input tokens can be about double the real context. Do not drive compaction from that sum. Start from `initial_prompt_token_count` (GenerateContent) or
   `usage.initial_input_tokens` (Interactions, non-streaming SDK responses) and add the output and thinking tokens.
   [longdecode, longdecode-gc, cloudguide]
 - **Tone and verbosity.** Google gives no verbosity control for Helium. Artificial Analysis (M) rates it very verbose in
@@ -596,8 +597,8 @@ otherwise; for Terra and Sonnet Google reports the best level available. [mc, me
 | AA Index v5.1 | 55 | 50 | 47 | 52 | Artificial Analysis |
 | SWE-sweep, mini-SWE | 9.1% | 5.3% | 6.2% | 6.1% | Google |
 | SWE-sweep, Antigravity CLI, parallel subagents [blog] | 18.9% | 13.5% | none | none | Google |
-| Terminal-Bench 4.1, cheating-adjusted | 60.0% | 59.7% | 53.3% | 63.9% | Google, 5 attempts per task; Terra and Sonnet from the public board |
-| Agents' Last Exam v1.1 | 74.3% | 67.3% | 65.0% | 68.8% | Google, ALE-Claw; Hydrogen at `high`, Terra and Sonnet at `xhigh` |
+| Terminal-Bench 4.1, cheating-adjusted | 60.0% | 59.7% | 53.3% | 63.9% | Google, Antigravity CLI, 5 attempts per task, Hydrogen the same; Terra (Codex) and Sonnet (Claude Code) from the public board, whose attempts per task Google does not state |
+| Agents' Last Exam v1.1 | 74.3% | 67.3% | 65.0% | 68.8% | Google ran all four in ALE-Claw: average rubric score, 122 tasks, 5-hour window; Hydrogen at `high`, Terra and Sonnet at `xhigh` |
 | AutomationBench v1.5, Pass^5 | 52.0% | 44.0% | 24.0% | 35.0% | Zapier |
 | MKA | 53.8% | 53.4% | 43.8% | 52.0% | Artificial Analysis; the Hydrogen figure is Google's own run |
 | Video-MME-v2 | 64.6% | 64.1% | 56.7% | 49.0% | Google; Hydrogen at `high`; Terra and Sonnet got frames without audio |

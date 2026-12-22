@@ -50,7 +50,7 @@ It follows GPT-Image-2.5 Flare. The larger model is [GPT-Image-2.6 Sunburst](gpt
 | Reasoning control | effort: low, medium, high (default high) |
 | Price | $8 in / $30 out per Mtok; cached input $2; The numbers are image-token rates, standard tier; text tokens are $5 in and $1.25 cached; no text output rate is listed [pricing]. The pricing page also lists Batch at half these rates, while the model page says the Batch endpoint is not supported [pricing] [model-page]. The pages read limit cached rates to Responses API use for GPT Image 2 and 2.5 and do not say how caching applies to 2.6 [pricing]. Output-only estimates per image from the formula in the script of the guide calculator, the same for Sunburst and Flare [token-calculator]: 1024x1024 low $0.025 (824 tokens), medium $0.043 (1,449), high $0.053 (1,756), xhigh $0.094 (3,122), max $0.211 (7,024); 1024x1536 or 1536x1024 low $0.020 (664), medium $0.034 (1,132), high $0.041 (1,372), xhigh $0.074 (2,459), max $0.165 (5,488). Input tokens are extra, and each streamed partial image adds 100 output tokens [image-guide]. |
 | Key benchmarks | none recorded |
-| Other benchmarks | AA-Image-T2I v2.1 (Elo): 1228 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1217 to 1239; 8,156 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-t2i](https://artificialanalysis.ai/image/leaderboard/text-to-image); AA-Image-Editing v2.1 (Elo): 1207 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1195 to 1219; 8,203 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-edit](https://artificialanalysis.ai/image/leaderboard/editing); Arena Text-to-Image (Elo, board of 2026-12-16): 1376 (labelled Medium quality; rank 6; no interval or model vote count returned; median cost per image $0.02 as shown, Arena blind pairwise votes; row read through a page-summary tool, not the raw page, independent) [arena-t2i](https://arena.ai/leaderboard/image/text-to-image) |
+| Other benchmarks | AA-Image-T2I v2.1 (Elo): 1228 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1217 to 1239; 8,156 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-t2i](https://artificialanalysis.ai/image/leaderboard/text-to-image); AA-Image-Editing v2.1 (Elo): 1207 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1195 to 1219; 8,203 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-edit](https://artificialanalysis.ai/image/leaderboard/editing); Arena Text-to-Image (Elo, board of 2026-12-16): 1376 (labelled Medium quality; rank 6; no interval or model vote count returned; median cost per image $0.02 as shown, Arena blind pairwise votes; row read through a page-summary tool; the original board row is UNVERIFIED, independent) [arena-t2i](https://arena.ai/leaderboard/image/text-to-image) |
 | Prompting guides | [developers.openai.com/api/docs/guides/image-prompting](https://developers.openai.com/api/docs/guides/image-prompting); [developers.openai.com/api/docs/guides/image-generation](https://developers.openai.com/api/docs/guides/image-generation) |
 | System card | [deploymentsafety.openai.com/chatgpt-images-2-6](https://deploymentsafety.openai.com/chatgpt-images-2-6) |
 | Model page | [developers.openai.com/api/docs/models/gpt-image-2.6-flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare) |
@@ -92,7 +92,7 @@ included), against 26.9 s and 41.3 s for Sunburst. L [announcement]; A [frameloo
 The same as Sunburst. Still images: edges in multiples of 16 up to 3840, ratio 1:3 to 3:1, 655,360 to 8,294,400
 pixels. Formats: `png`, `jpeg`, `webp`, `svg` (project access) and `gif` (preview access per the API reference). GIF has
 its own size limits. `background` is `auto` (default), `opaque` or `transparent` (PNG, WebP or SVG). `partial_images` is
-0 to 3 and `n` is 1 to 10, except that SVG needs `n` of 1 and SVG and GIF cannot stream. See
+0 to 3 and `n` is 1 to 10, except that SVG needs `n` of 1 and SVG and GIF cannot stream. SVG generation also excludes `prompt_rewriter`. See
 [output settings](gpt-image-2.6-sunburst.md#output-format-length-tone). L [image-guide, prompting-guide,
 ref-generate, ref-edit]
 
@@ -138,8 +138,9 @@ million tokens. The pricing page lists Batch at half; the model page says Batch 
 model-page] The guide's calculator gives both models the same output estimates (its text also says models can use different token
 counts at one quality setting), for example at 1024x1024 $0.025 at
 `low`, $0.043 at `medium`, $0.053 at `high`, $0.094 at `xhigh` and $0.211 at `max`. Input tokens and partial images
-are extra. L [token-calculator, image-guide] Arena's text-to-image board shows a median cost per image of $0.02 for
-Flare at Medium, against $0.05 for Sunburst. The prompts, sizes and method behind these medians were not retrieved. M
+are extra. L [token-calculator, image-guide] A page-summary tool returned a median cost per image of $0.02 for
+Flare at Medium, against $0.05 for Sunburst, from Arena's text-to-image board. The raw board, and the prompts, sizes
+and method behind these medians, were not read, so the figures are UNVERIFIED. M
 [arena-t2i]
 
 ### Migrating from the previous generation

@@ -354,14 +354,15 @@ Client answers [vi]:
 | Case | Return |
 | --- | --- |
 | Metadata request | `video_metadata_call_output` with `execution: "client"`, the `call_id` and `output` {`duration_seconds`, `width`, `height`, `source_fps`, `has_audio`} |
-| Each completed `video_read_call` | One `video_read_call_output` with the same `call_id`, `execution: "client"`, `status: "completed"` and `output` holding the requested `modalities` |
+| Each completed `video_read_call` | One `video_read_call_output` with the same `call_id`, `execution: "client"`, `status: "completed"` and an `output` object with `frames`, `audio` or both, as the `modalities` field of the call asks |
 | `output.frames[]` | `timestamp_seconds` and `image_url`: inline PNG or JPEG, timestamps strictly increasing, in seconds from the start of the source, before `end_seconds` |
 | `output.audio` | `start_seconds` and `audio_url`: one inline WAV or M4A from the requested start, at least 12.5 ms, when audio is requested and the source has it |
 | Read that cannot be served | The same item, with `output` as a short text string giving the reason |
 
 Sample at `frames.fps`, apply `frames.crop` before resizing to `frames.size`, and keep the call's `compression` value on
 replay. Send results in call order with the same model and tools: with stored responses, `previous_response_id` plus
-the new results; stateless, `store: false`, `reasoning.encrypted_content` in `include` and the full output replayed.
+the new results; stateless, set `store: false` and put `reasoning.encrypted_content` in `include` from the first request on, then send
+the previous input, the full response output and the new results, in that order.
 Background mode needs `store: false` and the history in `input`, for both values of `execution`. [vi]
 
 Size limits for client reads: an image up to 50 MiB before encoding, an audio data URL up to 50 MiB, and all inline

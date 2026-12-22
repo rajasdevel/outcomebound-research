@@ -213,9 +213,10 @@ history lists its streaming changes under AA-WER v2.2. [aa-method]
   delay. End of speech is set by Artificial Analysis with Silero VAD, so your own endpointing changes the figure.
   [aa, aa-method]
 - Two timing paths [aa-method]. If the model can be told to finalise, the clock starts when the harness has streamed
-  the speech to its end and sent that request. If not, the harness counts a final that the model sends by itself in the
-  2 s after the speech, and failing that the first partial after those 2 s. First-partial word error covers the earlier
-  finals and that one partial. Which path applied to this model is UNVERIFIED.
+  the speech to its end and sent that request, and it stops at the next final; a final that came before the detected end
+  of speech is used if the model already sent one. If not, the harness counts a final that the model sends by itself in the
+  2 s after the speech, failing that the first partial after those 2 s, and failing that the latest partial before them. First-partial word error covers all
+  finals and the first partial after the end of speech. Which path applied to this model is UNVERIFIED.
 
 Neither the tbench.ai 4.0 nor the 4.1 board has a row for this model. [tbench40, tbench41]
 

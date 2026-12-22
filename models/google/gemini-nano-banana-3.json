@@ -27,8 +27,7 @@
     "input": [
       "text",
       "image",
-      "video",
-      "document"
+      "video"
     ],
     "output": [
       "text",
@@ -74,7 +73,7 @@
       "name": "Arena Text-to-Image, Overall (board of 2026-12-16), score",
       "score": 1341,
       "setting": "rank 8 of 90; plus or minus 9; 9,072 votes; API settings not stated",
-      "harness": "Arena public blind pairwise votes",
+      "harness": "Arena public blind pairwise votes; row read through a page-summary tool; the original board row is UNVERIFIED",
       "measured_by": "independent",
       "source": "arena-model",
       "read": "2026-12-22"
@@ -83,7 +82,7 @@
       "name": "Arena Single-Image Edit (board of 2026-12-16), score",
       "score": 1471,
       "setting": "rank 5 of 67; interval and model votes not read; API settings not stated",
-      "harness": "Arena public blind pairwise votes",
+      "harness": "Arena public blind pairwise votes; row read through a page-summary tool; the original board row is UNVERIFIED",
       "measured_by": "independent",
       "source": "arena-edit",
       "read": "2026-12-22"
@@ -92,7 +91,7 @@
       "name": "Arena Multi-Image Edit (board of 2026-12-16), score",
       "score": 1490,
       "setting": "rank 3 of 52; interval and model votes not read; API settings not stated",
-      "harness": "Arena public blind pairwise votes",
+      "harness": "Arena public blind pairwise votes; row read through a page-summary tool; the original board row is UNVERIFIED",
       "measured_by": "independent",
       "source": "arena-multi",
       "read": "2026-12-22"
@@ -414,7 +413,7 @@
   "checked": "2026-12-22",
   "unknown": [
     "pricing_usd_per_mtok.cached_input: the Gemini API model page marks context caching as not supported and lists no cached rate; the Agent Platform figure is in notes",
-    "modalities: document input (PDF, plain text) is from Google Cloud's pages [cloud-model]; the Gemini API model page lists text, image and video only, so document input on the Gemini API is UNVERIFIED",
+    "modalities: Google Cloud's pages also list document input (PDF, plain text) [cloud-model]; the Gemini API model page lists text, image and video only, so document input on the Gemini API is UNVERIFIED and the modality list leaves it out",
     "SWE-Bench Pro: not applicable, an image-generation model has no result on this coding benchmark",
     "Terminal-Bench 4.0: not applicable to an image-generation model",
     "Artificial Analysis Intelligence Index: not applicable, it scores text models; image arena Elo is recorded instead",

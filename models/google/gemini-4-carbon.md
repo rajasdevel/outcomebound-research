@@ -149,8 +149,10 @@ The knowledge cutoff is March 2026, and the model card says some domains are les
   The Cloud model page states 65,536 streaming and 32,768 non-streaming for a foreground segment. With
   `max_output_tokens` unset on Interactions, the long-decode guide and the Carbon developer guide give 65,536 for either.
   [cloud, long-decode, devguide]
-- **Asking for more.** Direct non-streaming `generateContent` without a `continuationToken` returns HTTP 400 for a cap
-  above 32,768: stream, use a current SDK, or loop with the token. On Interactions, `incomplete` with empty text means
+- **Asking for more.** For a new request with a cap above 32,768, stream or use a current SDK. Google's guide contradicts
+  itself on direct non-streaming `generateContent`: its limits section says that such a request without a
+  `continuationToken` returns HTTP 400, but its REST example starts at 262,144 with no token. Whether that first hop
+  works is UNVERIFIED. With a token from an earlier hop, a loop is documented. On Interactions, `incomplete` with empty text means
   thinking used the cap; `requires_continuation` means budget is left, so send `continuation_token` for the next hop.
   Automatic continuation of foreground Interactions needs Python 2.34.0 or JavaScript 2.32.0 at least.
   [long-decode, long-decode-gc, thinking]
