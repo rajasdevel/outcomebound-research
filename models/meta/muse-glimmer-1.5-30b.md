@@ -300,8 +300,8 @@ Independent measurements:
 - The tbench.ai 4.0 and 4.1 boards have no Muse Glimmer row. Scale's SWE-Bench Pro V2 lists none in the HARD or Full
   view. METR's time-horizon data have no entry. [tbench40, tbench, scale, metr]
 
-Results in Meta's release table, which gives 1.5 at `xhigh` and 1.0 at `high`. Meta did not run every row: "AA" means that
-Meta took the result from Artificial Analysis, and "Meta" means an internal Meta run.
+Results in Meta's release table, whose column heads give 1.5 at `xhigh` and 1.0 at `high`. Meta did not run every row: "AA"
+means that Meta took the result from Artificial Analysis, and "Meta" means an internal Meta run.
 
 | Benchmark | Run by; setting | 1.5 | 1.0 |
 | --- | --- | --- | --- |
@@ -313,7 +313,7 @@ Meta took the result from Artificial Analysis, and "Meta" means an internal Meta
 | GDP.pdf, all-pass | AA; 100 tasks, 5 attempts, one turn without tools | 26.8 | 10.0 |
 | Agents' Last Exam v1.1, pass rate | Meta; 121 tasks, `k=1` | 39.7 | 13.2 |
 | OSWorld v2.1, full completion | Meta; 108 tasks, `k=4`, 256k compaction window | 32.1 | 1.9 |
-| ScreenSpot-Pro (with Python) | Meta; 1,581 examples, `k=4` | 72.6 (83.9) | 60.4 (53.7) |
+| ScreenSpot-Pro, original / with Python | Meta; 1,581 examples, `k=4`; the original has one turn and no tools | 72.6 / 83.9 | 60.4 / 53.7 |
 | MMMU-Pro | AA; the setting is not stated | 80 | 74 |
 | Video-MME v2, raw accuracy | Meta; 3,200 questions, `k=1`, subtitles, no audio | 66.0 | 52.3 |
 | HLE Diamond | AA; 1,000 questions, no tools | 24.7 | 9.1 |

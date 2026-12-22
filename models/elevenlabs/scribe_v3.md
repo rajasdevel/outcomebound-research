@@ -50,7 +50,7 @@ Scribe v3 (`scribe_v3`) is ElevenLabs' batch speech-to-text model for recorded a
 | Turn detection | none: a batch model for recorded files; Scribe v3 Live serves live audio |
 | Interruption | not applicable to a transcription model |
 | Voice latency | The maker publishes no latency figure for Scribe v3 [el-latency-method]; Artificial Analysis measures a median speed factor of 99.9 seconds of audio per second of processing [aa-stt-board] |
-| Session limit | Up to 15 hours per file (all channels combined in multichannel mode), up to 5 channels, file under 5 GB, or below 2 GB through the deprecated cloud_storage_url field (the web-app plan table of the marketing page gives 3 GB for the app) [el-stt-overview] [el-api-stt] [el-stt-page] |
+| Session limit | Up to 15 hours per file in standard mode, and under 15 hours for all channels combined in multichannel mode (up to 5 channels); file up to 5 GB on the capability page and under 5 GB in the API reference, or below 2 GB through the deprecated cloud_storage_url field (the web-app plan table of the marketing page gives 3 GB for the app) [el-stt-overview] [el-api-stt] [el-stt-page] |
 | Reasoning control | none |
 | Price | unknown per Mtok; Per hour of audio, not per token: US$0.20 per hour, billed per second with no minimum; keyterm prompting US$0.050 per hour and transcript editing US$0.066 per hour [el-pricing-api]. The 2026-11-17 changelog limits the base price to self-serve and Business plans [el-changelog]. The API reference states surcharges of 20% for keyterms, 30% for transcript editing (at least 10 seconds billed) and 10% for speaker roles, and a 20-second minimum above 100 keyterms [el-api-stt] |
 | Key benchmarks | none recorded |
@@ -110,7 +110,7 @@ SDK call: `speech_to_text.convert` with `model_id="scribe_v3"`. The TypeScript S
 
 ### Long context and retrieval
 
-Limits: 100 ms minimum, 15 hours per file (all channels combined in multichannel mode), 5 channels. Files up to 5 GB generally; the deprecated `cloud_storage_url` field requires a file below 2 GB [el-stt-overview] [el-api-stt]. Files over 8 minutes are cut into chunks of up to 8 minutes, at most three at a time, so one request uses min(3, round up(seconds / 480)) concurrency slots. Multichannel multiplies this by the channel count. Plan limits run from 8 (Free) to 60 (Scale and Business), Enterprise higher [el-stt-overview] [el-models].
+Limits: 100 ms minimum, 15 hours per file in standard mode, under 15 hours for all channels combined in multichannel mode, 5 channels. Files up to 5 GB (the API reference says under 5 GB); the deprecated `cloud_storage_url` field requires a file below 2 GB [el-stt-overview] [el-api-stt]. Files over 8 minutes are cut into chunks of up to 8 minutes, at most three at a time, so one request uses min(3, round up(seconds / 480)) concurrency slots. Multichannel multiplies this by the channel count. Plan limits run from 8 (Free) to 60 (Scale and Business), Enterprise higher [el-stt-overview] [el-models].
 
 ### Structured output
 

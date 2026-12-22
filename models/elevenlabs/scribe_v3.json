@@ -25,7 +25,7 @@
     "turn_detection": "none: a batch model for recorded files; Scribe v3 Live serves live audio",
     "interruption": "not applicable to a transcription model",
     "latency": "The maker publishes no latency figure for Scribe v3 [el-latency-method]; Artificial Analysis measures a median speed factor of 99.9 seconds of audio per second of processing [aa-stt-board]",
-    "session_limit": "Up to 15 hours per file (all channels combined in multichannel mode), up to 5 channels, file under 5 GB, or below 2 GB through the deprecated cloud_storage_url field (the web-app plan table of the marketing page gives 3 GB for the app) [el-stt-overview] [el-api-stt] [el-stt-page]"
+    "session_limit": "Up to 15 hours per file in standard mode, and under 15 hours for all channels combined in multichannel mode (up to 5 channels); file up to 5 GB on the capability page and under 5 GB in the API reference, or below 2 GB through the deprecated cloud_storage_url field (the web-app plan table of the marketing page gives 3 GB for the app) [el-stt-overview] [el-api-stt] [el-stt-page]"
   },
   "reasoning": {"control": "none", "levels": [], "default": null},
   "pricing_usd_per_mtok": {

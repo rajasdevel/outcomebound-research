@@ -267,7 +267,7 @@ Artificial Analysis re-scores saved Terminal-Bench 4.0 runs with the 4.1 verifie
 
 Terminal-Bench 4.1, FrontierCode-AA 2.0 and Terminal-Bench-Science 0.1 match between StepFun's announcement and Artificial Analysis. Three figures differ: the announcement gives an Intelligence Index of 40 (preview 29), AutomationBench-AA 65.5% and AA-Briefcase 1479 [step-5-blog]. It names no version for the Index or for AutomationBench-AA, and neither page explains the gap.
 
-Maker results (class L) [step-5-blog]:
+StepFun's own benchmark runs (M, measured by the maker) [step-5-blog]:
 
 | Benchmark | Step 5 | Step 5 Preview | Setting |
 | --- | --- | --- | --- |

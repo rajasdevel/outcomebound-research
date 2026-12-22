@@ -82,7 +82,7 @@ Put the role and standing rules in `system[].text`. AWS says system instructions
 
 ### Reasoning and effort
 
-Extended thinking is off by default. In Converse, set `additionalModelRequestFields.reasoningConfig`. For Invoke, the Invoke guide lists `inferenceConfig.reasoningConfig`. The schema page disagrees with itself: its request structure marks that field for Nova 2 Lite and Sonic, but its field list names only Sonic, in a line that seems to have lost a word. The pages read show no Invoke sample with reasoning, so test it. Fields: `type` (`enabled` or `disabled`) and `maxReasoningEffort` (`low`, `medium`, `high`), required when enabled. [nova-converse, nova-invoke, nova-schema]
+Extended thinking is off by default. In Converse, set `additionalModelRequestFields.reasoningConfig`. For Invoke, the Invoke guide lists `inferenceConfig.reasoningConfig`. The schema page disagrees with itself: its request structure marks that field for Nova 2 Lite and Sonic, but its field list names only Sonic. The pages read show no Invoke sample with reasoning, so test it. Fields: `type` (`enabled` or `disabled`) and `maxReasoningEffort` (`low`, `medium`, `high`), required when enabled. [nova-converse, nova-invoke, nova-schema]
 
 | Level | AWS's use for it |
 | --- | --- |
@@ -220,12 +220,13 @@ Independent, Artificial Analysis (Amazon Bedrock is the one provider its page li
 | MMMU-Pro | 49.0 | 58.0 | 62.5 | 63.8 |
 | Output speed, tokens/s | 128 | 161 | 164 | 165 |
 
-Method for each measure, all pass@1 where the page gives a scoring rule [aa-method]:
+Method for each measure [aa-method]. The scoring rule is pass@1 where the page gives one, except for GDPval-AA:
 
 - tau2-bench Telecom: 114 tasks, 3 repeats, simulated user; no agent harness named.
 - IFBench: 294 questions, 5 repeats, official IFBench code.
 - GPQA Diamond 198 questions, Humanity's Last Exam 2,158 text-only questions, AA-LCR 100 questions; repeats not stated.
 - LiveCodeBench: retired from active reporting; repeats not stated. AIME 2025: 10 repeats. MMMU-Pro: 1,730 questions, 1 repeat.
+- GDPval-AA v2.1 (in the card): 220 tasks, 1 repeat, Stirrup harness in E2B, scored as Elo from pairwise comparisons.
 - Output speed: the sections read give no method. The model page ties its time to first answer token and prices to Amazon's API.
 
 No Intelligence Index value is shown.

@@ -349,9 +349,10 @@ the open-weight comparators, in Tencent's own panel [hf-hy4].
   of the file, model-as-a-service (MaaS) means that third parties get remote access to inference or fine-tuning and can send inputs or set
   parameters or training data. It does not include an end-user product whose model functions are limited to specific features or workflows, without
   general-purpose model access, or the mere relay of requests to an independently operated third-party model service. A MaaS business needs a
-  separate written licence if its worldwide gross revenue from any source exceeds US$50 million in any 12 consecutive months, or before it uses the
-  work in a product or service with more than 100 million monthly active users in any calendar month. The internal-use exception from that rule
-  holds only while third parties get no work, derivative or output.
+  separate written licence to use, or go on using, the work or any derivative if its worldwide gross revenue from any source exceeds US$50 million in
+  any 12 consecutive months, or before it uses the work or any derivative in a product or service with more than 100 million monthly active users in
+  any calendar month. That rule does not apply to use solely for internal purposes, on condition that third parties get neither the work, nor a
+  derivative, nor their outputs.
 
 ## Sources
 

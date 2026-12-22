@@ -72,8 +72,8 @@
     {
       "name": "StepAudioChat, reasoning mode (macro average)",
       "score": 73.0,
-      "setting": "StepFun's technical report, own runs; section 6.2, Table 4 in version 3, the reasoning-mode model and not the full realtime system; macro average over eight dimensions",
-      "harness": "StepAudioChat, StepFun's closed text-based benchmark, run by StepFun",
+      "setting": "StepFun's technical report, own runs; section 6.2, Table 4 in version 3, the reasoning-mode model and not the full realtime system; StepFun's closed text-based benchmark, run by StepFun; macro average over eight dimensions",
+      "harness": "not stated",
       "measured_by": "maker",
       "source": "step-paper-3",
       "read": "2026-10-03"

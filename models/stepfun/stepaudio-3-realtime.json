@@ -72,8 +72,8 @@
     {
       "name": "StepAudioChat, realtime interactive mode (macro average)",
       "score": 70.4,
-      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability; section 8, Table 10, realtime system with Think-While-Speaking; eight dimensions, items with case-specific criteria, each dimension the unweighted mean of validated capability-line scores (section 8.3)",
-      "harness": "StepAudioChat, StepFun's closed text-based benchmark, run by StepFun",
+      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability; section 8, Table 10, realtime system with Think-While-Speaking; StepFun's closed text-based benchmark, run by StepFun; eight dimensions, items with case-specific criteria, each dimension the unweighted mean of validated capability-line scores (section 8.3)",
+      "harness": "not stated",
       "measured_by": "maker",
       "source": "step-paper-rt",
       "read": "2026-12-22"
@@ -81,8 +81,8 @@
     {
       "name": "StepAudioChat, reasoning mode (macro average)",
       "score": 73.0,
-      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability; section 6.2, Table 4, reasoning-mode model, not the full realtime system; eight dimensions, items with case-specific criteria, each dimension the unweighted mean of validated capability-line scores (section 8.3)",
-      "harness": "StepAudioChat, StepFun's closed text-based benchmark, run by StepFun",
+      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability; section 6.2, Table 4, reasoning-mode model, not the full realtime system; StepFun's closed text-based benchmark, run by StepFun; eight dimensions, items with case-specific criteria, each dimension the unweighted mean of validated capability-line scores (section 8.3)",
+      "harness": "not stated",
       "measured_by": "maker",
       "source": "step-paper-rt",
       "read": "2026-12-22"

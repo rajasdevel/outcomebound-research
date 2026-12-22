@@ -111,13 +111,13 @@
     "context_window: not applicable to the caller-supplied-LLM design; not published",
     "max_output: not published",
     "system_card: no system card or model card found",
-    "voice.latency: the sources read give no figure for Live 3 alone; the 1.33 s that Cekura reports is for the whole Agent Platform with an external language model [cekura-wf], see the model file",
+    "voice.latency: the sources read give no figure for Live 3 alone; the 1.33 s that Cekura reports is for the whole Agent Platform with a primary and a fallback external language model [cekura-wf], see the model file",
     "pricing_usd_per_mtok: the unit differs (US$ per session hour), see notes",
     "SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no independent run found",
     "Terminal-Bench 4.0: not applicable to a speech model; no independent run found",
     "Artificial Analysis Intelligence Index: not applicable to a speech model; no independent run found",
     "Artificial Analysis Coding Agent Index: not applicable to a speech model; no independent run found",
     "METR 50% time horizon: not applicable to a speech model; no independent run found",
-    "benchmarks: the sources read give no maker or independent benchmark of Live 3 alone; Cekura scores Fish's Agent Platform with the Live 3 engine and an external language model, which is reported in the model file and not recorded as a model score [cekura-wf]"
+    "benchmarks: the sources read give no maker or independent benchmark of Live 3 alone; Cekura scores Fish's Agent Platform with the Live 3 engine and a primary and a fallback external language model, which is reported in the model file and not recorded as a model score [cekura-wf]"
   ]
 }
