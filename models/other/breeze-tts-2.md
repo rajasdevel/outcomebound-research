@@ -1,5 +1,5 @@
 ---
-last_checked: 2026-10-04
+last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
   - https://huggingface.co/BreezeBlue/Breeze-TTS-2
@@ -12,7 +12,7 @@ sources:
 
 # Breeze TTS 2
 
-Breeze TTS 2 is an open-weight speech synthesis model of BreezeBlue, class Breeze TTS, generation 2. It makes a voice from a written description, directs a cloned voice with written instructions, and adds vocal events such as laughs and sighs through inline tags. It is a voice actor model built for real-time use. BreezeBlue released the weights on 2026-08-25. The weights are research and non-commercial only. Artificial Analysis lists it first among open-weight models. The earlier Breeze TTS (2026-03-26) is a hosted service with no open weights and has no file here.
+Breeze TTS 2 is an open-weight speech synthesis model of BreezeBlue, class Breeze TTS, generation 2. It makes a voice from a written description, directs a cloned voice with written instructions, and adds vocal events such as laughs and sighs through inline tags. It is a voice actor model built for real-time use. BreezeBlue released the weights on 2026-08-25. The weights are research and non-commercial only. The earlier Breeze TTS launch post describes a hosted service and gives no weight release details [bb-blog1].
 
 ## At a glance
 
@@ -38,16 +38,16 @@ Breeze TTS 2 is an open-weight speech synthesis model of BreezeBlue, class Breez
 | Voice languages | Open weights: English and Chinese [hf-breeze2]. The hosted platform advertises 51 languages with accent control [bb-blog2] |
 | Turn detection | none: a synthesis model; the hosted realtime API keeps one WebSocket open across turns, and the client starts, appends to, flushes and ends each turn [bb-blog2] |
 | Interruption | Not a conversation model: the client stops playback |
-| Voice latency | BreezeBlue, self-hosted on one NVIDIA H100 with the warmed fast path: under 40 ms to first audio and real-time factor 0.32 [hf-breeze2]. BreezeBlue's own latency benchmark of the hosted API: first audio at the median 133.6 ms and at the 95th percentile 163.3 ms, against 154.5 and 207.6 ms for ElevenLabs Flash v2.5 [bb-blog2] |
+| Voice latency | BreezeBlue, self-hosted on one NVIDIA H100 with the warmed fast path: under 40 ms to first audio and real-time factor 0.32 [hf-breeze2]. In BreezeBlue's latency benchmark the median time to first audio was 127.2 ms and p95 was 159.3 ms. ElevenLabs Flash v2.5 took 143.6 and 191.6 ms respectively. Deployment is UNVERIFIED [bb-blog2]. The chart description claims the lowest median and p95, but Breeze ranks third of ten at the median (calculated from the rows). Speechify Simba 3.2 took 82.5 ms at the median and 126.9 ms at p95. Inworld TTS-2 Flash took 100.2 ms at the median [bb-blog2]. |
 | Session limit | unknown |
 | Reasoning control | none |
-| Price | unknown per Mtok; Hosted plans are priced in credits: Free (400 credits a day), Starter US$9, Creator US$19 and Pro US$99 a month; 250,000, 600,000 and 3.5 million characters a month on the three paid plans; top-up credits cost US$3 for 5,000 [bb-pricing]; the model card says commercial use of hosted output needs a paid subscription [hf-breeze2]. The open weights are for research and non-commercial use only, and self-hosted output counts as non-commercial [hf-breeze2]. Self-hosting needs an NVIDIA GPU: about 7.7 GiB for eager inference, about 14.4 GiB with the fast path, and BreezeBlue advises a 12 GB or 24 GB card [hf-breeze2] |
+| Price | unknown per Mtok; Monthly plans in US dollars and credits. Starter $9 for 30,000, Creator $19 for 63,333, Pro $99 for 330,000, Scale $299 for 996,667 and Business $999 for 3,330,000. Enterprise has custom terms. Standard TTS uses one credit per ten characters. Chinese, Japanese and Korean characters count twice. The listed rate is $30 per million characters, about $25 with annual billing. Free and paid users except Enterprise can manually claim 400 credits daily. Free excludes commercial use. Top-ups start at $5, cost $3 per 10,000 credits and expire after one year. Enterprise top-ups follow the contract [bb-pricing]. Artificial Analysis lists $34 per million characters [aa-breeze2]. The reason for the difference is UNVERIFIED. The open weights are for research and non-commercial use only, and self-hosted output counts as non-commercial [hf-breeze2]. Self-hosting needs an NVIDIA GPU: about 7.7 GiB for eager inference, about 14.4 GiB with the fast path, and BreezeBlue advises a 12 GB or 24 GB card [hf-breeze2] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1216.17 (blind pairwise listener votes; open weights; the highest open-weight entry on the page read, Artificial Analysis Speech Arena, independent) [aa-breeze2](https://artificialanalysis.ai/text-to-speech/models/breeze-tts-2); BreezeBlue Voice Direction Benchmark, direction score (maximum 5): 4.25 (BreezeBlue's own benchmark and run; speaker similarity 0.67; MiMo-V2.5-TTS 3.76, StepAudio 2.5 TTS 3.48, Qwen-Audio 3.0-TTS-Plus 3.33, BreezeBlue Voice Direction Benchmark, maker) [bb-blog2](https://breezeblue.ai/breeze-tts-2); BreezeBlue Voice Design Benchmark, Role Fit: 78.02 (BreezeBlue's own benchmark and run; voice diversity 708; transcript pass rate 98.5 percent; next best MiMo-V2.5-TTS 72.78, BreezeBlue Voice Design Benchmark, maker) [bb-blog2](https://breezeblue.ai/breeze-tts-2) |
+| Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1232.31 (Artificial Analysis provider voice data, qualityElo for breeze-tts-2. The 95% interval is 1221.31 to 1243.31., Artificial Analysis Speech Arena, independent) [aa-breeze2](https://artificialanalysis.ai/text-to-speech/models/breeze-tts-2); BreezeBlue Voice Direction Benchmark, direction score: 4.25 (BreezeBlue's own benchmark and run; speaker similarity 0.67; MiMo-V2.5-TTS 3.76, StepAudio 2.5 TTS 3.48, Qwen-Audio 3.0-TTS-Plus 3.33 [bb-blog2]. Speaker similarity was higher for Inworld TTS-2 (0.71) and VoxCPM2 (0.70)., BreezeBlue Voice Direction Benchmark, maker) [bb-blog2](https://breezeblue.ai/breeze-tts-2); BreezeBlue Voice Design Benchmark, Role Fit: 78.02 (BreezeBlue's own benchmark and run; voice diversity 708; transcript pass rate 98.5 percent; next best MiMo-V2.5-TTS 72.78, BreezeBlue Voice Design Benchmark, maker) [bb-blog2](https://breezeblue.ai/breeze-tts-2) |
 | Prompting guides | [huggingface.co/BreezeBlue/Breeze-TTS-2](https://huggingface.co/BreezeBlue/Breeze-TTS-2); [breezeblue.ai/breeze-tts-2](https://breezeblue.ai/breeze-tts-2) |
 | System card | unknown |
 | Model page | [huggingface.co/BreezeBlue/Breeze-TTS-2](https://huggingface.co/BreezeBlue/Breeze-TTS-2) |
-| Card checked | 2026-10-04 |
+| Card checked | 2026-12-20 |
 | Not found | released: the weights and code are dated 2026-08-25 in the model card news; the launch post is dated 2026-08-07 [hf-breeze2] [bb-blog2]; voice.session_limit: the pages read state no maximum text length; parameter count: the card text gives no figure; the file listing counts about 3.47B parameters [hf-breeze2-api]; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model |
 <!-- card:end -->
 
@@ -56,7 +56,7 @@ Breeze TTS 2 is an open-weight speech synthesis model of BreezeBlue, class Breez
 ### Setting up the prompt
 
 - **Three modes.** Voice clone takes a reference clip and its exact transcript. Voice design takes only an `instruction` and makes a new voice. Voice direction takes a reference clip, its transcript and an `instruction`, and keeps the voice while it steers tone, emotion, pace and delivery [hf-breeze2].
-- **Instruction text.** It is natural language. The card's design example describes a warm, thoughtful young woman with a clear voice and a calm, reflective delivery. Its direction example says to speak slowly with a restrained, serious tone. The card says the instruction language matches the language of the text [hf-breeze2].
+- **Instruction text.** It is natural language. The card's design example describes a warm, thoughtful young woman with a clear voice and a calm, reflective delivery. Its direction example says to speak slowly with a restrained, serious tone. The maker advises writing the instruction in the same language as the text [hf-breeze2].
 - **Guidance strength.** The card says to pass a classifier-free guidance scale of 4 for design and direction, to strengthen instruction following. It gives no other tuning advice [hf-breeze2].
 - **Inline vocal events.** In English, put the event in parentheses: laugh, cough, clears throat or sigh. In Chinese, put it in square brackets in Chinese characters. The event goes where it should sound [hf-breeze2].
 - **Prompt styles BreezeBlue shows.** The launch post groups direction prompts into five kinds. Communicative intent: a hushed, hypnotic sales pitch. Composition: gasping and out of breath, with gasp and pant events in the script. The launch post writes these English events in square brackets, while the model card uses parentheses for English events; the post is about the hosted model, and which form the open weights expect follows the card (inferred). Emotion: acerbic, passive-aggressive sarcasm. Role: a gritty, boastful sea raider. Variation: the instruction names a word and the shift, for example start confident, then at the word Wait switch to terrified, breathless alarm [bb-blog2].
@@ -98,9 +98,9 @@ Turn-taking does not apply to the model. The hosted realtime API holds one WebSo
 
 **How to direct delivery.** Voice direction describes the performance in the instruction, and inline events add sounds. BreezeBlue's examples include a change of delivery at a named word [bb-blog2] [hf-breeze2].
 
-**Strength.** BreezeBlue's own direction benchmark scores the model 4.25 of 5, with speaker similarity 0.67. Its design benchmark gives a role fit of 78.02 and 708 distinct voices. Both benchmarks, their data and the comparison runs are the maker's. The competitor rows are other makers' models [bb-blog2].
+**Strength.** BreezeBlue's own direction benchmark scores the model 4.25, with speaker similarity 0.67. Inworld TTS-2 scored 0.71 and VoxCPM2 scored 0.70 on speaker similarity. Its design benchmark gives a role fit of 78.02 and 708 distinct voices. Both benchmarks, their data and the comparison runs are the maker's. The competitor rows are other makers' models [bb-blog2].
 
-**What fails.** The card says nothing about failure cases. Its first limits are the two supported languages in the open weights and the non-commercial licence [hf-breeze2].
+**What fails.** The card has no limitations section. It lists two languages for the open weights and a non-commercial licence [hf-breeze2].
 
 **Voice design and cloning.** Both are in the same model. Design needs no reference. Cloning needs the exact transcript of the reference [hf-breeze2].
 
@@ -118,7 +118,7 @@ Command-line and API fields: `text`, `instruction`, `cfg_scale`, `ref_audio`, `r
 
 ### Migrating from the previous generation
 
-Breeze TTS 1 was announced on 2026-03-26 as a hosted instruction-following service. The pages read show no open weights for it and no model id on the hosted pages beyond the launch post, so no file exists for it. The launch post presents version 2 as adding real-time streaming and open weights [bb-blog1] [bb-blog2].
+The March 26 launch post describes Studio and API access for Breeze TTS 1 [bb-blog1]. The August 7 post describes streaming for version 2 [bb-blog2]. The model card dates the weights to 2026-08-25 [hf-breeze2].
 
 ## What the system card reports
 
@@ -126,12 +126,18 @@ BreezeBlue publishes no system card. The licence section bans unauthorised voice
 
 ## Behaviour observed in practice
 
-- **Rank (M).** Artificial Analysis gives Elo 1216.17, first among the open-weight models on the provider voice leaderboard page read [aa-breeze2].
+- **Time to first audio (L).** The chart description claims the lowest median and p95.
+  The chart rows put Breeze third of ten by median (calculated). Speechify Simba 3.2
+  recorded 82.5 ms and Inworld TTS-2 Flash recorded 100.2 ms, ahead of Breeze at
+  127.2 ms. Speechify also recorded a lower p95, 126.9 ms against 159.3 ms [bb-blog2].
+  The deployment used for this comparison is UNVERIFIED.
+
+- **Speech Arena (M).** Artificial Analysis reports Elo 1232.31 with a 95% interval of 1221.31 to 1243.31 [aa-breeze2]. The October 4 reading was 1216.17.
 - No practitioner report was read.
 
 ## Benchmarks
 
-Independent: Artificial Analysis Elo 1216.17 [aa-breeze2]. Maker (BreezeBlue's own benchmarks): voice direction 4.25 of 5; voice design role fit 78.02 with 708 distinct voices; latency first-audio median 133.6 ms for the hosted API [bb-blog2].
+Independent: Artificial Analysis Elo 1232.31 [aa-breeze2]. Maker (BreezeBlue's own benchmarks): voice direction 4.25; voice design role fit 78.02 with 708 distinct voices; latency first-audio median 127.2 ms in its latency test [bb-blog2].
 
 ## Open questions
 
@@ -141,9 +147,9 @@ Independent: Artificial Analysis Elo 1216.17 [aa-breeze2]. Maker (BreezeBlue's o
 
 ## Sources
 
-- [hf-breeze2] https://huggingface.co/BreezeBlue/Breeze-TTS-2 (kind L, read 2026-10-04)
-- [hf-breeze2-api] https://huggingface.co/api/models/BreezeBlue/Breeze-TTS-2 (kind L, read 2026-10-04)
-- [bb-blog2] https://breezeblue.ai/breeze-tts-2 (kind L, read 2026-10-04)
-- [bb-blog1] https://breezeblue.ai/breeze-tts-1 (kind L, read 2026-10-04)
-- [bb-pricing] https://breezeblue.ai/pricing (kind L, read 2026-10-04)
-- [aa-breeze2] https://artificialanalysis.ai/text-to-speech/models/breeze-tts-2 (kind M, read 2026-10-04)
+- [hf-breeze2] https://huggingface.co/BreezeBlue/Breeze-TTS-2 (kind L, read 2026-12-20)
+- [hf-breeze2-api] https://huggingface.co/api/models/BreezeBlue/Breeze-TTS-2 (kind L, read 2026-12-20)
+- [bb-blog2] https://breezeblue.ai/breeze-tts-2 (kind L, read 2026-12-20)
+- [bb-blog1] https://breezeblue.ai/breeze-tts-1 (kind L, read 2026-12-20)
+- [bb-pricing] https://breezeblue.ai/pricing (kind L, read 2026-12-20)
+- [aa-breeze2] https://artificialanalysis.ai/text-to-speech/models/breeze-tts-2 (kind M, read 2026-12-20)

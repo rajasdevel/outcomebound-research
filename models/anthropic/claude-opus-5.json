@@ -429,11 +429,17 @@
       "read": "2026-10-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "lifecycle-dec20",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "status: Anthropic lists it as legacy (still active, no deprecation announced); the format has no legacy value, so it is recorded as ga",
     "Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text",
     "METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08)"
   ]

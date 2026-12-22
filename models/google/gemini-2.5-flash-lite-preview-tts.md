@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
   - https://cloud.google.com/text-to-speech/docs/gemini-tts
   - https://cloud.google.com/text-to-speech/pricing
   - https://cloud.google.com/text-to-speech/docs/release-notes
@@ -9,6 +10,8 @@ sources:
 ---
 
 # Gemini 2.5 Flash-Lite Preview TTS
+
+**Retirement [as-of 2026-12-20].** Google lists 2027-01-28 for Cloud Text-to-Speech [cloud-tts-dec20].
 
 Gemini 2.5 Flash-Lite Preview TTS is the generation before [Gemini 3.8 Flash-Lite TTS](gemini-3.8-flash-lite-tts.md) in the Gemini Flash-Lite TTS class. Google Cloud serves it as a preview model through the Cloud Text-to-Speech API and the Vertex AI API. The Gemini API does not list it. It is a single-speaker model for low-cost, low-latency speech, and it takes a natural-language style prompt and bracket tags, so it is a voice actor model in this library's sense. This file says what differs from the other Cloud-served Gemini-TTS models. The tag modes and the prompting tips are in [the 3.1 file](gemini-3.1-flash-tts-preview.md#setting-up-the-prompt). Family-wide rules are in the [Google README](README.md).
 
@@ -23,7 +26,7 @@ Gemini 2.5 Flash-Lite Preview TTS is the generation before [Gemini 3.8 Flash-Lit
 | Class | Gemini Flash-Lite TTS |
 | Generation | 2.5 |
 | Released | unknown |
-| Status | preview |
+| Status | retiring (retires 2027-01-28) |
 | Weights | closed |
 | Access | Google Cloud Text-to-Speech API (model name gemini-2.5-flash-lite-preview-tts; the global, us, eu and northamerica-northeast1 regions); Vertex AI API (generateContent; the global region and several other regions) |
 | Context window | 8,192 tokens |
@@ -142,3 +145,4 @@ Independent: Artificial Analysis Elo 1083 [aa-pv]. No maker benchmark was found.
 - [g-cloud-pricing] https://cloud.google.com/text-to-speech/pricing (kind L, read 2026-10-04)
 - [g-cloud-rn] https://cloud.google.com/text-to-speech/docs/release-notes (kind L, read 2026-10-04)
 - [aa-pv] https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice (kind M, read 2026-10-04)
+- [cloud-tts-dec20] https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (kind L, read 2026-12-20)

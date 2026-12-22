@@ -1,7 +1,7 @@
 {
   "id": "moss-voicegenerator",
   "name": "MOSS-VoiceGenerator",
-  "maker": "OpenMOSS (MOSI.AI)",
+  "maker": "OpenMOSS (MOSS AI)",
   "family": "MOSS-TTS",
   "class": "MOSS-VoiceGenerator",
   "generation": null,
@@ -27,7 +27,7 @@
     "duplex": "none",
     "input_audio": "Text to synthesise (Chinese or English) and a required `instruction` that describes the voice and style; no reference audio [hf-mossvg]",
     "output_audio": "A wav file written with the sampling rate in the model config; the pages read do not state the rate [hf-mossvg]",
-    "voices": "voice design from a free-form description; no preset voices; the maker offers it as a voice-design layer for other TTS models in the family [hf-mossvg]",
+    "voices": "voice design from a free-form description; no preset voices; the maker offers it as a voice-design layer for downstream TTS models [hf-mossvg]",
     "languages": [
       "Chinese and English [hf-mossvg]"
     ],
@@ -57,49 +57,50 @@
     {
       "id": "hf-mossvg",
       "url": "https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator",
-      "read": "2026-10-04",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     },
     {
       "id": "hf-mossvg-api",
       "url": "https://huggingface.co/api/models/OpenMOSS-Team/MOSS-VoiceGenerator",
-      "read": "2026-10-04",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     },
     {
       "id": "hf-moss-ttsd",
       "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTSD-v1.0",
-      "read": "2026-10-04",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     },
     {
       "id": "hf-moss-ttsv15",
       "url": "https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5",
-      "read": "2026-10-04",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     }
   ],
-  "checked": "2026-10-04",
+  "checked": "2026-12-20",
   "unknown": [
     "generation: the maker numbers no generation",
     "released: the Hugging Face repository was created 2026-02-08 [hf-mossvg-api]",
     "voice.output_audio: no sample rate is stated",
     "voice.latency: no figure read",
     "voice.session_limit: not stated",
-    "Artificial Analysis Speech Arena Elo: no MOSS entry was found in the Artificial Analysis list read",
-    "context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit",
-    "max_output: not applicable to a synthesis model",
     "pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes",
-    "benchmarks: no maker or independent measurement of delivery control was read for this model",
-    "system_card: the maker publishes no system card; the model card on the weights page is the nearest document",
+    "benchmarks: the maker evaluated 160 samples. Numeric win rates in the chart and independent scores are UNVERIFIED [hf-mossvg]",
     "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
     "Terminal-Bench 4.0: not applicable to a speech model",
     "Artificial Analysis Intelligence Index: not applicable to a speech model",
     "Artificial Analysis Coding Agent Index: not applicable to a speech model",
-    "METR 50% time horizon: not applicable to a speech model"
+    "METR 50% time horizon: not applicable to a speech model",
+    "Artificial Analysis Speech Arena Elo: no score verified for this checkpoint",
+    "context_window: no fixed context limit verified for this checkpoint",
+    "max_output: no fixed output limit verified",
+    "system_card: no separate system card verified in the sources read",
+    "status: ga is the library classification for released weights. It does not imply a hosted service commitment."
   ]
 }

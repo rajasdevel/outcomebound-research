@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release; prices, defaults and beta headers are VOLATILE)
 sources:
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations.md (read 2026-12-20)
   - https://platform.claude.com/docs/en/release-notes/overview#november-30-2026 (read 2026-12-01)
   - https://platform.claude.com/docs/en/models/overview
   - https://www.anthropic.com/claude-haiku-5-5
@@ -96,9 +97,9 @@ the small, fast class. [models-overview, ann-fable51]
 | [Claude Fable 5.2](claude-fable-5-2.md) | `claude-fable-5-2` | 2026-11-09 | active, latest Fable (2026-11-24) | not sooner than 2027-11-09 | 1M / 128k | $8 / $40 | `high` |
 | [Claude Fable 5.1](claude-fable-5-1.md) | `claude-fable-5-1` | 2026-09-01 | previous Fable (2026-11-24) | not sooner than 2027-09-01 | 1M / 128k | $10 / $50 | `high` |
 | [Claude Opus 5.5](claude-opus-5-5.md) | `claude-opus-5-5` | 2026-09-22 | active, latest Opus | not sooner than 2027-09-22 | 1M / 128k | $4 / $20 | `medium` |
-| [Claude Opus 5](claude-opus-5.md) | `claude-opus-5` | 2026-07-24 | active, legacy | not sooner than 2027-07-24 | 1M / 128k | $5 / $25 | `high` |
+| [Claude Opus 5](claude-opus-5.md) | `claude-opus-5` | 2026-07-24 | active | not sooner than 2027-07-24 | 1M / 128k | $5 / $25 | `high` |
 | [Claude Sonnet 5.5](claude-sonnet-5-5.md) | `claude-sonnet-5-5` | 2026-09-28 | active, latest Sonnet | not sooner than 2027-09-28 | 1M / 128k | $2 / $10 | `high` on the API |
-| [Claude Sonnet 5](claude-sonnet-5.md) | `claude-sonnet-5` | 2026-06-30 | active, legacy | not sooner than 2027-06-30 | 1M / 128k | $2 / $10 | `high` |
+| [Claude Sonnet 5](claude-sonnet-5.md) | `claude-sonnet-5` | 2026-06-30 | active | not sooner than 2027-06-30 | 1M / 128k | $2 / $10 | `high` |
 | [Claude Haiku 5.5](claude-haiku-5-5.md) | `claude-haiku-5-5` | 2026-10-07 | active, latest Haiku (2026-10-09) | not sooner than 2027-10-07 | 1M / 128k | $0.10 / $0.50 up to 100k input; $0.50 / $2.50 above | `medium` |
 | [Claude Haiku 4.5](claude-haiku-4-5.md) | `claude-haiku-4-5-20251001` (alias `claude-haiku-4-5`) | 2025-10-15 | previous Haiku (2026-10-09) | not sooner than 2026-10-15 | 200k / 64k | $1 / $5 | no effort parameter |
 
@@ -141,9 +142,9 @@ agent work, including when Opus 5.5 at higher effort falls short in evaluations.
 [as-of 2026-11-24] (L) [models-nov24] In its October comparison, Anthropic listed Haiku 5.5 as the
 fastest at standard speed. [as-of 2026-10-09] (L) [models-current, ann-haiku55]
 
-"Legacy" is Anthropic's word for an older model that is still active, will not be updated and may be deprecated
-later. No in-scope model has a deprecation announced. The retirement column is a "not sooner than" floor on
-Anthropic-operated platforms; Bedrock and Google Cloud set their own dates, and Anthropic promises at least 60
+[as-of 2026-12-20] The [lifecycle table](https://platform.claude.com/docs/en/about-claude/model-deprecations.md)
+lists Opus 5 and Sonnet 5 as active (L, read 2026-12-20). The retirement column is a "not sooner than" floor on
+Anthropic-operated platforms; Amazon Bedrock and Google-managed routes set their own dates, and Anthropic promises at least 60
 days' notice for a public model. Haiku 4.5's floor is 12 days after the check date for this folder. [deprecations]
 
 ## API surface

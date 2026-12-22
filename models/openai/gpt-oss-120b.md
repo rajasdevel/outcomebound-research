@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://developers.openai.com/api/docs/models/gpt-oss-120b.md (read 2026-12-20)
   - https://docs.together.ai/docs/changelog (read 2026-12-20)
   - https://huggingface.co/openai/gpt-oss-120b
   - https://huggingface.co/openai/gpt-oss-120b/blob/main/config.json
@@ -21,6 +22,9 @@ sources:
 ---
 
 # gpt-oss-120b
+
+**Output limit [as-of 2026-12-20].** OpenAI lists 131,072 tokens for both the context
+window and maximum output [oss-dec20]. Host limits can differ.
 
 gpt-oss-120b is the larger of the two open-weight reasoning models OpenAI released on 2025-08-05 under the
 Apache 2.0 licence and its gpt-oss usage policy. It is a mixture-of-experts text model with 116.8 billion
@@ -46,7 +50,7 @@ harmony format.
 | Weights | open (Apache-2.0) |
 | Access | Hugging Face (weights); Amazon Bedrock; Microsoft Foundry (preview); third-party inference hosts listed by Artificial Analysis (Groq, Cerebras, SambaNova, DeepInfra, CoreWeave, Google Vertex and others); Together AI on-demand dedicated endpoints. Serverless access ended 2026-12-09 [as-of 2026-12-20] [together-oss-dec20] |
 | Context window | 131,072 tokens |
-| Max output | unknown |
+| Max output | 131,072 tokens |
 | Modalities | input text; output text |
 | Reasoning control | effort: low, medium, high (default medium) |
 | Price | $0.15 in / $0.6 out per Mtok; cached input $0.075; no maker price (open weights); Groq's list price; Artificial Analysis's providers page lists the lowest blended price across hosts at 0.04 per million tokens (CoreWeave), then DeepInfra 0.05 and Crusoe 0.07 |
@@ -56,7 +60,7 @@ harmony format.
 | System card | [arxiv.org/abs/2508.10925](https://arxiv.org/abs/2508.10925) |
 | Model page | [huggingface.co/openai/gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) |
 | Card checked | 2026-10-03 |
-| Not found | max_output: not published by the maker (Groq's cap and Foundry's listing differ by host); METR 50% time horizon: METR's time-horizon page says gpt-oss-120b was added on 2025-08-06 but its current results file has no gpt-oss entry, so no value could be read; Terminal-Bench 4.0: Artificial Analysis shows 0 inside its Intelligence Index; no tbench.ai leaderboard entry; Artificial Analysis Coding Agent Index: no entry; SWE-Bench Pro (Scale, public V2): not on Scale's V2 table on 2026-10-03; generation: the maker does not number generations of this class; sampling recommendation: none published by the maker; its vLLM example uses temperature 1 |
+| Not found | METR 50% time horizon: METR's time-horizon page says gpt-oss-120b was added on 2025-08-06 but its current results file has no gpt-oss entry, so no value could be read; Terminal-Bench 4.0: Artificial Analysis shows 0 inside its Intelligence Index; no tbench.ai leaderboard entry; Artificial Analysis Coding Agent Index: no entry; SWE-Bench Pro (Scale, public V2): not on Scale's V2 table on 2026-10-03; generation: the maker does not number generations of this class; sampling recommendation: none published by the maker; its vLLM example uses temperature 1 |
 <!-- card:end -->
 
 ## How to instruct it
@@ -157,8 +161,7 @@ harmony format.
 
 - 131,072-token context, reached by extending the dense layers with YaRN; attention alternates between a banded
   window of 128 tokens and fully dense layers [arxiv-gpt-oss]. Hosts differ: Amazon Bedrock lists 128,000
-  tokens and Groq the full 131K [aws-gpt-oss-params] [groq-gpt-oss-120b]. The maker does not publish a maximum
-  output length.
+  tokens and Groq the full 131K [aws-gpt-oss-params] [groq-gpt-oss-120b].
 - Artificial Analysis's AA-LCR long-context reasoning: 52.0% at high, against 80.7% to 84.0% for OpenAI's GPT-6
   and GPT-5.6 models at max on the same test [aa-model-gpt-oss-120b].
 - OpenAI gives no placement advice. Caching depends on the host.
@@ -260,7 +263,6 @@ Independent first; the maker's numbers are marked.
 - METR's page says gpt-oss-120b was added on 2025-08-06, but the current results file has no entry for it.
 - Whether a successor to gpt-oss exists or is planned; none is announced. OpenAI's newer open-weight releases
   are the gpt-oss-safeguard classifiers [hf-openai-org].
-- A maximum output length.
 
 ## Sources
 
@@ -279,3 +281,4 @@ Read 2026-10-03. Kinds: L lab or vendor, M independent measurement.
 - [groq-gpt-oss-120b] <https://console.groq.com/docs/model/openai/gpt-oss-120b> (L)
 - [aws-gpt-oss-params] <https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-openai.html> (L)
 - [ms-foundry-models] <https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure> (L)
+- [oss-dec20] <https://developers.openai.com/api/docs/models/gpt-oss-120b.md> (L, read 2026-12-20).

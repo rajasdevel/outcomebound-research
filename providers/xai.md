@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://docs.grok.com/developers/rate-limits.md (read 2026-12-20)
   - https://docs.x.ai/developers/models
   - https://docs.x.ai/developers/models/grok-4.7
   - https://docs.x.ai/developers/pricing
@@ -19,6 +20,11 @@ sources:
 ---
 
 # xAI API
+
+**Rate increases [as-of 2026-12-20].** A sudden increase in use can return HTTP 429
+below the request and token limits. The code `slow_down` identifies a ramp limit.
+Wait at least the interval in `retry-after`. Batch requests are exempt from ramp limits.
+[xAI rate limits](https://docs.grok.com/developers/rate-limits.md) (L, read 2026-12-20).
 
 first-party lab API
 

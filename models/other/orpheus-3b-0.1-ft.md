@@ -1,5 +1,5 @@
 ---
-last_checked: 2026-10-04
+last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
   - https://github.com/canopyai/Orpheus-TTS
@@ -10,7 +10,7 @@ sources:
 
 # Orpheus 3B 0.1 finetuned
 
-Orpheus 3B 0.1 finetuned is an open-weight speech synthesis model of Canopy Labs, class Orpheus, generation 0.1, built on a Llama 3B backbone. It speaks English in eight named voices and takes eight inline emotive tags. It is a voice actor model in a narrow sense: the tags add sounds and some intonation, and there is no free-form instruction. Canopy Labs released it in March 2025. This is the oldest model in this folder. The maker has released no model since April 2025, and its repository changed last on 2025-12-05 with a packaging fix, so it is kept as the current generation of a class with no newer generation.
+Orpheus 3B 0.1 finetuned is an open-weight speech synthesis model of Canopy Labs, class Orpheus, generation 0.1, built on a Llama 3B backbone. It speaks English in eight named voices and takes eight inline emotive tags. It is a voice actor model in a narrow sense: the tags add sounds and some intonation, and there is no free-form instruction. The gated weights repository dates from March 2025. Its 2025-05-06 modification date does not establish a new release [hf-orpheus-api]. The latest repository commit in the list read was a packaging fix on 2025-12-05 [gh-orpheus-commits].
 
 ## At a glance
 
@@ -24,7 +24,7 @@ Orpheus 3B 0.1 finetuned is an open-weight speech synthesis model of Canopy Labs
 | Generation | 0.1 |
 | Released | 2025-03-17 |
 | Status | ga |
-| Weights | open (Apache-2.0) |
+| Weights | open (Apache-2.0, gated download) |
 | Access | Hugging Face weights canopylabs/orpheus-3b-0.1-ft (gated: the repository asks for access; about 3.78B parameters in the file listing); canopyai/Orpheus-TTS repository: streaming example, llama.cpp CPU inference, watermark option; Baseten, the maker's preferred hosted inference partner |
 | Context window | unknown |
 | Max output | unknown |
@@ -33,7 +33,7 @@ Orpheus 3B 0.1 finetuned is an open-weight speech synthesis model of Canopy Labs
 | Voice input audio | Text with a voice name in front and optional inline emotion tags [gh-orpheus] |
 | Voice output audio | 24 kHz 16-bit mono audio in the README's streaming example [gh-orpheus] |
 | Voices | 8 English voices (tara, leah, jess, leo, dan, mia, zac, zoe), listed by the maker in order of conversational realism; the pretrained model can be conditioned on one or more speech and text pairs [gh-orpheus] |
-| Voice languages | English for this model; the maker released multilingual research models for French, German, Korean, Hindi, Mandarin, Spanish and Italian in April 2025 [gh-orpheus] [hf-canopy-list] |
+| Voice languages | English for this model; the maker released multilingual research models for French, German, Korean, Hindi, Chinese, Spanish and Italian in April 2025 [gh-orpheus] [hf-canopy-list] |
 | Turn detection | none: a synthesis model |
 | Interruption | Not a conversation model: the client stops playback |
 | Voice latency | Canopy Labs states about 200 ms streaming latency, reducible to about 100 ms with input streaming [gh-orpheus] |
@@ -45,8 +45,8 @@ Orpheus 3B 0.1 finetuned is an open-weight speech synthesis model of Canopy Labs
 | Prompting guides | [github.com/canopyai/Orpheus-TTS](https://github.com/canopyai/Orpheus-TTS) |
 | System card | unknown |
 | Model page | [github.com/canopyai/Orpheus-TTS](https://github.com/canopyai/Orpheus-TTS) |
-| Card checked | 2026-10-04 |
-| Not found | released: the Hugging Face repository was created 2025-03-17; the pretrained model on 2025-03-04 [hf-orpheus-api]; maintenance: the last model upload in the list read is 2025-05-06 and the last repository commit is a packaging fix of 2025-12-05; Canopy Labs published no newer release [hf-canopy-list] [gh-orpheus-commits]; voice.session_limit: not stated; hardware: the README gives no GPU memory figure; it documents CPU inference through llama.cpp; Artificial Analysis Speech Arena Elo: no Orpheus entry was found in the Artificial Analysis list read; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; benchmarks: no maker or independent measurement of delivery control was read for this model; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model |
+| Card checked | 2026-12-20 |
+| Not found | voice.session_limit: not stated; hardware: the README gives no GPU memory figure; it documents CPU inference through llama.cpp; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; benchmarks: no maker or independent measurement of delivery control was read for this model; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; released: repository creation on 2025-03-17 is a proxy. The entry was last modified on 2025-05-06 [hf-orpheus-api]; Artificial Analysis Speech Arena Elo: no score verified for this checkpoint; context_window: no fixed context limit verified for this checkpoint; max_output: no fixed output limit verified; system_card: no separate system card verified in the sources read; status: ga is the library classification for released weights. It does not imply a hosted service commitment. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -65,7 +65,9 @@ None.
 ### Output: format, length, tone
 
 - **Audio.** The streaming example writes 24 kHz 16-bit mono wav chunks [gh-orpheus].
-- **Length.** Not stated.
+- **Length.** The example sets `max_model_len=2048` for a different repository,
+  `canopylabs/orpheus-tts-0.1-finetune-prod`. The base model training sequence length
+  was 8,192. Neither establishes the serving limit for this fine-tune [gh-orpheus].
 - **Tone.** Voice choice and tags.
 
 ### Tools and agents
@@ -108,15 +110,18 @@ The README says ordinary language-model settings such as `temperature` and `top_
 
 ### Migrating from the previous generation
 
-There is no earlier or later Orpheus generation. The multilingual research family (April 2025) uses a standard prompt format across languages, with tags that differ by language [gh-orpheus].
+No later generation was identified in the maker listing read [hf-canopy-list]. The multilingual research family (April 2025) uses a standard prompt format across languages, with tags that differ by language [gh-orpheus].
 
 ## What the system card reports
 
-Canopy Labs publishes no system card. The README points to a watermarking option for generated audio [gh-orpheus].
+No separate system card was found in the sources read. The README points to a watermarking option for generated audio [gh-orpheus].
 
 ## Behaviour observed in practice
 
-No independent or practitioner report was read. Artificial Analysis lists no Orpheus entry on the pages read.
+The maker lists two open issues. The streaming package sometimes skips frames,
+and the voice cloning Colab notebook needs a fix [gh-orpheus].
+
+No independent or practitioner report was read.
 
 ## Benchmarks
 
@@ -129,7 +134,7 @@ None read. The maker's claims have no figures on the pages read.
 
 ## Sources
 
-- [gh-orpheus] https://github.com/canopyai/Orpheus-TTS (kind L, read 2026-10-04)
-- [hf-orpheus-api] https://huggingface.co/api/models/canopylabs/orpheus-3b-0.1-ft (kind L, read 2026-10-04)
-- [hf-canopy-list] https://huggingface.co/api/models?author=canopylabs&sort=lastModified&direction=-1&limit=20 (kind L, read 2026-10-04)
-- [gh-orpheus-commits] https://api.github.com/repos/canopyai/Orpheus-TTS/commits?per_page=5 (kind L, read 2026-10-04)
+- [gh-orpheus] https://github.com/canopyai/Orpheus-TTS (kind L, read 2026-12-20)
+- [hf-orpheus-api] https://huggingface.co/api/models/canopylabs/orpheus-3b-0.1-ft (kind L, read 2026-12-20)
+- [hf-canopy-list] https://huggingface.co/api/models?author=canopylabs&sort=lastModified&direction=-1&limit=20 (kind L, read 2026-12-20)
+- [gh-orpheus-commits] https://api.github.com/repos/canopyai/Orpheus-TTS/commits?per_page=5 (kind L, read 2026-12-20)

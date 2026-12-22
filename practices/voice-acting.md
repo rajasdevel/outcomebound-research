@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: MONITOR (model ids, tag lists, limits, consent rules and benchmark standings change at each release) / STABLE (the SSML standard and the evaluation methods)
 sources:
+  - https://www.hume.ai/blog/octave-2-launch (read 2026-12-20)
   - https://elevenlabs.io/docs/changelog#2026-11-23-100000-characters-per-eleven-v4-request (read 2026-11-27)
   - https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
   - https://elevenlabs.io/docs/overview/models
@@ -68,6 +69,8 @@ sources:
 ---
 
 # Voice acting with speech synthesis models
+
+**Historical examples [as-of 2026-12-20].** [Hume](https://www.hume.ai/blog/octave-2-launch) retired the hosted Octave and EVI APIs on 2026-11-13 (L, read 2026-12-20). The Hume examples below describe the former controls.
 
 Re-check when a maker ships a new speech synthesis model, changes its tag syntax or consent rules, or
 when a benchmark changes its method. In any case re-check the ids, limits and consent rules by
@@ -261,13 +264,13 @@ events [vd-g-31, vd-g-model, vd-g-tts]. L.
   give more stable and expressive results, and they call the feature experimental. A guidance setting
   trades prompt adherence against audio quality. On v4 a designed voice may be less performative than on
   earlier models [vd-el-design, vd-el-v4]. L.
-- **Others.** Hume Octave 2 offers voice design in English, with more languages listed as coming [vd-hume-ov].
+- **Others.** Hume Octave 2 offered voice design in English, with more languages listed as coming [vd-hume-ov].
   Xiaomi offers a design model that needs no reference audio and sets age, accent, timbre and temperament
   from text [vd-mimo]. Alibaba's Qwen3-TTS has a VoiceDesign variant that takes an instruction for timbre,
   emotion and prosody under the Apache 2.0 licence [vd-qwen-hf]. L.
 - **Measured.** In the Hume leaderboard, voice design is one of four dimensions. The top overall accent
   accuracy in the voice design tab is 45.4 percent (ElevenLabs v3), where chance is 17 to 33 percent by task. Age control averages 51.8 percent
-  across models. Hume sells a competing model until its text-to-speech API ends on 2026-11-13, and it says unreleased Hume
+  across models. Hume sold a competing model at the time of measurement. It said unreleased Hume
   systems are hidden but still count in the matches [vd-hume-lb, vd-hume-ov]. M (vendor-run).
 
 ### Voice cloning
@@ -502,7 +505,7 @@ L, as of 2026-10-04.
   [vd-aa-method, vd-qwen-hf]. M, L.
 - **Controllability leaderboards from a vendor.** Hume publishes a controllability leaderboard with four
   dimensions (voice design, voice instruction, inline tags and role fit) and a Real-World VoiceEQ
-  benchmark. Raters are blind to the model, and the test set is held out. Hume sells a competing model, and the
+  benchmark. Raters are blind to the model, and the test set is held out. Hume sold a competing model then, and the
   VoiceEQ post says Hume has a non-exclusive licensing agreement with Google.
   Its page says unreleased Hume systems are hidden, and the matches against them still count
   [vd-hume-lb, vd-hume-eq]. M (vendor-run).

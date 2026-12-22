@@ -2,6 +2,7 @@
 last_checked: 2026-10-19
 volatility: VOLATILE (flags, output fields and exit codes change between releases; Gemini CLI availability changed on 2026-06-18)
 sources:
+  - https://github.com/openai/codex/releases/tag/rust-v0.179.0 (read 2026-12-20)
   - https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/exec/src/approval_warning.rs (read 2026-12-04)
   - https://github.com/openai/codex/releases/tag/rust-v0.174.0 (read 2026-12-04)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.314 (read 2026-10-31)
@@ -15,6 +16,10 @@ sources:
 ---
 
 # Non-interactive (print and headless) modes
+
+**Codex 0.179.0 [as-of 2026-12-20].** A retry outside the sandbox now needs separate
+approval. Read-only restrictions also apply to directories reached through symbolic links.
+[Release notes](https://github.com/openai/codex/releases/tag/rust-v0.179.0) (L, read 2026-12-20). Runtime behavior is UNVERIFIED.
 
 How five coding harnesses run once, with no person at the terminal: the command, the output, the
 flags that limit what the run can do or load, and how a run ends. Every claim is L (the vendor's

@@ -2,6 +2,8 @@
 last_checked: 2026-10-01
 volatility: MONITOR (the evidence on what helps and the supply-chain risks change at a model generation) / VOLATILE (§1 listing caps, §6 public sets)
 sources:
+  - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.353/CHANGELOG.md (read 2026-12-20)
+  - https://code.claude.com/docs/en/mcp.md (read 2026-12-20)
   - https://arxiv.org/html/2611.33943v1 (read 2026-11-30)
   - https://arxiv.org/html/2602.12670v4 (read 2026-11-30)
   - https://agentskills.io
@@ -43,6 +45,15 @@ sources:
 ---
 
 # Agent skills: what works, what they are for, and the public sets compared
+
+**Skills from MCP servers [as-of 2026-12-20].** [Claude Code 2.1.353](https://raw.githubusercontent.com/anthropics/claude-code/v2.1.353/CHANGELOG.md)
+made these skills generally available. Anthropic [plans to enable them by default](https://code.claude.com/docs/en/mcp.md)
+on 2027-01-21 for Team and Enterprise members who use `/login`. The default stays off
+for organizations with compliance settings such as HIPAA, zero data retention or
+customer-managed encryption keys. To keep both sources off, an owner can select
+**Keep disabled** for connector skills where offered. For other servers, including
+plugin servers, set `disableDirectMcpSkills` to `true` in managed settings
+(L, read 2026-12-20).
 
 Which agent skills help, how to write and vet one, and what selected public skill sets offer.
 

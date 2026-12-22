@@ -1,7 +1,8 @@
 ---
 last_checked: 2026-10-03
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release; Anthropic lists this model as legacy)
+volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations.md (read 2026-12-20)
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5
   - https://platform.claude.com/docs/en/models/opus-5/overview
@@ -31,11 +32,14 @@ sources:
 
 # Claude Opus 5
 
+**Lifecycle [as-of 2026-12-20].** On Anthropic-operated platforms this model
+is active. Anthropic rules out retirement before 2027-07-24. It gives no final
+retirement date [lifecycle-dec20].
+
 Claude Opus 5 (`claude-opus-5`) is the first generation of Anthropic's Opus class under the 5-series numbering,
 released on 2026-07-24 as the successor to Opus 4.8 at the same $5 / $25 list price. It was built for complex agentic
 coding and enterprise work, has a 1M-token window and thinking that is on by default, and Anthropic described it at
-launch as close to Fable 5's capability at half the price. [Claude Opus 5.5](claude-opus-5-5.md) replaced it on 2026-09-22;
-Anthropic lists Opus 5 as legacy and still active. [pg, ann]
+launch as close to Fable 5's capability at half the price. [Claude Opus 5.5](claude-opus-5-5.md) replaced it on 2026-09-22. [pg, ann]
 
 ## At a glance
 
@@ -62,7 +66,7 @@ Anthropic lists Opus 5 as legacy and still active. [pg, ann]
 | System card | [www.anthropic.com/claude-opus-5-system-card](https://www.anthropic.com/claude-opus-5-system-card) |
 | Model page | [platform.claude.com/docs/en/models/opus-5/overview](https://platform.claude.com/docs/en/models/opus-5/overview) |
 | Card checked | 2026-10-03 |
-| Not found | status: Anthropic lists it as legacy (still active, no deprecation announced); the format has no legacy value, so it is recorded as ga; Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text; METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08) |
+| Not found | Artificial Analysis Coding Agent Index: the composite is shown as 'Not publicly available' on its page; the per-benchmark means in the page's data (DeepSWE v1.1, SWE-Atlas-QnA, Terminal-Bench 4.0 with Claude Code) are recorded as separate entries, read from page data and not from displayed text; METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08) |
 <!-- card:end -->
 
 ## How to instruct it
@@ -239,7 +243,7 @@ taken without them. [sc]
 - **M.** Artificial Analysis (Index v4.3.2): 50.8 at `max`, 49.7 at `xhigh`, 48.1 at `high`, 44.8 at `medium`, 39.4 at `low`; at
   `max` about 72.5k output tokens and $5.86 per index task (140M output tokens for the whole index) at 55.6 output tokens a
   second, with an AA-Omniscience hallucination rate of 60.8 percent. AA flags the model as deprecated, which is its word;
-  Anthropic says legacy. [aa]
+  Anthropic lists it as active [aa, lifecycle-dec20].
 - **M.** AA's coding-agent runs (Claude Code, `max`): DeepSWE v1.1 62.5, SWE-Atlas-QnA 62.1, Terminal-Bench 4.0 54.5; 3 of 197
   Terminal-Bench attempts fell back, and AA's reward-hacking audit flagged none of the 108 passing Terminal-Bench attempts
   it reviewed. [aa-code]
@@ -290,3 +294,4 @@ taken without them. [sc]
 | scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-03 |
 | tb | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-10-03 |
 | metr | https://metr.org/time-horizons/ | M | 2026-10-03 |
+- [lifecycle-dec20] <https://platform.claude.com/docs/en/about-claude/model-deprecations.md> (L, read 2026-12-20).

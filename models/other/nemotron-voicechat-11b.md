@@ -1,5 +1,5 @@
 ---
-last_checked: 2026-10-03
+last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
   - https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B
@@ -35,17 +35,17 @@ NemotronLabs VoiceChat is NVIDIA's open full-duplex speech-to-speech model with 
 | Voice languages | English |
 | Turn detection | None to configure; the model listens and speaks at once and does its own turn-taking [nvidia-card-voicechat] |
 | Interruption | Built into the model: the user can barge in and the agent yields; NVIDIA reports a takeover rate of 1.0 with a latency of 480 ms on Full-Duplex-Bench 1.0 [nvidia-card-voicechat] |
-| Voice latency | NVIDIA: about 450 ms turn-taking latency; Full-Duplex-Bench 1.0 smooth turn-taking latency 448 ms and user-interruption latency 480 ms, tested on an H100 [nvidia-card-voicechat] |
+| Voice latency | NVIDIA: about 450 ms turn-taking latency; Full-Duplex-Bench 1.0 smooth turn-taking latency 448 ms and user-interruption latency 480 ms. The inference guide lists H100 as test hardware. Benchmark hardware is UNVERIFIED [nvidia-card-voicechat] |
 | Session limit | unknown |
 | Reasoning control | none |
 | Price | unknown per Mtok; Open weights with no hosted price. The card lists A100, H100, H200, B100, B200 and RTX 6000 GPUs on Linux, with vLLM as the runtime [nvidia-card-voicechat] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech Reasoning (Big Bench Audio): 27.0 (listed as NVIDIA Nemotron Voicechat; Artificial Analysis Speech to Speech page; 1,000 spoken questions adapted from Big Bench Hard, Artificial Analysis, independent) [aa-s2s](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis Conversational Dynamics (Full Duplex Bench subset): 52.9 (weighted average of pause handling 18.2, turn-taking 71.4, interruption handling 29.0 and backchannel handling 92.9 from Full Duplex Bench v1 and v1.5, Artificial Analysis, independent) [aa-s2s](https://artificialanalysis.ai/speech-to-speech); Full-Duplex-Bench 1.0 user-interruption takeover rate: 1.0 (NVIDIA's own run on an H100; GPT-4o rating of the answer 4.33; latency 480 ms, NVIDIA harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); Full-Duplex-Bench 1.0 smooth turn-taking takeover rate: 0.82 (NVIDIA's own run on an H100; latency 448 ms, NVIDIA harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); AU Harness BFCL-v3 spoken tool calling (average): 56.1 (NVIDIA's own run; simple 58.5, multiple 62.5, parallel 42.5, parallel multiple 27.5, irrelevance 89.6, AU Harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); Full-Duplex-Bench v3 tool selection (percent): 82.5 (NVIDIA's own run; argument accuracy 42.2 and pass at 1 of 33, Full-Duplex-Bench v3, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); VoiceBench (normalized average): 55.1 (NVIDIA's paper abstract; the card says this ranks second among open full-duplex models, VoiceBench, maker) [nvidia-paper-voicechat](https://arxiv.org/abs/2609.21967) |
+| Other benchmarks | Full-Duplex-Bench 1.0 user-interruption takeover rate: 1.0 (NVIDIA's own run, benchmark hardware UNVERIFIED; GPT-4o rating of the answer 4.33; latency 480 ms, NVIDIA harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); Full-Duplex-Bench 1.0 smooth turn-taking takeover rate: 0.82 (NVIDIA's own run, benchmark hardware UNVERIFIED; latency 448 ms, NVIDIA harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); AU Harness BFCL-v3 spoken tool calling (average): 56.1 (NVIDIA's own run; simple 58.5, multiple 62.5, parallel 42.5, parallel multiple 27.5, irrelevance 89.6, AU Harness, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); Full-Duplex-Bench v3 tool selection (percent): 82.5 (NVIDIA's own run; argument accuracy 42.2 and Pass@1 33%, Full-Duplex-Bench v3, maker) [nvidia-card-voicechat](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); VoiceBench (normalized average): 55.1 (NVIDIA's paper abstract; the card says this ranks second among open full-duplex models, VoiceBench, maker) [nvidia-paper-voicechat](https://arxiv.org/abs/2609.21967) |
 | Prompting guides | [huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B); [github.com/NVIDIA-NeMo/Speech/tree/nemotron-labs-voicechat](https://github.com/NVIDIA-NeMo/Speech/tree/nemotron-labs-voicechat) |
 | System card | [huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B) |
 | Model page | [huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B) |
-| Card checked | 2026-10-03 |
-| Not found | context_window: not published as a token count; max_output: not applicable; the model streams audio without a token cap; voice.voices: the card names no voice list or cloning feature; voice.session_limit: no limit stated; pricing_usd_per_mtok: open weights with no hosted price; benchmarks: NVIDIA's Full-Duplex-Bench 1.0 interruption result (takeover rate 1.0) and Artificial Analysis's interruption-handling part (29.0) differ widely; the pages do not say whether the test set-ups differ [nvidia-card-voicechat] [aa-s2s]; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no run found; Terminal-Bench 4.0: not applicable to a speech model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists voice models on its Speech to Speech page, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech model; no entry; METR 50% time horizon: not applicable to a speech model; no entry |
+| Card checked | 2026-12-20 |
+| Not found | context_window: not published as a token count; max_output: not applicable; the model streams audio without a token cap; voice.voices: the card names no voice list or cloning feature; voice.session_limit: no limit stated; pricing_usd_per_mtok: open weights with no hosted price; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no run found; Terminal-Bench 4.0: not applicable to a speech model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists voice models on its Speech to Speech page, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech model; no entry; METR 50% time horizon: not applicable to a speech model; no entry; benchmarks: Artificial Analysis lists Nemotron 3 VoiceChat (V1) with size 12. Its identity with the NVIDIA 11B checkpoint is UNVERIFIED [aa-s2s, nvidia-card-voicechat]. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -63,7 +63,7 @@ System prompts and tool responses must contain ASCII only. The card lists em das
 
 ### Reasoning and effort
 
-The model has no reasoning mode or effort control. It reaches 27.0% on the speech-reasoning test of Artificial Analysis. See Behaviour below [aa-s2s].
+The model card documents no reasoning mode or effort control [nvidia-card-voicechat].
 
 ### Output: format, length, tone
 
@@ -73,7 +73,7 @@ Output is audio at 22.05 kHz, the agent's text, and a transcript of the user. Th
 
 A separate output channel carries tool calls while the voice conversation goes on. The call format is `<TOOLCALL>[{"name": "tool_name", "arguments": {...}}]</TOOLCALL>`. The client runs the tool and returns `<TOOL_RESPONSE>[{...}]</TOOL_RESPONSE>`. The model may then call more tools, correct a call or answer. Offline inference does not run a live tool. It reads a pre-written response from a JSON file whose `tool_name` must match an available tool. The interactive container runs tools live over a bidirectional WebSocket [nvidia-card-voicechat].
 
-NVIDIA's own tool-use numbers are these. On spoken BFCL-v3 (AU Harness) the average is 56.1%, with 42.5% on parallel calls and 27.5% on parallel-multiple calls. On Full-Duplex-Bench v3, tool selection reaches 82.5%, argument accuracy 42.2% and pass at 1 33% [nvidia-card-voicechat]. The paper's abstract says argument accuracy and end-to-end tool execution remain areas for improvement [nvidia-paper-voicechat].
+NVIDIA's own tool-use numbers are these. On spoken BFCL-v3 (AU Harness) the average is 56.1%, with 42.5% on parallel calls and 27.5% on parallel-multiple calls. On Full-Duplex-Bench v3, tool selection reaches 82.5%, argument accuracy 42.2% and Pass@1 of 33% [nvidia-card-voicechat]. The paper's abstract says argument accuracy and end-to-end tool execution remain areas for improvement [nvidia-paper-voicechat].
 
 ### Coding
 
@@ -95,9 +95,9 @@ Input is 16 kHz audio (WAV or WebAudio) and a text prompt. The model is English 
 
 **Turn-taking.** There is no turn detector, and no interruption or silence setting. The model listens while it speaks and does its own turn-taking. The prompt asks it not to interrupt the user [nvidia-card-voicechat].
 
-**Interruption.** NVIDIA's own Full-Duplex-Bench 1.0 run reports a takeover rate of 1.0 when the user interrupts, with a latency of 480 ms and a GPT-4o rating of 4.33. Artificial Analysis scores the interruption-handling part of its test at 29.0%. The two results differ a lot. The pages do not say whether the test set-ups differ [nvidia-card-voicechat] [aa-s2s].
+**Interruption.** NVIDIA's own Full-Duplex-Bench 1.0 run reports a takeover rate of 1.0 when the user interrupts, with a latency of 480 ms and a GPT-4o rating of 4.33. See the separate Artificial Analysis entry below [nvidia-card-voicechat, aa-s2s].
 
-**Pauses and turn-taking numbers.** NVIDIA reports pause-handling takeover rates of 0.153 (synthetic) and 0.255 (Candor), where lower is better, and a smooth turn-taking takeover rate of 0.82 with a latency of 448 ms. It says turn-taking latency is about 450 ms. The test hardware was an H100 [nvidia-card-voicechat]. Artificial Analysis scores the pause-handling part of its test at 18.2% [aa-s2s].
+**Pauses and turn-taking numbers.** NVIDIA reports pause-handling takeover rates of 0.153 (synthetic) and 0.255 (Candor), where lower is better, and a smooth turn-taking takeover rate of 0.82 with a latency of 448 ms. It says turn-taking latency is about 450 ms. The inference section lists H100 as test hardware. It does not specify the hardware for these benchmarks [nvidia-card-voicechat].
 
 **Speech while a tool runs.** The on-hold message per tool lets the agent keep talking while the call and response complete [nvidia-card-voicechat].
 
@@ -105,11 +105,11 @@ Input is 16 kHz audio (WAV or WebAudio) and a text prompt. The model is English 
 
 ### Sampling and API parameters
 
-There is no hosted API. The card documents no sampling setting. Deployment details are in NVIDIA's GitHub repository, branch `nemotron-labs-voicechat`, which was not read [nvidia-card-voicechat].
+No hosted API was verified. The card documents no sampling setting. Deployment details are in NVIDIA's GitHub repository, branch `nemotron-labs-voicechat`, which was not read [nvidia-card-voicechat].
 
 ### Migrating from the previous generation
 
-There is no earlier VoiceChat model. NVIDIA's earlier open full-duplex model is [PersonaPlex](personaplex-7b-v1.md). It has voice and role prompts but no tool calling, and it is 7 billion parameters on the Moshi architecture. The new model uses a hybrid Mamba and Transformer backbone, 16 kHz input and 22.05 kHz output [nvidia-card-voicechat].
+NVIDIA describes VoiceChat as the first open full-duplex model with tool calling [nvidia-card-voicechat]. This implies that its earlier [PersonaPlex](personaplex-7b-v1.md) did not have that feature (inference).
 
 ## What the system card reports
 
@@ -117,25 +117,25 @@ The card has NVIDIA's standard sections on use, hardware, training data, evaluat
 
 ## Behaviour observed in practice
 
-Artificial Analysis measured the model on its Speech to Speech page (read 2026-10-03), listed as NVIDIA Nemotron Voicechat [aa-s2s]:
+Artificial Analysis lists Nemotron 3 VoiceChat (V1) with size 12. NVIDIA names the checkpoint 11B. The match is UNVERIFIED. The following scores apply only to the Artificial Analysis entry [aa-s2s, nvidia-card-voicechat].
 
 - Speech reasoning (Big Bench Audio): 27.0%.
 - Conversational dynamics: 52.9%. The parts are pause handling 18.2, turn-taking 71.4, interruption handling 29.0 and backchannel handling 92.9.
 
-These results are lower than NVIDIA's own on the same family of tests (Full-Duplex-Bench). The earlier PersonaPlex scored 91.0% on conversational dynamics on the same page. No practitioner report was read.
+The test setups and metrics do not establish a direct comparison with NVIDIA’s results.
 
 ## Benchmarks
 
-Independent: the two results above. Maker: Full-Duplex-Bench 1.0, AU Harness BFCL-v3 and Full-Duplex-Bench v3 as above. NVIDIA also says it is second among open full-duplex models on VoiceBench and on Full-Duplex-Bench 1.0. The paper reports a VoiceBench normalized average of 55.1, 93% successful resumption after backchannels on Full-Duplex-Bench 1.5, and 82.5% tool-selection F1 on version 3 [nvidia-card-voicechat] [nvidia-paper-voicechat].
+NVIDIA reports Full-Duplex-Bench 1.0, AU Harness BFCL-v3 and Full-Duplex-Bench v3 as above. NVIDIA also says it is second among open full-duplex models on VoiceBench and second among all open models on Full-Duplex-Bench 1.0. The paper reports a VoiceBench normalized average of 55.1, 93% successful resumption after backchannels on Full-Duplex-Bench 1.5, and 82.5% tool-selection F1 on version 3 [nvidia-card-voicechat] [nvidia-paper-voicechat].
 
 ## Open questions
 
-- Why NVIDIA's interruption and pause results differ from those of Artificial Analysis.
+- Which checkpoint Artificial Analysis tested.
 - Which voices the model can speak, and whether it can clone a voice.
 - What the known limitations are. They sit in the repository, which was not read.
 
 ## Sources
 
-- [nvidia-card-voicechat] https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B (kind L, read 2026-10-03)
-- [nvidia-paper-voicechat] https://arxiv.org/abs/2609.21967 (kind P, read 2026-10-03)
-- [aa-s2s] https://artificialanalysis.ai/speech-to-speech (kind M, read 2026-10-03)
+- [nvidia-card-voicechat] https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B (kind L, read 2026-12-20)
+- [nvidia-paper-voicechat] https://arxiv.org/abs/2609.21967 (kind P, read 2026-12-20)
+- [aa-s2s] https://artificialanalysis.ai/speech-to-speech (kind M, read 2026-12-20)

@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://docs.typesafe.ai/models (read 2026-12-20)
   - https://typesafe.ai/blog/introducing-system-one-models-and-jev
   - https://docs.typesafe.ai/concepts/system-one
   - https://docs.typesafe.ai/models
@@ -24,6 +25,12 @@ sources:
 ---
 
 # TypeSafe AI
+
+**Jev aliases and prices [as-of 2026-12-20].** `jev-preview` points to `jev-1.16.0`.
+The SDK default `jev-latest` points to `jev-1.14.0`. TypeSafe launched 1.16 on
+2026-12-16 and guarantees support through at least 2028-12-16. Input costs
+$0.021 per million tokens through 2026-12-31 UTC and $0.042 from 2027-01-01 UTC.
+Output is free. [TypeSafe models](https://docs.typesafe.ai/models) (L, read 2026-12-20).
 
 TypeSafe AI makes System One models: models that return typed decisions (a choice, a probability or
 a score) about supplied text, not generated text; since 1.14 a preview Box type also returns a

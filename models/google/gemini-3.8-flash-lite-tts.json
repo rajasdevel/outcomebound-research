@@ -12,7 +12,7 @@
   "access": [
     "Gemini API (Interactions API and generateContent; REST and SDKs)",
     "Google AI Studio",
-    "Gemini Enterprise Agent Platform (the model card lists it and the launch post said coming soon; Google Cloud's Text-to-Speech page says the 3.8 models are in Preview through the Gemini Enterprise API only, and not through the Cloud Text-to-Speech API)",
+    "Agent Platform API and Agent Studio (GA per Cloud guide, Preview per Cloud price list [cloud-price-dec20]). Voice design and replication are in preview [cloud-dec20]",
     "Google Vids"
   ],
   "context_window": 8192,
@@ -46,8 +46,8 @@
   "pricing_usd_per_mtok": {
     "input": 0.5,
     "output": 6.0,
-    "cached_input": 0.125,
-    "notes": "Per token, Gemini API Standard tier, paid plan [g-pricing]. The input field is the text rate and the output field is the audio rate. Both rates are promotional until 2026-12-31 and double on 2027-01-01: text in US$0.50 then US$1.00, audio out US$6.00 then US$12.00 per Mtok. Audio counts 25 tokens a second, so the audio rate is about US$0.0015 per 10 seconds of speech until the change. Cached input is US$0.125 then US$0.25. Batch and Flex cost half of Standard. The free tier costs nothing and Google can use its data to improve products; the paid tier is not used for that. Artificial Analysis converts the price to US$11.0 per 1M characters [aa-pv]."
+    "cached_input": null,
+    "notes": "Per token, Gemini API Standard tier, paid plan [g-pricing]. The input field is the text rate and the output field is the audio rate. Both rates are promotional until 2026-12-31 and double on 2027-01-01: text in US$0.50 then US$1.00, audio out US$6.00 then US$12.00 per Mtok. Audio counts 25 tokens a second, so the audio rate is about US$0.0015 per 10 seconds of speech until the change. Standard rates checked on 2026-12-20 [rates-dec20]. Context caching is unsupported [tts-dec20]. Batch and Flex cost half of Standard. Priority costs US$0.90 text input and US$10.80 audio output per million tokens through 2026-12-31, then US$1.80 and US$21.60 [rates-dec20]. The free tier costs nothing and Google can use its data to improve products; the paid tier is not used for that. Artificial Analysis converts the price to US$11.0 per 1M characters [aa-pv]."
   },
   "benchmarks": [
     {
@@ -182,6 +182,34 @@
       "url": "https://artificialanalysis.ai/text-to-speech/models/gemini-3-8-flash-lite-tts",
       "read": "2026-10-04",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tts-dec20",
+      "url": "https://aistudio.google.com/docs/models/gemini-3.8-flash-lite-tts.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-dec20",
+      "url": "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "rates-dec20",
+      "url": "https://aistudio.google.com/docs/pricing.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-price-dec20",
+      "url": "https://cloud.google.com/text-to-speech/pricing",
+      "read": "2026-12-20",
+      "kind": "L",
       "quote": null
     }
   ],

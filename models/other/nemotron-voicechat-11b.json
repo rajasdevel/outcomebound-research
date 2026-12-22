@@ -36,7 +36,7 @@
     ],
     "turn_detection": "None to configure; the model listens and speaks at once and does its own turn-taking [nvidia-card-voicechat]",
     "interruption": "Built into the model: the user can barge in and the agent yields; NVIDIA reports a takeover rate of 1.0 with a latency of 480 ms on Full-Duplex-Bench 1.0 [nvidia-card-voicechat]",
-    "latency": "NVIDIA: about 450 ms turn-taking latency; Full-Duplex-Bench 1.0 smooth turn-taking latency 448 ms and user-interruption latency 480 ms, tested on an H100 [nvidia-card-voicechat]",
+    "latency": "NVIDIA: about 450 ms turn-taking latency; Full-Duplex-Bench 1.0 smooth turn-taking latency 448 ms and user-interruption latency 480 ms. The inference guide lists H100 as test hardware. Benchmark hardware is UNVERIFIED [nvidia-card-voicechat]",
     "session_limit": null
   },
   "reasoning": {
@@ -52,40 +52,22 @@
   },
   "benchmarks": [
     {
-      "name": "Artificial Analysis Speech Reasoning (Big Bench Audio)",
-      "score": 27.0,
-      "setting": "listed as NVIDIA Nemotron Voicechat; Artificial Analysis Speech to Speech page; 1,000 spoken questions adapted from Big Bench Hard",
-      "harness": "Artificial Analysis",
-      "measured_by": "independent",
-      "source": "aa-s2s",
-      "read": "2026-10-03"
-    },
-    {
-      "name": "Artificial Analysis Conversational Dynamics (Full Duplex Bench subset)",
-      "score": 52.9,
-      "setting": "weighted average of pause handling 18.2, turn-taking 71.4, interruption handling 29.0 and backchannel handling 92.9 from Full Duplex Bench v1 and v1.5",
-      "harness": "Artificial Analysis",
-      "measured_by": "independent",
-      "source": "aa-s2s",
-      "read": "2026-10-03"
-    },
-    {
       "name": "Full-Duplex-Bench 1.0 user-interruption takeover rate",
       "score": 1.0,
-      "setting": "NVIDIA's own run on an H100; GPT-4o rating of the answer 4.33; latency 480 ms",
+      "setting": "NVIDIA's own run, benchmark hardware UNVERIFIED; GPT-4o rating of the answer 4.33; latency 480 ms",
       "harness": "NVIDIA harness",
       "measured_by": "maker",
       "source": "nvidia-card-voicechat",
-      "read": "2026-10-03"
+      "read": "2026-12-20"
     },
     {
       "name": "Full-Duplex-Bench 1.0 smooth turn-taking takeover rate",
       "score": 0.82,
-      "setting": "NVIDIA's own run on an H100; latency 448 ms",
+      "setting": "NVIDIA's own run, benchmark hardware UNVERIFIED; latency 448 ms",
       "harness": "NVIDIA harness",
       "measured_by": "maker",
       "source": "nvidia-card-voicechat",
-      "read": "2026-10-03"
+      "read": "2026-12-20"
     },
     {
       "name": "AU Harness BFCL-v3 spoken tool calling (average)",
@@ -94,16 +76,16 @@
       "harness": "AU Harness",
       "measured_by": "maker",
       "source": "nvidia-card-voicechat",
-      "read": "2026-10-03"
+      "read": "2026-12-20"
     },
     {
       "name": "Full-Duplex-Bench v3 tool selection (percent)",
       "score": 82.5,
-      "setting": "NVIDIA's own run; argument accuracy 42.2 and pass at 1 of 33",
+      "setting": "NVIDIA's own run; argument accuracy 42.2 and Pass@1 33%",
       "harness": "Full-Duplex-Bench v3",
       "measured_by": "maker",
       "source": "nvidia-card-voicechat",
-      "read": "2026-10-03"
+      "read": "2026-12-20"
     },
     {
       "name": "VoiceBench (normalized average)",
@@ -112,7 +94,7 @@
       "harness": "VoiceBench",
       "measured_by": "maker",
       "source": "nvidia-paper-voicechat",
-      "read": "2026-10-03"
+      "read": "2026-12-20"
     }
   ],
   "prompting_guides": [
@@ -125,37 +107,37 @@
     {
       "id": "nvidia-card-voicechat",
       "url": "https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B",
-      "read": "2026-10-03",
+      "read": "2026-12-20",
       "kind": "L",
       "quote": null
     },
     {
       "id": "nvidia-paper-voicechat",
       "url": "https://arxiv.org/abs/2609.21967",
-      "read": "2026-10-03",
+      "read": "2026-12-20",
       "kind": "P",
       "quote": null
     },
     {
       "id": "aa-s2s",
       "url": "https://artificialanalysis.ai/speech-to-speech",
-      "read": "2026-10-03",
+      "read": "2026-12-20",
       "kind": "M",
       "quote": null
     }
   ],
-  "checked": "2026-10-03",
+  "checked": "2026-12-20",
   "unknown": [
     "context_window: not published as a token count",
     "max_output: not applicable; the model streams audio without a token cap",
     "voice.voices: the card names no voice list or cloning feature",
     "voice.session_limit: no limit stated",
     "pricing_usd_per_mtok: open weights with no hosted price",
-    "benchmarks: NVIDIA's Full-Duplex-Bench 1.0 interruption result (takeover rate 1.0) and Artificial Analysis's interruption-handling part (29.0) differ widely; the pages do not say whether the test set-ups differ [nvidia-card-voicechat] [aa-s2s]",
     "SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no run found",
     "Terminal-Bench 4.0: not applicable to a speech model; no run found",
     "Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists voice models on its Speech to Speech page, not in this index",
     "Artificial Analysis Coding Agent Index: not applicable to a speech model; no entry",
-    "METR 50% time horizon: not applicable to a speech model; no entry"
+    "METR 50% time horizon: not applicable to a speech model; no entry",
+    "benchmarks: Artificial Analysis lists Nemotron 3 VoiceChat (V1) with size 12. Its identity with the NVIDIA 11B checkpoint is UNVERIFIED [aa-s2s, nvidia-card-voicechat]."
   ]
 }

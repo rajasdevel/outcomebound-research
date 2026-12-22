@@ -7,7 +7,7 @@
   "generation": "3.1",
   "released": "2026-04-15",
   "status": "retiring",
-  "retires": "2026-11-17",
+  "retires": "2027-01-30",
   "weights": "closed",
   "access": [
     "Gemini API (Interactions API and generateContent; REST and SDKs)",
@@ -193,6 +193,20 @@
       "read": "2026-10-04",
       "kind": "P",
       "quote": null
+    },
+    {
+      "id": "cloud-tts-dec20",
+      "url": "https://docs.cloud.google.com/text-to-speech/docs/gemini-tts",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "api-tts-dec20",
+      "url": "https://aistudio.google.com/docs/deprecations.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-04",
@@ -205,6 +219,6 @@
     "Artificial Analysis Intelligence Index: not applicable to a speech model",
     "Artificial Analysis Coding Agent Index: not applicable to a speech model",
     "METR 50% time horizon: not applicable to a speech model",
-    "retires: 2026-11-17 is the earliest possible shutdown, not a confirmed final day; date rechecked 2026-10-09 [g-deprecations]"
+    "retires: the Gemini API preview may shut down from 2027-01-30. Its final day is unknown [api-tts-dec20]. The Cloud retirement is 2027-02-28 [cloud-tts-dec20]."
   ]
 }

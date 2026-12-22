@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
+  - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
   - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-12-20)
   - https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon (read 2026-12-20)
   - https://aistudio.google.com/docs/caching.md (read 2026-12-20)
@@ -53,6 +55,13 @@ sources:
 ---
 
 # Google Gemini API and AI Studio
+
+**Speech synthesis retirement [as-of 2026-12-20].** The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
+gives 2027-01-30 as the earliest shutdown for `gemini-3.1-flash-tts-preview`,
+`gemini-2.5-pro-preview-tts` and `gemini-2.5-flash-preview-tts`. Google names
+the two 3.8 TTS models as replacements. [Cloud Text-to-Speech](https://docs.cloud.google.com/text-to-speech/docs/gemini-tts)
+lists 2027-01-28 for 2.5 Flash Lite Preview, 2027-02-28 for 3.1 Flash Preview
+and 2027-06-15 for both 2.5 Flash and 2.5 Pro (L, read 2026-12-20).
 
 first-party lab API
 
@@ -113,10 +122,13 @@ scheduling is unavailable in these modes. The session guide documents updating s
 instructions and replacing active tools with `send_context_update` during an open session.
 L [refresh-dec3-8] and [session guide](https://aistudio.google.com/docs/live-api/session-management#context-updates).
 
-Google's [deprecation table](https://aistudio.google.com/docs/deprecations), read 2026-12-03,
-lists `gemini-4-live` as the replacement for both Gemini 3.8 Live IDs and
-`gemini-3.1-flash-live-preview`. It lists `gemini-4-live-translate` as the replacement for
-`gemini-3.5-live-translate-preview`. It gives no shutdown dates for those four older IDs (L).
+**Live replacements [as-of 2026-12-20].** The [Gemini API schedule](https://aistudio.google.com/docs/deprecations.md)
+names `gemini-live-1` for `gemini-3.8-live`, `gemini-3.8-live-extended-thinking`
+and `gemini-3.1-flash-live-preview`. For `gemini-3.5-live-translate-preview`,
+it names `gemini-4-live-translate`. Google gives no shutdown date for these four
+older IDs. It also names `gemini-live-1` for
+`gemini-2.5-flash-native-audio-preview-12-2025`, with an earliest shutdown
+of 2027-03-31 (L, read 2026-12-20).
 Google Cloud availability and runtime behavior are UNVERIFIED.
 
 ### Dedicated speech inventory [as-of 2026-10-09]
@@ -128,11 +140,6 @@ Google Cloud availability and runtime behavior are UNVERIFIED.
 | [Gemini 3.5 Transcribe Live](../models/google/gemini-3.5-transcribe-live.md) | `gemini-3.5-transcribe-live` | stable; streaming speech-to-text |
 
 The catalogue lists all three ids. These dedicated models now have full research files. No new general language model was found between the previous catalogue check and this check. Image and video coverage remains deferred: Nano Banana 2.1, Pro and 2 Lite, and Omni Flash have an explicit disposition in the [maker README](../models/google/README.md#recent-coverage-decisions-as-of-2026-10-09). The restricted 3.8 Flash Cyber variant is listed on Google's Cloud route, not this catalogue [L: models-october].
-
-The October 9 table listed 2026-11-17 as the earliest shutdown for the API preview IDs for
-3.1 Flash Live, 3.1 Flash TTS, and 2.5 Pro TTS. It listed 3.8 Live for the Live model and
-either 3.8 TTS model for the synthesis routes. That table covered the Gemini API previews
-[L: deprecations-october].
 
 ### Gemini 4 Argon lifecycle and billing [as-of 2026-12-20]
 

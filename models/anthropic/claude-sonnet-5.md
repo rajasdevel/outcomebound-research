@@ -1,7 +1,8 @@
 ---
 last_checked: 2026-10-03
-volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release; Anthropic lists this model as legacy)
+volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://platform.claude.com/docs/en/about-claude/model-deprecations.md (read 2026-12-20)
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5
   - https://platform.claude.com/docs/en/models/sonnet-5/overview
@@ -31,11 +32,15 @@ sources:
 
 # Claude Sonnet 5
 
+**Lifecycle [as-of 2026-12-20].** On Anthropic-operated platforms this model
+is active. Anthropic rules out retirement before 2027-06-30. It gives no final
+retirement date [lifecycle-dec20].
+
 Claude Sonnet 5 (`claude-sonnet-5`) is the first generation of Anthropic's Sonnet class under the 5-series numbering,
 released on 2026-06-30 as the successor to Sonnet 4.6, with a 1M-token window, adaptive thinking on by default and a
 $2 / $10 list price (an introductory price that Anthropic made permanent on 2026-08-10, cancelling a planned rise to
 $3 / $15). It is described as strong in coding and agentic tasks. [Claude Sonnet 5.5](claude-sonnet-5-5.md) replaced it on
-2026-09-28; Anthropic lists Sonnet 5 as legacy and still active. [pg, price]
+2026-09-28. [pg, price]
 
 ## At a glance
 
@@ -62,7 +67,7 @@ $3 / $15). It is described as strong in coding and agentic tasks. [Claude Sonnet
 | System card | [www.anthropic.com/claude-sonnet-5-system-card](https://www.anthropic.com/claude-sonnet-5-system-card) |
 | Model page | [platform.claude.com/docs/en/models/sonnet-5/overview](https://platform.claude.com/docs/en/models/sonnet-5/overview) |
 | Card checked | 2026-10-03 |
-| Not found | status: Anthropic lists it as legacy (still active, no deprecation announced); the format has no legacy value, so it is recorded as ga; Artificial Analysis Coding Agent Index: no row for this model; the page shows the composite as 'Not publicly available'; METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08); Terminal-Bench 4.0 maker figure (10.3): effort and harness not stated for Sonnet 5 |
+| Not found | Artificial Analysis Coding Agent Index: no row for this model; the page shows the composite as 'Not publicly available'; METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08); Terminal-Bench 4.0 maker figure (10.3): effort and harness not stated for Sonnet 5 |
 <!-- card:end -->
 
 ## How to instruct it
@@ -261,3 +266,4 @@ The Sonnet 5 card (2026-06-30, one change logged 2026-07-10, 146 pages) is for a
 | scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-03 |
 | tb | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-10-03 |
 | metr | https://metr.org/time-horizons/ | M | 2026-10-03 |
+- [lifecycle-dec20] <https://platform.claude.com/docs/en/about-claude/model-deprecations.md> (L, read 2026-12-20).

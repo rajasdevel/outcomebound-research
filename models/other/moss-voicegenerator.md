@@ -1,7 +1,8 @@
 ---
-last_checked: 2026-10-04
+last_checked: 2026-12-20
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://platform.moss.cn/en/docs/scenarios/voice-design (read 2026-12-20)
   - https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator
   - https://huggingface.co/api/models/OpenMOSS-Team/MOSS-VoiceGenerator
   - https://huggingface.co/OpenMOSS-Team/MOSS-TTSD-v1.0
@@ -10,7 +11,7 @@ sources:
 
 # MOSS-VoiceGenerator
 
-MOSS-VoiceGenerator is an open-weight voice design model in the MOSS-TTS family of the OpenMOSS team and MOSI.AI. It has 1.7B parameters. A written instruction and the text to speak go in together, and the model makes a voice with the described timbre, emotion, pace and pitch. It is a voice actor model and needs no reference audio. It was released on 2026-02-08 under Apache-2.0. The other MOSS-TTS models take pause and duration markers and pronunciation control but no emotion or style direction in their cards, so they have no file. Maker-specific facts are in this file.
+MOSS-VoiceGenerator is an open-weight voice design model in the MOSS-TTS family of the OpenMOSS team and MOSS AI. It has 1.7B parameters. A written instruction and the text to speak go in together, and the model makes a voice with the described timbre, emotion, pace and pitch. It is a voice actor model and needs no reference audio. The weights use Apache-2.0. The repository dates from 2026-02-08 [hf-mossvg, hf-mossvg-api]. MOSS-TTS v1.5 documents pause, duration and pronunciation controls [hf-moss-ttsv15]. Maker-specific facts are in this file.
 
 ## At a glance
 
@@ -19,7 +20,7 @@ MOSS-VoiceGenerator is an open-weight voice design model in the MOSS-TTS family 
 | Field | Value |
 | --- | --- |
 | Id | `moss-voicegenerator` |
-| Maker | OpenMOSS (MOSI.AI) |
+| Maker | OpenMOSS (MOSS AI) |
 | Class | MOSS-VoiceGenerator |
 | Generation | unknown |
 | Released | 2026-02-08 |
@@ -32,7 +33,7 @@ MOSS-VoiceGenerator is an open-weight voice design model in the MOSS-TTS family 
 | Voice duplex | none |
 | Voice input audio | Text to synthesise (Chinese or English) and a required `instruction` that describes the voice and style; no reference audio [hf-mossvg] |
 | Voice output audio | A wav file written with the sampling rate in the model config; the pages read do not state the rate [hf-mossvg] |
-| Voices | voice design from a free-form description; no preset voices; the maker offers it as a voice-design layer for other TTS models in the family [hf-mossvg] |
+| Voices | voice design from a free-form description; no preset voices; the maker offers it as a voice-design layer for downstream TTS models [hf-mossvg] |
 | Voice languages | Chinese and English [hf-mossvg] |
 | Turn detection | none: a synthesis model |
 | Interruption | Not a conversation model |
@@ -45,8 +46,8 @@ MOSS-VoiceGenerator is an open-weight voice design model in the MOSS-TTS family 
 | Prompting guides | [huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator](https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator) |
 | System card | unknown |
 | Model page | [huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator](https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator) |
-| Card checked | 2026-10-04 |
-| Not found | generation: the maker numbers no generation; released: the Hugging Face repository was created 2026-02-08 [hf-mossvg-api]; voice.output_audio: no sample rate is stated; voice.latency: no figure read; voice.session_limit: not stated; Artificial Analysis Speech Arena Elo: no MOSS entry was found in the Artificial Analysis list read; context_window: not applicable to a synthesis model; the limits are in characters, seconds or tokens of audio, see voice.session_limit; max_output: not applicable to a synthesis model; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; benchmarks: no maker or independent measurement of delivery control was read for this model; system_card: the maker publishes no system card; the model card on the weights page is the nearest document; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model |
+| Card checked | 2026-12-20 |
+| Not found | generation: the maker numbers no generation; released: the Hugging Face repository was created 2026-02-08 [hf-mossvg-api]; voice.output_audio: no sample rate is stated; voice.latency: no figure read; voice.session_limit: not stated; pricing_usd_per_mtok: the unit differs, or the open weights carry no price; see notes; benchmarks: the maker evaluated 160 samples. Numeric win rates in the chart and independent scores are UNVERIFIED [hf-mossvg]; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; Artificial Analysis Speech Arena Elo: no score verified for this checkpoint; context_window: no fixed context limit verified for this checkpoint; max_output: no fixed output limit verified; system_card: no separate system card verified in the sources read; status: ga is the library classification for released weights. It does not imply a hosted service commitment. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -56,7 +57,7 @@ MOSS-VoiceGenerator is an open-weight voice design model in the MOSS-TTS family 
 - **Two required fields.** The user message has `text`, the words to speak in Chinese or English, and `instruction`, which sets the style of the speech. The card says the instruction can carry detailed style directions such as emotion, speed, pitch and voice characteristics [hf-mossvg].
 - **How it works.** The instruction and the text are joined and tokenised together. The model learned to align instructions with acoustic features, so one input sets timbre, style and content [hf-mossvg].
 - **Examples in our words.** A tired, hoarse older voice grumbling slowly with a slight groan (Chinese); an enthusiastic cooking-show host with lively intonation (Chinese); a cheerful innkeeper who speaks loudly in American English, a little rough but warm; a clear, neutral voice for phonetic practice with even tempo and precise articulation [hf-mossvg].
-- **Decoding settings.** The card recommends audio temperature 1.5, top-p 0.6, top-k 50 and repetition penalty 1.1. It says a higher temperature adds variation and a lower one steadies the prosody [hf-mossvg].
+- **Decoding settings.** The maker warns that decoding settings affect results. It recommends audio temperature 1.5, top-p 0.6, top-k 50 and repetition penalty 1.1. It says a higher temperature adds variation and a lower one steadies the prosody [hf-mossvg].
 
 ### Reasoning and effort
 
@@ -73,7 +74,7 @@ Not applicable.
 
 ### Coding
 
-The card gives a Transformers example with a processor, batch conversations and a wav writer. It sets cuDNN scaled-dot-product attention off because the card calls that backend broken, and prefers FlashAttention 2 where the GPU allows it [hf-mossvg].
+The card gives a Transformers example with a processor, a batch size of one and a wav writer. It sets cuDNN scaled-dot-product attention off because the card calls that backend broken, and prefers FlashAttention 2 where the GPU allows it [hf-mossvg].
 
 ### Long context and retrieval
 
@@ -93,11 +94,11 @@ Turn-taking does not apply.
 
 **How to direct delivery.** One free-form instruction per line of text. It names emotion, speed, pitch and voice character [hf-mossvg].
 
-**Strength.** The card gives no score for instruction following. It claims highly expressive emotional delivery without a test [hf-mossvg].
+**Strength.** The maker tested instruction following on internal samples. The numeric results in the chart remain UNVERIFIED [hf-mossvg].
 
 **What fails.** The card lists none. It gives recommended decoding values and says how temperature changes the prosody [hf-mossvg].
 
-**Voice design and cloning.** Voice design only. The maker positions the model as a design layer for the other MOSS-TTS models, which clone [hf-mossvg].
+**Voice design and cloning.** Voice design only. The maker says it can design voices for other text-to-speech systems [hf-mossvg].
 
 **Multi-speaker dialogue.** Not in this model. MOSS-TTSD-v1.0 is the dialogue model of the family [hf-moss-ttsd].
 
@@ -113,7 +114,7 @@ No earlier MOSS-VoiceGenerator was found. The family also holds MOSS-TTS, MOSS-T
 
 ## What the system card reports
 
-The maker publishes a model card and no system card [hf-mossvg].
+The source read is a model card. No separate system card was verified [hf-mossvg].
 
 ## Behaviour observed in practice
 
@@ -121,16 +122,19 @@ No independent or practitioner report was read.
 
 ## Benchmarks
 
-None read.
+The maker used 160 internal samples to compare overall preference, instruction following and naturalness. It reports win rates in a chart. No independent score was verified [hf-mossvg].
 
 ## Open questions
 
-- A measure of instruction following.
+- The [hosted API](https://platform.moss.cn/en/docs/scenarios/voice-design) names `moss-voice-design-2.0`
+  (L, read 2026-12-20). Its relationship to the open checkpoint is UNVERIFIED.
+
+- An independent measure of instruction following.
 - Output sample rate and GPU memory.
 
 ## Sources
 
-- [hf-mossvg] https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator (kind L, read 2026-10-04)
-- [hf-mossvg-api] https://huggingface.co/api/models/OpenMOSS-Team/MOSS-VoiceGenerator (kind L, read 2026-10-04)
-- [hf-moss-ttsd] https://huggingface.co/OpenMOSS-Team/MOSS-TTSD-v1.0 (kind L, read 2026-10-04)
-- [hf-moss-ttsv15] https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5 (kind L, read 2026-10-04)
+- [hf-mossvg] https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator (kind L, read 2026-12-20)
+- [hf-mossvg-api] https://huggingface.co/api/models/OpenMOSS-Team/MOSS-VoiceGenerator (kind L, read 2026-12-20)
+- [hf-moss-ttsd] https://huggingface.co/OpenMOSS-Team/MOSS-TTSD-v1.0 (kind L, read 2026-12-20)
+- [hf-moss-ttsv15] https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5 (kind L, read 2026-12-20)

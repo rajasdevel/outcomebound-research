@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://platform.minimax.io/docs/guides/text-models-matrix.md (read 2026-12-20)
   - https://platform.minimax.io/docs/guides/text-generation
   - https://platform.minimax.io/docs/guides/models-intro
   - https://platform.minimax.io/docs/guides/pricing-paygo
@@ -15,6 +16,11 @@ sources:
 ---
 
 # MiniMax API
+
+**US hosting [as-of 2026-12-20].** MiniMax lists `MiniMax-M4` and
+`MiniMax-M4-Highspeed` on the pay-as-you-go partner endpoint `api-us.minimax.io`.
+It says decryption and inference stay in the US and zero data retention is on by
+default for this endpoint. [Model matrix](https://platform.minimax.io/docs/guides/text-models-matrix.md) (L, read 2026-12-20).
 
 first-party lab API
 

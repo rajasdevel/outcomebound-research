@@ -2,6 +2,8 @@
 last_checked: 2026-10-28
 volatility: VOLATILE (new model, weights, API constraints and provider routes can change)
 sources:
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md (read 2026-12-20)
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE (read 2026-12-20)
   - https://www.kimi.ai/blog/kimi-k3-1-pro
   - https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart
   - https://platform.kimi.ai/docs/api/models-overview
@@ -21,7 +23,15 @@ sources:
 
 # Kimi K3.1 Pro Highspeed
 
-Highspeed is Moonshot's faster serving variant of Kimi K3.1 Pro. Moonshot claims the same intelligence and 2–3 times the speed; this was not independently tested. API access is available while weights remain pending. L [launch] [models].
+**Weights [as-of 2026-12-20].** Moonshot publishes K3.1 Pro weights [k31-weights].
+The Kimi K3.1-Pro License sets terms for commercial use. If the licensee or an affiliate
+runs a Model as a Service business and group revenue exceeds US$20 million in any
+consecutive 12 months, commercial use requires a separate agreement. Section 3 also
+requires a visible model name for products above its usage or revenue thresholds.
+Section 4 exempts defined internal use and access through official products or certified
+inference partners from both conditions [k31-license].
+
+Highspeed is Moonshot's faster serving variant of Kimi K3.1 Pro. Moonshot claims the same intelligence and 2–3 times the speed; this was not independently tested. The API is available. L [launch] [models].
 
 ## At a glance
 
@@ -48,7 +58,7 @@ Highspeed is Moonshot's faster serving variant of Kimi K3.1 Pro. Moonshot claims
 | System card | unknown |
 | Model page | [platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) |
 | Card checked | 2026-10-28 |
-| Not found | weights: not published on the checked date; Moonshot promises full weights by 2026-11-04. The future checkpoint license was not verified; do not infer the K3 license.; system_card: no separate system card verified. The launch blog reports a training-data-removal experiment on an internal cyber benchmark, not general deployment safety.; max_output: 1,048,576 is the Vercel route limit, including reasoning; the context is shared by prompt and response. A direct Moonshot output ceiling was not established.; pricing_usd_per_mtok: numeric values are the Vercel route listing; direct Moonshot prices were not established from its empty rendered pricing table.; SWE-Bench Pro (Scale, public V2): K3 appears on the Full table, but no K3.1 Pro Highspeed row was found; do not transfer K3 results.; Terminal-Bench 4.0 independent leaderboard: table rows did not render; independent result UNVERIFIED.; Artificial Analysis Coding Agent Index: no K3.1 Pro Highspeed score was verified from the chart text.; METR 50% time horizon: no K3.1 Pro Highspeed result verified; the graph did not render and the page says it is no longer actively updated.; released: 2026-10-23 is the dated Vercel availability record; the Moonshot launch blog carries no exact launch date.; Artificial Analysis Intelligence Index: no separate Highspeed result verified; the standard endpoint score is not a Highspeed measurement.; Terminal-Bench 4.0 maker result: no separate Highspeed result verified; the standard endpoint result is not transferred.; max_output: the shared-context caveat applies; an independent direct-route Highspeed output ceiling was not verified.; benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update. |
+| Not found | system_card: no separate system card verified. The launch blog reports a training-data-removal experiment on an internal cyber benchmark, not general deployment safety.; max_output: 1,048,576 is the Vercel route limit, including reasoning; the context is shared by prompt and response. A direct Moonshot output ceiling was not established.; pricing_usd_per_mtok: numeric values are the Vercel route listing; direct Moonshot prices were not established from its empty rendered pricing table.; SWE-Bench Pro (Scale, public V2): K3 appears on the Full table, but no K3.1 Pro Highspeed row was found; do not transfer K3 results.; Terminal-Bench 4.0 independent leaderboard: table rows did not render; independent result UNVERIFIED.; Artificial Analysis Coding Agent Index: no K3.1 Pro Highspeed score was verified from the chart text.; METR 50% time horizon: no K3.1 Pro Highspeed result verified; the graph did not render and the page says it is no longer actively updated.; released: 2026-10-23 is the dated Vercel availability record; the Moonshot launch blog carries no exact launch date.; Artificial Analysis Intelligence Index: no separate Highspeed result verified; the standard endpoint score is not a Highspeed measurement.; Terminal-Bench 4.0 maker result: no separate Highspeed result verified; the standard endpoint result is not transferred.; max_output: the shared-context caveat applies; an independent direct-route Highspeed output ceiling was not verified.; benchmarks: no independently verified result for this selectable endpoint or checkpoint in this update.; weights: no separate Highspeed checkpoint verified. The published weights are for K3.1 Pro [k31-weights]. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -107,11 +117,11 @@ No required benchmark result was verified for this endpoint. The card keeps the 
 
 ## Open questions
 
-Weight license, direct API output and pricing limits, and independent Highspeed measurements remain unverified.
+A separate Highspeed checkpoint, direct API output and pricing limits, and independent Highspeed measurements remain unverified.
 
 ## Sources
 
-All read 2026-10-28; L is vendor documentation.
+Read 2026-10-28 unless dated separately; L is vendor documentation.
 
 - [launch] <https://www.kimi.ai/blog/kimi-k3-1-pro> (L).
 - [quickstart] <https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart> (L).
@@ -127,3 +137,6 @@ Benchmark sources checked without a verified Highspeed result:
 - [tbench] <https://www.tbench.ai/> (M), read 2026-10-28.
 - [coding-index] <https://artificialanalysis.ai/agents/coding-agents> (M), read 2026-10-28.
 - [metr] <https://metr.org/time-horizons/> (M), read 2026-10-28.
+
+- [k31-weights] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md> (L, read 2026-12-20).
+- [k31-license] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE> (L, read 2026-12-20).

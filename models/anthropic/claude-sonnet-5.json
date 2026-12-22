@@ -352,11 +352,17 @@
       "read": "2026-10-03",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "lifecycle-dec20",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+      "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "status: Anthropic lists it as legacy (still active, no deprecation announced); the format has no legacy value, so it is recorded as ga",
     "Artificial Analysis Coding Agent Index: no row for this model; the page shows the composite as 'Not publicly available'",
     "METR 50% time horizon: not listed on metr.org/time-horizons (dated 2026-05-08)",
     "Terminal-Bench 4.0 maker figure (10.3): effort and harness not stated for Sonnet 5"

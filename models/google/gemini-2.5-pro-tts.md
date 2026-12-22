@@ -2,6 +2,8 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (read 2026-12-20)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-20)
   - https://cloud.google.com/text-to-speech/docs/gemini-tts
   - https://cloud.google.com/text-to-speech/pricing
   - https://cloud.google.com/text-to-speech/docs/release-notes
@@ -18,7 +20,9 @@ sources:
 
 # Gemini 2.5 Pro TTS
 
-Gemini 2.5 Pro TTS is the speech synthesis model of the Gemini Pro TTS class, and the only model in that class: Google shipped no later Pro TTS. It reads a transcript aloud and takes direction for delivery from a style prompt and from bracket tags in the text, so it is a voice actor model in this library's sense. Google Cloud released it as generally available on 2025-09-30. [as-of 2026-10-09] The Gemini API route `gemini-2.5-pro-preview-tts` has an earliest shutdown of 2026-11-17. This notice does not retire the Cloud GA id [L: g-deprecations]. Google names the 3.8 TTS models as its replacements on the deprecations page. Family-wide rules are in the [Google README](README.md).
+**Retirement [as-of 2026-12-20].** The Gemini API preview can shut down from 2027-01-30 [api-tts-dec20]. Google lists 2027-06-15 for Cloud Text-to-Speech [cloud-tts-dec20].
+
+Gemini 2.5 Pro TTS is the speech synthesis model of the Gemini Pro TTS class, and the only model in that class: Google shipped no later Pro TTS. It reads a transcript aloud and takes direction for delivery from a style prompt and from bracket tags in the text, so it is a voice actor model in this library's sense. Google Cloud released it as generally available on 2025-09-30. [as-of 2026-12-20] The Gemini API route `gemini-2.5-pro-preview-tts` has an earliest shutdown of 2027-01-30. The Cloud GA id has its own retirement date [L: api-tts-dec20, cloud-tts-dec20]. Google names the 3.8 TTS models as its replacements on the deprecations page. Family-wide rules are in the [Google README](README.md).
 
 ## At a glance
 
@@ -31,9 +35,9 @@ Gemini 2.5 Pro TTS is the speech synthesis model of the Gemini Pro TTS class, an
 | Class | Gemini Pro TTS |
 | Generation | 2.5 |
 | Released | 2025-05-20 |
-| Status | ga |
+| Status | retiring (retires 2027-06-15) |
 | Weights | closed |
-| Access | Google Cloud Text-to-Speech API (model name gemini-2.5-pro-tts; the global, us and eu regions); Vertex AI API (generateContent; the global region and several European regions); Gemini API under gemini-2.5-pro-preview-tts; earliest shutdown 2026-11-17, rechecked 2026-10-09 [g-deprecations]; Vertex AI Media Studio |
+| Access | Google Cloud Text-to-Speech API (model name gemini-2.5-pro-tts; the global, us and eu regions); Vertex AI API (generateContent; the global region and several European regions); Gemini API under gemini-2.5-pro-preview-tts; Vertex AI Media Studio |
 | Context window | 8,192 tokens |
 | Max output | 16,384 tokens |
 | Modalities | input text; output audio |
@@ -54,7 +58,7 @@ Gemini 2.5 Pro TTS is the speech synthesis model of the Gemini Pro TTS class, an
 | System card | unknown |
 | Model page | [cloud.google.com/text-to-speech/docs/gemini-tts](https://cloud.google.com/text-to-speech/docs/gemini-tts) |
 | Card checked | 2026-10-04 |
-| Not found | released: the Gemini API deprecations table gives 2025-05-20 for the preview id; Google Cloud released the model as generally available on 2025-09-30 [g-deprecations] [g-cloud-rn]; system_card: no model card for the 2.5 TTS models was found; voice.latency: no published figure; Artificial Analysis throughput: the site lists no model page for this model, so no speed figure was found; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; status: the card names the Cloud GA model. Its Gemini API preview route has an earliest shutdown of 2026-11-17, rechecked 2026-10-09; this API notice is not a shutdown date for the Cloud GA model [g-deprecations]; retires: no shutdown for the Cloud GA id established in this partial check; API preview shutdown is route-specific [g-deprecations] |
+| Not found | released: the Gemini API deprecations table gives 2025-05-20 for the preview id; Google Cloud released the model as generally available on 2025-09-30 [g-deprecations] [g-cloud-rn]; system_card: no model card for the 2.5 TTS models was found; voice.latency: no published figure; Artificial Analysis throughput: the site lists no model page for this model, so no speed figure was found; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; Terminal-Bench 4.0: not applicable to a speech model; Artificial Analysis Intelligence Index: not applicable to a speech model; Artificial Analysis Coding Agent Index: not applicable to a speech model; METR 50% time horizon: not applicable to a speech model; retires: the Gemini API preview may shut down from 2027-01-30. Its final day is unknown [api-tts-dec20]. The Cloud retirement is 2027-06-15 [cloud-tts-dec20]. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -149,7 +153,7 @@ Independent: Artificial Analysis Elo 1033. A vendor paper: Reliability 3.89 [aa-
 ## Open questions
 
 - Whether the Cloud model `gemini-2.5-pro-tts` and the Gemini API id `gemini-2.5-pro-preview-tts` are the same model. The pages do not say.
-- Whether the Cloud GA model gets a retirement notice. The Gemini API preview route has an earliest shutdown of 2026-11-17; the final day is unspecified [as-of 2026-10-09] [L: g-deprecations].
+- The final Gemini API shutdown day is unknown [as-of 2026-12-20] [api-tts-dec20].
 - Which tags work on this model.
 
 ## Sources
@@ -166,3 +170,5 @@ Independent: Artificial Analysis Elo 1033. A vendor paper: Reliability 3.89 [aa-
 - [g-archive-guide] http://web.archive.org/web/20260909120033/https://ai.google.dev/gemini-api/docs/speech-generation (kind L, read 2026-10-04)
 - [aa-pv] https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice (kind M, read 2026-10-04)
 - [hume-rwveq] https://arxiv.org/abs/2607.14846 (kind P, read 2026-10-04)
+- [cloud-tts-dec20] https://docs.cloud.google.com/text-to-speech/docs/gemini-tts (kind L, read 2026-12-20)
+- [api-tts-dec20] https://aistudio.google.com/docs/deprecations.md (kind L, read 2026-12-20)
