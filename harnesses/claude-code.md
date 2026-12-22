@@ -9,6 +9,7 @@ sources:
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md (read 2026-12-22)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.353/CHANGELOG.md (read 2026-12-20)
   - https://code.claude.com/docs/en/mcp.md (read 2026-12-20)
+  - https://code.claude.com/docs/en/settings-reference.md (read 2026-12-22)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.337/CHANGELOG.md (read 2026-12-06)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.336/CHANGELOG.md (read 2026-12-04)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.334 (read 2026-12-02)
@@ -550,6 +551,19 @@ section holds what a harness row needs. Permission-modes and sandboxing pages [a
   and once managed settings configure `sandbox.filesystem` only they can set it. With isolation off
   and commands auto-allowed, a command can write shell startup files, executables on `$PATH` or
   `~/.claude/settings.json` and widen its own access on the next run.
+- **Paths that need approval [as-of 2026-12-22].** `sandbox.filesystem.ask` (2.1.354 or later) lists
+  paths that a person must approve before sandboxed commands use them. `"access": "write"` on an entry
+  blocks writes only. Any settings file can hold the key. The prompt appears after Claude finishes its
+  response, and only when the blocked command's error names the path. The approval lasts for the
+  session unless the person picks the option that saves an allow rule. For an entry in project or local
+  settings, approval gives only the access that commands have without the entry. Approval does not lift
+  `denyRead`, `denyWrite` or a `Read` or `Edit` deny rule. Some access stays open without approval:
+  reads that an applied `allowRead` entry at or inside the path allows and, on Linux and WSL2, reads of
+  the starting folder or an added working directory at or inside the path. The key also does not hold
+  Claude's file tools or commands that run outside the sandbox, so it does not replace a deny rule
+  (inference). No prompt appears in some cases, which include `claude -p` runs and entries from the
+  Enterprise Admin Console or parent settings. Access that the key blocks then stays blocked. L [refresh-dec22-4]
+  ([settings reference](https://code.claude.com/docs/en/settings-reference.md#sandbox-filesystem-ask), read 2026-12-22); not run.
 - **Credentials.** A `sandbox.credentials` entry with `"mode": "deny"` blocks a credential file or
   unsets a variable for sandboxed commands; `"mode": "mask"` (environment variables from v2.1.199)
   shows the command a per-session placeholder, the sentinel, and the proxy substitutes the real

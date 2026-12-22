@@ -4,6 +4,8 @@ volatility: VOLATILE (each of these harnesses changes its loading between releas
 sources:
   - https://docs.cline.bot/customization/skills (read 2026-12-22)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8 (read 2026-12-20)
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0 (read 2026-12-22)
+  - https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts (read 2026-12-22)
   - https://github.com/anomalyco/opencode/releases/tag/v2.6.6 (read 2026-12-20)
   - https://kiro.dev/changelog/cli/3-13/ (read 2026-12-21)
   - https://github.com/github/copilot-cli/releases/tag/v1.0.129 (read 2026-12-20)
@@ -381,6 +383,18 @@ approval. If the policy refuses trust, normal tool approval applies. The tagged
 implementation checks the enable flag, publisher authorization, and server name in
 that order. This applies to Managed Agent extensions. Runtime behavior is UNVERIFIED.
 L [refresh-dec7-8].
+
+### Qwen Code 0.31.0 reads outside the workspace [as-of 2026-12-22]
+
+In Auto approval mode, the file read, image zoom, content search, glob and directory list tools now
+need manual approval for a path outside the workspace. An ordinary text run with no person declines
+the call. The [tagged scheduler](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/core/coreToolScheduler.ts) makes two exceptions: a host that uses `stream-json` input,
+which can answer the request, and the experimental Zed integration. The [change description](https://github.com/QwenLM/qwen-code/pull/21673)
+says that `qwen -p` defaults to Auto in a trusted folder when no `--approval-mode` flag is set, and
+that earlier versions approved such a read there with no prompt, for example of an SSH key. A read
+that an explicit allow rule or a built-in read folder covers still runs with no prompt. The change does
+not cover reads through shell commands. Runtime behavior is UNVERIFIED. L [refresh-dec22-12]
+([release notes](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) and [tagged source](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts), read 2026-12-22).
 
 ## Kimi Code (Moonshot)
 
