@@ -1,0 +1,229 @@
+{
+  "id": "muse-realtime-voice-1.0",
+  "name": "Muse Realtime Voice",
+  "maker": "Meta",
+  "family": "Muse",
+  "class": "Muse Realtime Voice",
+  "generation": "1.0",
+  "released": "2026-12-17",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Meta Model API (WebSocket, wss://api.meta.ai/v1/voice/realtime)",
+    "LiveKit Agents and LiveKit Inference",
+    "Pipecat"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "audio"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "half",
+    "input_audio": "16-bit PCM at 24 kHz, base64 in input_audio_buffer.append [meta-mrv-guide]. The guide's text routes are instructions, developer items, preseeded history and delegation results [meta-mrv-guide]; a typed user message that asks for a reply raises an error [meta-mrv-frameworks]",
+    "output_audio": "16-bit PCM at 24 kHz, base64, with a transcript [meta-mrv-guide]",
+    "voices": 289,
+    "languages": [
+      "English",
+      "French",
+      "German",
+      "Spanish",
+      "Portuguese",
+      "Italian",
+      "Mandarin",
+      "Japanese",
+      "Korean",
+      "Hindi",
+      "Malay"
+    ],
+    "turn_detection": "native_vad with endpointing_delay_ms of 200, 400, 600, 800 or 1000, or manual_endpointing (push-to-talk, input_audio_buffer.commit); create_response false holds the reply until response.create [meta-mrv-guide]",
+    "interruption": "Yes: user speech during a reply sends input_audio_buffer.speech_started and stops it; the client drops buffered audio and the server trims the reply in the conversation; response.cancel also stops a reply [meta-mrv-guide]",
+    "latency": "0.88 s average time to first audio on Big Bench Audio (Artificial Analysis) [aa-s2s]",
+    "session_limit": "60 minutes, then close code 1008; no resume token; a connection with nothing sent drops after about 2 minutes [meta-mrv-guide]"
+  },
+  "reasoning": {
+    "control": "always-on",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "US$0.02 per minute of connected session time, metered per second, silence included [meta-pricing]. A delegated Muse model and each web_search query are billed separately on the same key."
+  },
+  "benchmarks": [
+    {
+      "name": "AA Speech-to-Speech Index v2.1",
+      "score": 86.6,
+      "setting": "chart value (table shows 87); the page names no delegation backend; Meta says a private Artificial Analysis evaluation with Muse Ember 1.0 (Max)",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa-s2s",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Big Bench Audio (Artificial Analysis)",
+      "score": 98.4,
+      "setting": "a component of the v2.1 index, which Meta says was evaluated with the Muse Ember 1.0 (Max) backend; the Artificial Analysis page names no backend",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa-s2s",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau-Voice 2.0 (Artificial Analysis, English, 3 trials)",
+      "score": 83.8,
+      "setting": "Meta says a private Artificial Analysis evaluation with the Muse Ember 1.0 (Max) backend; the Artificial Analysis page names no backend",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa-s2s",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Full-Duplex-Bench subset (Artificial Analysis, v1 and v1.5 tasks)",
+      "score": 94.3,
+      "setting": "no backend stated by Artificial Analysis or Meta for this figure",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa-s2s",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Speech Agent Arena preference Elo",
+      "score": 1052,
+      "setting": "live arena Elo; the v2.1 index does not use this figure directly but an Arena Score from an Elo frozen at eligibility; Meta says the index was evaluated with the Muse Ember 1.0 (Max) backend; the Artificial Analysis page names no backend; 672 appearances, 95% interval 1025 to 1080",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa-s2s",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Speech Agent Arena task success rate (%)",
+      "score": 82.7,
+      "setting": "a component of the v2.1 index, which Meta says was evaluated with the Muse Ember 1.0 (Max) backend; the Artificial Analysis page names no backend; 229 of 277 tasks",
+      "harness": "Artificial Analysis speech-to-speech suite",
+      "measured_by": "independent",
+      "source": "aa-s2s",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "EVA-A on EVA-Bench 3.0 code, pass@1 (%)",
+      "score": 78.8,
+      "setting": "Muse Ember 1.0 (Max) backend per the figure caption; 95% interval 75.0 to 82.5; scenario and trial counts not stated for this run",
+      "harness": "ServiceNow-validated EVA-Bench 3.0 code",
+      "measured_by": "maker",
+      "source": "meta-mrv-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "EVA-X on EVA-Bench 3.0 code, pass@1 (%)",
+      "score": 91.1,
+      "setting": "Muse Ember 1.0 (Max) backend per the figure caption; 95% interval 88.5 to 93.4; scenario and trial counts not stated for this run",
+      "harness": "ServiceNow-validated EVA-Bench 3.0 code",
+      "measured_by": "maker",
+      "source": "meta-mrv-blog",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://dev.meta.ai/docs/muse-realtime-voice",
+    "https://dev.meta.ai/docs/cookbook/voice-assistant-with-vision",
+    "https://dev.meta.ai/docs/cookbook/talk-to-your-coding-agent",
+    "https://dev.meta.ai/docs/cookbook/livekit-and-pipecat"
+  ],
+  "system_card": null,
+  "model_page": "https://dev.meta.ai/docs/muse-realtime-voice",
+  "sources": [
+    {
+      "id": "meta-mrv-guide",
+      "url": "https://dev.meta.ai/docs/muse-realtime-voice",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "meta-models",
+      "url": "https://dev.meta.ai/docs/models.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "meta-pricing",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "meta-mrv-vision",
+      "url": "https://dev.meta.ai/docs/cookbook/voice-assistant-with-vision",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "meta-mrv-coding",
+      "url": "https://dev.meta.ai/docs/cookbook/talk-to-your-coding-agent",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "meta-mrv-frameworks",
+      "url": "https://dev.meta.ai/docs/cookbook/livekit-and-pipecat",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "meta-mrv-blog",
+      "url": "https://research.meta.ai/blog/muse-realtime-voice",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "lk-meta",
+      "url": "https://docs.livekit.io/agents/models/realtime/plugins/meta.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-s2s",
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-s2s-meth",
+      "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not published for the voice model; only limits on instructions, history and items",
+    "max_output: not published; session.max_output_tokens caps each reply, with no stated range or default",
+    "pricing_usd_per_mtok: the unit differs, billing is per minute of session time",
+    "reasoning: no control and no levels on the voice model; Meta says it does a little reasoning before it speaks [meta-mrv-blog]; effort is set on the delegated model",
+    "status: no Meta page read labels the model preview or generally available; 'ga' rests on Meta saying it is available to developers, with published pricing [meta-mrv-blog] [meta-pricing]",
+    "system_card: no model card or safety report found for this model",
+    "SWE-Bench Pro (Scale, public V2): a coding benchmark; no row for this voice model in the pages read",
+    "Terminal-Bench 4.0: a terminal coding benchmark; no row for this voice model on the 4.0 or 4.1 board",
+    "Artificial Analysis Intelligence Index: no entry found; the speech-to-speech index is a different index",
+    "Artificial Analysis Coding Agent Index: no entry found for this voice model",
+    "METR 50% time horizon: no run found for this model"
+  ]
+}

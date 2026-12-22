@@ -28,7 +28,7 @@ generally available since 2026-10-06 as the update to Nano Banana 2 (`gemini-3.1
 been the previous generation of its class: Nano Banana 3 (`gemini-nano-banana-3`) is newer, and Google recommends that one
 for new projects that need native transparency, layer decomposition or segmentation. 2.1 stays available with no announced shutdown date.
 [model-page, changelog, deprecations] [as-of 2026-12-22] Nano Banana 3
-has a file here: [Gemini Nano Banana 3](gemini-nano-banana-3.md). Nano Banana 2 Lite has none.
+has a file here: [Gemini Nano Banana 3](gemini-nano-banana-3.md). Nano Banana 2 Lite has one too: [Gemini 3.1 Flash-Lite Image](gemini-3.1-flash-lite-image.md).
 
 ## At a glance
 

@@ -1,0 +1,317 @@
+{
+  "id": "ming-3.0-tts-0.5b",
+  "name": "Ming-3.0-tts 0.5B",
+  "maker": "inclusionAI (Ant Group)",
+  "family": "Ming",
+  "class": "Ming-omni-tts",
+  "generation": "3.0",
+  "released": "2026-10-19",
+  "status": "ga",
+  "retires": null,
+  "weights": "open (MIT)",
+  "access": [
+    "Hugging Face weights inclusionAI/Ming-3.0-tts-0.5B and ModelScope [hf-ming30]",
+    "inclusionAI/Ming-3.0-tts repository: Python class ming_tts.MingTTS and command line infer.py [gh-ming30]"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "none",
+    "input_audio": "Text with optional inline tags; optional reference WAV with its transcript for cloning, resampled by the pipeline; a maintainer suggests a clip of about 6 seconds [ming30-api] [ming30-issue9]",
+    "output_audio": "44.1 kHz waveform, saved as a file by the pipeline [hf-ming30] [ming30-api]",
+    "voices": "Built-in Chinese and English voices (no count stated by the maker), zero-shot cloning and voice design from a description [gh-ming30] [ming30-cookbook]",
+    "languages": [
+      "Chinese, English, German, Spanish, French, Korean, Japanese",
+      "Sichuanese and Cantonese dialect control [hf-ming30]"
+    ],
+    "turn_detection": "Not applicable; a synthesis model does not listen",
+    "interruption": "Not a conversation model",
+    "latency": "Artificial Analysis: time to first audio 5878 ms average, 3588 ms median, on Ant Group's endpoint, 72 samples over 6 days, not progressive audio; the board does not name the size [aa-tts]",
+    "session_limit": null
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "Open weights under MIT, no per-use price; the maker tested on NVIDIA H800 80 GB and H20 96 GB with CUDA 12.4 [hf-ming30]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech Arena Elo (Provider Voice leaderboard)",
+      "score": 1174,
+      "setting": "accent and category All; rank 31 (range 27 to 34), 95% interval 1162 to 1186, 3,235 samples, 3 voices; listed as Ming-3.0-tts, no size in the name, with an open-weights link to the 0.5B repository",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa-pv",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Speech Arena Elo (Controlled Voice leaderboard, cloned voices)",
+      "score": 1074,
+      "setting": "English US and UK, category All; rank 24 (range 20 to 28), 95% interval 1062 to 1086, 3,263 samples; listed as Ming-3.0-tts, no size in the name, with an open-weights link to the 0.5B repository",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa-cv",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Pronunciation Robustness (percent)",
+      "score": 93.2,
+      "setting": "English; 1,677 of 1,800 yes-or-no judgements of highlighted spans by people (several reviewers judge each span; counts from data embedded in the page), 95% interval 91.5 to 94.9; one voice; prompts sent as written; listed as Ming-3.0-tts with no size",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-tts",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "seed-tts-eval-en word error rate (percent, lower is better)",
+      "score": 1.584,
+      "setting": "zero-shot; Chinese set 0.800; speaker similarity 0.691 (English) and 0.758 (Chinese)",
+      "harness": "maker's own evaluation, rivals at their reported settings per the GitHub README [gh-ming30]; also on the Hugging Face card",
+      "measured_by": "maker",
+      "source": "hf-ming30",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "CV3-Eval emotion accuracy, average (percent)",
+      "score": 72.33,
+      "setting": "text-related and text-unrelated happy, sad, angry",
+      "harness": "maker's own evaluation, rivals at their reported settings per the GitHub README [gh-ming30]; also on the Hugging Face card",
+      "measured_by": "maker",
+      "source": "hf-ming30",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "CV3N hard emotion control accuracy, average (percent)",
+      "score": 37.33,
+      "setting": "CosyVoice3-0.5B scores 40.00",
+      "harness": "maker's own evaluation, rivals at their reported settings per the GitHub README [gh-ming30]; also on the Hugging Face card",
+      "measured_by": "maker",
+      "source": "hf-ming30",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "InstructTTSEval-ZH voice design, average (percent)",
+      "score": 72.29,
+      "setting": "APS 78.54, DSD 77.28, RP 61.06; Qwen3-TTS scores 77.13",
+      "harness": "maker's own evaluation, rivals at their reported settings per the GitHub README [gh-ming30]; also on the Hugging Face card",
+      "measured_by": "maker",
+      "source": "hf-ming30",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Speech attribute control accuracy, average (percent)",
+      "score": 93.3,
+      "setting": "speed 99.00, volume 95.00, pitch 86.00",
+      "harness": "maker's own evaluation, rivals at their reported settings per the GitHub README [gh-ming30]; also on the Hugging Face card",
+      "measured_by": "maker",
+      "source": "hf-ming30",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://raw.githubusercontent.com/inclusionAI/Ming-3.0-tts/main/cookbooks/instruction_en.md",
+    "https://github.com/inclusionAI/Ming-3.0-tts"
+  ],
+  "system_card": null,
+  "model_page": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B",
+  "sources": [
+    {
+      "id": "gh-ming30",
+      "url": "https://github.com/inclusionAI/Ming-3.0-tts",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-cookbook",
+      "url": "https://raw.githubusercontent.com/inclusionAI/Ming-3.0-tts/main/cookbooks/instruction_en.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-api",
+      "url": "https://raw.githubusercontent.com/inclusionAI/Ming-3.0-tts/main/ming_tts.py",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-tasks",
+      "url": "https://raw.githubusercontent.com/inclusionAI/Ming-3.0-tts/main/tts_tasks.py",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-cli",
+      "url": "https://raw.githubusercontent.com/inclusionAI/Ming-3.0-tts/main/infer.py",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-model-code",
+      "url": "https://raw.githubusercontent.com/inclusionAI/Ming-3.0-tts/main/modeling_bailingmm.py",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-config",
+      "url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/raw/main/config.json",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-license",
+      "url": "https://raw.githubusercontent.com/inclusionAI/Ming-3.0-tts/main/LICENSE",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-demos",
+      "url": "https://nomorecoding.github.io/Ming-3.0-tts/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-ming30",
+      "url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-ming30-api",
+      "url": "https://huggingface.co/api/models/inclusionAI/Ming-3.0-tts-0.5b",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-tds",
+      "url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/resolve/main/Ming-3.0-tts-0.5B-TDS2026.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-issue9",
+      "url": "https://api.github.com/repos/inclusionAI/Ming-3.0-tts/issues/9/comments",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-issue10",
+      "url": "https://github.com/inclusionAI/Ming-3.0-tts/issues/10",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "ming30-issue11",
+      "url": "https://github.com/inclusionAI/Ming-3.0-tts/issues/11",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "ming30-issue15",
+      "url": "https://github.com/inclusionAI/Ming-3.0-tts/issues/15",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "ming30-issue19",
+      "url": "https://github.com/inclusionAI/Ming-3.0-tts/issues/19",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-issue24",
+      "url": "https://github.com/inclusionAI/Ming-3.0-tts/issues/24",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "inferencekey",
+      "url": "https://inferencekey.com/research/ming-tts-voice-design-small-gpu",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "softreviewed",
+      "url": "https://softreviewed.com/ming-3-tts-free-voice-cloning/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "terryl",
+      "url": "https://terryl.in/en/blog/open-source-tts-voice-cloning",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "aa-pv",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-cv",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-tts",
+      "url": "https://artificialanalysis.ai/text-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not stated as a product limit; the released code caps one fragment's prompt plus audio at 512 cache positions [ming30-model-code]",
+    "max_output: not published; the code gives one fragment (512 - prompt positions) // patch_size decode steps, with patch_size 1 in the released config, so the max_decode_steps default of 1000 is not reached [ming30-model-code] [ming30-config] [ming30-api]",
+    "retires: open weights; no retirement",
+    "released: the repository on Hugging Face was created on 2026-09-22; 2026-10-19 is the date the maker's training-data summary gives for placing the model on the EU market, and Artificial Analysis lists the same release date [ming30-tds] [hf-ming30-api] [aa-tts]",
+    "voice.session_limit: not stated",
+    "pricing_usd_per_mtok: the unit differs; open weights carry no price",
+    "system_card: no system card; the Hugging Face card and a training-data summary are the nearest documents [hf-ming30] [ming30-tds]",
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
+    "Terminal-Bench 4.0: not applicable to a speech model",
+    "Artificial Analysis Intelligence Index: not applicable to a speech model",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech model",
+    "METR 50% time horizon: not applicable to a speech model"
+  ]
+}

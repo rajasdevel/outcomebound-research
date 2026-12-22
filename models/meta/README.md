@@ -54,29 +54,42 @@ sources:
   - https://dev.meta.ai/docs/muse-spark-open (read 2026-10-31)
   - https://dev.meta.ai/docs/muse-code/subscriptions (read 2026-10-31)
   - https://artificialanalysis.ai/agents/coding-agents/comparisons/muse-code-vs-opencode (read 2026-10-31)
+  - https://dev.meta.ai/docs/models (read 2026-12-22)
+  - https://dev.meta.ai/docs/pricing-rate-limits (read 2026-12-22)
+  - https://dev.meta.ai/docs/reasoning (read 2026-12-22)
+  - https://dev.meta.ai/docs/muse-ember (read 2026-12-22)
+  - https://dev.meta.ai/docs/muse-glimmer (read 2026-12-22)
+  - https://dev.meta.ai/docs/muse-realtime-voice (read 2026-12-22)
+  - https://research.meta.ai/blog (read 2026-12-22)
+  - https://research.meta.ai/blog/muse-ember (read 2026-12-22)
+  - https://research.meta.ai/blog/muse-ember-1-1 (read 2026-12-22)
+  - https://research.meta.ai/blog/muse-realtime-voice (read 2026-12-22)
+  - https://research.meta.ai/blog/muse-glimmer-1-5 (read 2026-12-22)
+  - https://research.meta.ai/static/muse-ember-evaluation-report (read 2026-12-22)
+  - https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology (read 2026-12-22)
+  - https://research.meta.ai/static/meta-superintelligence-scaling-framework (read 2026-12-22)
 ---
 
 # Meta models
-
-**Coverage gaps [as-of 2026-12-20].** [Meta's catalog](https://dev.meta.ai/docs/models) lists
-`muse-ember-1.1` for multimodal input and text output and `muse-realtime-voice-1.0`
-for audio conversations. Glimmer 1.5 is self-hosted. The [30B weights](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md)
-use Apache 2.0 (L, read 2026-12-20). These models lack standalone cards here.
 
 **API access [as-of 2026-12-20].** Meta removed `muse-spark-1.2-contributor` and
 `muse-spark-1.3-contributor` from Model API and Muse Code pay-as-you-go on 2026-12-16.
 Those requests fail. Use `muse-spark-1.2` or `muse-spark-1.3` in Standard mode.
 Contributor mode remains available with a Muse Code subscription. [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) (L, read 2026-12-20).
 
-Meta Superintelligence Labs ships its models under the name Muse. [as-of 2026-10-31] Four lines hold language models
-that take text and images, and all four have files here: Muse Wonder, Meta's most capable closed model (on Meta's own
+Meta Superintelligence Labs ships its models under the name Muse. [as-of 2026-12-22] Five lines hold language models
+that take text and images, and all five have files here: Muse Wonder, Meta's most capable closed model (on Meta's own
 API and in Muse Code, with a stronger Full variant in Muse Code only); Muse Spark, a closed model reached through Meta's
-own API, through Meta AI and through the Muse Code terminal agent; Muse Spark Open, the open-weight release of Muse
-Spark; and Muse Glimmer, a 30-billion-parameter open-weight model distilled from Muse Spark [meta-api-models]. This
-page holds what is the same across them and what Meta says once for the family. Each model file says what differs and
-links back here: [Muse Wonder](muse-wonder-1.0.md), [Muse Wonder Full](muse-wonder-full-1.0.md),
-[Muse Spark 1.3](muse-spark-1.3.md), [Muse Spark 1.2](muse-spark-1.2.md), [Muse Spark Open](muse-spark-open.md),
-[Muse Glimmer 30B](muse-glimmer-30b.md). Meta's provider page is [../../providers/meta.md](../../providers/meta.md).
+own API, through Meta AI and through the Muse Code terminal agent; Muse Ember, a small closed model for high-volume,
+repeated work; Muse Spark Open, the open-weight release of Muse Spark; and Muse Glimmer, a line of 30-billion-parameter
+open-weight models that you host yourself [meta-api-models-1222]. A sixth line with a file, Muse Realtime Voice, holds a
+spoken conversation. This page holds what is the same across them and what Meta says once for the family. Each model
+file says what differs and links back here: [Muse Wonder](muse-wonder-1.0.md),
+[Muse Wonder Full](muse-wonder-full-1.0.md), [Muse Spark 1.3](muse-spark-1.3.md), [Muse Spark 1.2](muse-spark-1.2.md),
+[Muse Ember 1.1](muse-ember-1.1.md), [Muse Spark Open](muse-spark-open.md),
+[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md), [Muse Glimmer 30B](muse-glimmer-30b.md) (version 1.0) and
+[Muse Realtime Voice](muse-realtime-voice-1.0.md). Meta's provider page is
+[../../providers/meta.md](../../providers/meta.md).
 
 ## Models and lineage
 
@@ -85,34 +98,43 @@ links back here: [Muse Wonder](muse-wonder-1.0.md), [Muse Wonder Full](muse-wond
 | Muse Spark (1.0) | 2026-04-08 | First Muse model; powers Meta AI; the developer API came with 1.1 | [meta-blog-index], [meta-spark-report] |
 | Muse Spark 1.1 | 2026-07-09 | Meta Model API opens in public preview; 1 million token context; tool calling, structured output, native tools, search with citations; evaluation report the same day | [meta-1-1-post], [meta-eval-report-1-1] |
 | Muse Spark 1.2 | 2026-08-05 | Coding-focused update, launched with Muse Code (beta); Meta says it scaled up training compute on coding tasks | [meta-1-2-post] |
-| Muse Glimmer 30B | 2026-08-10 | Open weights (Apache-2.0), distilled from Muse Spark, built for local agents on one GPU | [meta-glimmer-post] |
+| [Muse Glimmer 30B](muse-glimmer-30b.md) (1.0, `muse-glimmer-30b`) | 2026-08-10 | Open weights (Apache-2.0), distilled from Muse Spark, built for local agents on one GPU; previous version, still downloadable [as-of 2026-12-22] | [meta-glimmer-post], [meta-glimmer-versions] |
 | Muse Spark 1.3 | 2026-09-02 | Fewer tool calls and tokens on coding work, more asking and confirming behaviour, `max` effort announced | [meta-1-3-post] |
 | Muse Wonder and Muse Wonder Full | 2026-10-12 | A new class above Muse Spark, on larger base models; Muse Wonder (`muse-wonder-1.0`) on the API and in Muse Code as a preview at $4.00 input and $20.00 output per million tokens, with no Contributor mode on the API; Muse Wonder Full only in Muse Code on the two top subscription plans; a model card with risk results the same day | [meta-wonder-post], [meta-wonder-card], [meta-api-pricing-1031] |
 | Muse Spark Open | 2026-10-15 | Open weights of Muse Spark under the Muse Model License: 816B parameters, 42B active, 1M context, text, image, video and audio input; not on Meta's API | [meta-spark-open-post], [meta-spark-open-card] |
+| Muse Ember 1.0 (`muse-ember-1.0`) | 2026-11-09 | First Muse Ember model, a small hosted model for tool calls, subtasks and large collections; still served, no file here; [as-of 2026-12-22] | [meta-ember-1-0-post], [meta-ember-docs] |
+| [Muse Ember 1.1](muse-ember-1.1.md) (`muse-ember-1.1`) | 2026-12-08 | Current Muse Ember, generally available; lower price than 1.0 and one rate at any context length [as-of 2026-12-22] | [meta-ember-1-1-post], [meta-ember-docs] |
+| [Muse Realtime Voice](muse-realtime-voice-1.0.md) (`muse-realtime-voice-1.0`) | 2026-12-17 | Speech-to-speech model on the Meta Model API; hands reasoning and tool calls to your agent or a Muse model [as-of 2026-12-22] | [meta-voice-post], [meta-api-models-1222] |
+| [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md) (`muse-glimmer-1.5-30b`) | 2026-12-18 | Current Muse Glimmer, open weights (Apache-2.0), distilled from Muse Wonder; adds video input and a 1,048,576-token context [as-of 2026-12-22] | [meta-glimmer-1-5-post], [meta-glimmer-versions] |
 
 - Artificial Analysis counts 1.3 as Meta's fourth release in five months [aa-1-3-article].
-- In scope here [as-of 2026-10-31]: Muse Wonder and Muse Wonder Full (class Muse Wonder, generation 1.0; two distinct
+- In scope here [as-of 2026-12-22]: Muse Wonder and Muse Wonder Full (class Muse Wonder, generation 1.0; two distinct
   models of one generation, because Meta says that `max` effort on Muse Wonder does not select Full), Muse Spark 1.3
-  (current) and 1.2 (previous), Muse Spark Open (its own class, because Meta numbers no version for it and serves it
-  only as weights), and Muse Glimmer 30B (the class has one generation, which Meta does not number). Muse Wonder is a
-  new class, not a new Muse Spark generation: Meta's models page lists it as a separate line and keeps Muse Spark 1.3
-  as the recommended Muse Spark version. Muse Spark 1.1 and 1.0 are older than the previous generation and have no
-  file [meta-api-models].
-  Meta's models page still serves 1.2 (called the previous version) and 1.1 (called the original version, since
-  the API opened with it) [meta-api-models].
-- Meta's models page lists models outside these classes: Muse Image 1.0 (image generation and editing), Muse Voice
-  Transcribe 1.0 (speech to text) and SAM 3.1 (segmentation) [meta-api-models]. Muse Video was announced with Muse
-  Image on 2026-07-07 [meta-blog-index]. None has a file here.
+  (current) and 1.2 (previous), Muse Ember 1.1 (current; 1.0 has no file and is compared in the 1.1 file), Muse Spark
+  Open (its own class, because Meta numbers no version for it and serves it only as weights), Muse Glimmer 1.5 30B
+  (current) and Muse Glimmer 30B (1.0, previous), and Muse Realtime Voice 1.0. Muse Wonder and Muse Ember are separate
+  lines, not new Muse Spark generations, and Muse Spark 1.3 stays the recommended Muse Spark version. Muse Spark 1.1 and
+  1.0 are older than the previous generation and have no file [meta-api-models-1222].
+  Meta's models page still serves 1.2 and 1.1 [meta-api-models-1222].
+- Meta's models page lists lines outside these: Muse Image (`muse-image-2.0` and `muse-image-1.0`), Muse Video
+  (`muse-video-2.0`), Muse Voice Transcribe 1.0 (speech to text) and SAM 3.1 (segmentation) [as-of 2026-12-22]
+  [meta-api-models-1222]. The blog index dates Muse Video 2 and Muse Image 2 to 2026-12-16 [meta-blog-index-1222].
+  None has a file here. The models page says availability can vary by country [meta-api-models-1222].
 - Meta's models page marks 1.3 as the recommended model and calls it tuned for agentic workflows [meta-api-models].
   Artificial Analysis marks 1.2 as deprecated and suggests 1.3 instead [aa-muse-1-2]. Meta publishes no retirement
   date for 1.2 or 1.1.
 
 ## API surface
 
-Meta's developer API (the "Meta Model API", at dev.meta.ai) serves the Muse Spark models and, from 2026-10-12, Muse
-Wonder (`muse-wonder-1.0`) [as-of 2026-10-31]. It does not serve Muse Glimmer or Muse Spark Open, which Meta's docs
+Meta's developer API (the "Meta Model API", at dev.meta.ai) serves the Muse Spark models, Muse Wonder
+(`muse-wonder-1.0`), Muse Ember (`muse-ember-1.1` and `muse-ember-1.0`, Standard mode only) and Muse Realtime Voice
+[as-of 2026-12-22] [meta-api-models-1222]. It does not serve Muse Glimmer (either version) or Muse Spark Open, which Meta's docs
 list as self-hosted or, for Muse Spark Open, also through outside hosted providers; nor Muse Wonder Full, which runs only
 in Muse Code [meta-api-models, meta-spark-open-docs].
+
+The protocol, tool and sampling points below are for the text reasoning models. Muse Realtime Voice has its own
+WebSocket protocol at `wss://api.meta.ai/v1/voice/realtime` and costs $0.02 per minute of connected session time
+[as-of 2026-12-22]; see [its file](muse-realtime-voice-1.0.md) [meta-voice-guide, meta-api-pricing-1222].
 
 - **Three protocols.** The Responses API at `https://api.meta.ai/v1` is the one Meta recommends for agents; Chat
   Completions is OpenAI-compatible; the Messages API at `https://api.meta.ai` is Anthropic-compatible
@@ -122,16 +144,21 @@ in Muse Code [meta-api-models, meta-spark-open-docs].
   Standard mode. Meta excludes the content from training. Each model allows 3,000 requests
   and 4,000,000 tokens per minute per team. The contributor IDs stopped working on
   2026-12-16. [Meta pricing](https://dev.meta.ai/docs/pricing-rate-limits) (L, read 2026-12-20).
-- **Limits.** Context is 1,048,576 tokens for every Muse Spark model. Meta's coding-agent page tells agent
+- **Muse Ember price and limits [as-of 2026-12-22].** `muse-ember-1.1` costs $0.07 input, $0.002 cached and $0.35
+  output per million tokens at any context length. `muse-ember-1.0` costs $0.10, $0.004 and $0.50 up to 200,000 input
+  tokens and $0.30, $0.012 and $1.50 above. Each id allows 3,000 requests and 4,000,000 tokens a minute per team
+  [meta-api-pricing-1222].
+- **Limits.** Context is 1,048,576 tokens for every Muse Spark model and Muse Ember version. Meta's coding-agent page tells agent
   configurations to declare an output limit of 131,072 tokens for 1.3; no API reference page read states a maximum
-  output for any version [meta-api-coding]. A request takes up to 50 images; inline files may be 50 MB and
+  output for any Muse Spark version [meta-api-coding]. The Muse Ember page states 524,288 tokens [as-of 2026-12-22]
+  [meta-ember-docs]. A request takes up to 50 images; inline files may be 50 MB and
   Files API uploads 1 GiB; a PDF gives text from its first 100 pages and page images from its first 50
   [meta-api-images, meta-api-files].
 - **Reasoning control.** Responses API: `reasoning.effort`. Chat Completions: `reasoning_effort`. Levels are
-  `minimal`, `low`, `medium`, `high`, `xhigh` and, for Muse Wonder and for Muse Spark 1.3 on the standard tier only
-  [as-of 2026-10-31], `max`, which Meta bills at the
-  same per-token price. `none` is not supported and returns HTTP 400. If the parameter is omitted the model picks
-  the level. Reasoning tokens count against the output limit and are billed as output [meta-api-reasoning]. The
+  `minimal`, `low`, `medium`, `high`, `xhigh` and, for Muse Wonder, Muse Spark 1.3 (standard tier) and both Muse Ember
+  versions [as-of 2026-12-22], `max`, which Meta bills at the
+  same per-token price. `none` is not supported and returns HTTP 400. If the parameter is omitted the level is `max`
+  on Muse Wonder and Muse Ember and `high` on every Muse Spark version [as-of 2026-12-22] [meta-api-reasoning-1222]. Reasoning tokens count against the output limit and are billed as output [meta-api-reasoning]. The
   Messages API takes `thinking` plus an optional `output_config.effort`, which passes through only `low`, `medium`,
   `high` and `xhigh` [meta-api-messages]. Muse Code, Meta's own harness, has eight tiers from `none` to `ultra`,
   defaults to `high`, and its page says it offers `max` on both tiers, which the API pages do not
@@ -159,8 +186,10 @@ in Muse Code [meta-api-models, meta-spark-open-docs].
   out of the prompt. A `web_search` tool gives search grounding with URL citations; it is not available on Chat
   Completions, and the Messages adapter also accepts it [meta-api-tools, meta-api-tool-search, meta-api-search,
   meta-api-messages].
-- **Structured output.** `response_format` of type `json_schema` constrains decoding; the limits are in
-  [Muse Spark 1.3](muse-spark-1.3.md#structured-output) [meta-api-structured].
+- **Structured output.** On the hosted text models, `response_format` of type `json_schema` (Chat Completions)
+  constrains decoding; the Responses API takes `text.format` [as-of 2026-12-22]. The limits are in
+  [Muse Spark 1.3](muse-spark-1.3.md#structured-output) [meta-api-structured]. For self-hosted Muse Glimmer 1.5 the
+  chat template only instructs the model; see [its file](muse-glimmer-1.5-30b.md#structured-output).
 - **Caching.** Automatic prefix caching with no markers; `prompt_cache_key` and `prompt_cache_retention: "24h"` (a
   hint) exist [meta-api-caching].
 - **Agent frameworks.** Meta documents the Claude Agent SDK over the Messages surface and the Codex app-server over
@@ -169,7 +198,8 @@ in Muse Code [meta-api-models, meta-spark-open-docs].
 
 ## Prompting guides
 
-Meta publishes no single prompting guide for Muse Spark. What a prompt writer can use is spread over four kinds of
+Meta publishes no single prompting guide for Muse Spark, and no hosted prompting guide was found for Muse Ember
+[as-of 2026-12-22]. What a prompt writer can use is spread over four kinds of
 Meta page (class L):
 
 1. **API pages** that act as best practice for one capability: reasoning, tool calling, tool search, structured
@@ -215,19 +245,25 @@ Meta calls its safety documents reports. What exists, by model:
 | Muse Glimmer model card and methodology report | a safety and preparedness section in the card; benchmark methodology in the report | 2026-08-10 |
 | Muse Wonder model card | both Muse Wonder variants: intended uses, benchmark methods, and risk results (cyber, chemical and biological, loss of control) measured on Muse Wonder Full; an ExploitGym correction added on 2026-10-23; a full safety report announced as coming | 2026-10-12 |
 | Muse Spark Open model card (on Hugging Face) | benchmarks against open-weight models and a summary of safety and preparedness results; a full evaluation report announced as coming | 2026-10-15 |
+| Muse Ember evaluation methodology, for 1.0 and for 1.1 | how the benchmarks were run; the safety statements are in the two release posts and give no scores [meta-ember-eval, meta-ember-1-1-eval] | 2026-11-09, 2026-12-08 |
+| Muse Glimmer 1.5 model card | a safety and preparedness section with scores; see [the model file](muse-glimmer-1.5-30b.md#what-the-system-card-reports) | 2026-12-18 |
 
-For Muse Spark 1.2 and 1.3 no evaluation report with safety results was found. The 1.3 post claims stronger
+For Muse Spark 1.2 and 1.3 no evaluation report with safety results was found. No model card or safety report was
+found for Muse Ember or Muse Realtime Voice [as-of 2026-12-22]
+[meta-ember-1-1-post, meta-voice-post]. The 1.3 post claims stronger
 adversarial robustness and better discretion without numbers [meta-1-3-post]. Meta's September safety post says 1.3 is
 close to the state of the art on prompt-injection robustness and describes system-level defences for its own agent
 product (sandboxed runtime, untrusted-input labelling, ensembles of injection classifiers, a permission service that
-allows, denies or asks) [meta-safety-blog]. The 1.1 report is the latest measured baseline for the family; it makes
+allows, denies or asks) [meta-safety-blog]. The 1.1 report is the latest measured baseline for Muse Spark; it makes
 no statement about 1.2 or 1.3.
 
 On 2026-10-02 Meta published an update to its framework, now titled the Meta Superintelligence Scaling Framework. It
 adds containment rules for reinforcement-learning runs of high-risk models (vetted sandboxes, tamper-proof logging of
 trajectories and chain of thought, automated monitors that can halt a run), sets out what Meta weighs before an
 open-weight release (resampling, prefilling and fine-tuning can remove refusals once weights are public), and announces
-a board committee to review future changes [meta-framework-post]. No model report under the new title was found.
+a board committee to review future changes [meta-framework-post]. The framework is public as version 2.1, dated
+October 2026, and says Meta will publish a preparedness report for each closed or open Frontier AI release
+[as-of 2026-12-22] [meta-mssf]. No such report was found for Muse Ember.
 
 **How to read the reports.** Meta frames them under its Advanced AI Scaling Framework. "High risk" there is a
 capability threshold: a model reaches it when its abilities could substantially contribute to a catastrophic threat
@@ -319,7 +355,7 @@ Pro, as Meta ran them):
 - **Search grounding is optional and fallible.** The model decides whether to search, and Meta advises treating a
   grounded answer as a starting point [meta-api-search].
 - **Muse Glimmer is a separate design.** Its context, tool behaviour, effort control and sampling differ from Muse
-  Spark; see [Muse Glimmer 30B](muse-glimmer-30b.md).
+  Spark; see [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md) and, for version 1.0, [Muse Glimmer 30B](muse-glimmer-30b.md).
 
 ## Open questions
 
@@ -362,8 +398,8 @@ Read on 2026-10-03. Kinds: L lab, M independent measurement, A practitioner or p
 - [meta-api-caching] Prompt caching. L. https://dev.meta.ai/docs/prompt-caching
 - [meta-api-coding] Coding agents. L. https://dev.meta.ai/docs/coding-agents
 - [meta-api-computer-use] Computer use. L. https://dev.meta.ai/docs/computer-use
-- [meta-api-images] Image understanding. L. https://dev.meta.ai/docs/image-understanding
-- [meta-api-video] Video and audio understanding. L. https://dev.meta.ai/docs/video-understanding
+- [meta-api-images] Image understanding. L. https://dev.meta.ai/docs/image-understanding (redirected to /docs/media-understanding on 2026-12-22)
+- [meta-api-video] Video and audio understanding. L. https://dev.meta.ai/docs/video-understanding (redirected to /docs/media-understanding on 2026-12-22)
 - [meta-api-files] File handling. L. https://dev.meta.ai/docs/file-handling
 - [meta-api-search] Search grounding. L. https://dev.meta.ai/docs/search-grounding
 - [meta-api-messages] Messages API compatibility. L. https://dev.meta.ai/docs/protocols/messages
@@ -391,3 +427,20 @@ Read on 2026-10-31:
 - [aa-coding-muse-code] Artificial Analysis, Muse Code coding-agent comparison. M. https://artificialanalysis.ai/agents/coding-agents/comparisons/muse-code-vs-opencode
 
 [meta-api-models] and [meta-api-reasoning] were also read again on 2026-10-31, for the line list, the model ids and the `max` level.
+
+Read on 2026-12-22:
+
+- [meta-api-models-1222] Meta Model API, models. L. https://dev.meta.ai/docs/models
+- [meta-api-pricing-1222] Pricing and rate limits. L. https://dev.meta.ai/docs/pricing-rate-limits
+- [meta-api-reasoning-1222] Reasoning. L. https://dev.meta.ai/docs/reasoning
+- [meta-ember-docs] Muse Ember. L. https://dev.meta.ai/docs/muse-ember
+- [meta-glimmer-versions] Muse Glimmer overview. L. https://dev.meta.ai/docs/muse-glimmer
+- [meta-voice-guide] Muse Realtime Voice guide. L. https://dev.meta.ai/docs/muse-realtime-voice
+- [meta-blog-index-1222] Meta research blog index. L. https://research.meta.ai/blog
+- [meta-ember-1-0-post] Introducing Muse Ember, 2026-11-09. L. https://research.meta.ai/blog/muse-ember
+- [meta-ember-1-1-post] Muse Ember 1.1, 2026-12-08. L. https://research.meta.ai/blog/muse-ember-1-1
+- [meta-voice-post] Introducing Muse Realtime Voice, 2026-12-17. L. https://research.meta.ai/blog/muse-realtime-voice
+- [meta-glimmer-1-5-post] Muse Glimmer 1.5, 2026-12-18. L. https://research.meta.ai/blog/muse-glimmer-1-5
+- [meta-ember-eval] Muse Ember evaluation methodology (1.0). L. https://research.meta.ai/static/muse-ember-evaluation-report
+- [meta-ember-1-1-eval] Muse Ember 1.1 evaluation methodology. L. https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology
+- [meta-mssf] Meta Superintelligence Scaling Framework v2.1. L. https://research.meta.ai/static/meta-superintelligence-scaling-framework

@@ -106,6 +106,30 @@ sources:
   - https://docs.qwencloud.com/developer-guides/speech/realtime-streaming (read 2026-10-31)
   - https://docs.qwencloud.com/developer-guides/speech/audio-generation (read 2026-10-31)
   - https://docs.qwencloud.com/developer-guides/speech/s2s-models (read 2026-10-31)
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-22)
+  - https://docs.qwencloud.com/api-reference/chat/openai-chat (read 2026-12-22)
+  - https://docs.qwencloud.com/api-reference/chat/openai-responses (read 2026-12-22)
+  - https://docs.qwencloud.com/api-reference/chat/anthropic (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/text-generation/thinking (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/getting-started/regions (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/tool-calling/function-calling (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/tool-calling/web-search (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/text-generation/structured-output (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/run-and-scale/explicit-cache-qwen4 (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/getting-started/pricing (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/run-and-scale/safety (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live (read 2026-12-22)
+  - https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/getting-started/model-prices (read 2026-12-22)
+  - https://qwen.ai/blog?id=qwen4-max (read 2026-12-22)
+  - https://huggingface.co/Qwen/Qwen4-35B-A3B (read 2026-12-22)
+  - https://www.vals.ai/models/alibaba_qwen4-max (read 2026-12-22)
+  - https://dataconomy.com/2026/11/30/qianwen-launches-qwen-audio-31-live-full-duplex-voice-model/ (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/getting-started/latest-model (read 2026-12-22)
+  - https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B (read 2026-12-22)
+  - https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B (read 2026-12-22)
+  - https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B (read 2026-12-22)
 ---
 
 # Alibaba Qwen models
@@ -113,9 +137,9 @@ sources:
 Qwen is Alibaba's model line. Some models are served only through Alibaba's API (the Max, Plus, hosted Flash
 and Omni models) and some are published as open weights (the open 2.4T, 27B and 35B-A3B models, Flash-Next
 and Coder-Next). Alibaba runs the hosted service as QwenCloud, the international edition of Alibaba
-Cloud Model Studio. This file holds what is true across the Qwen models in this library ([as-of 2026-10-31] 26 model files with the
+Cloud Model Studio. This file holds what is true across the Qwen models in this library ([as-of 2026-12-22] 26 model files with the
 CosyVoice models); each model file says only what differs for its model. Everything here was read on 2026-10-03, except
-the text tagged [as-of 2026-10-31].
+the text tagged [as-of 2026-10-31] or [as-of 2026-12-22].
 
 ## Models and lineage
 
@@ -123,8 +147,8 @@ the text tagged [as-of 2026-10-31].
 
 | Class | Generation | Models | Notes |
 | --- | --- | --- | --- |
+| Qwen Max | 4 | [Qwen4-Max](qwen4-max.md) | [as-of 2026-12-22] `qwen4-max`, closed, hosted; generally available from 2026-11-16 (Vals AI dates it 2026-11-15); text, image and video in, text out; 1M context; the current Max model [qc-changelog-1222] [qc-latest-1222] [vals-qwen4-max] |
 | Qwen Max | 3.8 | [Qwen3.8-Max](qwen3.8-max.md) | closed, hosted; the official version built on the open 2.4T model, adding image and video input, a non-thinking mode, 1M context and built-in tools [hf-qwen3-8-2-4t] |
-| Qwen Max | 3.7 | [Qwen3.7-Max](qwen3.7-max.md) | closed, hosted; the bare id's page lists text input only, and a snapshot of 2026-06-08 added images [qwencloud-page-37max] [qwencloud-changelog] |
 | Qwen Plus | 3.7 | [Qwen3.7-Plus](qwen3.7-plus.md) | closed, hosted; QwenCloud's changelog lists no 3.8 Plus up to 2026-10-02 [qwencloud-changelog] |
 | Qwen Plus | 3.6 | [Qwen3.6-Plus](qwen3.6-plus.md) | closed, hosted; the release that introduced `preserve_thinking` [blog-qwen3-6-plus] |
 | Qwen Flash | 3.8 | [Qwen3.8-Flash](qwen3.8-flash.md), [Qwen3.8-Flash-Next](qwen3.8-flash-next.md) | Flash-Next is the open-weight research release; Flash is the hosted production build of it [hf-flash-next] |
@@ -133,6 +157,7 @@ the text tagged [as-of 2026-10-31].
 | Qwen Omni | 3.5 | [Qwen3.5-Omni-Flash](qwen3.5-omni-flash.md) | closed, hosted; text, image, audio and video in, text and speech out; no thinking mode [qwencloud-page-35omni-flash] |
 | Qwen Omni Realtime | 3.8 | [Qwen3.8-Omni-Flash-Realtime](qwen3.8-omni-flash-realtime.md) | closed, hosted; realtime audio and video in, speech and text out over WebSocket, WebRTC and AOQ; Alibaba calls it full-duplex [qwencloud-page-38rt] |
 | Qwen Omni Realtime | 3.5 | [Qwen3.5-Omni-Plus-Realtime](qwen3.5-omni-plus-realtime.md) | closed, hosted; the Plus tier; the Flash tier's realtime endpoint is covered in the Qwen3.5-Omni-Flash file [qwencloud-page-35plus-rt] |
+| Qwen Audio Live | 3.1 | [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) | [as-of 2026-12-22] `qwen-audio-3.1-live`, hosted voice that hands work to a backend (the application, or a Responses API model); full duplex needs `qwen-audio-4.0-realtime-preview` as the speaking model with `turn_detection.type` set to `duplex` [qc-live-events-1222]; a press report calls it a preview, and the QwenCloud guide read gives no such label; 2026-11-23 [qc-changelog-1222] [qc-live-1222] [dataconomy-live] |
 | Qwen Audio Realtime | 3.1 | [Qwen-Audio-3.1-Realtime-Plus](qwen-audio-3.1-realtime-plus.md) | closed, hosted; audio and text in, speech and text out; full-duplex per Alibaba; 2026-09-20 [qwencloud-page-audio31] |
 | Qwen Audio Realtime | 3.0 | [Qwen-Audio-3.0-Realtime-Plus](qwen-audio-3.0-realtime-plus.md) | closed, hosted; 2026-08-10 [qwencloud-page-audio30plus] |
 | Qwen Audio Realtime Flash | 3.1 | [Qwen-Audio-3.1-Realtime-Flash](qwen-audio-3.1-realtime-flash.md) | [as-of 2026-10-31] closed, hosted; the lower-cost tier, 2026-10-27; 262K context; the one Qwen-Audio realtime model on which tools and web search run together [qwencloud-changelog-1031] [qwencloud-page-audio31flash] |
@@ -140,16 +165,17 @@ the text tagged [as-of 2026-10-31].
 | Qwen Audio TTS Plus | 3.1 | [Qwen-Audio-3.1-TTS-Plus](qwen-audio-3.1-tts-plus.md) | [as-of 2026-10-31] closed, hosted speech synthesis, 2026-10-21; free-text `instruction` and inline emotion and nonverbal tags; a voice actor model [qwencloud-changelog-1031] [qwencloud-tts-guide-1031] |
 | Qwen Audio TTS Flash | 3.1 | [Qwen-Audio-3.1-TTS-Flash](qwen-audio-3.1-tts-flash.md) | [as-of 2026-10-31] closed, hosted speech synthesis, 2026-10-12; the low-latency tier, with the same direction controls; a voice actor model [qwencloud-changelog-1031] [qwencloud-tts-guide-1031] |
 | Qwen Coder | 3 | [Qwen3-Coder-Next](qwen3-coder-next.md) | open weights; QwenCloud announced 2026-10-10 for hosted retirement [qwencloud-page-coder] |
+| Qwen open weights | 4 | [Qwen4-35B-A3B](qwen4-35b-a3b.md) | [as-of 2026-12-22] `qwen4-35b-a3b`, open 35B mixture-of-experts vision-language model with about 3B active, Apache-2.0, released; weights repository 2026-12-03, hosted from 2026-12-04 [hf-qwen4-35b] [hf-api-qwen4-35b] [qc-changelog-1222] |
 | Qwen open weights | 3.8 | [Qwen3.8-2.4T-A95B](qwen3.8-2.4t-a95b.md), [Qwen3.8-27B](qwen3.8-27b.md) | the open 2.4T mixture-of-experts model and the open dense 27B model [hf-qwen3-8-2-4t] [hf-qwen3-8-27b] |
-| Qwen open weights | 3.6 | [Qwen3.6-27B](qwen3.6-27b.md), [Qwen3.6-35B-A3B](qwen3.6-35b-a3b.md) | the open dense 27B model and the open 35B mixture-of-experts model with 3B active parameters [hf-qwen3-6-27b] [hf-qwen3-6-35b-a3b] |
 | Qwen TTS | 3 | [Qwen3-TTS-12Hz-1.7B-VoiceDesign](qwen3-tts-12hz-1.7b-voicedesign.md), [Qwen3-TTS-12Hz-1.7B-CustomVoice](qwen3-tts-12hz-1.7b-customvoice.md) | open weights, Apache-2.0, 2026-01-22; voice design from a written description, and a style instruction on nine fixed voices; voice actor models [qwen3tts-gh] |
 | CosyVoice | 3 | [Fun-CosyVoice3-0.5B-2512](fun-cosyvoice3-0.5b-2512.md) | open weights, Apache-2.0, 2025-12; instructions from a fixed list and inline tags on a cloned voice; from the FunAudioLLM team [cosy-gh] |
 | CosyVoice | 2 | [CosyVoice2-0.5B](cosyvoice2-0.5b.md) | open weights, Apache-2.0, December 2024; the generation before 3 [cosy-gh] |
 
 **Models without a file, with the reason.** The library targets two generations of each class. Of the models older than that,
-none has a file. Examples are Qwen3.5-397B-A17B and the other Qwen3.5 open models (the open class had no model of the 3.7 generation
-and no large open model of 3.6, so these are a third generation of it), Qwen3.5-Plus, Qwen3.6-Flash and Qwen3.6-Max-Preview
-[qwencloud-models] [qwencloud-changelog]. Qwen3.5-Omni-Plus, the other tier of the 3.5 omni release, belongs to the
+none has a file. [as-of 2026-12-22] Since the Qwen 4 files were added, this covers [Qwen3.7-Max](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/alibaba/qwen3.7-max.md) (closed, hosted; the bare id's page lists text input only, and a snapshot of 2026-06-08 added images
+[qwencloud-page-37max] [qwencloud-changelog]) and the open dense 27B and 35B mixture-of-experts models of 3.6, [Qwen3.6-27B](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/alibaba/qwen3.6-27b.md) and
+[Qwen3.6-35B-A3B](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/alibaba/qwen3.6-35b-a3b.md) [hf-qwen3-6-27b] [hf-qwen3-6-35b-a3b]; their links lead to the last text of those files. Other examples are Qwen3.5-397B-A17B and the other Qwen3.5 open models, Qwen3.5-Plus, Qwen3.6-Flash and Qwen3.6-Max-Preview
+[qwencloud-models] [qwencloud-changelog]. `qwen-audio-4.0-realtime-preview`, the duplex speaking model inside Qwen-Audio-Live, has no file either [qc-live-events-1222]. Qwen3.5-Omni-Plus, the other tier of the 3.5 omni release, belongs to the
 previous generation of the Qwen Omni class. Its HTTP endpoint has no file yet; its realtime endpoint has [qwen3.5-omni-plus-realtime](qwen3.5-omni-plus-realtime.md). It is still sold, and QwenCloud's 2026-10-10 notice names it as
 the replacement for retiring omni models [qwencloud-omni-models] [qwencloud-old-models-notice]. QwenCloud's retirement notices
 of 2026-10-10 retire Qwen3.6-Max-Preview, older Qwen3-Max, Qwen3-VL, Qwen3-Omni-Flash and Qwen3-Coder-Plus models and others;
@@ -182,14 +208,15 @@ none of the previous-generation models above is on them [qwencloud-mainline-noti
   [blog-qwen3-8-max] [qwencloud-changelog] [hf-qwen3-8-27b] [blog-flash-next]. OpenRouter also lists a
   "Qwen3.8 Max Prime" (added 2026-09-23), described there as a higher-throughput Max variant at US$4 input
   and US$12 output; no QwenCloud page read names it (class A) [openrouter-models].
-- [as-of 2026-12-20] The [QwenCloud changelog](https://docs.qwencloud.com/changelog) lists
-  [Qwen4-Max](https://www.qwencloud.com/models/qwen4-max) on the International route from 2026-11-16.
-  Alibaba also publishes [Qwen4-35B-A3B weights](https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md)
-  under Apache 2.0 (L, read 2026-12-20). Both lack standalone cards here.
-  At its Apsara conference on 2026-09-22 Alibaba said a next-generation Qwen 4
-  model is in training and announced a roadmap to larger models; reports of four sizes shown on stage
-  (Max, Plus, Flash and an open 27B) come from secondary write-ups [qwen-next] [versely-apsara].
-  The maker describes Flash-Next as an early preview of the Qwen 4 architecture [hf-flash-next].
+- [as-of 2026-12-22] Qwen 4 arrived in two parts. QwenCloud's changelog lists `qwen4-max-preview` on 2026-11-11 and
+  [Qwen4-Max](qwen4-max.md) on the International route on 2026-11-16 (Vals AI dates the release 2026-11-15
+  [vals-qwen4-max]);
+  `qwen3.8-max` is the generation before it. The open [Qwen4-35B-A3B](qwen4-35b-a3b.md) followed: the weights repository
+  dates from 2026-12-03 and the hosted id from 2026-12-04, under Apache 2.0. The changelog pages read list no Qwen4 Plus or Flash id
+  [qc-changelog-1222] [hf-qwen4-35b] [hf-api-qwen4-35b]. Before this, at its Apsara conference on 2026-09-22, Alibaba had said that Qwen 4
+  was in training and announced a roadmap to larger models; reports of four sizes shown on stage (Max, Plus, Flash and an
+  open 27B) come from secondary write-ups [qwen-next] [versely-apsara]. The maker had described Flash-Next as an early
+  preview of the Qwen 4 architecture [hf-flash-next].
 
 **Architecture shared by the 3.8 and Coder-Next models.** All of them mix Gated DeltaNet (a linear-attention
 layer) with gated full-attention layers, three of the first for each one of the second, and most use
@@ -200,7 +227,11 @@ has 125B parameters plus 51B n-gram embedding parameters held off the accelerato
 full attention with Qwen Sparse Attention; Coder-Next has 80B total and 3B active [hf-qwen3-8-2-4t]
 [hf-qwen3-8-27b] [hf-flash-next] [hf-coder-next].
 
-**Licences.** The 27B and Coder-Next weights are Apache-2.0. The 2.4T weights use the maker's
+[as-of 2026-12-22] [Qwen4-35B-A3B](qwen4-35b-a3b.md) has a different body: 40 layers, three Gated DeltaNet layers for each Qwen Sparse
+Attention layer, 1,048,576 tokens of native context, and an n-gram table and a multi-token-prediction module outside the
+35 billion parameters [hf-qwen4-35b].
+
+**Licences.** The 27B and Coder-Next weights are Apache-2.0, [as-of 2026-12-22] and so are the Qwen4-35B-A3B weights [hf-qwen4-35b]. The 2.4T weights use the maker's
 "Qwen3.8-Max License": free to use, modify and deploy; a product with over 100 million monthly active
 users or over US$20 million monthly revenue must display the model name; and a business that offers
 "Model as a Service" or an "AI Work Assistant" needs a separate licence once the licensee and its
@@ -209,7 +240,7 @@ affiliates pass US$50 million in revenue in any twelve months [hf-max-license]. 
 for any Model as a Service or AI Work Assistant business with no revenue threshold in the text read
 [hf-flash-next-license]. Internal use is carved out in both.
 
-**The realtime and voice line.** Alibaba sells speech-to-speech models as two families, both read on 2026-10-03 from QwenCloud's pages. The Omni realtime models (`qwen3.5-omni-plus-realtime` and `qwen3.5-omni-flash-realtime`, 2026-03; `qwen3.8-omni-flash-realtime`, 2026-09-21) take audio, images and video. The Qwen-Audio realtime models (`qwen-audio-3.0-realtime-plus` and `-flash`, 2026-08-10; `qwen-audio-3.1-realtime-plus`, 2026-09-20; [as-of 2026-10-31] `qwen-audio-3.1-realtime-flash`, 2026-10-27 [qwencloud-changelog-1031]) take audio and text, and Alibaba names them for voice assistants and customer service. The older `qwen3-omni-flash-realtime` and Alibaba's live-translation models (`qwen3.8-livetranslate-flash-realtime` and earlier) have no file: the first is older than two generations, and the translation models are built for interpretation, not conversation. Qwen-Audio ASR models, the hosted CosyVoice models and Fun-ASR synthesise or transcribe speech and have no file either [qwencloud-changelog] [qwencloud-s2s-models]. [as-of 2026-10-31] The hosted Qwen-Audio TTS models are the exception described above.
+**The realtime and voice line.** Alibaba sells speech-to-speech models as two families of single models, both read on 2026-10-03 from QwenCloud's pages, [as-of 2026-12-22] and as the [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) service, which puts a speaking model in front of a backend [qc-live-1222]. The Omni realtime models (`qwen3.5-omni-plus-realtime` and `qwen3.5-omni-flash-realtime`, 2026-03; `qwen3.8-omni-flash-realtime`, 2026-09-21) take audio, images and video. The Qwen-Audio realtime models (`qwen-audio-3.0-realtime-plus` and `-flash`, 2026-08-10; `qwen-audio-3.1-realtime-plus`, 2026-09-20; [as-of 2026-10-31] `qwen-audio-3.1-realtime-flash`, 2026-10-27 [qwencloud-changelog-1031]) take audio and text, and Alibaba names them for voice assistants and customer service. The older `qwen3-omni-flash-realtime` and Alibaba's live-translation models (`qwen3.8-livetranslate-flash-realtime` and earlier) have no file: the first is older than two generations, and the translation models are built for interpretation, not conversation. Qwen-Audio ASR models, the hosted CosyVoice models and Fun-ASR synthesise or transcribe speech and have no file either [qwencloud-changelog] [qwencloud-s2s-models]. [as-of 2026-10-31] The hosted Qwen-Audio TTS models are the exception described above.
 
 ## API surface
 
@@ -225,7 +256,9 @@ input and US$4.951 output there, against US$2 and US$6 in Singapore and on QwenC
 
 **Protocols and keys.** The OpenAI-compatible Chat Completions endpoint is
 `https://maas.qwencloudapi.com/compatible-mode/v1`, with the key in `DASHSCOPE_API_KEY` (keys start `sk-ws-`)
-[qwencloud-first-call]. The service also speaks the OpenAI Responses protocol, Alibaba's native DashScope
+[qwencloud-first-call]. [as-of 2026-12-22] That host has no region id and is the Singapore endpoint. The general form is
+`{region}.maas.qwencloudapi.com` plus the protocol path, and each key works only in the region where it was made
+[qc-regions-1222]. The service also speaks the OpenAI Responses protocol, Alibaba's native DashScope
 protocol and an Anthropic Messages endpoint (`https://maas.qwencloudapi.com/apps/anthropic`) [qwencloud-thinking]
 [qwencloud-anthropic]. The Anthropic endpoint offers only `/v1/messages`, with no model-list endpoint (so a client
 that discovers models must be given the ids by hand), takes `thinking` as enabled or disabled, accepts
@@ -233,8 +266,9 @@ that discovers models must be given the ids by hand), takes `thinking` as enable
 (Anthropic's own is 0 to 1), which the page says to check when migrating [qwencloud-anthropic]. On that endpoint
 `thinking.budget_tokens` is marked for deprecation in favour of `output_config.effort`, which for `qwen3.8-max`
 takes `low`, `medium` or `xhigh` (default `xhigh`, with `high` and `max` mapped to `xhigh`), and
-`output_config.format` gives schema-strict JSON for the Qwen3.8 and 3.7 models and a plain JSON mode for the rest
-[qwencloud-anthropic]. Alibaba lists
+`output_config.format` gives schema-strict JSON for the Qwen3.8 and 3.7 models (and [as-of 2026-12-22] `qwen4-max`) and a plain JSON mode for the rest
+[qwencloud-anthropic]. [as-of 2026-12-22] For `qwen4-max` the values are `low`, `high` and `xhigh` with default `high`, `medium` maps to
+`high` [qc-anthropic-1222]. Alibaba lists
 Claude Code, Codex, Qoder CLI, Qwen Code and OpenClaw as supported harnesses for Max [blog-qwen3-8-max].
 
 **Ids and snapshots.** A bare id is an alias and a dated id is a snapshot (`qwen3.8-max-0902`, alias
@@ -246,54 +280,77 @@ are lowered step by step from the day of the notice [qwencloud-deprecation].
 
 **Thinking and output parameters** (details in the thinking guide [qwencloud-thinking]):
 
+[as-of 2026-12-22] The page cited below as `qwencloud-latest-flash` was read on 2026-10-03 as the Flash page. The same URL now
+describes Qwen4-Max [qc-latest-1222].
+
 - `enable_thinking` switches thinking on or off on hybrid models. On QwenCloud it goes at the top level of the
   request body (`extra_body` in the OpenAI SDK); the open-weight cards show it inside `chat_template_kwargs`,
   which is the form for a self-hosted server [hf-qwen3-8-27b].
-- `reasoning_effort` takes `low`, `medium` or `xhigh` (default `xhigh`) on Max, Max-0902, Flash and the hosted
+- [as-of 2026-12-22] On `qwen4-max` and `qwen4-35b-a3b`, `reasoning_effort` takes `low`, `high` or `xhigh` (default `high`);
+  `minimal` maps to `low`, `medium` to `high`, `max` to `xhigh`, and `none` turns thinking off. Effort alone keeps a
+  131,072-token budget at each level; `thinking_budget` alone selects `low` (1 to 4,096), `high` (to 131,072) or `xhigh`
+  (to 262,144); the two cannot be sent together [qc-chat-1222].
+- On the 3.8 models, `reasoning_effort` takes `low`, `medium` or `xhigh` (default `xhigh`) on Max, Max-0902, Flash and the hosted
   open 2.4T and 27B. The OpenAI values are mapped (`max` and `high` to `xhigh`, `minimal` to `low`, `none` to
   thinking off), and any other value is an error. It cannot be sent together with `thinking_budget`; when only
   the effort is set it stands for a budget (`low` 4,096, `medium` 16,384, `xhigh` 262,144 tokens), and with
   neither set the defaults are `xhigh` and a 131,072-token budget [qwencloud-api-chat] [qwencloud-thinking].
   Omni-Flash takes the same three levels with the same default [qwencloud-api-chat].
-- `thinking_budget` caps reasoning tokens on the Qwen3.8, 3.7, 3.6 and 3.5 models, through Chat Completions and
-  DashScope but not Responses; the API reference gives the model's maximum reasoning length as the default, and
+- `thinking_budget` caps reasoning tokens on the [as-of 2026-12-22] Qwen4, Qwen3.8, 3.7, 3.6 and 3.5 models, through Chat Completions and
+  DashScope but not Responses (the thinking guide; the Responses reference lists no such field, but its effort text for
+  `qwen4-max` says what a budget sent alone selects) [qc-thinking-1222] [qc-responses-1222]; the API reference gives the model's maximum reasoning length as the default, and
   the console's own setting runs from 1 to 32,768 with 4,000 as its default [qwencloud-api-chat]
   [qwencloud-thinking].
 - `preserve_thinking` carries earlier `reasoning_content` into the next request, where it counts as billed
-  input. The API reference marks it on by default for Max, Max-0902 and Omni-Flash, and supported (off by default)
+  input. [as-of 2026-12-22] The API reference marks it on by default for `qwen4-max` also; its list does not name the hosted
+  `qwen4-35b-a3b` (the open template keeps it on) [qc-chat-1222] [hf-qwen4-35b]. The reference marks it on by default for Qwen3.8-Max, Max-0902 and Omni-Flash, and supported (off by default)
   on Flash and the 3.7 and 3.6 models; QwenCloud's Flash page says it is on by default for Flash, so the two pages
   differ. For Max the reference asks that earlier reasoning go back in the `reasoning_content` field, not pasted
   into `content`, which it says can degrade results. The open-weight templates keep it on by default
   [qwencloud-api-chat] [qwencloud-latest-flash] [hf-qwen3-8-27b].
 - In thinking mode `max_tokens` is limited to 1 through 32,768 and counts only the reply;
   `max_completion_tokens` limits reasoning plus reply and has no such cap. QwenCloud recommends
-  `max_completion_tokens` and calls `max_tokens` deprecated [qwencloud-thinking] [qwencloud-api-chat].
+  `max_completion_tokens` and calls `max_tokens` deprecated [qwencloud-thinking] [qwencloud-api-chat]. [as-of 2026-12-22] Two pages
+  disagree for `qwen4-max`: the thinking guide states the 32,768 rule without naming a model, and the API reference says
+  `max_tokens` bounds reasoning plus answer there, up to 262,144 [qc-thinking-1222] [qc-chat-1222].
 - Thinking tokens are billed as output tokens. A hybrid model that produces no thinking is billed at its
   non-thinking price [qwencloud-thinking].
 - Streaming is advised everywhere to avoid timeouts. The open 2.4T on QwenCloud requires streaming; the page
   lists 3.7-Max and 3.7-Plus among the models that accept non-streaming calls [qwencloud-thinking].
 
 **Tools.** Function calling uses the OpenAI `tools` format. Qwen models do not support `tool_choice:
-"required"`; in thinking mode only `auto` and `none` are accepted, so forcing one named function needs thinking
+"required"` [as-of 2026-12-22] (the function-calling guide; the Responses reference lists `required` without naming models
+[qc-fc-1222] [qc-responses-1222]); in thinking mode only `auto` and `none` are accepted, so forcing one named function needs thinking
 switched off first. `parallel_tool_calls` is a request flag; streamed arguments arrive in chunks and must be
 joined before parsing; tool descriptions are billed as input. QwenCloud's best practices: build an evaluation set
 that tracks tool selection and argument accuracy, refine tool descriptions and the system prompt before changing
 models, pass no more than 20 tools (with a routing layer in front of a larger library), default to read-only
 tools, ask a person to confirm irreversible actions, and give each step its own timeout [qwencloud-fn-calling]. Built-in tools (web search, web
-extractor, code interpreter, image search, PDF parsing, web fetch) are switched on with `enable_search` on Chat
-Completions or entries in the `tools` array on Responses; Chat Completions returns no search sources;
-Qwen3.8 models do not support the `agent` search strategy on Chat Completions; the agent strategy costs
-US$10 per 1,000 calls [qwencloud-search].
+extractor, code interpreter, image search, PDF parsing, web fetch) are entries in the `tools` array on Responses;
+Chat Completions returns no search sources; the agent search strategy costs US$10 per 1,000 calls [qwencloud-search].
+[as-of 2026-12-22] Web search depends on the model and the protocol. `enable_search` with the `agent` or `agent_max`
+strategy (Chat Completions and DashScope) turns on web search only, for models such as the Qwen3.7 Max, Plus and Flash
+models; Qwen3.8-Omni-Flash takes `agent` only. The guide marks these two strategies not supported for `qwen4-max`,
+`qwen4-35b-a3b`, Qwen3.8-Max, Max-0902, Flash, 2.4T-A95B and 27B: with these, use the `web_search` tool on Responses or
+Anthropic Messages. The Chat Completions reference also lists the strategies `turbo` (the default) and `max` and does not say
+which models take them, so their use on these seven models is UNVERIFIED [qc-chat-1222]. In Singapore, `qwen4-35b-a3b` and `qwen3.8-max` search only in an International workspace. The guide has a
+table for each region [qc-search-1222].
 
 **Structured output.** JSON Object mode needs the word "JSON" in a message and is offered on most Qwen models,
 the open Qwen3.8 models and Coder models among them. JSON Schema mode (strict) is limited to the Qwen3.8-Max,
-Qwen3.8-Flash, Qwen3.7-Max, Qwen3.7-Plus and Qwen3.7-Flash series; a multimodal input falls back to JSON Object.
+Qwen3.8-Flash, Qwen3.7-Max, Qwen3.7-Plus and Qwen3.7-Flash series, [as-of 2026-12-22] and `qwen4-max`, but not `qwen4-35b-a3b`
+[qc-so-1222]; a multimodal input falls back to JSON Object.
 Models listed for JSON Object in non-thinking mode only (Omni-Flash is one) accept the setting while thinking but
 may ignore it, and for that case QwenCloud suggests a second pass by a cheap model to repair the JSON. It also
 says to leave `max_tokens` unset, because truncation breaks the JSON, and to validate output against the schema
 before use [qwencloud-structured].
 
-**Caching.** Implicit caching is automatic and cannot be turned off; a hit is not guaranteed. Explicit caching
+**Caching.** [as-of 2026-12-22] The percentage rates and the fixed five-minute lifetime below do not describe the Qwen4
+models; the other rules below (implicit caching, the 1,024-token minimum, the 20-block lookback) apply to them too.
+`qwen4-max` and `qwen4-35b-a3b` add a `5m` (default) or `1h` lifetime, top-level `prompt_cache_options` for an
+automatic breakpoint, `prompt_cache_breakpoint` on content blocks (Anthropic uses `cache_control`), and their own
+write and read prices, on Chat Completions, Responses and Anthropic Messages; DashScope takes only the basic marker
+[qc-explicit4-1222] [qc-cache-1222]. Implicit caching is automatic and cannot be turned off; a hit is not guaranteed. Explicit caching
 uses `cache_control: {"type": "ephemeral"}` blocks (up to four markers), lasts five minutes from the
 last hit, and the lookup walks back up to 20 content blocks. Both need at least 1,024 tokens. For most
 models creation costs 125% and an explicit hit 10% of the input price, an implicit hit 20%; the 3.8 models
@@ -303,7 +360,9 @@ mode, session cache, caches a Responses API conversation when the request carrie
 `x-dashscope-session-cache: enable` [qwencloud-cache].
 
 **Images and video.** Image tokens are height times width divided by 32 times 32, plus 2; most models take
-up to 16 million pixels per image. By default an image is scaled to at most 2,621,440 pixels; raising
+up to 16 million pixels per image. [as-of 2026-12-22] On `qwen4-max`, when `max_pixels` is not set, `detail` defaults to `high` (up to 16,777,216 pixels) and `low` or
+`auto` cap at 2,621,440; an explicit `max_pixels` takes priority. The reference gives the `detail` rule for Max, Plus and Flash
+models from Qwen4 on; Max is the only one released [qc-chat-1222] [qc-changelog-1222]. By default an image on the 3.x Max, Flash, 3.7, 3.6 and 3.5 models is scaled to at most 2,621,440 pixels; raising
 `max_pixels` (up to 16,777,216) or setting `vl_high_resolution_images` keeps more detail at a higher token cost.
 Video frames are sampled at `fps` 2 by default (range 0.1 to 10) [aliyun-vision] [qwencloud-vision]. The two sites
 differ on image counts: Model Studio gives 2,048 images per request for Max, Max-0902, Flash and 3.7-Plus, while
@@ -314,12 +373,22 @@ to 2 hours or 2 GB for these models and Omni-Flash, and up to 64 videos per requ
 **Batch, limits and data.** The Batch API charges 50% of the real-time price, takes up to 50,000 requests
 or 500 MB per file with a 24-hour to 14-day window; its page names `qwen-max`, `qwen-plus`, `qwen-flash` and
 `qwen-turbo`, so whether a Qwen3.8 id can be batched under that name is not stated there [qwencloud-batch].
+[as-of 2026-12-22] The 50% rate is the standing price of Batch File, which is asynchronous and runs in Singapore
+(International scope) and China North 2 (Beijing). Batch Chat waits for the result; its list price equals the real-time
+price, with a limited-time 50% discount, in Beijing only. The page gives `qwen4-max` batch prices for Beijing only
+[qc-pricing-1222].
 Rate limits sit on the model pages (for example 2M tokens and 15K requests per minute for Max). QwenCloud's
 security page states TLS 1.2 or later in transit, AES-256 for stored account data and automatic
 content moderation of every request and response; it does not state retention periods, whether prompts
-train models, data residency or zero-retention options [qwencloud-security].
+train models, data residency or zero-retention options [qwencloud-security]. [as-of 2026-12-22] The Regions page does
+give the location: the region is where requests are received and data is stored, and the deployment scope of the workspace
+(in Beijing, of the model) sets where inference runs. The Global scope can use any node, including the Chinese mainland
+[qc-regions-1222]. A blocked request returns HTTP
+400 with a code such as `data_inspection_failed` or `custom_role_blocked` [qc-safety-1222].
 
-**Realtime API.** All the realtime models share one WebSocket endpoint, `wss://maas.qwencloudapi.com/api-ws/v1/realtime?model=<id>`, with a bearer key and OpenAI-style events (`session.update`, `input_audio_buffer.append`, `response.audio.delta`). The Omni and Qwen-Audio realtime models also run over WebRTC and AOQ, a QUIC-based transport whose client platforms are Android, iOS and HarmonyOS. The guide says WebRTC access is by allowlist only. Audio is PCM, 16 kHz in and 24 kHz out. Turn detection is `server_vad`, `semantic_vad` (Omni) or `smart_turn` (Qwen-Audio), or manual. A Qwen-Audio call needs a Singapore-region key. Billing is per token with separate audio, text and image rates; each page lists its own [qwencloud-rt-overview] [qwencloud-rt-guide] [qwencloud-audio-guide].
+**Realtime API.** The Omni and Qwen-Audio realtime models share one WebSocket endpoint, `wss://maas.qwencloudapi.com/api-ws/v1/realtime?model=<id>`, with a bearer key and OpenAI-style events (`session.update`, `input_audio_buffer.append`, `response.audio.delta`). The Omni and Qwen-Audio realtime models also run over WebRTC and AOQ, a QUIC-based transport whose client platforms are Android, iOS and HarmonyOS. The guide says WebRTC access is by allowlist only. Audio is PCM, 16 kHz in and 24 kHz out. Turn detection is `server_vad`, `semantic_vad` (Omni) or `smart_turn` (Qwen-Audio), or manual. A Qwen-Audio realtime call needs a Singapore-region key. Billing for these models is per token with separate audio, text and image rates; each page lists its own [qwencloud-rt-overview] [qwencloud-rt-guide] [qwencloud-audio-guide].
+
+[as-of 2026-12-22] Qwen-Audio-Live is different. It uses the path `/api-ws/v1/live`, with `session.input_audio.append` and `session.output_audio.delta`, and is billed per second of session; the old `/api-ws/v1/realtime` path still works for it but is no longer maintained. QwenCloud offers it in Singapore and Beijing [qc-live-1222] [qc-prices-1222].
 
 **Open-weight speech synthesis.** Qwen3-TTS runs from the `qwen-tts` Python package or from vLLM-Omni, with weights on Hugging Face and ModelScope. CosyVoice runs from the FunAudioLLM/CosyVoice repository (Python, vLLM, TensorRT-LLM, FastAPI and gRPC). Alibaba Cloud Model Studio also hosts speech models of both names: `qwen3-tts-instruct-flash`, `qwen3-tts-vd-2026-01-26`, `qwen3-tts-vc-2026-01-22` and `qwen3-tts-flash` in the Singapore and Beijing regions, and `cosyvoice-v3-plus`, `cosyvoice-v3-flash`, `cosyvoice-v3.5-plus` and `cosyvoice-v3.5-flash` in Beijing. The pages read do not say that a hosted model is the open weights [qwen3tts-gh] [ali-doc-tts] [ali-doc-vd] [cosy-gh].
 
@@ -375,26 +444,30 @@ any model in this library. Where a model file says Alibaba gives no model-specif
   Omni-Flash defaults of temperature 0.6, top_p 0.95 and presence_penalty 0 in thinking mode (0.7, 0.8 and 1.5
   without thinking) and a presence_penalty default of 1.5 for the other 3.8 models when not thinking
   [qwencloud-latest-flash] [qwencloud-api-chat].
-- *Effort.* Three levels. `xhigh` is the default and is for complex tasks, `medium` balances accuracy and speed,
+- *Effort.* [as-of 2026-12-22] Three levels, which differ by generation: `low`, `high`, `xhigh` with default `high` on Qwen4
+  ([Max](qwen4-max.md), [35B](qwen4-35b-a3b.md)). The rest of this bullet is about 3.8, where `xhigh` is the default and is for complex tasks, `medium` balances accuracy and speed,
   `low` is for speed and cost. The open cards warn that in multi-turn agent work a lower effort does not always
   shorten the whole task, because quicker turns can bring more failures and retries [hf-qwen3-8-27b].
   In the chat template the setting is a sentence added to the system turn: for `xhigh` it asks the model to think
   carefully, validate key assumptions and weigh alternatives; for `low` it asks for brief thinking aimed
   at the conclusion; `medium` adds nothing [hf-27b-template].
 - *History.* Qwen3 and 3.5 said to leave thinking out of earlier turns [qwen-f7]. From 3.6 on the advice
-  reversed: 3.6 made keeping it an option, 3.7 recommended it for agents, and 3.8 keeps it by default,
+  reversed: 3.6 made keeping it an option, 3.7 recommended it for agents, and 3.8 keeps it by default ([as-of 2026-12-22] as do
+  `qwen4-max` and the open Qwen4-35B-A3B template [qc-chat-1222] [hf-qwen4-35b]),
   which Alibaba says gives decision consistency and better key-value cache reuse [qwen-f6] [hf-qwen3-8-27b].
   QwenCloud adds that in a tool loop the earlier `reasoning_content` must be sent back with the tool
   results, and says leaving it out lowers accuracy [qwencloud-thinking].
 - *Output length.* Give room: where an engine takes separate limits, 262,144 tokens for reasoning and
   131,072 for the reply, inside a 1M context [hf-qwen3-8-2-4t].
-- *Tools.* Use the native tool-call API rather than describing tools in prose. The template wraps a call as
+- *Tools.* Use the native tool-call API rather than describing tools in prose. The 3.8 template wraps a call as
   `<tool_call><function=name><parameter=key>value</parameter></function></tool_call>`. SGLang's Qwen3.8 recipe starts
   the server with the `qwen3` reasoning parser and the `qwen3_coder` tool-call parser, and Coder-Next's card uses
   `qwen3_coder` too; the Flash-Next recipe uses the `qwen3` (or `auto`) reasoning parser and the `auto` tool-call
   parser [sglang-qwen38] [sglang-flash-next] [hf-coder-next]. The templates require the system message to come
-  first, and the 2.4T template raises an error if thinking is switched off [hf-27b-template] [hf-24t-template].
-- *Long context.* Native 262,144 tokens; to go past it, YaRN with factor 4.0 reaches about 1M. Every
+  first, and the 2.4T template raises an error if thinking is switched off [hf-27b-template] [hf-24t-template]. [as-of 2026-12-22]
+  Qwen4-35B-A3B uses its own `qwen4` parsers in vLLM and `auto` in SGLang [vllm-qwen4-35b] [sglang-qwen4-35b]; see [its file](qwen4-35b-a3b.md).
+- *Long context.* [as-of 2026-12-22] Qwen4-35B-A3B has 1,048,576 tokens of native context [hf-qwen4-35b]. The 3.8 open models have
+  262,144 native; to go past it, YaRN with factor 4.0 reaches about 1M. Every
   common engine implements static YaRN, so the factor applies to short inputs too and may hurt them; the card
   says to set it only when long inputs are needed and to pick a factor near the typical length (2.0 for
   about 524,288 tokens) [hf-qwen3-8-27b].
@@ -414,9 +487,10 @@ for thinking, no thinking text in history. Qwen3.5 removed the prompt switches. 
 preserved thinking. Qwen3.7 recommended it and wrote effort as a system sentence. Qwen3.8 turned effort into an
 API parameter with three levels, made preserved thinking the default and raised the thinking
 temperature of the open cards to 1.0 (the hosted Flash and Omni-Flash default to 0.6 when thinking) [qwen-trend]
-[qwen-f23] [qwencloud-latest-flash] [qwencloud-api-chat].
+[qwen-f23] [qwencloud-latest-flash] [qwencloud-api-chat]. [as-of 2026-12-22] Qwen4 changed the levels to `low`, `high`, `xhigh`,
+made `high` the default and added cache lifetimes [qc-chat-1222] [qc-explicit4-1222].
 
-**Realtime models.** The Omni realtime guide says nothing about speech-prompt wording beyond one hotel-agent example. The Qwen-Audio guide gives the fullest advice: a clear role, a natural tone that does not cut content, use of all constraints, plain text with no emoji or Markdown, short replies to greetings, one follow-up question per turn, and persona prompts. Each model file says what applies [qwencloud-audio-guide] [qwencloud-rt-guide].
+**Realtime models.** The Omni realtime guide says nothing about speech-prompt wording beyond one hotel-agent example. The Qwen-Audio guide gives the fullest advice: a clear role, a natural tone that does not cut content, use of all constraints, plain text with no emoji or Markdown, short replies to greetings, one follow-up question per turn, and persona prompts. Each model file says what applies [qwencloud-audio-guide] [qwencloud-rt-guide]. [as-of 2026-12-22] The Qwen-Audio-Live guide gives advice for its two prompts, one for the speaking model and one for the backend; see [its file](qwen-audio-3.1-live.md) [qc-live-1222].
 
 **Speech synthesis.** The Alibaba Cloud voice design page gives rules for writing a voice description: specific words, several dimensions (gender, age, pitch, speed, emotion, voice character, use case), objective wording, no named person, and no repeated synonyms. The limit is 2,048 characters for Qwen-TTS and 500 for CosyVoice, in Chinese or English only. Each voice design for Qwen-TTS costs US$0.2 on the hosted service [ali-doc-vd]. The hosted Qwen3-TTS-Instruct-Flash models take an `instructions` field of up to 1,600 tokens [ali-doc-tts]. The open Qwen3-TTS README gives code examples and no writing guide [qwen3tts-gh]. The CosyVoice code lists its 26 supported instruction strings and its inline tags [cosy-common]. [as-of 2026-10-31] For the hosted Qwen-Audio TTS models, QwenCloud's real-time synthesis guide is the directing guide: name the language and the effect in `instruction`, in the language of the text, and use its fixed lists of 23 control tags and 7 nonverbal tags in the text. The [3.1 TTS Flash file](qwen-audio-3.1-tts-flash.md) gives the detail [qwencloud-tts-guide-1031].
 
@@ -425,6 +499,9 @@ temperature of the open cards to 1.0 (the hosted Flash and Omni-Flash default to
 Alibaba has published no system card for any model here. A release has a launch post, a Hugging Face model card
 with a benchmark table (where weights are open) and, for Flash-Next, a technical report on architecture and
 pre-training that has no safety section [tech-report-flash-next]. What exists on safety:
+
+- [as-of 2026-12-22] Qwen4-Max and Qwen4-35B-A3B have no system card. The Max launch post has a short safety section with the maker's
+  own testing only [blog-qwen4-max]; the 35B model card has none [hf-qwen4-35b].
 
 - The 3.7-Max post describes reward-hacking monitoring of its reinforcement-learning runs: over more than 80
   hours of experiments the model itself replayed training trajectories (over 10,000 calls), found candidate
@@ -451,15 +528,16 @@ others, and cover fewer models.
 
 ## Family-wide behaviour
 
-- **Thinking is on by default** on every 3.8 model in this library, the open Qwen3.6 models, 3.7-Max and 3.7-Plus,
+- **Thinking is on by default** [as-of 2026-12-22] on `qwen4-max`, `qwen4-35b-a3b` [qc-thinking-1222] and on every 3.8 model in this library, the open Qwen3.6 models, 3.7-Max and 3.7-Plus,
   except Coder-Next and Qwen3.5-Omni-Flash, which never think. For 3.7-Flash and 3.6-Plus, QwenCloud's pages state no
   default and Alibaba Cloud Model Studio's thinking guide says thinking is on by default [aliyun-thinking]. The open 2.4T model cannot turn thinking off; the hosted Max, Flash, Omni-Flash, 3.7 and 3.6 models and
   the open 27B, 35B-A3B and Flash-Next can (Omni-Flash through `reasoning_effort: none` or `enable_thinking`)
   [qwencloud-thinking] [qwencloud-api-chat] [hf-qwen3-8-2-4t] [aliyun-thinking] [hf-qwen3-8-27b] [hf-qwen3-6-27b].
-- **Effort levels exist for the 3.8 generation only.** QwenCloud documents `reasoning_effort` for the Qwen3.8 models; the
+- **Effort levels, among the Qwen models with a file here, exist for the 3.8 and 4 generations.** [as-of 2026-12-22] QwenCloud documents `reasoning_effort` for the
+  Qwen4 models (`low`, `high`, `xhigh`) and the Qwen3.8 models (`low`, `medium`, `xhigh`) [qc-chat-1222]; the
   3.7, 3.6 and 3.5 models in this library take `enable_thinking` and `thinking_budget` (the 3.5 omni model takes neither)
   [qwencloud-api-chat] [qwencloud-thinking].
-- **Structured output by generation.** JSON Schema mode is listed for the 3.8 and 3.7 hosted Max, Plus and Flash models;
+- **Structured output by generation.** JSON Schema mode is listed for [as-of 2026-12-22] `qwen4-max` and the 3.8 and 3.7 hosted Max, Plus and Flash models [qc-so-1222];
   the 3.6 models are listed for JSON Object mode in non-thinking mode only [qwencloud-structured].
 - **Verbosity.** On Artificial Analysis's Intelligence Index (v4.3.2) the models used many more output
   tokens than the median of the comparison group: Max (0902) 190M against 81M, the 2.4T checkpoint 170M
@@ -483,7 +561,7 @@ others, and cover fewer models.
   [hf-flash-next].
 - **Harness training.** Alibaba says it trains across harnesses (QwenWork, Claude Code, Codex, OpenClaw,
   Hermes) and reports comparable results across them [blog-qwen3-8-max]. Its headline
-  coding numbers are Claude Code runs. That is a maker statement, not an independent check.
+  3.8 coding numbers are Claude Code runs. That is a maker statement, not an independent check.
 - **Quantised local use.** Independent measurements of the 27B found a 4-bit GGUF equalled the full-precision
   model on Terminal-Bench 2.1 while a 1-bit file fell to chance on GPQA Diamond [quesma-27b-quants]; a
   separate study of multi-turn agents found 4-bit quantisation of two unnamed open-weight model families amplified tool-name
@@ -492,13 +570,12 @@ others, and cover fewer models.
   compliant replies falls to zero by 80 simultaneous instructions, and outright refusals rise sharply near each
   model's context limit [arxiv-2607-19257].
 
-**Realtime models.** Alibaba has published no system card for any realtime model; the Qwen3.5-Omni technical report has no safety section. Independent speech-to-speech results exist for the Qwen-Audio 3.0 pair and the Qwen3.5 realtime pair on Artificial Analysis's Speech to Speech page (read 2026-10-03) and none for the 3.1 and 3.8 models. Alibaba's page for the 3.0 Plus model claims first place overall on that page, which the page's values of 2026-10-03 do not show [aa-s2s] [qwencloud-page-audio30plus].
+**Realtime models.** Alibaba has published no system card for any realtime model or for Qwen-Audio-Live; the Qwen3.5-Omni technical report has no safety section. Independent speech-to-speech results exist for the Qwen-Audio 3.0 pair and the Qwen3.5 realtime pair on Artificial Analysis's Speech to Speech page (read 2026-10-03) and none for the 3.1 and 3.8 models. Alibaba's page for the 3.0 Plus model claims first place overall on that page, which the page's values of 2026-10-03 do not show [aa-s2s] [qwencloud-page-audio30plus].
 
 ## Open questions
 
-- Whether it keeps the 3.8 parameter surface (`reasoning_effort`, `preserve_thinking`);
-  the open Flash-Next is described as its architecture preview, and nothing dates the release [hf-flash-next]
-  [qwen-next].
+- [as-of 2026-12-22] Whether Qwen4 Plus or Flash models will follow, and when; the changelog pages read list only Max and the
+  35B-A3B [qc-changelog-1222].
 - Whether Alibaba will publish a system card or safety report; none exists for any model here.
 - Which Qwen models Scale's SWE-Bench Pro and METR's chart include: Scale's V2 board (11 rows read on 2026-10-03)
   lists none, and METR's page lists Qwen only as "Qwen models" added in 2025 and its text does not give per-model
@@ -620,3 +697,30 @@ Sources added for the text tagged [as-of 2026-10-31] (all L, read 2026-10-31):
 - [qwencloud-tts-models-1031] https://docs.qwencloud.com/developer-guides/speech/tts-models
 - [qwencloud-tts-guide-1031] https://docs.qwencloud.com/developer-guides/speech/realtime-streaming
 - [qwencloud-audiogen-1031] https://docs.qwencloud.com/developer-guides/speech/audio-generation
+
+Sources added for the text tagged [as-of 2026-12-22] (read 2026-12-22; L unless marked):
+
+- [qc-changelog-1222] https://docs.qwencloud.com/changelog/models
+- [qc-chat-1222] https://docs.qwencloud.com/api-reference/chat/openai-chat
+- [qc-responses-1222] https://docs.qwencloud.com/api-reference/chat/openai-responses
+- [qc-anthropic-1222] https://docs.qwencloud.com/api-reference/chat/anthropic
+- [qc-thinking-1222] https://docs.qwencloud.com/developer-guides/text-generation/thinking
+- [qc-regions-1222] https://docs.qwencloud.com/developer-guides/getting-started/regions
+- [qc-fc-1222] https://docs.qwencloud.com/developer-guides/tool-calling/function-calling
+- [qc-search-1222] https://docs.qwencloud.com/developer-guides/tool-calling/web-search
+- [qc-so-1222] https://docs.qwencloud.com/developer-guides/text-generation/structured-output
+- [qc-explicit4-1222] https://docs.qwencloud.com/developer-guides/run-and-scale/explicit-cache-qwen4
+- [qc-cache-1222] https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache
+- [qc-pricing-1222] https://docs.qwencloud.com/developer-guides/getting-started/pricing
+- [qc-safety-1222] https://docs.qwencloud.com/developer-guides/run-and-scale/safety
+- [qc-live-1222] https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live
+- [qc-live-events-1222] https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events
+- [qc-prices-1222] https://docs.qwencloud.com/developer-guides/getting-started/model-prices
+- [blog-qwen4-max] https://qwen.ai/blog?id=qwen4-max
+- [hf-qwen4-35b] https://huggingface.co/Qwen/Qwen4-35B-A3B
+- [vals-qwen4-max] https://www.vals.ai/models/alibaba_qwen4-max (kind M)
+- [dataconomy-live] https://dataconomy.com/2026/11/30/qianwen-launches-qwen-audio-31-live-full-duplex-voice-model/ (kind A)
+- [qc-latest-1222] https://docs.qwencloud.com/developer-guides/getting-started/latest-model
+- [hf-api-qwen4-35b] https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B
+- [vllm-qwen4-35b] https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B
+- [sglang-qwen4-35b] https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B

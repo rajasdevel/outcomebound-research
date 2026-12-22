@@ -16,6 +16,7 @@ sources:
   - https://metr.org/time-horizons/
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://openrouter.ai/api/v1/models
+  - https://dev.meta.ai/docs/muse-glimmer (read 2026-12-22)
 ---
 
 # Muse Spark Open
@@ -24,7 +25,8 @@ Muse Spark Open is the open-weight release of Meta's Muse Spark, published on 20
 model with 816 billion parameters (42 billion active per token), text, image, video and audio input, and a
 1,048,576-token context. Meta builds it for coding and agent work. It is a class of its own here (Muse Spark Open),
 because Meta does not give it a Muse Spark version number and does not serve it on its own API. It does not replace a
-model; [Muse Glimmer 30B](muse-glimmer-30b.md) stays Meta's small open model. L [meta-spark-open-post]
+model; Muse Glimmer stays Meta's small open model line, now at [version 1.5](muse-glimmer-1.5-30b.md) [as-of
+2026-12-22] (<https://dev.meta.ai/docs/muse-glimmer>, read 2026-12-22). L [meta-spark-open-post]
 [meta-spark-open-docs] [meta-api-models]
 
 ## At a glance

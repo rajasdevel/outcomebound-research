@@ -1,0 +1,169 @@
+{
+  "id": "s3-pro",
+  "name": "Fish Audio S3 Pro",
+  "maker": "Fish Audio",
+  "family": "Fish Audio S3",
+  "class": "Fish Audio S Pro",
+  "generation": "3",
+  "released": "2026-12-02",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Fish Audio API: POST /v1/tts, the with-timestamps routes and the /v1/tts/live WebSocket, `model` header s3-pro (default)",
+    "free development tier s3-pro-free"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "none",
+    "input_audio": "none: text input with [bracket] cues, paired word tags, speaker and phoneme tags; reference audio for cloning",
+    "output_audio": "wav, pcm, mp3 (64, 128 or 192 kbps) and opus (automatic by default, or 24 to 64 kbps); sample rate is the format default (44.1 kHz, 48 kHz for opus) unless set [openapi]",
+    "voices": "Voice Library voices, saved voice models, or instant cloning from reference audio [s3-page]",
+    "languages": [
+      "68 languages in four tiers; native tier: English, Japanese, German, Korean, Spanish, Russian, Arabic, French, Portuguese, Hindi, Mandarin Chinese [s3-page]"
+    ],
+    "turn_detection": null,
+    "interruption": null,
+    "latency": "Maker: median server-side time to first audio about 40 ms (latency low) and 60 ms (balanced), one request at a time, no network [s3-page]. Cekura, pre-release model, latency low, US East: 190 ms non-streaming and 505 ms streaming (from the first word) median [cekura] [cekura-gov]",
+    "session_limit": null
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "US$15.00 per 1M UTF-8 bytes of input text for s3-pro, tags and spaces included (pronunciation dictionary alias rules can change the billed length) [pricing]; s3-pro-free is US$0 under fair-use limits, without TTFA, DPA or ZDR guarantees [pricing] [s3-page]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis quality Elo (text to speech, Provider Voice page)",
+      "score": 1339.91,
+      "setting": "blind listener votes; 95% interval 1321.91 to 1357.91; leaderboard data as read; read from the page's data",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Pronunciation Robustness (English, percent of spans passed)",
+      "score": 95.8,
+      "setting": "human reviewers, 1795 of 1873 spans, one voice (Sawyer), prompts sent as written; read from the page's data; voice name from the methodology page [aa-method]",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Cekura text to speech: hard parts read right (percent)",
+      "score": 100.0,
+      "setting": "entry labelled S3 Pro (preview), run on a pre-release model [cekura-gov]; latency low; voice Sawyer; speech-to-text estimate; numbers and shorthand subscore also 100; 104 sentences, three reads; page updated 2026-12-03",
+      "harness": "Cekura CK-TTS Auto",
+      "measured_by": "independent",
+      "source": "cekura",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Cekura text to speech: predicted naturalness (out of 5)",
+      "score": 4.47,
+      "setting": "entry labelled S3 Pro (preview), run on a pre-release model [cekura-gov]; predicted listening score",
+      "harness": "Cekura CK-TTS Auto",
+      "measured_by": "independent",
+      "source": "cekura",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro",
+    "https://docs.fish.audio/developer-guide/core-features/emotions",
+    "https://docs.fish.audio/developer-guide/core-features/fine-grained-control",
+    "https://docs.fish.audio/features/text-to-speech"
+  ],
+  "system_card": null,
+  "model_page": "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro",
+  "sources": [
+    {
+      "id": "s3-page",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://docs.fish.audio/developer-guide/getting-started/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "openapi",
+      "url": "https://docs.fish.audio/api-reference/openapi.json",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/text-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cekura",
+      "url": "https://benchmarks.cekura.ai/text-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/text-to-speech/pronunciation-robustness-overview",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cekura-gov",
+      "url": "https://benchmarks.cekura.ai/governance",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not applicable to a synthesis model",
+    "max_output: no per-request text or audio limit found in the pages read",
+    "voice.turn_detection: not applicable; a synthesis model does not listen",
+    "voice.interruption: not applicable; a synthesis model does not take turns",
+    "voice.session_limit: no session limit found for the synthesis WebSocket or HTTP route",
+    "pricing_usd_per_mtok: the unit differs (US$ per 1M UTF-8 bytes), see notes",
+    "system_card: no system card or model card found for S3 Pro",
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
+    "Terminal-Bench 4.0: not applicable to a speech model",
+    "Artificial Analysis Intelligence Index: not applicable to a speech model",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech model",
+    "METR 50% time horizon: not applicable to a speech model"
+  ]
+}

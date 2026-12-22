@@ -8,11 +8,15 @@ sources:
   - https://huggingface.co/api/models/inclusionAI/Ming-omni-tts-0.5B
   - https://huggingface.co/inclusionAI/Ming-omni-tts-16.8B-A3B
   - https://huggingface.co/api/models/inclusionAI/Ming-omni-tts-16.8B-A3B
+  - https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B (read 2026-12-22)
+  - https://github.com/inclusionAI/Ming-3.0-tts (read 2026-12-22)
 ---
 
 # Ming-omni-tts 0.5B
 
 Ming-omni-tts 0.5B is an open-weight unified audio generation model of Ant Group's inclusionAI team (named 0.5B; the Hugging Face file listing counts about 1.62B parameters). It speaks, and can also generate environmental sound and music in the same stream. It takes instructions for speech rate, pitch, volume, emotion and dialect, and it designs voices from a natural-language description. It is a voice actor model whose instructions are structured fields, not free text. The team released both sizes on 2026-02-11 under Apache-2.0. The sibling [Ming-omni-tts 16.8B-A3B](ming-omni-tts-16.8b-a3b.md) has its own file. Maker-specific facts are in this file.
+
+[as-of 2026-12-22] A newer release in the line, [Ming-3.0-tts 0.5B](ming-3.0-tts-0.5b.md) (2026-10-19, MIT; the maker drops "omni" from the name), takes free-form direction and inline tags and builds on this model's audio tokenizer; its task list has no sound, music or podcast task [hf-ming30] [gh-ming30].
 
 ## At a glance
 
@@ -115,7 +119,7 @@ The cookbook passes `max_decode_steps` and a speaker-embedding flag (`use_spk_em
 
 ### Migrating from the previous generation
 
-No earlier Ming-omni-tts release was found. The maker's wider Ming line has other models that are outside this file.
+No earlier Ming-omni-tts release was found. For a move to the newer release, see [Ming-3.0-tts 0.5B](ming-3.0-tts-0.5b.md#migrating-from-the-previous-generation) [as-of 2026-12-22]. The maker's wider Ming line has other models that are outside this file.
 
 ## What the system card reports
 
@@ -143,3 +147,5 @@ Maker only, for this 0.5B model: InstructTTSEval-ZH average 73.48; CV3-Eval emot
 - [hf-ming05-api] https://huggingface.co/api/models/inclusionAI/Ming-omni-tts-0.5B (kind L, read 2026-10-04)
 - [hf-ming16] https://huggingface.co/inclusionAI/Ming-omni-tts-16.8B-A3B (kind L, read 2026-10-04)
 - [hf-ming16-api] https://huggingface.co/api/models/inclusionAI/Ming-omni-tts-16.8B-A3B (kind L, read 2026-10-04)
+- [hf-ming30] https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B (kind L, read 2026-12-22)
+- [gh-ming30] https://github.com/inclusionAI/Ming-3.0-tts (kind L, read 2026-12-22)

@@ -28,6 +28,7 @@ sources:
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md
   - https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.md
   - https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.md
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.md (read 2026-12-22)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.md (read 2026-12-22)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md (read 2026-12-22)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.md
@@ -51,6 +52,13 @@ sources:
   - https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html (read 2026-12-22)
   - https://docs.aws.amazon.com/general/latest/gr/bedrock.html (read 2026-12-22)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-tools.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/nova/latest/nova2-userguide/web-grounding.html (read 2026-12-22)
+  - https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json (read 2026-12-22)
+  - https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-converse-api.html (read 2026-12-22)
 ---
 
 # Amazon Bedrock
@@ -79,6 +87,24 @@ AWS's overview page says Bedrock supports more than 100 foundation models. The t
   ([history](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html), read 2026-12-22). The default quota is 10,000,000 tokens a minute per supported
   Region, counted separately for US and Global cross-Region inference, and adjustable
   ([quotas](https://docs.aws.amazon.com/general/latest/gr/bedrock.html), read 2026-12-22). L.
+- **Amazon Nova [as-of 2026-12-22].** [Nova 2.5 Sonic](../models/amazon/nova-2-5-sonic.md)
+  (`amazon.nova-2-5-sonic`) and [Nova 2 Sonic](../models/amazon/nova-2-sonic.md)
+  (`amazon.nova-2-sonic-v1:0`) are speech-to-speech models on `bedrock-runtime`, through
+  `InvokeModelWithBidirectionalStream` only, in `us-east-1`, `us-west-2`, `eu-north-1` and
+  `ap-northeast-1`. Their cards list an In-Region id only, with no geo or global profile,
+  although the 2.5 [migration guide](../models/amazon/nova-2-5-sonic.md) suggests
+  `us.amazon.nova-2-5-sonic` if the plain id fails. Speech and text tokens have separate
+  rates that differ by Region ([price list](https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json), read 2026-12-22).
+  [Nova 2 Lite](../models/amazon/nova-2-lite.md) (`amazon.nova-2-lite-v1:0`) is served through
+  `Converse` and `InvokeModel`, with geo (`us.`, `eu.`, `jp.`) or `global.` profiles. Its
+  card shows no In-Region availability and no `bedrock-mantle`, although its sample code
+  calls the bare id. The card lists text, image and video input, and AWS's request schema
+  page marks `image` and `video` as not supported for this model. It is billed per token,
+  and reasoning tokens are billed as output ([Converse guide](https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-converse-api.html), read 2026-12-22).
+  The model files hold the rates; the headline rate in the 2 Lite file is the global-profile
+  rate. L, AWS cards for [2.5 Sonic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html),
+  [2 Sonic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html) and
+  [2 Lite](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html), read 2026-12-22.
 - **GPT-6.3 Astra and Opus 5.5 in Seoul [as-of 2026-12-22].** AWS announced general availability of
   GPT-6.3 Astra on 2026-12-11. It added in-Region inference for Claude Opus 5.5 in Asia Pacific
   (Seoul) on 2026-12-18. L [refresh-dec19-13, refresh-dec19-14].
@@ -90,13 +116,13 @@ AWS's overview page says Bedrock supports more than 100 foundation models. The t
   defaults to `max`. Chat Completions returns it in a field named `reasoning`, and there
   are no reasoning summaries. AWS says the GLM 5.3 licence applies until a GLM 5.4
   licence is published. L. Account eligibility and runtime behavior are UNVERIFIED.
-- **Listed without a file here.** DeepSeek V3.2, V3.1 and R1; MiniMax M2.5, M2.1 and M2; Z.ai GLM 5, 4.7 and 4.7 Flash; NVIDIA Nemotron 3 Super and Nano; Meta Llama 3 and 4; Cohere Command R and R+, Embed and Rerank; Amazon Nova 2 Lite, Nova Premier, Pro, Lite, Micro, Canvas, Reel and Sonic; AI21 Jamba 1.5; Writer Palmyra; image, video and embedding models.
+- **Listed without a file here.** DeepSeek V3.2, V3.1 and R1; MiniMax M2.5, M2.1 and M2; Z.ai GLM 5, 4.7 and 4.7 Flash; NVIDIA Nemotron 3 Super and Nano; Meta Llama 3 and 4; Cohere Command R and R+, Embed and Rerank; Amazon Nova Premier, Pro, Lite (first generation), Micro, Canvas, Reel and Sonic (first generation); AI21 Jamba 1.5; Writer Palmyra; image, video and embedding models.
 - **AWS model index [as-of 2026-12-22].** The [index of model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md) (read 2026-12-22)
   now also lists these models, which the October lines above do not name. Anthropic: Claude Opus 5.6,
   Sonnet 5.6, Fable 5.2, Mythos 5.2 and Haiku 5.5. OpenAI: GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, and
   "Daybreak" entries for GPT-6.2 Cyber, GPT-6 Cyber, GPT-6 Sol and GPT-6 Luna. Moonshot AI:
   [Kimi K3.1 Pro Highspeed](../models/moonshot/kimi-k3.1-pro-highspeed.md). Z.ai:
-  [GLM 5.3](../models/zai/glm-5.3.md). Amazon: Nova 2.5 Sonic. The index lists no MiniMax model newer than
+  [GLM 5.3](../models/zai/glm-5.3.md). Amazon: [Nova 2.5 Sonic](../models/amazon/nova-2-5-sonic.md). The index lists no MiniMax model newer than
   M2.5, no Mistral Large 4 and no DeepSeek V4. A listing does not show the Regions, the endpoint or the
   access terms. L.
 - **Not on the October 3 catalogue page:** Gemini models, DeepSeek V4, MiniMax M3, Kimi K2.7 Code, GLM 5.2 and later, and Meta's Muse models.
@@ -122,48 +148,48 @@ L [refresh-dec2-8, refresh-dec2-9, refresh-dec2-10, refresh-dec2-16].
 
 ## API surface
 
-AWS describes five API patterns on two regional endpoints (L).
+AWS describes five API patterns on two regional endpoints (L). [as-of 2026-12-22] The Nova Sonic cards add a bidirectional streaming operation.
 
 | Endpoint | Host pattern | APIs |
 | --- | --- | --- |
-| `bedrock-runtime` (the one AWS recommends for new work) | `bedrock-runtime.{region}.amazonaws.com` | `InvokeModel`, `Converse` and `ConverseStream`, Chat Completions and Responses under `/openai/v1`, Anthropic Messages |
+| `bedrock-runtime` (the one AWS recommends for new work) | `bedrock-runtime.{region}.amazonaws.com` | `InvokeModel`, `Converse` and `ConverseStream`, Chat Completions and Responses under `/openai/v1`, Anthropic Messages; [as-of 2026-12-22] `InvokeModelWithBidirectionalStream` for the Nova Sonic models |
 | `bedrock-mantle` | `bedrock-mantle.{region}.api.aws` | Responses and Chat Completions (both under `/openai/v1`), Anthropic Messages (under `/anthropic/v1/messages`) |
 
 - **Auth.** AWS SigV4 on both endpoints, or a Bedrock API key sent as a bearer token. Short-term keys last up to 12 hours (or the session) and are the recommended kind. Long-term keys create an IAM user and AWS recommends them for exploration only. The environment variable is `AWS_BEARER_TOKEN_BEDROCK`. A key does not grant access by itself: the IAM principal still needs `bedrock:InvokeModel` (runtime) or `bedrock-mantle:CreateInference` (Mantle). Anthropic's page adds IAM assumed roles (12-hour maximum) and a Bedrock service role for the Messages integration.
 - **SDKs.** AWS SDKs (for example boto3 `bedrock-runtime`) for the native APIs. The OpenAI SDK works after changing the base URL and key. Anthropic's SDKs have Mantle classes (`AnthropicBedrockMantle` and equivalents in TypeScript, C#, Go, Java, PHP and Ruby) for SigV4; the plain Anthropic client works with a bearer token only. A token-generator package exists for Python, JavaScript and Java.
-- **Model ids.** Claude models on the Messages integration use `anthropic.claude-opus-5-5`. Older Claude models keep versioned ids such as `anthropic.claude-haiku-4-5-20251001-v1:0` on the native APIs. Other makers use `openai.gpt-6-astra`, `xai.grok-4.6` and `moonshotai.kimi-k3`. An inference profile adds a prefix: `global.`, `us.`, `eu.`, `jp.` or `au.` (for example `global.openai.gpt-5.6-sol`). Some models have no in-Region id on `bedrock-runtime` and must be called through a profile; the cards for GPT-6 Astra, Grok 4.6 and Kimi K3 say so.
+- **Model ids.** Claude models on the Messages integration use `anthropic.claude-opus-5-5`. Older Claude models keep versioned ids such as `anthropic.claude-haiku-4-5-20251001-v1:0` on the native APIs. Other makers use `openai.gpt-6-astra`, `xai.grok-4.6` and `moonshotai.kimi-k3`, and Amazon uses ids such as `amazon.nova-2-lite-v1:0` [as-of 2026-12-22]. An inference profile adds a prefix: `global.`, `us.`, `eu.`, `jp.` or `au.` (for example `global.openai.gpt-5.6-sol`). Some models have no in-Region id on `bedrock-runtime` and must be called through a profile; the cards for GPT-6 Astra, Grok 4.6 and Kimi K3 say so.
 - **Which endpoint serves a model** differs per model. GPT-6 Astra and Grok 4.6 are on both. Kimi K3 is on `bedrock-runtime` only; its card recommends the Chat Completions API, and the OpenAI-shaped APIs in general over Converse.
 
 ## Feature parity
 
 Against each maker's own API. The Claude items come from Anthropic's features overview and its Bedrock page; the rest from AWS pages and model cards (L).
 
-- **Reasoning and effort.** Claude's thinking, adaptive thinking and effort are listed as available on Bedrock. For OpenAI and xAI models the Responses API carries a `reasoning` object. Grok 4.6 accepts effort `low` (default), `medium`, `high` and `xhigh`. Its encrypted reasoning comes back only when the request lists `reasoning.encrypted_content` in `include`, and Chat Completions returns no reasoning tokens for it. Kimi K3 called through `Converse` fails with an internal error when reasoning blocks from earlier turns are sent back, and Converse also rejects attached PDF and HTML documents for it; AWS says the first problem affects LangChain and Strands Agents in their default settings.
-- **Tools.** Client-side tool calling works on both endpoints. [as-of 2026-12-02] AWS documents
+- **Reasoning and effort.** Claude's thinking, adaptive thinking and effort are listed as available on Bedrock. For OpenAI and xAI models the Responses API carries a `reasoning` object. Grok 4.6 accepts effort `low` (default), `medium`, `high` and `xhigh`. Its encrypted reasoning comes back only when the request lists `reasoning.encrypted_content` in `include`, and Chat Completions returns no reasoning tokens for it. Kimi K3 called through `Converse` fails with an internal error when reasoning blocks from earlier turns are sent back, and Converse also rejects attached PDF and HTML documents for it; AWS says the first problem affects LangChain and Strands Agents in their default settings. [as-of 2026-12-22] Nova 2 Lite has extended thinking off by default; `reasoningConfig` sets `low`, `medium` or `high`, and the reasoning text comes back redacted ([model file](../models/amazon/nova-2-lite.md)). The Nova Sonic models have no reasoning setting.
+- **Tools.** Client-side tool calling works on both endpoints. [as-of 2026-12-22] The Nova models above are on `bedrock-runtime` only. The Sonic models call tools inside the stream, asynchronously. For Nova 2 Lite, AWS documents two built-in tools: `nova_grounding` (web search, through US cross-Region profiles only) and `nova_code_interpreter` ([tools](https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-tools.html) and [Web Grounding](https://docs.aws.amazon.com/nova/latest/nova2-userguide/web-grounding.html), read 2026-12-22). [as-of 2026-12-02] AWS documents
   its server-side Web Search through Responses on both endpoints for supported OpenAI models,
   including GPT-6.2 Astra and Sol. It also documents Web Search for Amazon Ergo on
   `bedrock-runtime` through US and Global cross-Region inference. The Runtime source Regions
   for the tool are US East (N. Virginia), US East (Ohio) and US West (Oregon). AWS lists a
   separate model subset for GovCloud. L, [AWS Web Search guide](https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.md),
   read 2026-12-02. For Claude [as-of 2026-12-02], Anthropic lists these as unavailable through the Bedrock Messages integration: code execution, web search, web fetch, the advisor tool, Agent Skills, the MCP connector, programmatic tool calling, the Files API and URL sources, Message Batches, the Models, Admin, Compliance and Usage and Cost APIs, and server-side fallback. Anthropic lists the `computer_toolset_20260801` and `browser_toolset_20260801` client toolsets as stable on Bedrock and unavailable in Claude Managed Agents. Runtime behavior is UNVERIFIED. L [refresh-dec2-16, refresh-dec2-17, refresh-dec2-18].
-- **Structured output.** AWS supports JSON-schema output on `Converse` (`outputConfig.textFormat`) and on `InvokeModel` (`output_config.format` for Claude, `response_format` for open-weight models), plus strict tool use (`strict: true`). It accepts a subset of JSON Schema 2020-12: no recursion, no `minimum` or `maximum`, no string-length limits, `additionalProperties` only `false`, `minItems` only 0 or 1. A new schema is compiled first, which AWS says can take up to about 90 seconds; AWS advises a client read timeout of at least 120 seconds for that first request. Compiled grammars are cached for 24 hours ([guide](https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.md), read 2026-12-22) [as-of 2026-12-22]. The Grok 4.6 card lists structured outputs as unsupported on `bedrock-runtime` and supported on Mantle. The GPT-6 Astra card documents JSON schema on `bedrock-runtime` and says the Converse call also needs `additionalModelRequestFields.text.format.strict` set to true.
+- **Structured output.** AWS supports JSON-schema output on `Converse` (`outputConfig.textFormat`) and on `InvokeModel` (`output_config.format` for Claude, `response_format` for open-weight models), plus strict tool use (`strict: true`). It accepts a subset of JSON Schema 2020-12: no recursion, no `minimum` or `maximum`, no string-length limits, `additionalProperties` only `false`, `minItems` only 0 or 1. A new schema is compiled first, which AWS says can take up to about 90 seconds; AWS advises a client read timeout of at least 120 seconds for that first request. Compiled grammars are cached for 24 hours ([guide](https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.md), read 2026-12-22) [as-of 2026-12-22]. The Grok 4.6 card lists structured outputs as unsupported on `bedrock-runtime` and supported on Mantle. The GPT-6 Astra card documents JSON schema on `bedrock-runtime` and says the Converse call also needs `additionalModelRequestFields.text.format.strict` set to true. [as-of 2026-12-22] The Nova 2 Lite card lists structured outputs as not supported, so the statements above do not give it a schema response format; its [model file](../models/amazon/nova-2-lite.md#structured-output) describes a forced tool call instead. No structured output mode is documented for Nova 2.5 Sonic.
 - **Claude structured output [as-of 2026-12-02].** Anthropic now lists structured
   outputs for the Bedrock Messages integration. Its feature page lists Bedrock
   as stable and includes Claude Opus 5.5 in its supported models. Anthropic says
   combining citations with `output_config.format` returns HTTP 400. The
   per-model and Region combinations and runtime behavior are UNVERIFIED.
   L [refresh-dec2-16, refresh-dec2-19].
-- **Prompt caching.** Two kinds: implicit (best effort, no request change) and explicit (checkpoints or breakpoints). Minimum prefix per checkpoint for Claude is 512 tokens for Opus 5.5, Opus 5, Sonnet 5.5 and the Fable models, 1,024 for Sonnet 5 and Opus 4.8, and 4,096 for Opus 4.7 and Haiku 4.5. At most four checkpoints, in `tools`, `system` and `messages`, with a TTL of 5 minutes or 1 hour. GPT-5.6 models take `prompt_cache_breakpoint` blocks with a minimum 30-minute lifetime, cache writes at 1.25 times the input rate and reads at a 90 percent discount; `cache_write_tokens` is a usage field. Caching does not work with batch inference. Cached tokens read from the cache do not count against the input-token quota. Anthropic's caching page says caches on Bedrock are isolated per organization, not per workspace as on Anthropic's own API.
+- **Prompt caching.** Two kinds: implicit (best effort, no request change) and explicit (checkpoints or breakpoints). Minimum prefix per checkpoint for Claude is 512 tokens for Opus 5.5, Opus 5, Sonnet 5.5 and the Fable models, 1,024 for Sonnet 5 and Opus 4.8, and 4,096 for Opus 4.7 and Haiku 4.5. For Claude: at most four checkpoints, in `tools`, `system` and `messages`, with a TTL of 5 minutes or 1 hour. [as-of 2026-12-22] The Nova 2 Lite card lists explicit caching: at least 1K tokens per checkpoint, at most four, in `system` and `messages`, a 5-minute TTL and at most 20K cached tokens, mainly for text. GPT-5.6 models take `prompt_cache_breakpoint` blocks with a minimum 30-minute lifetime, cache writes at 1.25 times the input rate and reads at a 90 percent discount; `cache_write_tokens` is a usage field. Caching does not work with batch inference. Cached tokens read from the cache do not count against the input-token quota. Anthropic's caching page says caches on Bedrock are isolated per organization, not per workspace as on Anthropic's own API.
 - **Batch.** Bedrock batch inference reads JSONL from S3 and writes to S3, in InvokeModel or Converse format; the pricing page states a 50 percent lower price than on-demand for select models, and an OpenAI Batch API page exists as well. AWS's batch page says tool calling and structured output are not supported in batch, while its structured-output page says batch works without setup. The two were not reconciled. Anthropic's Message Batches API is not available on Bedrock.
-- **Long context.** Anthropic's features overview lists context windows as available on Bedrock; the pages read give no Bedrock-specific Claude limit, so each model file's window is the reference. GPT-6 Astra is listed at 1,050,000 tokens with 128,000 output, Grok 4.6 at 500K and Kimi K3 at 1M. Astra's long-context price applies to the whole request once input passes 272,000 tokens.
-- **Vision.** Per model. Kimi K3 accepts images (the `detail` setting is honoured only on Chat Completions) and rejects video. Claude accepts images and PDFs. Grok 4.6 accepts images.
+- **Long context.** Anthropic's features overview lists context windows as available on Bedrock; the pages read give no Bedrock-specific Claude limit, so each model file's window is the reference. GPT-6 Astra is listed at 1,050,000 tokens with 128,000 output, Grok 4.6 at 500K and Kimi K3 at 1M. Astra's long-context price applies to the whole request once input passes 272,000 tokens. [as-of 2026-12-22] The cards give Nova 2 Lite 1M tokens with 64K output, and Nova 2.5 Sonic 256K with 64K output.
+- **Vision.** Per model. Kimi K3 accepts images (the `detail` setting is honoured only on Chat Completions) and rejects video. Claude accepts images and PDFs. Grok 4.6 accepts images. [as-of 2026-12-22] The Nova 2 Lite card lists image and video input.
 - **Streaming.** Supported. Anthropic's page says the Messages endpoint on Mantle uses standard server-sent events, unlike the `InvokeModel`-based integration.
 - **Other differences.** Guardrails, intelligent prompt routing and cross-Region profiles exist on `bedrock-runtime` only. Background (asynchronous) Responses requests, Projects and Workspaces exist on Mantle only. The GPT-6 Astra and Grok 4.6 cards list count-tokens as unsupported.
 
 ## Pricing
 
 - **On demand, per token.** Input and output are billed separately, and per-token prices for one model are identical on both endpoints (AWS). Prices live on each model card page and the pricing page; they are not repeated here.
-- **Service tiers**, set with `service_tier`: Standard (default); Priority (a 75 percent premium over Standard, stated on the pricing page and on the Grok 4.6 and Kimi K3 cards); Flex (a 50 percent discount, stated in the same places); and Reserved (capacity bought for 1 or 3 months at a fixed price per 1K tokens per minute, billed monthly, overflowing into Standard, with a minimum of 100,000 input and 10,000 output tokens per minute, arranged through the AWS account team). Not every model has every tier; the Kimi K3 card says only its Responses and Chat Completions APIs accept a tier. GPT-6 Astra has Standard and a speed tier called Ultrafast that AWS prices at six times Standard, and has no Priority, Flex or Reserved.
+- **Service tiers**, set with `service_tier`: Standard (default); Priority (a 75 percent premium over Standard, stated on the pricing page and on the Grok 4.6 and Kimi K3 cards); Flex (a 50 percent discount, stated in the same places); and Reserved (capacity bought for 1 or 3 months at a fixed price per 1K tokens per minute, billed monthly, overflowing into Standard, with a minimum of 100,000 input and 10,000 output tokens per minute, arranged through the AWS account team). Not every model has every tier; the Kimi K3 card says only its Responses and Chat Completions APIs accept a tier. [as-of 2026-12-22] The Nova 2 Lite card lists Standard, Priority and Flex and no Reserved; the Nova 2.5 Sonic card lists Standard and no Priority or Flex. GPT-6 Astra has Standard and a speed tier called Ultrafast that AWS prices at six times Standard, and has no Priority, Flex or Reserved.
 - **Regional premium.** For Claude, global endpoints carry no premium and regional endpoints cost 10 percent more. For GPT-6 Astra, in-Region and geographic profiles include a 10 percent premium over OpenAI's rates and the global profile matches them. AWS's cross-Region page says global profiles cost roughly 10 percent less than geographic ones and that routing adds no charge.
 - **Other meters.** Batch at a discount; Provisioned Throughput with no commitment or on 1-month or 6-month terms (not available through inference profiles); Guardrails per 1,000 text units; intelligent prompt routing per 1,000 requests; web search per query; customization by training tokens plus storage.
 
@@ -273,6 +299,7 @@ Read 2026-10-03; all class L (AWS or Anthropic documentation):
 - Prompt caching, structured output, batch inference, service tiers, cross-Region inference, Mantle quotas and Web Search (URLs in the frontmatter)
 - Data protection, data retention and abuse detection (URLs in the frontmatter); Bedrock FAQ <https://aws.amazon.com/bedrock/faqs/> for the training-use statement
 - Pricing <https://aws.amazon.com/bedrock/pricing/>; used for its structure and its stated tier and batch percentages, not for per-model rates
+- Amazon Nova model cards for [2.5 Sonic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html), [2 Sonic](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html) and [2 Lite](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html), and the Nova 2 [tools](https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-tools.html) and [Web Grounding](https://docs.aws.amazon.com/nova/latest/nova2-userguide/web-grounding.html) pages (L, read 2026-12-22)
 - Claude in Amazon Bedrock <https://platform.claude.com/docs/en/build-with-claude/claude-in-amazon-bedrock>, Claude Platform on AWS <https://platform.claude.com/docs/en/build-with-claude/claude-platform-on-aws>, the features overview <https://platform.claude.com/docs/en/build-with-claude/overview> and prompt caching <https://platform.claude.com/docs/en/build-with-claude/prompt-caching>
 
 - [terra-oct27] <https://aws.amazon.com/about-aws/whats-new/2026/10/openai-gpt-6-1-terra-on-amazon-bedrock/> (L, read 2026-10-27).

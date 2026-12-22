@@ -3,6 +3,10 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: local runtime
 sources:
+  - https://recipes.vllm.ai/tencent/Hy4.md (read 2026-12-22)
+  - https://recipes.vllm.ai/tencent/Hy4-flash.md (read 2026-12-22)
+  - https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B (read 2026-12-22)
+  - https://dev.meta.ai/docs/muse-glimmer/deploy (read 2026-12-22)
   - https://github.com/vllm-project/vllm/releases/tag/v0.34.0 (read 2026-11-26)
   - https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/config/cache.py (read 2026-11-26)
   - https://docs.vllm.ai/
@@ -55,8 +59,11 @@ Models in this library that vLLM's pages or release notes name:
 | [Qwen3.8 27B](../models/alibaba/qwen3.8-27b.md) | its file lists vLLM as an access route; the supported-models page names Qwen3.5 classes, not Qwen3.8 |
 | [Qwen3.8-Flash-Next](../models/alibaba/qwen3.8-flash-next.md) | v0.29.0 added it (BF16, FP8, NVFP4, MTP); v0.30.0 lists performance work |
 | [Hy4-Preview](../models/other/hy4-preview.md) | v0.29.0 added it; `HYV4ForCausalLM` is in the supported list |
+| [Hy4](../models/other/hy4.md), [Hy4 flash](../models/other/hy4-flash.md) | [as-of 2026-12-22] Each has a vLLM recipe and its own image (`vllm/vllm-openai:hy4`, `hy4-flash`); the recipes name 0.35.0 as the first release with Hy4 and no release with Hy4 flash; parsers `hy_v4` for tools and reasoning [vl-r-hy4] [vl-r-hy4f] |
+| [Qwen4 35B-A3B](../models/alibaba/qwen4-35b-a3b.md) | [as-of 2026-12-22] The recipe asks for 0.36.0 or later (nightly) and `--trust-remote-code`; parsers `qwen4` for tools and reasoning [vl-r-qwen4] |
 | [K2-Horizon](../models/other/k2-horizon-375b-a23b.md) | v0.30.0 added support |
 | [Muse Glimmer 30B](../models/meta/muse-glimmer-30b.md) | `MuseGlimmerForCausalLM` and `MuseGlimmerForConditionalGeneration` are in the supported list (text, image and video input) |
+| [Muse Glimmer 1.5 30B](../models/meta/muse-glimmer-1.5-30b.md) | [as-of 2026-12-22] Meta asks for 0.35.0 or later, with the parsers `muse`, not `muse_glimmer`; text works, image input and the NVFP4 checkpoint need a patch, and video is not supported [vl-m-glimmer] |
 
 [vl-rel, vl-models, vl-reason, vl-tools]
 
@@ -127,6 +134,10 @@ Free, open-source software; no charge, no plans and no cloud. The cost is hardwa
 | Id | URL | Kind | Read |
 | --- | --- | --- | --- |
 | vl-docs | https://docs.vllm.ai/ | L | 2026-10-03 |
+| vl-r-hy4 | https://recipes.vllm.ai/tencent/Hy4.md | L | 2026-12-22 |
+| vl-r-hy4f | https://recipes.vllm.ai/tencent/Hy4-flash.md | L | 2026-12-22 |
+| vl-r-qwen4 | https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B | L | 2026-12-22 |
+| vl-m-glimmer | https://dev.meta.ai/docs/muse-glimmer/deploy | L | 2026-12-22 |
 | vl-repo | https://github.com/vllm-project/vllm | L | 2026-10-03 |
 | vl-rel | https://github.com/vllm-project/vllm/releases | L | 2026-10-03 |
 | vl-rel-034 | https://github.com/vllm-project/vllm/releases/tag/v0.34.0 | L | 2026-11-26 |

@@ -40,11 +40,16 @@ sources:
   - https://docs.qwencloud.com/developer-guides/accuracy-tuning/text-generation
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-22)
+  - https://docs.qwencloud.com/api-reference/chat/openai-chat (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/getting-started/pricing (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/run-and-scale/explicit-cache-qwen4 (read 2026-12-22)
 ---
 
 # Qwen3.8-Max
 
-Qwen3.8-Max is Alibaba's hosted flagship, the 3.8 generation of the Qwen Max class. It is a mixture-of-experts
+Qwen3.8-Max is the 3.8 generation of the Qwen Max class and was Alibaba's hosted flagship [as-of 2026-12-22] until
+[Qwen4-Max](qwen4-max.md) arrived (International route, 2026-11-16) [qc-changelog-1222]. It is a mixture-of-experts
 model with 2.4 trillion parameters and about 95 billion active per token, released on 2026-08-03 as the
 successor to Qwen3.7-Max, and aimed at long-running coding and office-style agent work. The open-weight
 Qwen3.8-2.4T-A95B is its base; Alibaba calls Max the official version with image and video input, a
@@ -213,6 +218,9 @@ Anthropic endpoint temperature may be set from 0 up to but not including 2 [qwen
 
 ### Migrating from the previous generation
 
+[as-of 2026-12-22] For the move forward, to [Qwen4-Max](qwen4-max.md), see its migration table: the default effort drops to `high`,
+`medium` runs as `high`, and prices and cache rules change [qc-chat-1222] [qc-pricing-1222] [qc-explicit4-1222]. The rest of this section compares 3.8 with 3.7.
+
 Compared with Qwen3.7-Max: QwenCloud's 3.7-Max page lists text input only (its 2026-06-08 snapshot added image
 understanding), so image and video input are new for most callers; `reasoning_effort` (three levels) and
 default-on `preserve_thinking` replace the system-sentence approach and opt-in setting of 3.7 [qwencloud-page-37max]
@@ -322,3 +330,7 @@ is the 2026-08-03 build, not the 0902 snapshot [hf-qwen3-8-2-4t].
 - [qwen-next]: a ledger record in `_evidence/` with no URL; kind F (forecast) or O (own note)
 - [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, rendered in a browser, read 2026-12-22)
 - [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, rendered in a browser, read 2026-12-22)
+- [qc-changelog-1222] https://docs.qwencloud.com/changelog/models (kind L, read 2026-12-22)
+- [qc-chat-1222] https://docs.qwencloud.com/api-reference/chat/openai-chat (kind L, read 2026-12-22)
+- [qc-pricing-1222] https://docs.qwencloud.com/developer-guides/getting-started/pricing (kind L, read 2026-12-22)
+- [qc-explicit4-1222] https://docs.qwencloud.com/developer-guides/run-and-scale/explicit-cache-qwen4 (kind L, read 2026-12-22)

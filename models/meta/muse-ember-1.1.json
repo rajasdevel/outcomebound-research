@@ -1,0 +1,397 @@
+{
+  "id": "muse-ember-1.1",
+  "name": "Muse Ember 1.1",
+  "maker": "Meta",
+  "family": "Muse Ember",
+  "class": "Muse Ember",
+  "generation": "1.1",
+  "released": "2026-12-08",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Meta Model API (pay-as-you-go, Standard mode)",
+    "Muse Code (pay-as-you-go and every plan)",
+    "Google Cloud, Cloudflare, Oracle, OpenCode, OpenRouter, Vercel and Box (named in Meta's release post)"
+  ],
+  "context_window": 1048576,
+  "max_output": 524288,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video",
+      "audio",
+      "pdf"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "minimal",
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "max"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.07,
+    "output": 0.35,
+    "cached_input": 0.002,
+    "notes": "Meta list price, Standard mode, same rate at any context length. muse-ember-1.0: 0.10 / 0.004 cached / 0.50 up to 200K input tokens, 0.30 / 0.012 / 1.50 above. Web search 2.50 USD per 1,000 queries."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 37.1,
+      "setting": "max; page data value",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-ember11",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index (v2.1)",
+      "score": 45.9,
+      "setting": "max; Muse Code 1.4.25-R9361.1; page names Terminal-Bench 4.1, row data labels it v4",
+      "harness": "Muse Code",
+      "measured_by": "independent",
+      "source": "aa-coding",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 47.3,
+      "setting": "xhigh; plus or minus 3.6; the board does not name who ran the row",
+      "harness": "Muse Code",
+      "measured_by": "independent",
+      "source": "tbench",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis component)",
+      "score": 54.0,
+      "setting": "max; Meta's post names the harness; 66 tasks, pass@1 over 3 repeats [aa-method]",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aa-ember11",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Vals)",
+      "score": 44.95,
+      "setting": "max; plus or minus 5.17; rank 20 of 48; 66 tasks, average of 3 pass@1 runs; the board says migrated 4.1 scores regrade the 4.0 runs [vals-tb41]",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "vals-ember11",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (Vals)",
+      "score": 45.96,
+      "setting": "effort not shown on the board; 66 tasks, pass@1 averaged over 3 runs [vals-tb4]",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "vals-tb4",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vals Index",
+      "score": 61.72,
+      "setting": "max; temperature, top_p and top_k at provider default; plus or minus 1.32; rank 16 of 39",
+      "harness": "Vals",
+      "measured_by": "independent",
+      "source": "vals-ember11",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Agents' Last Exam (v1.0 Linux, 100 tasks, partial credit)",
+      "score": 66.4,
+      "setting": "max; internal Meta run",
+      "harness": "Meta evaluation suite",
+      "measured_by": "maker",
+      "source": "blog-ember11",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AutomationBench-AA",
+      "score": 42.2,
+      "setting": "max; tasks completed in full (pass@1) on 657 private tasks; Artificial Analysis run under Intelligence Index v5.0.2, relayed by Meta's post [method-ember11]",
+      "harness": "not named in Meta's methodology",
+      "measured_by": "independent",
+      "source": "blog-ember11",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "OSWorld 2.1 (partial credit)",
+      "score": 75.7,
+      "setting": "max; internal; binary success 39.1",
+      "harness": "Meta evaluation suite",
+      "measured_by": "maker",
+      "source": "blog-ember11",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://dev.meta.ai/docs/muse-ember",
+    "https://dev.meta.ai/docs/muse-code/agents",
+    "https://dev.meta.ai/docs/reasoning",
+    "https://dev.meta.ai/docs/tool-calling"
+  ],
+  "system_card": null,
+  "model_page": "https://dev.meta.ai/docs/muse-ember",
+  "sources": [
+    {
+      "id": "ember-docs",
+      "url": "https://dev.meta.ai/docs/muse-ember",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-choose",
+      "url": "https://dev.meta.ai/docs/choose-a-model",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-reasoning",
+      "url": "https://dev.meta.ai/docs/reasoning",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-tools",
+      "url": "https://dev.meta.ai/docs/tool-calling",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-pricing",
+      "url": "https://dev.meta.ai/docs/pricing-rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-cache",
+      "url": "https://dev.meta.ai/docs/prompt-caching",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-structured",
+      "url": "https://dev.meta.ai/docs/structured-output",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-media",
+      "url": "https://dev.meta.ai/docs/media-understanding",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-computer",
+      "url": "https://dev.meta.ai/docs/computer-use",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-code",
+      "url": "https://dev.meta.ai/docs/code-execution",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-responses",
+      "url": "https://dev.meta.ai/docs/protocols/responses",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-chat",
+      "url": "https://dev.meta.ai/docs/protocols/chat-completions",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-messages",
+      "url": "https://dev.meta.ai/docs/protocols/messages",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-agents",
+      "url": "https://dev.meta.ai/docs/muse-code/agents",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ember-changelog",
+      "url": "https://dev.meta.ai/docs/muse-code/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cookbook-photos",
+      "url": "https://dev.meta.ai/docs/cookbook/organize-photos-with-subagents",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cookbook-rust",
+      "url": "https://dev.meta.ai/docs/cookbook/python-to-rust",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog-ember10",
+      "url": "https://research.meta.ai/blog/muse-ember",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog-ember11",
+      "url": "https://research.meta.ai/blog/muse-ember-1-1",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "eval-ember10",
+      "url": "https://research.meta.ai/static/muse-ember-evaluation-report",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "method-ember11",
+      "url": "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mssf",
+      "url": "https://research.meta.ai/static/meta-superintelligence-scaling-framework",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-ember11",
+      "url": "https://artificialanalysis.ai/models/muse-ember-1-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-ember10",
+      "url": "https://artificialanalysis.ai/models/muse-ember",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-ember11",
+      "url": "https://www.vals.ai/models/meta_muse-ember-1-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "ember-files",
+      "url": "https://dev.meta.ai/docs/file-handling",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb4",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "system_card: no model card or preparedness report was found for Muse Ember 1.1; the release post carries a short safety statement without scores",
+    "SWE-Bench Pro (Scale V2): no Muse Ember row in the HARD or the Full view (read 2026-12-22)",
+    "Terminal-Bench 4.0 (tbench.ai leaderboard): no Muse Ember 1.1 row (read 2026-12-22); the tbench.ai row on this card is from the 4.1 board, and the 4.0 row is from Vals' board",
+    "METR 50% time horizon: no Muse Ember entry in METR's time-horizon data (read 2026-12-22)"
+  ]
+}

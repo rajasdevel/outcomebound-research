@@ -1,0 +1,312 @@
+{
+  "id": "gemini-decision-2",
+  "name": "Gemini Decision 2",
+  "maker": "Google",
+  "family": "Gemini",
+  "class": "Gemini Decision",
+  "generation": "2",
+  "released": "2026-12-15",
+  "status": "preview",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Gemini API (Decisions API, v1beta)",
+    "Google AI Studio",
+    "Gemini for business on Google Cloud (public preview)",
+    "OpenRouter"
+  ],
+  "context_window": 262144,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video",
+      "audio",
+      "document"
+    ],
+    "output": [
+      "decision"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.1,
+    "output": 0.0,
+    "cached_input": null,
+    "notes": "Gemini API standard paid tier, input only; a free tier exists, whose data Google uses to improve its products. No batch, Flex, Priority or caching on the Gemini API. Google Cloud preview: 0.10 global, 0.11 non-global; Priority 0.18 global, 0.198 non-global."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Decision Index v2.1",
+      "score": 78.6,
+      "setting": "rank 3 of 37 on the model page on the read date; 66.8 on the page's accuracy index; one-decimal value from data embedded in the model page, which renders rounded figures",
+      "harness": "Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio)",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Decision Index v2.1, Brier score (lower is better)",
+      "score": 0.138,
+      "setting": "weighted average of five evaluations; 0.138 from data embedded in the model page",
+      "harness": "Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio)",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience-Decision v1.1, Decision Score",
+      "score": 79.4,
+      "setting": "one component of the Decision Index; one-decimal value from data embedded in the model page, which renders rounded figures",
+      "harness": "Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio)",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AI BENCHY decision-model suite, accuracy (%)",
+      "score": 88.9,
+      "setting": "share of correct choices; test contents and count not published; tied first of 31",
+      "harness": "OpenRouter Decisions API",
+      "measured_by": "independent",
+      "source": "aibenchy",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "MMLU-Pro, accuracy (%)",
+      "score": 82.8,
+      "setting": "not stated",
+      "harness": "Google launch table; harness and settings not stated",
+      "measured_by": "maker",
+      "source": "launch-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "LongBench v2, accuracy (%)",
+      "score": 64.0,
+      "setting": "not stated",
+      "harness": "Google launch table; harness and settings not stated",
+      "measured_by": "maker",
+      "source": "launch-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "RewardBench 2, 6-subset average accuracy (%)",
+      "score": 84.0,
+      "setting": "not stated",
+      "harness": "Google launch table; harness and settings not stated",
+      "measured_by": "maker",
+      "source": "launch-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "When2Call, accuracy (%)",
+      "score": 91.8,
+      "setting": "not stated",
+      "harness": "Google launch table; harness and settings not stated",
+      "measured_by": "maker",
+      "source": "launch-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "BRIGHT, listwise nDCG@10",
+      "score": 52.3,
+      "setting": "listwise",
+      "harness": "Google launch table; harness and settings not stated",
+      "measured_by": "maker",
+      "source": "launch-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "MMMU-Pro, accuracy (%)",
+      "score": 70.9,
+      "setting": "not stated",
+      "harness": "Google launch table; harness and settings not stated",
+      "measured_by": "maker",
+      "source": "launch-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Video-MME without subtitles, accuracy (%)",
+      "score": 84.0,
+      "setting": "no subtitles",
+      "harness": "Google launch table; harness and settings not stated",
+      "measured_by": "maker",
+      "source": "launch-blog",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://aistudio.google.com/docs/decisions-api.md",
+    "https://aistudio.google.com/learn/dynamic-tool-retrieval-gemini-api.md"
+  ],
+  "system_card": null,
+  "model_page": "https://aistudio.google.com/docs/models/gemini-decision-2.md",
+  "sources": [
+    {
+      "id": "model-page",
+      "url": "https://aistudio.google.com/docs/models/gemini-decision-2.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "model-page-1",
+      "url": "https://aistudio.google.com/docs/models/gemini-decision-1.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "guide",
+      "url": "https://aistudio.google.com/docs/decisions-api.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "api-ref",
+      "url": "https://aistudio.google.com/api-reference/decisions/create-decision.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://aistudio.google.com/docs/pricing.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "rate-limits",
+      "url": "https://aistudio.google.com/docs/rate-limits.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://aistudio.google.com/docs/changelog.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "deprecations",
+      "url": "https://aistudio.google.com/docs/deprecations.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tool-retrieval",
+      "url": "https://aistudio.google.com/learn/dynamic-tool-retrieval-gemini-api.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "launch-blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-model",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/decision",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-decisions",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-pricing",
+      "url": "https://cloud.google.com/model-garden/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cards-index",
+      "url": "https://deepmind.google/models/model-cards/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-model",
+      "url": "https://artificialanalysis.ai/decision-models/gemini-decision-2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/decision-index",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aibenchy",
+      "url": "https://aibenchy.com/articles/best-decision-models-december-2026/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cfg",
+      "url": "https://computingforgeeks.com/gemini-decision-2-api-test/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "dev-bench",
+      "url": "https://dev.to/gde/benchmarking-gemini-decision-2-vs-decision-1-1eni",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "polaris",
+      "url": "https://github.com/AutumnsGrove/Polaris/pull/249",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "arxiv-surrogate",
+      "url": "https://arxiv.org/html/2612.11370",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "max_output: does not apply; the model returns typed answers and Google states 0 output tokens, with up to 1,000 questions per request",
+    "pricing_usd_per_mtok.cached_input: caching is not supported and no cached rate is listed",
+    "system_card: the Google DeepMind model-card index lists none for a Gemini Decision model, and the address in the pattern of other cards returned 404 on the read date",
+    "status: recorded as preview. No Gemini API page read gives a stage label or states general availability (the same day's changelog entry marks Lyria 4 GA and not this model, and the model page's version row has no Stable label); the API reference calls the Decisions API beta, and Google Cloud marks the model and the API Preview",
+    "SWE-Bench Pro: not applicable, a decision model writes no text or code and runs no agent loop",
+    "Terminal-Bench 4.0: not applicable, a decision model writes no text or code and runs no agent loop",
+    "Artificial Analysis Intelligence Index: not applicable, a decision model writes no text or code and runs no agent loop",
+    "Artificial Analysis Coding Agent Index: not applicable, a decision model writes no text or code and runs no agent loop",
+    "METR 50% time horizon: not applicable, a decision model writes no text or code and runs no agent loop"
+  ]
+}

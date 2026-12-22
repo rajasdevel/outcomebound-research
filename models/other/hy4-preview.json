@@ -6,7 +6,7 @@
   "class": "Tencent Hy",
   "generation": "4",
   "released": "2026-08-28",
-  "status": "preview",
+  "status": "deprecated",
   "retires": null,
   "weights": "open (Apache-2.0)",
   "access": [
@@ -267,6 +267,20 @@
       "read": "2026-12-22",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tc-models",
+      "url": "https://www.tencentcloud.com/document/product/1300/78934",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tc-pricing",
+      "url": "https://www.tencentcloud.com/document/product/1300/78937",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
@@ -274,12 +288,13 @@
     "SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model)",
     "Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03",
     "METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text)",
-    "Artificial Analysis Intelligence Index: Artificial Analysis lists Hy3-preview but no Hy4 page was found (two direct URLs returned 404)",
+    "Artificial Analysis Intelligence Index: Artificial Analysis listed Hy3-preview but no Hy4 preview page was found on 2026-10-03 (two direct URLs returned 404)",
     "context_window: Tencent's card says 1M; aggregators say 1.0M and 1.05M, and TechNode says more than 1 million",
     "total parameters: the card says 770B while the aggregator says 780B; 770B used",
     "instruction-file loading in CodeBuddy: not read for this card",
-    "system_card: Tencent has published no system card; the Hugging Face model card is recorded here and holds a known-limitations paragraph and no safety evaluation",
+    "system_card: Tencent has published no system card for the preview; the Hugging Face model card is recorded here and holds a known-limitations paragraph and no safety evaluation",
     "reasoning.levels: only high and no_think appear in the Hy4 card; Hy3 also had low, and whether Hy4 accepts it is not stated",
-    "max_output and cached_input: from a price aggregator, not a Tencent page; input and output prices are Tencent's as relayed by TechNode, and the yuan list (6 in, 18 out, 0.3 cache hit per million tokens) is relayed by OrcaRouter; no Tencent pricing page was read"
+    "max_output and cached_input: from a price aggregator, not a Tencent page; input and output prices are Tencent's as relayed by TechNode, and the yuan list (6 in, 18 out, 0.3 cache hit per million tokens) is relayed by OrcaRouter; on 2026-12-22 Tencent's own TokenHub pages gave the same 64k output and the prices 0.834, 2.501 and 0.042 [tc-models] [tc-pricing]",
+    "status: Tencent's TokenHub model list marks hy4-preview To Be Discontinued with no date (read 2026-12-22) [tc-models]; the weights remain published"
   ]
 }

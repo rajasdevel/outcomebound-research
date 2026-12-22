@@ -16,6 +16,7 @@ sources:
   - https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen3.8-Flash-Next
   - https://docs.qwencloud.com/developer-guides/accuracy-tuning/text-generation
   - https://docs.qwencloud.com/developer-guides/getting-started/latest-model
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-22)
 ---
 
 # Qwen3.8-Flash-Next
@@ -24,7 +25,9 @@ Qwen3.8-Flash-Next is the open-weight release of Alibaba's Flash-size 3.8 model,
 3.8. It is a mixture-of-experts vision-language model with 125 billion parameters, 6 billion active per token, and a
 further 51 billion parameters of n-gram embeddings held off the accelerator. Alibaba presents it as an experimental
 preview of the architecture planned for Qwen 4, built for cheap long-context agent, coding and office work, and
-points production users to the hosted [Qwen3.8-Flash](qwen3.8-flash.md) [hf-flash-next] [blog-flash-next]. Its
+points production users to the hosted [Qwen3.8-Flash](qwen3.8-flash.md) [hf-flash-next] [blog-flash-next]. [as-of 2026-12-22] The
+Qwen 4 generation has since started, with [Qwen4-Max](qwen4-max.md) and [Qwen4-35B-A3B](qwen4-35b-a3b.md); no Qwen4
+Flash is listed [qc-changelog-1222]. Its
 size sits well below the 397B-A17B Qwen3.7-Plus that its card compares against. Family-wide rules are in the
 [Alibaba README](README.md).
 
@@ -170,7 +173,8 @@ LiveCodeBench v6 91.9 [hf-flash-next].
 - Post-trained long-context scores, given the drop past 256K in the technical report's table.
 - Whether the hosted Flash behaves like these weights; Alibaba says it is based on them with 1M context and built-in
   tools added.
-- How the Qwen 4 architecture preview will change the template and parameters.
+- [as-of 2026-12-22] How close the released Qwen 4 models are to this preview. [Qwen4-35B-A3B](qwen4-35b-a3b.md) has its own template
+  and parameters.
 
 ## Sources
 - [hf-flash-next] https://huggingface.co/Qwen/Qwen3.8-Flash-Next (kind L, read 2026-10-03)
@@ -187,3 +191,4 @@ LiveCodeBench v6 91.9 [hf-flash-next].
 - [sglang-flash-next] https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen3.8-Flash-Next (kind L, read 2026-10-03)
 - [qwencloud-prompting] https://docs.qwencloud.com/developer-guides/accuracy-tuning/text-generation (kind L, read 2026-10-03)
 - [qwencloud-latest-flash] https://docs.qwencloud.com/developer-guides/getting-started/latest-model (kind L, read 2026-10-03)
+- [qc-changelog-1222] https://docs.qwencloud.com/changelog/models (kind L, read 2026-12-22)

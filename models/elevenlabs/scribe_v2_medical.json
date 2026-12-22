@@ -31,10 +31,10 @@
     "languages": [
       "90+ languages, the same as Scribe v2 [el-models]"
     ],
-    "turn_detection": "none: a batch model; Scribe v2 Realtime serves live audio",
+    "turn_detection": "none: a batch model; [as-of 2026-12-22] for live audio see Scribe v3 Live and its medical variant [el-models-1222]",
     "interruption": "not applicable to a transcription model",
     "latency": null,
-    "session_limit": "The same request shape and limits as Scribe v2: up to 10 hours of audio per file in standard mode [el-models] [el-stt-overview]"
+    "session_limit": "The same request shape and limits as Scribe v2: [as-of 2026-12-22] up to 15 hours of audio per file in standard mode [el-models] [el-stt-1222]"
   },
   "reasoning": {
     "control": "none",
@@ -45,7 +45,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "Per hour of audio, not per token: US$0.22 per hour, the same as Scribe v2 [el-pricing-api] [el-models]"
+    "notes": "Per hour of audio, not per token. [as-of 2026-12-22] US$0.20 per hour, the same as Scribe v2 (US$0.22 on 2026-10-03) [el-pricing-1222] [el-models]; the 2026-11-17 changelog limits the price to self-serve and Business plans [el-changelog-1222]"
   },
   "benchmarks": [
     {
@@ -97,6 +97,34 @@
       "id": "el-pricing-api",
       "url": "https://elevenlabs.io/pricing/api",
       "read": "2026-10-03",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-models-1222",
+      "url": "https://elevenlabs.io/docs/overview/models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-stt-1222",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-pricing-1222",
+      "url": "https://elevenlabs.io/pricing/api",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-changelog-1222",
+      "url": "https://elevenlabs.io/docs/changelog",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     }

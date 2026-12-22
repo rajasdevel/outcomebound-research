@@ -10,7 +10,7 @@
   "retires": null,
   "weights": "closed",
   "access": [
-    "Fish Audio API: POST /v1/tts and a WebSocket live endpoint, `model` header s2.1-pro; free development tier `s2.1-pro-free`",
+    "Fish Audio API: POST /v1/tts and a WebSocket live endpoint, `model` header s2.1-pro (or the `model` query parameter or subprotocol pair on a WebSocket from a browser or client app); legacy free tier `s2.1-pro-free`, replaced by `s3-pro-free` and still served (2026-12-22) [fish-deprecations]",
     "Fish Audio web app and Voice Agents platform"
   ],
   "context_window": null,
@@ -33,7 +33,7 @@
     ],
     "turn_detection": null,
     "interruption": null,
-    "latency": "About 90 ms time to first audio on the standard API and about 70 ms for a single request, per the maker's launch post; the models page gives production TTFA and DPA guarantees for the paid model [fish-blog-s21] [fish-models]",
+    "latency": "About 90 ms time to first audio on the standard API and about 70 ms for a single request, per the maker's launch post; TTFA and DPA guarantees need an enterprise agreement (models page, 2026-12-22) [fish-blog-s21] [fish-models-1222]",
     "session_limit": "The text limit per request was not found in the pages read; the server processes text in chunks of 100 to 300 characters (default 300), and the WebSocket takes text events between a start and a stop event [fish-openapi]"
   },
   "reasoning": {
@@ -45,7 +45,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "Per UTF-8 byte of input text: US$15.00 per 1M bytes for `s2.1-pro` and for `s2-pro`; Fish Audio says 1M bytes is about 180,000 English words or about 12 hours of speech [fish-pricing]. `s2.1-pro-free` runs the same model as `s2.1-pro` at US$0 under a fair-use policy, with no latency guarantee, possible data retention for model improvement, and an end date of 2026-11-30 in the launch post [fish-models] [fish-blog-s21]. Voice design costs US$0.01 per successful request [fish-pricing]. Artificial Analysis lists US$15 per 1M characters [aa-tts-board]"
+    "notes": "Per UTF-8 byte of input text: US$15.00 per 1M bytes for `s2.1-pro` and for `s2-pro`; Fish Audio says 1M bytes is about 180,000 English words or about 12 hours of speech [fish-pricing]. [as-of 2026-12-22] With pronunciation dictionary alias rules, the bill counts the text after replacement [fish-pricing-1222]. `s2.1-pro-free` runs the same model as `s2.1-pro` at US$0 under a fair-use policy, with no latency guarantee, possible data retention for model improvement, and an end date of 2026-11-30 in the launch post [fish-models] [fish-blog-s21]. Voice design costs US$0.01 per successful request [fish-pricing]. Artificial Analysis lists US$15 per 1M characters [aa-tts-board]. On 2026-12-22 Fish Audio listed S2.1 Pro as legacy and `s2.1-pro-free` as replaced but still served [fish-models-1222] [fish-deprecations]"
   },
   "benchmarks": [
     {
@@ -141,6 +141,27 @@
       "url": "https://artificialanalysis.ai/text-to-speech",
       "read": "2026-10-04",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "fish-pricing-1222",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "fish-models-1222",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/models-overview",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "fish-deprecations",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/deprecations",
+      "read": "2026-12-22",
+      "kind": "L",
       "quote": null
     }
   ],

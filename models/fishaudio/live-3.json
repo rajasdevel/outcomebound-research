@@ -1,0 +1,123 @@
+{
+  "id": "live-3",
+  "name": "Fish Audio Live 3",
+  "maker": "Fish Audio",
+  "family": "Fish Audio Live",
+  "class": "Fish Audio Live",
+  "generation": "3",
+  "released": "2026-11-10",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Fish Audio Duplex API: wss://api.fish.audio/v1/duplex/converse (generally available 2026-12-07)",
+    "Fish Audio Agent Platform: voice.engine live3 (from 2026-11-10)"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "full",
+    "input_audio": "pcm_s16le mono at 8000, 16000, 24000, 44100 or 48000 Hz, or mulaw at 8000 Hz, in 20 to 100 ms frames [ws]",
+    "output_audio": "PCM at the output_sample_rate (same list; defaults to the input rate) [ws]; configure playback from session.started [duplex]",
+    "voices": "Duplex API: 12 preset reference ids, any Voice Library voice or clone [duplex] [changelog]. Agent Platform: 8 built-in English-only voices, or a Voice Library voice or clone [agent-voice]",
+    "languages": [
+      "en",
+      "zh",
+      "ja",
+      "es",
+      "pt",
+      "fr",
+      "de",
+      "ko"
+    ],
+    "turn_detection": "server-side: turn.eager, turn.resumed, turn.committed; optional audio-only mode (turns.transcription false) with turns.eagerness default or low [ws]",
+    "interruption": "the model decides whether caller sound is an interruption or a backchannel; reply.interrupted and reply.done report heard_text [duplex] [agent-voice]",
+    "latency": null,
+    "session_limit": "30 minutes (1,800 s) [pricing]; idle timeout 30 s without caller audio, 300 s while paused [ws]"
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "US$1.00 per session hour, from session.started until close, silence and listen.pause time included, billed per second and rounded up to the whole second (idle timeout 300 s while paused [ws]); the language model is the caller's own cost [pricing] [duplex]"
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://docs.fish.audio/features/duplex-api",
+    "https://docs.fish.audio/agents/build/voice-language"
+  ],
+  "system_card": null,
+  "model_page": "https://docs.fish.audio/features/duplex-api",
+  "sources": [
+    {
+      "id": "duplex",
+      "url": "https://docs.fish.audio/features/duplex-api",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ws",
+      "url": "https://docs.fish.audio/api-reference/endpoint/websocket/duplex-api-converse",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "agent-voice",
+      "url": "https://docs.fish.audio/agents/build/voice-language",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://docs.fish.audio/developer-guide/getting-started/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cekura-wf",
+      "url": "https://benchmarks.cekura.ai/voice-agent-workflows",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not applicable to the caller-supplied-LLM design; not published",
+    "max_output: not published",
+    "system_card: no system card or model card found",
+    "voice.latency: the sources read give no figure for Live 3 alone; the 1.33 s that Cekura reports is for the whole Agent Platform with a primary and a fallback external language model [cekura-wf], see the model file",
+    "pricing_usd_per_mtok: the unit differs (US$ per session hour), see notes",
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no independent run found",
+    "Terminal-Bench 4.0: not applicable to a speech model; no independent run found",
+    "Artificial Analysis Intelligence Index: not applicable to a speech model; no independent run found",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech model; no independent run found",
+    "METR 50% time horizon: not applicable to a speech model; no independent run found",
+    "benchmarks: the sources read give no maker or independent benchmark of Live 3 alone; Cekura scores Fish's Agent Platform with the Live 3 engine and a primary and a fallback external language model, which is reported in the model file and not recorded as a model score [cekura-wf]"
+  ]
+}

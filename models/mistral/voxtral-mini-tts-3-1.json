@@ -1,0 +1,277 @@
+{
+  "id": "voxtral-mini-tts-3-1",
+  "name": "Voxtral Mini TTS 3.1",
+  "maker": "Mistral",
+  "family": "Voxtral 3",
+  "class": "Voxtral TTS",
+  "generation": "3.1",
+  "released": "2026-12-21",
+  "status": "preview",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Mistral API: POST /v1/audio/speech (complete file, or server-sent chunks with stream) and the WebSocket wss://api.mistral.ai/v1/audio/speech/realtime; model id voxtral-mini-tts-3-1 [m31-page] [m-realtime]",
+    "Mistral AI Studio playground [m31-page]"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "none",
+    "input_audio": "Text with optional inline tags; optional ref_audio clip for zero-shot cloning (MP3 or WAV, base64, up to 30 seconds) [m-cloning] [m-limits]",
+    "output_audio": "mp3 (offline default), wav (realtime default), pcm, flac or opus; mono at 24 kHz [m-formats] [m-realtime]",
+    "voices": "43 preset voices (7 new in 3.1), the Voxtral 2 preset IDs, zero-shot clones, saved voices and professional voice clones [m31-release] [m-voices]",
+    "languages": [
+      "39 languages with 50+ regional dialects; preset voices cover 22 of them; an optional language field forces one, except Urdu and Luxembourgish [m31-release] [m-languages]",
+      "Emotion, pace and disfluency tags work in English and are untested but expected to work in French, German, Spanish, Italian, Portuguese and Hindi [m-tags]"
+    ],
+    "turn_detection": "Not applicable; a synthesis model does not listen",
+    "interruption": "Not a conversation model; in a realtime session input_text.flush ends one generation and input_text.end closes the session [m-realtime]",
+    "latency": null,
+    "session_limit": null
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "Per character, not per token: US$13 per million input characters on the model page, the release note and the API pricing page [m31-page] [m31-release] [m-pricing]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech Arena Elo (Provider Voice leaderboard)",
+      "score": 1344,
+      "setting": "accent and category All; rank 3 (range 1 to 5), 95% interval 1327 to 1361, 1,775 samples, 8 voices; Voxtral 3 TTS shows 1212 on the same board the same day",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa-pv",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Speech Arena Elo (Controlled Voice leaderboard, cloned voices)",
+      "score": 1168,
+      "setting": "English US and UK, category All; rank 10 (range 9 to 13), 95% interval 1152 to 1184, 1,652 samples; Voxtral 3 TTS shows 1075 on the same board the same day",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa-cv",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.mistral.ai/studio/audio/text-to-speech/emotion-tags",
+    "https://docs.mistral.ai/studio/audio/text-to-speech/generate-speech",
+    "https://docs.mistral.ai/studio/audio/text-to-speech/voice-cloning",
+    "https://docs.mistral.ai/studio/audio/concepts/voices",
+    "https://docs.mistral.ai/studio/audio/text-to-speech/custom-pronunciation"
+  ],
+  "system_card": null,
+  "model_page": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+  "sources": [
+    {
+      "id": "m31-page",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-1",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m31-release",
+      "url": "https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-generate",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/generate-speech",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-tags",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/emotion-tags",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-style",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/style-instructions",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": "Style instructions are not available at launch."
+    },
+    {
+      "id": "m-voices",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/voices",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-cloning",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/voice-cloning",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-pronunciation",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/custom-pronunciation",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-realtime",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/speak-in-realtime",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-stream",
+      "url": "https://docs.mistral.ai/studio/audio/text-to-speech/stream-speech",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-voices-concept",
+      "url": "https://docs.mistral.ai/studio/audio/concepts/voices",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-formats",
+      "url": "https://docs.mistral.ai/studio/audio/specs-and-limits/audio-formats",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-languages",
+      "url": "https://docs.mistral.ai/studio/audio/specs-and-limits/languages",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-limits",
+      "url": "https://docs.mistral.ai/studio/audio/specs-and-limits/limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-migrate2",
+      "url": "https://docs.mistral.ai/studio/audio/migrate-from-voxtral-2",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-apiref",
+      "url": "https://docs.mistral.ai/llms/api/endpoint/audio/speech/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": "Deprecated: contextual TTS is no longer supported."
+    },
+    {
+      "id": "m-lifecycle",
+      "url": "https://docs.mistral.ai/inference/model-lifecycle",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-marking",
+      "url": "https://docs.mistral.ai/resources/ai-act-output-marking",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-pricing",
+      "url": "https://docs.mistral.ai/inference/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-known",
+      "url": "https://docs.mistral.ai/llms/resources/known-limitations/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m30-page",
+      "url": "https://docs.mistral.ai/models/voxtral-mini-tts-3-0",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "m-hf",
+      "url": "https://huggingface.co/api/models?author=mistralai&search=Voxtral",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "aa-pv",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-cv",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-tts",
+      "url": "https://artificialanalysis.ai/text-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not applicable to a synthesis model; no input-length limit was found in the pages read",
+    "max_output: not published",
+    "retires: no retirement is announced",
+    "voice.latency: the pages read give no figure for 3.1, and Artificial Analysis had no latency data for it [m31-page] [aa-tts]",
+    "voice.session_limit: the realtime page states no maximum session length",
+    "weights: none found; the Hugging Face listing of Mistral's Voxtral repositories shows no Voxtral 3.x speech synthesis model [m-hf]",
+    "pricing_usd_per_mtok: the unit differs; the price is per million input characters, not per token",
+    "access: the 3.1 page lists no -latest or -3 alias, while the 3.0 page still lists voxtral-mini-tts-latest and voxtral-mini-tts-3; the lifecycle page says a major alias follows the latest minor version [m31-page] [m30-page] [m-lifecycle]",
+    "prompting_guides: the guides are shared across versions, their examples still name voxtral-mini-tts-3-0, and they do not say which limits or tag values apply to which version",
+    "system_card: no system card or model card for Voxtral 3.1 was found in the release note, model page or audio guides",
+    "benchmarks: no maker score for 3.1 was found; Artificial Analysis shows no Pronunciation Robustness result for 3.1 [aa-tts]",
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech synthesis model; no run found",
+    "Terminal-Bench 4.0: not applicable to a speech synthesis model; no run found",
+    "Artificial Analysis Intelligence Index: not applicable; speech synthesis models are on the text-to-speech leaderboards",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech synthesis model",
+    "METR 50% time horizon: not applicable to a speech synthesis model"
+  ]
+}

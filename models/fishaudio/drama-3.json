@@ -1,0 +1,202 @@
+{
+  "id": "drama-3",
+  "name": "Fish Audio Drama 3",
+  "maker": "Fish Audio",
+  "family": "Fish Audio Drama",
+  "class": "Fish Audio Drama",
+  "generation": "3",
+  "released": "2026-10-13",
+  "status": "ga",
+  "retires": null,
+  "weights": "open (Fish Audio Community License 1.0)",
+  "access": [
+    "Fish Audio API: POST /v1/tts and POST /v1/audio/infill, `model` header drama-3; the WebSocket schema also lists it",
+    "Fish Audio web app",
+    "self-hosted from Hugging Face fishaudio/drama-3 (SGLang-Omni or vLLM-Omni)"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "none",
+    "input_audio": "hosted: reference audio for cloning, and recordings for the infill endpoint; text carries directions and tags",
+    "output_audio": "wav, pcm, mp3 (64, 128 or 192 kbps) and opus (automatic by default, or 24 to 64 kbps); sample rate is the format default (44.1 kHz, 48 kHz for opus) unless set [openapi]",
+    "voices": "Voice Library voices, saved voice models or inline reference audio; up to 16 speaker tags in the open weights [hf-card]",
+    "languages": [
+      "the sources read give no language list for the hosted model; the weights card tags 83 language codes, including en, zh, ja, ko, es, pt, ar, ru, fr, de [hf-card]"
+    ],
+    "turn_detection": null,
+    "interruption": null,
+    "latency": "Self-hosted, one H200, streaming, concurrency 1: time to first audio p50 88.9 ms (maker) [hf-card]. Cekura, preview entry: 321 ms non-streaming, 650 ms streaming median [cekura]. Artificial Analysis: time to first audio 260 ms average, 257 ms median, page data, last 7 days [aa]",
+    "session_limit": null
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "US$50.00 per 1M UTF-8 bytes of input text; pronunciation dictionary alias rules can change the billed length (the US$10 launch price ended 2026-12-14) [pricing]. Artificial Analysis lists US$15 per 1M characters [aa]; Cekura lists US$50 per 1M characters [cekura]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis quality Elo (text to speech, Provider Voice page)",
+      "score": 1279.35,
+      "setting": "blind listener votes; 95% interval 1265.35 to 1293.35; leaderboard data as read; read from the page's data",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Pronunciation Robustness (English, percent of spans passed)",
+      "score": 94.6,
+      "setting": "human reviewers, 2041 of 2157 spans, one voice (Dax), prompts sent as written; read from the page's data; voice name from the methodology page [aa-method]",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Cekura text to speech: hard parts read right (percent)",
+      "score": 97.3,
+      "setting": "entry labelled Drama 3 (preview); voice Delia; speech-to-text estimate; numbers and shorthand subscore 95; 104 sentences, three reads; page updated 2026-12-03",
+      "harness": "Cekura CK-TTS Auto",
+      "measured_by": "independent",
+      "source": "cekura",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Cekura text to speech: predicted naturalness (out of 5)",
+      "score": 4.54,
+      "setting": "entry labelled Drama 3 (preview); predicted listening score",
+      "harness": "Cekura CK-TTS Auto",
+      "measured_by": "independent",
+      "source": "cekura",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Step-Audio-Edit style accuracy after three revisions (percent)",
+      "score": 81.8,
+      "setting": "voice-cloned takes revised by a note; judged by Gemini-2.5-Pro",
+      "harness": "maker's run of the benchmark protocol",
+      "measured_by": "maker",
+      "source": "report",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Step-Audio-Edit emotion accuracy after three revisions (percent)",
+      "score": 58.2,
+      "setting": "voice-cloned takes revised by a note; judged by Gemini-2.5-Pro; Step-Audio-EditX reports 69.3",
+      "harness": "maker's run of the benchmark protocol",
+      "measured_by": "maker",
+      "source": "report",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.fish.audio/features/text-to-speech/drama-3",
+    "https://docs.fish.audio/features/text-to-speech/audio-infill",
+    "https://docs.fish.audio/developer-guide/core-features/emotions",
+    "https://docs.fish.audio/developer-guide/core-features/fine-grained-control"
+  ],
+  "system_card": "https://huggingface.co/fishaudio/drama-3",
+  "model_page": "https://docs.fish.audio/features/text-to-speech/drama-3",
+  "sources": [
+    {
+      "id": "guide",
+      "url": "https://docs.fish.audio/features/text-to-speech/drama-3",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://docs.fish.audio/developer-guide/getting-started/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "openapi",
+      "url": "https://docs.fish.audio/api-reference/openapi.json",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-card",
+      "url": "https://huggingface.co/fishaudio/drama-3",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-license",
+      "url": "https://huggingface.co/fishaudio/drama-3/blob/main/LICENSE",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "report",
+      "url": "https://arxiv.org/abs/2610.18010",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/text-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cekura",
+      "url": "https://benchmarks.cekura.ai/text-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/text-to-speech/pronunciation-robustness-overview",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not applicable to a synthesis model",
+    "max_output: no per-request text or audio limit found in the pages read",
+    "voice.turn_detection: not applicable; a synthesis model does not listen",
+    "voice.interruption: not applicable; a synthesis model does not take turns",
+    "voice.session_limit: no session limit found for the synthesis WebSocket or HTTP route",
+    "pricing_usd_per_mtok: the unit differs (US$ per 1M UTF-8 bytes), see notes",
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
+    "Terminal-Bench 4.0: not applicable to a speech model",
+    "Artificial Analysis Intelligence Index: not applicable to a speech model",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech model",
+    "METR 50% time horizon: not applicable to a speech model"
+  ]
+}

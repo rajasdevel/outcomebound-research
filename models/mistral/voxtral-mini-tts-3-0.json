@@ -27,7 +27,7 @@
   },
   "voice": {
     "duplex": "none",
-    "input_audio": "Text with optional inline tags; optional audio: a ref_audio clip for zero-shot cloning (MP3 or WAV, base64, a few seconds to a few minutes) or conversation_history turns with base64 audio for contextual delivery [mistral-tts-formats] [mistral-tts-generate]",
+    "input_audio": "Text with optional inline tags; optional audio: a ref_audio clip for zero-shot cloning (MP3 or WAV, base64, a few seconds to a few minutes on 2026-10-31; [as-of 2026-12-22] the limits page shared between versions gives up to 30 seconds, not confirmed for the 3.0 id [ms-limits-1222]). conversation_history (contextual delivery) is no longer supported [ms-apiref-1222] [mistral-tts-formats] [mistral-tts-generate]",
     "output_audio": "mp3 (offline default), wav (realtime default), pcm, flac or opus; mono at 24 kHz [mistral-tts-formats] [mistral-tts-realtime]",
     "voices": "36 Voxtral 3 preset voices (realtime default voice_447), the 30 Voxtral 2 preset IDs (4 speakers, one ID per emotion), zero-shot clones and saved voices, and professional voice cloning from 30 minutes to 3 hours of audio [mistral-tts-voices] [mistral-voices-concept]",
     "languages": [
@@ -53,12 +53,12 @@
   "benchmarks": [
     {
       "name": "Artificial Analysis Speech Arena Elo (provider voice leaderboard)",
-      "score": 1223,
-      "setting": "blind listener votes on each provider's own voices; accent and category set to All; rank 15 (range 13 to 19), 95% interval 1209 to 1237, 2,008 samples, 8 voices; listed as Voxtral 3 TTS; the page's per-accent and per-category boards give other values",
+      "score": 1212,
+      "setting": "blind listener votes on each provider's own voices; accent and category set to All; [as-of 2026-12-22] rank 23 (range 19 to 24), 95% interval 1200 to 1224, 2,984 samples, 8 voices (1223 on 2026-10-31); listed as Voxtral 3 TTS; the page's per-accent and per-category boards give other values",
       "harness": "Artificial Analysis Speech Arena",
       "measured_by": "independent",
-      "source": "aa-tts-board",
-      "read": "2026-10-31"
+      "source": "aa-pv-1222",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -216,6 +216,48 @@
       "read": "2026-10-31",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "ms-rel31-1222",
+      "url": "https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ms-tags-1222",
+      "url": "https://docs.mistral.ai/llms/studio/audio/text-to-speech/emotion-tags/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ms-limits-1222",
+      "url": "https://docs.mistral.ai/llms/studio/audio/specs-and-limits/limits/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ms-generate-1222",
+      "url": "https://docs.mistral.ai/llms/studio/audio/text-to-speech/generate-speech/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ms-apiref-1222",
+      "url": "https://docs.mistral.ai/llms/api/endpoint/audio/speech/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-pv-1222",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-31",
@@ -227,7 +269,7 @@
     "voice.languages: the docs say 35 languages, while the language table lists 38 languages (English as two rows) [mistral-tts-languages]",
     "voice.voices: the voice library lists 7 UK English and 4 US English Voxtral 3 voices, while the language table counts 6 and 4 [mistral-tts-voices] [mistral-tts-languages]",
     "pricing_usd_per_mtok: the unit differs; the price is per million input characters, not per token",
-    "prompting_guides: the guides disagree on pace tags; the model page and the limits page give two values (slow, fast), while the tag page lists five (very-slow, slow, moderate, fast, very-fast) [mistral-tts3-page] [mistral-tts-limits] [mistral-tts-tags]",
+    "prompting_guides: the guides are shared between versions and most do not say which values apply to the 3.0 id; [as-of 2026-12-22] they give 29 emotion values, five pace values, expressiveness 1.0 to 4.0 and 77 phonemes [ms-tags-1222] [ms-limits-1222]",
     "access: the migration page says voxtral-mini-tts-latest will point to Voxtral 3 within a month of general availability, while the model page already lists the alias [mistral-migrate-voxtral2] [mistral-tts3-page]",
     "system_card: Mistral publishes no system card or model card for the Voxtral 3 models in the pages read",
     "benchmarks: the launch post gives only charts of Mistral-run and vendor-run tests (Voice Code Bench by BeSimple AI, internal evaluations judged by gemini-3.8-flash) without per-model figures in its text, so no maker score is recorded; the one independent figure is the Artificial Analysis Speech Arena Elo [mistral-voxtral3-post] [aa-tts-board]",

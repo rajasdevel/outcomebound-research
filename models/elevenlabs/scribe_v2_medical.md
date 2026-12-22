@@ -10,11 +10,15 @@ sources:
   - https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode
   - https://elevenlabs.io/pricing/api
   - https://artificialanalysis.ai/speech-to-text
+  - https://elevenlabs.io/docs/overview/models (read 2026-12-22)
+  - https://elevenlabs.io/docs/overview/capabilities/speech-to-text (read 2026-12-22)
+  - https://elevenlabs.io/pricing/api (read 2026-12-22)
+  - https://elevenlabs.io/docs/changelog (read 2026-12-22)
 ---
 
 # Scribe v2 Medical
 
-Scribe v2 Medical is a batch transcription model of the Scribe Medical class, generation 2. It is a fine-tune of Scribe v2 for clinical audio. ElevenLabs says it recognises drug names, anatomy, pathology and clinical dictation better, and matches Scribe v2 on everyday speech. The changelog entry of 2026-09-11 announced general availability [el-models] [el-changelog-scribe-med]. Family-wide rules are in the [ElevenLabs README](README.md). The request fields are those of [Scribe v2](scribe_v2.md).
+Scribe v2 Medical is a batch transcription model of the Scribe Medical class, generation 2. It is a fine-tune of Scribe v2 for clinical audio. ElevenLabs says it recognises drug names, anatomy, pathology and clinical dictation better, and matches Scribe v2 on everyday speech. The changelog entry of 2026-09-11 announced general availability [el-models] [el-changelog-scribe-med]. Family-wide rules are in the [ElevenLabs README](README.md). The request fields are those of [Scribe v2](scribe_v2.md). [as-of 2026-12-22] For healthcare voice agents there is now a live model, `scribe_v3_live_medical`, covered in the [Scribe v3 Live file](scribe_v3_live.md#scribe-v3-live-medical). For medical transcription through the API, the maker still points to this model [el-models-1222].
 
 ## At a glance
 
@@ -38,12 +42,12 @@ Scribe v2 Medical is a batch transcription model of the Scribe Medical class, ge
 | Voice output audio | none: the output is text, with word timestamps, speaker labels and entities including protected health information categories |
 | Voices | unknown |
 | Voice languages | 90+ languages, the same as Scribe v2 [el-models] |
-| Turn detection | none: a batch model; Scribe v2 Realtime serves live audio |
+| Turn detection | none: a batch model; [as-of 2026-12-22] for live audio see Scribe v3 Live and its medical variant [el-models-1222] |
 | Interruption | not applicable to a transcription model |
 | Voice latency | unknown |
-| Session limit | The same request shape and limits as Scribe v2: up to 10 hours of audio per file in standard mode [el-models] [el-stt-overview] |
+| Session limit | The same request shape and limits as Scribe v2: [as-of 2026-12-22] up to 15 hours of audio per file in standard mode [el-models] [el-stt-1222] |
 | Reasoning control | none |
-| Price | unknown per Mtok; Per hour of audio, not per token: US$0.22 per hour, the same as Scribe v2 [el-pricing-api] [el-models] |
+| Price | unknown per Mtok; Per hour of audio, not per token. [as-of 2026-12-22] US$0.20 per hour, the same as Scribe v2 (US$0.22 on 2026-10-03) [el-pricing-1222] [el-models]; the 2026-11-17 changelog limits the price to self-serve and Business plans [el-changelog-1222] |
 | Key benchmarks | none recorded |
 | Other benchmarks | Maker claim: fewer transcription errors on clinical audio than Scribe v2 (percent fewer): 35 (maker claim on the models page; no dataset or method is stated, ElevenLabs, maker) [el-models](https://elevenlabs.io/docs/overview/models) |
 | Prompting guides | [elevenlabs.io/docs/overview/capabilities/speech-to-text](https://elevenlabs.io/docs/overview/capabilities/speech-to-text); [elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting](https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting) |
@@ -69,11 +73,11 @@ None. ElevenLabs describes no reasoning control for Scribe v2 Medical.
 
 ### Output: format, length, tone
 
-The output is a transcript as for Scribe v2. The limits are those of Scribe v2: up to 10 hours of audio in standard mode [el-models] [el-stt-overview].
+The output is a transcript as for Scribe v2. The limits are those of Scribe v2: [as-of 2026-12-22] up to 15 hours of audio in standard mode (10 hours on 2026-10-03) [el-models] [el-stt-1222].
 
 ### Tools and agents
 
-Not applicable. It is a batch model. For live clinical audio the models page points to Scribe v2 Realtime [el-models].
+Not applicable. It is a batch model. For live clinical audio the models page points to Scribe v2 Realtime [el-models]. [as-of 2026-12-22] It still says so, but that model is now succeeded by [Scribe v3 Live](scribe_v3_live.md), and healthcare voice agents have `scribe_v3_live_medical` [el-models-1222].
 
 ### Coding
 
@@ -97,7 +101,7 @@ As for Scribe v2. The model is HIPAA-eligible. Business Associate Agreements are
 
 ### Migrating from the previous generation
 
-There is no earlier medical model. To move from Scribe v2, change `model_id`. The price stays at US$0.22 per hour [el-models] [el-pricing-api].
+There is no earlier medical model. To move from Scribe v2, change `model_id`. The price is the same as for Scribe v2: [as-of 2026-12-22] US$0.20 per hour on self-serve and Business plans (US$0.22 on 2026-10-03) [el-models] [el-pricing-1222].
 
 ## What the system card reports
 
@@ -115,7 +119,7 @@ None independent. Maker claim: 35% fewer errors than Scribe v2 on clinical audio
 
 - The dataset and method behind the 35% claim.
 - Independent error rates on clinical audio, drug names and accented speech.
-- Whether realtime clinical transcription is planned. The models page calls this model batch only.
+- Independent evidence for `scribe_v3_live_medical`, the realtime clinical model [as-of 2026-12-22] [el-models-1222].
 
 ## Sources
 
@@ -127,3 +131,10 @@ None independent. Maker claim: 35% fewer errors than Scribe v2 on clinical audio
 - [el-zrm] https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode (kind L, read 2026-10-03)
 - [el-pricing-api] https://elevenlabs.io/pricing/api (kind L, read 2026-10-03)
 - [aa-stt-board] https://artificialanalysis.ai/speech-to-text (kind M, read 2026-10-03)
+
+Sources added for the claims dated 2026-12-22:
+
+- [el-models-1222] https://elevenlabs.io/docs/overview/models (kind L, read 2026-12-22)
+- [el-stt-1222] https://elevenlabs.io/docs/overview/capabilities/speech-to-text (kind L, read 2026-12-22)
+- [el-pricing-1222] https://elevenlabs.io/pricing/api (kind L, read 2026-12-22)
+- [el-changelog-1222] https://elevenlabs.io/docs/changelog (kind L, read 2026-12-22)

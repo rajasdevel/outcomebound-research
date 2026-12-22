@@ -69,21 +69,21 @@
     },
     {
       "name": "Artificial Analysis Speech Agent Arena preference Elo",
-      "score": 974,
-      "setting": "leaderboard row 'Nova 2.0 Sonic (Mar 2026)'; Elo anchored with GPT Realtime 1.5 at 1000",
+      "score": 970,
+      "setting": "leaderboard row 'Nova 2.0 Sonic (Mar 2026)'; Elo anchored with GPT Realtime 1.5 at 1000; the page showed 974 on 2026-10-03",
       "harness": "Artificial Analysis speech-to-speech evaluation",
       "measured_by": "independent",
-      "source": "aa-speech-to-speech",
-      "read": "2026-10-03"
+      "source": "aa-arena",
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis Speech Agent Arena task success rate",
-      "score": 57.1,
-      "setting": "leaderboard row 'Nova 2.0 Sonic (Mar 2026)'",
+      "score": 64.7,
+      "setting": "leaderboard row 'Nova 2.0 Sonic (Mar 2026)'; the page showed 57.1 on 2026-10-03",
       "harness": "Artificial Analysis speech-to-speech evaluation",
       "measured_by": "independent",
-      "source": "aa-speech-to-speech",
-      "read": "2026-10-03"
+      "source": "aa-arena",
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis time to first audio on Big Bench Audio (seconds; lower is better)",
@@ -266,6 +266,13 @@
       "id": "aa-speech-to-speech",
       "url": "https://artificialanalysis.ai/speech-to-speech",
       "read": "2026-10-03",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-arena",
+      "url": "https://artificialanalysis.ai/speech-to-speech/arena",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },

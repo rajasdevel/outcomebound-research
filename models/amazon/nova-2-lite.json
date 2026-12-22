@@ -1,0 +1,424 @@
+{
+  "id": "nova-2-lite",
+  "name": "Amazon Nova 2 Lite",
+  "maker": "Amazon",
+  "family": "Amazon Nova 2",
+  "class": "Nova Lite",
+  "generation": "2",
+  "released": "2025-12-02",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Amazon Bedrock bedrock-runtime (Converse and Invoke, with streaming): model id amazon.nova-2-lite-v1:0; geo inference ids us.amazon.nova-2-lite-v1:0, eu.amazon.nova-2-lite-v1:0 and jp.amazon.nova-2-lite-v1:0; global id global.amazon.nova-2-lite-v1:0",
+    "Supervised and reinforcement fine-tuning on Amazon Bedrock and SageMaker AI"
+  ],
+  "context_window": 1000000,
+  "max_output": 64000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video",
+      "documents (Converse)"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.3,
+    "output": 2.5,
+    "cached_input": 0.075,
+    "notes": "AWS price list, us-east-1 source, on-demand standard. Figures are the global cross-region profile. The plain (non-global) usage type is $0.33 in, $2.75 out, $0.0825 cache read. Source Region changes the rate: the global profile from eu-north-1 is $0.33 in, $2.72 out. Cache write is listed at $0. Batch and Flex: $0.165/$1.375 plain, $0.15/$1.25 global. Priority: $0.5775/$4.8125 plain, $0.525/$4.375 global. Web grounding $0.03 per request [aws-price-list]"
+  },
+  "benchmarks": [
+    {
+      "name": "Terminal-Bench 2.1 (Artificial Analysis run)",
+      "score": 16.1,
+      "setting": "high reasoning effort; percent; 89 tasks, pass@1 across 3 repeats",
+      "harness": "Terminus 2 (E2B), Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-nova-2-lite",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau2-bench Telecom (Artificial Analysis)",
+      "score": 72.8,
+      "setting": "high reasoning effort, value from page data; percent; medium 75.7, low 71.9, non-reasoning 62.0; 114 tasks, 3 repeats, pass@1",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
+      "measured_by": "independent",
+      "source": "aa-nova-2-lite",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "IFBench (Artificial Analysis)",
+      "score": 70.7,
+      "setting": "high; percent; medium 68.5, low 61.2, non-reasoning 40.5; 294 questions, 5 repeats, pass@1, official IFBench code",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
+      "measured_by": "independent",
+      "source": "aa-nova-2-lite",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "GPQA Diamond (Artificial Analysis)",
+      "score": 81.1,
+      "setting": "high; percent; medium 76.8, low 69.8, non-reasoning 60.3; 198 questions, pass@1, repeats not stated",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
+      "measured_by": "independent",
+      "source": "aa-nova-2-lite",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Humanity's Last Exam (Artificial Analysis)",
+      "score": 11.6,
+      "setting": "high; percent; medium 9.0, low 4.0, non-reasoning 2.9; 2,158 text-only questions, pass@1, repeats not stated",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
+      "measured_by": "independent",
+      "source": "aa-nova-2-lite",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-LCR v1.1 long-context reasoning (Artificial Analysis)",
+      "score": 60.3,
+      "setting": "high; percent; medium 60.0, low 54.3, non-reasoning 18.7; 100 questions, pass@1, repeats not stated",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
+      "measured_by": "independent",
+      "source": "aa-nova-2-lite",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "GDPval-AA v2.1 (Artificial Analysis, Elo)",
+      "score": 376,
+      "setting": "high; the only level with a value; 220 tasks, 1 repeat",
+      "harness": "Stirrup (E2B), Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-nova-2-lite",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Time to first answer token (seconds; lower is better)",
+      "score": 15.7,
+      "setting": "high; medium 17.4, low 9.4, non-reasoning 1.6",
+      "harness": "Artificial Analysis measurement of Amazon's API; no harness named",
+      "measured_by": "independent",
+      "source": "aa-nova-2-lite",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vectara HHEM hallucination rate in summaries (percent; lower is better)",
+      "score": 5.1,
+      "setting": "answer rate 99.6 percent; HHEM-2.3 board, updated 2026-11-30; reasoning setting not stated in the table",
+      "harness": "Vectara hallucination leaderboard",
+      "measured_by": "independent",
+      "source": "vectara-hhem",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Cisco multi-turn jailbreak attack success rate (percent; lower is better)",
+      "score": 7.89,
+      "setting": "base model, in Cisco's wording; 15-model cohort; reasoning setting for this model not read",
+      "harness": "Cisco AI Threat Intelligence evaluation",
+      "measured_by": "third-party-vendor",
+      "source": "cisco-multiturn",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Cisco single-turn jailbreak attack success rate (percent; lower is better)",
+      "score": 34.05,
+      "setting": "base model, in Cisco's wording; reasoning setting for this model not read",
+      "harness": "Cisco AI Threat Intelligence evaluation",
+      "measured_by": "third-party-vendor",
+      "source": "cisco-multiturn",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Verified",
+      "score": 53.6,
+      "setting": "percent; reasoning setting not stated",
+      "harness": "AWS technical report",
+      "measured_by": "maker",
+      "source": "nova-tech-report",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Verified with inference-time scaling",
+      "score": 64.5,
+      "setting": "percent; test-time scaling and internal agent scaffold",
+      "harness": "AWS internal agentic scaffold",
+      "measured_by": "maker",
+      "source": "nova-tech-report",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 1.0",
+      "score": 32.5,
+      "setting": "percent; reasoning setting not stated",
+      "harness": "AWS technical report",
+      "measured_by": "maker",
+      "source": "nova-tech-report",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau2-bench Verified Retail",
+      "score": 76.5,
+      "setting": "percent, average of 3",
+      "harness": "AWS technical report",
+      "measured_by": "maker",
+      "source": "nova-tech-report",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau2-bench Verified Airline",
+      "score": 64.8,
+      "setting": "percent, average of 3",
+      "harness": "AWS technical report",
+      "measured_by": "maker",
+      "source": "nova-tech-report",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "BFCL v4 overall function calling",
+      "score": 60.3,
+      "setting": "percent",
+      "harness": "AWS technical report",
+      "measured_by": "maker",
+      "source": "nova-tech-report",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "MCP Atlas pass rate",
+      "score": 24.6,
+      "setting": "percent, blind evaluation as AWS describes it",
+      "harness": "AWS technical report",
+      "measured_by": "maker",
+      "source": "nova-tech-report",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.aws.amazon.com/nova/latest/nova2-userguide/create-precise-prompts.html",
+    "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-system-role.html",
+    "https://docs.aws.amazon.com/nova/latest/nova2-userguide/advanced-prompting-techniques.html",
+    "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-multimodal.html",
+    "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-tools-function.html"
+  ],
+  "system_card": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html",
+  "model_page": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html",
+  "sources": [
+    {
+      "id": "bedrock-card-nova-2-lite",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-whats-new",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/whats-new.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-converse",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-converse-api.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-invoke",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-invoke-api.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-schema",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/request-response-schema.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-thinking",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-tools",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-tools.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-tool-prompting",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-tools-function.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-grounding",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/web-grounding.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-precise-prompts",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/create-precise-prompts.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-system-role",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-system-role.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-focus",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-bring-focus.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-examples",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-provide-examples.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-advanced",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/advanced-prompting-techniques.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-multimodal-prompting",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-multimodal.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-multimodal",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-multimodal-models.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-security-prompting",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-security.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-moderation-prompting",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/prompting-content-moderation.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-troubleshooting",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/troubleshooting.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "service-card-2-lite",
+      "url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-tech-report",
+      "url": "https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aws-price-list",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-nova-2-lite",
+      "url": "https://artificialanalysis.ai/models/nova-2-0-lite",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vectara-hhem",
+      "url": "https://github.com/vectara/hallucination-leaderboard",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cisco-multiturn",
+      "url": "https://blogs.cisco.com/ai/proprietary-problems",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "agent-injection-competition",
+      "url": "https://arxiv.org/pdf/2603.15714",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "SWE-Bench Pro: no Nova row on Scale's public V2 page, HARD or Full view, as saved 2026-12-22, and none in the AWS report",
+    "Terminal-Bench 4.0: no row on tbench.ai and no 4.0 value on Artificial Analysis; other Terminal-Bench versions are recorded above",
+    "Artificial Analysis Intelligence Index: the model page shows no value (read 2026-12-22)",
+    "Artificial Analysis Coding Agent Index: no Nova row found",
+    "Artificial Analysis runs: the model page gives no run date, method version or per-result provider (it lists one provider, Amazon Bedrock); harness, task counts and repeats come from the methodology page as read 2026-12-22",
+    "METR 50% time horizon: none found; AWS says METR reviewed its AI R&D evaluation",
+    "reasoning.default: extended thinking is off by default, so no effort level is the default",
+    "retires: no retirement announced; the Bedrock card gives end of life no sooner than 2026-12-02 with at least 6 months of legacy",
+    "context_window: the Bedrock card says 1M tokens; 1,000,000 recorded",
+    "max_output: the Bedrock card says 64K; the guide gives 65,000, 5,000 and up to 128K at high effort on other pages; 64,000 recorded",
+    "released: Artificial Analysis shows 2025-10-29; the AWS date is recorded",
+    "modalities: the request schema page says image and video are not supported for this model; the Bedrock card and the multimodal page say they are"
+  ]
+}

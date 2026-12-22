@@ -1,0 +1,277 @@
+{
+  "id": "jev-1.16.0",
+  "name": "Jev 1.16",
+  "maker": "TypeSafe AI",
+  "family": "Jev",
+  "class": "Jev",
+  "generation": "1.16",
+  "released": "2026-12-16",
+  "status": "preview",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "TypeSafe API: POST https://api.typesafe.ai/v1/systemone, or api.us.typesafe.ai for US-only processing, with model jev-1.16.0 or the alias jev-preview [ts-models] [ts-regions]",
+    "Netlify AI Gateway [netlify-jev116]",
+    "OpenRouter, as typesafe/jev-1.16 [openrouter-jev116]"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "image"
+    ],
+    "output": [
+      "decision"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.042,
+    "output": 0.0,
+    "cached_input": null,
+    "notes": "Standard rate. Introductory 50% off (US$0.021) through 2026-12-31 UTC; the standard rate applies from 2027-01-01 00:00 UTC. The US-only endpoint costs 1.1 times the rate [ts-models] [ts-regions]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Decision Index v2.1",
+      "score": 73.3,
+      "setting": "rank 12 of 37 on the model page on the read date; 58.8 on the accuracy index in the page data; Jev 1.14 scores 66.2 on the index page",
+      "harness": "Artificial Analysis Decision Index v2.1, provider TypeSafe",
+      "measured_by": "independent",
+      "source": "aa-jev116",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Decision Index v2.1, Brier score (lower is better)",
+      "score": 0.174,
+      "setting": "index-weighted value in the model page data; the page also gives 83 ms time per task",
+      "harness": "Artificial Analysis Decision Index v2.1, provider TypeSafe",
+      "measured_by": "independent",
+      "source": "aa-jev116",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Pydantic AI Decision Combined (mean of ten decision benchmarks)",
+      "score": 87.7,
+      "setting": "rank 8 on the model page; scores updated 2026-12-17; the jev-1.14 page, updated 2026-12-07, gives 81.9 (rank 21)",
+      "harness": "Pydantic AI's own benchmarks; Pydantic sells the framework that calls the model",
+      "measured_by": "third-party-vendor",
+      "source": "pydantic-jev116",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.typesafe.ai/concepts/how-to-build-with-system-one",
+    "https://docs.typesafe.ai/primitives",
+    "https://docs.typesafe.ai/confidence",
+    "https://docs.typesafe.ai/images",
+    "https://docs.typesafe.ai/model-jaggedness"
+  ],
+  "system_card": null,
+  "model_page": "https://docs.typesafe.ai/models",
+  "sources": [
+    {
+      "id": "ts-models",
+      "url": "https://docs.typesafe.ai/models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-changelog",
+      "url": "https://docs.typesafe.ai/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-blog116",
+      "url": "https://typesafe.ai/blog/jev-1-16",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-jagged",
+      "url": "https://docs.typesafe.ai/model-jaggedness",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": "State is data, and Jev does not treat it as hostile by default."
+    },
+    {
+      "id": "ts-api",
+      "url": "https://docs.typesafe.ai/api",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-errors",
+      "url": "https://docs.typesafe.ai/api/errors",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-regions",
+      "url": "https://docs.typesafe.ai/api/regional-endpoints",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-primitives",
+      "url": "https://docs.typesafe.ai/primitives",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-choice",
+      "url": "https://docs.typesafe.ai/primitives/choice",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-noul",
+      "url": "https://docs.typesafe.ai/primitives/noul",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-score",
+      "url": "https://docs.typesafe.ai/primitives/score",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-box",
+      "url": "https://docs.typesafe.ai/primitives/box",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-advanced",
+      "url": "https://docs.typesafe.ai/primitives/advanced",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-state",
+      "url": "https://docs.typesafe.ai/concepts/state",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-build",
+      "url": "https://docs.typesafe.ai/concepts/how-to-build-with-system-one",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-confidence",
+      "url": "https://docs.typesafe.ai/confidence",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-images",
+      "url": "https://docs.typesafe.ai/images",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-coding-agents",
+      "url": "https://docs.typesafe.ai/introduction/coding-agents",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "netlify-jev116",
+      "url": "https://www.netlify.com/changelog/typesafe-jev-1-16-0-ai-gateway/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "openrouter-jev116",
+      "url": "https://openrouter.ai/api/v1/models/typesafe/jev-1.16/endpoints",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pydantic-jev116",
+      "url": "https://pydantic.dev/models/list/jev-1.16/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "pydantic-jev114",
+      "url": "https://pydantic.dev/models/list/jev-1.14/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "polaris-bench",
+      "url": "https://github.com/AutumnsGrove/Polaris/pull/252",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "aa-jev116",
+      "url": "https://artificialanalysis.ai/decision-models/jev-1-16",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-index",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tldr-jev116",
+      "url": "https://tldr.tech/blog/jev-1-16",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: TypeSafe gives 64k tokens per request and 32k per question, and 262k for both with the long-context header, with no exact count; the Pydantic registry lists 32,000 OpenRouter 262,144 and Artificial Analysis 64k [ts-models] [pydantic-jev116] [openrouter-jev116] [aa-jev116]",
+    "max_output: does not apply; Jev returns typed answers, not generated text",
+    "retires: no retirement date; TypeSafe guarantees support through at least 2028-12-16 [ts-models]",
+    "status: sold by versioned id with long-term support, but on 2026-12-22 the Models page had jev-preview on jev-1.16.0 and jev-latest, the stable release, still on jev-1.14.0; recorded as preview [ts-models]",
+    "pricing_usd_per_mtok.cached_input: no cache price published",
+    "system_card: TypeSafe publishes no system card or model card; its weakness page names no version [ts-jagged]",
+    "benchmarks: TypeSafe publishes none for 1.16 [ts-blog116]",
+    "SWE-Bench Pro (Scale, public V2): does not apply; Jev cannot write code or text",
+    "Terminal-Bench 4.0: does not apply; Jev cannot run an agent loop",
+    "Artificial Analysis Intelligence Index: does not apply; the index measures generative models",
+    "Artificial Analysis Coding Agent Index: does not apply; Jev cannot act as a coding agent",
+    "METR 50% time horizon: does not apply; Jev cannot carry out a multi-step task"
+  ]
+}

@@ -14,11 +14,12 @@ sources:
   - https://docs.qwencloud.com/api-reference/qwen-audio-realtime/client-events (read 2026-10-31)
   - https://docs.qwencloud.com/developer-guides/speech/voice-cloning (read 2026-10-31)
   - https://www.qwencloud.com/models/qwen-audio-3.0-realtime-plus (read 2026-10-03)
+  - https://docs.qwencloud.com/developer-guides/speech/s2s-models (read 2026-12-22)
 ---
 
 # Qwen-Audio-3.1-Realtime-Plus
 
-Qwen-Audio-3.1-Realtime-Plus is Alibaba's realtime speech model of the Qwen Audio line, generation 3.1, Plus tier. It takes streaming audio and text. It gives back speech and text. Alibaba calls it a full-duplex model and names speech reasoning, multi-turn instruction following, empathy and role play as its gains over 3.0. QwenCloud's changelog dates it 2026-09-20. It follows [Qwen-Audio-3.0-Realtime-Plus](qwen-audio-3.0-realtime-plus.md). Alibaba names it as the recommended model for realtime conversation and as its replacement for closed-source realtime models. Family-wide rules are in the [Alibaba README](README.md) [qwencloud-changelog] [qwencloud-s2s-models] [qwencloud-page-audio31].
+Qwen-Audio-3.1-Realtime-Plus is Alibaba's realtime speech model of the Qwen Audio line, generation 3.1, Plus tier. It takes streaming audio and text. It gives back speech and text. Alibaba calls it a full-duplex model and names speech reasoning, multi-turn instruction following, empathy and role play as its gains over 3.0. QwenCloud's changelog dates it 2026-09-20. It follows [Qwen-Audio-3.0-Realtime-Plus](qwen-audio-3.0-realtime-plus.md). Alibaba names it as the recommended model for realtime conversation and, on 2026-10-03, as its replacement for closed-source realtime models. [as-of 2026-12-22] The speech-to-speech page now recommends it for voice assistants and customer service; its table for moving from closed-source models names [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) for conversation while tools run and [the Flash tier](qwen-audio-3.1-realtime-flash.md) for cost-sensitive use [qc-s2s-1222]. Family-wide rules are in the [Alibaba README](README.md) [qwencloud-changelog] [qwencloud-s2s-models] [qwencloud-page-audio31].
 
 ## At a glance
 
@@ -124,7 +125,7 @@ The rate limit is 100K tokens and 60 requests per minute [qwencloud-page-audio31
 
 ### Migrating from the previous generation
 
-The WebSocket event protocol is unchanged from 3.0. To move, change the `model` value in the URL and choose a voice from the 3.1 list. The context grows from 65K to 262K tokens and the output limit from 8K to 16K. [as-of 2026-10-31] The voice list grows from 5 system voices to the union of the 3.1 TTS voice lists, and the conversation languages from 11 to 14 [qwencloud-audio-guide-1031]. The 3.1 model adds the two language parameters and a safer refusal behaviour that Alibaba describes in words only [qwencloud-audio-guide] [qwencloud-page-audio31] [qwencloud-page-audio30plus].
+[as-of 2026-12-22] For work that should run while the voice keeps talking, see the separate [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) service and its migration list from these Realtime models. The WebSocket event protocol is unchanged from 3.0. To move, change the `model` value in the URL and choose a voice from the 3.1 list. The context grows from 65K to 262K tokens and the output limit from 8K to 16K. [as-of 2026-10-31] The voice list grows from 5 system voices to the union of the 3.1 TTS voice lists, and the conversation languages from 11 to 14 [qwencloud-audio-guide-1031]. The 3.1 model adds the two language parameters and a safer refusal behaviour that Alibaba describes in words only [qwencloud-audio-guide] [qwencloud-page-audio31] [qwencloud-page-audio30plus].
 
 ## What the system card reports
 
@@ -158,3 +159,4 @@ None for this model. Alibaba's pages give no scores, and Artificial Analysis lis
 - [qwencloud-audio-guide-1031] https://docs.qwencloud.com/developer-guides/speech/qwen-audio-realtime (kind L, read 2026-10-31)
 - [qwencloud-audio-events-1031] https://docs.qwencloud.com/api-reference/qwen-audio-realtime/client-events (kind L, read 2026-10-31)
 - [qwencloud-voice-cloning-1031] https://docs.qwencloud.com/developer-guides/speech/voice-cloning (kind L, read 2026-10-31)
+- [qc-s2s-1222] https://docs.qwencloud.com/developer-guides/speech/s2s-models (kind L, read 2026-12-22)

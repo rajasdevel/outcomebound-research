@@ -1,0 +1,79 @@
+{
+  "id": "scribe_v3",
+  "name": "Scribe v3",
+  "maker": "ElevenLabs",
+  "family": "Scribe",
+  "class": "Scribe",
+  "generation": "3",
+  "released": "2026-11-10",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "ElevenLabs API: Speech to Text (POST /v1/speech-to-text, with optional webhook)",
+    "ElevenLabs app (default transcription model, per the launch post)"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {"input": ["audio", "video"], "output": ["text"]},
+  "voice": {
+    "duplex": "none",
+    "input_audio": "audio files (AAC, AIFF, OGG, MP3, Opus, WAV, FLAC, M4A, WebM) and video files (MP4, AVI, MKV, MOV, WMV, FLV, WebM, MPEG, 3GPP), at least 100 ms long; file_format pcm_s16le_16 (16 kHz mono 16-bit little-endian PCM) gives lower latency than an encoded file [el-stt-overview] [el-api-stt]",
+    "output_audio": "none: the output is text, with word timestamps, speaker labels and audio-event tags",
+    "voices": null,
+    "languages": ["90+ languages; the maker's FLEURS comparison covers 102; no per-language error table for Scribe v3 was found [el-stt-overview] [el-models]"],
+    "turn_detection": "none: a batch model for recorded files; Scribe v3 Live serves live audio",
+    "interruption": "not applicable to a transcription model",
+    "latency": "The maker publishes no latency figure for Scribe v3 [el-latency-method]; Artificial Analysis measures a median speed factor of 99.9 seconds of audio per second of processing [aa-stt-board]",
+    "session_limit": "Up to 15 hours per file in standard mode, and under 15 hours for all channels combined in multichannel mode (up to 5 channels); file up to 5 GB on the capability page and under 5 GB in the API reference, or below 2 GB through the deprecated cloud_storage_url field (the web-app plan table of the marketing page gives 3 GB for the app) [el-stt-overview] [el-api-stt] [el-stt-page]"
+  },
+  "reasoning": {"control": "none", "levels": [], "default": null},
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "Per hour of audio, not per token: US$0.20 per hour, billed per second with no minimum; keyterm prompting US$0.050 per hour and transcript editing US$0.066 per hour [el-pricing-api]. The 2026-11-17 changelog limits the base price to self-serve and Business plans [el-changelog]. The API reference states surcharges of 20% for keyterms, 30% for transcript editing (at least 10 seconds billed) and 10% for speaker roles, and a 20-second minimum above 100 keyterms [el-api-stt]"
+  },
+  "benchmarks": [
+    {"name": "Artificial Analysis AA-WER v2.2 index, non-streaming (word error rate, percent, lower is better)", "score": 1.87, "setting": "weighted mix of AA-AgentTalk (50%), VoxPopuli-Cleaned-AA (25%) and Earnings22-Cleaned-AA (25%), about 8 hours of English audio", "harness": "Artificial Analysis", "measured_by": "independent", "source": "aa-stt-board", "read": "2026-12-22"},
+    {"name": "Artificial Analysis AA-AgentTalk word error rate, AA-WER v2.2 (percent, lower is better)", "score": 1.38, "setting": "non-streaming run", "harness": "Artificial Analysis", "measured_by": "independent", "source": "aa-stt-board", "read": "2026-12-22"},
+    {"name": "Artificial Analysis VoxPopuli-Cleaned-AA word error rate, AA-WER v2.2 (percent, lower is better)", "score": 1.44, "setting": "non-streaming run", "harness": "Artificial Analysis", "measured_by": "independent", "source": "aa-stt-board", "read": "2026-12-22"},
+    {"name": "Artificial Analysis Earnings22-Cleaned-AA word error rate, AA-WER v2.2 (percent, lower is better)", "score": 3.29, "setting": "non-streaming run", "harness": "Artificial Analysis", "measured_by": "independent", "source": "aa-stt-board", "read": "2026-12-22"},
+    {"name": "Artificial Analysis Diarization Index v1.1 (word diarization error rate, percent, lower is better)", "score": 10.39, "setting": "version dated December 2026 [aa-method]; non-streaming, English conversations of 2 to 8 people, the 2, 3-4 and 5-8 speaker bands weighted equally; rank 12 of 26 in the page data, counted by this library", "harness": "Artificial Analysis", "measured_by": "independent", "source": "aa-stt-board", "read": "2026-12-22"},
+    {"name": "Artificial Analysis speed factor (seconds of audio per second of processing)", "score": 99.9, "setting": "median over the last 7 days, on 10-minute audio", "harness": "Artificial Analysis", "measured_by": "independent", "source": "aa-stt-board", "read": "2026-12-22"}
+  ],
+  "prompting_guides": [
+    "https://elevenlabs.io/docs/overview/capabilities/speech-to-text",
+    "https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting",
+    "https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/number-and-language-options",
+    "https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/transcript-editing"
+  ],
+  "system_card": null,
+  "model_page": "https://elevenlabs.io/docs/overview/models",
+  "sources": [
+    {"id": "el-models", "url": "https://elevenlabs.io/docs/overview/models", "read": "2026-12-22", "kind": "L", "quote": null},
+    {"id": "el-changelog", "url": "https://elevenlabs.io/docs/changelog", "read": "2026-12-22", "kind": "L", "quote": null},
+    {"id": "el-stt-overview", "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text", "read": "2026-12-22", "kind": "L", "quote": null},
+    {"id": "el-api-stt", "url": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert", "read": "2026-12-22", "kind": "L", "quote": null},
+    {"id": "el-latency-method", "url": "https://elevenlabs.io/docs/eleven-api/concepts/latency-methodology", "read": "2026-12-22", "kind": "L", "quote": null},
+    {"id": "el-blog-v3", "url": "https://elevenlabs.io/blog/scribe-v3", "read": "2026-12-22", "kind": "L", "quote": null},
+    {"id": "el-stt-page", "url": "https://elevenlabs.io/speech-to-text", "read": "2026-12-22", "kind": "L", "quote": null},
+    {"id": "el-pricing-api", "url": "https://elevenlabs.io/pricing/api", "read": "2026-12-22", "kind": "L", "quote": null},
+    {"id": "aa-method", "url": "https://artificialanalysis.ai/speech-to-text/methodology", "read": "2026-12-22", "kind": "M", "quote": null},
+    {"id": "aa-stt-board", "url": "https://artificialanalysis.ai/speech-to-text", "read": "2026-12-22", "kind": "M", "quote": null}
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not applicable to a transcription model; the limits are in audio duration and file size",
+    "max_output: not applicable to a transcription model",
+    "system_card: no system card or model card was found in the pages read",
+    "released: the launch post and Artificial Analysis give 2026-11-10; the weekly changelog entry that announces the model is dated 2026-11-09 [el-changelog] [el-blog-v3] [aa-stt-board]",
+    "voice.voices: not applicable to a transcription model",
+    "pricing_usd_per_mtok: the unit differs (US$ per hour of audio), see notes",
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
+    "Terminal-Bench 4.0: not applicable to a speech model",
+    "Artificial Analysis Intelligence Index: not applicable to a speech model",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech model",
+    "METR 50% time horizon: not applicable to a speech model"
+  ]
+}

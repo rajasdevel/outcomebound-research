@@ -75,6 +75,8 @@ sources:
   - https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview (read 2026-12-22)
   - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/LICENSE.md (read 2026-12-22)
   - https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md (read 2026-12-22)
+  - https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/studio/audio/text-to-speech/emotion-tags/llms.txt (read 2026-12-22)
 ---
 
 # Mistral models
@@ -84,8 +86,8 @@ general models have files here. [as-of 2026-10-31] Four are older: [Mistral Larg
 three effort levels; [Mistral Large 3](mistral-large-3.md), a non-reasoning mixture of experts;
 [Mistral Small 4](mistral-small-2603.md), a mixture of experts that merges instruct, reasoning and coding; and [Mistral
 Medium 3.5](mistral-medium-3-5.md), a dense model that does the same at a larger size. Large 3 and Medium 3.5 are
-deprecated from 2026-10-31 [mistral-deprecations-2026-10-31]. [as-of 2026-10-31] One speech model also has a file:
-[Voxtral TTS 3](voxtral-mini-tts-3-0.md), a voice actor model in public preview [mistral-voxtral-tts3]. [as-of 2026-12-22] The other two, [Mistral 5 Nano](mistral-5-nano.md) and [Mistral 5 Flash](mistral-5-flash.md), are open-weight
+deprecated from 2026-10-31 [mistral-deprecations-2026-10-31]. [as-of 2026-12-22] Two speech models also have files:
+[Voxtral TTS 3.1](voxtral-mini-tts-3-1.md) and the older [Voxtral TTS 3](voxtral-mini-tts-3-0.md), both voice actor models in public preview [mistral-voxtral-tts3] [ms-rel31-1222]. [as-of 2026-12-22] The other two, [Mistral 5 Nano](mistral-5-nano.md) and [Mistral 5 Flash](mistral-5-flash.md), are open-weight
 mixtures of experts in public preview since 2026-12-17 [ms-release-m5-1222], and Large 4, in public preview at the 2026-10-31 reading, is now General Availability on its model page [ms-large4-1222]. This page holds what is shared and what Mistral says once; each model file says what differs. Mistral's provider page is
 [../../providers/mistral.md](../../providers/mistral.md).
 
@@ -101,6 +103,7 @@ mixtures of experts in public preview since 2026-12-17 [ms-release-m5-1222], and
 | Mistral 5 Flash (v5.0) [as-of 2026-12-22] | 2026-12-17 (public preview) | `mistral-5-flash` (also `mistral-5-0-flash`) | Mistral Ecosystem Open-Weight License | no listed model |
 | Mistral 5 Nano (v5.0) [as-of 2026-12-22] | 2026-12-17 (public preview) | `mistral-5-nano` (also `mistral-5-0-nano`) | Mistral Ecosystem Open-Weight License | no listed model |
 | Voxtral TTS 3 (v3.0) | 2026-10-20 (public preview) | `voxtral-mini-tts-3-0` | no public weights found | [as-of 2026-10-31] Voxtral TTS (`voxtral-mini-tts-2603`), deprecated 2026-10-31 [mistral-voxtral-tts3] [mistral-migrate-voxtral2] |
+| Voxtral TTS 3.1 (v3.1) [as-of 2026-12-22] | 2026-12-21 (public preview) | `voxtral-mini-tts-3-1` | no public weights found | follows Voxtral TTS 3 (v3.0), which keeps its [file](voxtral-mini-tts-3-0.md); [file](voxtral-mini-tts-3-1.md) [ms-rel31-1222] |
 | Mistral Large 4 (v26.10) | 2026-10-06 (public preview); weights 2026-10-29; [as-of 2026-12-22] the model page now says General Availability and gives 2026-10-05 as its release date [ms-large4-1222] | `mistral-large-4` (also `mistral-large-4-0`; `mistral-large-latest` [as-of 2026-12-22]) | Mistral Ecosystem Open-Weight License (modified MIT) | Large 3 and Medium 3.5 (the deprecation table read on 2026-10-31 names it as the alternative for both) |
 
 The Mistral 5 rows: [ms-release-m5-1222, ms-m5-flash-1222, ms-m5-nano-1222]; neither appears as a listed replacement
@@ -128,15 +131,21 @@ Sources: [mistral-models-overview], [mistral-changelog], [mistral-deprecations],
   Mistral models have no file: Ministral 3 in 3B, 8B and 14B sizes (v25.12, Apache-2.0, with base, instruct and
   reasoning variants per Mistral's December post), Codestral (v25.08; [as-of 2026-12-22] deprecated 2026-11-30, retires
   2026-12-31 [ms-models-1222]), the OCR 4.1, embedding, moderation and Timestral
-  models, the Voxtral speech-to-text models ([as-of 2026-10-31] Voxtral TTS 3 is the one Voxtral model with a file), and the third-party models the platform hosts (Z.ai GLM 5.3 and GLM 5.3 Flash, and
+  models, the Voxtral speech-to-text models ([as-of 2026-12-22] the two text-to-speech models, Voxtral TTS 3 and 3.1, are the Voxtral models with files), and the third-party models the platform hosts (Z.ai GLM 5.3 and GLM 5.3 Flash, and
   DeepSeek V4.1 Flash 1017) [mistral-models-overview-2026-10-31, mistral-3-post]; [as-of 2026-12-22] also Z.ai GLM 5.4 [ms-models-1222].
-- **Voxtral 3.1 [as-of 2026-12-22].** A Voxtral 3.1 audio family went into public preview on 2026-12-21, including
-  Voxtral TTS 3.1 (`voxtral-mini-tts-3-1`); it has no file here [ms-index-1222, ms-tts31-1222].
+- **Voxtral 3.1 [as-of 2026-12-22].** A Voxtral 3.1 audio family went into public preview on 2026-12-21, four models:
+  Voxtral Mini TTS 3.1 (`voxtral-mini-tts-3-1`), Voxtral Mini Transcribe 3.1 (`voxtral-mini-transcribe-3-1`, US$0.0035 a
+  minute), Voxtral Mini Transcribe Realtime 3.1 (`voxtral-mini-transcribe-realtime-3-1`, US$0.008 a minute) and Voxtral
+  Small Transcribe 3.1 (`voxtral-small-transcribe-3-1`, US$0.004 a minute). The TTS model has a
+  [file](voxtral-mini-tts-3-1.md): 39 languages, 43 preset voices, pause tags, language forcing, voice localization,
+  US$13 per million characters. The three transcription models have no file, for the same scope reason as the 3.0 ones
+  [ms-rel31-1222, ms-tts31-1222].
 - **Voxtral 3 [as-of 2026-10-31].** On 2026-10-20 the changelog records the Voxtral 3 audio family, four models in public
   preview: Voxtral TTS 3 (`voxtral-mini-tts-3-0`), Voxtral Mini Transcribe 3 (`voxtral-mini-transcribe-3-0`), Voxtral
   Mini Transcribe Realtime 3 (`voxtral-mini-transcribe-realtime-3-0`) and Voxtral Small Transcribe 3
-  (`voxtral-small-transcribe-3-0`) [mistral-changelog-2026-10-31]. Voxtral TTS 3 has a [file](voxtral-mini-tts-3-0.md): it takes 34
-  inline emotion tags, pace tags and disfluency tags, so it meets the voice actor definition; its documented `instruction`
+  (`voxtral-small-transcribe-3-0`) [mistral-changelog-2026-10-31]. Voxtral TTS 3 has a [file](voxtral-mini-tts-3-0.md): it takes
+  inline emotion tags (34 values on 2026-10-31; [as-of 2026-12-22] the shared tag page gives 29 and does not say whether
+  that applies to the 3.0 id [ms-tags-1222]), pace tags and disfluency tags, so it meets the voice actor definition; its documented `instruction`
   field is not available at launch [mistral-voxtral-tts3] [mistral-tts-tags]. The three transcription models have no file:
   the library's scope covers standalone speech-to-text only for OpenAI, Google and ElevenLabs. Voxtral Mini Transcribe 3
   (US$0.0035 a minute) and Voxtral Small Transcribe 3 (US$0.004 a minute) transcribe files with diarization and segment
@@ -255,6 +264,8 @@ renamed the product: Vibe is now its unified agent at chat.mistral.ai, with Work
 the earlier Le Chat experience [mistral-changelog].
 
 ## System-card practice
+
+[as-of 2026-12-22] No system card or model card was found for Voxtral TTS 3.1 either; see [its file](voxtral-mini-tts-3-1.md#what-the-system-card-reports).
 
 Mistral publishes no system card or safety report for Large 3, Small 4 or Medium 3.5. [as-of 2026-10-31] It publishes none
 for Large 4 either: the launch post gives the maker's cyber-refusal and agent-security figures and says a technical report
@@ -423,3 +434,5 @@ Read on 2026-12-22, for the passages marked [as-of 2026-12-22]:
 - [hf-m5-flash-files] L. https://huggingface.co/api/models/mistralai/NemoChonk-Flash-422B-A24B-Preview (read 2026-12-22)
 - [hf-m5-license] L. https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/LICENSE.md (read 2026-12-22)
 - [ms-fork] L. https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/main/README.md (read 2026-12-22)
+- [ms-rel31-1222] L. https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt (read 2026-12-22)
+- [ms-tags-1222] L. https://docs.mistral.ai/llms/studio/audio/text-to-speech/emotion-tags/llms.txt (read 2026-12-22)

@@ -22,15 +22,15 @@ sources:
   - https://www.latent.space/p/jev
   - https://typesafe.ai/blog/jev-1-14
   - https://docs.typesafe.ai/images.md
+  - https://docs.typesafe.ai/models (read 2026-12-22)
+  - https://docs.typesafe.ai/changelog (read 2026-12-22)
+  - https://typesafe.ai/blog/jev-1-16 (read 2026-12-22)
+  - https://docs.typesafe.ai/api/regional-endpoints (read 2026-12-22)
+  - https://docs.typesafe.ai/model-jaggedness (read 2026-12-22)
+  - https://docs.typesafe.ai/concepts/system-one (read 2026-12-22)
 ---
 
 # TypeSafe AI
-
-**Jev aliases and prices [as-of 2026-12-20].** `jev-preview` points to `jev-1.16.0`.
-The SDK default `jev-latest` points to `jev-1.14.0`. TypeSafe launched 1.16 on
-2026-12-16 and guarantees support through at least 2028-12-16. Input costs
-$0.021 per million tokens through 2026-12-31 UTC and $0.042 from 2027-01-01 UTC.
-Output is free. [TypeSafe models](https://docs.typesafe.ai/models) (L, read 2026-12-20).
 
 TypeSafe AI makes System One models: models that return typed decisions (a choice, a probability or
 a score) about supplied text, not generated text; since 1.14 a preview Box type also returns a
@@ -44,28 +44,40 @@ decision models are, how they compare and how to use them is in
 
 | Model | Released | Notes |
 | --- | --- | --- |
-| Jev 1.14 (`jev-1.14.0`) [as-of 2026-10-27] | 2026-10-14 | Behind both aliases; adds the preview Box type; [its file](jev-1.14.0.md) [ts-models-oct27] [ts-jev114] |
-| Jev 1.13 (`jev-1.13.0`) | 2026-09-15, early access | The only model on the Models page on 2026-10-04, and still listed on 2026-10-27; [its file](jev-1.13.0.md) [ts-models] [ts-models-oct27] |
+| Jev 1.16 (`jev-1.16.0`) [as-of 2026-12-22] | 2026-12-16 | Newest version, behind `jev-preview`; first long-term support ("LTSafe") model; recorded as preview; [its file](jev-1.16.0.md) [ts-models-dec22] [ts-changelog] |
+| Jev 1.14 (`jev-1.14.0`) | 2026-10-14 | Behind `jev-latest`, the SDK default [as-of 2026-12-22]; added the preview Box type; [its file](jev-1.14.0.md) [ts-models-dec22] [ts-jev114] |
+| Jev 1.13 (`jev-1.13.0`) | 2026-09-15, early access | Behind no alias; still listed [as-of 2026-12-22]. This library removed its file; [archived copy](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md) [ts-models] [ts-models-dec22] |
 
 The cookbooks set `jev-1.12`, which TypeSafe does not list or describe [ts-extraction].
-No smaller or larger Jev is documented. **[as-of 2026-10-27]** The aliases `jev-latest` (the most
-recent stable release and the SDK default) and `jev-preview` both point to `jev-1.14.0`. The release of
-2026-10-14 arrived as `jev-preview`, and the post announced that `jev-latest` would follow a week
-later; both aliases pointed to `jev-1.14.0` when the Models page was read on 2026-10-27
-[ts-models-oct27] [ts-jev114]. In an
-interview TypeSafe's CEO said that new models will ship faster than people think and that long-term
-support is not promised, though 1.13.0 might get it for a time [latent-space] (A). No model changelog
-or deprecation policy is published; the changelogs on the docs site are for the SDKs only [ts-llms].
-**[as-of 2026-10-27]** The 1.14 release post says TypeSafe intends to give 60 days' warning before
-`jev-1.13.0` is formally deprecated and 30 days before `jev-1.14.0`, and to publish a deprecation
-policy before those deadlines [ts-jev114].
+No smaller or larger Jev is documented.
+
+**Aliases [as-of 2026-12-22].** `jev-latest` (the latest stable release and the SDK default) points to
+`jev-1.14.0`. `jev-preview` points to `jev-1.16.0` [ts-models-dec22]. On 2026-10-27 both pointed to
+`jev-1.14.0` [ts-models-oct27].
+
+**Price [as-of 2026-12-22].** The standard rate is $0.042 per million input tokens for all three
+versions; output is free. `jev-1.16.0` costs $0.021 through 2026-12-31 UTC. The US-only endpoint costs
+1.1 times the model's rate [ts-models-dec22].
+
+**Support and deprecation [as-of 2026-12-22].** TypeSafe now publishes a
+[model changelog](https://docs.typesafe.ai/changelog). It guarantees Jev 1.16 through at least 2028-12-16 and gives 12 months'
+notice before it retires 1.16 or a later LTSafe model. No such guarantee is stated for 1.14 or 1.13
+[ts-models-dec22]. The changelog says 1.14 and 1.13 are not deprecated by the 1.16 release
+[ts-changelog]. The 1.16 launch post expects to send deprecation notices for both within a month of
+2026-12-16, barring serious surprises [ts-blog116]. Earlier, the 1.14 post gave an intention of 60
+days' warning before `jev-1.13.0` is formally deprecated and 30 days before `jev-1.14.0`
+[ts-jev114]. In a September interview TypeSafe's CEO said that new models would ship fast and that
+long-term support was not promised then [latent-space] (A).
 
 ## API surface
 
 - **Endpoint.** `POST https://api.typesafe.ai/v1/systemone` with a bearer API key; `GET /v1/models`
   lists the aliases, and versioned ids are accepted even when not listed. The request shape is
   TypeSafe's own (`state`, `model`, `questions`); TypeSafe documents no OpenAI-compatible endpoint
-  [ts-api] [ts-models].
+  [ts-api] [ts-models]. [as-of 2026-12-22] `https://api.us.typesafe.ai` keeps processing in the US, at
+  1.1 times the rate. The default host routes by location and load [ts-regions]. The launch post says
+  the default host will also process in the EU and APAC from mid-January 2027, not before 2027-01-16,
+  with timing still to be confirmed [ts-blog116].
 - **SDKs.** Python (`typesafe-sdk`) and JavaScript/TypeScript (`@typesafe-ai/sdk`). Their retry
   timeouts differ: in JavaScript the timeout applies to each attempt with no total budget; in Python
   the 30 s timeout is a total budget for the call [ts-js-retry] [ts-py-retry].
@@ -88,22 +100,26 @@ TypeSafe's guidance is in its docs, not in one guide. Each page below was read o
 - **State**: what to put in, how to name fields, and why unrelated content lowers accuracy.
 - **Confidence**: the exact formulas, and that confidence describes an answer, not whether it is
   correct [ts-confidence].
-- **Jaggedness, per version**: the known weaknesses of `jev-1.13` [ts-jagged].
+- **Jaggedness**: the known weaknesses. The page covered `jev-1.13`; [as-of 2026-12-22] it names no
+  version, and the old 1.13 address redirects to it [ts-jagged-dec22].
 - **Cookbooks and patterns**: speculative fan-out, confidence-gated routing, composite scoring,
   intent routing, reranking, extraction over pre-parsed candidates, guardrails, cascades to a
   reasoning model, and others [ts-llms].
 
-The detailed advice, in our words, is in [jev-1.13.0.md](jev-1.13.0.md#how-to-instruct-it).
+Current advice, in our words, is in [jev-1.16.0.md](jev-1.16.0.md#how-to-instruct-it). The older reading
+for 1.13 is in the [archived 1.13 file](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#how-to-instruct-it).
 
 ## System-card practice
 
 TypeSafe publishes no system or model card, and by policy no public-benchmark scores; it says it will
-run one-off evaluations at product updates instead [ts-announcement]. It publishes a per-version page
-of weaknesses (the jaggedness page) and its own workflow evaluations, in which "accuracy" is agreement
+run one-off evaluations at product updates instead [ts-announcement]. It publishes a page
+of weaknesses (the jaggedness page; it was per version when read on 2026-10-04 and names no version on 2026-12-22) and its own workflow evaluations, in which "accuracy" is agreement
 with labels averaged from two frontier LLMs [ts-jagged] [typesafe-evals]. The jaggedness page is
 edited in place: the review of 2026-10-02 removed a section and added one with no note of the change
-(see [jev-1.13.0.md](jev-1.13.0.md#what-the-system-card-reports)), so a reading of it holds only for
-its date. **[as-of 2026-10-27]** The docs index lists no weakness page for 1.14 [ts-llms-oct27].
+(see the [archived 1.13 file](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#what-the-system-card-reports)), so a reading of it holds only for
+its date. **[as-of 2026-10-27]** The docs index lists no weakness page for 1.14 [ts-llms-oct27]. [as-of 2026-12-22]
+The page now names no version, so which of its items hold for 1.14 or 1.16 is not stated
+[ts-jagged-dec22].
 **[as-of 2026-10-28]** The 1.14 post breaks with the no-scores policy in part: its charts, marked with a
 warning not to trust benchmarks, give an internal intelligence measure (60.0 for 1.14, 58.9 for 1.13)
 and a calibration error (1.6 and 1.8) against open-weight decision models, and the post calls the
@@ -115,8 +131,9 @@ measure a best guess that is likely biased towards TypeSafe's models [ts-jev114-
   are accepted by 1.13 and 1.14 as a preview behind the header `TypeSafe-Danger-Zone-Images: true`,
   and a long-context option behind `TypeSafe-Danger-Zone-Long-Context: true` raises both limits to
   262k tokens; TypeSafe calls neither ready for production [ts-images] [ts-models-oct27] [ts-jev114].
-  The System One concept page still said on 2026-10-28 that Jev accepts text only
-  [ts-system-one-oct28], so the pages conflict.
+  The System One concept page said on 2026-10-28 that Jev accepts text only
+  [ts-system-one-oct28]; [as-of 2026-12-22] it says Jev also understands images, so that conflict is
+  gone [ts-system-one-dec22].
 - Questions in one request are evaluated in parallel and independently: one answer is never context
   for another [ts-primitives].
 - Choice and Score answers carry a `confidence` that summarises how concentrated the distribution is;
@@ -144,14 +161,21 @@ measure a best guess that is likely biased towards TypeSafe's models [ts-jev114-
 
 ## Open questions
 
-- When `jev-1.13.0` will be retired, now that 1.14 has shipped, and what TypeSafe's promised
-  deprecation policy will say [as-of 2026-10-27].
+- When `jev-1.13.0` and `jev-1.14.0` will be deprecated and retired, and when `jev-latest` moves to
+  1.16 [as-of 2026-12-22].
 - What `jev-1.12` differed in, since the cookbooks' figures were measured on it.
-- The exact context limit (64k per request in the docs; 32K on OpenRouter and Cloudflare).
+- The exact context limit (64k per request in the docs; 32K on OpenRouter and Cloudflare for 1.13;
+  [as-of 2026-12-22] OpenRouter lists 262,144 for 1.16).
 - The default retention period for an account without zero data retention.
 
 ## Sources
 
+- [ts-models-dec22] <https://docs.typesafe.ai/models>, kind L, read 2026-12-22.
+- [ts-changelog] <https://docs.typesafe.ai/changelog>, kind L, read 2026-12-22.
+- [ts-blog116] <https://typesafe.ai/blog/jev-1-16>, kind L, read 2026-12-22.
+- [ts-regions] <https://docs.typesafe.ai/api/regional-endpoints>, kind L, read 2026-12-22.
+- [ts-jagged-dec22] <https://docs.typesafe.ai/model-jaggedness>, kind L, read 2026-12-22.
+- [ts-system-one-dec22] <https://docs.typesafe.ai/concepts/system-one>, kind L, read 2026-12-22.
 - [ts-announcement] <https://typesafe.ai/blog/introducing-system-one-models-and-jev>, kind L, read
   2026-10-04.
 - [ts-system-one] <https://docs.typesafe.ai/concepts/system-one>, kind L, read 2026-10-04.

@@ -20,6 +20,8 @@ sources:
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://openrouter.ai/api/v1/models
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
+  - https://dev.meta.ai/docs/reasoning (read 2026-12-22)
+  - https://dev.meta.ai/docs/choose-a-model (read 2026-12-22)
 ---
 
 # Muse Wonder
@@ -27,8 +29,9 @@ sources:
 Muse Wonder is the first generation (1.0) of Meta's Muse Wonder class, a closed model that Meta calls its most capable
 model for complex software engineering and long-horizon agent work. Meta released it on 2026-10-12 together with a
 higher-capability variant, [Muse Wonder Full](muse-wonder-full-1.0.md), which only Muse Code subscribers can use. It
-does not replace Muse Spark: Meta's docs keep [Muse Spark 1.3](muse-spark-1.3.md) for high-volume, latency-sensitive
-and cost-sensitive work, and say that the two take the same requests on the same endpoints. Meta's models page calls
+does not replace Muse Spark: Meta's docs keep [Muse Spark 1.3](muse-spark-1.3.md) as a lower-cost model that takes the
+same requests on the same endpoints, and [as-of 2026-12-22] give high-volume, repeated work to
+[Muse Ember 1.1](muse-ember-1.1.md). Meta's models page calls
 Muse Wonder a preview. L [meta-wonder-post] [meta-api-models]
 
 ## At a glance
@@ -48,7 +51,7 @@ Muse Wonder a preview. L [meta-wonder-post] [meta-api-models]
 | Context window | 1,048,576 tokens |
 | Max output | unknown |
 | Modalities | input text, image, video, audio, pdf; output text |
-| Reasoning control | effort: minimal, low, medium, high, xhigh, max |
+| Reasoning control | effort: minimal, low, medium, high, xhigh, max (default max) |
 | Price | $4 in / $20 out per Mtok; cached input $0.2; Standard mode per Meta's pricing page (content is not used for training); Contributor mode is not offered for this model on pay-as-you-go. 3,000 requests and 4,000,000 tokens per minute per team. Web search grounding 2.50 per 1,000 queries. No long-context premium; max effort bills at the same per-token price [meta-api-pricing, meta-api-reasoning] |
 | Key benchmarks | SWE-Bench Pro (Scale, public V2): 96.73 (xhigh; the Full tab, rank 6, interval 1.12; entry added 2026-10-14, mini-swe-agent, independent) [scale-swe-pro-v2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2); SWE-Bench Pro (Scale, public V2, HARD tab): 90.2 (xhigh; rank 5, mini-swe-agent, independent) [scale-swe-pro-v2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2); Terminal-Bench 4.0 (tbench.ai leaderboard): 47.0 (xhigh; +/-3.8 as the board shows it; rendered 4.0 board; the board does not say who ran the row, Muse Code, independent) [tbench-40-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 47.0 (xhigh; +/-3.8 as the board shows it; rendered 4.1 board; the board does not say who ran the row, Muse Code, independent) [tbench-41-dec22](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v5.0): 52.0 (max; share of tasks resolved, Artificial Analysis, independent) [aa-wonder](https://artificialanalysis.ai/models/muse-wonder); Artificial Analysis Intelligence Index (v5.0): 43 (max; 110M output tokens to run the index; $6.95 per index task, Artificial Analysis, independent) [aa-wonder](https://artificialanalysis.ai/models/muse-wonder); Artificial Analysis Intelligence Index (v4.3, as relayed in Meta's table): 52 (max; Meta's model card names Artificial Analysis as the source; not comparable with the v5.0 figure, Artificial Analysis, maker) [meta-wonder-page](https://dev.meta.ai/models/muse-wonder); Artificial Analysis Coding Agent Index (v2.0): 52 (max; FrontierCode v1.1 46%, Terminal-Bench 4.0 48%, SWE-Atlas-QnA-AA 62%; $8.05 and 24.5 minutes per task, Muse Code, independent) [aa-coding-muse-code](https://artificialanalysis.ai/agents/coding-agents/comparisons/muse-code-vs-opencode) |
 | Other benchmarks | DeepSWE v1.1: 78.8 (max; score from Meta's table; Meta's model card names Datacurve's third-party run as the source; pass@1, not stated for this row, maker) [meta-wonder-page](https://dev.meta.ai/models/muse-wonder); SWE-Marathon: 53.1 (max; score from Meta's table; Meta's model card names Abundant AI as the source; pass@1, not stated for this row, maker) [meta-wonder-page](https://dev.meta.ai/models/muse-wonder); OSWorld V2.1: 72.6 (max; mean per-task partial reward; strict binary completion 34.3; Meta's internal framework, Meta's common internal framework, maker) [meta-wonder-page](https://dev.meta.ai/models/muse-wonder); MemoryBench (Meta internal): 85.6 (max; recall across 64K to 100K-token conversations, LLM-judged, Meta internal, maker) [meta-wonder-page](https://dev.meta.ai/models/muse-wonder); ProgramBench: 50.0 (max; share of rollouts that pass at least 95% of hidden tests, mini-swe-agent, maker) [meta-wonder-page](https://dev.meta.ai/models/muse-wonder); Personal Superintelligence Index (Meta internal composite of seven evaluations): 54.3 (max, Meta internal, maker) [meta-wonder-page](https://dev.meta.ai/models/muse-wonder) |
@@ -56,7 +59,7 @@ Muse Wonder a preview. L [meta-wonder-post] [meta-api-models]
 | System card | [research.meta.ai/static/muse-wonder-model-card](https://research.meta.ai/static/muse-wonder-model-card) |
 | Model page | [dev.meta.ai/models/muse-wonder](https://dev.meta.ai/models/muse-wonder) |
 | Card checked | 2026-10-31 |
-| Not found | max_output: no Meta page read states an output limit for muse-wonder-1.0; OpenRouter lists 943,718 maximum completion tokens for its route, the same figure it lists for Muse Spark 1.3; reasoning.default: Meta's reasoning page says the model reasons at a level it chooses when the parameter is omitted, which is not a level; METR 50% time horizon: no entry on METR's time-horizons page (last updated 2026-09-08); Meta's scorecard: the launch post shows its results as an image; the maker figures on this card come from the text table on Meta's model page, read column by column; retires: no retirement date published; released: 2026-10-12 is the date on Meta's launch post and in its model card; Meta's docs publish no changelog; status: Meta's models page calls Muse Wonder a preview; the launch post says it is available today through the Meta Model API and Muse Code; system_card: Meta's model card holds risk-assessment results for Muse Wonder Full only, and says they cover every model in the family; the launch post says a full safety report will follow |
+| Not found | max_output: no Meta page read states an output limit for muse-wonder-1.0; OpenRouter lists 943,718 maximum completion tokens for its route, the same figure it lists for Muse Spark 1.3; METR 50% time horizon: no entry on METR's time-horizons page (last updated 2026-09-08); Meta's scorecard: the launch post shows its results as an image; the maker figures on this card come from the text table on Meta's model page, read column by column; retires: no retirement date published; released: 2026-10-12 is the date on Meta's launch post and in its model card; Meta's docs publish no changelog; status: Meta's models page calls Muse Wonder a preview; the launch post says it is available today through the Meta Model API and Muse Code; system_card: Meta's model card holds risk-assessment results for Muse Wonder Full only, and says they cover every model in the family; the launch post says a full safety report will follow |
 <!-- card:end -->
 
 ## How to instruct it
@@ -80,8 +83,8 @@ rate for either behaviour. L [meta-wonder-post]
 ### Reasoning and effort
 
 The control is `reasoning_effort` (Chat Completions) or `reasoning.effort` (Responses), with the levels `minimal`,
-`low`, `medium`, `high`, `xhigh` and `max`. `none` returns HTTP 400. When the parameter is omitted the model picks a
-level. `max` goes beyond `xhigh`, bills at the same per-token price, and gives a larger share of output to reasoning
+`low`, `medium`, `high`, `xhigh` and `max`. `none` returns HTTP 400. When the parameter is omitted the level is `max`
+[as-of 2026-12-22] [meta-api-reasoning-1222]. `max` goes beyond `xhigh`, bills at the same per-token price, and gives a larger share of output to reasoning
 tokens, so Meta advises a generous output limit. Meta suggests `max` on Muse Wonder for the hardest problems, such as a
 concurrency bug or a large migration. `max` on `muse-wonder-1.0` does not select Muse Wonder Full. L [meta-api-reasoning]
 
@@ -206,6 +209,7 @@ All read on 2026-10-31. Kinds: L lab, M independent measurement, A reseller or p
 - [meta-api-models] Meta Model API, models. L. https://dev.meta.ai/docs/models
 - [meta-api-pricing] Pricing and rate limits. L. https://dev.meta.ai/docs/pricing-rate-limits
 - [meta-api-reasoning] Reasoning. L. https://dev.meta.ai/docs/reasoning
+- [meta-api-reasoning-1222] Reasoning, read 2026-12-22. L. https://dev.meta.ai/docs/reasoning
 - [meta-api-coding] Coding agents. L. https://dev.meta.ai/docs/coding-agents
 - [meta-api-computer-use] Computer use. L. https://dev.meta.ai/docs/computer-use
 - [meta-api-frameworks] Agent frameworks. L. https://dev.meta.ai/docs/agent-frameworks

@@ -25,6 +25,7 @@ sources:
   - https://docs.qwencloud.com/changelog/models
   - https://docs.qwencloud.com/developer-guides/tool-calling/function-calling
   - https://docs.qwencloud.com/developer-guides/tool-calling/web-search
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-22)
 ---
 
 # Qwen3.8-27B
@@ -32,7 +33,8 @@ sources:
 Qwen3.8-27B is a dense, 27-billion-parameter vision-language model from Alibaba, released as open weights under
 Apache-2.0 on 2026-08-14 (hosted on QwenCloud from 2026-08-19). It sits in the Qwen open-weights class at
 generation 3.8, is meant for coding, office-style work and agent loops that must fit on one machine, and builds
-on Qwen3.6-27B [hf-qwen3-8-27b] [qwencloud-page-27b]. It takes text, images and video, thinks by default and can
+on Qwen3.6-27B [hf-qwen3-8-27b] [qwencloud-page-27b]. [as-of 2026-12-22] The class now has a generation 4 model at a different size,
+[Qwen4-35B-A3B](qwen4-35b-a3b.md); no Qwen4 27B is listed [qc-changelog-1222]. It takes text, images and video, thinks by default and can
 be run without thinking. Family-wide rules are in the [Alibaba README](README.md).
 
 ## At a glance
@@ -237,3 +239,4 @@ LiveCodeBench v6 90.3, OSWorld-Verified 84.3, SWE-MM 38.6, Vision2Web 62.9 [hf-q
 - [qwencloud-changelog] https://docs.qwencloud.com/changelog/models (kind L, read 2026-10-03)
 - [qwencloud-fn-calling] https://docs.qwencloud.com/developer-guides/tool-calling/function-calling (kind L, read 2026-10-03)
 - [qwencloud-search] https://docs.qwencloud.com/developer-guides/tool-calling/web-search (kind L, read 2026-10-03)
+- [qc-changelog-1222] https://docs.qwencloud.com/changelog/models (kind L, read 2026-12-22)

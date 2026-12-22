@@ -41,7 +41,7 @@
       "xhigh",
       "max (standard tier only, at the same per-token price; on launch day Artificial Analysis and VentureBeat called it a limited partner preview and LiteLLM said it was not yet available)"
     ],
-    "default": null
+    "default": "high"
   },
   "pricing_usd_per_mtok": {
     "input": 1.25,
@@ -357,6 +357,13 @@
       "quote": null
     },
     {
+      "id": "meta-api-reasoning-1222",
+      "url": "https://dev.meta.ai/docs/reasoning",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
       "id": "meta-api-reasoning",
       "url": "https://dev.meta.ai/docs/reasoning",
       "read": "2026-10-03",
@@ -551,7 +558,6 @@
     "SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard (read 2026-10-03)",
     "METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08)",
     "Artificial Analysis Coding Agent Index: scores of 64 (xhigh) and 68 (max) on an earlier index version circulated at launch through a social-media post that did not open; only the v1.5 scores on Artificial Analysis's page are used",
-    "reasoning.default: Meta's reasoning page says the model chooses the level when the parameter is omitted, which is not a level; Muse Code's default of high is a harness default",
     "Meta's scorecard numbers: the launch post shows them as an image; the maker scores on this card come from third-party relays (eesel.ai, VentureBeat, note.com), which agree with each other but are not Meta's own text",
     "Artificial Analysis launch-article index version: the article names none; its 61 and 62 are not comparable with the 45 and 48 on the v4.3.2 model pages",
     "effort 'max' availability: on launch day Artificial Analysis and VentureBeat called it a limited partner preview and LiteLLM said it was not available; on 2026-10-03 Meta's docs and post list it as available and Artificial Analysis lists one provider; the date it opened is reported only by a practitioner write-up",

@@ -1,0 +1,156 @@
+{
+  "id": "stepaudio-3-tts",
+  "name": "StepAudio 3 TTS",
+  "maker": "StepFun",
+  "family": "StepAudio 3",
+  "class": "StepAudio TTS",
+  "generation": "3",
+  "released": "2026-09-15",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "StepFun Open Platform HTTP API (POST https://api.stepfun.ai/v1/audio/speech)",
+    "StepFun streaming WebSocket (wss://api.stepfun.ai/v1/realtime/audio)",
+    "StepFun Voice Studio"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "none",
+    "input_audio": "none for synthesis, which takes text; voice cloning takes mp3 or wav reference audio of 5 to 10 seconds [step-clone-api]",
+    "output_audio": "wav, mp3 (default), flac, opus or pcm; sample_rate 8000, 16000, 22050, 24000 (default) or 48000 Hz; WebSocket also offers mp3_stream, opus_stream and flac_stream [step-speech-api] [step-ws-api]",
+    "voices": "7 listed system voices plus custom cloned voices [step-tts-guide] [step-clone-api]",
+    "languages": [
+      "Chinese",
+      "English",
+      "Japanese (preview)",
+      "Korean (preview)",
+      "French (preview)",
+      "Spanish (preview)"
+    ],
+    "turn_detection": null,
+    "interruption": null,
+    "latency": "StepFun publishes no figure; Artificial Analysis gives a median time to first audio of 1.67 seconds and an average of 2.54 seconds for the StepFun endpoint (72 samples over 6 days), in data embedded in the page [aa-tts]",
+    "session_limit": "1,000 characters per HTTP request and per tts.text.delta; a WebSocket closes after 60 seconds without activity [step-speech-api] [step-ws-api]"
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "US$14.00 per 1M billable input characters (English letter 1, Japanese character 2.5, Chinese character 3, other 1); US$1.50 per cloned or designed voice, charged when it is added to the voice library; trial calls are charged only for synthesis [step-pricing]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech Arena Quality Elo",
+      "score": 1309.27,
+      "setting": "provider voices; 95% interval 1295 to 1323; user preference votes; read from the data embedded in the page",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa-tts",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://platform.stepfun.ai/docs/en/api-reference/audio/create-audio",
+    "https://platform.stepfun.ai/docs/en/api-reference/audio/ws-audio",
+    "https://platform.stepfun.ai/docs/en/guides/developer/tts"
+  ],
+  "system_card": null,
+  "model_page": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-tts",
+  "sources": [
+    {
+      "id": "step-tts-page",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-tts",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-speech-api",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/audio/create-audio",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-ws-api",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/audio/ws-audio",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-tts-guide",
+      "url": "https://platform.stepfun.ai/docs/en/guides/developer/tts",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-clone-api",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/audio/create-voice",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-release",
+      "url": "https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-pricing",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "runtimewire-step",
+      "url": "https://runtimewire.com/article/stepfun-stepaudio-3-five-audio-models",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "aa-tts",
+      "url": "https://artificialanalysis.ai/text-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "released: StepFun's pages show no first date; a trade report dates the StepAudio 3 release 2026-09-15 and Artificial Analysis lists 2026-11-19 for this model [runtimewire-step] [aa-tts]",
+    "status: no page read labels this model itself generally available; the pricing page says StepAudio 3 is generally available as a family, the release notice lists Realtime, Chat, Gen and Music and not TTS, and TTS is sold under an id without a preview suffix [step-pricing] [step-release] [step-tts-page]",
+    "context_window: not published; the request limit is in characters",
+    "max_output: not published",
+    "reasoning: none documented",
+    "pricing_usd_per_mtok: the unit differs; the model is billed per character",
+    "voice.turn_detection: not applicable; the model synthesizes text and holds no conversation",
+    "voice.interruption: not applicable; the model holds no conversation",
+    "system_card: none found for this model",
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
+    "Terminal-Bench 4.0: not applicable to a speech model",
+    "Artificial Analysis Intelligence Index: not applicable; voice models are ranked on their own pages",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech model",
+    "METR 50% time horizon: not applicable to a speech model"
+  ]
+}
