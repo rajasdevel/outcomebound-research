@@ -96,7 +96,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index (v2.1)",
       "score": 59.8,
-      "setting": "max, default fallback; equal-weight mean of the three component results, computed here from the page data",
+      "setting": "max, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
       "harness": "Claude Code 2.1.348",
       "measured_by": "independent",
       "source": "aa-coding-agent-index",
@@ -105,7 +105,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index (v2.1)",
       "score": 59.7,
-      "setting": "xhigh, default fallback; equal-weight mean of the three component results, computed here from the page data",
+      "setting": "xhigh, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
       "harness": "Claude Code 2.1.348",
       "measured_by": "independent",
       "source": "aa-coding-agent-index",
@@ -114,7 +114,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index (v2.1)",
       "score": 58.7,
-      "setting": "high, default fallback; equal-weight mean of the three component results, computed here from the page data",
+      "setting": "high, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
       "harness": "Claude Code 2.1.348",
       "measured_by": "independent",
       "source": "aa-coding-agent-index",
@@ -123,7 +123,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index (v2.1)",
       "score": 57.6,
-      "setting": "medium (default), default fallback; equal-weight mean of the three component results, computed here from the page data",
+      "setting": "medium (default), default fallback; Claude Code version below the 2.1.354 the documentation asks for",
       "harness": "Claude Code 2.1.348",
       "measured_by": "independent",
       "source": "aa-coding-agent-index",
@@ -132,7 +132,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index (v2.1)",
       "score": 57.5,
-      "setting": "low, default fallback; equal-weight mean of the three component results, computed here from the page data",
+      "setting": "low, default fallback; Claude Code version below the 2.1.354 the documentation asks for",
       "harness": "Claude Code 2.1.348",
       "measured_by": "independent",
       "source": "aa-coding-agent-index",
@@ -150,7 +150,7 @@
     {
       "name": "Terminal-Bench 4.1 (Artificial Analysis coding-agent component)",
       "score": 68.7,
-      "setting": "max, default fallback (22 of 198 attempts fell back)",
+      "setting": "max, default fallback (22 of 198 attempts fell back); Claude Code version below the 2.1.354 the documentation asks for",
       "harness": "Claude Code 2.1.348",
       "measured_by": "independent",
       "source": "aa-coding-agent-index",
@@ -159,7 +159,7 @@
     {
       "name": "Terminal-Bench 4.1 (Artificial Analysis coding-agent component)",
       "score": 62.6,
-      "setting": "medium (default), default fallback (21 of 198 attempts fell back)",
+      "setting": "medium (default), default fallback (21 of 198 attempts fell back); Claude Code version below the 2.1.354 the documentation asks for",
       "harness": "Claude Code 2.1.348",
       "measured_by": "independent",
       "source": "aa-coding-agent-index",
@@ -222,7 +222,7 @@
     {
       "name": "AA-Briefcase v1.1 (Elo)",
       "score": 1758,
-      "setting": "max",
+      "setting": "max; article value, as in the system card (the model page shows 1757)",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
       "source": "aa-article-opus-5-6",
@@ -285,7 +285,7 @@
     {
       "name": "OSWorld 2.1 (offline set, partial score)",
       "score": 89.9,
-      "setting": "max; strict pass 57.6; no fallbacks",
+      "setting": "max; strict pass 57.6; no fallbacks; training data held solutions or graders for 22 or more of the 82 tasks; dropping them costs about 2 points of partial score and moves strict pass by less than 1",
       "harness": "Claude API with context compaction",
       "measured_by": "maker",
       "source": "system-card",

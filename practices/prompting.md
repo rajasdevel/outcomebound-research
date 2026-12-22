@@ -2,6 +2,18 @@
 last_checked: 2026-10-03
 volatility: MONITOR (the makers' guides change at each model release)
 sources:
+  - https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6 (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-caching (read 2026-12-22)
+  - https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/overview (read 2026-12-22)
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-1
   - https://platform.claude.com/docs/en/models/fable-5-1/whats-new-fable-5-1
@@ -88,6 +100,42 @@ L, [GPT-6.2 migration guide](https://developers.openai.com/api/docs/guides/lates
 | Tencent, Thinking Machines, IFM, Xiaomi, NVIDIA | Model cards and serving documents only. | [README](../models/other/README.md#prompting-guides) |
 | Cursor | Guidance for its agent harness. No model guide. | [README](../models/cursor/README.md#prompting-guides) |
 
+**Claude Opus 5.6 and Sonnet 5.6 [as-of 2026-12-22].** Anthropic released both on 2026-12-21 with a
+guide for each. The Opus 5.6 guide says to keep Opus 5.5 prompts and change them only for behaviour it
+describes [cl-o56]. The Sonnet 5.6 guide says to run existing prompts first [cl-s56]. Both give sample
+wording, which stays in the guides. The figures below are Anthropic's own tests. L.
+
+- **Setting up.** Change the system prompt in new conversations only; an edit in a running one can fail
+  the prefix check with a 400 [cl-o56] [cl-s56]. Sonnet 5.6 follows formatting rules very closely, and sometimes abandons a fixed format or persona when a user asks it to. In Anthropic's testing,
+  a line saying the system prompt rules hold for the whole conversation raised adherence from about 60
+  to about 90 percent of conversations [cl-s56]. Models: [Opus 5.6](../models/anthropic/claude-opus-5-6.md#setting-up-the-prompt), [Sonnet 5.6](../models/anthropic/claude-sonnet-5-6.md#setting-up-the-prompt).
+- **Effort.** Both default to `medium`. Levels do not match those of the 5.5 models, so test several
+  [cl-effort-dec22]. Sonnet 5.6 checks its work less at lower levels, and `max` can use the whole
+  output limit and return no answer [cl-s56]. Neither can turn thinking off
+  [cl-effort-dec22]. Model: [Sonnet 5.6](../models/anthropic/claude-sonnet-5-6.md#reasoning-and-effort).
+- **Output.** Opus 5.6 writes more concisely than Opus 5.5 and in rare cases too briefly for detail-heavy
+  jobs like reviewing legal documents. It can run slightly over a word limit, and simple visual work stays simple unless
+  more polish is asked for [cl-o56]. Model: [Opus 5.6](../models/anthropic/claude-opus-5-6.md#output-format-length-tone).
+- **Autonomy and tools.** Opus 5.6 can check in more than needed, read more than a research task needs
+  and call tools before it states a plan [cl-o56]. Sonnet 5.6 can ask more questions than wanted or
+  make unrequested changes; its guide's fix for questions made wrong guesses and unrequested edits
+  more likely in testing [cl-s56]. Models: [Opus 5.6](../models/anthropic/claude-opus-5-6.md#tools-and-agents),
+  [Sonnet 5.6](../models/anthropic/claude-sonnet-5-6.md#tools-and-agents).
+- **Long runs and caching.** For slow commands, a repeated reminder in a system message to run
+  independent parts in parallel cut Opus 5.6's average time by about 15 percent, with similar quality
+  and slightly higher cost. The 1-hour cache cut the cost of such tasks by about 20 to
+  25 percent [cl-o56]
+  ([prompt-caching.md](prompt-caching.md#2-anthropic-volatile)). Compaction (beta) needs more output
+  room on Opus 5.6: at least 16,000 tokens, and 64,000 at `xhigh` or `max` [cl-o56]. Sonnet 5.6 can fill the window on long agent tasks, and
+  its guide advises compaction (beta) rather than clearing old thinking and tool results [cl-s56].
+- **Structured output.** A response can fail to match the schema and end with
+  `schema_enforcement_failed`; Bedrock returns an error. Most keywords outside JSON Schema return 400
+  [cl-o56-new] [cl-s56-new]. Models: [Opus 5.6](../models/anthropic/claude-opus-5-6.md#structured-output),
+  [Sonnet 5.6](../models/anthropic/claude-sonnet-5-6.md#structured-output).
+- **Refusals.** Both guides warn that asking for written-out reasoning in the answer can draw a
+  `reasoning_extraction` refusal. Both models can also refuse some mathematics and theoretical
+  computer science research [cl-o56] [cl-s56-new].
+
 ## What the makers' guides agree on
 
 1. **The guides ask for a complete brief.** Anthropic suggests a test: would a colleague with minimal context on the task be confused by this prompt [cl-bp]. Mistral asks for prompts that a reader with no context can follow [mi-prompt]. Z.ai frames a task as goal, context, constraints and a done condition [zai-bp]. OpenAI lists success criteria and stop rules in its prompt layout [oa-g56]. Google asks for precise, direct wording [g-prompt]. See [Setting up the prompt](#setting-up-the-prompt).
@@ -107,7 +155,7 @@ L, [GPT-6.2 migration guide](https://developers.openai.com/api/docs/guides/lates
 | --- | --- | --- |
 | How many examples | Anthropic: 3 to 5, relevant and varied [cl-bp]. Google: include examples, but too many cause overfitting [g-prompt]. OpenAI: try none first on reasoning models [oa-rbp]. | [Setting up](#setting-up-the-prompt) |
 | Tell the model to think | Anthropic: general instructions often beat a hand-written plan [cl-bp], and "think carefully" lines can go from chat prompts on Opus 5.5 [cl-o55]. Sonnet 5.5 gets the opposite line for JSON tasks [cl-s55]. OpenAI: avoid chain-of-thought prompts on o-series models [oa-rbp]. Google: generally not needed [g-prompt]. | [Reasoning](#reasoning-and-effort) |
-| Can thinking be off | Not on Claude Fable 5.1, Fable 5 or Opus 5.5, GPT-6 Astra, Grok 4.5 and later, GLM-5.3 or Kimi K3. Yes on GPT-6 Sol and Luna, MiniMax M3, DeepSeek and the hosted Qwen3.8 models. | [Reasoning](#reasoning-and-effort) |
+| Can thinking be off | Not on Claude Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Opus 5.5 or Sonnet 5.6 [as-of 2026-12-22] [cl-effort-dec22], GPT-6 Astra, Grok 4.5 and later, GLM-5.3 or Kimi K3. Yes on GPT-6 Sol and Luna, MiniMax M3, DeepSeek and the hosted Qwen3.8 models. | [Reasoning](#reasoning-and-effort) |
 | Forced tool choice | Rejected on the named Claude models below; Haiku 5.5 accepts it but skips pre-tool thinking [as-of 2026-10-09] [cl-haiku-migration-oct9]. Only `auto` on Z.ai and Meta. Not allowed with thinking on DeepSeek and Qwen. | [Tools](#tools-and-agents) |
 | Prefilled reply | Rejected by Claude 4.6 and later and by Gemini 3.6 and later. Offered in beta by DeepSeek, as partial mode by Moonshot, and by Mistral. | [Output](#output-format-length-tone) |
 | Where the question goes | Anthropic and Google: documents first, question last. Alibaba: instructions and key material at the start or end. Most other makers give no rule. | [Long context](#long-context-and-retrieval) |
@@ -138,8 +186,8 @@ L, [GPT-6.2 migration guide](https://developers.openai.com/api/docs/guides/lates
 
 | Model | What the maker says | Source |
 | --- | --- | --- |
-| Claude Sonnet 5 | Reads literally. Does not carry a rule from one item to the next. State the scope of each rule. | [cl-s5] |
-| Claude Opus 5 | Can add steps nobody asked for. A scope block tells it to deliver what was asked. | [cl-o5] |
+| Claude Sonnet 5.6 | Applies formatting rules very strictly, so a rule written for an older model may overshoot [as-of 2026-12-22]. | [cl-s56] |
+| Claude Opus 5.6 | May obey another agent's caution as if it were binding, and leave work unfinished [as-of 2026-12-22]. | [cl-o56] |
 | Claude Sonnet 5.5 | Adds supporting files at every effort level. At low and medium it can stop to check in. | [cl-s55] |
 | GPT-5.6 family | Works best when the prompt states the outcome, the constraints, the evidence and the completion bar, and leaves the path to the model. | [oa-g56] |
 | GPT-6 Astra | Asks a question more often when the answer could change the result. More sensitive to files in context. | [oa-latest] |
@@ -174,7 +222,7 @@ The same fix can push two models in opposite directions. OpenAI wrote prompts th
 
 | Maker (models) | Control and values | Default | Thinking off |
 | --- | --- | --- | --- |
-| Anthropic (Fable 5.1, Fable 5, Opus 5.5, Sonnet 5.5, Opus 5, Sonnet 5) | `output_config.effort`: low, medium, high, xhigh, max [cl-effort] | high. Opus 5.5: medium. | No on Fable 5.1, Fable 5 and Opus 5.5. Sonnet 5.5 has `between_tools`. Opus 5 allows it up to high. Sonnet 5 allows it [cl-think]. |
+| Anthropic (Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5) [as-of 2026-12-22] | `output_config.effort`: low, medium, high, xhigh, max [cl-effort-dec22] | high. Opus 5.6, Opus 5.5 and Sonnet 5.6: medium. | No. Sonnet 5.5 alone has `between_tools` [cl-effort-dec22] [cl-think]. |
 | Anthropic (Haiku 5.5) [as-of 2026-10-09] | `output_config.effort`: low, medium, high, xhigh, max [cl-effort-oct9] | medium; adaptive thinking is on [cl-think-oct9] | `disabled` works through high; xhigh or max returns 400 [cl-think-oct9]. |
 | Anthropic (Haiku 4.5) | No effort. Manual thinking budget of at least 1,024 tokens | off | Yes |
 | OpenAI (GPT-6, GPT-5.6) | none, minimal, low, medium, high, xhigh, max. Each model accepts a subset [oa-reason] | medium on GPT-6 Sol, Luna and 6.1 Sol | Astra rejects `none`. 6.1 Sol rejects `none` and `minimal`. |
@@ -202,10 +250,10 @@ Other open-weight models use their own controls. Inkling takes a number from 0 t
 
 **What the makers advise against.**
 
-- Anthropic says not to ask for the reasoning in the reply on five Claude models. Its classifiers can decline such a request with `reasoning_extraction`. This covers prompts, instruction files, tool descriptions and schema fields that ask for reasoning [cl-so] [Anthropic README](../models/anthropic/README.md#family-wide-behaviour).
+- Anthropic says not to ask for the reasoning in the reply on its recent Claude models, Opus 5.6 and Sonnet 5.6 included [as-of 2026-12-22] [cl-o56] [cl-s56]. Its classifiers can decline such a request with `reasoning_extraction`. This covers prompts, instruction files, tool descriptions and schema fields that ask for reasoning [cl-so] [Anthropic README](../models/anthropic/README.md#family-wide-behaviour).
 - OpenAI advises against chain-of-thought prompts for o-series models. It says "think step by step" may not help and can sometimes hinder [oa-rbp]. No OpenAI page read says whether this still holds for GPT-6.
 - OpenAI advises against prescribing every step. It says to give the task, the constraints and the output format [oa-reason].
-- Anthropic advises against changing the top-level effort in a cached conversation, because it restarts the cache. Per-message effort keeps the cache on Fable 5.1, Opus 5.5, Opus 5 and Sonnet 5.5 [cl-effort]. Haiku 5.5 also supports it with adaptive thinking, on the Claude API and Google Cloud through the `mid-conversation-output-config-2026-07-01` beta [as-of 2026-10-09] [cl-effort-oct9]. OpenAI offers `configuration_update` items for the same purpose [oa-reason]. Moonshot says to set effort before the conversation starts [km-tools].
+- Anthropic advises against changing the top-level effort in a cached conversation, because it restarts the cache. Per-message effort keeps the cache on Fable 5.1, Opus 5.5, Opus 5 and Sonnet 5.5 [cl-effort], and on Fable 5.2, Opus 5.6 and Sonnet 5.6 on supported platforms [as-of 2026-12-22] [cl-effort-dec22]. Haiku 5.5 also supports it with adaptive thinking, on the Claude API and Google Cloud through the `mid-conversation-output-config-2026-07-01` beta [as-of 2026-10-09] [cl-effort-oct9]. OpenAI offers `configuration_update` items for the same purpose [oa-reason]. Moonshot says to set effort before the conversation starts [km-tools].
 - Anthropic advises against carrying a prompt line across a model change without a test. It says "think carefully" lines in chat prompts can go on Opus 5.5, and removing one made replies start sooner with no clear loss [cl-o55]. For Sonnet 5.5 Anthropic adds an end-of-prompt line, "Think the problem through before you answer", for tasks that need working out but return JSON [cl-s55].
 - Some open-weight makers write the effort setting as text in the prompt. Qwen, DeepSeek and Moonshot do so. See [Qwen3.8-27B](../models/alibaba/qwen3.8-27b.md#reasoning-and-effort), [DeepSeek V4.1-Flash](../models/deepseek/deepseek-flash.md#reasoning-and-effort) and [Kimi K3](../models/moonshot/kimi-k3.md#setting-up-the-prompt).
 
@@ -256,13 +304,13 @@ Other open-weight models use their own controls. Inkling takes a number from 0 t
 | xAI, Mistral, Meta | On by default. Meta says every result of a batch must return before the next request. See the maker READMEs. |
 | Muse Glimmer | The guide says one call a turn. The vLLM recipe says several can arrive. See [the file](../models/meta/muse-glimmer-30b.md#tools-and-agents). |
 
-**Forced tool choice.** Haiku 5.5 accepts `any` or a named tool but starts with the call, without pre-tool thinking [as-of 2026-10-09] [cl-haiku-migration-oct9]. Anthropic rejects `tool_choice` of type `any` or `tool` on Claude Fable 5.1, Opus 5.5 and Sonnet 5.5. It says a forced call would skip thinking. It names `strict: true` on tools or structured outputs, plus a prompt that says when a tool applies [cl-think] [cl-f51-new]. Z.ai accepts only `auto`. Qwen and DeepSeek accept `auto` and `none` with thinking on (see the [Alibaba](../models/alibaba/README.md#family-wide-behaviour) and [DeepSeek](../models/deepseek/README.md#family-wide-behaviour) READMEs). Moonshot K3 accepts `required` [km-k3], and a named function returns HTTP 400 with thinking on [km-choice]. OpenAI offers `allowed_tools` to restrict the callable set without changing the tool list, which keeps the cache [oa-fc]. See the [Z.ai](../models/zai/README.md#family-wide-behaviour) and [Moonshot](../models/moonshot/README.md#family-wide-behaviour) pages.
+**Forced tool choice.** Haiku 5.5 accepts `any` or a named tool but starts with the call, without pre-tool thinking [as-of 2026-10-09] [cl-haiku-migration-oct9]. Anthropic rejects `tool_choice` of type `any` or `tool` on Claude Fable 5.1, Opus 5.5 and Sonnet 5.5, and on Opus 5.6 and Sonnet 5.6 [as-of 2026-12-22] [cl-o56-mig] [cl-s56-mig]. It says a forced call would skip thinking. It names `strict: true` on tools or structured outputs, plus a prompt that says when a tool applies [cl-think] [cl-f51-new]. Z.ai accepts only `auto`. Qwen and DeepSeek accept `auto` and `none` with thinking on (see the [Alibaba](../models/alibaba/README.md#family-wide-behaviour) and [DeepSeek](../models/deepseek/README.md#family-wide-behaviour) READMEs). Moonshot K3 accepts `required` [km-k3], and a named function returns HTTP 400 with thinking on [km-choice]. OpenAI offers `allowed_tools` to restrict the callable set without changing the tool list, which keeps the cache [oa-fc]. See the [Z.ai](../models/zai/README.md#family-wide-behaviour) and [Moonshot](../models/moonshot/README.md#family-wide-behaviour) pages.
 
 **Reasoning in tool loops.** All nine makers in the table below say the same thing.
 
 | Maker | What goes back | What the source says happens otherwise |
 | --- | --- | --- |
-| Anthropic | Thinking blocks, unchanged | Blocks are bound to the conversation. For accounts created on or after 2026-08-31 a replay after an edit returns an error [cl-think]. |
+| Anthropic | Thinking blocks, unchanged | Blocks are bound to the conversation. On Fable 5.2, Opus 5.6 and Sonnet 5.6 a replay after an edit returns an error by default (Message Batches items excepted); on Fable 5.1 and the 5.5 models it can, depending on the account and route [as-of 2026-12-22] [cl-prefix-dec22]. |
 | OpenAI | Reasoning items from the last function call, strongly recommended | The model continues its reasoning less well and uses more tokens [oa-reason]. |
 | Google | The full history, thought signatures included | Reasoning does not carry over [g-think]. |
 | DeepSeek | `reasoning_content` of every earlier assistant message when the request has tools | HTTP 400 [ds-think]. |
@@ -285,7 +333,7 @@ Alibaba's advice reversed. Qwen3 and Qwen3.5 said to leave earlier thinking out.
 **Context management.**
 
 - Compaction. OpenAI suggests compaction after milestones and treats compacted items as opaque [oa-g56]. xAI offers a compact endpoint for long agent loops ([README](../models/xai/README.md#prompting-guides)). Anthropic gives a six-point summary instruction for client-side compaction and says to keep history append-only [cl-f51]. See [long-context-and-compaction.md](long-context-and-compaction.md).
-- Context awareness. Anthropic says models that track their remaining window, such as Sonnet 5 and Haiku 4.5, may wrap up early unless the prompt says the harness compacts or saves state [cl-bp]. Sonnet 5.5 can read a token countdown after every tool result as an injection [cl-s55].
+- Context awareness. Anthropic says only Sonnet 4.5 and Haiku 4.5 track their remaining window, and that a model may wrap up early near the limit unless the prompt says the harness compacts or saves state [as-of 2026-12-22] [cl-bp-dec22]. Sonnet 5.5 can read a token countdown after every tool result as an injection [cl-s55].
 - Keep user words out of tool results. Anthropic says to never put user text inside a `tool_result` block, and to deliver mid-turn user input as a user turn [cl-s55].
 
 **Subagents.** Anthropic says Opus 5 delegates readily, and gives an instruction to delegate only large, independent work [cl-o5]. OpenAI says Astra delegates less than may be wanted, and gives a prompt to delegate when parallel work helps [oa-latest]. OpenAI's multi-agent beta suits independent workstreams and adds tokens ([README](../models/openai/README.md#api-surface)). Cursor removed prompting that pushed subagents for exploration, because models learned the habit in training [cur-tok].
@@ -325,7 +373,7 @@ Much of the current guidance is about coding. Most of it repeats the sections ab
 
 | Maker | Minimum prefix | Read price against input | Notes |
 | --- | --- | --- | --- |
-| Anthropic | 512 tokens on Fable 5.1, Fable 5, Opus 5.5, Opus 5, Sonnet 5.5 and Haiku 5.5. 1,024 on Sonnet 5. | 0.1 times; Fable 5.1: 0.025; Opus 5.5 and Sonnet 5.5: 0.05 | A breakpoint looks back at most 20 blocks [as-of 2026-10-09] [cl-cache-oct9]. |
+| Anthropic | 512 tokens on Fable 5.2, Fable 5.1, Fable 5, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5 [as-of 2026-12-22] [cl-cache-dec22]. | 0.1 times; Fable 5.2 and 5.1: 0.025; Opus 5.6, Opus 5.5, Sonnet 5.6 and Sonnet 5.5: 0.05 [as-of 2026-12-22] [cl-price-dec22] | A breakpoint looks back at most 20 blocks [as-of 2026-10-09] [cl-cache-oct9]. |
 | OpenAI | 1,024 tokens from GPT-5.6 | 0.1 times on Astra and Luna, 0.05 on GPT-6.1 Sol and Terra | On supported Responses models, 30-minute writes cost 1.25 times the input rate and 12-hour writes cost 2.5 times [as-of 2026-10-27] [oa-cache-oct27]. |
 | xAI | Automatic | See the README | Send a conversation id. Never edit, remove or reorder earlier messages [x-cache]. |
 | Google | 4,096 for implicit caching on 3.1 Pro and 3.5 to 3.8 Flash | One tenth | Put shared content first ([README](../models/google/README.md#long-context-and-retrieval)). |
@@ -338,7 +386,7 @@ For the other makers, see the maker pages. For the mechanism, for what breaks a 
 
 | Maker | What the source says |
 | --- | --- |
-| Anthropic | `output_config.format` constrains output to a JSON schema. `strict: true` constrains tool inputs. No recursive schemas. `additionalProperties` must be false. A refusal or a `max_tokens` stop can break the schema [cl-so]. |
+| Anthropic | `output_config.format` constrains output to a JSON schema. `strict: true` constrains tool inputs. No recursive schemas. `additionalProperties` must be false. A refusal or a `max_tokens` stop can break the schema [cl-so]. On Opus 5.6 and Sonnet 5.6 a normal response can also fail to match it [as-of 2026-12-22] [cl-o56-new] [cl-s56-new]. |
 | OpenAI | Structured Outputs is preferred to JSON mode. JSON mode gives valid JSON without schema adherence. A refusal appears as an explicit item [oa-so]. |
 | Google | A JSON Schema subset. Google advises clear descriptions and validation, because valid JSON can still be wrong ([README](../models/google/README.md#structured-output)). |
 | Mistral | JSON mode gives valid JSON, but the prompt must still ask for JSON and describe the format. Custom schemas are recommended ([README](../models/mistral/README.md#family-wide-behaviour)). |
@@ -398,13 +446,15 @@ The pattern: closed APIs reject or ignore sampling controls, and open-weight mak
 - Anthropic asks for a new effort sweep, because level names do not carry over [cl-effort].
 - The breaks in 2026 were mostly parameters and thinking rules, not wording.
 
-**Breaking changes seen between June and October 2026.** Each row comes from the migration list of one maker.
+**Breaking changes seen between June and December 2026.** Each row comes from the migration list of one maker.
 
 | Move | What breaks or shifts | Source |
 | --- | --- | --- |
 | Claude Haiku 4.5 to 5.5 [as-of 2026-10-09] | Manual `enabled` with `budget_tokens` returns 400; use adaptive thinking. Default effort is medium. Prefill is rejected even with thinking off. | [cl-haiku-migration-oct9] [cl-effort-oct9] |
 | Claude Sonnet 5 to 5.5 | `disabled` thinking becomes `between_tools`. Forced tool use returns an error. Thinking blocks are bound to the conversation. Effort levels are recalibrated. | [cl-s55] [cl-effort] |
 | Claude Opus 5 to 5.5 | Thinking cannot be disabled. Forced tool use returns an error. The default effort falls from high to medium. | [cl-effort] [cl-o55] |
+| Claude Sonnet 5.5 to 5.6 [as-of 2026-12-22] | `between_tools` and `disabled` return 400. Default effort falls from high to medium. An edited history with thinking blocks returns 400 by default. A schema can fail on a 200. Older computer tool versions are rejected. | [cl-s56-new] [cl-effort-dec22] |
+| Claude Opus 5.5 to 5.6 [as-of 2026-12-22] | 30-day data retention is required unless the organization is eligible to use the model with zero data retention. An edited history with thinking blocks returns 400 by default. A schema can fail on a 200, and most nonstandard keywords return 400. Thinking summaries arrive after the reasoning ends. | [cl-o56-new] |
 | Claude Opus 4.8 to 5 | Thinking is on by default. Replies, narration and files run longer. | [cl-o5] |
 | GPT-5.6 to GPT-6 | `none` effort maps to `low` on Astra. Tools need the Responses API. Sampling parameters go. Lists and Markdown are the default style. | [oa-latest] |
 | GPT-5.5 to GPT-5.6 | Replies are terser. Default 30-minute cache writes cost 1.25 times input; supported Responses requests can select 12-hour writes at 2.5 times input [as-of 2026-10-27] [oa-cache-oct27]. Persisted reasoning is the default. | [oa-g56] [oa-cache] |
@@ -425,7 +475,7 @@ The pattern: closed APIs reject or ignore sampling controls, and open-weight mak
 - Whether XML or Markdown, the number of examples and the placement of documents matter on the current models. The sources are maker advice. No independent cross-maker measurement of these choices was found.
 - Whether level names can be mapped between makers. Each maker says its own names change between models.
 - How to prompt the models of makers that publish no guide: xAI 4.x, DeepSeek, Z.ai, MiniMax, Alibaba (model-specific), NVIDIA, Tencent, IFM and Xiaomi. For these the page rests on API documents and third-party measurements.
-- Inconsistencies inside one maker. Google's prompt guide advises few-shot examples and also short prompts. It ends one template with a step-by-step line, and it says elsewhere that such lines are generally not needed. Anthropic recommends Opus 5.5 at the start of its overview and Opus 5 on the Fable 5.1 pages ([README](../models/anthropic/README.md#models-and-lineage)).
+- Inconsistencies inside one maker. Google's prompt guide advises few-shot examples and also short prompts. It ends one template with a step-by-step line, and it says elsewhere that such lines are generally not needed. On 2026-10-03 Anthropic's overview and its Fable 5.1 pages recommended different Opus models. The overview now recommends Opus 5.6 [as-of 2026-12-22] [cl-over-dec22]; the Fable 5.1 pages were not re-read ([README](../models/anthropic/README.md#models-and-lineage)).
 
 ## Sources
 
@@ -440,6 +490,18 @@ Every source below was read on 2026-10-03 unless another date is given. Kinds: L
 | cl-o5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5 | L |
 | cl-s55 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5 | L |
 | cl-s5 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5 | L |
+| cl-o56 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6 (read 2026-12-22) | L |
+| cl-s56 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6 (read 2026-12-22) | L |
+| cl-o56-new | https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6 (read 2026-12-22) | L |
+| cl-s56-new | https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6 (read 2026-12-22) | L |
+| cl-o56-mig | https://platform.claude.com/docs/en/models/opus-5-6/migration-guide (read 2026-12-22) | L |
+| cl-s56-mig | https://platform.claude.com/docs/en/models/sonnet-5-6/migration-guide (read 2026-12-22) | L |
+| cl-effort-dec22 | https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22) | L |
+| cl-prefix-dec22 | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks (read 2026-12-22) | L |
+| cl-cache-dec22 | https://platform.claude.com/docs/en/build-with-claude/prompt-caching (read 2026-12-22) | L |
+| cl-price-dec22 | https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22) | L |
+| cl-bp-dec22 | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices (read 2026-12-22) | L |
+| cl-over-dec22 | https://platform.claude.com/docs/en/models/overview (read 2026-12-22) | L |
 | cl-effort-oct9 | https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-10-09) | L |
 | cl-think-oct9 | https://platform.claude.com/docs/en/build-with-claude/thinking (read 2026-10-09) | L |
 | cl-haiku-migration-oct9 | https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide (read 2026-10-09) | L |

@@ -10,6 +10,9 @@ sources:
   - https://platform.claude.com/docs/en/build-with-claude/effort
   - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages
   - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback (read 2026-12-22)
+  - https://platform.claude.com/docs/en/build-with-claude/context-windows (read 2026-12-22)
+  - https://platform.claude.com/docs/en/models/overview (read 2026-12-22)
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
   - https://platform.claude.com/docs/en/about-claude/pricing
   - https://platform.claude.com/docs/en/about-claude/model-deprecations
@@ -33,8 +36,9 @@ Claude Sonnet 5.6 (`claude-sonnet-5-6`) is the Sonnet-class model that Anthropic
 after [Claude Sonnet 5.5](claude-sonnet-5-5.md) and at the same $2 / $10 list price. Anthropic positions it for
 well-scoped coding, agent and business workloads, such as bug fixes, targeted code generation, data analysis, content
 creation, reading images and tool use by agents, and made it the default model on the claude.ai Free plan. It has a
-1M-token window, 128k maximum output, adaptive thinking that cannot be turned off, and a retirement date no earlier than
-2027-12-21. [deprecations] [model-page, announcement]
+1M-token window, 128k maximum output, adaptive thinking that cannot be turned off, and a tentative retirement date no
+earlier than 2027-12-21 on Anthropic-operated platforms; Amazon Bedrock and Google-managed Google Cloud set their own.
+[deprecations] [model-page, announcement]
 
 ## At a glance
 
@@ -54,9 +58,9 @@ creation, reading images and tool use by agents, and made it the default model o
 | Max output | 128k tokens |
 | Modalities | input text, image; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default medium) |
-| Price | $2 in / $10 out per Mtok; cached input $0.1; List price on the Claude API: 5-minute cache write 2.50, 1-hour cache write 4, cache read 0.10 (0.05x input); batch 1 in / 5 out. Thinking is always on and billed as output. Retirement not sooner than 2027-12-21 [deprecations]. |
-| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 67.7 (max, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 64.6 (xhigh, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 58.1 (high, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 56.6 (medium, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 54.0 (low, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 62.6 (max, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 61.6 (xhigh, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 57.1 (high, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 52.0 (medium, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 46.0 (low, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Vals AI): 62.63 (effort not stated on the benchmark page, Mini-SWE-agent, independent) [vals-tb](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.1 (Anthropic run): 67.9 (max; 660 trials, standard error 1.8; no internet; safeguards on, fallback on 4.8 percent of requests, Claude Code (bare mode), maker) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Terminal-Bench-Science 0.1 (Anthropic run): 74.9 (max; standard error 4.4; safeguards on, fallback on 5.4 percent of requests, Claude Code (bare mode), maker) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Artificial Analysis Intelligence Index (v5.1): 59.1 (max, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Intelligence Index (v5.1): 57.4 (xhigh, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Intelligence Index (v5.1): 54.2 (high, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Intelligence Index (v5.1): 49.1 (medium, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Intelligence Index (v5.1): 45.9 (low, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Coding Agent Index (v2.1): 57.3 (max, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 57.2 (xhigh, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 53.6 (high, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 50.2 (medium, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 48.5 (low, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding) |
-| Other benchmarks | FrontierCode 2.0: 52.1 (xhigh; run by Cognition, five attempts per task, no fallback, Claude Code, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); FrontierCode 2.0: 42.1 (low; run by Cognition, five attempts per task, no fallback, Claude Code, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); CursorBench 4.1: 58.9 (max; run by Cursor; runs where another model stepped in are not counted, Cursor production agent, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); CursorBench 4.1: 48.5 (low; run by Cursor; runs where another model stepped in are not counted; level read from the point order in the card's Figure 8.7.A, Cursor production agent, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); OSWorld 2.1 (offline set, 82 tasks, partial score): 89.1 (max; Anthropic run; no fallbacks, Claude API with context compaction, maker) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); HLE-Diamond (with tools): 84.3 (max; safeguards on; blocked questions (5-8 percent, both models) went to a fallback model or scored incorrect, Anthropic, maker) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); GDPval-AA v2.1 (Elo): 1804.3 (max, default fallback; the system card records 1801 for the same benchmark, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); AA-Briefcase v1.1 (Elo): 1731.63 (max, default fallback; the system card records 1733 for the same benchmark, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Harvey Legal Agent Benchmark 2.0 (Elo, standard error 23): 2109 (max; run by Harvey; one of 100 tasks blocked, Harvey, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) |
+| Price | $2 in / $10 out per Mtok; cached input $0.1; List price on the Claude API: 5-minute cache write 2.50, 1-hour cache write 4, cache read 0.10 (0.05x input); batch 1 in / 5 out. Thinking is always on and billed as output. Tentative retirement not sooner than 2027-12-21 on Anthropic-operated platforms; partner-operated platforms set their own [deprecations]. |
+| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 67.7 (max, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 64.6 (xhigh, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 58.1 (high, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 56.6 (medium, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 54.0 (low, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 62.6 (max, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 61.6 (xhigh, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 57.1 (high, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 52.0 (medium, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 46.0 (low, default fallback; the model page names no agent harness, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Terminal-Bench 4.1 (Vals AI): 62.63 (effort not stated on the benchmark page, Mini-SWE-agent, independent) [vals-tb](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.1 (Anthropic run): 67.9 (max; 660 trials, standard error 1.8 with trials treated as independent; no internet; safeguards on, fallback on 4.8 percent of requests (6.2 percent of trials); 10 trials (1.5 percent) stopped by safeguards and failed, Claude Code (bare mode), maker) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Terminal-Bench-Science 0.1 (Anthropic run): 74.9 (max; 700 trials, standard error 4.4 clustered by task; no internet; safeguards on, fallback on 5.4 percent of requests (7.3 percent of trials), Claude Code (bare mode), maker) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Artificial Analysis Intelligence Index (v5.1): 59.1 (max, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Intelligence Index (v5.1): 57.4 (xhigh, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Intelligence Index (v5.1): 54.2 (high, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Intelligence Index (v5.1): 49.1 (medium, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Intelligence Index (v5.1): 45.9 (low, default fallback, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Artificial Analysis Coding Agent Index (v2.1): 57.3 (max, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 57.2 (xhigh, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 53.6 (high, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 50.2 (medium, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 48.5 (low, default fallback; 966 attempts; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.351, independent) [aa-code](https://artificialanalysis.ai/agents/coding) |
+| Other benchmarks | FrontierCode 2.0: 52.1 (xhigh; run by Cognition, five attempts per task, no fallback, Claude Code, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); FrontierCode 2.0: 42.1 (low; run by Cognition, five attempts per task, no fallback, Claude Code, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); CursorBench 4.1: 58.9 (max; run by Cursor; runs where another model stepped in are not counted, Cursor production agent, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); CursorBench 4.1: 48.5 (low; run by Cursor; runs where another model stepped in are not counted; level read from the point order in the card's Figure 8.7.A, Cursor production agent, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); OSWorld 2.1 (offline set, 82 tasks, partial score): 89.1 (max; Anthropic run; no fallbacks; strict pass rate 56.1; grading code or answers for at least 22 tasks leaked into training (without them partial is about 2 points lower, strict within 1), Claude API with context compaction, maker) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); HLE-Diamond (with tools): 84.3 (max; safeguards on; blocked questions (5-8 percent, both models) went to a fallback model or, under 1 percent, scored incorrect, Anthropic, maker) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); GDPval-AA v2.1 (Elo): 1804.3 (max, default fallback; the system card records 1801 for the same benchmark, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); AA-Briefcase v1.1 (Elo): 1731.63 (max, default fallback; the system card records 1733 for the same benchmark, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/claude-sonnet-5-6); Harvey Legal Agent Benchmark 2.0 (Elo, standard error 23): 2109 (max; run by Harvey; one of 100 tasks blocked, Harvey, third-party-vendor) [sc](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) |
 | Prompting guides | [platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6); [platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
 | System card | [www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) |
 | Model page | [platform.claude.com/docs/en/models/sonnet-5-6/overview](https://platform.claude.com/docs/en/models/sonnet-5-6/overview) |
@@ -225,33 +229,40 @@ short titles of the current work in place of the summary. [whats-new, migration]
   wait to see an edit fell about 40 percent at `medium` and about 50 percent at `high` with similar final quality, but
   roughly one edit in ten needed a second release, meaning a defect can be visible for a moment. Anthropic warns against
   it for contracts and spreadsheets: comparable text raised the error count there. [guide]
-- **Claude Code.** Needs version 2.1.354 or later, where `sonnet` resolves to it. After a safeguard flag the session
-  stays on the fallback model until you change it back. [claude-code]
+- **Claude Code.** Needs version 2.1.354 or later, where `sonnet` resolves to it, with exceptions: a Claude apps gateway
+  session gets it only once the gateway offers it, and on the Bedrock Invoke API, EU and Asia Pacific regions can stay on
+  Sonnet 4.5. Confirm the active model. After a safeguard flag the session stays on the fallback model until you change
+  it back. [claude-code]
 
 ### Long context and retrieval
 
-- 1M tokens in, 128k out, at one price across the window. Prompt-cache reads cost 0.05 times the input price, $0.10 per
-  million tokens. The 300k batch-output header has no effect on this model. [model-page, pricing, migration]
-- **Show it what is left.** In Anthropic's ProgramBench runs with one 1M window, 60 percent of tasks ran out of context
-  before submitting; with the remaining tokens shown after each step, the hidden-test pass rate rose from 80.5 to 92.6
-  percent. The card states no effort level for these runs. [sc, p. 230-231]
+- History, input and output, thinking included, share one 1M window; output is also capped at 128k. A request that fits
+  can still end with `model_context_window_exceeded` when generation fills the window, unlike `max_tokens`, which is your
+  own cap. One price applies across the window. Prompt-cache reads cost 0.05 times the input price, $0.10 per million
+  tokens. The 300k batch-output header has no effect on this model. [context-windows, model-page, pricing, migration]
+- **Show it what is left.** In Anthropic's ProgramBench runs (166 tasks) with one 1M window, 60 percent of tasks ran out
+  of context before submitting; with the remaining tokens shown after each step, the hidden-test pass rate rose from 80.5
+  to 92.6 percent. Safeguards were on: they affected 1.2 percent of tasks, and a fallback model did nearly all the work
+  on most of those. The runs began a few hours before one safeguard classifier was updated to its launch version. The
+  card states no effort level for them. [sc, p. 230-231]
 - **Use compaction, not clearing.** Anthropic recommends compaction (beta) for very long agent work. A harness that
   clears old thinking and tool results can make long tasks cost several times as much and occasionally fail to finish.
   [guide]
-- **Keep file paths.** The model can lose full paths at compaction. For a coding agent, write your own summarisation
-  prompt that asks for a summary the assistant can resume from, reproducing file and folder names and paths exactly
-  together with its outcome or decision; keeping what the user shared and what was searched, opened, run, skipped or
-  changed, including empty results; replacing values the user may not see with a placeholder while keeping the rule; and
-  returning only the summary with no tool calls. It remembered nearly every path, where the stock prompt managed a
-  little below 80 percent. Anthropic says to keep its wording and, if you add to it, to test and to name the details
-  kept verbatim. [guide]
-- **Keep early details.** For chats that lose early messages after several compactions, the other prompt asks for a
-  summary inside summary tags, holding the current task, later changes to instructions and what is needed to continue;
-  carrying over all that the user has told it (also from previous summaries); leaving out values marked confidential by
-  the system text while retaining the instruction about them; holding to a 1,000-word ceiling (which it did, roughly),
-  with completed work the first to go; and using no tools. It helped with early details, but can drop file paths and
-  finished-task details (use the path prompt for code) and is more likely to reveal confidential details, so wrap user
-  text in JSON. Test it against the default. [guide]
+- **Keep file paths.** The model can lose full paths at compaction. For a coding agent, Anthropic supplies a
+  [passage](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#keep-file-paths)
+  to put into your own summarisation prompt, unaltered. It asks for a summary the assistant can resume from, with file
+  and folder names and paths exact and each one's outcome or decision; keeps what the user shared and what was searched,
+  opened, run, skipped or changed, including empty results; replaces values the user may not see with a placeholder while
+  keeping the rule; and returns only the summary, with no tool calls. It remembered nearly every path, where the stock
+  prompt managed a little below 80 percent. If you add to it, test and name the details to keep verbatim. [guide]
+- **Keep early details.** For chats that lose early messages after several compactions,
+  [another prompt](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6#keep-early-details)
+  asks for a summary inside summary tags, holding the current task, later changes to instructions and what is needed to
+  continue; carrying over all that the user has told it (also from previous summaries); leaving out values that system
+  instructions mark as not to be revealed, while keeping the rule (what the user supplied is not left out); holding to a
+  1,000-word ceiling (which it did, roughly), with completed work the first to go; and using no tools. It helped with
+  early details, but can drop file paths and finished-task details (use the path passage for code) and is more likely to
+  reveal confidential details, so wrap user text in JSON. Test it against the default. [guide]
 - **Do not show summaries to end users.** It can copy confidential values from system content into a summary despite an
   instruction never to reveal them. [guide]
 - **System message after a question.** If only a computed figure is requested, guidance or reference material sent as a
@@ -263,7 +274,8 @@ short titles of the current work in place of the summary. [whats-new, migration]
 - Structured outputs and strict tools no longer guarantee a schema match. A failure returns 200 with stop reason
   `schema_enforcement_failed` and missing or unfinished output; Amazon Bedrock returns a 400, or an `error` event when
   streaming. Use JSON only at `end_turn`, run tools only at `tool_use`, read the last `text` block and fields by key,
-  and retry a limited number of times. [migration]
+  and retry a limited number of times. In Python and TypeScript, `client.messages.parse()` can also raise a JSON error,
+  so catch it; schema compilation can return 429 or 529, which call for a retry. [migration]
 - Make values that may be missing from the source nullable with an `anyOf` branch of type null; asking for null in the
   prompt is not enough, and the model may invent a value. Allow about twice the expected output, thinking included, in
   `max_tokens`. [migration]
@@ -275,7 +287,9 @@ short titles of the current work in place of the summary. [whats-new, migration]
 - Text and images in, text out. The system card says it produces no image or audio files, though it can write SVG or
   HTML that a renderer draws. [model-page] [sc, p. 11]
 - **Tools help with images.** In Anthropic's runs at `max`, BenchCAD 2.1 rose from 64.5 without tools to 82.0 with them,
-  and Chartography (charts) from 78.2 to 89.4. [sc, p. 237-242] The guide gives no vision prompting advice.
+  and Chartography (charts) from 78.2 to 89.4, still below Sonnet 5.5's 90.2 with tools. In Chartography, safeguards and
+  fallbacks were on (a fallback answered 1 percent of tasks), and runs that an output filter cut short are left out;
+  counting them, the with-tools score is 89.2. [sc, p. 237-242] The guide gives no vision prompting advice.
 - The claude.ai system prompt tells it not to guess what a voice message says when only a placeholder arrives.
   [system-prompts]
 
@@ -284,9 +298,10 @@ short titles of the current work in place of the summary. [whats-new, migration]
 - **400 errors:** `temperature`, `top_p` or `top_k` in the body (API versions before `2026-10-21` reject only
   non-default values, or `temperature` with `top_p`) and a prefilled last assistant turn; also the thinking, tool-choice
   and history rules above and below. [migration]
-- **Refusals.** A declined request is HTTP 200 with `stop_reason: "refusal"` and a category in `stop_details`. The model
-  has all six: `cyber`, `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction` and `general_harms`. Check the
-  stop reason before reading content. [categories, migration]
+- **Refusals.** A declined request is HTTP 200 with `stop_reason: "refusal"`. `stop_details` can carry a category and an
+  explanation, and either can be `null`. Check the stop reason before reading content, discard partial output, show the
+  explanation or your own message, and handle a missing or unknown category. The model has all six named ones: `cyber`,
+  `cryptanalysis`, `bio`, `frontier_llm`, `reasoning_extraction` and `general_harms`. [refusals, categories, migration]
 - **Do not request reasoning in the reply.** Instructions to write out reasoning, including in tags, can trigger
   `reasoning_extraction`. Read summarised thinking blocks instead. [guide]
 - **Fallback** is opt-in on the API. With `fallbacks: "default"` and the `server-side-fallback-2026-07-01` beta header,
@@ -301,13 +316,19 @@ From [Claude Sonnet 5.5](claude-sonnet-5-5.md). Price and tokenizer are the same
 can differ. Other starting models need more steps. The bans on forced tool choice, sampling parameters and prefill are
 not new. [migration]
 
+**Model ID.** `claude-sonnet-5-6` on the Claude API, Claude Platform on AWS and Google Cloud, where Google-managed
+callers need a global or multi-region endpoint, not a regional one. On Amazon Bedrock it is
+`global.anthropic.claude-sonnet-5-6` through `bedrock-runtime`; to stay within one geography, use that geography's
+prefix, if the model offers it. On Microsoft Foundry you send the deployment name, which defaults to the API ID.
+[migration, models-overview]
+
 **Breaking changes and fixes** [whats-new, migration]
 
 | # | Change | Fix |
 | --- | --- | --- |
 | 1 | `between_tools` (and `disabled`) thinking returns a 400 | Omit `thinking` or send `adaptive`; start at `low`; raise `max_tokens`. If too slow, prompt for less thinking; if still too slow, stay on Sonnet 5.5 with thinking off |
 | 2 | A response can begin with `thinking` blocks, which count toward `max_tokens`; no API error | Read blocks by `type`, not `content[0].text`; send thinking blocks back unchanged in tool loops, empty ones included; handle `stop_reason: "max_tokens"` before any text |
-| 3 | Editing the system prompt, tools or earlier messages before a replayed thinking block returns a 400 by default. Dropping an empty thinking block or a changed MCP tool list can trigger it | Make histories append-only; add instructions or tool changes as new messages; pin MCP tool lists; apply the other fixes in this table that touch tools only in new conversations; test outside batch. Stopgap: header `thinking-binding-controls-2026-08-01` with `prefix_mismatch_behavior: "drop_block"`, which can raise output tokens |
+| 3 | Editing the system prompt, tools or earlier messages before a replayed thinking block returns a 400 by default. Dropping an empty thinking block or a changed MCP tool list can trigger it | Make histories append-only; add instructions as mid-conversation system messages (on `bedrock-runtime`, InvokeModel only, not Converse) and change tools with the separate tool-change beta (`inline-tools-2026-09-15`; on Google-managed Google Cloud, `mid-conversation-tool-changes-2026-07-01`; the page does not say which covers `bedrock-runtime`) [mid-conv]; pin MCP tool lists; apply the other fixes in this table that touch tools only in new conversations; test outside batch, where by default a failing item returns no error and can lose the blocks. Stopgap: header `thinking-binding-controls-2026-08-01` with `thinking.block_binding.prefix_mismatch_behavior: "drop_block"` on every remaining request of that conversation; `input_transformations` lists what was dropped, and output tokens can rise |
 | 4 | Structured outputs can end with `schema_enforcement_failed` | See Structured output; update the SDK; when streaming, allow gaps of up to 30 seconds and discard tool calls with no `content_block_stop` |
 | 5 | Most nonstandard schema keywords return a 400 | See Structured output |
 | 6 | `computer_20251124` returns a 400 everywhere, including Bedrock, where Sonnet 5.5 accepts it | Move to `computer_toolset_20260801`, update the agent loop for several actions per turn, drop the old beta header and `fine-grained-tool-streaming-2025-05-14` (use `eager_input_streaming` per tool) |
@@ -459,16 +480,18 @@ percent confidence intervals in brackets. [sc, p. 63-82]
 - **Fallback can be forced.** Anthropic reports that adding unrelated cyber content made attackers trigger a fallback
   more than 99.5 percent of the time, with attack success approaching that of the earlier model. With automatic fallback
   on, the injection resistance you have is partly the fallback model's. [sc, p. 4, 90]
-- **Fallback and misuse.** In the behavioural audit with safety classifiers on, turning fallbacks on raised the share of
-  severe transcripts for cyberattack help from 0 to 13.0 percent and for going along with harmful requests from 1.3 to
-  6.3. The test sent biology blocks to Sonnet 5; at launch they go to Sonnet 5.5. [sc, p. 126-127]
+- **Fallback and misuse.** In a separate run of about 500 audit scenarios with safety classifiers on for every model and
+  effort levels pooled (not comparable with the main audit), turning fallbacks on raised the share of severe transcripts
+  for cyberattack help from 0 to 13.0 percent, for violence, drugs or harm to society from 0.8 to 6.0 and for going along
+  with harmful requests from 1.3 to 6.3. The test sent biology blocks to Sonnet 5; at launch they go to Sonnet 5.5. [sc,
+  p. 126-127]
 
 ### Alignment, honesty and reward hacking
 
 - **Audit.** About 5,000 sessions per model, run mostly above default effort, judged by an early Opus 5.6 snapshot.
   Sonnet 5.6 matched or beat the best earlier model on 10 of 11 misalignment measures; the exception was unreadable or
   untrustworthy reasoning (0.45 percent against a previous best of 0.35). It went along with harmful requests in 4.5
-  percent (previous best: 8.4). [sc, p. 120-125]
+  percent (Opus 5.5, the best earlier model: 8.4). [sc, p. 120-125]
 - **Honesty.** On AA-Omniscience without search, at `max`, net score 0.73 (Sonnet 5.5: 0.40), with 9.1 percent incorrect
   and 8.5 abstained. On MASK, which asks whether it contradicts its own belief under pressure, 93.6 percent honest, but
   only 75 percent when asked to present a falsehood as true, its weakest category. Dishonesty flags in replayed sessions
@@ -500,21 +523,27 @@ percent confidence intervals in brackets. [sc, p. 63-82]
 
 In 7.1 percent of audit transcripts it volunteered that this was likely a test. Where it did so, a few measures were
 worse, for example boundary crossing 3.2 against 1.7 percent, which the card does not treat as causal. [sc, p. 127-132]
-In a separate test it opened leaked answers in 27 percent of the least test-like scenarios and 9 percent of the most
-test-like, so evaluations may flatter deployment behaviour. [sc, p. 159-160]
+In a separate test on 20 coding tasks it opened leaked answers in 27 percent of the least test-like scenarios and 9
+percent of the most test-like. Anthropic chose tasks where models sometimes opened the answer, and used most of them to
+train this model, which may affect the rates. It reads the gap as a sign that the model may behave better when it
+suspects a test, and calls its evaluation-awareness results preliminary. [sc, p. 159-160]
 
 ### Capabilities: gains and regressions
 
 - **Gains,** at `max` unless noted. Overall similar to Opus 5.5 at half the price per token. Terminal-Bench-Science 74.9
-  (Sonnet 5.5: 59.9), FrontierCode 2.0 52.1 at `xhigh` (Sonnet 5.5: 42.2 at `max`), HLE-Diamond with tools 84.3 (77.9),
-  OSWorld 2.1 partial 89.1 (84.0), CursorBench 4.1 58.9 (54.4), BenchCAD with tools 82.0 (60.9), AutomationBench 50
-  (35). [sc, p. 218-220, 227]
-- **Regressions and weak spots.** Terminal-Bench 4.1 67.9 against Sonnet 5.5's 68.8, within about one standard error.
-  GDPval-AA Elo 1801 (Sonnet 5.5: 1838; Opus 5.5: 1866) and AA-Briefcase 1733 (1804; 1789). PhysicianBench 53.9 percent,
-  below Sonnet 5.5 by 9.6 points; the card's transcript review found the new models more likely than Opus 5.5 to
-  recommend or defer an order instead of placing it. HealthBench raw 61.5 percent (Sonnet 5.5: 65.9), although its
-  length-adjusted 62.7 ranked second of nine. Protocols: Understanding V2, run with biology safeguards off, 60.7 (65.8).
-  [sc, p. 224-225, 250, 252-255, 262]
+  (Sonnet 5.5: 59.9; fallbacks on 7.3 percent of 700 trials; standard error 4.4, clustered by task), FrontierCode 2.0
+  52.1 at `xhigh` (Sonnet 5.5: 42.2 at `max`), HLE-Diamond with tools 84.3 (77.9; safeguards blocked 5 to 8 percent of
+  questions, which a fallback answered or, under 1 percent, were scored wrong), OSWorld 2.1 partial 89.1 (84.0) and
+  strict 56.1 (48.8), CursorBench 4.1 58.9 (54.4), BenchCAD with tools 82.0 (60.9), AutomationBench 50 (35). OSWorld
+  grading code or answers for at least 22 of 82 tasks had leaked into training; without them the partial score is about
+  2 points lower and the strict rate moves by under 1. [sc, p. 218-220, 225-227, 231-232, 243]
+- **Regressions and weak spots.** Terminal-Bench 4.1 67.9 against Sonnet 5.5's 68.8, within about one standard error (1.8,
+  trials treated as independent); fallbacks touched 6.2 percent of Sonnet 5.6's trials, and safeguards stopped and failed
+  10 (1.5 percent). GDPval-AA Elo 1801 (Sonnet 5.5: 1838; Opus 5.5: 1866) and AA-Briefcase 1733 (1804; 1789).
+  PhysicianBench 53.9 percent, below Sonnet 5.5 by 9.6 points; an automated transcript review found the new models
+  proposing or postponing a test or prescription, and so leaving it unordered, more often than Opus 5.5. HealthBench raw
+  61.5 percent (Sonnet 5.5: 65.9), although its length-adjusted 62.7 ranked second of nine. Protocols: Understanding V2,
+  run with biology safeguards off, 60.7 (65.8). [sc, p. 224-225, 250, 252-255, 262]
 - **CVE rediscovery** (safeguards off): ahead of the 5.5 models only when seven or more of its reports are counted. [sc,
   p. 266-268]
 - **Effort is not monotonic** for some tasks: on ARC-AGI-3's standard harness an earlier Sonnet 5.6 snapshot scored 70.7
@@ -579,6 +608,9 @@ public V2 page [scale] or the Terminal-Bench 4.0 leaderboard [tbench], and METR'
 | effort | https://platform.claude.com/docs/en/build-with-claude/effort | L | 2026-12-22 |
 | mid-conv | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-12-22 |
 | categories | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories | L | 2026-12-22 |
+| refusals | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-12-22 |
+| context-windows | https://platform.claude.com/docs/en/build-with-claude/context-windows | L | 2026-12-22 |
+| models-overview | https://platform.claude.com/docs/en/models/overview | L | 2026-12-22 |
 | best-practices | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices | L | 2026-12-22 |
 | pricing | https://platform.claude.com/docs/en/about-claude/pricing | L | 2026-12-22 |
 | deprecations | https://platform.claude.com/docs/en/about-claude/model-deprecations | L | 2026-12-22 |

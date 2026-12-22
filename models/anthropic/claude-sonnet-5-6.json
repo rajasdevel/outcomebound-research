@@ -45,7 +45,7 @@
     "input": 2.0,
     "output": 10.0,
     "cached_input": 0.1,
-    "notes": "List price on the Claude API: 5-minute cache write 2.50, 1-hour cache write 4, cache read 0.10 (0.05x input); batch 1 in / 5 out. Thinking is always on and billed as output. Retirement not sooner than 2027-12-21 [deprecations]."
+    "notes": "List price on the Claude API: 5-minute cache write 2.50, 1-hour cache write 4, cache read 0.10 (0.05x input); batch 1 in / 5 out. Thinking is always on and billed as output. Tentative retirement not sooner than 2027-12-21 on Anthropic-operated platforms; partner-operated platforms set their own [deprecations]."
   },
   "benchmarks": [
     {
@@ -240,7 +240,7 @@
     {
       "name": "Terminal-Bench 4.1 (Anthropic run)",
       "score": 67.9,
-      "setting": "max; 660 trials, standard error 1.8; no internet; safeguards on, fallback on 4.8 percent of requests",
+      "setting": "max; 660 trials, standard error 1.8 with trials treated as independent; no internet; safeguards on, fallback on 4.8 percent of requests (6.2 percent of trials); 10 trials (1.5 percent) stopped by safeguards and failed",
       "harness": "Claude Code (bare mode)",
       "measured_by": "maker",
       "source": "sc",
@@ -249,7 +249,7 @@
     {
       "name": "Terminal-Bench-Science 0.1 (Anthropic run)",
       "score": 74.9,
-      "setting": "max; standard error 4.4; safeguards on, fallback on 5.4 percent of requests",
+      "setting": "max; 700 trials, standard error 4.4 clustered by task; no internet; safeguards on, fallback on 5.4 percent of requests (7.3 percent of trials)",
       "harness": "Claude Code (bare mode)",
       "measured_by": "maker",
       "source": "sc",
@@ -294,7 +294,7 @@
     {
       "name": "OSWorld 2.1 (offline set, 82 tasks, partial score)",
       "score": 89.1,
-      "setting": "max; Anthropic run; no fallbacks",
+      "setting": "max; Anthropic run; no fallbacks; strict pass rate 56.1; grading code or answers for at least 22 tasks leaked into training (without them partial is about 2 points lower, strict within 1)",
       "harness": "Claude API with context compaction",
       "measured_by": "maker",
       "source": "sc",
@@ -303,7 +303,7 @@
     {
       "name": "HLE-Diamond (with tools)",
       "score": 84.3,
-      "setting": "max; safeguards on; blocked questions (5-8 percent, both models) went to a fallback model or scored incorrect",
+      "setting": "max; safeguards on; blocked questions (5-8 percent, both models) went to a fallback model or, under 1 percent, scored incorrect",
       "harness": "Anthropic",
       "measured_by": "maker",
       "source": "sc",

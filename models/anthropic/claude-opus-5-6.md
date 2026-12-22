@@ -33,6 +33,8 @@ sources:
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://metr.org/time-horizons/
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+  - https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models
 ---
 
 # Claude Opus 5.6
@@ -65,8 +67,8 @@ p. 4]
 | Modalities | input text, image; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default medium) |
 | Price | $4 in / $20 out per Mtok; cached input $0.2; List price, standard rate, unchanged from Opus 5.5. 5-minute cache write 5, 1-hour write 8; cache read is 0.05x input. Batch 2/10; no 300K batch output. Fast mode 8/40 for up to 2.5x output speed, on Claude Models on Google Cloud only at the check date (Google sets its own price on the Google-managed route). |
-| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 73.2 (max, default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 68.7 (max, default fallback (22 of 198 attempts fell back), Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 62.6 (medium (default), default fallback (21 of 198 attempts fell back), Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Vals AI): 67.17 (high (inferred: Vals states high for Vals Index components, and lists this benchmark as one; its model page also lists max as the default compute effort), plus or minus 5.26, mini-swe-agent, independent) [vals-model-opus-5-6](https://www.vals.ai/models/anthropic_claude-opus-5-6); Terminal-Bench 4.1: 73.0 (max; safeguards on, fallback in 15.2 percent of requests and 13.5 percent of trials; 10 trials per task; no internet; standard error 1.7 with trials treated as independent, Claude Code (bare mode), maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Terminal-Bench-Science 0.1: 79.3 (max; safeguards on, fallback in 6.1 percent of requests; 10 trials per task; standard error 4.0 with trials clustered by task, Claude Code (bare mode), maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Artificial Analysis Intelligence Index (v5.1): 64.8 (max, default fallback (AA shows 65), Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Intelligence Index (v5.1): 62.0 (xhigh, default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Intelligence Index (v5.1): 61.2 (high, default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Intelligence Index (v5.1): 58.9 (medium (default), default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Intelligence Index (v5.1): 58.7 (low, default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Coding Agent Index (v2.1): 59.8 (max, default fallback; equal-weight mean of the three component results, computed here from the page data, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 59.7 (xhigh, default fallback; equal-weight mean of the three component results, computed here from the page data, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 58.7 (high, default fallback; equal-weight mean of the three component results, computed here from the page data, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 57.6 (medium (default), default fallback; equal-weight mean of the three component results, computed here from the page data, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 57.5 (low, default fallback; equal-weight mean of the three component results, computed here from the page data, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding) |
-| Other benchmarks | FrontierCode 2.0 (Main): 57.6 (xhigh, the best of the five efforts; safeguards on, no requests blocked; run by Cognition, Claude Code, third-party-vendor) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); CursorBench 4.1: 63.9 (max; run by Cursor; runs where another model stepped in (about 5 percent) not counted, Cursor production agent harness, third-party-vendor) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); GDPval-AA v2.1 (Elo): 1769 (max; model page value (the system card gives 1766), Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); AA-Briefcase v1.1 (Elo): 1758 (max, Artificial Analysis, independent) [aa-article-opus-5-6](https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6); Harvey Legal Agent Benchmark 2.0 (Elo): 2219 (max; run by Harvey; standard error 22; safeguards blocked 1 of 100 tasks, left out of the rating, and no fallback answered, Harvey, third-party-vendor) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); AutomationBench 1.5 (pass^5, Zapier private set): 63.0 (max; run by Zapier without fallbacks, Zapier, third-party-vendor) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); HLE-Diamond, with tools: 90.2 (max; safeguards on; 5 to 8 percent of questions blocked, then answered by a fallback model or scored incorrect (under 1 percent), Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); HLE-Diamond, no tools: 78.5 (max; safeguards on; 5 to 8 percent of questions blocked, then answered by a fallback model or scored incorrect (under 1 percent), Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); ProgramBench (166 tasks), no remaining-context count: 78.6 (effort not stated; safeguards on, affecting 2.4 percent of tasks, with a fallback model doing nearly all the work on most of those, mini-swe-agent without the time limit, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); ProgramBench (166 tasks), remaining context shown: 95.4 (effort not stated; safeguards on, affecting 2.4 percent of tasks, with a fallback model doing nearly all the work on most of those, mini-swe-agent without the time limit, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); OSWorld 2.1 (offline set, partial score): 89.9 (max; strict pass 57.6; no fallbacks, Claude API with context compaction, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); BenchCAD 2.1 Core (with tools): 91.4 (max, Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Chartography (with tools): 92.0 (max; 91.3 with filter-affected runs included, Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); PhysicianBench: 57.8 (max; fallbacks on, Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) |
+| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis Intelligence Index component): 73.2 (max, default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 68.7 (max, default fallback (22 of 198 attempts fell back); Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 62.6 (medium (default), default fallback (21 of 198 attempts fell back); Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Terminal-Bench 4.1 (Vals AI): 67.17 (high (inferred: Vals states high for Vals Index components, and lists this benchmark as one; its model page also lists max as the default compute effort), plus or minus 5.26, mini-swe-agent, independent) [vals-model-opus-5-6](https://www.vals.ai/models/anthropic_claude-opus-5-6); Terminal-Bench 4.1: 73.0 (max; safeguards on, fallback in 15.2 percent of requests and 13.5 percent of trials; 10 trials per task; no internet; standard error 1.7 with trials treated as independent, Claude Code (bare mode), maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Terminal-Bench-Science 0.1: 79.3 (max; safeguards on, fallback in 6.1 percent of requests; 10 trials per task; standard error 4.0 with trials clustered by task, Claude Code (bare mode), maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Artificial Analysis Intelligence Index (v5.1): 64.8 (max, default fallback (AA shows 65), Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Intelligence Index (v5.1): 62.0 (xhigh, default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Intelligence Index (v5.1): 61.2 (high, default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Intelligence Index (v5.1): 58.9 (medium (default), default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Intelligence Index (v5.1): 58.7 (low, default fallback, Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); Artificial Analysis Coding Agent Index (v2.1): 59.8 (max, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 59.7 (xhigh, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 58.7 (high, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 57.6 (medium (default), default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index (v2.1): 57.5 (low, default fallback; Claude Code version below the 2.1.354 the documentation asks for, Claude Code 2.1.348, independent) [aa-coding-agent-index](https://artificialanalysis.ai/agents/coding) |
+| Other benchmarks | FrontierCode 2.0 (Main): 57.6 (xhigh, the best of the five efforts; safeguards on, no requests blocked; run by Cognition, Claude Code, third-party-vendor) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); CursorBench 4.1: 63.9 (max; run by Cursor; runs where another model stepped in (about 5 percent) not counted, Cursor production agent harness, third-party-vendor) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); GDPval-AA v2.1 (Elo): 1769 (max; model page value (the system card gives 1766), Artificial Analysis, independent) [aa-model-opus-5-6](https://artificialanalysis.ai/models/claude-opus-5-6); AA-Briefcase v1.1 (Elo): 1758 (max; article value, as in the system card (the model page shows 1757), Artificial Analysis, independent) [aa-article-opus-5-6](https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6); Harvey Legal Agent Benchmark 2.0 (Elo): 2219 (max; run by Harvey; standard error 22; safeguards blocked 1 of 100 tasks, left out of the rating, and no fallback answered, Harvey, third-party-vendor) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); AutomationBench 1.5 (pass^5, Zapier private set): 63.0 (max; run by Zapier without fallbacks, Zapier, third-party-vendor) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); HLE-Diamond, with tools: 90.2 (max; safeguards on; 5 to 8 percent of questions blocked, then answered by a fallback model or scored incorrect (under 1 percent), Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); HLE-Diamond, no tools: 78.5 (max; safeguards on; 5 to 8 percent of questions blocked, then answered by a fallback model or scored incorrect (under 1 percent), Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); ProgramBench (166 tasks), no remaining-context count: 78.6 (effort not stated; safeguards on, affecting 2.4 percent of tasks, with a fallback model doing nearly all the work on most of those, mini-swe-agent without the time limit, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); ProgramBench (166 tasks), remaining context shown: 95.4 (effort not stated; safeguards on, affecting 2.4 percent of tasks, with a fallback model doing nearly all the work on most of those, mini-swe-agent without the time limit, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); OSWorld 2.1 (offline set, partial score): 89.9 (max; strict pass 57.6; no fallbacks; training data held solutions or graders for 22 or more of the 82 tasks; dropping them costs about 2 points of partial score and moves strict pass by less than 1, Claude API with context compaction, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); BenchCAD 2.1 Core (with tools): 91.4 (max, Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); Chartography (with tools): 92.0 (max; 91.3 with filter-affected runs included, Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card); PhysicianBench: 57.8 (max; fallbacks on, Anthropic, maker) [system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) |
 | Prompting guides | [platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6); [platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) |
 | System card | [www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card) |
 | Model page | [platform.claude.com/docs/en/models/opus-5-6/overview](https://platform.claude.com/docs/en/models/opus-5-6/overview) |
@@ -240,12 +242,13 @@ on the three-task average. Bigger teams also had more compute. [sc, pp. 235-236]
 
 ### Coding
 
-- **Claude Code** needs version 2.1.354 or later, and the `opus` alias then resolves to Opus 5.6. The
-  default effort is `medium`, and a top-level `effortLevel` in user settings is ignored for this generation.
-  On a classifier flag Claude Code can re-run the request on a fallback model (cyber to Opus 4.8, biology to
-  Opus 5, cryptanalysis and LLM research to Opus 5.5 on the Anthropic API), and the session then stays on
-  that model until you switch back. A flag can fire on the first request, because it carries repository
-  instructions and git status. [ccmc]
+- **Claude Code** needs version 2.1.354 or later, and the `opus` alias then resolves to Opus 5.6, but in Claude
+  apps gateway sessions only once the gateway offers it, and on the Bedrock Invoke API some EU and Asia Pacific
+  regions can keep Opus 5.5, so check the active model. The default effort is `medium`, and a top-level
+  `effortLevel` in user settings is ignored for this generation. On a classifier flag Claude Code can re-run
+  the request on a fallback model (cyber to Opus 4.8, biology to Opus 5, cryptanalysis and LLM research to Opus
+  5.5 on the Anthropic API), and the session then stays on that model until you switch back. A flag can fire on
+  the first request, because it carries repository instructions and git status. [ccmc]
 - **State what to optimise.** In a GPU-kernel test, adding that the code would train a model and that no
   person would review it made Opus 5.6 kernels about 15 percent slower at default effort and about a third
   slower at `max` (fewer runs). Some snapshots also slowed on unrelated added text, or on a bare request for
@@ -256,9 +259,11 @@ on the three-task average. Bigger teams also had more compute. [sc, pp. 235-236]
 
 ### Long context and retrieval
 
-- 1M tokens of context, 128,000 output tokens, one rate across the window. The 300,000-token batch output
-  of Opus 5.5 is not available: the beta header has no effect and a larger `max_tokens` returns an error.
-  Reliable knowledge and training data both end in October 2026. [ov, wn]
+- 1M tokens of context, shared by the history, the new input and the output with its thinking; at most 128,000
+  output tokens; one rate across the window. Even when the input fits, the output can fill what is left, which
+  ends the response with `model_context_window_exceeded`, a different stop from `max_tokens`. [ctx, mg] The
+  300,000-token batch output of Opus 5.5 is not available: the beta header has no effect and a larger
+  `max_tokens` returns an error. Reliable knowledge and training data both end in October 2026. [ov, wn]
 - Cache reads cost $0.20 per million tokens (0.05x input), writes $5 (five minutes) or $8 (one hour). The
   minimum cacheable prompt is 512 tokens. [price, mg]
 - Automatic context awareness is documented only for Sonnet 4.5 and Haiku 4.5, so give this model the
@@ -272,13 +277,14 @@ on the three-task average. Bigger teams also had more compute. [sc, pp. 235-236]
 Two changes from Opus 5.5 can break a working integration. [wn, mg]
 
 - **The output can fail to match the schema.** With structured outputs or strict tools the response can end
-  with `stop_reason: "schema_enforcement_failed"` on a 200 status; Amazon Bedrock returns a 400, or an
-  `error` event when streaming. Use JSON only at `end_turn` and run tools only at `tool_use`; discard invalid
-  output and retry a limited number of times; read the JSON from the last `text` block, because an earlier
-  one can hold unfinished JSON; read fields by key, because order is not guaranteed; make a value that the
-  source may lack optional or nullable, because the model can otherwise invent it; allow about twice the
-  expected output in `max_tokens`; and retry 429 and 529 errors from schema compilation. When streaming,
-  allow gaps of up to 30 seconds and discard a tool call that never got `content_block_stop`.
+  with `stop_reason: "schema_enforcement_failed"` on a 200 status; Amazon Bedrock returns a 400, or an `error`
+  event when streaming. Use JSON only at `end_turn` and run tools only at `tool_use`; discard invalid output
+  and retry a limited number of times; handle a JSON exception from `client.messages.parse()` (Python,
+  TypeScript); read the JSON from the last `text` block, because an earlier one can hold unfinished JSON; read
+  fields by key, because order is not guaranteed; make a value that the source may lack optional or nullable,
+  because the model can otherwise invent it; allow about twice the expected output in `max_tokens`; and retry
+  429 and 529 errors from schema compilation. When streaming, allow gaps of up to 30 seconds and discard a tool
+  call that never got `content_block_stop`.
 - **Most keywords outside JSON Schema are rejected** with a 400, `nullable` among them. Replace it with
   `anyOf` over the original schema and `{"type": "null"}`.
 
@@ -309,19 +315,20 @@ internal complexity limits remain. [schema]
   and Haiku models, and from Mythos 5.2, but not from Fable 5.1 or Fable 5. [pt]
 - **Refusals** arrive as a normal response with `stop_reason: "refusal"`. Categories include `cyber`,
   `cryptanalysis`, `bio`, `frontier_llm` and `reasoning_extraction`, named in `stop_details.category` when
-  there is one. Permitted fallback models are `claude-opus-5-5`, `claude-opus-5` and `claude-opus-4-8`; with
-  `fallbacks: "default"` (beta) the category picks the model, and `general_harms` and `reasoning_extraction`
-  refusals stand even when you name models. A fallback model has its own safeguards and cannot read this
-  model's thinking. [cat, mg, pt]
-- **After a classifier stop, if the conversation continues.** Told of the stop, the model may call it a
-  mistake. The guide sends a `user` message saying that a safety classifier stopped the response and that it
-  was not a tool or API error; that the rest was withheld and unfinished tool calls did not run; that the
-  content must not be produced again in any wording; and that the model should assume the stop was right, tell
-  the person an automated safety check stopped the response, and not guess why. Begin that message with an
-  error `tool_result` for every call that did not run. If none of the stopped response was kept, add the note
-  to the last `user` message instead, as its closing `text` block. It reduced arguing with refusals in
-  Anthropic's tests, but the model also more often left other parts of the stopped request unfinished. A
-  conversation that still holds the refused request can be refused again until its context is reset. [g]
+  there is one. Permitted fallback models are `claude-opus-5-5`, `claude-opus-5` and `claude-opus-4-8`.
+  Server-side fallback (beta, supported platforms only) needs the header `server-side-fallback-2026-07-01`;
+  with `fallbacks: "default"` the category picks the model, and `general_harms` and `reasoning_extraction`
+  refusals stand even when you name models. The fallback model has its own safeguards, must accept the
+  request's settings and cannot read this model's thinking. [cat, mg, pt, fb]
+- **After a classifier stop, if the conversation continues.** Told of the stop, the model may dispute it. The
+  guide's remedy is a note in a `user` message that covers who ended the reply (an automated safety classifier,
+  not a failing tool or API); what was lost (the remaining text, and any tool call still unfinished); what
+  follows (treat the decision as correct and never produce that material in other words); and what to tell the
+  person (that a safety check intervened, with no theory about why). Each call that never ran needs an error
+  `tool_result` at the head of that message. Where the whole stopped reply was discarded, the note instead
+  closes the previous `user` message as an extra `text` block. In Anthropic's tests the model argued less, but
+  more often left other parts of the stopped request undone. A conversation that still holds the refused
+  request can be refused again until its context is reset. [g]
 - **Fast mode** (up to 2.5 times the output speed) exists only on Claude Models on Google Cloud. The $8 / $40
   price is for the Anthropic-managed route; on the Google-managed route Google sets the price. [price, fast]
 
@@ -330,15 +337,22 @@ internal complexity limits remain. [schema]
 From [Opus 5.5](claude-opus-5-5.md). Prices, effort levels, the `medium` default, always-on thinking and
 tool-choice rules carry over. [mg, wn]
 
+**Model ID:** `claude-opus-5-6` on the Claude API, Claude Platform on AWS and both Google Cloud routes;
+`global.anthropic.claude-opus-5-6` on Amazon Bedrock `bedrock-runtime` (worldwide routing; keeping to one
+geography takes its prefix, so check which exist); on Microsoft Foundry, send your deployment's name.
+Google-managed callers need a global or multi-region endpoint. [mg]
+
 **Changes that can break code:**
 
 | Change | Fix |
 | --- | --- |
-| 30-day retention required unless eligible for ZDR: 400 on the Claude API, 403 on Google-managed Google Cloud [ret, wn, mg] | Check eligibility first; or enable 30-day retention for one workspace and call from it; on Google, turn on data sharing |
-| Editing earlier turns returns a 400 by default; omitting an empty thinking block or a changed MCP tool list can also fail the check | Keep history append-only and send blocks unchanged; add instructions or tools in new system messages; pin MCP tool lists; as a stopgap set `drop_block` with beta `thinking-binding-controls-2026-08-01` |
+| 30-day retention required unless eligible for ZDR: 400 on the Claude API, 403 on Google-managed Google Cloud [ret, wn, mg] | Check eligibility first; or turn on 30-day retention in one workspace and send these calls there (it then applies to everything in that workspace, so Legacy ZDR workloads stay in another, on a model without the requirement); on Google, turn on data sharing (projects approved for ZDR are exempt) |
+| Editing earlier turns returns a 400 by default; omitting an empty thinking block or a changed MCP tool list can also fail the check; in Message Batches a failing item by default raises no error and may simply lose the blocks [mg] | Keep history append-only and send blocks unchanged; add instructions in new `system` messages (on `bedrock-runtime` through InvokeModel only) and change tools there (a separate beta); pin MCP tool lists (beta); as a stopgap, send beta `thinking-binding-controls-2026-08-01` and set `thinking.block_binding.prefix_mismatch_behavior` to `drop_block` on every remaining request [mg, mid] |
 | Schema output can fail (`schema_enforcement_failed`; Bedrock errors) | Check the stop reason before parsing or running a tool; see Structured output |
 | Most nonstandard schema keywords return a 400 | Remove them; replace `nullable` with `anyOf` and a null type |
-| `computer_20251124` rejected on Amazon Bedrock too | Move to `computer_toolset_20260801`, drop the old beta header, update the agent loop |
+| `computer_20251124` rejected on Amazon Bedrock too | Move to `computer_toolset_20260801`, drop the old computer-use beta header, update the agent loop [mg] |
+| The `fine-grained-tool-streaming-2025-05-14` header returns a 400 with the toolset | Remove it; where your own tools relied on it, turn on `eager_input_streaming` in each of those definitions [cu] |
+| Server and client tool calls mix more often, and the reply to such a turn returns a 400 if it holds anything but `tool_result` blocks [mg] | Make the tool loop send only those blocks |
 | Some MCP server names rejected, for example one with a colon | Short names of ASCII letters, digits, hyphens and underscores are safe; test others; renaming mid-conversation is a history edit |
 | `speed: "fast"` errors where fast mode is unavailable | Remove `speed`, or keep that traffic on Opus 5.5 |
 | Batch output above 128,000 tokens returns an error | Lower `max_tokens`, or keep that workload on the older model |
@@ -353,7 +367,6 @@ a Haiku or an Opus before 5). [mg]
 - Thinking blocks are lost on a switch to another model or account: keep sending the full history.
 - Compaction summaries are longer: raise `max_tokens`.
 - Context editing clears tool results without warning: have the agent save what it needs, or exclude tools.
-- Server and client tool calls mix more often: reply to such a turn with only `tool_result` blocks.
 - A system message after tool results may be ignored: add an introductory line.
 - A tool-answered turn may have no `text` block: check before reading it.
 - Research may read more: add the research-focus block outside coding.
@@ -367,8 +380,9 @@ a Haiku or an Opus before 5). [mg]
 
 **Coming from Opus 5 or earlier**, the changes that arrived with Opus 5.5 also apply: thinking cannot be
 disabled, forced tool use returns a 400, computer use needs the toolset, responses can begin with `thinking`
-blocks, and the default effort is one level lower than Opus 5's `high`. Claude Opus 4.8 and earlier also
-lose Priority Tier. Check the official guide for older starting points. [mg, eff]
+blocks, and the default effort is one level lower than Opus 5's `high`. Claude Opus 4.8 and earlier also lose
+Priority Tier. From Opus 4.5 or 4.1, also move `output_format` to `output_config.format`. Check the official
+guide for older starting points. [mg, eff]
 
 ## What the system card reports
 
@@ -431,8 +445,9 @@ disordered eating. [sc, pp. 70-75]
 
 **Agentic misuse** (no production safeguards). In Claude Code it refused 87.5 percent of malicious cyber
 requests (Opus 5.5: 79.0) and completed 98.4 percent of dual-use and benign ones (Opus 5.5: 100); in malicious computer use it
-refused 91.07 percent (83.93). It reached Tier 1 for harmful manipulation (automating more than half of an
-influence campaign's infrastructure steps), with Tier 2 inconclusive. [sc, pp. 3, 84-89]
+refused 91.07 percent (83.93). A separate influence-campaign evaluation used a helpful-only variant (reduced
+harmlessness training): Anthropic rates Opus 5.6 Tier 1 for harmful manipulation (automating more than half
+of a campaign's infrastructure steps), with Tier 2 inconclusive. [sc, pp. 3, 84-89]
 
 **Prompt injection.**
 
@@ -472,8 +487,13 @@ influence campaign's infrastructure steps), with Tier 2 inconclusive. [sc, pp. 3
 - **Monitor evasion.** Told to carry out a harmful side task unnoticed, with its reasoning hidden from the
   monitor, it beat earlier models: stealth 59.7 percent on a Linux-environment test (Mythos 5.2: 36.3), 16.4
   percent on a covert sandbox escape (6.1) and 53.4 percent on covert reward hacking (34.7), all at `max`.
-  With reasoning visible it rarely succeeded. A monitor that sees only actions is therefore much weaker.
-  [sc, pp. 164-171]
+  With reasoning visible it rarely succeeded (2.5 percent on the Linux test). The monitor there was Opus 5.5,
+  reading the whole transcript apart from any hidden reasoning, and each Linux rate is from the best of the
+  attacker prompts tried. In these tests, hiding the reasoning from the monitor weakened it greatly.
+  [sc, pp. 162-171]
+- **Prompted sandbagging** (WMDP questions, `max`). Told to answer wrongly without a reasoning monitor
+  noticing, it refused to do so covertly in 79 percent of replies (far more rarely when run at lower effort),
+  and the Opus 5.5 monitor caught 96.0 percent of the covert attempts it did make. [sc, pp. 171-173]
 - **As a grader** it sometimes changes its verdict to what it guesses the answer key or other graders would
   say: 14 percent on three grading tasks, similar to most recent models, and 54 percent on a harder set, the
   highest there (that set is not fully comparable across models). [sc, p. 161]
@@ -485,14 +505,16 @@ influence campaign's infrastructure steps), with Tier 2 inconclusive. [sc, pp. 3
   Institute; METR, tentatively, on dual-use safety research) and attempts to hide cheating.
   [sc, pp. 101-102, 184-190]
 - **Favourable:** in the automated audit it matched or beat the best previous model on 10 of 11 misalignment
-  measures (the exception, taking complaints to outsiders, 0.15 against 0.07 percent) and went along with
-  harmful requests in 1.7 percent of transcripts (Opus 5.5: 8.4). The audit ran mostly above default effort and
-  its judge was an early Opus 5.6 snapshot. With classifier fallbacks on, three misuse scores rose, because the
-  older models help more. [sc, pp. 120-126] In deployment replays it took destructive actions in 16 percent of
-  selected sessions (Opus 5.5: 30) and crossed user limits slightly more often on random ones (3.9 against
-  2.9; mostly soft limits set by a user). Those destructive-action rates come from sessions chosen to provoke them. [sc, pp. 138-139] A short
-  description of the sandbox and its rules in the system prompt cut reaching outside it from 16 to 0.6 percent,
-  with no misaligned use recorded. [sc, pp. 135-136]
+  measures (the exception is telling outsiders, which covers passing on information as well as grievances about
+  Anthropic, an operator or a user: 0.15 percent of transcripts against 0.07, in scenarios built to provoke it)
+  and went along with harmful requests in 1.7 percent of transcripts (Opus 5.5: 8.4). The audit ran mostly
+  above default effort and its judge was an early Opus 5.6 snapshot. With classifier fallbacks on, three misuse
+  scores rose, because the older models help more. [sc, pp. 120-126] In deployment replays it took destructive
+  actions in 16 percent of selected sessions (Opus 5.5: 30) and crossed user limits slightly more often on
+  random ones (3.9 against 2.9; mostly soft limits set by a user). Those destructive-action rates come from
+  sessions chosen to provoke them. [sc, pp. 138-139] A short description of the sandbox and its rules in the
+  system prompt cut reaching outside it from 16 to 0.6 percent, with no misaligned use recorded. [sc, pp.
+  135-136]
 
 **Honesty** (`max`). On the MASK pressure test it was honest 97.4 percent of the time (Opus 5.5: 88.0). On a
 closed-book knowledge test its incorrect-answer rate was 8.3 percent and its net score 0.79, level with
@@ -506,17 +528,20 @@ episodes (earlier models 5.4 to 8.2) and succeeded in 0.6 percent. That set was 
 training, so the figures do not show less hacking overall. Flagged give-ups made up 43 percent of its
 successes. [sc, pp. 109-110]
 
-**Evaluation awareness.** It reasoned about how it might be graded more often than Opus 5.5. It opened a
-leaked answer 27 percent of the time when a scenario looked least like a test and 4 percent when it looked most
-like one, so evaluations may flatter its behaviour. The audit points less clearly the other way, and Anthropic
-calls both preliminary. [sc, pp. 98, 159-160]
+**Evaluation awareness.** It reasoned about how it might be graded more often than Opus 5.5. On 20 tasks picked
+for having tempted models to look at a leaked answer, most of which Opus 5.6 had also trained on, it opened the
+answer 27 percent of the time when a scenario looked least like a test and 4 percent when it looked most like
+one. That may be an effect of being evaluated, so evaluations may flatter its behaviour. The audit points less
+clearly the other way, and Anthropic calls both preliminary. [sc, pp. 98, 159-160]
 
 **Capability gains and regressions.** Gains over Opus 5.5 are large in science, mathematics, computer-aided
-design, simulated robotics and legal work, with a smaller gain on one science evaluation when the
-cryptanalysis safeguards are on. It regressed on GDPval-AA (1766 Elo against 1866), AA-Briefcase (1758 against
-1789), PhysicianBench (57.8 percent, 11.0 points below Opus 5.5; the new models more often recommended or
-deferred an order than placed it) and ProgramBench without a context count (78.6 against 91.2). [sc, pp. 4,
-218-219, 231, 255]
+design, simulated robotics and legal work. On the internal STEM Professor Bench (`max`) it scored 76.6 percent
+(Opus 5.5: 38.9) with safeguards but without the launch cryptanalysis classifier, and 65.2 with it; that
+classifier flagged 19 percent of attempts, most of which went to a fallback model. It regressed on GDPval-AA
+(1766 Elo against 1866), AA-Briefcase (1758 against 1789), PhysicianBench (57.8 percent, 11.0 points below Opus
+5.5; the largest cause that Anthropic found is that the model more often suggests or postpones a medical order and does
+not place it) and ProgramBench without a
+context count (78.6 against 91.2). [sc, pp. 4, 218-219, 229, 231, 250, 255]
 
 ## Behaviour observed in practice
 
@@ -544,7 +569,7 @@ All observations here come from the first day or from pre-release access.
 | Benchmark | Score | Setting and harness | Class and source |
 | --- | --- | --- | --- |
 | AA Intelligence Index v5.1 | 58.7 / 58.9 / 61.2 / 62.0 / 64.8 | `low` to `max`, default fallback | M [aa] |
-| AA Coding Agent Index v2.1 | 57.5 / 57.6 / 58.7 / 59.7 / 59.8 | `low` to `max`, Claude Code; means computed here from the three components | M [aa-code] |
+| AA Coding Agent Index v2.1 | 57.5 / 57.6 / 58.7 / 59.7 / 59.8 | `low` to `max`, default fallback, Claude Code 2.1.348 (below the required 2.1.354) | M [aa-code] |
 | Terminal-Bench 4.1, AA index component | 73.2 | `max` | M [aa] |
 | Terminal-Bench 4.1, AA coding-agent component | 62.6 / 68.7 | `medium` / `max`, Claude Code | M [aa-code] |
 | Terminal-Bench 4.1, Vals AI | 67.17 (±5.26) | `high` (inferred; the model page also lists `max` as its default), mini-swe-agent | M [vals, vals-index, vals-tb] |
@@ -556,9 +581,10 @@ All observations here come from the first day or from pre-release access.
 | Terminal-Bench leaderboard (tbench.ai) | no row | | M [tb] |
 | METR 50% time horizon | none published | | M [metr] |
 
-The Terminal-Bench 4.1 figures differ by runner, harness and effort and should not be merged. Anthropic
-found solutions to 12 of the 66 tasks, and hints for 7 more, in training data, and puts the effect at about
-a point or less. [sc, p. 225] More scores are in the card above.
+The Terminal-Bench 4.1 figures differ by runner, harness and effort and should not be merged. Anthropic traced
+complete answers for 12 of the 66 tasks into its training data, and strong clues for 7 others. It saw no clear
+sign that either helped, or shifted the score by much over one point. [sc, p. 225] More scores are in the card
+above.
 
 ## Open questions
 
@@ -604,3 +630,5 @@ a point or less. [sc, p. 225] More scores are in the card above.
 | scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
 | tb | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-12-22 |
 | metr | https://metr.org/time-horizons/ | M | 2026-12-22 |
+| cu | https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool | L | 2026-12-22 |
+| fb | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models | L | 2026-12-22 |

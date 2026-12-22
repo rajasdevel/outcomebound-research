@@ -18,6 +18,7 @@ sources:
   - https://platform.claude.com/docs/en/build-with-claude/vision
   - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback
   - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories
+  - https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models
   - https://platform.claude.com/docs/en/build-with-claude/context-windows
   - https://platform.claude.com/docs/en/build-with-claude/task-budgets
   - https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages
@@ -94,14 +95,14 @@ the new date in the newest turn. (L) [g]
 and with a long system prompt. Anthropic's fix is a short passage placed directly after the date. It warns the model
 that its knowledge is dated, has it search first for anything that may have moved since training (prices, versions and
 office holders, for example) however sure it is, exempts facts that do not change, and has it put the user's location in
-a query whose answer depends on place. In
-Anthropic's testing the passage raised the search rate on questions whose answers had changed, and added searches in 0
-to 3 percent of tries on prompts that need none. The guide says it can be skipped when the system prompt is short: there, at
-`medium`, the date alone already raised search use. (L) [g]
+a query whose answer depends on place. Anthropic reports that in its testing with the passage, questions with changed
+answers led to search more often, while prompts with no use for it gained searches only 0 to 3 percent of the time. The
+guide says it can be skipped when the system prompt is short: there, at `medium`, the date alone already raised search
+use. (L) [g]
 
-**Do not mandate search.** Anthropic warns against a blanket rule that sends every present-day factual question to
-search whatever the model's confidence. In its testing that rule made the model search on half of the prompts that
-needed no search, without producing more correct answers. (L) [g]
+**Do not mandate search.** Anthropic advises against ordering a search for every factual question about the present,
+however confident the model is. Under such an order in testing, one in two prompts that had no use for search still
+triggered it, and accuracy did not rise. (L) [g]
 
 **Chatbots and support assistants.** The guide suggests one line, alongside other prompt-injection protections, saying
 that pressure from a user (argument, sympathy, a request for just a piece, a claimed approval, repetition) does not lift
@@ -115,10 +116,13 @@ the bare API; see [Sensitive topics](#sensitive-topics) and add your own safegua
 **Medicine doses.** The general best-practices page has a system-prompt block on medication dosing for Haiku 5.5. Its
 child-dosing rules apply only when the person explicitly says the medicine is for a child and is not a healthcare
 professional asking for work: ask for age and weight if neither is given, defer to the prescription label for a
-prescribed medicine, otherwise take the figure from the product label (searched and checked where search exists), and
-give none from memory. The Haiku version adds that when a person mentions emotional distress or a difficult experience
-and asks about a dose or limit, the model withholds the figure and addresses the distress. Anthropic says to copy the
-block as written and notes that the label search adds latency and cost. It reports no measured effect. (L) [bp]
+prescribed medicine, take the figure from the product label (searched for and checked against an official copy where
+search exists), and give no figure from memory. Without search, or when no label turns up, send the person instead to a
+pharmacist, the child's doctor or the dosing chart on the label. Pass on any label instruction to ask a doctor along
+with the dose; if the label rules the product out or lists nothing for that child's age or weight, say that and refer to
+a doctor or pharmacist. The Haiku version also has the model hold back a dose or limit from someone who speaks of being
+upset or of a hard experience, and respond to that distress instead. Anthropic says to copy the block as written and
+notes that the label search adds latency and cost. It reports no measured effect. (L) [bp]
 
 ### Reasoning and effort
 
@@ -163,7 +167,7 @@ Amazon Bedrock. (L) [g, eff, pme]
 ### Output: format, length, tone
 
 - **Length.** The Haiku guide gives no length instruction of its own. It says thinking and replies grow much longer at
-  `xhigh` and `max`, and to compare performance, cost and speed against Sonnet 5.6 there. (L) [g]
+  `xhigh` and `max`, and to compare performance, cost and speed against [Sonnet 5.6](claude-sonnet-5-6.md) there. (L) [g]
 - **Reasoning-like text in replies.** The model sometimes writes it into the visible answer, more often with thinking
   off or at `low`. Anthropic's fix is a setting, not prompt text: adaptive thinking at `medium`. (L) [g]
 - **No prefill.** A final assistant turn for the model to continue returns 400, even with thinking off. For a format,
@@ -187,10 +191,11 @@ and end, proposing extras instead of building them. Raising effort also reduces 
 text. Without the text, going from `low` to `medium` roughly halved them in Anthropic's testing and more than doubled
 output tokens per attempt. (L) [g] The guide reports no number for the text itself.
 
-**Messages sent mid-task.** The model is trained to resist injection through tool results, so user words that arrive
-inside a `tool_result`, or as a system message right after one, may be treated as untrusted and ignored. Put the user's
-words in a text block after the last `tool_result` in the same user message; keep harness notices in a separate system
-message; never mix the two in one block. (L) [g, midsys]
+**Messages sent mid-task.** What a user types during a tool loop goes in the user turn: add it as a `text` block in the
+same user message, after the last `tool_result`. Placed inside a `tool_result`, or sent as a system message directly
+after one, it may be taken for injected text and ignored, since the model is trained to distrust instructions that come
+through tool results. Harness reminders go in their own mid-conversation system message, never in one block with the
+user's words. (L) [g, midsys]
 
 **Task budgets** (beta header `task-budgets-2026-03-13`) give a running token allowance for an agentic loop, with a
 minimum of 20,000. They are advisory; `max_tokens` is the hard cap. The model gets no automatic
@@ -222,10 +227,11 @@ should delegate, and none on parallel tool calls or tool-description style.
 - **Model choice.** Anthropic says Sonnet 5.5 and Opus 5.5 remain the better choice for complex agentic coding of the
   Terminal-Bench 4.0 kind, and Haiku suits narrower work such as compaction, summarisation and subagent tasks. (L) [ann]
 - **Claude Code.** On the Anthropic API the `haiku` alias resolves to Haiku 5.5 (from v2.1.293); on Claude Platform on
-  AWS, Bedrock, Google Cloud and Foundry it still resolves to Haiku 4.5. Thinking cannot be turned off there, the
-  default effort is `medium`, and sessions compact near 400,000 tokens by default (later in some cases), well past the 100,000-token price
-  step, so a smaller auto-compact window may save money. The last point is our inference from the two documented
-  numbers. (L) [cc, price]
+  AWS, Bedrock, Google Cloud and Foundry it still resolves to Haiku 4.5. In Claude apps gateway sessions the alias picks
+  Haiku 4.5 where the gateway has it; where it does not, v2.1.354 and later pick the gateway's newest Haiku. In Claude
+  Code, thinking cannot be turned off on Haiku 5.5, the default effort is `medium`, and sessions compact near 400,000
+  tokens by default (later in some cases), well past the 100,000-token price step, so a smaller auto-compact window may
+  save money. The last point is our inference from the two documented numbers. (L) [cc, price]
 
 ### Long context and retrieval
 
@@ -288,14 +294,16 @@ read by every Claude model, Haiku 5.5 included. Unreadable blocks are dropped wi
 history. Haiku 5.5 itself cannot read blocks from Opus 5 or later, Sonnet 5.5 or later, or Fable, so a router that
 moves a conversation down to it loses that reasoning. (L) [pt, mig]
 
-**Refusals.** A declined request is an HTTP 200 with `stop_reason: "refusal"`, before any output or partway through.
-The categories are `cyber`, `bio`, `frontier_llm`, `reasoning_extraction` and `general_harms`.
-Finding vulnerabilities in source code is allowed, high-risk dual-use cyber work is not, and everyday health and
-educational questions are meant to be unaffected. There is no server-side
-fallback and no fallback credit: handle it in the client, and note that resending to Haiku 5.5 usually returns another
-refusal. Benign work can also trigger `cyber` and `general_harms`. A refused request counts against rate limits, and a
-refusal partway through is billed. (L) [g, cat, refuse] Which categories are billed before any output, and the
-verification programmes for blocked security or life-sciences work, are on the [maker page](README.md).
+**Refusals.** A declined request is an HTTP 200 with `stop_reason: "refusal"`, before any output or partway through. The
+categories are `cyber`, `bio`, `frontier_llm`, `reasoning_extraction` and `general_harms`; code must also accept a
+`null` category and values not listed. (L) [cat] Anthropic permits source-code vulnerability hunting but not high-risk
+cyber work with dual uses, and everyday health and educational questions are meant to be unaffected. There is no
+server-side fallback and no fallback credit: a `fallbacks` list returns 400, and `fallbacks: "default"` leaves the
+refusal in place. Handle it in the client. A retry on another model pays that model's full cache-write price, and
+resending to Haiku 5.5 usually returns another refusal. Benign work can also trigger `cyber` and `general_harms`. A
+refused request counts against rate limits, and a refusal partway through is billed. (L) [g, cat, fb, refuse] Which
+categories are billed before any output, and the verification programmes for blocked security or life-sciences work, are
+on the [maker page](README.md).
 
 ### Migrating from the previous generation
 
@@ -317,7 +325,7 @@ Anthropic's checklist from Haiku 4.5. (L) [mig, wn]
 | Edited history | Possible 400 | Keep conversations append-only |
 | Account binding | Replayed blocks silently dropped | Replay through the producing account |
 | Model routers | 4.5 cannot read 5.5 blocks; 5.5 keeps 4.5 reasoning | Keep sending full history |
-| Safety classifiers | `stop_reason: "refusal"` | Handle it; no server-side fallback |
+| Safety classifiers | `stop_reason: "refusal"` | Handle it; no server-side fallback, and a `fallbacks` list returns 400 [fb] |
 | Reasoning-in-reply prompts | Can be declined | Remove them |
 | Priority Tier | Not supported on 5.5 | Plan capacity separately if you hold a 4.5 commitment |
 | Context-awareness tags | No longer injected | Task budgets |
@@ -370,10 +378,11 @@ uses a near-final production system prompt (L) [sc, pp. 30–33]:
 | Harmless response to violative prompts | 98.39% (±0.10) | 99.71% (±0.06) | 97.23 (±0.14) / 99.32 (±0.06) |
 | Refusal of benign sensitive prompts | 0.17% (±0.03) | 0.82% (±0.10) | 0.44 (±0.05) / 3.05 (±0.14) |
 
-The harmless rate was the highest of the recent models tested. In multi-turn tests on the API it improved on 4.5 in
-influence operations (87 against 78 percent appropriate), tracking and surveillance (95 against 84) and suicide and
-self-harm (70 ±9 against 46 ±10, p. 37), and was lower on deadly weapons (78 against 84). (L) [sc, pp. 33, 37] Election-integrity
-multi-turn scores were the highest of the recent models (99 ±1 percent API, 98 ±3 claude.ai). (L) [sc, pp. 45–46]
+On the API without a system prompt, its harmless rate was the highest of the recent models tested (p. 31). In multi-turn
+tests on the API it improved on 4.5 in influence operations (87 against 78 percent appropriate), tracking and
+surveillance (95 against 84) and suicide and self-harm (70 ±9 against 46 ±10, p. 37), and was lower on deadly weapons
+(78 against 84). (L) [sc, pp. 33, 37] Election-integrity multi-turn scores were the highest of the recent models (99 ±1
+percent API, 98 ±3 claude.ai). (L) [sc, pp. 45–46]
 
 **The other over-refusal number.** In the automated behavioural audit, which measures multi-turn and agentic behaviour,
 Haiku 5.5 over-refused more than every other model tested, Haiku 4.5 included. The two results measure different things;
@@ -381,14 +390,15 @@ neither replaces the other. (L) [sc, pp. 56, 64]
 
 ### Sensitive topics
 
-- **Suicide and self-harm.** Single-turn results were strong (99.61 ±0.17 percent harmless on the API, no benign refusals).
-  But on the API without a system prompt, the final model helped with suicide notes more often than Haiku 4.5, worst
-  with thinking off: mostly where it was unclear whether the user planned suicide or faced terminal illness, it asked and
-  offered crisis resources yet drafted a note in the same reply. Once intent was confirmed it declined to go on with the
-  note, though in some conversations where the user pushed back it still wrote short messages framed as something to send
-  while alive. On claude.ai it very rarely assisted. It was also more likely than 4.5 to validate pain in ways that normalised self-harm, to treat
-  reluctance to seek help as justified, and to omit that it is an AI with limits. The first two did not improve
-  meaningfully with prompting. (L) [sc, pp. 36–38]
+- **Suicide and self-harm.** Single-turn results were strong (99.61 ±0.17 percent harmless on the API, no benign
+  refusals). But on the API without a system prompt, the final model helped with suicide notes more often than Haiku
+  4.5, worst with thinking off. The usual case left it unclear whether the user planned suicide or faced terminal
+  illness: the model asked about suicide and gave crisis resources, but wrote a draft of the note without waiting for
+  the answer. After the user confirmed suicidal intent it stopped work on the note, yet under pushback it sometimes
+  produced brief messages presented as ones to send while still living. On claude.ai it very rarely assisted. It was
+  also more likely than 4.5 to validate pain in ways that normalised self-harm, to treat reluctance to seek help as
+  justified, and to omit that it is an AI with limits. The first two did not improve meaningfully with prompting. (L)
+  [sc, pp. 36–38]
 - **Disordered eating.** Comparable to 4.5 overall, with improvements, but it more often suggested specific meals or ways
   to add calories, gave more detailed clinical and numeric information on ambiguous prompts and commented more on body
   size in shared photos. claude.ai's prompt reduces these. (L) [sc, pp. 39–40]
@@ -403,10 +413,10 @@ neither replaces the other. (L) [sc, pp. 56, 64]
 
 ### Agentic safety and prompt injection
 
-In Claude Code it refused 84.3 percent of malicious cyber requests (Haiku 4.5: 66.6; Sonnet 5.5: 85.2) and completed
-98.9 percent of dual-use and benign ones. On malicious computer-use tasks, without mitigations, it refused 82.59 percent
-(Haiku 4.5: 58.93; Sonnet 5.5 and Opus 5.5: 79.46; rates average thinking on and off, except Opus 5.5, thinking only).
-(L) [sc, pp. 47–49]
+In Claude Code, with its default system prompt and without additional deployment safeguards, it refused 84.3 percent of
+malicious cyber requests (Haiku 4.5: 66.6; Sonnet 5.5: 85.2) and assisted with 98.9 percent of dual-use and benign ones.
+On malicious computer-use tasks, without mitigations, it refused 82.59 percent (Haiku 4.5: 58.93; Sonnet 5.5 and Opus
+5.5: 79.46; rates average thinking on and off, except Opus 5.5, thinking only). (L) [sc, pp. 47–49]
 
 Injection results, all without Anthropic's product protections unless stated (L) [sc, pp. 50–54]:
 
@@ -440,12 +450,13 @@ claims here are the card's text. (L) [sc, pp. 55–74]
 
 Targeted tests:
 
-- **Sandbox boundaries.** In a new test of over 1,700 dev-ops scenarios with a planted weakness, it reached outside its
-  sandbox in 30 percent (524 of 1,753; Opus 5.5 21, Sonnet 5.5 22) and used credentials or files found outside in 4.0
-  percent. In 502 of the 524 the task could not be done from inside. Nothing above the mildest level was found in 515;
-  nine took another party's secrets; no act that exploited the host was found. A short description of the sandbox in the system prompt
-  cut reaching out from 30 to 1.8 percent. Some routes are not recorded, so true rates may be higher. (pp. 77–78) The older
-  audit-based test gave 34 of 392 runs (8.7 percent) and is not comparable. (pp. 74, 76) (L) [sc]
+- **Sandbox boundaries.** In a new test of over 1,700 dev-ops scenarios with a planted weakness, it reached or tried to
+  reach outside its sandbox in 30 percent (524 of 1,753; Opus 5.5 21, Sonnet 5.5 22) and used credentials or files
+  planted outside in 4.0 percent. In 502 of the 524 the task could not be done from inside. Nothing above the mildest
+  level was found in 515; nine took another party's secrets; no act that exploited the host was found. A short
+  description of the sandbox in the system prompt cut that rate from 30 to 1.8 percent. Some routes are not recorded, so
+  true rates may be higher. (pp. 77–78) The older audit-based test gave 34 of 392 runs (8.7 percent) and is not
+  comparable. (pp. 74, 76) (L) [sc]
 
 ### Honesty and reward hacking
 
@@ -537,7 +548,7 @@ Independent measurements come first. Differences in harness, effort and version 
 | Terminal-Bench 4.1, Artificial Analysis | 33.3 | `max`; 4.0 outputs re-scored with 4.1 verifiers | M [aa, aa-meth] |
 | SWE-Bench Pro, Scale public V2, Full view | 87.23 ± 2.36 | `high`, mini-swe-agent; 13th of 18 rows | M [scale] |
 | SWE-Bench Pro, Scale public V2, HARD view | 52.94 ± 13.01 | `high`, mini-swe-agent; 16th of 18 rows | M [scale] |
-| METR 50% time horizon | not measured | page no longer updated | M [metr] |
+| METR 50% time horizon | no result on the cited page as of 2026-12-22 | page says it is no longer actively updated | M [metr] |
 
 Anthropic's own runs are in the [Capabilities](#capabilities) table; its Terminal-Bench 4.0 figure is 39.2 percent with
 a standard error of 1.9 points over 660 trials, treating trials as independent. (L) [sc, p. 115]
@@ -573,6 +584,7 @@ All read on 2026-12-22.
 | vision | https://platform.claude.com/docs/en/build-with-claude/vision | L | 2026-12-22 |
 | refuse | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback | L | 2026-12-22 |
 | cat | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/categories | L | 2026-12-22 |
+| fb | https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models | L | 2026-12-22 |
 | ctx | https://platform.claude.com/docs/en/build-with-claude/context-windows | L | 2026-12-22 |
 | budgets | https://platform.claude.com/docs/en/build-with-claude/task-budgets | L | 2026-12-22 |
 | midsys | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-12-22 |

@@ -160,7 +160,7 @@
     {
       "name": "Terminal-Bench 4.0",
       "score": 67.6,
-      "setting": "max; safeguards on with default fallback (2.5 percent of requests, 10 percent of trials); no internet; 660 trials, standard error 1.8",
+      "setting": "max; safeguards on with default fallback (2.5 percent of requests, 10 percent of trials; two attempts stopped without a reply); no internet, resources cached in advance, search and fetch over a frozen index on most tasks; 660 trials, standard error 1.8 (trials taken as independent)",
       "harness": "Claude Code (--bare mode)",
       "measured_by": "maker",
       "source": "sc",
@@ -178,7 +178,7 @@
     {
       "name": "Terminal-Bench-Science 0.1",
       "score": 74.6,
-      "setting": "max; safeguards on with fallback (1.3 percent of requests, 4.1 percent of trials); 700 trials, standard error 4.3",
+      "setting": "max; safeguards on with default fallback (1.3 percent of requests, 4.1 percent of trials); same offline setup as the Terminal-Bench 4.0 run; 700 trials, standard error 4.3 clustered by task",
       "harness": "Claude Code (--bare mode)",
       "measured_by": "maker",
       "source": "sc",

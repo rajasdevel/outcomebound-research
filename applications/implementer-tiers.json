@@ -100,7 +100,7 @@
           "confidence": "high"
         }
       ],
-      "basis": "Inferred: Scale V2 92.2 at high [scale-swe-pro-v2]; Anthropic's own subset gives 92.3 at high and 88.6 at low, so a lower effort loses about 4 points there [anthropic-optimizing-cost]; the Fable 5 guide says to start at the top of the difficulty range and the effort page says to start at high [claude-g9, anthropic-effort]. Not independently tested below high, and no source compares tiers on it (inferred). Refusals can stall benign work.",
+      "basis": "Inferred: Scale V2 92.2 at high in the HARD view, the one the page opens on [scale-swe-pro-v2]; Anthropic's own subset gives 92.3 at high and 88.6 at low, so a lower effort loses about 4 points there [anthropic-optimizing-cost]; the Fable 5 guide says to start at the top of the difficulty range and the effort page says to start at high [claude-g9, anthropic-effort]. Not independently tested below high, and no source compares tiers on it (inferred). Refusals can stall benign work.",
       "notes": []
     },
     "claude-haiku-4-5": {
@@ -111,7 +111,7 @@
           "confidence": "high"
         }
       ],
-      "basis": "Inferred: Scale 25.5 against 88.2 for Sonnet 5 [scale-swe-pro-v2]; Anthropic places it for high-volume work with checkable outputs, GPQA 63 against 92 for Opus 5.5 [anthropic-optimizing-cost]. The row expires: the retirement floor is 2026-10-15 and Haiku 5.5 is unplaced. The Scale effort label (xhigh) is unexplained for a model with no effort parameter.",
+      "basis": "Inferred: Scale 25.5 against 88.2 for Sonnet 5, both in the HARD view [scale-swe-pro-v2]; Anthropic places it for high-volume work with checkable outputs, GPQA 63 against 92 for Opus 5.5 [anthropic-optimizing-cost]. The row expires: the retirement floor is 2026-10-15 and Haiku 5.5 is unplaced. The Scale effort label (xhigh) is unexplained for a model with no effort parameter.",
       "notes": []
     },
     "claude-opus-5-5": {
@@ -127,7 +127,7 @@
           "confidence": "low"
         }
       ],
-      "basis": "Inferred. Anthropic's subset: medium 92.8, low 87.4, and medium is about 2.5 points under high at about 70% of the cost [anthropic-optimizing-cost]; the maker says medium matches or beats Opus 5 at high [claude-g13]; Opus 5 scored 98.0 on Scale in Claude Code at xhigh, but Opus 5.5 has no Scale row. Low is placed at design on an inferred basis: the 8-point drop would fall on the design decisions the outcome tier hands over; no independent run and no tier comparison exists.",
+      "basis": "Inferred. Anthropic's subset: medium 92.8, low 87.4, and medium is about 2.5 points under high at about 70% of the cost [anthropic-optimizing-cost]; the maker says medium matches or beats Opus 5 at high [claude-g13]; Opus 5 scored 98.0 on Scale (HARD view) in Claude Code at xhigh, but Opus 5.5 has no Scale row. Low is placed at design on an inferred basis: the 8-point drop would fall on the design decisions the outcome tier hands over; no independent run and no tier comparison exists.",
       "notes": []
     },
     "claude-sonnet-5-5": {
@@ -138,7 +138,7 @@
           "confidence": "medium"
         }
       ],
-      "basis": "Inferred. No Scale row for Sonnet 5.5; Sonnet 5 scored 88.2 at xhigh, 4 below Fable 5.1 [scale-swe-pro-v2]. Maker figures put 5.5 near Opus 5.5 on CursorBench (55.5 against 57.8) and below it on FrontierCode (46.2 against 54.4) [announce-sonnet-5-5]; Anthropic sends the hardest long-horizon work to Opus [sonnet-5-5-guide]. Design is conservative; promotion to outcome waits for an eval (inferred).",
+      "basis": "Inferred. In Scale's HARD view Sonnet 5 scored 88.2 at xhigh in Claude Code, 4 below Fable 5.1 [scale-swe-pro-v2]. As of 2026-12-22 Scale also lists Sonnet 5.5 at xhigh under mini-swe-agent: 70.59 HARD and 95.79 Full. The HARD figure is between GLM-5.3's 84.3 (design) and Gemini 3.8 Flash's 58.8 (spec); it was read after this placement and the placement was not tested against it. Cursor and Cognition results that Anthropic reports put 5.5 near Opus 5.5 on CursorBench (55.5 against 57.8) and below it on FrontierCode (46.2 against 54.4) [announce-sonnet-5-5]; Anthropic sends the hardest long-horizon work to Opus [sonnet-5-5-guide]. Design is conservative; promotion to outcome waits for an eval (inferred).",
       "notes": []
     },
     "composer-2.5": {
@@ -226,7 +226,7 @@
           "confidence": "low"
         }
       ],
-      "basis": "Inferred (spec, by the default rule (a model with no placement of its own takes the spec tier)). Independent evidence: Scale 58.8 at high under mini-swe-agent, about 25 points below GLM-5.3 [scale-swe-pro-v2]; Terminal-Bench 4.0 19.1 under mini-SWE-agent [tbench-4-leaderboard]. Pulling the other way: DeepSWE v1.1 is 74 on Datacurve's leaderboard, level with Opus 5 and GPT-6 Astra, and the AA index is 41 against 30 for 3.1 Pro, [deepswe-leaderboard, aa-gemini-3-8-flash-page]. No source compares the tiers on this model.",
+      "basis": "Inferred (spec, by the default rule (a model with no placement of its own takes the spec tier)). Independent evidence: Scale 58.8 at high under mini-swe-agent in the HARD view, about 25 points below GLM-5.3 [scale-swe-pro-v2]; Terminal-Bench 4.0 19.1 under mini-SWE-agent [tbench-4-leaderboard]. Pulling the other way: DeepSWE v1.1 is 74 on Datacurve's leaderboard, level with Opus 5 and GPT-6 Astra, and the AA index is 41 against 30 for 3.1 Pro, [deepswe-leaderboard, aa-gemini-3-8-flash-page]. No source compares the tiers on this model.",
       "notes": [
         "Knowledge reaches March 2026 in part and January 2025 in other domains, so a hand-off package should state the date and any facts newer than the model [gemini-3-8-flash-card]."
       ]
@@ -397,7 +397,7 @@
           "confidence": "low"
         }
       ],
-      "basis": "Max takes the same tier as Sonnet 5: 88.2 on Scale equals Sonnet 5, but under mini-swe-agent and not its own harness [scale-swe-pro-v2]; a practitioner passed 30 of 30 runs on two hermetic tasks across five setups [open-weight-f15]. Terminal-Bench 4.0 is 13 [aa-cmp-k3-m3]. Efforts below the lowest named row take the next tier down (inferred); no source measured K3 below max.",
+      "basis": "Max takes the same tier as Sonnet 5: 88.2 in Scale's HARD view equals Sonnet 5, but under mini-swe-agent and not its own harness [scale-swe-pro-v2]; a practitioner passed 30 of 30 runs on two hermetic tasks across five setups [open-weight-f15]. Terminal-Bench 4.0 is 13 [aa-cmp-k3-m3]. Efforts below the lowest named row take the next tier down (inferred); no source measured K3 below max.",
       "notes": [
         "Thinking cannot be disabled and effort defaults to max, so a small ticket still pays for deep reasoning unless effort is set lower [kimi-k3-quickstart, kimi-reasoning-effort]."
       ]
@@ -421,7 +421,7 @@
           "confidence": "low"
         }
       ],
-      "basis": "Inferred. No source places GPT-5.6 Terra, so the default rule (a model with no placement of its own takes the spec tier) gives spec. Scale 86.3 in Codex at xhigh [scale-swe-pro-v2] is higher than the design-tier rows for GLM-5.3 (84.3) and above GPT-5.6 Sol's 82.4, which argues for design, but there is no behavioural evidence for the tier and the model is a superseded generation.",
+      "basis": "Inferred. No source places GPT-5.6 Terra, so the default rule (a model with no placement of its own takes the spec tier) gives spec. Scale 86.3 in Codex at xhigh, HARD view [scale-swe-pro-v2], is higher than the design-tier rows for GLM-5.3 (84.3) and above GPT-5.6 Sol's 82.4, which argues for design, but there is no behavioural evidence for the tier and the model is a superseded generation.",
       "notes": []
     },
     "gpt-6-luna": {
@@ -432,7 +432,7 @@
           "confidence": "medium"
         }
       ],
-      "basis": "Coding Agent Index 41 against Sol's 57 and Terminal-Bench 4.0 13 against Sol's 43, all at max [aa-sol-luna]; it stopped on a contradiction in 2 of 3 probed runs [ob-e13]. In the hand-off comparison (63 runs, 9 a cell, three small tasks, one maker, one harness) at xhigh it passed 6 of 9 with the ticket and 9 of 9 with the spec package; the whole gain is one row of one ticket [ob-e17]. Artificial Analysis measured max, not xhigh, so the row is labelled 'max measured'; lower efforts take spec, the lowest tier. Terminal-Bench 4.0 may be domain-skewed (Kimi K3 scores 12.6 there but 88.2 on Scale), so the 13 alone does not set the tier.",
+      "basis": "Coding Agent Index 41 against Sol's 57 and Terminal-Bench 4.0 13 against Sol's 43, all at max [aa-sol-luna]; it stopped on a contradiction in 2 of 3 probed runs [ob-e13]. In the hand-off comparison (63 runs, 9 a cell, three small tasks, one maker, one harness) at xhigh it passed 6 of 9 with the ticket and 9 of 9 with the spec package; the whole gain is one row of one ticket [ob-e17]. Artificial Analysis measured max, not xhigh, so the row is labelled 'max measured'; lower efforts take spec, the lowest tier. Terminal-Bench 4.0 may be domain-skewed (Kimi K3 scores 12.6 there but 88.2 in Scale's HARD view), so the 13 alone does not set the tier.",
       "notes": []
     },
     "gpt-6.1-sol": {
@@ -487,7 +487,7 @@
           "confidence": "medium"
         }
       ],
-      "basis": "Inferred. No placement exists for it, so it takes the spec tier by the default rule. It sits level with Inkling on Artificial Analysis (26 against 25) and Inkling's Scale V2 row of 56.9 is close to Gemini 3.8 Flash's 58.8, already at spec; Inkling-Small has no Scale row of its own [aa-inkling-small, scale-swe-pro-v2].",
+      "basis": "Inferred. No placement exists for it, so it takes the spec tier by the default rule. It sits level with Inkling on Artificial Analysis (26 against 25) and Inkling's Scale V2 HARD row of 56.9 is close to Gemini 3.8 Flash's 58.8, already at spec; Inkling-Small has no Scale row of its own [aa-inkling-small, scale-swe-pro-v2].",
       "notes": []
     },
     "inkling": {
@@ -498,7 +498,7 @@
           "confidence": "medium"
         }
       ],
-      "basis": "Inferred from one independent row: Scale V2 56.9 under mini-swe-agent at xhigh, close to Gemini 3.8 Flash's 58.8, which sits at spec in this table, and far below Sonnet 5's 88.2 at design [scale-swe-pro-v2]. Artificial Analysis index 25 on v4.3.2 agrees. Not tested in any harness of its own.",
+      "basis": "Inferred from one independent row: Scale V2 56.9 under mini-swe-agent at xhigh in the HARD view, close to Gemini 3.8 Flash's 58.8, which sits at spec in this table, and far below Sonnet 5's 88.2 at design [scale-swe-pro-v2]. Artificial Analysis index 25 on v4.3.2 agrees. Not tested in any harness of its own.",
       "notes": []
     },
     "k2-horizon-375b-a23b": {

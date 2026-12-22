@@ -49,13 +49,22 @@
   },
   "benchmarks": [
     {
-      "name": "SWE-Bench Pro (Scale, public V2)",
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 99.1,
+      "setting": "high",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
       "score": 92.2,
       "setting": "high",
       "harness": "Claude Code",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
       "name": "SWE-Bench Pro (Anthropic 478-problem subset, near-saturated)",
@@ -249,9 +258,9 @@
     {
       "name": "CursorBench 4.0",
       "score": 51.8,
-      "setting": "max (stated in the announcement text)",
+      "setting": "max (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "announce-opus-5-5",
       "read": "2026-10-03"
     },
@@ -510,7 +519,7 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
