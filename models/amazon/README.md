@@ -46,7 +46,7 @@ sources:
 
 # Amazon
 
-Amazon makes the Nova line of foundation models and sells them through Amazon Bedrock. This page covers the two speech-to-speech generations, [Nova 2 Sonic](nova-2-sonic.md) and [Nova Sonic](nova-sonic.md). The library also covers Amazon's open-weight [Ergo 1.0](amazon.ergo-1.0.md). Its model file covers the text APIs and the published weights.
+Amazon makes the Nova line of foundation models and sells them through Amazon Bedrock. This page covers the two speech-to-speech generations, [Nova 2 Sonic](nova-2-sonic.md) and [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md). The library also covers Amazon's open-weight [Ergo 1.0](amazon.ergo-1.0.md). Its model file covers the text APIs and the published weights.
 
 Evidence classes in this folder: L is Amazon's own documentation or announcement, M is an independent measurement, A is one practitioner's or one outlet's account. A tag such as [L: nova2-sonic-prompts] names the class and the source id. The ids are listed in the Sources section of this file. Facts are as of 2026-10-03 unless a date is given.
 
@@ -63,7 +63,7 @@ The library targets two generations of each class: the current one and the one b
 
 | Class | Current generation | Previous generation | Status on 2026-10-03 |
 | --- | --- | --- | --- |
-| Nova Sonic | [Nova 2 Sonic](nova-2-sonic.md), generally available 2025-12-02 | [Nova Sonic](nova-sonic.md), released 2025-04-08 | Nova 2 Sonic is Active. The Bedrock card says end of life no sooner than 2026-12-02, with a legacy period of at least 6 months. Nova Sonic has been Legacy since 2026-03-13, and its end-of-life date of 2026-09-14 has passed, but AWS pages still list it [L: bedrock-card-nova-2-sonic, bedrock-lifecycle-legacy, bedrock-card-nova-sonic] |
+| Nova Sonic | [Nova 2 Sonic](nova-2-sonic.md), generally available 2025-12-02 | [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md), released 2025-04-08 | Nova 2 Sonic is Active. The Bedrock card says end of life no sooner than 2026-12-02, with a legacy period of at least 6 months. Nova Sonic has been Legacy since 2026-03-13, and its end-of-life date of 2026-09-14 has passed, but AWS pages still list it [L: bedrock-card-nova-2-sonic, bedrock-lifecycle-legacy, bedrock-card-nova-sonic] |
 
 Models that exist and have no file here: the other models of the Nova line, which are language, image, video and embedding models. The AWS price list names Nova 2.0 Lite, Nova 2.0 Pro, Nova 2.0 Omni, Nova Micro, Nova Lite, Nova Pro, Nova Premier, Nova Canvas, Nova Reel and Nova Multimodal Embeddings. Nova Premier, Nova Canvas and Nova Reel are in the Legacy table of Bedrock [L: aws-price-list, bedrock-lifecycle-legacy].
 

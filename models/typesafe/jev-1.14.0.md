@@ -22,7 +22,7 @@ image [ts-primitives] [ts-box]. It is for fast, cheap classification, routing, r
 inside software, not for chat, code or explanation. It was released as `jev-preview`, with
 `jev-latest` announced to follow a week later [ts-jev114]; on 2026-10-27 both aliases pointed to it
 and `jev-1.13.0` was still listed [ts-models]. The previous generation is
-[jev-1.13.0.md](jev-1.13.0.md), maker-level facts are in [README.md](README.md), and the category is in
+[jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md), maker-level facts are in [README.md](README.md), and the category is in
 [../../practices/decision-models.md](../../practices/decision-models.md).
 
 ## At a glance
@@ -57,7 +57,7 @@ and `jev-1.13.0` was still listed [ts-models]. The previous generation is
 
 TypeSafe documents one request format and one set of question types for both versions, and has
 published no guidance written for 1.14 alone [ts-primitives] [ts-llms]. The detailed advice, read on
-2026-10-04, is in [jev-1.13.0.md](jev-1.13.0.md#how-to-instruct-it); what follows is what was checked
+2026-10-04, is in [jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#how-to-instruct-it); what follows is what was checked
 for 1.14 and what differs.
 
 ### Setting up the prompt
@@ -86,7 +86,7 @@ so the page pairs it with a Noul question [ts-box].
 ### Tools and agents
 
 Not an agent model. Its documented uses are as a component that chooses, routes, screens or scores;
-see [jev-1.13.0.md](jev-1.13.0.md#tools-and-agents) (L, read 2026-10-04).
+see [jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#tools-and-agents) (L, read 2026-10-04).
 
 ### Coding
 
@@ -102,7 +102,7 @@ release post advises keeping context short [ts-jev114].
 ### Structured output
 
 Every answer is typed. Values cannot be generated, so extraction is a Choice over candidates that code
-found, as for 1.13 ([jev-1.13.0.md](jev-1.13.0.md#structured-output)).
+found, as for 1.13 ([jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#structured-output)).
 
 ### Images, audio, other inputs
 
@@ -137,7 +137,7 @@ on both versions shows whether tuned thresholds still hold (inference).
 
 TypeSafe publishes no system or model card. Its docs index of 2026-10-27 lists a weakness
 ("jaggedness") page for `jev-1.13` only [ts-llms], so the nine weaknesses in
-[jev-1.13.0.md](jev-1.13.0.md#what-the-system-card-reports) are the latest list; whether each holds
+[jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#what-the-system-card-reports) are the latest list; whether each holds
 for 1.14 is not documented. The release post describes an internal measurement of intelligence that
 covers only open-weight comparison models, may favour TypeSafe's models and may not stay consistent
 across releases [ts-jev114]; its charts are under Benchmarks (L).

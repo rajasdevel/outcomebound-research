@@ -40,7 +40,7 @@ category is described in [../practices/decision-models.md](../practices/decision
 | Model | File |
 | --- | --- |
 | Jev 1.14 (`jev-1.14.0`, aliases `jev-latest` and `jev-preview`) [as-of 2026-10-27] | [../models/typesafe/jev-1.14.0.md](../models/typesafe/jev-1.14.0.md) |
-| Jev 1.13 (`jev-1.13.0`; behind no alias on 2026-10-27) | [../models/typesafe/jev-1.13.0.md](../models/typesafe/jev-1.13.0.md) |
+| Jev 1.13 (`jev-1.13.0`; behind no alias on 2026-10-27) | [../models/typesafe/jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md) |
 
 [models] [models-oct27] [jev114]. TypeSafe intends to give 60 days' warning before `jev-1.13.0` is
 formally deprecated and 30 days before `jev-1.14.0`, and to publish a deprecation policy first

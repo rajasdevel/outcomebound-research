@@ -1,0 +1,183 @@
+{
+  "id": "realtime-1-mini",
+  "name": "Fish Audio Realtime1-Mini",
+  "maker": "Fish Audio",
+  "family": "Fish Audio Realtime",
+  "class": "Fish Audio Realtime Mini",
+  "generation": "1",
+  "released": "2026-12-14",
+  "status": "ga",
+  "retires": null,
+  "weights": "open (Fish Audio Community License 1.1; reasoning model and turn detector only)",
+  "access": [
+    "Fish Audio API: wss://api.fish.audio/v1/realtime?model=realtime-1-mini (OpenAI Realtime GA event protocol)",
+    "Fish Audio API: POST /v1/chat/completions, model realtime-1-mini",
+    "open weights on Hugging Face: fishaudio/realtime1-mini-thinker and fishaudio/realtime1-mini-atd (speech synthesis not included)"
+  ],
+  "context_window": 65000,
+  "max_output": 8192,
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ]
+  },
+  "voice": {
+    "duplex": "full",
+    "input_audio": "WebSocket: PCM16 mono 8000 to 48000 Hz (default 24000), G.711 mu-law or A-law at 8 kHz; Chat Completions: WAV only [realtime] [chat]",
+    "output_audio": "WebSocket: same format family as input, default PCM16 at 24 kHz; Chat Completions: PCM16 or WAV at 24 kHz [realtime] [chat]",
+    "voices": "any Fish Audio Voice Library voice id; default Reese, American English [realtime]",
+    "languages": [
+      "English (the only language evaluated on calls); fish.language sets another, unevaluated [realtime]"
+    ],
+    "turn_detection": "on by default (model-decided, shown as semantic_vad) with eagerness auto, medium, high or low; null, {} or type none gives manual commit [realtime]",
+    "interruption": "on by default; interrupt_response false disables it; history keeps only what was played [realtime]",
+    "latency": "Artificial Analysis: 1.45 s time to first audio on Big Bench Audio [aa-sts]. Cekura (pre-launch checkpoint): 1.53 s response time, p90 1.79 s [cekura] [cekura-gov]",
+    "session_limit": "no maximum session length stated; a session on an ephemeral token ends at the token's max_session_duration_seconds [realtime]"
+  },
+  "reasoning": {
+    "control": "toggle",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 1.0,
+    "output": 3.0,
+    "cached_input": 0.15,
+    "notes": "WebSocket: US$1.20 per session hour. Chat Completions, per 1M tokens: text input 1.00, cached input (text and audio) 0.15, audio input 8.00, text output with reasoning 3.00, audio output 20.00 [pricing] [chat]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech to Speech Index",
+      "score": 85,
+      "setting": "production endpoint (turn detector and speech synthesis included); table value as displayed, the maker quotes 84.9",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-sts",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Big Bench Audio (speech reasoning, percent)",
+      "score": 99.7,
+      "setting": "speech output, production endpoint",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-sts",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau-Voice 2.0 (percent)",
+      "score": 80.7,
+      "setting": "tau-bench v2.0.0, 50 English tasks per domain, pass@1, 3 trials; airline 78.7, retail 68.0, telecom 95.3; read from the page's data, the displayed Agentic Performance cell is empty",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-sts",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis speech to speech task success rate (percent)",
+      "score": 82.6,
+      "setting": "arena task success column",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-sts",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Cekura CK-Synthetic-Task (speech to speech): scenarios passed in all 3 runs (percent)",
+      "score": 86.6,
+      "setting": "71 of 82 scenarios over WebRTC, default voice, service turn detection, no reasoning setting; pre-launch checkpoint run 2026-12-01 [cekura-gov]; page updated 2026-12-15",
+      "harness": "Cekura, one shared Pipecat agent",
+      "measured_by": "independent",
+      "source": "cekura",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.fish.audio/api-reference/endpoint/websocket/realtime",
+    "https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions",
+    "https://docs.fish.audio/features/fish-realtime"
+  ],
+  "system_card": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+  "model_page": "https://docs.fish.audio/api-reference/endpoint/websocket/realtime",
+  "sources": [
+    {
+      "id": "realtime",
+      "url": "https://docs.fish.audio/api-reference/endpoint/websocket/realtime",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "chat",
+      "url": "https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "changelog",
+      "url": "https://docs.fish.audio/developer-guide/getting-started/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-thinker",
+      "url": "https://huggingface.co/fishaudio/realtime1-mini-thinker",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-atd",
+      "url": "https://huggingface.co/fishaudio/realtime1-mini-atd",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-sts",
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cekura",
+      "url": "https://benchmarks.cekura.ai/speech-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cekura-gov",
+      "url": "https://benchmarks.cekura.ai/governance",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
+    "Terminal-Bench 4.0: not applicable to a speech model",
+    "Artificial Analysis Intelligence Index: not applicable to a speech model",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech model",
+    "METR 50% time horizon: not applicable to a speech model",
+    "context_window note: 65000 is the approximate Chat Completions figure; the WebSocket page states none, and the reasoning weights card gives 262144",
+    "max_output note: 8192 is the Chat Completions cap per step, reply audio excluded; the WebSocket ignores max_output_tokens",
+    "reasoning.default: thinking is on by default [realtime]; a toggle has no level names"
+  ]
+}

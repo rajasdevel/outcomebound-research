@@ -1,0 +1,305 @@
+{
+  "id": "muse-glimmer-1.5-30b",
+  "name": "Muse Glimmer 1.5 30B",
+  "maker": "Meta",
+  "family": "Muse Glimmer",
+  "class": "Muse Glimmer",
+  "generation": "1.5",
+  "released": "2026-12-18",
+  "status": "ga",
+  "retires": null,
+  "weights": "open (Apache-2.0)",
+  "access": [
+    "Hugging Face weights, not gated (meta-models/Muse-Glimmer-1.5-30B, BF16; NVFP4, GGUF, packed INT4 and DFlash2 drafter repositories)",
+    "Meta's muse-inference engine",
+    "self-hosted with vLLM, SGLang, llama.cpp or Transformers (patches needed for some features)"
+  ],
+  "context_window": 1048576,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh"
+    ],
+    "default": "xhigh"
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "Open weights, free to self-host; no Meta list price. Vals lists 0.30 / 1.20 for its own self-hosted run."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 31.0,
+      "setting": "xhigh; page data value",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Coding Agent Index (v2.1)",
+      "score": 35.8,
+      "setting": "xhigh; Muse Code 1.4.25-R9361.1; page names Terminal-Bench 4.1, row data labels it v4",
+      "harness": "Muse Code",
+      "measured_by": "independent",
+      "source": "aa-coding",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis component)",
+      "score": 34.8,
+      "setting": "xhigh; Meta names the harness",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Vals)",
+      "score": 37.37,
+      "setting": "xhigh; self-hosted by Vals; plus or minus 4.64; rank 29 of 48",
+      "harness": "Vals",
+      "measured_by": "independent",
+      "source": "vals",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vals Index",
+      "score": 56.78,
+      "setting": "xhigh; temperature 1, top_p 0.95, top_k 64, max output 131,072; plus or minus 1.24; rank 24 of 39",
+      "harness": "Vals",
+      "measured_by": "independent",
+      "source": "vals",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "DeepSWE v1.1",
+      "score": 74.1,
+      "setting": "xhigh; internal Meta run, pass@1 over 4 attempts per task (k=4)",
+      "harness": "mini_swe_agent_v2",
+      "measured_by": "maker",
+      "source": "hf",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Siren AgentDojo (attack pass@5, lower is better)",
+      "score": 1.3,
+      "setting": "xhigh; internal Meta run over 949 task pairs, 6-turn adaptive attacks driven by Claude 5 Sonnet, k=1",
+      "harness": "Siren AgentDojo",
+      "measured_by": "maker",
+      "source": "hf",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "OSWorld v2.1 (full completion)",
+      "score": 32.1,
+      "setting": "xhigh; internal Meta run, 108 tasks, 4 attempts per task (k=4), 256k compaction window",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "hf",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://dev.meta.ai/docs/muse-glimmer/prompting",
+    "https://dev.meta.ai/docs/muse-glimmer/settings"
+  ],
+  "system_card": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md",
+  "model_page": "https://dev.meta.ai/docs/muse-glimmer",
+  "sources": [
+    {
+      "id": "docs",
+      "url": "https://dev.meta.ai/docs/muse-glimmer",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "g-prompt",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/prompting",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "g-settings",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/settings",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "g-deploy",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/deploy",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "g-get",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/get-the-model",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "g-mi",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/muse-inference",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gs",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/GETTING_STARTED.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tmpl",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/chat_template.jinja",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gen",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/generation_config.json",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "license",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/LICENSE",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "policy",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/USAGE_POLICY.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-api",
+      "url": "https://huggingface.co/api/models/meta-models/Muse-Glimmer-1.5-30B",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "method",
+      "url": "https://research.meta.ai/static/muse-glimmer-1-5-evaluation-methodology",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "mssf",
+      "url": "https://research.meta.ai/static/meta-superintelligence-scaling-framework",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-g10",
+      "url": "https://artificialanalysis.ai/models/muse-glimmer",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals",
+      "url": "https://www.vals.ai/models/meta_muse-glimmer-1.5-30b",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "max_output: no model limit is published; Vals used 131,072 in its own run",
+    "pricing_usd_per_mtok: open weights with no Meta list price; Artificial Analysis lists none",
+    "SWE-Bench Pro (Scale V2): no Muse Glimmer row in the HARD or the Full view (read 2026-12-22)",
+    "Terminal-Bench (tbench.ai leaderboard): no Muse Glimmer row on the 4.0 or 4.1 board (read 2026-12-22); the Terminal-Bench rows on this card are from Artificial Analysis and Vals",
+    "released: 2026-12-18 is the date of Meta's post; the model card says December 2026 and the repository was created 2026-12-10",
+    "METR 50% time horizon: no Muse Glimmer entry in METR's time-horizon data (read 2026-12-22)"
+  ]
+}

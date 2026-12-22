@@ -1,0 +1,276 @@
+{
+  "id": "step-5",
+  "name": "Step 5",
+  "maker": "StepFun",
+  "family": "Step",
+  "class": "Step",
+  "generation": "5",
+  "released": "2026-11-30",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "StepFun Open Platform: Chat Completions, Messages and Responses APIs",
+    "StepFun Step Plan (Chat Completions and Messages paths under /step_plan; Codex CLI guide uses /step_plan/v1/responses)"
+  ],
+  "context_window": 1000000,
+  "max_output": 64000,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 1.0,
+    "output": 2.7,
+    "cached_input": 0.1,
+    "notes": "Pay-as-you-go list price; cache-miss input includes the cache write; output includes reasoning tokens [step-pricing]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index v5.1",
+      "score": 36.45,
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; the maker's announcement gives 40 and names no index version",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-step5",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis run, 66 tasks, pass@1, 3 repeats)",
+      "score": 44.4,
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aa-step5",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "FrontierCode-AA 2.0",
+      "score": 25.1,
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API",
+      "harness": "Stirrup (Artificial Analysis)",
+      "measured_by": "independent",
+      "source": "aa-step5",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench-Science 0.1",
+      "score": 22.9,
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aa-step5",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AutomationBench-AA v1.5 (partial-credit score)",
+      "score": 63.3,
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; the maker's announcement gives 65.5 and names no benchmark version",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-step5",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Briefcase v1.1 (Elo)",
+      "score": 1475.5,
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; 95% interval 1464 to 1487; the maker's announcement gives 1479",
+      "harness": "Stirrup (Artificial Analysis)",
+      "measured_by": "independent",
+      "source": "aa-step5",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "HLE-Diamond",
+      "score": 43.5,
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-step5",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience v1.1 hallucination rate (percent, lower is better)",
+      "score": 36.1,
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-step5",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "DeepSWE",
+      "score": 74.8,
+      "setting": "StepFun announcement; effort level not stated; official DeepSWE settings",
+      "harness": "mini-swe-agent",
+      "measured_by": "maker",
+      "source": "step-5-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SEC-bench Pro (accuracy)",
+      "score": 64.48,
+      "setting": "StepFun announcement; effort level not stated; internal evaluation",
+      "harness": "StepFun",
+      "measured_by": "maker",
+      "source": "step-5-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "ExploitGym (end-to-end success, 869 tasks)",
+      "score": 19.91,
+      "setting": "StepFun announcement; effort level not stated; equivalent generation time of six hours, estimated from output tokens",
+      "harness": "StepFun",
+      "measured_by": "maker",
+      "source": "step-5-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "ExploitBench",
+      "score": 65.24,
+      "setting": "StepFun announcement; effort level not stated; 300-turn budget",
+      "harness": "AutoNudge",
+      "measured_by": "maker",
+      "source": "step-5-blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0, 12 machine-learning tasks only",
+      "score": 63.9,
+      "setting": "StepFun announcement; effort level not stated",
+      "harness": "harness not stated",
+      "measured_by": "maker",
+      "source": "step-5-blog",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://platform.stepfun.ai/docs/en/guides/developer/reasoning",
+    "https://platform.stepfun.ai/docs/en/guides/developer/prompt",
+    "https://platform.stepfun.ai/docs/en/guides/developer/integrations/claude-code"
+  ],
+  "system_card": null,
+  "model_page": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+  "sources": [
+    {
+      "id": "step-5-page",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/step-5",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-5-blog",
+      "url": "https://www.stepfun.com/step-5",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-reasoning",
+      "url": "https://platform.stepfun.ai/docs/en/guides/developer/reasoning",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-plan-reasoning",
+      "url": "https://platform.stepfun.ai/docs/en/step-plan/integrations/reasoning-api",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-pricing",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-chat-api",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/chat/chat-completion-create",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-messages-api",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/chat/messages-create",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-responses-api",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/responses/responses-create",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-prompt-guide",
+      "url": "https://platform.stepfun.ai/docs/en/guides/developer/prompt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-claude-code",
+      "url": "https://platform.stepfun.ai/docs/en/guides/developer/integrations/claude-code",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-hf-list",
+      "url": "https://huggingface.co/api/models?author=stepfun-ai&sort=createdAt&limit=12",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-step5",
+      "url": "https://artificialanalysis.ai/models/step-5",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "released: StepFun's pages show no date; 2026-11-30 is the release date Artificial Analysis lists [aa-step5]",
+    "reasoning.default: no page read states the effort used when the request sets none; high is the maker's recommendation for Step 5, a Responses example response echoes medium and the Step Plan page calls medium its default recommendation for three-level models; none is a stated default [step-reasoning] [step-chat-api] [step-responses-api] [step-plan-reasoning]",
+    "weights: StepFun's pages read do not say whether Step 5 weights are published; closed follows Artificial Analysis, which lists the model as proprietary; the maker's Hugging Face listing showed no public Step 5 repository among the 12 newest, and the direct repository URL answered with an authentication error [aa-step5] [step-hf-list]",
+    "system_card: none found; StepFun's documentation index and announcement link no model card or system card for Step 5 [step-5-blog]",
+    "SWE-Bench Pro (Scale, public V2): no Step 5 row in either view read on 2026-12-22",
+    "Terminal-Bench 4.0: no full-board result; neither tbench.ai board (4.0 or 4.1) had a Step row on 2026-12-22; the maker reports a 12-task subset only",
+    "Artificial Analysis Coding Agent Index: the page read lists Step 5 Preview with Claude Code and no Step 5 entry",
+    "METR 50% time horizon: no Step 5 run found"
+  ]
+}

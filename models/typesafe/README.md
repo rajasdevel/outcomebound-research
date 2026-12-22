@@ -45,7 +45,7 @@ decision models are, how they compare and how to use them is in
 | Model | Released | Notes |
 | --- | --- | --- |
 | Jev 1.14 (`jev-1.14.0`) [as-of 2026-10-27] | 2026-10-14 | Behind both aliases; adds the preview Box type; [its file](jev-1.14.0.md) [ts-models-oct27] [ts-jev114] |
-| Jev 1.13 (`jev-1.13.0`) | 2026-09-15, early access | The only model on the Models page on 2026-10-04, and still listed on 2026-10-27; [its file](jev-1.13.0.md) [ts-models] [ts-models-oct27] |
+| Jev 1.13 (`jev-1.13.0`) | 2026-09-15, early access | The only model on the Models page on 2026-10-04, and still listed on 2026-10-27; [its file](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md) [ts-models] [ts-models-oct27] |
 
 The cookbooks set `jev-1.12`, which TypeSafe does not list or describe [ts-extraction].
 No smaller or larger Jev is documented. **[as-of 2026-10-27]** The aliases `jev-latest` (the most
@@ -93,7 +93,7 @@ TypeSafe's guidance is in its docs, not in one guide. Each page below was read o
   intent routing, reranking, extraction over pre-parsed candidates, guardrails, cascades to a
   reasoning model, and others [ts-llms].
 
-The detailed advice, in our words, is in [jev-1.13.0.md](jev-1.13.0.md#how-to-instruct-it).
+The detailed advice, in our words, is in [jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#how-to-instruct-it).
 
 ## System-card practice
 
@@ -102,7 +102,7 @@ run one-off evaluations at product updates instead [ts-announcement]. It publish
 of weaknesses (the jaggedness page) and its own workflow evaluations, in which "accuracy" is agreement
 with labels averaged from two frontier LLMs [ts-jagged] [typesafe-evals]. The jaggedness page is
 edited in place: the review of 2026-10-02 removed a section and added one with no note of the change
-(see [jev-1.13.0.md](jev-1.13.0.md#what-the-system-card-reports)), so a reading of it holds only for
+(see [jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#what-the-system-card-reports)), so a reading of it holds only for
 its date. **[as-of 2026-10-27]** The docs index lists no weakness page for 1.14 [ts-llms-oct27].
 **[as-of 2026-10-28]** The 1.14 post breaks with the no-scores policy in part: its charts, marked with a
 warning not to trust benchmarks, give an internal intelligence measure (60.0 for 1.14, 58.9 for 1.13)

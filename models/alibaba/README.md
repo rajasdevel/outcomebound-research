@@ -124,7 +124,7 @@ the text tagged [as-of 2026-10-31].
 | Class | Generation | Models | Notes |
 | --- | --- | --- | --- |
 | Qwen Max | 3.8 | [Qwen3.8-Max](qwen3.8-max.md) | closed, hosted; the official version built on the open 2.4T model, adding image and video input, a non-thinking mode, 1M context and built-in tools [hf-qwen3-8-2-4t] |
-| Qwen Max | 3.7 | [Qwen3.7-Max](qwen3.7-max.md) | closed, hosted; the bare id's page lists text input only, and a snapshot of 2026-06-08 added images [qwencloud-page-37max] [qwencloud-changelog] |
+| Qwen Max | 3.7 | [Qwen3.7-Max](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/alibaba/qwen3.7-max.md) | closed, hosted; the bare id's page lists text input only, and a snapshot of 2026-06-08 added images [qwencloud-page-37max] [qwencloud-changelog] |
 | Qwen Plus | 3.7 | [Qwen3.7-Plus](qwen3.7-plus.md) | closed, hosted; QwenCloud's changelog lists no 3.8 Plus up to 2026-10-02 [qwencloud-changelog] |
 | Qwen Plus | 3.6 | [Qwen3.6-Plus](qwen3.6-plus.md) | closed, hosted; the release that introduced `preserve_thinking` [blog-qwen3-6-plus] |
 | Qwen Flash | 3.8 | [Qwen3.8-Flash](qwen3.8-flash.md), [Qwen3.8-Flash-Next](qwen3.8-flash-next.md) | Flash-Next is the open-weight research release; Flash is the hosted production build of it [hf-flash-next] |
@@ -141,7 +141,7 @@ the text tagged [as-of 2026-10-31].
 | Qwen Audio TTS Flash | 3.1 | [Qwen-Audio-3.1-TTS-Flash](qwen-audio-3.1-tts-flash.md) | [as-of 2026-10-31] closed, hosted speech synthesis, 2026-10-12; the low-latency tier, with the same direction controls; a voice actor model [qwencloud-changelog-1031] [qwencloud-tts-guide-1031] |
 | Qwen Coder | 3 | [Qwen3-Coder-Next](qwen3-coder-next.md) | open weights; QwenCloud announced 2026-10-10 for hosted retirement [qwencloud-page-coder] |
 | Qwen open weights | 3.8 | [Qwen3.8-2.4T-A95B](qwen3.8-2.4t-a95b.md), [Qwen3.8-27B](qwen3.8-27b.md) | the open 2.4T mixture-of-experts model and the open dense 27B model [hf-qwen3-8-2-4t] [hf-qwen3-8-27b] |
-| Qwen open weights | 3.6 | [Qwen3.6-27B](qwen3.6-27b.md), [Qwen3.6-35B-A3B](qwen3.6-35b-a3b.md) | the open dense 27B model and the open 35B mixture-of-experts model with 3B active parameters [hf-qwen3-6-27b] [hf-qwen3-6-35b-a3b] |
+| Qwen open weights | 3.6 | [Qwen3.6-27B](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/alibaba/qwen3.6-27b.md), [Qwen3.6-35B-A3B](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/alibaba/qwen3.6-35b-a3b.md) | the open dense 27B model and the open 35B mixture-of-experts model with 3B active parameters [hf-qwen3-6-27b] [hf-qwen3-6-35b-a3b] |
 | Qwen TTS | 3 | [Qwen3-TTS-12Hz-1.7B-VoiceDesign](qwen3-tts-12hz-1.7b-voicedesign.md), [Qwen3-TTS-12Hz-1.7B-CustomVoice](qwen3-tts-12hz-1.7b-customvoice.md) | open weights, Apache-2.0, 2026-01-22; voice design from a written description, and a style instruction on nine fixed voices; voice actor models [qwen3tts-gh] |
 | CosyVoice | 3 | [Fun-CosyVoice3-0.5B-2512](fun-cosyvoice3-0.5b-2512.md) | open weights, Apache-2.0, 2025-12; instructions from a fixed list and inline tags on a cloned voice; from the FunAudioLLM team [cosy-gh] |
 | CosyVoice | 2 | [CosyVoice2-0.5B](cosyvoice2-0.5b.md) | open weights, Apache-2.0, December 2024; the generation before 3 [cosy-gh] |

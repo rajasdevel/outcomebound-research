@@ -1,0 +1,511 @@
+{
+  "id": "qwen4-max",
+  "name": "Qwen4-Max",
+  "maker": "Alibaba (Qwen)",
+  "family": "Qwen4",
+  "class": "Qwen Max",
+  "generation": "4",
+  "released": "2026-11-16",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "QwenCloud API (qwen4-max)",
+    "Alibaba Cloud Model Studio",
+    "Token Plan",
+    "Qwen Studio",
+    "QwenWork",
+    "Qoder",
+    "OpenRouter (qwen/qwen4-max)"
+  ],
+  "context_window": 1000000,
+  "max_output": 262144,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "high",
+      "xhigh"
+    ],
+    "default": "high"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 1.5,
+    "output": 4.5,
+    "cached_input": 0.075,
+    "notes": "list price, International scope (Singapore), no length tiers; Global scope and Beijing are 1.413 in, 4.24 out, 0.071 cache read; the US scope in Virginia is 1.5 and 4.5; explicit cache writes 1.875 (5 minutes) and 3 (1 hour) on International"
+  },
+  "benchmarks": [
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 45.2,
+      "setting": "xhigh; plus or minus 3.5; tbench.ai 4.1 board; the board does not name who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-41",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1)",
+      "score": 39,
+      "setting": "xhigh (effort field of the chart data in the model page; the model name shows no effort label)",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (Artificial Analysis)",
+      "score": 48.5,
+      "setting": "chart data embedded in the Artificial Analysis model page; the chart data labels this model's effort xhigh; harness and 3 repeats from the Artificial Analysis methodology page (source aa-method)",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis)",
+      "score": 47.5,
+      "setting": "chart data embedded in the Artificial Analysis model page; the chart data labels this model's effort xhigh; harness and 3 repeats from the Artificial Analysis methodology page (source aa-method); 4.1 grades the saved 4.0 output",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (Vals AI)",
+      "score": 48.49,
+      "setting": "xhigh (Vals model page default; a benchmark page can differ), mean of 3 full passes, 8-hour task limit, no step or cost cap; standard error 5.35; the model page note prints 48.49 and the 4.0 board (vals-tb4) 48.48",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "vals-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Vals AI)",
+      "score": 49.49,
+      "setting": "regrade of the same 4.0 runs, not new agent runs; standard error 5.49",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "vals-tb41",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Vals Index (v2.2)",
+      "score": 63.2,
+      "setting": "xhigh (Vals model page default; a benchmark page can differ), temperature 1.0, top_p 0.95, top_k 20; 11th of 38",
+      "harness": "Vals AI",
+      "measured_by": "independent",
+      "source": "vals-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "HLAB-Vals-1.1",
+      "score": 21.25,
+      "setting": "xhigh (Vals model page default; a benchmark page can differ); standard error 3.33",
+      "harness": "Vals AI",
+      "measured_by": "independent",
+      "source": "vals-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "AA-Omniscience Index",
+      "score": 27.7,
+      "setting": "accuracy 43.7 percent, hallucination rate 28.4 percent on the same run; chart data embedded in the Artificial Analysis model page; the chart data labels this model's effort xhigh",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (maker chart)",
+      "score": 48.5,
+      "setting": "launch chart; effort, trials and harness not stated",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "DeepSWE v1.1 (maker chart)",
+      "score": 75.7,
+      "setting": "launch chart; effort, trials and harness not stated",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "ProgramBench (maker chart)",
+      "score": 31.5,
+      "setting": "launch chart; effort, trials and harness not stated",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Humanity's Last Exam (maker chart)",
+      "score": 51.7,
+      "setting": "launch chart; effort, trials and harness not stated",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "JobBench (maker chart)",
+      "score": 68.5,
+      "setting": "launch chart; updated dataset and evaluation code; effort not stated",
+      "harness": "not stated",
+      "measured_by": "maker",
+      "source": "blog",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Work360 (Alibaba's own benchmark)",
+      "score": 52.69,
+      "setting": "latest evaluation; effort not stated",
+      "harness": "Alibaba",
+      "measured_by": "maker",
+      "source": "blog",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.qwencloud.com/developer-guides/getting-started/latest-model",
+    "https://docs.qwencloud.com/developer-guides/text-generation/thinking",
+    "https://docs.qwencloud.com/developer-guides/run-and-scale/explicit-cache-qwen4",
+    "https://docs.qwencloud.com/developer-guides/text-generation/cot-summary",
+    "https://docs.qwencloud.com/developer-guides/tool-calling/function-calling",
+    "https://docs.qwencloud.com/developer-guides/text-generation/structured-output",
+    "https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/claude-code",
+    "https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/codex",
+    "https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/qwen-code"
+  ],
+  "system_card": null,
+  "model_page": "https://www.qwencloud.com/models/qwen4-max",
+  "sources": [
+    {
+      "id": "qc-latest",
+      "url": "https://docs.qwencloud.com/developer-guides/getting-started/latest-model",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-thinking",
+      "url": "https://docs.qwencloud.com/developer-guides/text-generation/thinking",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-chat",
+      "url": "https://docs.qwencloud.com/api-reference/chat/openai-chat",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-anthropic",
+      "url": "https://docs.qwencloud.com/api-reference/chat/anthropic",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-responses",
+      "url": "https://docs.qwencloud.com/api-reference/chat/openai-responses",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-pricing",
+      "url": "https://docs.qwencloud.com/developer-guides/getting-started/pricing",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-changelog",
+      "url": "https://docs.qwencloud.com/changelog/models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-models",
+      "url": "https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-fc",
+      "url": "https://docs.qwencloud.com/developer-guides/tool-calling/function-calling",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-search",
+      "url": "https://docs.qwencloud.com/developer-guides/tool-calling/web-search",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-pdf",
+      "url": "https://docs.qwencloud.com/developer-guides/tool-calling/pdf-understanding",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-so",
+      "url": "https://docs.qwencloud.com/developer-guides/text-generation/structured-output",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-partial",
+      "url": "https://docs.qwencloud.com/developer-guides/text-generation/partial-mode",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-cot",
+      "url": "https://docs.qwencloud.com/developer-guides/text-generation/cot-summary",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-cache",
+      "url": "https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-explicit",
+      "url": "https://docs.qwencloud.com/developer-guides/run-and-scale/explicit-cache-qwen4",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-vision",
+      "url": "https://docs.qwencloud.com/developer-guides/multimodal/vision",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-safety",
+      "url": "https://docs.qwencloud.com/developer-guides/run-and-scale/safety",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-cc",
+      "url": "https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/claude-code",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-codex",
+      "url": "https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/codex",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-qwencode",
+      "url": "https://docs.qwencloud.com/developer-guides/clients-and-developer-tools/qwen-code",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-rl",
+      "url": "https://docs.qwencloud.com/developer-guides/administration/rate-limits",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-page",
+      "url": "https://www.qwencloud.com/models/qwen4-max",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qc-page-38max",
+      "url": "https://www.qwencloud.com/models/qwen3.8-max",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ms-page",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "blog",
+      "url": "https://qwen.ai/blog?id=qwen4-max",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tbench-41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-model",
+      "url": "https://artificialanalysis.ai/models/qwen4-max",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding",
+      "url": "https://artificialanalysis.ai/agents/coding",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-model",
+      "url": "https://www.vals.ai/models/alibaba_qwen4-max",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb4",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "matharena",
+      "url": "https://matharena.ai/models/qwen_qwen4_max",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "scale",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cleus",
+      "url": "https://cleus.ai/blog/qwen4-max-benchmarks-uncensored",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "elma",
+      "url": "https://elma.sh/blog/qwen4-max-preview-review",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "mindstudio",
+      "url": "https://www.mindstudio.ai/blog/qwen-4-max-hands-on-tests",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "openrouter",
+      "url": "https://openrouter.ai/api/v1/models",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "qc-regions",
+      "url": "https://docs.qwencloud.com/developer-guides/getting-started/regions",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-35b",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "gh-live",
+      "url": "https://github.com/QwenLM/Qwen-Live-Delivery-Plugin",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "SWE-Bench Pro (Scale, public V2): no Qwen4 row in the HARD view or the Full view",
+    "Artificial Analysis Coding Agent Index: the coding agent data holds no Qwen4 row",
+    "METR 50% time horizon: METR's page holds no Qwen4 entry",
+    "system_card: Alibaba publishes no system card; the launch post has a short safety section",
+    "retires: no retirement date published",
+    "max_output: 262,144 is the shared cap on thinking plus answer in thinking mode; non-thinking output is capped at 131,072"
+  ]
+}

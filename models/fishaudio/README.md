@@ -25,7 +25,7 @@ Fish Audio sells a text-to-speech API, a speech-to-text API (`transcribe-1-pro` 
 | Class | Model | Notes |
 | --- | --- | --- |
 | Fish Audio S Pro | [S2.1 Pro](s2.1-pro.md) | Hosted; 2026-06-23; recommended production model; 83 languages [fish-models] [fish-blog-s21] |
-| Fish Audio S Pro | [S2 Pro](s2-pro.md) | 2026-03-09; open weights under a research licence; 80+ languages [fish-hf-s2] |
+| Fish Audio S Pro | [S2 Pro](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/fishaudio/s2-pro.md) | 2026-03-09; open weights under a research licence; 80+ languages [fish-hf-s2] |
 
 - `s2.1-pro-free` is the same model as `s2.1-pro` at no cost for development. It has no latency or data-processing guarantees [fish-models].
 - S1 (`s1`) uses parenthesis cues, a fixed list of 64+ expressions and no multi-speaker mode. It stays available for existing integrations and has no file here [fish-models].

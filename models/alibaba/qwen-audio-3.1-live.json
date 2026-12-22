@@ -1,0 +1,198 @@
+{
+  "id": "qwen-audio-3.1-live",
+  "name": "Qwen-Audio-3.1-Live",
+  "maker": "Alibaba (Qwen)",
+  "family": "Qwen Audio",
+  "class": "Qwen Audio Live",
+  "generation": "3.1",
+  "released": "2026-11-23",
+  "status": "preview",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "QwenCloud Live API (WebSocket, with WebRTC or AOQ media), Singapore and China North 2 (Beijing)",
+    "Alibaba Cloud Model Studio (workspace-specific host)"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "text",
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "full",
+    "input_audio": "PCM 16-bit mono at 16 kHz over WebSocket (session.input_audio.append); media tracks over WebRTC or the AOQ SDK [ql-guide] [ql-client]",
+    "output_audio": "PCM 16-bit mono at 24 kHz over WebSocket [ql-guide] [ql-client]",
+    "voices": 9,
+    "languages": [],
+    "turn_detection": "turn_detection.type duplex with session.model qwen-audio-4.0-realtime-preview; no threshold or silence setting documented [ql-client]",
+    "interruption": "The duplex model listens while it speaks; no cancel, truncate or speech-started event is listed for Live. Alibaba, as relayed by Dataconomy, says a user can cancel a running task by speaking; the Qwen Audio Agent adapter (Client mode) reports that interrupting speech alone does not cancel its backend work [ql-guide] [ql-server] [dataconomy] [qwen-agent]",
+    "latency": null,
+    "session_limit": "No maximum duration, says Alibaba [ql-guide]; session.closed can give the reason expired, which is not explained [ql-server]"
+  },
+  "reasoning": null,
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "US$0.000710 per second of session in Singapore and US$0.000471 in China North 2 (Beijing), at least 3 seconds per session, idle and muted time included; a backend model called by QwenCloud is billed per token on top. Free quota in Singapore only: 36,000 seconds for 90 days [ql-prices]."
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live",
+    "https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events"
+  ],
+  "system_card": null,
+  "model_page": "https://docs.qwencloud.com/models/qwen-audio-3-1-live",
+  "sources": [
+    {
+      "id": "ql-guide",
+      "url": "https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-client",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-server",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-overview",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/overview",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-ws",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/websocket-access",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-webrtc",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/webrtc-access",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-aoq",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/aoq-access",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-model",
+      "url": "https://docs.qwencloud.com/models/qwen-audio-3-1-live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-changelog",
+      "url": "https://docs.qwencloud.com/changelog/models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-prices",
+      "url": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ql-page",
+      "url": "https://www.qwencloud.com/models/qwen-audio-3.1-live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "al-guide",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "qw-cn",
+      "url": "https://www.qianwenai.com/models/qwen-audio-3.1-live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "dataconomy",
+      "url": "https://dataconomy.com/2026/11/30/qianwen-launches-qwen-audio-31-live-full-duplex-voice-model/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "ithome",
+      "url": "https://news.qq.com/rain/a/20261130A0ATCT00",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "qwen-agent",
+      "url": "https://qwenaudio.github.io/qwen-audio-agent/voice-frontends/qwen-audio-live",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "qwen-org",
+      "url": "https://api.github.com/orgs/QwenAudio",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "aa-s2s",
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not published; the model page gives 64K maximum input, and the docs put the frontend instructions plus function text at up to 65,536 tokens [ql-page] [ql-model]",
+    "max_output: not published",
+    "status: no QwenCloud page read labels the service preview; preview is recorded because Dataconomy says so and the duplex frontend model id ends in -preview; ITHome names no preview stage [dataconomy] [ql-client] [ithome]",
+    "pricing_usd_per_mtok: the unit differs, billing is per second of session time",
+    "reasoning: no reasoning control is documented for the frontend model; depth comes from the configured backend model",
+    "voice.languages: no list is published for this service",
+    "voice.latency: no figure published by the maker or an independent measurer",
+    "system_card: none found",
+    "benchmarks: Artificial Analysis has no row; maker figures were seen only through a press report without a harness setting or frontend model, so they are in the model file and not in this list",
+    "SWE-Bench Pro (Scale, public V2): a coding benchmark; no row for this voice service in the pages read",
+    "Terminal-Bench 4.0: a terminal coding benchmark; no row for this voice service on the 4.0 or 4.1 board",
+    "Artificial Analysis Intelligence Index: no entry found for this voice service",
+    "Artificial Analysis Coding Agent Index: no entry found for this voice service",
+    "METR 50% time horizon: no run found"
+  ]
+}

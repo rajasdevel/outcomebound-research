@@ -1,0 +1,187 @@
+{
+  "id": "stepaudio-3-realtime",
+  "name": "StepAudio 3 Realtime",
+  "maker": "StepFun",
+  "family": "StepAudio 3",
+  "class": "StepAudio Realtime",
+  "generation": "3",
+  "released": "2026-12-18",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "StepFun Open Platform Realtime API (wss://api.stepfun.ai/v1/realtime)",
+    "StepFun Voice Studio"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "audio",
+      "text"
+    ],
+    "output": [
+      "audio",
+      "text"
+    ]
+  },
+  "voice": {
+    "duplex": "full",
+    "input_audio": "pcm16, the only format the Realtime API lists; the sample rate for this model is not stated [step-realtime-api]",
+    "output_audio": "pcm16, the only format the Realtime API lists; the sample rate for this model is not stated [step-realtime-api]",
+    "voices": "7 system voices, plus a cloned voice ID that the session model supports; the voice cannot change after the model has produced audio [step-realtime-api]",
+    "languages": [
+      "Chinese",
+      "English"
+    ],
+    "turn_detection": "Server VAD, off by default; turn_detection.type server_vad with prefix_padding_ms (default 500), silence_duration_ms (default 100) and energy_awakeness_threshold (0 to 5000, default 2500); without it the client commits the buffer and sends response.create [step-realtime-api]",
+    "interruption": "StepFun says user and model can speak at once and the model stops on a real interruption; with VAD the server sends input_audio_buffer.speech_started; response.cancel stops a response [step-model-page] [step-realtime-api]",
+    "latency": "StepFun publishes no figure; Artificial Analysis lists 8.83 seconds average time to first audio on its Big Bench Audio set, under its StepAudio 3 Realtime entry [aa-s2s]",
+    "session_limit": null
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "US$0.125 per session minute (US$7.50 per hour); user and model speaking time both count; billed per second, a part second rounds up [step-pricing]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech Reasoning (Big Bench Audio)",
+      "score": 99.7,
+      "setting": "Speech to Speech page, entry StepAudio 3 Realtime; StepFun says board figures use internal parameter settings the API does not yet expose",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-s2s",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Conversational Dynamics (Full Duplex Bench subset)",
+      "score": 98.9,
+      "setting": "shown as StepAudio 3 Realtime, but held in the page data under a host entry whose slug ends in -preview; pause handling 100, turn-taking 99.2, interruption 98.5, backchannel 98.0; internal parameter settings per StepFun",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-s2s",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "StepAudioChat, realtime interactive mode (macro average)",
+      "score": 70.4,
+      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability",
+      "harness": "StepFun harness",
+      "measured_by": "maker",
+      "source": "step-paper-rt",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "StepAudioChat, reasoning mode (macro average)",
+      "score": 73.0,
+      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability",
+      "harness": "StepFun harness",
+      "measured_by": "maker",
+      "source": "step-paper-rt",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "MMSU",
+      "score": 90.6,
+      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability",
+      "harness": "StepFun harness",
+      "measured_by": "maker",
+      "source": "step-paper-rt",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "tau-Voice task success (macro of airline, retail, telecom)",
+      "score": 56.0,
+      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability",
+      "harness": "Artificial Analysis implementation of tau-Voice, run by StepFun",
+      "measured_by": "maker",
+      "source": "step-paper-rt",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://platform.stepfun.ai/docs/en/api-reference/realtime/chat",
+    "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime"
+  ],
+  "system_card": null,
+  "model_page": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime",
+  "sources": [
+    {
+      "id": "step-release",
+      "url": "https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-model-page",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-realtime-api",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/realtime/chat",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-pricing",
+      "url": "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-clone-api",
+      "url": "https://platform.stepfun.ai/docs/en/api-reference/audio/create-voice",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-audio-models",
+      "url": "https://platform.stepfun.ai/docs/en/guides/models/audio",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "step-paper-rt",
+      "url": "https://arxiv.org/abs/2609.14005",
+      "read": "2026-12-22",
+      "kind": "P",
+      "quote": null
+    },
+    {
+      "id": "aa-s2s",
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "context_window: not published",
+    "max_output: not published",
+    "reasoning: StepFun describes adaptive reasoning and documents no switch or level [step-model-page] [step-realtime-api]",
+    "voice.session_limit: no maximum session length is stated on the pages read",
+    "pricing_usd_per_mtok: the unit differs; the model is billed per session minute",
+    "system_card: none found; the technical report is a capability paper [step-paper-rt]",
+    "SWE-Bench Pro (Scale, public V2): not applicable to a speech model",
+    "Terminal-Bench 4.0: not applicable to a speech model",
+    "Artificial Analysis Intelligence Index: not applicable; voice models are on the Speech to Speech page",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech model",
+    "METR 50% time horizon: not applicable to a speech model"
+  ]
+}

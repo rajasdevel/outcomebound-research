@@ -32,7 +32,7 @@ sources:
 
 # Amazon Nova 2 Sonic
 
-Amazon Nova 2 Sonic is the current speech-to-speech model of Amazon, generation 2 of the Nova Sonic class. It listens and speaks over one Amazon Bedrock bidirectional stream. It has been generally available since 2025-12-02, and it replaced [Nova Sonic](nova-sonic.md). Amazon updated it in place in March 2026 and in May 2026 without a new model id [L: bedrock-card-nova-2-sonic, nova2-whats-new, nova2-release-notes].
+Amazon Nova 2 Sonic is the current speech-to-speech model of Amazon, generation 2 of the Nova Sonic class. It listens and speaks over one Amazon Bedrock bidirectional stream. It has been generally available since 2025-12-02, and it replaced [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md). Amazon updated it in place in March 2026 and in May 2026 without a new model id [L: bedrock-card-nova-2-sonic, nova2-whats-new, nova2-release-notes].
 
 Evidence tags: L is Amazon's own text, M is an independent measurement, A is one practitioner's or one outlet's report. Advice that holds for both generations is in the [Amazon README](README.md). This file says what is specific to Nova 2 Sonic.
 
@@ -107,7 +107,7 @@ Tools are declared in the promptStart event, each with a name, a description and
 - Amazon's flight example: a user asks for Chicago, then says "Actually, Seattle". The agent starts a second search, and then handles the Chicago result in context [L: nova2-sonic-async-tools].
 - Text can be sent during a tool call so the model says something while it waits (see the voice subsection) [L: nova2-sonic-cross-modal].
 
-Practitioner reports (A): a LiveKit issue against this model id (opened 2026-02-18) says the model sometimes keeps speaking after it emits a tool call. The plugin made a new generation for each sentence and held the tool result until the user spoke. The reporter calls the failure intermittent. The issue is marked closed [A: gh-livekit-4887]. An AWS re:Post question of 2025-08-15 reports a tool that was not called in about 25 percent of tests, after the model had gathered the parameters. It was asked before Nova 2 Sonic was released, so it concerns [Nova Sonic](nova-sonic.md) [A: repost-inconsistent-tools].
+Practitioner reports (A): a LiveKit issue against this model id (opened 2026-02-18) says the model sometimes keeps speaking after it emits a tool call. The plugin made a new generation for each sentence and held the tool result until the user spoke. The reporter calls the failure intermittent. The issue is marked closed [A: gh-livekit-4887]. An AWS re:Post question of 2025-08-15 reports a tool that was not called in about 25 percent of tests, after the model had gathered the parameters. It was asked before Nova 2 Sonic was released, so it concerns [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md) [A: repost-inconsistent-tools].
 
 ### Coding
 
@@ -149,7 +149,7 @@ sessionStart takes inferenceConfiguration with maxTokens, topP (0.0 to 1.0) and 
 
 ### Migrating from the previous generation
 
-From [Nova Sonic](nova-sonic.md) the model id changes to amazon.nova-2-sonic-v1:0. What changes [L: nova2-whats-new, nova2-sonic-prompts, nova2-sonic-languages, nova1-voices]:
+From [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md) the model id changes to amazon.nova-2-sonic-v1:0. What changes [L: nova2-whats-new, nova2-sonic-prompts, nova2-sonic-languages, nova1-voices]:
 
 - New: Portuguese and Hindi, polyglot voices, endpointingSensitivity, text input during a voice session, asynchronous tool calls without a setting, speech prompts and a context window of 1M tokens.
 - Voices: v1 had 11 voice ids and v2 has 16. The feminine German voice is greta in the v1 guide and tina in the v2 guide.

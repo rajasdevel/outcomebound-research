@@ -1,0 +1,285 @@
+{
+  "id": "nova-2-5-sonic",
+  "name": "Amazon Nova 2.5 Sonic",
+  "maker": "Amazon",
+  "family": "Amazon Nova 2",
+  "class": "Nova Sonic",
+  "generation": "2.5",
+  "released": "2026-10-05",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Amazon Bedrock: model id amazon.nova-2-5-sonic, InvokeModelWithBidirectionalStream on bedrock-runtime, In-Region only in us-east-1, us-west-2, eu-north-1 and ap-northeast-1",
+    "Amazon Bedrock console playground",
+    "Libraries named in the AWS sample repository: LiveKit, Pipecat and Strands Agents"
+  ],
+  "context_window": 256000,
+  "max_output": 64000,
+  "modalities": {
+    "input": [
+      "audio (speech)",
+      "text"
+    ],
+    "output": [
+      "audio (speech)",
+      "text"
+    ]
+  },
+  "voice": {
+    "duplex": "full",
+    "input_audio": "Linear PCM (audio/lpcm), 16-bit, mono, base64 in audioInput events, at 8,000, 16,000 or 24,000 Hz. This is the Nova 2 Sonic event page; AWS says 2.5 has the same API surface [sonic-input-events, service-card-2-5]",
+    "output_audio": "Linear PCM, 16-bit, mono, base64, at 8,000, 16,000 or 24,000 Hz as set in promptStart. All generated audio carries an inaudible watermark [sonic-input-events, service-card-2-5]",
+    "voices": "The service card says eighteen voices. AWS says they are the Nova 2 Sonic voices, and the Nova 2 guide lists 16 distinct voice ids (18 locale and voice entries): tiffany, matthew, amy, olivia, kiara, arjun, ambre, florian, beatrice, lorenzo, tina, lennart, lupe, carlos, carolina and leo [service-card-2-5, sonic-languages]",
+    "languages": [
+      "English (US, British, Indian, Australian)",
+      "Spanish",
+      "French",
+      "German",
+      "Italian",
+      "Portuguese (Brazil)",
+      "Hindi"
+    ],
+    "turn_detection": "Server side. sessionStart.turnDetectionConfiguration.endpointingSensitivity: HIGH (1.5 s pause), MEDIUM (1.75 s) or LOW (about 2 s), as documented for Nova 2 Sonic [sonic-turn-taking]",
+    "interruption": "Barge-in: the model stops generating, keeps context and signals the client, which must clear its playback queue (Nova 2 Sonic page) [sonic-barge-in]",
+    "latency": "AWS, against Nova 2 Sonic: time to first audio 1.08 s at P50 (from 1.50 s) and 1.45 s at P99 (from 2.45 s); method and Region not stated beside the figures [migration-2-5]. No independent figure for 2.5 was found",
+    "session_limit": "8 minutes, then a new session with chat history. Default quota 20 concurrent bidirectional sessions per account per Region; more on request through the AWS account team [migration-2-5, bedrock-card-nova-2-5-sonic]"
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": 3.0,
+    "output": 12.0,
+    "cached_input": null,
+    "notes": "AWS price list, on-demand, us-east-1, published 2026-12-22. Speech $3.00 in and $12.00 out per million tokens; text $0.33 in and $2.75 out. Speech in/out elsewhere: us-west-2 $3.1832/$12.7329, eu-north-1 $3.3266/$13.3066, ap-northeast-1 $3.7411/$14.9643. These three are above the Nova 2 Sonic rates of the same list. The launch notice says pricing is the same as Nova 2 Sonic; the migration guide says so only for us-east-1 (IAD) [aws-price-list, whats-new-2-5, migration-2-5]"
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech Agent Arena preference Elo",
+      "score": 1044,
+      "setting": "Speech Agent Arena: people run the same scenario with two unnamed models; row Nova 2.5 Sonic; 95% interval 1025 to 1063; 1,242 samples; GPT-Realtime-1.5 fixed at 1000; Nova 2 Sonic (Mar 2026) 970",
+      "harness": "Artificial Analysis arena",
+      "measured_by": "independent",
+      "source": "aa-arena",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Speech Agent Arena task success rate (percent)",
+      "score": 89.1,
+      "setting": "Speech Agent Arena: people run the same scenario with two unnamed models; row Nova 2.5 Sonic; 95% interval 86.1 to 91.5; 464 successes and 57 failures; Nova 2 Sonic (Mar 2026) 64.7",
+      "harness": "Artificial Analysis arena",
+      "measured_by": "independent",
+      "source": "aa-arena",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Speech Agent Arena agentic Elo (tasks with tool calls)",
+      "score": 1030,
+      "setting": "95% interval 1007 to 1052; 910 samples",
+      "harness": "Artificial Analysis arena",
+      "measured_by": "independent",
+      "source": "aa-speech-to-speech",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Artificial Analysis Speech Agent Arena non-agentic Elo (tasks without tool calls)",
+      "score": 1076,
+      "setting": "95% interval 1037 to 1116; 305 samples",
+      "harness": "Artificial Analysis arena",
+      "measured_by": "independent",
+      "source": "aa-speech-to-speech",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Time to first audio, P50 (seconds; lower is better)",
+      "score": 1.08,
+      "setting": "short conversational turns as AWS describes the gain; Region and sample size not stated; Nova 2 Sonic 1.50",
+      "harness": "not stated by AWS",
+      "measured_by": "maker",
+      "source": "migration-2-5",
+      "read": "2026-12-22"
+    }
+  ],
+  "prompting_guides": [
+    "https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Nova_Sonic_2.5_Prompting_Guide.md",
+    "https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Getting_Started_and_Migrating_to_Nova_2.5_Sonic.md",
+    "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-system-prompts.html"
+  ],
+  "system_card": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html",
+  "model_page": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html",
+  "sources": [
+    {
+      "id": "bedrock-card-nova-2-5-sonic",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "bedrock-card-nova-2-sonic",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "whats-new-2-5",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "service-card-2-5",
+      "url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "migration-2-5",
+      "url": "https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Getting_Started_and_Migrating_to_Nova_2.5_Sonic.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "prompting-2-5",
+      "url": "https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Nova_Sonic_2.5_Prompting_Guide.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aws-price-list",
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "nova-tech-report",
+      "url": "https://cdn.amazon.science/c5/3d/84514a224666b5be6de4b43ef4aa/nova-2-0-technical-report2.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "service-card-2",
+      "url": "https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-prompts",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-system-prompts.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-turn-taking",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-barge-in",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-barge-in.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-tools",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-tool-configuration.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-async-tools",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-async-tools.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-chat-history",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-chat-history.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-cross-modal",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-cross-modal.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-languages",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-language-support.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-input-events",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-input-events.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "sonic-output-events",
+      "url": "https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-output-events.html",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-arena",
+      "url": "https://artificialanalysis.ai/speech-to-speech/arena",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-speech-to-speech",
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "audio-agent-bench",
+      "url": "https://arxiv.org/html/2612.04598v1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-22",
+  "unknown": [
+    "SWE-Bench Pro: a speech-to-speech model; no run found",
+    "Terminal-Bench 4.0: a speech-to-speech model; no row in the tbench.ai rows read 2026-12-22",
+    "Artificial Analysis Intelligence Index: not listed for this speech model",
+    "Artificial Analysis Coding Agent Index: not listed for this speech model",
+    "METR 50% time horizon: no run found",
+    "retires: no retirement announced; the Bedrock card gives end of life no sooner than 2027-10-05 with at least 6 months of legacy",
+    "context_window: the Bedrock card says 256K tokens; 256,000 recorded as the nearest integer",
+    "max_output: the Bedrock card says 64K; 64,000 recorded",
+    "pricing_usd_per_mtok.cached_input: the AWS price list has no cache rate for this model",
+    "pricing_usd_per_mtok: AWS does not say how many tokens a second of speech uses",
+    "voice.voices: the service card says eighteen; the Nova 2 guide table has 18 locale and voice entries with 16 distinct ids, and no page says how the eighteen are counted",
+    "voice.latency: no independent measurement of 2.5 found; the Artificial Analysis latency and Big Bench Audio rows read are for Nova 2.0 Sonic",
+    "access: the AWS migration guide suggests the id us.amazon.nova-2-5-sonic if the plain id fails, and the Bedrock card says Geo and Global ids are not supported"
+  ]
+}

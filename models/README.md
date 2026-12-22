@@ -206,6 +206,9 @@ and run `make render`.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CosyVoice2-0.5B | Alibaba (FunAudioLLM) | CosyVoice | 2 | ga | unknown | voice, no duplex | [alibaba/cosyvoice2-0.5b.md](alibaba/cosyvoice2-0.5b.md) |
 | Fun-CosyVoice3-0.5B-2512 | Alibaba (FunAudioLLM) | CosyVoice | 3 | ga | 2025-12-11 | voice, no duplex | [alibaba/fun-cosyvoice3-0.5b-2512.md](alibaba/fun-cosyvoice3-0.5b-2512.md) |
+| Qwen4-35B-A3B | Alibaba (Qwen) | Qwen open weights | 4 | ga | 2026-12-04 | - | [alibaba/qwen4-35b-a3b.md](alibaba/qwen4-35b-a3b.md) |
+| Qwen-Audio-3.1-Live | Alibaba (Qwen) | Qwen Audio Live | 3.1 | preview | 2026-11-23 | full-duplex voice | [alibaba/qwen-audio-3.1-live.md](alibaba/qwen-audio-3.1-live.md) |
+| Qwen4-Max | Alibaba (Qwen) | Qwen Max | 4 | ga | 2026-11-16 | - | [alibaba/qwen4-max.md](alibaba/qwen4-max.md) |
 | Qwen-Audio-3.1-Realtime-Flash | Alibaba (Qwen) | Qwen Audio Realtime Flash | 3.1 | ga | 2026-10-27 | full-duplex voice | [alibaba/qwen-audio-3.1-realtime-flash.md](alibaba/qwen-audio-3.1-realtime-flash.md) |
 | Qwen-Audio-3.1-TTS-Plus | Alibaba (Qwen) | Qwen Audio TTS Plus | 3.1 | ga | 2026-10-21 | voice, no duplex | [alibaba/qwen-audio-3.1-tts-plus.md](alibaba/qwen-audio-3.1-tts-plus.md) |
 | Qwen-Audio-3.1-TTS-Flash | Alibaba (Qwen) | Qwen Audio TTS Flash | 3.1 | ga | 2026-10-12 | voice, no duplex | [alibaba/qwen-audio-3.1-tts-flash.md](alibaba/qwen-audio-3.1-tts-flash.md) |
@@ -221,9 +224,6 @@ and run `make render`.
 | Qwen3.8-Max | Alibaba (Qwen) | Qwen Max | 3.8 | ga | 2026-08-03 | - | [alibaba/qwen3.8-max.md](alibaba/qwen3.8-max.md) |
 | Qwen3.7-Flash | Alibaba (Qwen) | Qwen Flash | 3.7 | ga | 2026-07-25 | - | [alibaba/qwen3.7-flash.md](alibaba/qwen3.7-flash.md) |
 | Qwen3.7-Plus | Alibaba (Qwen) | Qwen Plus | 3.7 | ga | 2026-06-01 | - | [alibaba/qwen3.7-plus.md](alibaba/qwen3.7-plus.md) |
-| Qwen3.7-Max | Alibaba (Qwen) | Qwen Max | 3.7 | ga | 2026-05-21 | - | [alibaba/qwen3.7-max.md](alibaba/qwen3.7-max.md) |
-| Qwen3.6-27B | Alibaba (Qwen) | Qwen open weights | 3.6 | ga | 2026-04-22 | - | [alibaba/qwen3.6-27b.md](alibaba/qwen3.6-27b.md) |
-| Qwen3.6-35B-A3B | Alibaba (Qwen) | Qwen open weights | 3.6 | ga | 2026-04-16 | - | [alibaba/qwen3.6-35b-a3b.md](alibaba/qwen3.6-35b-a3b.md) |
 | Qwen3.6-Plus | Alibaba (Qwen) | Qwen Plus | 3.6 | ga | 2026-04-02 | - | [alibaba/qwen3.6-plus.md](alibaba/qwen3.6-plus.md) |
 | Qwen3.5-Omni-Flash | Alibaba (Qwen) | Qwen Omni | 3.5 | ga | 2026-03-30 | half-duplex voice | [alibaba/qwen3.5-omni-flash.md](alibaba/qwen3.5-omni-flash.md) |
 | Qwen3.5-Omni-Plus-Realtime | Alibaba (Qwen) | Qwen Omni Realtime | 3.5 | ga | 2026-03-30 | half-duplex voice | [alibaba/qwen3.5-omni-plus-realtime.md](alibaba/qwen3.5-omni-plus-realtime.md) |
@@ -231,8 +231,9 @@ and run `make render`.
 | Qwen3-TTS-12Hz-1.7B-CustomVoice | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-customvoice.md](alibaba/qwen3-tts-12hz-1.7b-customvoice.md) |
 | Qwen3-TTS-12Hz-1.7B-VoiceDesign | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-voicedesign.md](alibaba/qwen3-tts-12hz-1.7b-voicedesign.md) |
 | Amazon Ergo 1.0 | Amazon | Ergo | 1.0 | ga | 2026-12-01 | - | [amazon/amazon.ergo-1.0.md](amazon/amazon.ergo-1.0.md) |
+| Amazon Nova 2.5 Sonic | Amazon | Nova Sonic | 2.5 | ga | 2026-10-05 | full-duplex voice | [amazon/nova-2-5-sonic.md](amazon/nova-2-5-sonic.md) |
+| Amazon Nova 2 Lite | Amazon | Nova Lite | 2 | ga | 2025-12-02 | - | [amazon/nova-2-lite.md](amazon/nova-2-lite.md) |
 | Amazon Nova 2 Sonic | Amazon | Nova Sonic | 2 | ga | 2025-12-02 | full-duplex voice | [amazon/nova-2-sonic.md](amazon/nova-2-sonic.md) |
-| Amazon Nova Sonic | Amazon | Nova Sonic | 1 | retired 2026-09-14 | 2025-04-08 | full-duplex voice | [amazon/nova-sonic.md](amazon/nova-sonic.md) |
 | Claude Fable 5.2 | Anthropic | Claude Fable | 5.2 | ga | 2026-11-09 | - | [anthropic/claude-fable-5-2.md](anthropic/claude-fable-5-2.md) |
 | Claude Haiku 5.5 | Anthropic | Claude Haiku | 5.5 | ga | 2026-10-07 | - | [anthropic/claude-haiku-5-5.md](anthropic/claude-haiku-5-5.md) |
 | Claude Sonnet 5.5 | Anthropic | Claude Sonnet | 5.5 | ga | 2026-09-28 | - | [anthropic/claude-sonnet-5-5.md](anthropic/claude-sonnet-5-5.md) |
@@ -255,6 +256,8 @@ and run `make render`.
 | DeepSeek V4.1-Flash-1214 | DeepSeek | DeepSeek Flash | 4.1 | ga | 2026-12-14 | - | [deepseek/deepseek-flash.md](deepseek/deepseek-flash.md) |
 | DeepSeek V4-Pro (0813) | DeepSeek | DeepSeek Pro | 4 | ga | 2026-08-13 | - | [deepseek/deepseek-v4-pro.md](deepseek/deepseek-v4-pro.md) |
 | DeepSeek V4-Flash (0731) | DeepSeek | DeepSeek Flash | 4 | retired 2026-09-10 | 2026-07-31 | - | [deepseek/deepseek-v4-flash.md](deepseek/deepseek-v4-flash.md) |
+| Scribe v3 | ElevenLabs | Scribe | 3 | ga | 2026-11-10 | voice, no duplex | [elevenlabs/scribe_v3.md](elevenlabs/scribe_v3.md) |
+| Scribe v3 Live | ElevenLabs | Scribe Realtime | 3 | ga | 2026-11-10 | voice, no duplex | [elevenlabs/scribe_v3_live.md](elevenlabs/scribe_v3_live.md) |
 | Eleven Realtime v1 Max | ElevenLabs | Eleven Realtime Max | 1 | preview | 2026-10-20 | half-duplex voice | [elevenlabs/eleven_realtime_v1_max.md](elevenlabs/eleven_realtime_v1_max.md) |
 | Eleven Realtime v1 Mini | ElevenLabs | Eleven Realtime Mini | 1 | preview | 2026-10-20 | half-duplex voice | [elevenlabs/eleven_realtime_v1_mini.md](elevenlabs/eleven_realtime_v1_mini.md) |
 | Eleven v4 | ElevenLabs | Eleven Expressive | 4 | ga | 2026-09-28 | voice, no duplex | [elevenlabs/eleven_v4.md](elevenlabs/eleven_v4.md) |
@@ -267,13 +270,17 @@ and run `make render`.
 | Eleven Flash v2 | ElevenLabs | Eleven Flash | 2 | ga | 2024-12-18 | voice, no duplex | [elevenlabs/eleven_flash_v2.md](elevenlabs/eleven_flash_v2.md) |
 | Eleven Flash v2.5 | ElevenLabs | Eleven Flash | 2.5 | ga | 2024-12-18 | voice, no duplex | [elevenlabs/eleven_flash_v2_5.md](elevenlabs/eleven_flash_v2_5.md) |
 | Eleven Multilingual v2 | ElevenLabs | Eleven Multilingual | 2 | ga | 2023-08-22 | voice, no duplex | [elevenlabs/eleven_multilingual_v2.md](elevenlabs/eleven_multilingual_v2.md) |
+| Fish Audio Realtime1-Mini | Fish Audio | Fish Audio Realtime Mini | 1 | ga | 2026-12-14 | full-duplex voice | [fishaudio/realtime-1-mini.md](fishaudio/realtime-1-mini.md) |
+| Fish Audio S3 Pro | Fish Audio | Fish Audio S Pro | 3 | ga | 2026-12-02 | voice, no duplex | [fishaudio/s3-pro.md](fishaudio/s3-pro.md) |
+| Fish Audio Live 3 | Fish Audio | Fish Audio Live | 3 | ga | 2026-11-10 | full-duplex voice | [fishaudio/live-3.md](fishaudio/live-3.md) |
+| Fish Audio Drama 3 | Fish Audio | Fish Audio Drama | 3 | ga | 2026-10-13 | voice, no duplex | [fishaudio/drama-3.md](fishaudio/drama-3.md) |
 | Fish Audio S2.1 Pro | Fish Audio | Fish Audio S Pro | 2.1 | ga | 2026-06-23 | voice, no duplex | [fishaudio/s2.1-pro.md](fishaudio/s2.1-pro.md) |
-| Fish Audio S2 Pro | Fish Audio | Fish Audio S Pro | 2 | ga | 2026-03-09 | voice, no duplex | [fishaudio/s2-pro.md](fishaudio/s2-pro.md) |
 | Gemini 2.5 Flash-Lite Preview TTS | Google | Gemini Flash-Lite TTS | 2.5 | retiring (retires 2027-01-28) | unknown | voice, no duplex | [google/gemini-2.5-flash-lite-preview-tts.md](google/gemini-2.5-flash-lite-preview-tts.md) |
 | Gemini 3.5 Live Translate Preview | Google | Gemini Live Translate | 3.5 | preview | unknown | voice | [google/gemini-3.5-live-translate-preview.md](google/gemini-3.5-live-translate-preview.md) |
 | Gemini Helium | Google | Gemini Helium | unknown | ga | 2026-12-18 | - | [google/gemini-helium.md](google/gemini-helium.md) |
 | Gemini Live 1 | Google | Gemini Live | 1 | ga | 2026-12-16 | half-duplex voice | [google/gemini-live-1.md](google/gemini-live-1.md) |
 | Gemini Live Duplex 1 | Google | Gemini Live Duplex | 1 | preview | 2026-12-16 | full-duplex voice | [google/gemini-live-duplex-1.md](google/gemini-live-duplex-1.md) |
+| Gemini Decision 2 | Google | Gemini Decision | 2 | preview | 2026-12-15 | - | [google/gemini-decision-2.md](google/gemini-decision-2.md) |
 | Gemini Transcribe 1 | Google | Gemini Transcribe | 1 | ga | 2026-12-10 | voice, no duplex | [google/gemini-transcribe-1.md](google/gemini-transcribe-1.md) |
 | Gemini Transcribe Live 1 | Google | Gemini Transcribe Live | 1 | ga | 2026-12-10 | voice, no duplex | [google/gemini-transcribe-live-1.md](google/gemini-transcribe-live-1.md) |
 | Gemini Nano Banana 3 | Google | Gemini Nano Banana | 3 | ga | 2026-12-08 | - | [google/gemini-nano-banana-3.md](google/gemini-nano-banana-3.md) |
@@ -292,6 +299,7 @@ and run `make render`.
 | Gemini 3.5 Transcribe Live | Google | Gemini Transcribe Live | 3.5 | ga | 2026-08-26 | voice, no duplex | [google/gemini-3.5-transcribe-live.md](google/gemini-3.5-transcribe-live.md) |
 | Gemini 3.7 Flash | Google | Gemini Flash | 3.7 | retiring (retires 2027-01-28) | 2026-08-13 | - | [google/gemini-3.7-flash.md](google/gemini-3.7-flash.md) |
 | Gemini 3.5 Flash-Lite | Google | Gemini Flash-Lite | 3.5 | ga | 2026-07-21 | - | [google/gemini-3.5-flash-lite.md](google/gemini-3.5-flash-lite.md) |
+| Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite) | Google | Gemini Nano Banana Lite | 2 | ga | 2026-06-30 | - | [google/gemini-3.1-flash-lite-image.md](google/gemini-3.1-flash-lite-image.md) |
 | Gemma 4 12B (instruction-tuned, unified) | Google | Gemma | 4 | ga | 2026-06-03 | - | [google/gemma-4-12b-it.md](google/gemma-4-12b-it.md) |
 | Gemini 3.1 Flash TTS Preview | Google | Gemini Flash TTS | 3.1 | retiring (retires 2027-01-30) | 2026-04-15 | voice, no duplex | [google/gemini-3.1-flash-tts-preview.md](google/gemini-3.1-flash-tts-preview.md) |
 | Gemma 4 26B A4B (instruction-tuned) | Google | Gemma | 4 | ga | 2026-04-02 | - | [google/gemma-4-26b-a4b-it.md](google/gemma-4-26b-a4b-it.md) |
@@ -309,6 +317,7 @@ and run `make render`.
 | Gemma 3 1B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-03-10 | - | [google/gemma-3-1b-it.md](google/gemma-3-1b-it.md) |
 | Gemma 3 27B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-03-10 | - | [google/gemma-3-27b-it.md](google/gemma-3-27b-it.md) |
 | Gemma 3 4B (instruction-tuned) | Google | Gemma | 3 | ga | 2025-03-10 | - | [google/gemma-3-4b-it.md](google/gemma-3-4b-it.md) |
+| Ming-3.0-tts 0.5B | inclusionAI (Ant Group) | Ming-omni-tts | 3.0 | ga | 2026-10-19 | voice, no duplex | [other/ming-3.0-tts-0.5b.md](other/ming-3.0-tts-0.5b.md) |
 | Ming-omni-tts 0.5B | inclusionAI (Ant Group) | Ming-omni-tts | unknown | ga | 2026-02-11 | voice, no duplex | [other/ming-omni-tts-0.5b.md](other/ming-omni-tts-0.5b.md) |
 | Ming-omni-tts 16.8B-A3B | inclusionAI (Ant Group) | Ming-omni-tts | unknown | ga | 2026-02-11 | voice, no duplex | [other/ming-omni-tts-16.8b-a3b.md](other/ming-omni-tts-16.8b-a3b.md) |
 | K2 Horizon 375B-A23B | Institute of Foundation Models (MBZUAI) | K2 Horizon | unknown | ga | 2026-09-03 | - | [other/k2-horizon-375b-a23b.md](other/k2-horizon-375b-a23b.md) |
@@ -318,6 +327,9 @@ and run `make render`.
 | Moshi (Moshiko and Moshika) | Kyutai | Moshi | unknown | ga | unknown | full-duplex voice | [kyutai/moshi.md](kyutai/moshi.md) |
 | MoshiRAG | Kyutai | Moshi | unknown | ga | unknown | full-duplex voice | [kyutai/moshirag.md](kyutai/moshirag.md) |
 | Maya1 | Maya Research | Maya | 1 | ga | 2025-10-18 | voice, no duplex | [other/maya1.md](other/maya1.md) |
+| Muse Glimmer 1.5 30B | Meta | Muse Glimmer | 1.5 | ga | 2026-12-18 | - | [meta/muse-glimmer-1.5-30b.md](meta/muse-glimmer-1.5-30b.md) |
+| Muse Realtime Voice | Meta | Muse Realtime Voice | 1.0 | ga | 2026-12-17 | half-duplex voice | [meta/muse-realtime-voice-1.0.md](meta/muse-realtime-voice-1.0.md) |
+| Muse Ember 1.1 | Meta | Muse Ember | 1.1 | ga | 2026-12-08 | - | [meta/muse-ember-1.1.md](meta/muse-ember-1.1.md) |
 | Muse Spark Open | Meta | Muse Spark Open | unknown | ga | 2026-10-15 | - | [meta/muse-spark-open.md](meta/muse-spark-open.md) |
 | Muse Wonder | Meta | Muse Wonder | 1.0 | preview | 2026-10-12 | - | [meta/muse-wonder-1.0.md](meta/muse-wonder-1.0.md) |
 | Muse Wonder Full | Meta | Muse Wonder | 1.0 | preview | 2026-10-12 | - | [meta/muse-wonder-full-1.0.md](meta/muse-wonder-full-1.0.md) |
@@ -332,6 +344,7 @@ and run `make render`.
 | MiniMax M3 | MiniMax | MiniMax M | 3 | ga | 2026-06-01 | - | [minimax/MiniMax-M3.md](minimax/MiniMax-M3.md) |
 | MiniMax Speech 2.8 HD | MiniMax | MiniMax Speech HD | 2.8 | ga | 2026-01-23 | voice, no duplex | [minimax/speech-2.8-hd.md](minimax/speech-2.8-hd.md) |
 | MiniMax Speech 2.8 Turbo | MiniMax | MiniMax Speech Turbo | 2.8 | ga | 2026-01-23 | voice, no duplex | [minimax/speech-2.8-turbo.md](minimax/speech-2.8-turbo.md) |
+| Voxtral Mini TTS 3.1 | Mistral | Voxtral TTS | 3.1 | preview | 2026-12-21 | voice, no duplex | [mistral/voxtral-mini-tts-3-1.md](mistral/voxtral-mini-tts-3-1.md) |
 | Mistral 5 Flash | Mistral | Mistral Flash | 5 | preview | 2026-12-17 | - | [mistral/mistral-5-flash.md](mistral/mistral-5-flash.md) |
 | Mistral 5 Nano | Mistral | Mistral Nano | 5 | preview | 2026-12-17 | - | [mistral/mistral-5-nano.md](mistral/mistral-5-nano.md) |
 | Voxtral TTS 3 | Mistral | Voxtral TTS | 3 | preview | 2026-10-20 | voice, no duplex | [mistral/voxtral-mini-tts-3-0.md](mistral/voxtral-mini-tts-3-0.md) |
@@ -390,17 +403,22 @@ and run `make render`.
 | Grok Build 0.1 | SpaceXAI | Grok Build | 0.1 | deprecated (retires 2026-11-19) | 2026-05-29 | - | [xai/grok-build-0.1.md](xai/grok-build-0.1.md) |
 | Speechify Simba 3.5 | Speechify | Speechify Simba | 3.5 | ga | 2026-10-21 | voice, no duplex | [speechify/simba-3.5.md](speechify/simba-3.5.md) |
 | Speechify Simba 3.2 | Speechify | Speechify Simba | 3.2 | ga | 2026-07-08 | voice, no duplex | [speechify/simba-3.2.md](speechify/simba-3.2.md) |
+| StepAudio 3 Realtime | StepFun | StepAudio Realtime | 3 | ga | 2026-12-18 | full-duplex voice | [stepfun/stepaudio-3-realtime.md](stepfun/stepaudio-3-realtime.md) |
+| Step 5 | StepFun | Step | 5 | ga | 2026-11-30 | - | [stepfun/step-5.md](stepfun/step-5.md) |
 | StepAudio 3 Realtime (preview) | StepFun | StepAudio Realtime | 3 | retiring (retires 2026-12-31) | 2026-09-15 | full-duplex voice | [stepfun/stepaudio-3-realtime-preview.md](stepfun/stepaudio-3-realtime-preview.md) |
+| StepAudio 3 TTS | StepFun | StepAudio TTS | 3 | ga | 2026-09-15 | voice, no duplex | [stepfun/stepaudio-3-tts.md](stepfun/stepaudio-3-tts.md) |
 | StepAudio 2.5 Realtime | StepFun | StepAudio Realtime | 2.5 | retiring (retires 2026-12-24) | 2026-05-24 | half-duplex voice | [stepfun/stepaudio-2.5-realtime.md](stepfun/stepaudio-2.5-realtime.md) |
 | Step-Audio-EditX | StepFun | Step-Audio EditX | unknown | ga | 2025-11-12 | voice, no duplex | [stepfun/step-audio-editx.md](stepfun/step-audio-editx.md) |
+| Tencent Hy4 flash | Tencent | Tencent Hy Flash | 4 | ga | 2026-11-16 | - | [other/hy4-flash.md](other/hy4-flash.md) |
+| Tencent Hy4 | Tencent | Tencent Hy | 4 | ga | 2026-11-04 | - | [other/hy4.md](other/hy4.md) |
 | Tencent Hy4 preview | Tencent | Tencent Hy | 4 | preview | 2026-08-28 | - | [other/hy4-preview.md](other/hy4-preview.md) |
 | Tencent Hy3 | Tencent | Tencent Hy | 3 | ga | 2026-07-06 | - | [other/hy3.md](other/hy3.md) |
 | Inkling 2 Mini | Thinking Machines Lab | Inkling | 2 | ga | 2026-11-20 | - | [other/inkling-2-mini.md](other/inkling-2-mini.md) |
 | Inkling 2 Small | Thinking Machines Lab | Inkling | 2 | ga | 2026-11-05 | - | [other/inkling-2-small.md](other/inkling-2-small.md) |
 | Inkling-Small | Thinking Machines Lab | Inkling | unknown | ga | 2026-07-30 | - | [other/inkling-small.md](other/inkling-small.md) |
 | Inkling | Thinking Machines Lab | Inkling | unknown | deprecated (retires 2026-12-14) | 2026-07-15 | - | [other/inkling.md](other/inkling.md) |
+| Jev 1.16 | TypeSafe AI | Jev | 1.16 | preview | 2026-12-16 | - | [typesafe/jev-1.16.0.md](typesafe/jev-1.16.0.md) |
 | Jev 1.14 | TypeSafe AI | Jev | 1.14 | preview | 2026-10-14 | - | [typesafe/jev-1.14.0.md](typesafe/jev-1.14.0.md) |
-| Jev 1.13 | TypeSafe AI | Jev | 1.13 | preview | 2026-09-15 | - | [typesafe/jev-1.13.0.md](typesafe/jev-1.13.0.md) |
 | MiMo-V2.6-Flash | Xiaomi | MiMo Flash | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-flash.md](other/mimo-v2.6-flash.md) |
 | MiMo-V2.6-Pro | Xiaomi | MiMo Pro | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-pro.md](other/mimo-v2.6-pro.md) |
 | GLM-5.4 | Zhipu (GLM) | GLM | 5.4 | ga | 2026-11-23 | - | [zai/glm-5.4.md](zai/glm-5.4.md) |
