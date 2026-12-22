@@ -233,7 +233,7 @@
       "score": 73.4,
       "setting": "max (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-fable-5-1",
       "read": "2026-10-03"
     },
@@ -269,7 +269,7 @@
       "score": 50.9,
       "setting": "medium; the card says scores fall from high upward because of the grader's out-of-scope-edit rule",
       "harness": "Claude Code (run by Cognition)",
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-fable-5-1",
       "read": "2026-10-03"
     },

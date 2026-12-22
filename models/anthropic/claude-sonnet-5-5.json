@@ -152,7 +152,7 @@
       "score": 46.2,
       "setting": "max (scores lower at max than at xhigh: 52.1)",
       "harness": "Claude Code (run by Cognition)",
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -161,7 +161,7 @@
       "score": 55.5,
       "setting": "max (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -179,7 +179,7 @@
       "score": 52.1,
       "setting": "xhigh",
       "harness": "Claude Code (run by Cognition)",
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -188,7 +188,7 @@
       "score": 53.1,
       "setting": "xhigh (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -197,7 +197,7 @@
       "score": 47.8,
       "setting": "high (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },
@@ -206,7 +206,7 @@
       "score": 39.2,
       "setting": "medium (run by Cursor)",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "system-card-sonnet-5-5",
       "read": "2026-10-03"
     },

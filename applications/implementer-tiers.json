@@ -130,17 +130,6 @@
       "basis": "Inferred. Anthropic's subset: medium 92.8, low 87.4, and medium is about 2.5 points under high at about 70% of the cost [anthropic-optimizing-cost]; the maker says medium matches or beats Opus 5 at high [claude-g13]; Opus 5 scored 98.0 on Scale in Claude Code at xhigh, but Opus 5.5 has no Scale row. Low is placed at design on an inferred basis: the 8-point drop would fall on the design decisions the outcome tier hands over; no independent run and no tier comparison exists.",
       "notes": []
     },
-    "claude-opus-5": {
-      "placements": [
-        {
-          "effort": "medium and above",
-          "tier": "outcome",
-          "confidence": "medium"
-        }
-      ],
-      "basis": "Inferred: no source places Opus 5, so the default rule (a model with no placement of its own takes the spec tier) would give spec. The evidence is the highest Scale V2 score (98.0 at xhigh in Claude Code) [scale-swe-pro-v2] and the maker's own statement that Opus 5.5 at medium matches or beats it at high [claude-g13]. Below medium there is no measurement.",
-      "notes": []
-    },
     "claude-sonnet-5-5": {
       "placements": [
         {
@@ -150,17 +139,6 @@
         }
       ],
       "basis": "Inferred. No Scale row for Sonnet 5.5; Sonnet 5 scored 88.2 at xhigh, 4 below Fable 5.1 [scale-swe-pro-v2]. Maker figures put 5.5 near Opus 5.5 on CursorBench (55.5 against 57.8) and below it on FrontierCode (46.2 against 54.4) [announce-sonnet-5-5]; Anthropic sends the hardest long-horizon work to Opus [sonnet-5-5-guide]. Design is conservative; promotion to outcome waits for an eval (inferred).",
-      "notes": []
-    },
-    "claude-sonnet-5": {
-      "placements": [
-        {
-          "effort": null,
-          "tier": "design",
-          "confidence": "medium"
-        }
-      ],
-      "basis": "Inferred: no source places Sonnet 5 itself. Scale V2 88.2 at xhigh is 4 below Fable 5.1 [scale-swe-pro-v2]; Anthropic's subset gives 77.4 at default effort [anthropic-optimizing-cost]. The Sonnet 5.5 row (design) is the placement of its successor; in Anthropic's advisor test an executor at too low an effort stopped consulting its advisor, so low effort deserves caution [anthropic-optimizing-cost].",
       "notes": []
     },
     "composer-2.5": {
