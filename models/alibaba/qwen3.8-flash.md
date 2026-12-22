@@ -27,6 +27,8 @@ sources:
   - https://docs.qwencloud.com/developer-guides/tool-calling/web-search
   - https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache
   - https://docs.qwencloud.com/developer-guides/multimodal/vision
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/getting-started/latest-model (read 2026-12-22)
 ---
 
 # Qwen3.8-Flash
@@ -35,7 +37,9 @@ Qwen3.8-Flash is the hosted, production build of Alibaba's Flash-size 3.8 model,
 3.8, released on QwenCloud on 2026-08-26. Alibaba calls it the official version of the open-weight
 [Qwen3.8-Flash-Next](qwen3.8-flash-next.md) with a 1M-token context by default and built-in tools, and
 positions it as the fast, low-cost model of the 3.8 line [hf-flash-next] [qwencloud-page-flash]. It follows
-Qwen3.7-Flash in the class. Family-wide rules are in the [Alibaba README](README.md); the open weights, their
+Qwen3.7-Flash in the class. [as-of 2026-12-22] QwenCloud lists no Qwen4 Flash, so this is still the newest hosted Flash
+[qc-changelog-1222]. The latest-model page that this file cites for Flash was read on 2026-10-03; the same URL now describes
+Qwen4-Max [qc-latest-1222]. Family-wide rules are in the [Alibaba README](README.md); the open weights, their
 sampling advice and their technical report are on the Flash-Next file, which this file does not repeat.
 
 ## At a glance
@@ -75,7 +79,7 @@ hosted Flash; QwenCloud's general prompt-design page is summarised in the README
 post says the model suits high-volume applications, tool-driven workflows and coding and office assistants
 [blog-flash-next]. QwenCloud's model-selection page places Flash in its lightweight and low-cost group, mapped
 against small models from other labs, and suggests it for office tasks where cost matters [qwencloud-models].
-QwenCloud's own page for the model describes it as a preview of the Qwen 4 architecture with 125B total and 6B
+QwenCloud's own page for the model described it (read 2026-10-03, before the Qwen 4 releases) as a preview of the Qwen 4 architecture with 125B total and 6B
 active parameters, the same build as the open Flash-Next weights [qwencloud-latest-flash].
 
 ### Reasoning and effort
@@ -211,3 +215,5 @@ CoWorkBench 73.9, JobBench 55.7, Toolathlon 73.5, AndroidWorld 84.5, MathVision 
 - [qwencloud-search] https://docs.qwencloud.com/developer-guides/tool-calling/web-search (kind L, read 2026-10-03)
 - [qwencloud-cache] https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache (kind L, read 2026-10-03)
 - [qwencloud-vision] https://docs.qwencloud.com/developer-guides/multimodal/vision (kind L, read 2026-10-03)
+- [qc-changelog-1222] https://docs.qwencloud.com/changelog/models (kind L, read 2026-12-22)
+- [qc-latest-1222] https://docs.qwencloud.com/developer-guides/getting-started/latest-model (kind L, read 2026-12-22)

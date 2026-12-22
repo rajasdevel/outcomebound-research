@@ -55,7 +55,7 @@ The category is in [../../practices/decision-models.md](../../practices/decision
 | Reasoning control | none |
 | Price | $0.1 in / $0 out per Mtok; Gemini API standard paid tier, input only; a free tier exists, whose data Google uses to improve its products. No batch, Flex, Priority or caching on the Gemini API. Google Cloud preview: 0.10 global, 0.11 non-global; Priority 0.18 global, 0.198 non-global. |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Decision Index v2.1: 78.6 (rank 3 of 37 on the model page on the read date; 66.8 on the page's accuracy index; one-decimal value from data embedded in the model page, which renders rounded figures, Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio), independent) [aa-model](https://artificialanalysis.ai/decision-models/gemini-decision-2); Artificial Analysis Decision Index v2.1, Brier score (lower is better): 0.138 (weighted average of five evaluations; one-decimal value from data embedded in the model page, which renders rounded figures, Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio), independent) [aa-model](https://artificialanalysis.ai/decision-models/gemini-decision-2); AA-Omniscience-Decision v1.1, Decision Score: 79.4 (one component of the Decision Index; one-decimal value from data embedded in the model page, which renders rounded figures, Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio), independent) [aa-model](https://artificialanalysis.ai/decision-models/gemini-decision-2); AI BENCHY decision-model suite, accuracy (%): 88.9 (share of correct choices; test contents and count not published; tied first of 31, OpenRouter Decisions API, independent) [aibenchy](https://aibenchy.com/articles/best-decision-models-december-2026/); MMLU-Pro, accuracy (%): 82.8 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); LongBench v2, accuracy (%): 64.0 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); RewardBench 2, 6-subset average accuracy (%): 84.0 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); When2Call, accuracy (%): 91.8 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); BRIGHT, listwise nDCG@10: 52.3 (listwise, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); MMMU-Pro, accuracy (%): 70.9 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); Video-MME without subtitles, accuracy (%): 84.0 (no subtitles, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) |
+| Other benchmarks | Artificial Analysis Decision Index v2.1: 78.6 (rank 3 of 37 on the model page on the read date; 66.8 on the page's accuracy index; one-decimal value from data embedded in the model page, which renders rounded figures, Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio), independent) [aa-model](https://artificialanalysis.ai/decision-models/gemini-decision-2); Artificial Analysis Decision Index v2.1, Brier score (lower is better): 0.138 (weighted average of five evaluations; 0.138 from data embedded in the model page, Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio), independent) [aa-model](https://artificialanalysis.ai/decision-models/gemini-decision-2); AA-Omniscience-Decision v1.1, Decision Score: 79.4 (one component of the Decision Index; one-decimal value from data embedded in the model page, which renders rounded figures, Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio), independent) [aa-model](https://artificialanalysis.ai/decision-models/gemini-decision-2); AI BENCHY decision-model suite, accuracy (%): 88.9 (share of correct choices; test contents and count not published; tied first of 31, OpenRouter Decisions API, independent) [aibenchy](https://aibenchy.com/articles/best-decision-models-december-2026/); MMLU-Pro, accuracy (%): 82.8 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); LongBench v2, accuracy (%): 64.0 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); RewardBench 2, 6-subset average accuracy (%): 84.0 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); When2Call, accuracy (%): 91.8 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); BRIGHT, listwise nDCG@10: 52.3 (listwise, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); MMMU-Pro, accuracy (%): 70.9 (not stated, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/); Video-MME without subtitles, accuracy (%): 84.0 (no subtitles, Google launch table; harness and settings not stated, maker) [launch-blog](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) |
 | Prompting guides | [aistudio.google.com/docs/decisions-api.md](https://aistudio.google.com/docs/decisions-api.md); [aistudio.google.com/learn/dynamic-tool-retrieval-gemini-api.md](https://aistudio.google.com/learn/dynamic-tool-retrieval-gemini-api.md) |
 | System card | unknown |
 | Model page | [aistudio.google.com/docs/models/gemini-decision-2.md](https://aistudio.google.com/docs/models/gemini-decision-2.md) |
@@ -82,7 +82,7 @@ Each question has `type` (`noul`, `choice` or `score`), `instructions` (text onl
 | `type` | `criteria` |
 | --- | --- |
 | `noul` | Optional object: `true_description`, `false_description` |
-| `choice` | Required map of option id to description; 2 to 255 options; id of 1 to 128 characters; `""` if the id explains itself |
+| `choice` | Required map of option id to description; 2 to 255 options; id of 1 to 128 characters and at most 512 UTF-8 bytes, with no leading or trailing space, control character or non-ASCII space; `""` if the id explains itself |
 | `score` | Required array of level descriptions, lowest first; 2 to 255 levels, 2 to 10 advised |
 
 Google's advice, all for the question or the input [guide] (no measured effect is given):
@@ -222,17 +222,8 @@ What Google does document:
   adversarial test cases, and a person or second check before consequential actions. [guide]
 - **Data use.** Free-tier data is used to improve Google's products; paid-tier data is not. [pricing]
 
-Unfavourable external finding (M, arXiv preprint v1 of 2026-12-07, before Decision 2's public release; it does not name the
-Gemini decision model version): a decision API can serve as a cheap stand-in for attacking a related generative model. The
-authors used Gemini Decisions to pick candidates against Gemini 3.5 Flash-Lite. [arxiv-surrogate]
-
-- Jailbreaks, 120 cases, at a fixed cost budget: attack success rose from 26.8% to 43.0%. Across this and two open-weight targets, decision models with
-  a shared backbone added 15 to 22 points.
-- Prompt injection, InjecAgent cases only (the appendix lists 50), at 30 attempts: success rose from 81.0% to 92.0%, a gain the authors call within noise, and an
-  unrelated decision model ranked candidates better than Gemini Decisions.
-- Google does not confirm a shared backbone. The authors report a smaller advantage when the target is allowed to reason.
-
-This is a risk to the generative model, not a measured weakness of Decision 2's own answers.
+An arXiv preprint (v1, 2026-12-07, before the Decision 2 release) used the Gemini Decisions API to attack a different Google
+model. It names no decision model version and gives no result about the answers of Decision 2. [arxiv-surrogate]
 
 ## Behaviour observed in practice
 
@@ -264,8 +255,9 @@ This is a risk to the generative model, not a measured weakness of Decision 2's 
 ## Benchmarks
 
 Independent first. The index and method are Artificial Analysis Decision Index v2.1, a weighted average of six evaluations that
-rewards right answers given with high probability [aa-method]. The one-decimal figures here, the calibration bins and the
-symmetry score come from data embedded in the AA model page; the rendered page shows the index rounded to 79.
+rewards right answers given with high probability [aa-method]. The index, Brier score and symmetry score
+figures here (rounded by this library), and the calibration bins come from data embedded in the AA model page; the rendered page shows
+the index rounded to 79.
 
 | Measure (M) | Decision 2 |
 | --- | --- |

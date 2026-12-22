@@ -78,7 +78,7 @@
     {
       "name": "Terminal-Bench 4.1 (Artificial Analysis component)",
       "score": 54.0,
-      "setting": "max; Meta's post names the harness",
+      "setting": "max; Meta's post names the harness; 66 tasks, pass@1 over 3 repeats [aa-method]",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "aa-ember11",
@@ -87,10 +87,19 @@
     {
       "name": "Terminal-Bench 4.1 (Vals)",
       "score": 44.95,
-      "setting": "max; plus or minus 5.17; rank 20 of 48",
-      "harness": "Vals",
+      "setting": "max; plus or minus 5.17; rank 20 of 48; 66 tasks, average of 3 pass@1 runs; the board says migrated 4.1 scores regrade the 4.0 runs [vals-tb41]",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "vals-ember11",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (Vals)",
+      "score": 45.96,
+      "setting": "effort not shown on the board; 66 tasks, pass@1 averaged over 3 runs [vals-tb4]",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "vals-tb4",
       "read": "2026-12-22"
     },
     {
@@ -114,9 +123,9 @@
     {
       "name": "AutomationBench-AA",
       "score": 42.2,
-      "setting": "max; tasks completed in full (pass@1); Meta's post reproduces Artificial Analysis results under Intelligence Index v5.0.2",
-      "harness": "Artificial Analysis",
-      "measured_by": "maker",
+      "setting": "max; tasks completed in full (pass@1) on 657 private tasks; Artificial Analysis run under Intelligence Index v5.0.2, relayed by Meta's post [method-ember11]",
+      "harness": "not named in Meta's methodology",
+      "measured_by": "independent",
       "source": "blog-ember11",
       "read": "2026-12-22"
     },
@@ -348,13 +357,41 @@
       "read": "2026-12-22",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "ember-files",
+      "url": "https://dev.meta.ai/docs/file-handling",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb4",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
   "unknown": [
     "system_card: no model card or preparedness report was found for Muse Ember 1.1; the release post carries a short safety statement without scores",
     "SWE-Bench Pro (Scale V2): no Muse Ember row in the HARD or the Full view (read 2026-12-22)",
-    "Terminal-Bench 4.0 (tbench.ai leaderboard): no Muse Ember 1.1 row (read 2026-12-22); the tbench.ai row on this card is from the 4.1 board",
+    "Terminal-Bench 4.0 (tbench.ai leaderboard): no Muse Ember 1.1 row (read 2026-12-22); the tbench.ai row on this card is from the 4.1 board, and the 4.0 row is from Vals' board",
     "METR 50% time horizon: no Muse Ember entry in METR's time-horizon data (read 2026-12-22)"
   ]
 }

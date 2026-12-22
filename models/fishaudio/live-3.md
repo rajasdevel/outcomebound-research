@@ -8,6 +8,8 @@ sources:
   - https://docs.fish.audio/developer-guide/models-pricing/models-overview
   - https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
   - https://docs.fish.audio/developer-guide/getting-started/changelog
+  - https://benchmarks.cekura.ai/voice-agent-workflows (read 2026-12-22)
+  - https://benchmarks.cekura.ai/governance (read 2026-12-22)
   - https://fish.audio/terms/
   - https://huggingface.co/api/models?author=fishaudio&sort=createdAt&direction=-1
 ---
@@ -36,21 +38,21 @@ Fish Audio Live 3 (`live-3`) is a full-duplex speech model that listens while it
 | Voice duplex | full |
 | Voice input audio | pcm_s16le mono at 8000, 16000, 24000, 44100 or 48000 Hz, or mulaw at 8000 Hz, in 20 to 100 ms frames [ws] |
 | Voice output audio | PCM at the output_sample_rate (same list; defaults to the input rate) [ws]; configure playback from session.started [duplex] |
-| Voices | Duplex API: 12 preset reference ids, any Voice Library voice or clone [duplex]. Agent Platform: 8 built-in English-only voices, or a Voice Library voice or clone [agent-voice] |
+| Voices | Duplex API: 12 preset reference ids, any Voice Library voice or clone [duplex] [changelog]. Agent Platform: 8 built-in English-only voices, or a Voice Library voice or clone [agent-voice] |
 | Voice languages | en, zh, ja, es, pt, fr, de, ko |
 | Turn detection | server-side: turn.eager, turn.resumed, turn.committed; optional audio-only mode (turns.transcription false) with turns.eagerness default or low [ws] |
 | Interruption | the model decides whether caller sound is an interruption or a backchannel; reply.interrupted and reply.done report heard_text [duplex] [agent-voice] |
 | Voice latency | unknown |
 | Session limit | 30 minutes (1,800 s) [pricing]; idle timeout 30 s without caller audio, 300 s while paused [ws] |
 | Reasoning control | none |
-| Price | unknown per Mtok; US$1.00 per session hour, billed per second from session.started; the language model is the caller's own cost [pricing] [duplex] |
+| Price | unknown per Mtok; US$1.00 per session hour, from session.started until close, silence and listen.pause time included, billed per second and rounded up to the whole second (idle timeout 300 s while paused [ws]); the language model is the caller's own cost [pricing] [duplex] |
 | Key benchmarks | none recorded |
 | Other benchmarks | none recorded |
 | Prompting guides | [docs.fish.audio/features/duplex-api](https://docs.fish.audio/features/duplex-api); [docs.fish.audio/agents/build/voice-language](https://docs.fish.audio/agents/build/voice-language) |
 | System card | unknown |
 | Model page | [docs.fish.audio/features/duplex-api](https://docs.fish.audio/features/duplex-api) |
 | Card checked | 2026-12-22 |
-| Not found | context_window: not applicable to the caller-supplied-LLM design; not published; max_output: not published; system_card: no system card or model card found; voice.latency: the maker publishes no figure and no independent measurement was found; pricing_usd_per_mtok: the unit differs (US$ per session hour), see notes; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no independent run found; Terminal-Bench 4.0: not applicable to a speech model; no independent run found; Artificial Analysis Intelligence Index: not applicable to a speech model; no independent run found; Artificial Analysis Coding Agent Index: not applicable to a speech model; no independent run found; METR 50% time horizon: not applicable to a speech model; no independent run found; benchmarks: no maker or independent benchmark of Live 3 found on the Fish Audio, Artificial Analysis or Cekura pages read |
+| Not found | context_window: not applicable to the caller-supplied-LLM design; not published; max_output: not published; system_card: no system card or model card found; voice.latency: the sources read give no figure for Live 3 alone; the 1.33 s that Cekura reports is for the whole Agent Platform with an external language model [cekura-wf], see the model file; pricing_usd_per_mtok: the unit differs (US$ per session hour), see notes; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no independent run found; Terminal-Bench 4.0: not applicable to a speech model; no independent run found; Artificial Analysis Intelligence Index: not applicable to a speech model; no independent run found; Artificial Analysis Coding Agent Index: not applicable to a speech model; no independent run found; METR 50% time horizon: not applicable to a speech model; no independent run found; benchmarks: the sources read give no maker or independent benchmark of Live 3 alone; Cekura scores Fish's Agent Platform with the Live 3 engine and an external language model, which is reported in the model file and not recorded as a model score [cekura-wf] |
 <!-- card:end -->
 
 ## How to instruct it
@@ -86,7 +88,7 @@ There are two surfaces, and they are set up differently.
 **Prompt your LLM for speech.** `session.started.text_rules` says how to write, because Live 3 reads the text aloud [duplex]:
 
 - With `numbers: "spoken"`, write counts and codes as words; with `"written"`, keep numbers in written form where apt.
-- With `ack_in_t: false`, do not open replies with words like Okay; the voice model adds its own.
+- With `ack_in_t: false`, avoid opening every reply with an acknowledgement such as Okay or Sure. The voice model supplies its own [duplex].
 - Avoid the punctuation listed in `avoid`.
 - Keep replies short and conversational. Send no Markdown, HTML, URLs or stage directions.
 
@@ -139,7 +141,7 @@ Caller audio and your text [ws].
 
 | Surface | Voices |
 | --- | --- |
-| Duplex API | 12 preset ids (Clara, Nora, Owen, Marco, Milo, Jonah, Harper, Patricia, Maddie, Ethan, Tyler, Brianna), or any Voice Library voice or clone [duplex] |
+| Duplex API | 12 preset ids (Clara, Nora, Owen, Marco, Milo, Jonah, Harper, Patricia, Maddie, Ethan, Tyler, Brianna), or any Voice Library voice or clone [duplex] [changelog] |
 | Agent Platform | `clara` (default), `nora`, `harper`, `patricia`, `owen`, `marco`, `milo`, `jonah`; English only and not in the Voice Library [agent-voice] |
 
 A library voice on Live 3 is recreated from a sample, so it is close to but not identical to the same voice on Drama 3 or S2.1 Pro [agent-voice]. Choose a voice in the agent's language and tell the LLM to answer in it. Callers are transcribed in their own language [duplex].
@@ -184,17 +186,29 @@ Deployment points:
 
 ## Behaviour observed in practice
 
-No independent measurement or practitioner report of Live 3 was found on the Artificial Analysis or Cekura pages read, which cover [Realtime1-Mini](realtime-1-mini.md) instead.
+**A platform result, not a model result (M).** Cekura's voice agent platform benchmark has a row for Fish's Agent Platform with the Live 3 engine (voice Milo) and `claude-fable-5.1` as the language model. Fish also requests `gpt-6.1-terra-fast` in parallel and uses its reply if Claude has not started within 1.7 s. The calls were collected on 2026-11-13; the page was updated on 2026-12-16 [cekura-wf].
+
+| Measure | Result |
+| --- | --- |
+| Scenarios passed on all three runs (82 scenarios) | 87.8% |
+| Task completion | 99.2% |
+| Interruption score (out of 5) | 4.83 |
+| Tone and clarity (out of 5) | 4.52 |
+| Mean response time | 1.33 s |
+
+The interruption score reads 4.83 after Cekura changed its rules and rescored the stored recordings; the first value was 3.89, and the first rescoring let one more scenario pass all three runs. Repetition and call termination were not scored [cekura-gov]. Tool accuracy covers 237 of the 246 calls [cekura-wf]. Each platform chose its own models and settings [cekura-wf], so the row does not isolate Live 3. Cekura sells testing tools and says some ranked vendors may be its customers or partners [cekura-gov].
+
+The sources read give no practitioner report of Live 3.
 
 ## Benchmarks
 
-None published for Live 3 in the pages read, by the maker or anyone else.
+The sources read give no benchmark of Live 3 alone, from the maker or anyone else. The platform result above is the only measurement read.
 
 **Price and limits.** US$1.00 per session hour from `session.started` to close, silence and pauses included, rounded up to the second. Sessions last at most 30 minutes (at most US$0.50). Each open socket holds one concurrency slot; self-serve plans allow 5 to 50 and enterprise limits are custom [pricing]. Your LLM is billed separately.
 
 ## Open questions
 
-- Response latency, and accuracy of turn detection and backchannels.
+- Response latency of the model alone, and accuracy of turn detection and backchannels.
 - Quality per language.
 - Whether the situation prompts can be set on the Duplex API.
 - How caller audio is retained.
@@ -207,5 +221,7 @@ None published for Live 3 in the pages read, by the maker or anyone else.
 - [overview] https://docs.fish.audio/developer-guide/models-pricing/models-overview (kind L, read 2026-12-22)
 - [pricing] https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits (kind L, read 2026-12-22)
 - [changelog] https://docs.fish.audio/developer-guide/getting-started/changelog (kind L, read 2026-12-22)
+- [cekura-wf] https://benchmarks.cekura.ai/voice-agent-workflows (kind M, read 2026-12-22)
+- [cekura-gov] https://benchmarks.cekura.ai/governance (kind M, read 2026-12-22)
 - [terms] https://fish.audio/terms/ (kind L, read 2026-12-22)
 - [hf-list] https://huggingface.co/api/models?author=fishaudio&sort=createdAt&direction=-1 (kind L, read 2026-12-22)

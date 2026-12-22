@@ -22,6 +22,7 @@ sources:
   - https://docs.qwencloud.com/changelog/models
   - https://openrouter.ai/api/v1/models
   - https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-22)
 ---
 
 # Qwen3.8-2.4T-A95B
@@ -31,7 +32,9 @@ with 2.4 trillion parameters and 95 billion active per token, in the Qwen open-w
 It is the first Max-scale Qwen model whose weights are public, and it is the base of the hosted Qwen3.8-Max, which
 adds image and video input, a non-thinking mode, 1M context by default and built-in tools [hf-qwen3-8-2-4t].
 Earlier open Qwen releases were smaller; the largest one read in the sources is Qwen3.5-397B-A17B. Family-wide rules are in the
-[Alibaba README](README.md); the hosted sibling is [Qwen3.8-Max](qwen3.8-max.md).
+[Alibaba README](README.md); the hosted sibling is [Qwen3.8-Max](qwen3.8-max.md). [as-of 2026-12-22] The open-weights class now has a
+generation 4 model, the much smaller [Qwen4-35B-A3B](qwen4-35b-a3b.md); no open Max-scale Qwen4 model is listed
+[qc-changelog-1222].
 
 ## At a glance
 
@@ -211,3 +214,4 @@ PLawBench 73.2, MRCR v2 256K 92.9, LongBench v2 66.3 [hf-qwen3-8-2-4t].
 - [qwencloud-changelog] https://docs.qwencloud.com/changelog/models (kind L, read 2026-10-03)
 - [openrouter-models] https://openrouter.ai/api/v1/models (kind A, read 2026-10-03)
 - [qwencloud-cache] https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache (kind L, read 2026-10-03)
+- [qc-changelog-1222] https://docs.qwencloud.com/changelog/models (kind L, read 2026-12-22)

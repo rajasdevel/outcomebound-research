@@ -111,7 +111,7 @@ Jev cannot write code. An agent skill is offered for agents that write integrati
 
 Two limits apply: 64k tokens per request (`state` plus all questions) and 32k per question (`state` plus one question). The header `TypeSafe-Danger-Zone-Long-Context: true` raises both to 262k at the same token price; it is off by default. TypeSafe says 1.16 handles long context better but still gets slower and may get less accurate as requests grow [ts-models]. The launch post keeps long context in the "Danger Zone" [ts-blog116]. An oversized request returns 400 `max_tokens_exceeded` [ts-errors].
 
-Other limits: body 32 MiB, at most 64 nesting levels, finite numbers only; send large exact numbers as strings. `gzip` and `zstd` compression are accepted. 429 and 529 call for backoff [ts-errors].
+Other limits: request body at most 32 MiB, at most 64 nesting levels, finite numbers only; send large exact numbers as strings. `gzip` and `zstd` compression are accepted, in one layer. The 32 MiB cap applies to both the compressed and the decompressed body, and the zstd window is at most 8 MiB. 429 and 529 call for backoff [ts-errors].
 
 ### Structured output
 
@@ -119,7 +119,7 @@ All answers are typed and constrained to what you supplied. Jev does not extract
 
 ### Images, audio, other inputs
 
-Text and PNG or JPEG still images; no audio or video [ts-models]. Images need `TypeSafe-Danger-Zone-Images: true` and are not called ready for production, though 1.16 is said to handle them better [ts-images]. List each image once in `assets` (`type`, `format`, `data_base64`) and write its key where it belongs, or send multipart, which TypeSafe prefers. Limits: 16 MiB per file, sides 280 to 1,568 pixels, and 32 MiB for the expanded request. Out-of-range images are rejected, not resized. Rotate pixels upright first, because EXIF is stripped. Images bill as input tokens [ts-images] [ts-api].
+Text and PNG or JPEG still images; no audio or video [ts-models]. Images need `TypeSafe-Danger-Zone-Images: true` and are not called ready for production, though 1.16 is said to handle them better [ts-images]. List each image once in `assets` (`type`, `format`, `data_base64`) and write its key where it belongs, or send multipart, which TypeSafe prefers. Limits: 16 MiB per file, sides 280 to 1,568 pixels, and three 32 MiB caps: the request body (compression does not raise it), all images together after processing, and the expanded request. An image outside the limits is rejected, not resized, and one rejected image fails the whole request. Rotate pixels upright first, because EXIF is stripped. Images bill as input tokens [ts-images] [ts-api].
 
 ### Sampling and API parameters
 

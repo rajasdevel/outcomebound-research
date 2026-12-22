@@ -24,6 +24,9 @@ sources:
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1
   - https://artificialanalysis.ai/models/tencent-hy4-flash
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4 (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4-1 (read 2026-12-22)
   - https://www.vals.ai/models/tencent_hy4-flash
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
@@ -66,13 +69,13 @@ productivity work and [Hy4](hy4.md) for complex work such as long-horizon softwa
 | Modalities | input text, image; output text |
 | Reasoning control | effort: no_think, high (default high) |
 | Price | $0.07 in / $0.281 out per Mtok; cached input $0.003; Tencent's list price on its international TokenHub pricing page [tc-pricing]; the same on the Tencent route on OpenRouter and on Vercel. Other hosts differ. TechNode reported half price on TokenHub at launch; the pricing page read on 2026-12-22 names no flash discount. |
-| Key benchmarks | Terminal-Bench 4.1 (tbench.ai leaderboard): 11.8 (board effort none, plus or minus 2.8; the board does not name who ran the row, mini-swe-agent, independent) [tbench-41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1 (Vals run): 14.14 (plus or minus 3.06; temperature 0.9, top_p 1.0; effort not stated, not stated, independent) [vals-flash](https://www.vals.ai/models/tencent_hy4-flash); Terminal-Bench 4.1 (Artificial Analysis component): 17.2 (high, not named on the model page, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); Terminal-Bench 4.0: 19.2 (highest available reasoning setting; Tencent's own run; up to 500 turns, 13-hour timeout, 16 CPUs and 32 GB RAM per trial, Claude Code, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); Artificial Analysis Intelligence Index v5.1: 22.3 (high, Artificial Analysis, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash) |
-| Other benchmarks | FrontierCode-AA 2.0: 20.0 (high, not named on the model page, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); AA-Omniscience v1.1 hallucination rate (percent, lower is better): 92.4 (high; 100 minus the published non-hallucination rate of 7.61, Artificial Analysis, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); Vals Finance Index: 52.69 (plus or minus 1.37; temperature 0.9, top_p 1.0; effort not stated, Vals, independent) [vals-flash](https://www.vals.ai/models/tencent_hy4-flash); DeepSWE v1.1: 64.6 (highest available reasoning setting; Tencent's own run; 8 CPU cores and 16 GB per sandbox, mini-swe-agent, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); ProgramBench (almost solved): 16.0 (highest available reasoning setting; Tencent's own run, mini-swe-agent, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); APEX-Agents v1.1 (pass@1): 63.1 (highest available reasoning setting; Tencent's own run; at most 250 steps, official reference harness (Loop), maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); OSWorld 2.1 (Full, partial score): 68.1 (highest available reasoning setting; Tencent's own run, not stated, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); WorkIndex (Tencent internal): 42.1 (highest available reasoning setting; Tencent's own run, WorkBuddy CLI, maker) [hf-flash](https://huggingface.co/tencent/Hy4-flash/raw/main/README.md); Tencent blind user evaluation (85 users, 259 tasks, satisfaction out of 4): 2.79 (internal WorkBuddy users, WorkBuddy, maker) [hf-flash](https://huggingface.co/tencent/Hy4-flash/raw/main/README.md) |
+| Key benchmarks | Terminal-Bench 4.1 (tbench.ai leaderboard): 11.8 (board effort none, plus or minus 2.8; the board does not name who ran the row, mini-swe-agent, independent) [tbench-41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (Vals run): 15.15 (effort not shown on the board; 66 tasks, pass@1 averaged over 3 runs [vals-tb4], mini-swe-agent, independent) [vals-tb4](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench 4.1 (Vals run): 14.14 (plus or minus 3.06; temperature 0.9, top_p 1.0; effort not stated; 66 tasks, average of 3 pass@1 runs; the board says migrated 4.1 scores regrade the 4.0 runs [vals-tb41], mini-swe-agent, independent) [vals-flash](https://www.vals.ai/models/tencent_hy4-flash); Terminal-Bench 4.1 (Artificial Analysis component): 17.2 (high; 66 tasks, pass@1 over 3 repeats [aa-method], mini-swe-agent, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); Terminal-Bench 4.0: 19.2 (highest available reasoning setting; Tencent's own run; up to 500 turns, 13-hour timeout, 16 CPUs and 32 GB RAM per trial, Claude Code, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); Artificial Analysis Intelligence Index v5.1: 22.3 (high, Artificial Analysis, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash) |
+| Other benchmarks | FrontierCode-AA 2.0: 20.0 (high; 132 tasks, 3 attempts each [aa-method], Stirrup, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); AA-Omniscience v1.1 hallucination rate (percent, lower is better): 92.4 (high; 100 minus the published non-hallucination rate of 7.61, Artificial Analysis, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); Vals Finance Index: 52.69 (plus or minus 1.37; temperature 0.9, top_p 1.0; effort not stated, Vals, independent) [vals-flash](https://www.vals.ai/models/tencent_hy4-flash); DeepSWE v1.1: 64.6 (highest available reasoning setting; Tencent's own run; 8 CPU cores and 16 GB per sandbox, mini-swe-agent, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); ProgramBench (almost solved): 16.0 (highest available reasoning setting; Tencent's own run, mini-swe-agent, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); APEX-Agents v1.1 (pass@1): 63.1 (highest available reasoning setting; Tencent's own run; at most 250 steps, official reference harness (Loop), maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); OSWorld 2.1 (Full, partial score): 68.1 (highest available reasoning setting; Tencent's own run, not stated, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); WorkIndex (Tencent internal): 42.1 (highest available reasoning setting; Tencent's own run, WorkBuddy CLI, maker) [hf-flash](https://huggingface.co/tencent/Hy4-flash/raw/main/README.md); Tencent blind user evaluation (85 users, 259 tasks, satisfaction out of 4): 2.79 (internal WorkBuddy users, WorkBuddy, maker) [hf-flash](https://huggingface.co/tencent/Hy4-flash/raw/main/README.md) |
 | Prompting guides | [huggingface.co/tencent/Hy4-flash](https://huggingface.co/tencent/Hy4-flash) |
 | System card | unknown |
 | Model page | [huggingface.co/tencent/Hy4-flash](https://huggingface.co/tencent/Hy4-flash) |
 | Card checked | 2026-12-22 |
-| Not found | SWE-Bench Pro (Scale, public V2): no row in the HARD or the Full view, read 2026-12-22 [scale]; METR 50% time horizon: no entry for this model on METR's time-horizons page [metr]; Artificial Analysis Coding Agent Index: no entry for this model on the coding-agents page [aa-coding]; system_card: none found for Hy4 flash; its model card links none; model_page: Tencent's research page was blocked; the Hugging Face page is recorded; Terminal-Bench 4.0 (tbench.ai leaderboard): the 4.0 board has no row for this model; max_output: Tencent's model list says 64k [tc-models] without an exact integer; 65536 is the Tencent route on OpenRouter; DeepInfra lists 131072 and Vercel 64000; reasoning.levels: the weights and Tencent's Deep Reasoning page give no_think and high; other Tencent pages also name low and medium; other hosts use none and more; prompting_guides: Tencent publishes no prompting guide; the model card is recorded; modalities: video is in Tencent's Hy API guide and the processor files; the model card, Tencent's model list and hosted catalogues name text and image only |
+| Not found | SWE-Bench Pro (Scale, public V2): no row in the HARD or the Full view, read 2026-12-22 [scale]; METR 50% time horizon: no entry for this model on METR's time-horizons page [metr]; Artificial Analysis Coding Agent Index: no entry for this model on the coding-agents page [aa-coding]; system_card: none found for Hy4 flash; its model card links none; model_page: Tencent's research page was blocked; the Hugging Face page is recorded; Terminal-Bench 4.0 (tbench.ai leaderboard): the 4.0 board has no row for this model; the independent 4.0 row on this card is from Vals' board; max_output: Tencent's model list says 64k [tc-models] without an exact integer; 65536 is the Tencent route on OpenRouter; DeepInfra lists 131072 and Vercel 64000; reasoning.levels: the weights and Tencent's Deep Reasoning page give no_think and high; other Tencent pages also name low and medium; other hosts use none and more; prompting_guides: Tencent publishes no prompting guide; the model card is recorded; modalities: video is in Tencent's Hy API guide and the processor files; the model card, Tencent's model list and hosted catalogues name text and image only |
 <!-- card:end -->
 
 ## How to instruct it
@@ -145,7 +148,7 @@ Tencent publishes no prompting guide for Hy4 flash in the pages read. The chat t
 
 Tencent positions flash for simple frontend demos and sends complex software engineering to Hy4 [hf-flash]. Its published coding scores use
 mini-swe-agent (DeepSWE, ProgramBench) and Claude Code (Terminal-Bench 4.0) [hf-appendix]. Independent terminal scores are low:
-11.8 on tbench.ai and 14.14 at Vals [tbench-41] [vals-flash].
+11.8 on tbench.ai and 14.14 at Vals on Terminal-Bench 4.1, and 15.15 at Vals on 4.0 [tbench-41] [vals-flash] [vals-tb4].
 
 ### Long context and retrieval
 
@@ -214,9 +217,12 @@ No system card for Hy4 flash was found. Its model card links none and has no saf
 [Hy4](hy4.md) card links a system card for Hy4; do not apply its figures to flash, which has a different architecture and training. No source read
 says whether the hosted guardrail described for Hy4 covers flash. No source says the weights come with an output filter.
 
-**Licence limits that affect deployment** [hf-license], section 10: a model-as-a-service business needs a separate licence if its worldwide gross
-revenue from any source exceeds US$50 million in any 12 months, or for a product with more than 100 million monthly active users. The
-internal-use carve-out from that rule ends as soon as third parties get the work, a derivative or an output.
+**Licence limits that affect deployment** [hf-license], section 10. Model-as-a-service (MaaS) means that third parties get remote access to
+inference or fine-tuning and can send inputs or set parameters or training data. It does not include an end-user product whose model functions are
+limited to specific features or workflows, without general-purpose model access, or the mere relay of requests to an independently operated
+third-party model service. A MaaS business needs a separate written licence if its worldwide gross revenue from any source exceeds US$50 million
+in any 12 consecutive months, or before it uses the work in a product or service with more than 100 million monthly active users in any calendar
+month. The internal-use exception from that rule holds only while third parties get no work, derivative or output.
 
 ## Behaviour observed in practice
 
@@ -238,14 +244,15 @@ Independent first. Harnesses and versions differ; do not compare across rows.
 | Benchmark | Score | Setting and harness | Source |
 | --- | --- | --- | --- |
 | Terminal-Bench 4.1 (tbench.ai) | 11.8 plus or minus 2.8 | board effort `none`, mini-swe-agent; runner not named | [tbench-41] |
-| Terminal-Bench 4.1 (Vals run) | 14.14 plus or minus 3.06 | Vals, temperature 0.9, top_p 1.0; effort not stated | [vals-flash] |
-| Terminal-Bench 4.1 (AA run) | 17.2 | `high` | [aa-flash] |
+| Terminal-Bench 4.0 (Vals run) | 15.15 | Vals, mini-swe-agent; 66 tasks, 3 runs; effort not shown | [vals-tb4] |
+| Terminal-Bench 4.1 (Vals run) | 14.14 plus or minus 3.06 | Vals, mini-swe-agent; 66 tasks, 3 runs; temperature 0.9, top_p 1.0; effort not stated | [vals-flash] [vals-tb41] |
+| Terminal-Bench 4.1 (AA run) | 17.2 | `high`, mini-swe-agent; 66 tasks, pass@1 over 3 repeats | [aa-flash] [aa-method] |
 | AA Intelligence Index v5.1 | 22.3 | `high` | [aa-flash] |
-| FrontierCode-AA 2.0 | 20.0 | `high` | [aa-flash] |
+| FrontierCode-AA 2.0 | 20.0 | `high`, Stirrup; 132 tasks, 3 attempts each | [aa-flash] [aa-method] |
 | Vals Finance Index | 52.69 plus or minus 1.37 | Vals | [vals-flash] |
 | Vibe Code Bench v1.1.1 | 61.58 plus or minus 4.44 | Vals | [vals-flash] |
 
-The tbench.ai 4.0 board has no flash row [tbench-4]. Scale's SWE-Bench Pro V2 has none in either view [scale]. METR lists no time horizon [metr] and
+The tbench.ai 4.0 board has no flash row [tbench-4]; the 4.0 row above is from the Vals board. Scale's SWE-Bench Pro V2 has none in either view [scale]. METR lists no time horizon [metr] and
 the Artificial Analysis coding-agents page has no entry [aa-coding]. DeepInfra's guide gives 24 on the older index v5.0.1 [deepinfra].
 
 **Maker's own**, highest reasoning setting [hf-appendix]: DeepSWE v1.1 64.6 (mini-swe-agent; Hy4 74.9), Terminal-Bench 4.0 19.2 (Claude Code, 500
@@ -290,6 +297,9 @@ turns, 13 hours; Hy4 44.4), ProgramBench almost-solved 16.0, APEX-Agents v1.1 pa
 | aa-flash | https://artificialanalysis.ai/models/tencent-hy4-flash | M | 2026-12-22 |
 | aa-coding | https://artificialanalysis.ai/agents/coding-agents | M | 2026-12-22 |
 | vals-flash | https://www.vals.ai/models/tencent_hy4-flash | M | 2026-12-22 |
+| aa-method | https://artificialanalysis.ai/methodology/intelligence-benchmarking | M | 2026-12-22 |
+| vals-tb4 | https://www.vals.ai/benchmarks/terminal-bench-4 | M | 2026-12-22 |
+| vals-tb41 | https://www.vals.ai/benchmarks/terminal-bench-4-1 | M | 2026-12-22 |
 | scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
 | metr | https://metr.org/time-horizons/ | M | 2026-12-22 |
 | hn | https://hn.algolia.com/api/v1/search?query=Hy4&tags=comment&hitsPerPage=60 | A | 2026-12-22 |

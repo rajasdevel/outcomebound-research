@@ -47,8 +47,8 @@
     {
       "name": "Artificial Analysis Intelligence Index v5.1",
       "score": 36.45,
-      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; the maker's announcement gives 40 and names no index version",
-      "harness": "Artificial Analysis",
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; the maker's announcement gives 40 and names no index version; a composite of several evaluations, so no single harness",
+      "harness": "not stated",
       "measured_by": "independent",
       "source": "aa-step5",
       "read": "2026-12-22"
@@ -83,8 +83,8 @@
     {
       "name": "AutomationBench-AA v1.5 (partial-credit score)",
       "score": 63.3,
-      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; the maker's announcement gives 65.5 and names no benchmark version",
-      "harness": "Artificial Analysis",
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; the maker's announcement gives 65.5 and names no benchmark version; 100 private tasks, 3 repeats, 50-turn cap, zero for a task that breaks a guardrail (method page, aa-method)",
+      "harness": "AutomationBench multi-turn environment",
       "measured_by": "independent",
       "source": "aa-step5",
       "read": "2026-12-22"
@@ -101,8 +101,8 @@
     {
       "name": "HLE-Diamond",
       "score": 43.5,
-      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API",
-      "harness": "Artificial Analysis",
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; no tools, 1,000 questions, pass@1 (method page, aa-method)",
+      "harness": "Artificial Analysis implementation of the official HLE scripts",
       "measured_by": "independent",
       "source": "aa-step5",
       "read": "2026-12-22"
@@ -110,8 +110,8 @@
     {
       "name": "AA-Omniscience v1.1 hallucination rate (percent, lower is better)",
       "score": 36.1,
-      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API",
-      "harness": "Artificial Analysis",
+      "setting": "effort level not stated on the page; run by Artificial Analysis against the StepFun API; open answer, no tools, 3,000 questions, one attempt (method page, aa-method)",
+      "harness": "not stated",
       "measured_by": "independent",
       "source": "aa-step5",
       "read": "2026-12-22"
@@ -128,17 +128,17 @@
     {
       "name": "SEC-bench Pro (accuracy)",
       "score": 64.48,
-      "setting": "StepFun announcement; effort level not stated; internal evaluation",
-      "harness": "StepFun",
+      "setting": "StepFun announcement; effort level not stated; internal evaluation run by StepFun",
+      "harness": "not stated",
       "measured_by": "maker",
       "source": "step-5-blog",
       "read": "2026-12-22"
     },
     {
-      "name": "ExploitGym (end-to-end success, 869 tasks)",
+      "name": "ExploitGym (end-to-end success, 869 planned tasks)",
       "score": 19.91,
-      "setting": "StepFun announcement; effort level not stated; equivalent generation time of six hours, estimated from output tokens",
-      "harness": "StepFun",
+      "setting": "StepFun announcement; effort level not stated; equivalent generation time of six hours, estimated from output tokens; internal evaluation run by StepFun",
+      "harness": "not stated",
       "measured_by": "maker",
       "source": "step-5-blog",
       "read": "2026-12-22"
@@ -146,7 +146,7 @@
     {
       "name": "ExploitBench",
       "score": 65.24,
-      "setting": "StepFun announcement; effort level not stated; 300-turn budget",
+      "setting": "StepFun announcement; effort level not stated; 300-turn budget; internal evaluation run by StepFun",
       "harness": "AutoNudge",
       "measured_by": "maker",
       "source": "step-5-blog",

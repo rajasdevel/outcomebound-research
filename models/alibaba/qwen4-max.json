@@ -59,8 +59,8 @@
     {
       "name": "Artificial Analysis Intelligence Index (v5.1)",
       "score": 39,
-      "setting": "xhigh (effort field of the chart data in the model page; the model name shows no effort label)",
-      "harness": "Artificial Analysis",
+      "setting": "xhigh (effort field of the chart data in the model page; the model name shows no effort label); run by Artificial Analysis; a composite of several evaluations, so no single harness",
+      "harness": "not stated",
       "measured_by": "independent",
       "source": "aa-model",
       "read": "2026-12-22"
@@ -86,7 +86,7 @@
     {
       "name": "Terminal-Bench 4.0 (Vals AI)",
       "score": 48.49,
-      "setting": "xhigh (Vals model page default; a benchmark page can differ), mean of 3 full passes, 8-hour task limit, no step or cost cap; standard error 5.35; the model page note prints 48.49 and the 4.0 board (vals-tb4) 48.48",
+      "setting": "xhigh according to the release note on the Vals model page, which gives 48.49; the 4.0 board (vals-tb4) gives 48.48 and shows no effort on the row; mean of 3 full passes, 8-hour task limit, no step or cost cap; standard error 5.35",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "vals-model",
@@ -104,8 +104,8 @@
     {
       "name": "Vals Index (v2.2)",
       "score": 63.2,
-      "setting": "xhigh (Vals model page default; a benchmark page can differ), temperature 1.0, top_p 0.95, top_k 20; 11th of 38",
-      "harness": "Vals AI",
+      "setting": "xhigh (Vals model page default; a benchmark page can differ), temperature 1.0, top_p 0.95, top_k 20; 11th of 38; run by Vals AI",
+      "harness": "not stated",
       "measured_by": "independent",
       "source": "vals-model",
       "read": "2026-12-22"
@@ -113,8 +113,8 @@
     {
       "name": "HLAB-Vals-1.1",
       "score": 21.25,
-      "setting": "xhigh (Vals model page default; a benchmark page can differ); standard error 3.33",
-      "harness": "Vals AI",
+      "setting": "xhigh (Vals model page default; a benchmark page can differ); standard error 3.33; run by Vals AI",
+      "harness": "not stated",
       "measured_by": "independent",
       "source": "vals-model",
       "read": "2026-12-22"
@@ -122,8 +122,8 @@
     {
       "name": "AA-Omniscience Index",
       "score": 27.7,
-      "setting": "accuracy 43.7 percent, hallucination rate 28.4 percent on the same run; chart data embedded in the Artificial Analysis model page; the chart data labels this model's effort xhigh",
-      "harness": "Artificial Analysis",
+      "setting": "accuracy 43.7 percent, hallucination rate 28.4 percent on the same run; chart data embedded in the Artificial Analysis model page; the chart data labels this model's effort xhigh; run by Artificial Analysis; open answer, no tools, 3,000 questions, one attempt (method page, aa-method)",
+      "harness": "not stated",
       "measured_by": "independent",
       "source": "aa-model",
       "read": "2026-12-22"
@@ -176,8 +176,8 @@
     {
       "name": "Work360 (Alibaba's own benchmark)",
       "score": 52.69,
-      "setting": "latest evaluation; effort not stated",
-      "harness": "Alibaba",
+      "setting": "latest evaluation; effort not stated; run by Alibaba",
+      "harness": "not stated",
       "measured_by": "maker",
       "source": "blog",
       "read": "2026-12-22"

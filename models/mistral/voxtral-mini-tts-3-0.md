@@ -23,11 +23,17 @@ sources:
   - https://docs.mistral.ai/studio/audio/voice-agents/overview (read 2026-10-31)
   - https://huggingface.co/api/models?author=mistralai&search=Voxtral (read 2026-10-31)
   - https://artificialanalysis.ai/text-to-speech/leaderboard (read 2026-10-31)
+  - https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/studio/audio/text-to-speech/emotion-tags/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/studio/audio/specs-and-limits/limits/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/studio/audio/text-to-speech/generate-speech/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/api/endpoint/audio/speech/llms.txt (read 2026-12-22)
+  - https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice (read 2026-12-22)
 ---
 
 # Voxtral TTS 3
 
-Voxtral TTS 3 (`voxtral-mini-tts-3-0`) is Mistral's speech synthesis model of the Voxtral 3 audio family, released in public preview on 2026-10-20. It turns text into speech with preset, cloned or saved voices. Its delivery can be directed with inline emotion, pace and disfluency tags, so it is a voice actor model. It replaces Voxtral TTS (`voxtral-mini-tts-2603`), on which the emotion came from the voice (one preset variant per emotion, or the delivery of a reference clip) and no tags existed; Mistral deprecated that model on 2026-10-31 and retires it on 2027-04-30. The earlier model had no file, because it did not meet the voice actor definition. Family-wide rules are in the [Mistral README](README.md) [mistral-changelog] [mistral-tts3-page] [mistral-models-overview] [mistral-migrate-voxtral2].
+Voxtral TTS 3 (`voxtral-mini-tts-3-0`) is Mistral's speech synthesis model of the Voxtral 3 audio family, released in public preview on 2026-10-20. [as-of 2026-12-22] [Voxtral TTS 3.1](voxtral-mini-tts-3-1.md) (`voxtral-mini-tts-3-1`), in public preview since 2026-12-21, follows it. The guide pages are shared between versions, and most do not say which version a value applies to [ms-rel31-1222]. It turns text into speech with preset, cloned or saved voices. Its delivery can be directed with inline emotion, pace and disfluency tags, so it is a voice actor model. It replaces Voxtral TTS (`voxtral-mini-tts-2603`), on which the emotion came from the voice (one preset variant per emotion, or the delivery of a reference clip) and no tags existed; Mistral deprecated that model on 2026-10-31 and retires it on 2027-04-30. The earlier model had no file, because it did not meet the voice actor definition. Family-wide rules are in the [Mistral README](README.md) [mistral-changelog] [mistral-tts3-page] [mistral-models-overview] [mistral-migrate-voxtral2].
 
 ## At a glance
 
@@ -47,7 +53,7 @@ Voxtral TTS 3 (`voxtral-mini-tts-3-0`) is Mistral's speech synthesis model of th
 | Max output | unknown |
 | Modalities | input text, audio; output audio |
 | Voice duplex | none |
-| Voice input audio | Text with optional inline tags; optional audio: a ref_audio clip for zero-shot cloning (MP3 or WAV, base64, a few seconds to a few minutes) or conversation_history turns with base64 audio for contextual delivery [mistral-tts-formats] [mistral-tts-generate] |
+| Voice input audio | Text with optional inline tags; optional audio: a ref_audio clip for zero-shot cloning (MP3 or WAV, base64, [as-of 2026-12-22] up to 30 seconds [ms-limits-1222]; a few seconds to a few minutes on 2026-10-31). conversation_history turns for contextual delivery are deprecated [ms-apiref-1222] [mistral-tts-formats] [mistral-tts-generate] |
 | Voice output audio | mp3 (offline default), wav (realtime default), pcm, flac or opus; mono at 24 kHz [mistral-tts-formats] [mistral-tts-realtime] |
 | Voices | 36 Voxtral 3 preset voices (realtime default voice_447), the 30 Voxtral 2 preset IDs (4 speakers, one ID per emotion), zero-shot clones and saved voices, and professional voice cloning from 30 minutes to 3 hours of audio [mistral-tts-voices] [mistral-voices-concept] |
 | Voice languages | 35 languages with 50+ regional dialects; preset voices exist in 22 of the listed languages, and the rest need a cloned voice; the language follows the voice and the text, not a request parameter [mistral-tts-languages] [mistral-tts3-page], Emotion, pace and disfluency tags work in English and are untested but expected to work in French, German, Spanish, Italian, Portuguese and Hindi [mistral-tts-tags] |
@@ -58,12 +64,12 @@ Voxtral TTS 3 (`voxtral-mini-tts-3-0`) is Mistral's speech synthesis model of th
 | Reasoning control | none |
 | Price | unknown per Mtok; Per character, not per token: US$13 per million input characters on Mistral's API pricing page and model page [mistral-pricing] [mistral-tts3-page] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1223 (blind listener votes on each provider's own voices; accent and category set to All; rank 15 (range 13 to 19), 95% interval 1209 to 1237, 2,008 samples, 8 voices; listed as Voxtral 3 TTS; the page's per-accent and per-category boards give other values, Artificial Analysis Speech Arena, independent) [aa-tts-board](https://artificialanalysis.ai/text-to-speech/leaderboard) |
+| Other benchmarks | Artificial Analysis Speech Arena Elo (provider voice leaderboard): 1212 (blind listener votes on each provider's own voices; accent and category set to All; [as-of 2026-12-22] rank 23 (range 19 to 24), 95% interval 1200 to 1224, 2,984 samples, 8 voices (1223 on 2026-10-31); listed as Voxtral 3 TTS; the page's per-accent and per-category boards give other values, Artificial Analysis Speech Arena, independent) [aa-pv-1222](https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice) |
 | Prompting guides | [docs.mistral.ai/studio/audio/text-to-speech/emotion-tags](https://docs.mistral.ai/studio/audio/text-to-speech/emotion-tags); [docs.mistral.ai/studio/audio/text-to-speech/generate-speech](https://docs.mistral.ai/studio/audio/text-to-speech/generate-speech); [docs.mistral.ai/studio/audio/concepts/voices](https://docs.mistral.ai/studio/audio/concepts/voices); [docs.mistral.ai/studio/audio/text-to-speech/custom-pronunciation](https://docs.mistral.ai/studio/audio/text-to-speech/custom-pronunciation) |
 | System card | unknown |
 | Model page | [docs.mistral.ai/models/voxtral-mini-tts-3-0](https://docs.mistral.ai/models/voxtral-mini-tts-3-0) |
 | Card checked | 2026-10-31 |
-| Not found | weights: no open weights found; the Hugging Face listing of Mistral's Voxtral repositories read on 2026-10-31 shows Voxtral-4B-TTS-2603 and no Voxtral 3 speech model, while the launch post offers self-deployment without naming a licence [hf-mistral-models] [mistral-voxtral3-post]; context_window: not applicable to a synthesis model; no input-length limit in characters was found in the pages read; max_output: not published; voice.session_limit: the realtime page states no maximum session length; voice.languages: the docs say 35 languages, while the language table lists 38 languages (English as two rows) [mistral-tts-languages]; voice.voices: the voice library lists 7 UK English and 4 US English Voxtral 3 voices, while the language table counts 6 and 4 [mistral-tts-voices] [mistral-tts-languages]; pricing_usd_per_mtok: the unit differs; the price is per million input characters, not per token; prompting_guides: the guides disagree on pace tags; the model page and the limits page give two values (slow, fast), while the tag page lists five (very-slow, slow, moderate, fast, very-fast) [mistral-tts3-page] [mistral-tts-limits] [mistral-tts-tags]; access: the migration page says voxtral-mini-tts-latest will point to Voxtral 3 within a month of general availability, while the model page already lists the alias [mistral-migrate-voxtral2] [mistral-tts3-page]; system_card: Mistral publishes no system card or model card for the Voxtral 3 models in the pages read; benchmarks: the launch post gives only charts of Mistral-run and vendor-run tests (Voice Code Bench by BeSimple AI, internal evaluations judged by gemini-3.8-flash) without per-model figures in its text, so no maker score is recorded; the one independent figure is the Artificial Analysis Speech Arena Elo [mistral-voxtral3-post] [aa-tts-board]; SWE-Bench Pro (Scale, public V2): not applicable to a speech synthesis model; no run found; Terminal-Bench 4.0: not applicable to a speech synthesis model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists speech synthesis models on its text-to-speech leaderboard, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech synthesis model; no entry; METR 50% time horizon: not applicable to a speech synthesis model; no entry |
+| Not found | weights: no open weights found; the Hugging Face listing of Mistral's Voxtral repositories read on 2026-10-31 shows Voxtral-4B-TTS-2603 and no Voxtral 3 speech model, while the launch post offers self-deployment without naming a licence [hf-mistral-models] [mistral-voxtral3-post]; context_window: not applicable to a synthesis model; no input-length limit in characters was found in the pages read; max_output: not published; voice.session_limit: the realtime page states no maximum session length; voice.languages: the docs say 35 languages, while the language table lists 38 languages (English as two rows) [mistral-tts-languages]; voice.voices: the voice library lists 7 UK English and 4 US English Voxtral 3 voices, while the language table counts 6 and 4 [mistral-tts-voices] [mistral-tts-languages]; pricing_usd_per_mtok: the unit differs; the price is per million input characters, not per token; prompting_guides: the guides are shared between versions and most do not say which values apply to the 3.0 id; [as-of 2026-12-22] they give 29 emotion values, five pace values, expressiveness 1.0 to 4.0 and 77 phonemes [ms-tags-1222] [ms-limits-1222]; access: the migration page says voxtral-mini-tts-latest will point to Voxtral 3 within a month of general availability, while the model page already lists the alias [mistral-migrate-voxtral2] [mistral-tts3-page]; system_card: Mistral publishes no system card or model card for the Voxtral 3 models in the pages read; benchmarks: the launch post gives only charts of Mistral-run and vendor-run tests (Voice Code Bench by BeSimple AI, internal evaluations judged by gemini-3.8-flash) without per-model figures in its text, so no maker score is recorded; the one independent figure is the Artificial Analysis Speech Arena Elo [mistral-voxtral3-post] [aa-tts-board]; SWE-Bench Pro (Scale, public V2): not applicable to a speech synthesis model; no run found; Terminal-Bench 4.0: not applicable to a speech synthesis model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists speech synthesis models on its text-to-speech leaderboard, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech synthesis model; no entry; METR 50% time horizon: not applicable to a speech synthesis model; no entry |
 <!-- card:end -->
 
 ## How to instruct it
@@ -74,9 +80,9 @@ There is no system prompt. A speech request has these fields that change the res
 
 - `input`: the text to speak, with optional inline tags.
 - `voice_id` or `ref_audio`: a preset or saved voice, or a recording to clone for this request only. A request needs one of them.
-- `expressiveness`: from 1.0 to 5.0. A higher value gives stronger delivery and costs voice similarity and stability. Mistral advises to start at the default, raise it when the emotion does not come through, and lower it when the speech sounds forced.
+- `expressiveness`: from 1.0 to 5.0 on 2026-10-31. [as-of 2026-12-22] The guide and limits pages now give 1.0 to 4.0 (a `422` error outside it), and the API reference states only a minimum of 1.0. The 3.1 release note ties 1.0 to 4.0 to 3.1; values up to 4.0 are inside both ranges (inference) [ms-limits-1222] [ms-apiref-1222] [ms-rel31-1222]. A higher value gives stronger delivery and costs voice similarity and stability. Mistral advises to start at the default, raise it when the emotion does not come through, and lower it when the speech sounds forced.
 - `phoneme_hints`: the pronunciation of listed words.
-- `conversation_history`: earlier conversation audio that shapes the delivery of the reply.
+- `conversation_history`: earlier conversation audio that shapes the delivery of the reply. [as-of 2026-12-22] The API reference marks it deprecated and says contextual TTS is no longer supported [ms-apiref-1222].
 
 The voice fixes timbre and accent. Each request sets the words, the delivery and the pronunciation [mistral-voices-concept]. The language follows the voice and the text: write `input` in the language to speak and pick a voice of that language [mistral-tts-languages].
 
@@ -110,16 +116,16 @@ Not applicable.
 
 Text is the main input. Audio enters in two ways [mistral-tts-cloning] [mistral-tts-formats] [mistral-tts-generate]:
 
-- **Cloning.** `ref_audio` is an MP3 or WAV clip, base64-encoded (a URL is not accepted), from a few seconds to a few minutes. Mistral's concept page says a clone copies the delivery and the sound of its recording (emotion, pace, background noise, microphone), so record the clip in the style you want. A saved voice keeps a `retention_notice` of 30 days by default (1 to 365). Professional voice cloning builds a voice from 30 minutes to 3 hours of clean single-speaker audio, and Mistral calls it the recommended workflow for custom voices [mistral-voices-concept] [mistral-tts-voices].
-- **Contextual delivery.** `conversation_history` is a list of turns, oldest first, that alternate user and assistant and end with a user turn. Each turn carries base64 audio, and assistant turns also carry text. The new `input` is the reply to the last user turn. It needs a Voxtral 3 preset voice and cannot be combined with `ref_audio`, `instruction` or `realtime_context`.
+- **Cloning.** `ref_audio` is an MP3 or WAV clip, base64-encoded (a URL is not accepted), from a few seconds to a few minutes on 2026-10-31. [as-of 2026-12-22] The limits page now says up to 30 seconds [ms-limits-1222]. Mistral's concept page says a clone copies the delivery and the sound of its recording (emotion, pace, background noise, microphone), so record the clip in the style you want. A saved voice keeps a `retention_notice` of 30 days by default (1 to 365). Professional voice cloning builds a voice from 30 minutes to 3 hours of clean single-speaker audio, and Mistral calls it the recommended workflow for custom voices [mistral-voices-concept] [mistral-tts-voices].
+- **Contextual delivery** (deprecated [as-of 2026-12-22] [ms-apiref-1222]). `conversation_history` was documented as a list of turns, oldest first, that alternate user and assistant and end with a user turn. Each turn carries base64 audio, and assistant turns also carry text. The new `input` is the reply to the last user turn. It needs a Voxtral 3 preset voice and cannot be combined with `ref_audio`, `instruction` or `realtime_context`.
 
 ### Voice: turn-taking, interruption and speech style
 
 Turn-taking and interruption do not apply: the model does not listen.
 
-**Emotion tags.** Write `[emotion=<value>]` in `input`, before the text it applies to, at the start or in the middle of a sentence. The tag is not spoken, and it applies until the next tag or the end of the input. Only one tag of each type can cover the same text. The 34 values are `amused`, `angry`, `anxious`, `apologetic`, `appreciative`, `assertive`, `bored`, `calm`, `confident`, `confused`, `critical`, `curious`, `determined`, `disappointed`, `disgusted`, `excited`, `frustrated`, `grateful`, `happy`, `hopeful`, `playful`, `proud`, `reflective`, `resigned`, `sad`, `sarcastic`, `skeptical`, `somber`, `surprised`, `tense`, `tired`, `urgent`, `warm` and `wistful`. A value outside the list is not rejected: the request succeeds and the tag is silent, with no documented effect [mistral-tts-tags] [mistral-tts-limits].
+**Emotion tags.** Write `[emotion=<value>]` in `input`, before the text it applies to, at the start or in the middle of a sentence. The tag is not spoken, and it applies until the next tag or the end of the input. Only one tag of each type can cover the same text. On 2026-10-31 the 34 values were `amused`, `angry`, `anxious`, `apologetic`, `appreciative`, `assertive`, `bored`, `calm`, `confident`, `confused`, `critical`, `curious`, `determined`, `disappointed`, `disgusted`, `excited`, `frustrated`, `grateful`, `happy`, `hopeful`, `playful`, `proud`, `reflective`, `resigned`, `sad`, `sarcastic`, `skeptical`, `somber`, `surprised`, `tense`, `tired`, `urgent`, `warm` and `wistful`. [as-of 2026-12-22] The tag and limits pages give 29 values: `appreciative`, `critical`, `grateful`, `hopeful` and `warm` are no longer listed. The pages do not say whether this applies to the 3.0 id, so test those five before use [ms-tags-1222] [ms-limits-1222]. A value outside the list is not rejected: the request succeeds and the tag is silent, with no documented effect [mistral-tts-tags] [mistral-tts-limits].
 
-**Pace tags.** `[pace=<value>]` sets the speaking rate, and can follow an emotion tag, as in `[emotion=calm][pace=slow]`. The tag page lists five values: `very-slow`, `slow`, `moderate`, `fast` and `very-fast`. The model page, the overview and the limits page give only two pace values, `slow` and `fast`. The pages read do not settle which values have an effect [mistral-tts-tags] [mistral-tts-overview] [mistral-tts-limits] [mistral-tts3-page].
+**Pace tags.** `[pace=<value>]` sets the speaking rate, and can follow an emotion tag, as in `[emotion=calm][pace=slow]`. The tag page lists five values: `very-slow`, `slow`, `moderate`, `fast` and `very-fast`. On 2026-10-31 the model page, the overview and the limits page gave only two pace values, `slow` and `fast` [mistral-tts-tags] [mistral-tts-overview] [mistral-tts-limits] [mistral-tts3-page]. [as-of 2026-12-22] The tag and limits pages now both give the five values [ms-tags-1222] [ms-limits-1222].
 
 **Disfluencies.** Non-verbal sounds use the same bracket syntax: `[um]`, `[uh]`, `[laugh]`, `[breath]`, `[sigh]`, `[gasp]`, `[sniff]`, `[cough]`, `[throat clearing]`, `[yawn]`, `[chuckle]`, `[laugh hard]`, `[gasping]` and `[rire]`. Mistral calls the list non-exhaustive [mistral-tts-tags].
 
@@ -127,7 +133,7 @@ Turn-taking and interruption do not apply: the model does not listen.
 
 **Voices.** The library has 36 Voxtral 3 preset voices in 22 language variants, and still accepts the Voxtral 2 presets, which hold one ID per emotion for four speakers (30 IDs). With a Voxtral 3 voice, keep one voice and set the emotion with tags [mistral-tts-voices] [mistral-voices-concept].
 
-**Pronunciation.** `phoneme_hints` maps a word of `input` to a list of phonemes from a closed set of 50. A phoneme outside the set returns a 422 error that lists the accepted ones [mistral-tts-pronunciation] [mistral-tts-limits].
+**Pronunciation.** `phoneme_hints` maps a word of `input` to a list of phonemes from a closed set of 50 on 2026-10-31, and 77 [as-of 2026-12-22] [ms-limits-1222]. A phoneme outside the set returns a 422 error that lists the accepted ones [mistral-tts-pronunciation] [mistral-tts-limits].
 
 **Realtime.** The WebSocket `wss://api.mistral.ai/v1/audio/speech/realtime?model=voxtral-mini-tts-3-0` takes `session.update` with `voice` (default `voice_447`) or `ref_audio`, `streaming_mode` (`responsive` for lower latency, the default, or `long_form` for higher quality on long text) and `response_format` (default `wav`). Send text with `input_text.append`. The server does not flush on its own: send `input_text.flush` to finish one generation and keep the connection, or `input_text.end` to finish and close. Audio comes back as `speech.audio.delta` chunks, to decode and join in order. A failed generation closes the connection [mistral-tts-realtime].
 
@@ -137,15 +143,17 @@ Turn-taking and interruption do not apply: the model does not listen.
 
 ### Migrating from the previous generation
 
+[as-of 2026-12-22] To move on to 3.1, see [Migrating in the 3.1 file](voxtral-mini-tts-3-1.md#migrating-from-the-previous-generation).
+
 From `voxtral-mini-tts-2603`: change the model id to `voxtral-mini-tts-3-0`. The Voxtral 2 presets and `ref_audio` still work, so nothing breaks. Emotion moves from the voice (one preset variant per emotion, such as `gb_jane_sad`) to inline tags on one voice. Voxtral 3 adds its own voices, pace tags, custom pronunciation and expressiveness. Mistral's checklist ends with generating samples with your voices and measuring latency again [mistral-migrate-voxtral2]. The migration page says `voxtral-mini-tts-latest` will point to Voxtral 3 within a month of general availability. The model page already lists that alias among the model's names, so pin `voxtral-mini-tts-3-0` [mistral-migrate-voxtral2] [mistral-tts3-page].
 
 ## What the system card reports
 
-Mistral publishes no system card or model card for Voxtral 3 in the pages read. The pages read state no consent rule for cloning a voice and no watermark. The launch post stresses EU hosting, self-deployment and control over audio retention [mistral-voxtral3-post].
+Mistral publishes no system card or model card for Voxtral 3 in the pages read. The pages read state no consent rule for cloning a voice and, on 2026-10-31, no watermark. [as-of 2026-12-22] A speech request now has a `watermarking` field, off by default: `true` adds an inaudible watermark, and C2PA Content Credentials in non-streamed WAV, MP3 and FLAC [ms-generate-1222] [ms-apiref-1222]. The launch post stresses EU hosting, self-deployment and control over audio retention [mistral-voxtral3-post].
 
 ## Behaviour observed in practice
 
-Artificial Analysis's text-to-speech leaderboard (read 2026-10-31) lists Voxtral 3 TTS on its provider voice board, with accent and category set to All: Elo 1223 (95% interval 1209 to 1237), rank 15 (range 13 to 19), from 2,008 samples over 8 voices, at US$13 per million characters. The page's boards for each accent and category give other values [aa-tts-board]. No practitioner report was found.
+Artificial Analysis's text-to-speech leaderboard (read 2026-10-31) lists Voxtral 3 TTS on its provider voice board, with accent and category set to All: Elo 1223 (95% interval 1209 to 1237), rank 15 (range 13 to 19), from 2,008 samples over 8 voices, at US$13 per million characters. [as-of 2026-12-22] The provider voice board now shows 1212 (95% interval 1200 to 1224), rank 23 (range 19 to 24), 2,984 samples. Voxtral 3.1 TTS shows 1344 there [aa-pv-1222]. The page's boards for each accent and category give other values [aa-tts-board]. No practitioner report was found.
 
 ## Benchmarks
 
@@ -153,7 +161,6 @@ Independent: the Artificial Analysis Speech Arena Elo above [aa-tts-board]. Make
 
 ## Open questions
 
-- Which pace values have an effect: two or five.
 - When `instruction` becomes available, and whether it changes the tag rules.
 - Independent latency figures, and independent quality figures beyond the arena Elo. Mistral's figure of about 90 ms to first audio is its own.
 - Whether Mistral will publish weights for Voxtral 3 speech models; the launch post offers self-deployment and names no licence.
@@ -182,3 +189,12 @@ Independent: the Artificial Analysis Speech Arena Elo above [aa-tts-board]. Make
 - [mistral-voice-agents] https://docs.mistral.ai/studio/audio/voice-agents/overview (kind L, read 2026-10-31)
 - [hf-mistral-models] https://huggingface.co/api/models?author=mistralai&search=Voxtral (kind A, read 2026-10-31)
 - [aa-tts-board] https://artificialanalysis.ai/text-to-speech/leaderboard (kind M, read 2026-10-31)
+
+Sources added for the claims dated 2026-12-22:
+
+- [ms-rel31-1222] https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt (kind L, read 2026-12-22)
+- [ms-tags-1222] https://docs.mistral.ai/llms/studio/audio/text-to-speech/emotion-tags/llms.txt (kind L, read 2026-12-22)
+- [ms-limits-1222] https://docs.mistral.ai/llms/studio/audio/specs-and-limits/limits/llms.txt (kind L, read 2026-12-22)
+- [ms-generate-1222] https://docs.mistral.ai/llms/studio/audio/text-to-speech/generate-speech/llms.txt (kind L, read 2026-12-22)
+- [ms-apiref-1222] https://docs.mistral.ai/llms/api/endpoint/audio/speech/llms.txt (kind L, read 2026-12-22)
+- [aa-pv-1222] https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice (kind M, read 2026-12-22)

@@ -83,8 +83,8 @@
     {
       "name": "Terminal-Bench 4.1 (Artificial Analysis component)",
       "score": 37.9,
-      "setting": "high",
-      "harness": "not named on the model page",
+      "setting": "high; 66 tasks, pass@1 over 3 repeats [aa-method]",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "aa-hy4",
       "read": "2026-12-22"
@@ -92,8 +92,8 @@
     {
       "name": "FrontierCode-AA 2.0",
       "score": 31.2,
-      "setting": "high",
-      "harness": "not named on the model page",
+      "setting": "high; 132 tasks, 3 attempts each [aa-method]",
+      "harness": "Stirrup",
       "measured_by": "independent",
       "source": "aa-hy4",
       "read": "2026-12-22"
@@ -110,8 +110,8 @@
     {
       "name": "Terminal-Bench 4.0 (Vals run)",
       "score": 39.39,
-      "setting": "from the Vals launch note of 2026-11-04; Vals run through OpenRouter at temperature 0.9, top_p 1.0; effort not stated",
-      "harness": "not stated",
+      "setting": "from the Vals launch note of 2026-11-04; Vals run through OpenRouter at temperature 0.9, top_p 1.0; effort not stated; 66 tasks, pass@1 averaged over 3 runs [vals-tb4]",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "vals-hy4",
       "read": "2026-12-22"
@@ -119,8 +119,8 @@
     {
       "name": "Terminal-Bench 4.1 (Vals run)",
       "score": 38.38,
-      "setting": "plus or minus 0.51; temperature 0.9, top_p 1.0; effort not stated",
-      "harness": "not stated",
+      "setting": "plus or minus 0.51; temperature 0.9, top_p 1.0; effort not stated; 66 tasks, average of 3 pass@1 runs; the board says migrated 4.1 scores regrade the 4.0 runs [vals-tb41]",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "vals-hy4",
       "read": "2026-12-22"
@@ -468,6 +468,27 @@
       "url": "https://www.tencentcloud.com/document/product/1300/82345",
       "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb4",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],

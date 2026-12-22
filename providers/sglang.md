@@ -3,6 +3,10 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: local runtime
 sources:
+  - https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4.md (read 2026-12-22)
+  - https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4-flash.md (read 2026-12-22)
+  - https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B (read 2026-12-22)
+  - https://dev.meta.ai/docs/muse-glimmer/deploy (read 2026-12-22)
   - https://github.com/sgl-project/sglang/releases/tag/v1.0.0 (read 2026-12-06)
   - https://github.com/sgl-project/sglang/blob/v1.0.0/docs/docs/advanced_features/server_arguments.mdx (read 2026-12-06)
   - https://docs.sglang.io/
@@ -48,8 +52,11 @@ Models in this library that SGLang's release notes or parser lists name:
 | [GLM-5.3-Flash](../models/zai/glm-5.3-flash.md), [GLM-5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md) | GLM-5.3-Flash added in v0.5.20; the Anthropic-route tutorial uses a GLM-5.2 FP8 launch with `glm45` (reasoning) and `glm47` (tool-call) parsers. 1.0 removes `glm45` only as a `--tool-call-parser` value, replaced by `glm`; the tagged source still has the `glm45` reasoning parser [as-of 2026-12-22] [refresh-dec5-6] |
 | [MiMo-V2.6-Pro](../models/other/mimo-v2.6-pro.md) (the note says "MiMo-V2.6 / MiMo-V2.6-Pro"; whether that covers [MiMo-V2.6-Flash](../models/other/mimo-v2.6-flash.md) is not stated) | added in v0.5.21, with a cookbook page; `mimo` reasoning and tool-call parsers exist |
 | [Hy4-Preview](../models/other/hy4-preview.md) | added in v0.5.20 |
+| [Hy4](../models/other/hy4.md), [Hy4 flash](../models/other/hy4-flash.md) | [as-of 2026-12-22] Each has a cookbook page and its own image (`lmsysorg/sglang:hy4`, `hy4-flash`); the flash page says that no released wheel supports it yet; for Hy4, `auto` parsers resolve to `hunyuan` [sg-c-hy4] [sg-c-hy4f] |
+| [Qwen4 35B-A3B](../models/alibaba/qwen4-35b-a3b.md) | [as-of 2026-12-22] A cookbook page with `--trust-remote-code` and `auto` for both parsers; it says the Qwen3 parsers are not the right ones [sg-c-qwen4] |
 | [Qwen3.8 2.4T-A95B](../models/alibaba/qwen3.8-2.4t-a95b.md), [Qwen3.8 27B](../models/alibaba/qwen3.8-27b.md), [Qwen3.8-Flash-Next](../models/alibaba/qwen3.8-flash-next.md) | added in v0.5.19 (the first two) and v0.5.20 |
 | [Muse Glimmer 30B](../models/meta/muse-glimmer-30b.md) | added in v0.5.18; parsers `muse` |
+| [Muse Glimmer 1.5 30B](../models/meta/muse-glimmer-1.5-30b.md) | [as-of 2026-12-22] Parsers `muse`; text works, image input, the NVFP4 checkpoint and the DFlash2 drafters need a patch, and video is not supported, per Meta [sg-m-glimmer] |
 | [Kimi K3](../models/moonshot/kimi-k3.md) | parsers `kimi_k3` for tool calls and reasoning |
 | [MiniMax M3](../models/minimax/MiniMax-M3.md) | parsers `minimax-m3` |
 | [Gemma 4](../models/google/gemma-4-26b-a4b-it.md) | `gemma4` reasoning and tool-call parsers |
@@ -162,6 +169,10 @@ Free, open-source software; no charge, plans or cloud. Cost is hardware and oper
 | Id | URL | Kind | Read |
 | --- | --- | --- | --- |
 | sg-docs | https://docs.sglang.io/ | L | 2026-10-03 |
+| sg-c-hy4 | https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4.md | L | 2026-12-22 |
+| sg-c-hy4f | https://docs.sglang.io/cookbook/autoregressive/Tencent/Hy4-flash.md | L | 2026-12-22 |
+| sg-c-qwen4 | https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B | L | 2026-12-22 |
+| sg-m-glimmer | https://dev.meta.ai/docs/muse-glimmer/deploy | L | 2026-12-22 |
 | sg-readme | https://github.com/sgl-project/sglang | L | 2026-10-03 |
 | sg-rel | https://github.com/sgl-project/sglang/releases | L | 2026-10-03 |
 | sg-install | https://github.com/sgl-project/sglang/blob/main/docs/docs/get-started/install.mdx | L | 2026-10-03 |

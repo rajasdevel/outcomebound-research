@@ -18,7 +18,7 @@ sources:
 
 StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5 generation. It takes streaming audio or text and gives back streaming speech with a matching transcript, with no separate speech recognition or synthesis step. StepFun says it hears tone, hesitation and laughter as well as words. A reference site dates the release 2026-05-24 and the technical report was submitted on 2026-05-22. It is billed by token. Maker-wide facts are in the [StepFun README](README.md) [step-25-realtime] [step-paper-25] [llmreference-step25].
 
-**Retirement [as-of 2026-12-22].** StepFun expects to retire `stepaudio-2.5-realtime` on 2026-12-24 and points callers to `stepaudio-3-realtime`, the general-availability id of the model that the [StepAudio 3 Realtime preview](stepaudio-3-realtime-preview.md) file covers. The event protocol differs, so session settings, audio format, interruption handling and tool calls all need a change, and billing moves from tokens to session time [step-migration-dec22].
+**Retirement [as-of 2026-12-22].** StepFun expects to retire `stepaudio-2.5-realtime` on 2026-12-24 and points callers to [`stepaudio-3-realtime`](stepaudio-3-realtime.md), the general-availability id of the model that was first offered as the [StepAudio 3 Realtime preview](stepaudio-3-realtime-preview.md). The event protocol differs, so session settings, audio format, interruption handling and tool calls all need a change, and billing moves from tokens to session time [step-migration-dec22].
 
 ## At a glance
 
@@ -107,7 +107,7 @@ The reference documents no sampling parameter. The endpoint is `wss://api.stepfu
 
 ### Migrating from the previous generation
 
-This is the earlier generation of the class in this library. [as-of 2026-12-22] StepFun names `stepaudio-3-realtime` as the replacement
+This is the earlier generation of the class in this library. [as-of 2026-12-22] StepFun names [`stepaudio-3-realtime`](stepaudio-3-realtime.md) as the replacement
 ([lifecycle](https://platform.stepfun.ai/docs/en/guides/model-migration), read 2026-12-22). The event protocol differs, so change the session
 settings, audio format, interruption handling and tool calls [step-migration-dec22]. Billing changes from tokens to session time: US$0.125 per
 session minute, with user and model speech both counted. Session time is rounded up to the next whole second, with a one-second minimum

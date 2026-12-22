@@ -18,17 +18,15 @@
   "max_output": null,
   "modalities": {
     "input": [
-      "audio",
-      "text"
+      "audio"
     ],
     "output": [
-      "audio",
-      "text"
+      "audio"
     ]
   },
   "voice": {
     "duplex": "half",
-    "input_audio": "16-bit PCM at 24 kHz, base64 in input_audio_buffer.append [meta-mrv-guide]",
+    "input_audio": "16-bit PCM at 24 kHz, base64 in input_audio_buffer.append [meta-mrv-guide]. The guide's text routes are instructions, developer items, preseeded history and delegation results [meta-mrv-guide]; a typed user message that asks for a reply raises an error [meta-mrv-frameworks]",
     "output_audio": "16-bit PCM at 24 kHz, base64, with a transcript [meta-mrv-guide]",
     "voices": 289,
     "languages": [
@@ -100,7 +98,7 @@
     {
       "name": "Speech Agent Arena preference Elo",
       "score": 1052,
-      "setting": "a component of the v2.1 index, which Meta says was evaluated with the Muse Ember 1.0 (Max) backend; the Artificial Analysis page names no backend; 672 appearances, 95% interval 1025 to 1080",
+      "setting": "live arena Elo; the v2.1 index does not use this figure directly but an Arena Score from an Elo frozen at eligibility; Meta says the index was evaluated with the Muse Ember 1.0 (Max) backend; the Artificial Analysis page names no backend; 672 appearances, 95% interval 1025 to 1080",
       "harness": "Artificial Analysis speech-to-speech suite",
       "measured_by": "independent",
       "source": "aa-s2s",

@@ -10,11 +10,13 @@ sources:
   - https://docs.qwencloud.com/developer-guides/speech/s2s-models (read 2026-10-31)
   - https://docs.qwencloud.com/developer-guides/speech/voice-cloning (read 2026-10-31)
   - https://artificialanalysis.ai/speech-to-speech (read 2026-10-31)
+  - https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events (read 2026-12-22)
+  - https://docs.qwencloud.com/developer-guides/getting-started/model-prices (read 2026-12-22)
 ---
 
 # Qwen-Audio-3.1-Realtime-Flash
 
-Qwen-Audio-3.1-Realtime-Flash is the Flash tier of generation 3.1 of Alibaba's Qwen Audio realtime line. It takes streaming audio and text and gives back speech and text, and Alibaba calls it a full-duplex model. QwenCloud's changelog dates it 2026-10-27, five weeks after the 3.1 Plus tier. Alibaba's speech-to-speech table now names it the choice for cost-sensitive conversation, the role that [Qwen-Audio-3.0-Realtime-Flash](qwen-audio-3.0-realtime-flash.md) had. This file says what differs from [Qwen-Audio-3.1-Realtime-Plus](qwen-audio-3.1-realtime-plus.md), which holds the full guide. Family-wide rules are in the [Alibaba README](README.md) [qwencloud-changelog] [qwencloud-page-audio31flash] [qwencloud-s2s-models].
+Qwen-Audio-3.1-Realtime-Flash is the Flash tier of generation 3.1 of Alibaba's Qwen Audio realtime line. It takes streaming audio and text and gives back speech and text, and Alibaba calls it a full-duplex model. QwenCloud's changelog dates it 2026-10-27, five weeks after the 3.1 Plus tier. Alibaba's speech-to-speech table now names it the choice for cost-sensitive conversation, the role that [Qwen-Audio-3.0-Realtime-Flash](qwen-audio-3.0-realtime-flash.md) had. This file says what differs from [Qwen-Audio-3.1-Realtime-Plus](qwen-audio-3.1-realtime-plus.md), which holds the full guide. Family-wide rules are in the [Alibaba README](README.md) [qwencloud-changelog] [qwencloud-page-audio31flash] [qwencloud-s2s-models]. [as-of 2026-12-22] It can also be the speaking model (`session.model`) of [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md), a service that hands work to a backend; that route has its own events [qc-live-events-1222] and per-second billing [qc-prices-1222].
 
 ## At a glance
 
@@ -131,3 +133,5 @@ None. Alibaba's pages give no scores, and no independent run was found [aa-s2s].
 - [qwencloud-s2s-models] https://docs.qwencloud.com/developer-guides/speech/s2s-models (kind L, read 2026-10-31)
 - [qwencloud-voice-cloning] https://docs.qwencloud.com/developer-guides/speech/voice-cloning (kind L, read 2026-10-31)
 - [aa-s2s] https://artificialanalysis.ai/speech-to-speech (kind M, read 2026-10-31)
+- [qc-live-events-1222] https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events (kind L, read 2026-12-22)
+- [qc-prices-1222] https://docs.qwencloud.com/developer-guides/getting-started/model-prices (kind L, read 2026-12-22)

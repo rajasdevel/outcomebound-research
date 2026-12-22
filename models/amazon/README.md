@@ -42,11 +42,20 @@ sources:
   - https://docs.aws.amazon.com/nova/latest/nova2-userguide/doc-history.html
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html (read 2026-12-22)
   - https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html (read 2026-12-22)
+  - https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Getting_Started_and_Migrating_to_Nova_2.5_Sonic.md (read 2026-12-22)
+  - https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Nova_Sonic_2.5_Prompting_Guide.md (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-speech/arena (read 2026-12-22)
 ---
 
 # Amazon
 
-Amazon makes the Nova line of foundation models and sells them through Amazon Bedrock. This page covers the two speech-to-speech generations, [Nova 2 Sonic](nova-2-sonic.md) and [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md). The library also covers Amazon's open-weight [Ergo 1.0](amazon.ergo-1.0.md). Its model file covers the text APIs and the published weights.
+Amazon makes the Nova line of foundation models and sells them through Amazon Bedrock. [as-of 2026-12-22] This page covers the two current speech-to-speech generations, [Nova 2.5 Sonic](nova-2-5-sonic.md) and [Nova 2 Sonic](nova-2-sonic.md), and the text and multimodal model [Nova 2 Lite](nova-2-lite.md). The first [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md) no longer has a file here; the link goes to the removed file. The library also covers Amazon's open-weight [Ergo 1.0](amazon.ergo-1.0.md). Its model file covers the text APIs and the published weights.
 
 Evidence classes in this folder: L is Amazon's own documentation or announcement, M is an independent measurement, A is one practitioner's or one outlet's account. A tag such as [L: nova2-sonic-prompts] names the class and the source id. The ids are listed in the Sources section of this file. Facts are as of 2026-10-03 unless a date is given.
 
@@ -59,13 +68,14 @@ generation in the library. Amazon launched it on 2026-12-01 for software enginee
 and agent workflows. L, [AWS launch announcement](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/),
 read 2026-12-02.
 
-The library targets two generations of each class: the current one and the one before it. Amazon calls the two models Amazon Nova Sonic and Amazon Nova 2 Sonic, and the cards record them as generations 1 and 2 of the class Nova Sonic.
+The library targets two generations of each class: the current one and the one before it. [as-of 2026-12-22] The cards record Amazon Nova 2.5 Sonic and Amazon Nova 2 Sonic as generations 2.5 and 2 of the class Nova Sonic. Nova 2 Lite is generation 2 of the class Nova Lite.
 
-| Class | Current generation | Previous generation | Status on 2026-10-03 |
+| Class | Current generation | Previous generation | Status on 2026-12-22 |
 | --- | --- | --- | --- |
-| Nova Sonic | [Nova 2 Sonic](nova-2-sonic.md), generally available 2025-12-02 | [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md), released 2025-04-08 | Nova 2 Sonic is Active. The Bedrock card says end of life no sooner than 2026-12-02, with a legacy period of at least 6 months. Nova Sonic has been Legacy since 2026-03-13, and its end-of-life date of 2026-09-14 has passed, but AWS pages still list it [L: bedrock-card-nova-2-sonic, bedrock-lifecycle-legacy, bedrock-card-nova-sonic] |
+| Nova Sonic | [Nova 2.5 Sonic](nova-2-5-sonic.md), `amazon.nova-2-5-sonic`, released 2026-10-05 | [Nova 2 Sonic](nova-2-sonic.md), `amazon.nova-2-sonic-v1:0`, generally available 2025-12-02 | Both are Active. Nova 2.5 Sonic has end of life no sooner than 2027-10-05. The floor for Nova 2 Sonic, 2026-12-02, has passed and no end-of-life date is given. Each has a legacy period of at least 6 months. The first [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md) (released 2025-04-08) has been Legacy since 2026-03-13, and its end-of-life date of 2026-09-14 has passed [L: bedrock-card-nova-2-5-sonic, bedrock-card-nova-2-sonic, bedrock-lifecycle-legacy] |
+| Nova Lite | [Nova 2 Lite](nova-2-lite.md), `amazon.nova-2-lite-v1:0`, released 2025-12-02 | the first Nova Lite, with no file here | Nova 2 Lite is Active. Its floor of 2026-12-02 has passed and no date is given [L: bedrock-card-nova-2-lite] |
 
-Models that exist and have no file here: the other models of the Nova line, which are language, image, video and embedding models. The AWS price list names Nova 2.0 Lite, Nova 2.0 Pro, Nova 2.0 Omni, Nova Micro, Nova Lite, Nova Pro, Nova Premier, Nova Canvas, Nova Reel and Nova Multimodal Embeddings. Nova Premier, Nova Canvas and Nova Reel are in the Legacy table of Bedrock [L: aws-price-list, bedrock-lifecycle-legacy].
+Models that exist and have no file here: the other models of the Nova line, which are language, image, video and embedding models. The AWS price list names Nova 2.0 Pro, Nova 2.0 Omni, Nova Micro, Nova Lite, Nova Pro, Nova Premier, Nova Canvas, Nova Reel and Nova Multimodal Embeddings. Nova Premier, Nova Canvas and Nova Reel are in the Legacy table of Bedrock [L: aws-price-list, bedrock-lifecycle-legacy].
 
 ### Release timeline
 
@@ -78,23 +88,30 @@ Models that exist and have no file here: the other models of the Nova line, whic
 | 2026-03-13 | Nova Sonic enters Legacy | End-of-life date 2026-09-14 [L: bedrock-lifecycle-legacy] |
 | 2026-05-21 to 2026-05-28 | Second Nova 2 Sonic refresh | In-place update with no API change. AWS reports an 88 percent cut in speech generation hallucinations, 52 percent in speaker drift and 28 percent in critical errors, each on an internal data set [L: nova2-release-notes] |
 | 2026-06-22 | Nova 2 Sonic guide updated | Chat history limits raised to 50 KB for a message and 200 KB in total [L: nova2-doc-history, nova2-sonic-chat-history] |
+| 2026-10-05 | Nova 2.5 Sonic launched [as-of 2026-12-22] | New model id, with the same API surface, voices and languages as Nova 2 Sonic. It follows instructions more literally and answers more briefly, so prompts need a new check. Context window 256K tokens, against 1M on the Nova 2 Sonic card [L: bedrock-card-nova-2-5-sonic, bedrock-card-nova-2-sonic, nova25-service-card, nova25-migration] |
 
-Both refreshes changed the model behind the same id. The id amazon.nova-2-sonic-v1:0 names the model before and after each refresh [L: nova2-release-notes].
+Both 2026 refreshes of Nova 2 Sonic changed the model behind the same id. The id amazon.nova-2-sonic-v1:0 names the model before and after each refresh [L: nova2-release-notes].
 
 ## API surface
 
 ### The Bedrock bidirectional streaming API
 
-Both models use one operation, InvokeModelWithBidirectionalStream, on the bedrock-runtime endpoint. Model ids are amazon.nova-sonic-v1:0 and amazon.nova-2-sonic-v1:0. The Bedrock cards list a model id only for bedrock-runtime, and list geo and global inference ids as not supported [L: bedrock-card-nova-2-sonic, bedrock-card-nova-sonic]. The inference page of the Nova 2 guide lists us. and global. ids for Nova 2 Sonic. The two pages disagree [L: nova2-core-inference].
+[as-of 2026-12-22] The Sonic models use one operation, InvokeModelWithBidirectionalStream, on the bedrock-runtime endpoint. Model ids are amazon.nova-2-5-sonic and amazon.nova-2-sonic-v1:0 (the first Nova Sonic used amazon.nova-sonic-v1:0). The Bedrock cards list a model id only for bedrock-runtime, and list geo and global inference ids as not supported [L: bedrock-card-nova-2-5-sonic, bedrock-card-nova-2-sonic, bedrock-card-nova-sonic]. The inference page of the Nova 2 guide lists us. and global. ids for Nova 2 Sonic, and the 2.5 migration guide suggests us.amazon.nova-2-5-sonic if the plain id fails. The pages disagree with the cards [L: nova2-core-inference, nova25-migration].
+
+AWS says 2.5 has the same API surface as Nova 2 Sonic [L: nova25-service-card]. The event pages of the Nova 2 guide, which the points below cite, still name Nova 2 Sonic.
 
 - Authentication: the guide's sample signs requests with SigV4 and credentials from the environment. The Bedrock card's sample steps use a long-term Bedrock API key in AWS_BEARER_TOKEN_BEDROCK. AgentCore uses IAM and SigV4 [L: nova2-sonic-getting-started, bedrock-card-nova-2-sonic, nova2-sonic-integrations].
 - SDK: the guide's Python sample uses the aws_sdk_bedrock_runtime package with a BedrockRuntimeClient. The sample steps on the Bedrock card name boto3 instead [L: nova2-sonic-getting-started, bedrock-card-nova-2-sonic].
-- Event model: the client sends JSON events in this order: sessionStart (inference settings and, for Nova 2, turn detection), promptStart (output formats, voice, tools), contentStart, content and contentEnd for each of the system prompt, optional chat history and audio, then promptEnd and sessionEnd. Each prompt has a promptName and each content block a contentName. Content roles are SYSTEM, USER, ASSISTANT, TOOL and, for Nova 2, SYSTEM_SPEECH. Skipping the closing events can leave orphaned resources [L: nova2-sonic-input-events, nova2-sonic-getting-started].
+- Event model: the client sends JSON events in this order: sessionStart (inference settings and, for the Nova 2 generations, turn detection), promptStart (output formats, voice, tools), contentStart, content and contentEnd for each of the system prompt, optional chat history and audio, then promptEnd and sessionEnd. Each prompt has a promptName and each content block a contentName. Content roles are SYSTEM, USER, ASSISTANT, TOOL and, for the Nova 2 generations, SYSTEM_SPEECH. Skipping the closing events can leave orphaned resources [L: nova2-sonic-input-events, nova2-sonic-getting-started].
 - Output: the model sends completionStart, then in order a transcript of the user (ASR), optional toolUse, a speculative transcript of the planned answer, audio chunks, a final transcript of what was said, usage events and completionEnd [L: nova2-sonic-output-events].
 - Audio: linear PCM, 16-bit, mono, base64. Sample rate 8,000, 16,000 or 24,000 Hz. Frames of about 32 ms [L: nova2-sonic-input-events].
 - Connection: at most 8 minutes. The client renews it and sends saved chat history to continue. Chat history goes in once, after the system prompt and before audio, up to 200 KB in total and 50 KB for one text input [L: nova2-sonic-getting-started, nova2-sonic-chat-history].
-- Concurrency: 20 sessions per AWS account in each Region for Nova 2 Sonic, and AWS says the quota cannot be raised. Nova Sonic allowed 20 concurrent connections for each customer [L: bedrock-card-nova-2-sonic, nova1-model-specs].
-- Regions: Nova 2 Sonic in us-east-1, us-west-2, eu-north-1 and ap-northeast-1, and through Amazon Connect also in four more Regions. Nova Sonic in us-east-1, eu-north-1 and ap-northeast-1 [L: nova2-release-notes, bedrock-card-nova-sonic].
+- Concurrency [as-of 2026-12-22]: 20 sessions per AWS account in each Region by default. For Nova 2 Sonic, AWS says the quota cannot be raised. For Nova 2.5 Sonic, its card says to ask the AWS account team for a higher limit. The first Nova Sonic allowed 20 concurrent connections for each customer [L: bedrock-card-nova-2-5-sonic, bedrock-card-nova-2-sonic, nova1-model-specs].
+- Regions [as-of 2026-12-22]: Nova 2.5 Sonic and Nova 2 Sonic in us-east-1, us-west-2, eu-north-1 and ap-northeast-1. Nova 2 Sonic is also offered through Amazon Connect in four more Regions. The first Nova Sonic in us-east-1, eu-north-1 and ap-northeast-1 [L: nova2-release-notes, bedrock-card-nova-sonic, bedrock-card-nova-2-5-sonic].
+
+### Nova 2 Lite [as-of 2026-12-22]
+
+Nova 2 Lite does not use the streaming operation. It is served on bedrock-runtime through Converse and InvokeModel, with geo (us., eu., jp.) and global inference profiles; its card shows no In-Region availability (although its sample code calls the bare id), no bedrock-mantle and no Responses or Chat Completions support ([AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html), read 2026-12-22). L. Extended thinking is off by default and has the levels low, medium and high. The card lists structured outputs as not supported. The [model file](nova-2-lite.md) holds the parameters and limits.
 
 ### Ergo [as-of 2026-12-22]
 
@@ -102,7 +119,7 @@ Ergo does not use the streaming operation above. It is served on bedrock-runtime
 
 ### Bedrock features
 
-The Bedrock card for Nova 2 Sonic lists response streaming as supported. It lists intelligent prompt routing, abuse detection, Guardrails, prompt optimisation, count tokens, knowledge bases, model evaluation, prompt management, flows and agents as not supported [L: bedrock-card-nova-2-sonic]. The service card says Bedrock applies automated abuse detection, and says AWS offers Guardrails as a tool. It also says the safety filters of the model cannot be set or turned off [L: nova2-service-card]. The two pages are not in line.
+The Bedrock card for Nova 2 Sonic lists response streaming as supported. It lists intelligent prompt routing, abuse detection, Guardrails, prompt optimisation, count tokens, knowledge bases, model evaluation, prompt management, flows and agents as not supported [L: bedrock-card-nova-2-sonic]. [as-of 2026-12-22] The Nova 2.5 Sonic card lists response streaming, tool use, asynchronous tool calls and watermarking as supported, and lists abuse detection and Guardrails as not supported, although its service card describes automated abuse detection and offers Guardrails as a tool [L: bedrock-card-nova-2-5-sonic, nova25-service-card]. The Nova 2 Sonic service card says Bedrock applies automated abuse detection, and says AWS offers Guardrails as a tool. It also says the safety filters of the model cannot be set or turned off [L: nova2-service-card]. The two pages are not in line.
 
 ### Integrations
 
@@ -110,11 +127,15 @@ The Nova 2 guide describes Strands Agents (a BidiAgent class), Amazon Bedrock Ag
 
 ### Price structure
 
-Amazon Bedrock bills speech tokens and text tokens at different rates. Speech tokens cover the audio in and out. AWS says text tokens apply to transcription, tool calls, grounding and chat history. Rates differ by Region. The card of each model gives the figures from the AWS price list [L: aws-price-list, nova-pricing-page].
+For the Sonic models, Amazon Bedrock bills speech tokens and text tokens at different rates. Speech tokens cover the audio in and out. AWS says text tokens apply to transcription, tool calls, grounding and chat history. Rates differ by Region. The card of each model gives the figures from the AWS price list [L: aws-price-list, nova-pricing-page]. [as-of 2026-12-22] Nova 2 Lite is billed by input and output token, and reasoning tokens count as output; from us-east-1 the global profile rate is below the plain rate ([model file](nova-2-lite.md)).
 
 ## Prompting guides
 
-The guides are one page for each generation. The Nova 2 page is "Voice conversation prompts" [L: nova2-sonic-prompts]. The Nova guide has a section "Amazon Nova Sonic prompting best practices" [L: nova1-prompting].
+[as-of 2026-12-22] AWS publishes a [prompting guide](https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Nova_Sonic_2.5_Prompting_Guide.md) and a [migration guide](https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Getting_Started_and_Migrating_to_Nova_2.5_Sonic.md) for Nova 2.5 Sonic in a sample repository (both read 2026-12-22). The Nova 2 user guide has separate prompting pages for [Nova 2 Lite](nova-2-lite.md).
+
+From Nova 2 Sonic to 2.5: AWS says 2.5 follows instructions more literally and answers more briefly, so re-check rules about length, refusals, tool use and persona. Its 2.5 guide says to keep banned phrases out of the prompt, tool descriptions and tool results, and to let the client, not the model, produce any waiting phrase during a tool call [L: nova25-migration, nova25-prompting]. The [2.5 file](nova-2-5-sonic.md#how-to-instruct-it) has the full advice.
+
+For the older generations, the guides are one page each. The Nova 2 page is "Voice conversation prompts" [L: nova2-sonic-prompts]. The Nova guide has a section "Amazon Nova Sonic prompting best practices" [L: nova1-prompting].
 
 How the advice moved from generation 1 to 2:
 
@@ -131,6 +152,8 @@ How the advice moved from generation 1 to 2:
 
 [as-of 2026-12-22] AWS publishes an [AI Service Card for Ergo 1.0](https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html) (read 2026-12-22), for the release current on 2026-12-01. It announces a Frontier Model Safety Report as forthcoming. L. The [model file](amazon.ergo-1.0.md#what-the-system-card-reports) holds what the card reports. The rest of this section concerns the Sonic cards.
 
+[as-of 2026-12-22] AWS also publishes service cards for [Nova 2.5 Sonic](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) and [Nova 2 Lite](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-lite/overview.html) (both read 2026-12-22); the model files hold what they report.
+
 AWS publishes an AI service card for each model. The card for Nova Sonic applies to the release of 2025-07-16, and the card for Nova 2 Sonic to the release of 2025-12-02. The Nova 2 card was not updated for the 2026 refreshes in the text read [L: nova1-service-card, nova2-service-card].
 
 What the Nova 2 Sonic card holds:
@@ -145,30 +168,32 @@ What the Nova 2 Sonic card holds:
 
 ## Family-wide behaviour
 
+These points are about the Sonic models.
+
 - A tool call needs a result. The model expects a toolResult after every toolUse, even for an error. If the client sends none, the model waits and can stop responding [L: nova2-sonic-tools].
-- Asynchronous tool calls work with no setting in Nova 2 Sonic. The model keeps listening and speaking while a tool runs. If the user changes the request, the system does not cancel the pending call, and the result still reaches the model [L: nova2-sonic-async-tools].
+- Asynchronous tool calls work with no setting in Nova 2 Sonic, and [as-of 2026-12-22] Nova 2.5 Sonic lists them too [L: bedrock-card-nova-2-5-sonic]. The model keeps listening and speaking while a tool runs. If the user changes the request, the system does not cancel the pending call, and the result still reaches the model [L: nova2-sonic-async-tools].
 - Barge-in: the model stops, keeps its context and sends a signal. Audio is generated faster than it plays, so the client clears its queue [L: nova2-sonic-barge-in].
 - Save the final transcript, not the speculative one, to chat history [L: nova2-sonic-chat-history].
 - Practitioner reports (A): a LiveKit issue of 2026-02-18 against amazon.nova-2-sonic-v1:0 says that, after a tool call, the model sometimes keeps generating speech. Each sentence made a new generation in the plugin, and the tool result stayed stuck until the user spoke. The report says the failure was intermittent, and the issue is marked closed [A: gh-livekit-4887]. An AWS re:Post question of 2025-08-15 says Nova Sonic gathered tool parameters and did not call the tool in about 25 percent of tests. It was asked before Nova 2 Sonic was released on 2025-12-02, so it concerns the first generation [A: repost-inconsistent-tools].
-- Independent measurement: Artificial Analysis lists Nova 2 Sonic (March 2026 version) with speech reasoning 88, an arena preference Elo of 974, a task success rate of 57.1 and a time to first audio of 1.14 seconds. It lists no row for Nova Sonic v1 [M: aa-speech-to-speech].
+- Independent measurement: Artificial Analysis lists Nova 2 Sonic (March 2026 version) with speech reasoning 88 and a time to first audio of 1.14 seconds (read 2026-10-03, when its arena preference Elo was 974 and its task success rate 57.1). It lists no row for Nova Sonic v1 [M: aa-speech-to-speech]. [as-of 2026-12-22] The arena shows Elo 970 and task success 64.7% for Nova 2 Sonic (March 2026 version), and Elo 1044 and task success 89.1% for Nova 2.5 Sonic [M: aa-arena].
 - A consultancy's AWS-blog write-up compares both generations with its own LLM judge on one voice-agent task: overall 2.4 for v1 and 2.7 for v2 with the same baseline prompt. After two prompt revisions it reached 3.8. Its changes were templated variables, bullets under labelled headings, behaviour examples and a checklist before each reply [A: aws-blog-voice-agent].
 
 ## Open questions
 
 - Whether Nova Sonic v1 still answers requests after its end-of-life date of 2026-09-14. AWS pages still list it as Legacy.
-- Which model Amazon will offer after Nova 2 Sonic. The Bedrock card gives only a floor of 2026-12-02.
-- How many voices Nova 2 Sonic has: the service card says eighteen and twenty-two in two sentences, and the language-support page lists 16 ids.
-- Whether Bedrock Guardrails and abuse detection apply to Nova 2 Sonic.
+- [as-of 2026-12-22] When Nova 2 Sonic and Nova 2 Lite reach end of life. The floor of 2026-12-02 has passed, and no date is given.
+- [as-of 2026-12-22] How many voices the Nova 2 Sonic generations have: the Nova 2 Sonic service card says eighteen and twenty-two in two sentences, the 2.5 service card says eighteen, and the language-support page lists 16 ids.
+- [as-of 2026-12-22] Whether Bedrock Guardrails and abuse detection apply to Nova 2 Sonic and Nova 2.5 Sonic.
 - Whether the us. and global. inference ids of Nova 2 Sonic exist.
 - What the pause durations of the sensitivity levels (1.5, 1.75 and about 2 seconds) measure, and why the highest sensitivity has the shortest pause.
 
 ## Sources
 
-Each id below is used above, with its class, and was read on 2026-10-03.
+Each id below is used above, with its class, and was read on 2026-10-03 unless its line says otherwise.
 
 - nova2-sonic-prompts (L): https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-system-prompts.html
-- bedrock-card-nova-2-sonic (L): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html
-- bedrock-lifecycle-legacy (L): https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html
+- bedrock-card-nova-2-sonic (L, read again 2026-12-22): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html
+- bedrock-lifecycle-legacy (L, read again 2026-12-22): https://docs.aws.amazon.com/bedrock/latest/userguide/model-lifecycle-legacy.html
 - bedrock-card-nova-sonic (L): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-sonic.html
 - aws-price-list (L): https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/index.json
 - nova1-whats-new (L): https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-nova-sonic-speech-to-speech-conversations-bedrock/
@@ -194,3 +219,9 @@ Each id below is used above, with its class, and was read on 2026-10-03.
 - aws-blog-voice-agent (A): https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic/
 - nova2-core-inference (L): https://docs.aws.amazon.com/nova/latest/nova2-userguide/core-inference.html
 - nova2-doc-history (L): https://docs.aws.amazon.com/nova/latest/nova2-userguide/doc-history.html
+- bedrock-card-nova-2-5-sonic (L, read 2026-12-22): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html
+- bedrock-card-nova-2-lite (L, read 2026-12-22): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html
+- nova25-service-card (L, read 2026-12-22): https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html
+- nova25-migration (L, read 2026-12-22): https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Getting_Started_and_Migrating_to_Nova_2.5_Sonic.md
+- nova25-prompting (L, read 2026-12-22): https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Nova_Sonic_2.5_Prompting_Guide.md
+- aa-arena (M, read 2026-12-22): https://artificialanalysis.ai/speech-to-speech/arena

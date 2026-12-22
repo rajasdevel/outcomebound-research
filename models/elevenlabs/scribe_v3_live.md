@@ -30,7 +30,7 @@ sources:
 
 # Scribe v3 Live
 
-Scribe v3 Live (`scribe_v3_live`) is ElevenLabs' streaming speech-to-text model, generation 3 of the Scribe realtime class. It streams audio to text over a WebSocket and can predict when a speaker has finished. It succeeds [Scribe v2 Realtime](scribe_v2_realtime.md), which remains available [el-changelog] [el-models]. Its medical variant is covered below. Shared rules are in the [ElevenLabs README](README.md).
+Scribe v3 Live (`scribe_v3_live`) is ElevenLabs' streaming speech-to-text model, generation 3 of the Scribe realtime class. It streams audio to text over a WebSocket and can predict when a speaker has finished. It succeeds [Scribe v2 Realtime](scribe_v2_realtime.md), which remains available [el-changelog] [el-models]. Its medical variant is covered [at the end of this file](#scribe-v3-live-medical). Shared rules are in the [ElevenLabs README](README.md).
 
 ## At a glance
 
@@ -157,16 +157,6 @@ The `end_of_turn_*` and eager parameters are rejected with other strategies. The
 
 Change `model_id` from `scribe_v2_realtime` to `scribe_v3_live`. Commit stays manual until you set `commit_strategy=turn_prediction` [el-models]. New: turn prediction, multilingual mode, the keyterm library, diarization and speaker names [el-models]. The list price is the same for both; the 2026-11-17 changelog gives one realtime price for every Scribe model on self-serve and Business plans [el-pricing-api] [el-changelog]. The agent `provider` default changed from `scribe_realtime` to `scribe_v3_live`, and agents that move to `turn_v3` switch to it (2026-11-30) [el-changelog].
 
-## Scribe v3 Live Medical
-
-`scribe_v3_live_medical` is for healthcare voice agents (patient, member and provider calls) [el-models].
-
-- **Access.** The models page says ElevenAgents only, not the Speech to Text API. It reached all agent workspaces, EU residency included, in the 2026-11-23 changelog. Yet since 2026-12-07 the realtime translation WebSocket also takes it as `stt_model_id` [el-models] [el-changelog] [el-api-translation].
-- **Set it.** `conversation_config.asr.provider: "scribe_v3_live_medical"`; it requires the `turn_v3` turn model [el-api-agents] [el-changelog].
-- **Features.** 90+ languages without translation, ASR keywords and context-based turn prediction [el-models].
-- **Use limits.** Transcripts are drafts for review by a health professional before clinical use, not interpretation or advice. A Business Associate Agreement is needed before protected health information is sent [el-models].
-- **Evidence.** No accuracy figure, price or independent measurement was found. For medical transcription by API, the maker points to [Scribe v2 Medical](scribe_v2_medical.md) [el-models].
-
 ## What the system card reports
 
 No system card, thresholds, refusal behaviour or red-team results were found. Residency, retention and HIPAA terms, and the disagreement over `transcript_edit` in isolated environments, are as for [Scribe v3](scribe_v3.md#what-the-system-card-reports) [el-blog-v3] [el-residency] [el-changelog].
@@ -232,3 +222,13 @@ Maker's own:
 - [coval-live] https://www.coval.ai/blog/scribe-v3-live-benchmark (kind M, read 2026-12-22)
 - [cellcog] https://cellcog.ai/blog/elevenlabs-scribe-v3/ (kind A, read 2026-12-22)
 - [va-board] https://voicearena.com/stt-leaderboard (kind M, read 2026-12-22, rendered)
+
+## Scribe v3 Live Medical
+
+`scribe_v3_live_medical` is for healthcare voice agents (patient, member and provider calls) [el-models].
+
+- **Access.** The models page says ElevenAgents only, not the Speech to Text API. It reached all agent workspaces, EU residency included, in the 2026-11-23 changelog. Yet since 2026-12-07 the realtime translation WebSocket also takes it as `stt_model_id` [el-models] [el-changelog] [el-api-translation].
+- **Set it.** `conversation_config.asr.provider: "scribe_v3_live_medical"`; it requires the `turn_v3` turn model [el-api-agents] [el-changelog].
+- **Features.** 90+ languages without translation, ASR keywords and context-based turn prediction [el-models].
+- **Use limits.** Transcripts are drafts for review by a health professional before clinical use, not interpretation or advice. A Business Associate Agreement is needed before protected health information is sent [el-models].
+- **Evidence.** No accuracy figure, price or independent measurement was found. For medical transcription by API, the maker points to [Scribe v2 Medical](scribe_v2_medical.md) [el-models].

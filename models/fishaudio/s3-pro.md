@@ -10,6 +10,7 @@ sources:
   - https://docs.fish.audio/developer-guide/getting-started/changelog
   - https://docs.fish.audio/developer-guide/core-features/emotions
   - https://docs.fish.audio/developer-guide/core-features/fine-grained-control
+  - https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries (read 2026-12-22)
   - https://docs.fish.audio/features/text-to-speech
   - https://docs.fish.audio/api-reference/endpoint/websocket/tts-live
   - https://docs.fish.audio/api-reference/openapi.json
@@ -53,7 +54,7 @@ Fish Audio S3 Pro (`s3-pro`) is the third generation of the Fish Audio S Pro spe
 | Voice latency | Maker: median server-side time to first audio about 40 ms (latency low) and 60 ms (balanced), one request at a time, no network [s3-page]. Cekura, pre-release model, latency low, US East: 190 ms non-streaming and 505 ms streaming (from the first word) median [cekura] [cekura-gov] |
 | Session limit | unknown |
 | Reasoning control | none |
-| Price | unknown per Mtok; US$15.00 per 1M UTF-8 bytes of input text for s3-pro, tags and spaces included; s3-pro-free is US$0 under fair-use limits, without TTFA, DPA or ZDR guarantees [pricing] [s3-page] |
+| Price | unknown per Mtok; US$15.00 per 1M UTF-8 bytes of input text for s3-pro, tags and spaces included (pronunciation dictionary alias rules can change the billed length) [pricing]; s3-pro-free is US$0 under fair-use limits, without TTFA, DPA or ZDR guarantees [pricing] [s3-page] |
 | Key benchmarks | none recorded |
 | Other benchmarks | Artificial Analysis quality Elo (text to speech, Provider Voice page): 1339.91 (blind listener votes; 95% interval 1321.91 to 1357.91; leaderboard data as read; read from the page's data, Artificial Analysis Speech Arena, independent) [aa](https://artificialanalysis.ai/text-to-speech); Artificial Analysis Pronunciation Robustness (English, percent of spans passed): 95.8 (human reviewers, 1795 of 1873 spans, one voice (Sawyer), prompts sent as written; read from the page's data; voice name from the methodology page [aa-method], Artificial Analysis, independent) [aa](https://artificialanalysis.ai/text-to-speech); Cekura text to speech: hard parts read right (percent): 100.0 (entry labelled S3 Pro (preview), run on a pre-release model [cekura-gov]; latency low; voice Sawyer; speech-to-text estimate; numbers and shorthand subscore also 100; 104 sentences, three reads; page updated 2026-12-03, Cekura CK-TTS Auto, independent) [cekura](https://benchmarks.cekura.ai/text-to-speech); Cekura text to speech: predicted naturalness (out of 5): 4.47 (entry labelled S3 Pro (preview), run on a pre-release model [cekura-gov]; predicted listening score, Cekura CK-TTS Auto, independent) [cekura](https://benchmarks.cekura.ai/text-to-speech) |
 | Prompting guides | [docs.fish.audio/developer-guide/models-pricing/models/s3-pro](https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro); [docs.fish.audio/developer-guide/core-features/emotions](https://docs.fish.audio/developer-guide/core-features/emotions); [docs.fish.audio/developer-guide/core-features/fine-grained-control](https://docs.fish.audio/developer-guide/core-features/fine-grained-control); [docs.fish.audio/features/text-to-speech](https://docs.fish.audio/features/text-to-speech) |
@@ -214,7 +215,7 @@ Independent measurements are above and in the card. The maker's claims, as of De
 
 The three latency figures (maker 40 to 60 ms, maker about 100 ms, Cekura 190 to 505 ms) measure different things.
 
-**Price.** US$15.00 per 1M UTF-8 bytes of `text`, counting spaces and tags; a Chinese, Japanese or Korean character is 3 bytes. Fish Audio estimates US$0.77 to 0.87 per hour of English speech at default pace. `s3-pro-free` costs nothing under fair-use limits [pricing]. The emotions page says cues do not count toward token limits; the pricing page bills their bytes [emotions] [pricing].
+**Price.** US$15.00 per 1M UTF-8 bytes of `text`, counting spaces and tags. The exception is a pronunciation dictionary with alias rules: the bill then counts the text after replacement, which can be longer or shorter [pricing] [dict]. A Chinese, Japanese or Korean character is typically 3 bytes. Fish Audio estimates US$0.77 to 0.87 per hour of English speech at default pace. `s3-pro-free` costs nothing under fair-use limits [pricing]. The emotions page says cues do not count toward token limits; the pricing page bills their bytes [emotions] [pricing].
 
 ## Open questions
 
@@ -234,6 +235,7 @@ The three latency figures (maker 40 to 60 ms, maker about 100 ms, Cekura 190 to 
 - [index] https://docs.fish.audio/llms.txt (kind L, read 2026-12-22)
 - [emotions] https://docs.fish.audio/developer-guide/core-features/emotions (kind L, read 2026-12-22)
 - [fine] https://docs.fish.audio/developer-guide/core-features/fine-grained-control (kind L, read 2026-12-22)
+- [dict] https://docs.fish.audio/developer-guide/core-features/fine-grained-control/pronunciation-dictionaries (kind L, read 2026-12-22)
 - [tts-guide] https://docs.fish.audio/features/text-to-speech (kind L, read 2026-12-22)
 - [tts-live] https://docs.fish.audio/api-reference/endpoint/websocket/tts-live (kind L, read 2026-12-22)
 - [openapi] https://docs.fish.audio/api-reference/openapi.json (kind L, read 2026-12-22)

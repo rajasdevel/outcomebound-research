@@ -17,11 +17,20 @@ sources:
   - https://artificialanalysis.ai/speech-to-text/streaming
   - https://elevenlabs.io/pricing/api
   - https://elevenlabs.io/docs/eleven-api/concepts/latency-methodology (read 2026-10-31)
+  - https://elevenlabs.io/docs/overview/models (read 2026-12-22)
+  - https://elevenlabs.io/docs/overview/capabilities/speech-to-text (read 2026-12-22)
+  - https://elevenlabs.io/docs/api-reference/agents/create (read 2026-12-22)
+  - https://elevenlabs.io/pricing/api (read 2026-12-22)
+  - https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting (read 2026-12-22)
+  - https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/realtime/transcripts-and-commit-strategies (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-text/streaming (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-text/methodology (read 2026-12-22)
+  - https://elevenlabs.io/docs/changelog (read 2026-12-22)
 ---
 
 # Scribe v2 Realtime
 
-Scribe v2 Realtime is the streaming transcription model of the Scribe Realtime class, generation 2. It takes audio over a WebSocket and returns partial and committed transcripts, [as-of 2026-10-31] with a median time to committed transcript of about 150 ms [el-latency-method], in 90+ languages. ElevenLabs launched it on 2025-11-11 (launch post; the changelog entry is dated 2025-11-12), before the batch Scribe v2 [el-blog-scribe2rt]. It is the default speech recognition of ElevenAgents, and its live signals feed the turn-taking system of expressive mode [el-changelog-scribe-rt] [el-models] [el-api-agents] [el-agents-expressive]. Family-wide rules are in the [ElevenLabs README](README.md). Batch-only features are in the [Scribe v2 file](scribe_v2.md).
+Scribe v2 Realtime is the streaming transcription model of the Scribe Realtime class, generation 2. It takes audio over a WebSocket and returns partial and committed transcripts, [as-of 2026-10-31] with a median time to committed transcript of about 150 ms [el-latency-method], in 90+ languages. ElevenLabs launched it on 2025-11-11 (launch post; the changelog entry is dated 2025-11-12), before the batch Scribe v2 [el-blog-scribe2rt]. [as-of 2026-12-22] ElevenLabs has succeeded it with [Scribe v3 Live](scribe_v3_live.md) (`scribe_v3_live`), and it remains available [el-models-1222]. That model is now the default speech recognition of ElevenAgents [el-api-agents-1222]. On 2026-10-03 the default was `scribe_realtime`, and its live signals feed the turn-taking system of expressive mode [el-changelog-scribe-rt] [el-models] [el-api-agents] [el-agents-expressive]. Family-wide rules are in the [ElevenLabs README](README.md). Batch-only features are in the [Scribe v2 file](scribe_v2.md).
 
 ## At a glance
 
@@ -36,23 +45,23 @@ Scribe v2 Realtime is the streaming transcription model of the Scribe Realtime c
 | Released | 2025-11-11 |
 | Status | ga |
 | Weights | closed |
-| Access | ElevenLabs API: Speech to Text realtime WebSocket; ElevenAgents (the default speech recognition of an agent) |
+| Access | ElevenLabs API: Speech to Text realtime WebSocket; ElevenAgents ([as-of 2026-12-22] scribe_realtime stays selectable; the default recogniser is scribe_v3_live [el-api-agents-1222]) |
 | Context window | unknown |
 | Max output | unknown |
 | Modalities | input audio, video; output text |
 | Voice duplex | none |
-| Voice input audio | streamed PCM at 8, 16, 22.05, 24, 44.1 or 48 kHz (16-bit little-endian, mono only) or mu-law at 8 kHz; 16 kHz recommended; chunks of 0.1 to 1 second [el-stt-commit] |
+| Voice input audio | streamed PCM at 8, 16, 22.05, 24, 44.1 or 48 kHz (16-bit little-endian) or mu-law at 8 kHz; 16 kHz recommended; chunks of 0.1 to 1 second [el-stt-commit]. [as-of 2026-12-22] PCM may be mono or two interleaved channels; the guide does not limit this to a model [el-stt-commit-1222] |
 | Voice output audio | none: the output is text (partial and committed transcripts, optional word timestamps, entities and edited transcripts) |
 | Voices | unknown |
 | Voice languages | 90+ languages with automatic language recognition, and a change of language during a session [el-models] [el-blog-scribe2rt] |
 | Turn detection | commit_strategy manual (the default; commit at silence or at a turn boundary, with an automatic commit after about 36 seconds of audio) or vad (commit on silence; the docs' example uses vad_silence_threshold_secs 1.5, vad_threshold 0.4, min_speech_duration_ms 100 and min_silence_duration_ms 100) [el-stt-commit] |
 | Interruption | not applicable to a transcription model; in ElevenAgents its signals feed the platform's turn-taking system [el-agents-expressive] |
-| Voice latency | [as-of 2026-10-31] About 150 ms median time to committed transcript, from production metrics (the models page was read on 2026-10-03 as giving it for partial transcripts) [el-latency-method]; Artificial Analysis streaming run: median 0.134 s to the first partial transcript and 0.141 s to the final transcript after speech ends [aa-stt-stream] |
+| Voice latency | [as-of 2026-10-31] About 150 ms median time to committed transcript, from production metrics (the models page was read on 2026-10-03 as giving it for partial transcripts) [el-latency-method]; Artificial Analysis streaming run: [as-of 2026-12-22] 0.030 s to the first partial and 0.031 s to the final transcript after speech ends [aa-stt-stream-1222] (0.134 and 0.141 s on 2026-10-03) [aa-stt-stream] |
 | Session limit | A maximum session time exists (the error session_time_limit_exceeded) but the pages read give no value; the server closes a connection after 15 seconds without client messages; a single-use client token expires after 15 minutes [el-stt-events] [el-stt-commit] [el-stt-client] |
 | Reasoning control | none |
-| Price | unknown per Mtok; Per hour of audio, not per token: US$0.39 per hour [el-pricing-api]. Artificial Analysis lists US$6.5 per 1,000 minutes, which equals the list rate [aa-stt-stream] |
+| Price | unknown per Mtok; Per hour of audio, not per token. [as-of 2026-12-22] US$0.22 per hour (US$0.39 on 2026-10-03); keyterm prompting US$0.050 and transcript editing US$0.066 per hour [el-pricing-1222]. The 2026-11-17 changelog limits the base price to self-serve and Business plans [el-changelog-1222]. Artificial Analysis still lists US$6.5 per 1,000 minutes, the earlier rate [aa-stt-stream-1222] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis AA-WER streaming index, final transcription (word error rate, percent, lower is better): 3.59 (weighted mix of AA-AgentTalk (50%), VoxPopuli (25%) and Earnings22 (25%), Artificial Analysis, independent) [aa-stt-stream](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis AA-AgentTalk streaming word error rate (percent, lower is better): 2.84 (streaming run, final transcription, Artificial Analysis, independent) [aa-stt-stream](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis VoxPopuli streaming word error rate (percent, lower is better): 2.27 (streaming run, final transcription, Artificial Analysis, independent) [aa-stt-stream](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis Earnings22 streaming word error rate (percent, lower is better): 6.43 (streaming run, final transcription, Artificial Analysis, independent) [aa-stt-stream](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis time to final transcript after speech end (seconds, lower is better): 0.141 (weighted average over the streaming samples, Artificial Analysis, independent) [aa-stt-stream](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis time to first partial transcript (seconds, lower is better): 0.134 (weighted average over the streaming samples, Artificial Analysis, independent) [aa-stt-stream](https://artificialanalysis.ai/speech-to-text/streaming) |
+| Other benchmarks | Artificial Analysis AA-WER streaming index, final transcription (word error rate, percent, lower is better): 3.29 (weighted mix of AA-AgentTalk (50%), VoxPopuli (25%) and Earnings22 (25%); [as-of 2026-12-22] (3.59 on 2026-10-03); references and normaliser changed in December 2026 [aa-method-1222], Artificial Analysis, independent) [aa-stt-stream-1222](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis AA-AgentTalk streaming word error rate (percent, lower is better): 2.69 (streaming run, final transcription; [as-of 2026-12-22] (2.84 on 2026-10-03); references and normaliser changed in December 2026 [aa-method-1222], Artificial Analysis, independent) [aa-stt-stream-1222](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis VoxPopuli streaming word error rate (percent, lower is better): 2.07 (streaming run, final transcription; [as-of 2026-12-22] (2.27 on 2026-10-03); references and normaliser changed in December 2026 [aa-method-1222], Artificial Analysis, independent) [aa-stt-stream-1222](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis Earnings22 streaming word error rate (percent, lower is better): 5.72 (streaming run, final transcription; [as-of 2026-12-22] (6.43 on 2026-10-03); references and normaliser changed in December 2026 [aa-method-1222], Artificial Analysis, independent) [aa-stt-stream-1222](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis time to final transcript after speech end (seconds, lower is better): 0.031 (weighted average over the streaming samples; [as-of 2026-12-22] (0.141 on 2026-10-03), Artificial Analysis, independent) [aa-stt-stream-1222](https://artificialanalysis.ai/speech-to-text/streaming); Artificial Analysis time to first partial transcript (seconds, lower is better): 0.03 (weighted average over the streaming samples; [as-of 2026-12-22] (0.134 on 2026-10-03), Artificial Analysis, independent) [aa-stt-stream-1222](https://artificialanalysis.ai/speech-to-text/streaming) |
 | Prompting guides | [elevenlabs.io/docs/overview/capabilities/speech-to-text](https://elevenlabs.io/docs/overview/capabilities/speech-to-text); [elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting](https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting) |
 | System card | unknown |
 | Model page | [elevenlabs.io/docs/overview/models](https://elevenlabs.io/docs/overview/models) |
@@ -67,7 +76,7 @@ Scribe v2 Realtime is the streaming transcription model of the Scribe Realtime c
 There is no system prompt. Query parameters steer the model when the WebSocket opens `wss://api.elevenlabs.io/v1/speech-to-text/realtime`. The model id is `scribe_v2_realtime` [el-api-stt-rt].
 
 - **Language.** `language_code` and `secondary_languages` set the expected languages. The launch post says the model can follow a change of language during a session [el-api-stt-rt] [el-blog-scribe2rt].
-- **Keyterms.** Up to 50 keyterms of 20 characters each, passed as query parameters. They bias the output toward names and rare terms [el-stt-keyterm].
+- **Keyterms.** [as-of 2026-12-22] Up to 100 keyterms and 1,000 characters in total, passed as query parameters (50 keyterms of 20 characters on 2026-10-03) [el-stt-keyterm-1222]. They bias the output toward names and rare terms [el-stt-keyterm].
 - **Previous text.** `previous_text` goes with the first audio chunk only, and gives the model context. The guide gives three uses: the agent's last words in a conversation, a reconnection after a network fault, and a short note about the topic. It works best under 50 characters. Later chunks must not carry it, or the request fails [el-stt-commit].
 - **Other options.** `no_verbatim`, `entity_detection`, `transcript_edit`, `filter_background_audio`, `include_timestamps` and `include_language_detection`. The first three are described on the capability page for this model. `filter_background_audio` and the two include options appear in the API reference [el-api-stt-rt] [el-stt-overview].
 
@@ -83,7 +92,7 @@ None. ElevenLabs describes no reasoning control for Scribe v2 Realtime.
 
 ### Tools and agents
 
-In ElevenAgents it is the default recogniser (`scribe_realtime`). The expressive-mode page says its signals, including emotional cues and prosody, time the agent's replies [el-api-agents] [el-agents-expressive].
+[as-of 2026-12-22] In ElevenAgents the default recogniser is now `scribe_v3_live`; `scribe_realtime` stays in the `provider` enum [el-api-agents-1222]. On 2026-10-03 `scribe_realtime` was the default. The expressive-mode page says its signals, including emotional cues and prosody, time the agent's replies [el-api-agents] [el-agents-expressive].
 
 ### Coding
 
@@ -99,7 +108,7 @@ Events are JSON. Entities have character offsets. An edited transcript arrives n
 
 ### Images, audio, other inputs
 
-Audio only: PCM at 8, 16, 22.05, 24, 44.1 or 48 kHz (16-bit little-endian), or mu-law at 8 kHz. The guide recommends 16 kHz, mono only, and chunks of 0.1 to 1 second. Smaller chunks lower latency and raise overhead. Processing starts after the first 2 seconds of audio [el-stt-commit].
+Audio only: PCM at 8, 16, 22.05, 24, 44.1 or 48 kHz (16-bit little-endian), or mu-law at 8 kHz. The guide recommends 16 kHz and chunks of 0.1 to 1 second. [as-of 2026-12-22] The endpoint also takes two interleaved PCM channels with `num_channels=2`; the guide does not limit this to a model (mono only on 2026-10-03) [el-stt-commit-1222]. Smaller chunks lower latency and raise overhead. Processing starts after the first 2 seconds of audio [el-stt-commit].
 
 **Turn detection.** This is a recogniser, so it has no speech output and no voice subsection. The settings below decide where one user turn ends.
 
@@ -114,6 +123,8 @@ Audio only: PCM at 8, 16, 22.05, 24, 44.1 or 48 kHz (16-bit little-endian), or m
 
 ### Migrating from the previous generation
 
+[as-of 2026-12-22] To move on to [Scribe v3 Live](scribe_v3_live.md), change `model_id` to `scribe_v3_live`. The commit strategy stays `manual` until you set `turn_prediction`, which Scribe v2 Realtime rejects [el-models-1222] [el-stt-commit-1222].
+
 There is no earlier realtime Scribe model. Before it, ElevenAgents used a different recogniser: the `elevenlabs` provider value is deprecated, and the default provider changed to `scribe_realtime` in the changelog entry of 2026-06-08 [el-changelog-0608] [el-api-agents].
 
 ## What the system card reports
@@ -124,7 +135,8 @@ ElevenLabs publishes no system card for Scribe v2 Realtime in the pages read. Th
 
 - **Word error rate (M).** Artificial Analysis streaming index 3.59% (2.84% on AA-AgentTalk, 2.27% on VoxPopuli, 6.43% on Earnings22). Six of 38 streaming entries in the page data have a lower index. This library counted that rank [aa-stt-stream].
 - **Latency (M).** A median of 0.134 s to the first partial transcript and 0.141 s to the final transcript after speech ends [aa-stt-stream].
-- **Price (M).** US$6.5 per 1,000 minutes, equal to the list rate of US$0.39 per hour [aa-stt-stream] [el-pricing-api].
+- **Price (M).** US$6.5 per 1,000 minutes, equal to the list rate of US$0.39 per hour on 2026-10-03 [aa-stt-stream] [el-pricing-api]. [as-of 2026-12-22] The list rate is now US$0.22 per hour [el-pricing-1222].
+- **Later reading (M) [as-of 2026-12-22].** Streaming index 3.29% (2.69% AA-AgentTalk, 2.07% VoxPopuli, 5.72% Earnings22), 0.030 s to the first partial and 0.031 s to the final transcript; 16 of 49 streaming entries in the page data have a lower index (counted by this library), Scribe v3 Live (2.66%) among them. In December 2026 streaming moved to corrected references and a changed normaliser, so the two readings are not on one scale. The page still lists US$6.5 per 1,000 minutes (US$0.39 per hour), above the maker's US$0.22 [aa-stt-stream-1222] [aa-method-1222] [el-pricing-1222].
 - **Maker claims.** 93.5% accuracy on 30 European and Asian languages (FLEURS), and better results than other models on 500 hard samples with noise. No method is given [el-blog-scribe2rt].
 
 ## Benchmarks
@@ -135,7 +147,7 @@ Independent: the Artificial Analysis streaming word error rate and latency figur
 
 - The maximum session length.
 - Default values of the VAD settings.
-- Whether the docs' 150 ms and the measured 0.134 s describe the same event.
+- Whether the docs' 150 ms and the measured times (0.134 s on 2026-10-03, 0.030 s [as-of 2026-12-22]) describe the same event.
 - Accuracy on telephone audio at 8 kHz.
 
 ## Sources
@@ -159,3 +171,15 @@ Sources added for the claims dated 2026-10-31:
 
 - [el-models-1031] https://elevenlabs.io/docs/overview/models (kind L, read 2026-10-31)
 - [el-latency-method] https://elevenlabs.io/docs/eleven-api/concepts/latency-methodology (kind L, read 2026-10-31)
+
+Sources added for the claims dated 2026-12-22:
+
+- [el-models-1222] https://elevenlabs.io/docs/overview/models (kind L, read 2026-12-22)
+- [el-stt-1222] https://elevenlabs.io/docs/overview/capabilities/speech-to-text (kind L, read 2026-12-22)
+- [el-api-agents-1222] https://elevenlabs.io/docs/api-reference/agents/create (kind L, read 2026-12-22)
+- [el-pricing-1222] https://elevenlabs.io/pricing/api (kind L, read 2026-12-22)
+- [el-stt-keyterm-1222] https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting (kind L, read 2026-12-22)
+- [el-stt-commit-1222] https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/realtime/transcripts-and-commit-strategies (kind L, read 2026-12-22)
+- [aa-stt-stream-1222] https://artificialanalysis.ai/speech-to-text/streaming (kind M, read 2026-12-22)
+- [aa-method-1222] https://artificialanalysis.ai/speech-to-text/methodology (kind M, read 2026-12-22)
+- [el-changelog-1222] https://elevenlabs.io/docs/changelog (kind L, read 2026-12-22)

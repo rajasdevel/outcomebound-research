@@ -28,13 +28,17 @@ sources:
   - https://docs.aws.amazon.com/nova/latest/userguide/available-voices.html
   - https://repost.aws/questions/QUhD4OjsK5TWaZCmhkV44Glg/nova-sonic-inconsistent-tool-calling
   - https://docs.aws.amazon.com/nova/latest/nova2-userguide/core-inference.html
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html (read 2026-12-22)
+  - https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Getting_Started_and_Migrating_to_Nova_2.5_Sonic.md (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-speech/arena (read 2026-12-22)
 ---
 
 # Amazon Nova 2 Sonic
 
-Amazon Nova 2 Sonic is the current speech-to-speech model of Amazon, generation 2 of the Nova Sonic class. It listens and speaks over one Amazon Bedrock bidirectional stream. It has been generally available since 2025-12-02, and it replaced [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md). Amazon updated it in place in March 2026 and in May 2026 without a new model id [L: bedrock-card-nova-2-sonic, nova2-whats-new, nova2-release-notes].
+Amazon Nova 2 Sonic is a speech-to-speech model of Amazon, generation 2 of the Nova Sonic class. [as-of 2026-12-22] It is the previous generation: [Nova 2.5 Sonic](nova-2-5-sonic.md) succeeded it on 2026-10-05 [L: bedrock-card-nova-2-5-sonic]. Its Bedrock card still shows it as Active [L: bedrock-card-nova-2-sonic]. It listens and speaks over one Amazon Bedrock bidirectional stream. It has been generally available since 2025-12-02, and it replaced [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md). Amazon updated it in place in March 2026 and in May 2026 without a new model id [L: bedrock-card-nova-2-sonic, nova2-whats-new, nova2-release-notes].
 
-Evidence tags: L is Amazon's own text, M is an independent measurement, A is one practitioner's or one outlet's report. Advice that holds for both generations is in the [Amazon README](README.md). This file says what is specific to Nova 2 Sonic.
+Evidence tags: L is Amazon's own text, M is an independent measurement, A is one practitioner's or one outlet's report. API rules that the Sonic models share are in the [Amazon README](README.md). This file says what is specific to Nova 2 Sonic.
 
 ## At a glance
 
@@ -65,7 +69,7 @@ Evidence tags: L is Amazon's own text, M is an independent measurement, A is one
 | Reasoning control | none |
 | Price | $3 in / $12 out per Mtok; AWS Price List, Amazon Bedrock, on-demand, US East (N. Virginia), published 2026-10-03. Speech input $0.003 per 1,000 tokens ($3.00 per million). Speech output $0.012 per 1,000 ($12.00 per million). Text input $0.33 per million and text output $2.75 per million. AWS says text tokens apply to transcription, tool calls, grounding and chat history [aws-price-list, nova-pricing-page]. Other Regions: eu-north-1 speech $2.91 in and $11.65 out; ap-northeast-1 speech $3.63 in and $14.52 out; us-west-2 speech the same as us-east-1 [aws-price-list]. Artificial Analysis converts this to $0.27 per hour of input audio and $1.08 per hour of output audio [aa-speech-to-speech]. AWS does not state how many tokens one second of speech uses. |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech Reasoning (Big Bench Audio, 1,000 audio questions): 88 (leaderboard row 'Nova 2.0 Sonic (Mar 2026)'; the leaderboard shows the integer, Artificial Analysis speech-to-speech evaluation, independent) [aa-speech-to-speech](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis Speech Agent Arena preference Elo: 974 (leaderboard row 'Nova 2.0 Sonic (Mar 2026)'; Elo anchored with GPT Realtime 1.5 at 1000, Artificial Analysis speech-to-speech evaluation, independent) [aa-speech-to-speech](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis Speech Agent Arena task success rate: 57.1 (leaderboard row 'Nova 2.0 Sonic (Mar 2026)', Artificial Analysis speech-to-speech evaluation, independent) [aa-speech-to-speech](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis time to first audio on Big Bench Audio (seconds; lower is better): 1.14 (leaderboard row 'Nova 2.0 Sonic (Mar 2026)', Artificial Analysis speech-to-speech evaluation, independent) [aa-speech-to-speech](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning), consultancy write-up: 87.0 (reported in an AWS-blog post by a consultancy; run settings not stated, Big Bench Audio, as reported by the consultancy, third-party-vendor) [aws-blog-voice-agent](https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic/); LLM-judge overall score, one dealership voice-agent scenario (scale 1 to 5), baseline prompt: 2.7 (a consultancy's own test; 3.8 after two prompt revisions; Nova Sonic v1 scored 2.4 on the same test, consultancy's LLM-judge pipeline, third-party-vendor) [aws-blog-voice-agent](https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic/) |
+| Other benchmarks | Artificial Analysis Speech Reasoning (Big Bench Audio, 1,000 audio questions): 88 (leaderboard row 'Nova 2.0 Sonic (Mar 2026)'; the leaderboard shows the integer, Artificial Analysis speech-to-speech evaluation, independent) [aa-speech-to-speech](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis Speech Agent Arena preference Elo: 970 (leaderboard row 'Nova 2.0 Sonic (Mar 2026)'; Elo anchored with GPT Realtime 1.5 at 1000; the page showed 974 on 2026-10-03, Artificial Analysis speech-to-speech evaluation, independent) [aa-arena](https://artificialanalysis.ai/speech-to-speech/arena); Artificial Analysis Speech Agent Arena task success rate: 64.7 (leaderboard row 'Nova 2.0 Sonic (Mar 2026)'; the page showed 57.1 on 2026-10-03, Artificial Analysis speech-to-speech evaluation, independent) [aa-arena](https://artificialanalysis.ai/speech-to-speech/arena); Artificial Analysis time to first audio on Big Bench Audio (seconds; lower is better): 1.14 (leaderboard row 'Nova 2.0 Sonic (Mar 2026)', Artificial Analysis speech-to-speech evaluation, independent) [aa-speech-to-speech](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning), consultancy write-up: 87.0 (reported in an AWS-blog post by a consultancy; run settings not stated, Big Bench Audio, as reported by the consultancy, third-party-vendor) [aws-blog-voice-agent](https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic/); LLM-judge overall score, one dealership voice-agent scenario (scale 1 to 5), baseline prompt: 2.7 (a consultancy's own test; 3.8 after two prompt revisions; Nova Sonic v1 scored 2.4 on the same test, consultancy's LLM-judge pipeline, third-party-vendor) [aws-blog-voice-agent](https://aws.amazon.com/blogs/machine-learning/how-loka-built-a-natural-low-latency-voice-agent-with-amazon-nova-2-sonic/) |
 | Prompting guides | [docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-system-prompts.html](https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-system-prompts.html); [docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.html](https://docs.aws.amazon.com/nova/latest/nova2-userguide/using-conversational-speech.html); [docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.html](https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-turn-taking.html); [docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-tool-configuration.html](https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-tool-configuration.html) |
 | System card | [docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html) |
 | Model page | [docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html) |
@@ -158,6 +162,8 @@ From [Nova Sonic](https://github.com/rajasdevel/outcomebound-research/blob/fbfab
 
 A consultancy's test in an AWS-blog post gave 2.7 for v2 and 2.4 for v1 with the same baseline prompt, on a 1 to 5 scale judged by a model [A: aws-blog-voice-agent].
 
+**To the next generation [as-of 2026-12-22].** AWS says [Nova 2.5 Sonic](nova-2-5-sonic.md) has the same API surface, voices and languages, and that migration is mainly a change of model id (to amazon.nova-2-5-sonic) and prompt tuning. It follows instructions more literally and answers more briefly ([migration guide](https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Getting_Started_and_Migrating_to_Nova_2.5_Sonic.md), read 2026-12-22) [L: nova25-migration]. Its card gives a context window of 256K tokens, against 1M here [L: bedrock-card-nova-2-5-sonic]. For prices, see the [2.5 file](nova-2-5-sonic.md).
+
 ## What the system card reports
 
 AWS calls it an AI service card. It applies to the release of 2025-12-02 and covers use through the Bedrock bidirectional streaming API and the console playground [L: nova2-service-card].
@@ -172,16 +178,16 @@ The card was not updated for the 2026 refreshes in the text read. The refresh re
 
 ## Behaviour observed in practice
 
-- Artificial Analysis (the March 2026 version): speech reasoning 88, arena preference Elo 974, task success rate 57.1, time to first audio 1.14 seconds. The page shows no conversational dynamics or agentic score, so the model has no Speech to Speech Index value [M: aa-speech-to-speech].
+- Artificial Analysis (the March 2026 version): speech reasoning 88 and time to first audio 1.14 seconds. [as-of 2026-12-22] The arena page shows preference Elo 970 and task success rate 64.7% (974 and 57.1 on 2026-10-03) [M: aa-arena]. The page shows no conversational dynamics or agentic score, so the model has no Speech to Speech Index value [M: aa-speech-to-speech].
 - A consultancy's AWS-blog post reports speech reasoning 87.0 and 1.39 seconds to first audio on the same Big Bench Audio set, and says the model costs about $0.27 per hour of input audio. In its LLM-judge test, a first prompt revision raised the overall score from 2.7 to 3.1 and a second to 3.8. Its changes were templated variables, bullets under labelled headings, behaviour examples and a checklist before each reply [A: aws-blog-voice-agent].
 - The tool-calling report in the Tools section is from a practitioner [A: gh-livekit-4887].
 
 ## Benchmarks
 
-Independent (Artificial Analysis speech-to-speech leaderboard, March 2026 version, read 2026-10-03) [M: aa-speech-to-speech]:
+Independent (Artificial Analysis speech-to-speech leaderboard, March 2026 version, read 2026-10-03 unless a line says otherwise) [M: aa-speech-to-speech]:
 
 - Speech reasoning (Big Bench Audio): 88.
-- Arena preference Elo: 974. Task success rate: 57.1.
+- Arena preference Elo: 970. Task success rate: 64.7% [as-of 2026-12-22] [M: aa-arena]. On 2026-10-03 they were 974 and 57.1.
 - Time to first audio: 1.14 seconds.
 
 Third party: Big Bench Audio 87.0, as reported by a consultancy in an AWS blog post [A: aws-blog-voice-agent]. Maker-reported: AWS gives percentage cuts in errors for its refreshes, on internal data sets, and no benchmark scores in the pages read [L: nova2-release-notes].
@@ -191,7 +197,7 @@ No SWE-Bench Pro, Terminal-Bench, Artificial Analysis Intelligence Index, Coding
 ## Open questions
 
 - How the refreshed model (March and May 2026) compares with the March 2026 version that Artificial Analysis tested.
-- Whether Amazon will announce an end-of-life date after the floor of 2026-12-02.
+- When Amazon will announce an end-of-life date. The floor of 2026-12-02 has passed, and the card gave no date on 2026-12-22.
 - How many voices the model has: the service card says eighteen and twenty-two, and the language-support page lists 16 ids.
 - Whether Guardrails and abuse detection apply to this model.
 - Whether the us. and global. inference ids that the inference page of the Nova 2 guide lists work, since the Bedrock card says they are not supported [L: nova2-core-inference, bedrock-card-nova-2-sonic].
@@ -199,9 +205,9 @@ No SWE-Bench Pro, Terminal-Bench, Artificial Analysis Intelligence Index, Coding
 
 ## Sources
 
-Each source id used above, its kind (L Amazon, M independent measurement, A practitioner) and the day it was read. All were read on 2026-10-03.
+Each source id used above, its kind (L Amazon, M independent measurement, A practitioner) and the day it was read. All were read on 2026-10-03 unless a line says otherwise.
 
-- bedrock-card-nova-2-sonic (L, read 2026-10-03): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html
+- bedrock-card-nova-2-sonic (L, read 2026-10-03, read again 2026-12-22): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html
 - nova2-whats-new (L, read 2026-10-03): https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-nova-2-sonic-real-time-conversational-ai
 - nova2-release-notes (L, read 2026-10-03): https://docs.aws.amazon.com/nova/latest/nova2-userguide/release-notes.html
 - nova2-sonic-prompts (L, read 2026-10-03): https://docs.aws.amazon.com/nova/latest/nova2-userguide/sonic-system-prompts.html
@@ -223,3 +229,6 @@ Each source id used above, its kind (L Amazon, M independent measurement, A prac
 - nova1-voices (L, read 2026-10-03): https://docs.aws.amazon.com/nova/latest/userguide/available-voices.html
 - repost-inconsistent-tools (A, read 2026-10-03): https://repost.aws/questions/QUhD4OjsK5TWaZCmhkV44Glg/nova-sonic-inconsistent-tool-calling
 - nova2-core-inference (L, read 2026-10-03): https://docs.aws.amazon.com/nova/latest/nova2-userguide/core-inference.html
+- bedrock-card-nova-2-5-sonic (L, read 2026-12-22): https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html
+- nova25-migration (L, read 2026-12-22): https://github.com/aws-samples/amazon-ai-samples/blob/main/speech-to-speech/amazon-nova-2.5-sonic/Getting_Started_and_Migrating_to_Nova_2.5_Sonic.md
+- aa-arena (M, read 2026-12-22): https://artificialanalysis.ai/speech-to-speech/arena

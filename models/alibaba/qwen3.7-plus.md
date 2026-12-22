@@ -27,6 +27,7 @@ sources:
   - https://docs.qwencloud.com/developer-guides/tool-calling/function-calling
   - https://docs.qwencloud.com/developer-guides/multimodal/vision
   - https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-22)
 ---
 
 # Qwen3.7-Plus
@@ -36,7 +37,8 @@ on 2026-06-01. It is closed, takes text, images and video, has a 1M-token contex
 cost-effective Qwen3.7 model with upgraded vision-language and "multimodal interactive hybrid agent" abilities
 [qwencloud-page-plus] [qwencloud-changelog]. QwenCloud's model-selection page recommends it as the balanced
 choice for coding in Claude Code or OpenClaw and for office tasks. QwenCloud's changelog lists no Qwen3.8-Plus up to
-2026-10-02, so it is still the newest Plus model [qwencloud-changelog] [qwencloud-models]. Family-wide rules are in the
+2026-10-02, so it is still the newest Plus model [qwencloud-changelog] [qwencloud-models]. [as-of 2026-12-22] The changelog also lists no
+Qwen4 Plus. The newer flagship is [Qwen4-Max](qwen4-max.md), in another class [qc-changelog-1222]. Family-wide rules are in the
 [Alibaba README](README.md).
 
 ## At a glance
@@ -183,8 +185,8 @@ later cards are in the card; Alibaba has not published a Plus table of its own.
 - A vendor table for Plus itself, and the model's size.
 - The effort levels accepted, if any.
 - The output cap (131K or 64k) and the price above 256K input.
-- Whether a 3.8 Plus will ship; Qwen 4 Plus is reported only from a secondary write-up of the Apsara conference
-  [versely-apsara].
+- Whether a 3.8 Plus or a Qwen 4 Plus will ship. [as-of 2026-12-22] Neither is listed [qc-changelog-1222]; a Qwen 4 Plus is reported
+  only from a secondary write-up of the Apsara conference [versely-apsara].
 
 ## Sources
 - [qwencloud-page-plus] https://www.qwencloud.com/models/qwen3.7-plus (kind L, read 2026-10-03)
@@ -213,3 +215,4 @@ later cards are in the card; Alibaba has not published a Plus table of its own.
 - [qwencloud-fn-calling] https://docs.qwencloud.com/developer-guides/tool-calling/function-calling (kind L, read 2026-10-03)
 - [qwencloud-vision] https://docs.qwencloud.com/developer-guides/multimodal/vision (kind L, read 2026-10-03)
 - [qwencloud-cache] https://docs.qwencloud.com/developer-guides/run-and-scale/context-cache (kind L, read 2026-10-03)
+- [qc-changelog-1222] https://docs.qwencloud.com/changelog/models (kind L, read 2026-12-22)

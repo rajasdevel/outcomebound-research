@@ -30,6 +30,8 @@ sources:
   - https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt (read 2026-12-22)
   - https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md (read 2026-12-22)
   - https://docs.mistral.ai/llms/inference/conversations/reasoning/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/llms/studio/audio/text-to-speech/generate-speech/llms.txt (read 2026-12-22)
 ---
 
 # Mistral API
@@ -42,7 +44,7 @@ Mistral AI, a French company, trains its own models and sells them through its h
 
 [as-of 2026-12-22] The models overview lists Mistral Large 4 (version 26.10), Mistral 5 Flash and Nano (public preview from 2026-12-17), Mistral Small 4, Ministral 3 in 14B, 8B and 3B sizes, third-party models (Z.ai GLM 5.4, GLM 5.3 and GLM 5.3 Flash, and DeepSeek V4.1 Flash 1017), OCR 4.1 and OCR 3, Voxtral 3.0 and 3.1 transcription and text-to-speech models and Voxtral Small, Codestral Embed, Mistral Embed, two safety models (Shieldstral and Mistral Moderation 2) and four Timestral time-series models, among other entries. Large 4's model page gives General Availability, with `mistral-large-latest` among its ids. The deprecation table gives Mistral Large 3 (25.12) and Mistral Medium 3.5 (26.04) a deprecation date of 2026-10-31 and a retirement date of 2027-04-30, with Large 4 as the alternative, and gives Codestral 2026-11-30 and 2026-12-31 with no alternative. [models-1222, release-m5-1222, large-4-1222] The 2026-10-31 reading recorded Large 4 in public preview under the Mistral Ecosystem Open Weight License, Apache 2.0 for Small 4 and Ministral 3, and MIT for the third-party models then listed. [models-1031, large-4]
 
-[as-of 2026-12-22] A Voxtral 3.1 audio family went into public preview on 2026-12-21. [index-1222]
+[as-of 2026-12-22] A Voxtral 3.1 audio family went into public preview on 2026-12-21: three transcription models and Voxtral Mini TTS 3.1. The TTS model is served by `POST /v1/audio/speech` and the realtime WebSocket `wss://api.mistral.ai/v1/audio/speech/realtime`, at US$13 per million input characters. The transcription models are priced per minute: US$0.0035 (Mini), US$0.004 (Small) and US$0.008 (Mini Realtime). [index-1222, rel31-1222]
 
 | Model file | Overview entry |
 | --- | --- |
@@ -52,9 +54,10 @@ Mistral AI, a French company, trains its own models and sells them through its h
 | [Mistral Medium 3.5](../models/mistral/mistral-medium-3-5.md) | Medium 3.5, version 26.04, Modified MIT licence label; deprecated, retires 2027-04-30 |
 | [Mistral Large 3](../models/mistral/mistral-large-3.md) | Large 3, version 25.12, Apache 2.0; deprecated, retires 2027-04-30 |
 | [Mistral Small 4](../models/mistral/mistral-small-2603.md) | Small 4, version 26.03, Apache 2.0 (the file uses the date-style id) |
+| [Voxtral TTS 3.1](../models/mistral/voxtral-mini-tts-3-1.md) | [as-of 2026-12-22] version 3.1, public preview from 2026-12-21, id `voxtral-mini-tts-3-1`, US$13 per million characters [rel31-1222] |
 | [Voxtral TTS 3](../models/mistral/voxtral-mini-tts-3-0.md) | [as-of 2026-10-31] Voxtral TTS 3, version 3.0, Premier; public preview from 2026-10-20, id `voxtral-mini-tts-3-0`, US$13 per million characters [tts3, pricing-1031] |
 
-[as-of 2026-12-22] Ids follow `name-major-minor`, a fixed version; Public Preview models use this form too, so the form does not show General Availability. A `name-major` alias points to the latest minor version of that major generation, and a `name-latest` alias points to the latest version across generations. Behaviour and price can change silently through an alias, and Mistral advises pinning a major-minor id. [lifecycle-1222] Models that are not in scope (Ministral, Codestral (deprecated [as-of 2026-12-22]), OCR, the Voxtral speech-to-text models, embeddings) have no file; [as-of 2026-10-31] Voxtral TTS 3 is in scope as a voice actor model. The Voxtral 3 transcription models are priced per minute of input audio: US$0.0035 (Mini Transcribe 3), US$0.004 (Small Transcribe 3) and US$0.008 (Mini Transcribe Realtime 3) [pricing-1031].
+[as-of 2026-12-22] Ids follow `name-major-minor`, a fixed version; Public Preview models use this form too, so the form does not show General Availability. A `name-major` alias points to the latest minor version of that major generation, and a `name-latest` alias points to the latest version across generations. Behaviour and price can change silently through an alias, and Mistral advises pinning a major-minor id. [lifecycle-1222] Models that are not in scope (Ministral, Codestral (deprecated [as-of 2026-12-22]), OCR, the Voxtral speech-to-text models, embeddings) have no file; [as-of 2026-12-22] Voxtral TTS 3 and 3.1 are in scope as voice actor models. The Voxtral 3 transcription models are priced per minute of input audio: US$0.0035 (Mini Transcribe 3), US$0.004 (Small Transcribe 3) and US$0.008 (Mini Transcribe Realtime 3) [pricing-1031].
 
 [as-of 2026-10-31] **Voice Agents.** On 2026-10-20 the changelog adds Voice Agents, a managed real-time pipeline (capture, transcription, a chat model, speech and playback) driven by the Voice Agents SDK, with browser, custom-audio and telephony interfaces. It is billed per minute of conversation: US$0.04 with Mistral Small 4 and US$0.08 with larger models. It has no model id of its own and no card; the [maker README](../models/mistral/README.md) describes it [changelog-1031, voice-agents, pricing-1031]. The lineage and lifecycle rules are in the [maker README](../models/mistral/README.md).
 
@@ -82,15 +85,15 @@ First-party, so this is what the API itself offers; the parameter and tool list 
 
 ## Pricing
 
-Per token, with input and output counted separately, plus separate units for OCR (per 1,000 pages), speech (per minute) and tool calls. Batch is 50 percent cheaper, cached input up to 90 percent cheaper, regional endpoints cost 1.1 times list on tokens and cache operations, and Priority Tier costs 1.75 times. A free plan includes a monthly API credit (the pricing page says $10) and limited Vibe access. A monthly spend cap can be set per organisation and per workspace, and reaching the organisation cap can suspend API access until the next month or until an admin raises it. Per-model list prices are on the model cards. [pricing, regional, priority, limits]
+Per token, with input and output counted separately, plus separate units for OCR (per 1,000 pages), speech ([as-of 2026-12-22] transcription per minute, speech synthesis per million characters [rel31-1222]) and tool calls. Batch is 50 percent cheaper, cached input up to 90 percent cheaper, regional endpoints cost 1.1 times list on tokens and cache operations, and Priority Tier costs 1.75 times. A free plan includes a monthly API credit (the pricing page says $10) and limited Vibe access. A monthly spend cap can be set per organisation and per workspace, and reaching the organisation cap can suspend API access until the next month or until an admin raises it. Per-model list prices are on the model cards. [pricing, regional, priority, limits]
 
 ## Limits and data
 
 - **Rate limits.** Three dimensions: requests per second, tokens per minute (input plus output) and tokens per month. Limits are per model. Tiers unlock on cumulative billed usage, not on prepaid credit: Free by default, Tier 1 on enabling pay-as-you-go, Tier 2 above 20 euros or dollars billed, Tier 3 above 100, Tier 4 above 500, and custom limits above 2,000 by contacting support. The help page says rate limits are set for the organisation and apply across all its workspaces, and that adding prepaid credit does not raise them. Audio has limits in audio seconds per minute and per month, and OCR in pages per minute. [tiers, limits]
 - **Regions.** Data is stored in the EU by default; the EU and US regional endpoints process inference within that geography at a 10 percent premium, while control-plane data (account, keys, billing, analytics) stays outside the chosen region. Some features cause temporary transfers outside the EU (the help page points to the Trust Center for the subprocessor list), and Enterprise customers can ask for some of them to be switched off. [where, regional]
-- **Preview models.** [as-of 2026-12-22] Public Preview models, Mistral 5 among them, support neither Zero Data Retention nor opting out of data collection. [lifecycle-1222]
+- **Preview models.** [as-of 2026-12-22] Public Preview models, Mistral 5 and the Voxtral 3 and 3.1 speech models among them, support neither Zero Data Retention nor opting out of data collection. [lifecycle-1222]
 - **Retired ids.** [as-of 2026-12-22] A request fails with 400, or goes to the listed replacement and is billed at its price (403 if the tier lacks it). [lifecycle-1222]
-- **Retention and training.** On the free plans, inputs and outputs may be used to train models by default; paid accounts can opt out in the Admin panel under Privacy (the API and Vibe toggles are separate), and the help page does not state the paid default. Retention periods are set by the privacy policy and the help pages list account and technical data periods rather than a prompt-retention figure. Zero data retention is available on paid plans for stateless calls (chat completions, FIM, embeddings, moderations, classifications, OCR, speech and transcription), on request and at Mistral's discretion, and does not cover agents, conversations, libraries, the Files API or batch files, nor Labs models. Thumbs-up or thumbs-down feedback authorises use of the rated input and output on every plan. ZDR and the training opt-out are separate controls. [train, optout, retention, zdr]
+- **Retention and training.** On the free plans, inputs and outputs may be used to train models by default; paid accounts can opt out in the Admin panel under Privacy (the API and Vibe toggles are separate), and the help page does not state the paid default. Retention periods are set by the privacy policy and the help pages list account and technical data periods rather than a prompt-retention figure. Zero data retention is available on paid plans for stateless calls (chat completions, FIM, embeddings, moderations, classifications, OCR, speech and transcription), on request and at Mistral's discretion, and does not cover agents, conversations, libraries, the Files API or batch files, nor Labs models. [as-of 2026-12-22] It also does not cover Public Preview models, so not the Voxtral speech models while they are in preview [lifecycle-1222]. Thumbs-up or thumbs-down feedback authorises use of the rated input and output on every plan. ZDR and the training opt-out are separate controls. [train, optout, retention, zdr]
 
 ## Notes for agents and harnesses
 
@@ -100,6 +103,7 @@ Per token, with input and output counted separately, plus separate units for OCR
 - **Regional trade-off.** Choosing the EU or US endpoint removes Agents, Batch, Files and every built-in tool except function calling. [regional]
 - **Spend cap.** A monthly cap can switch the API off until the next month, and the errors that follow are not transient. [limits]
 - **Priority fallback.** With `service_tier: "auto"` the usage object reports which tier served the call. [priority]
+- **Speech marking.** [as-of 2026-12-22] `watermarking: true` on a speech request marks the audio as AI-generated; it is off by default. [generate-1222]
 - **Stateless ZDR.** Zero retention applies to stateless calls only, so an agent or conversation design that stores state on Mistral's side is outside it. [zdr]
 
 ## Sources
@@ -132,4 +136,6 @@ Per token, with input and output counted separately, plus separate units for OCR
 | responses-1222 | https://docs.mistral.ai/llms/inference/conversations/responses/llms.txt | L | 2026-12-22 |
 | lifecycle-1222 | https://docs.mistral.ai/llms/inference/model-lifecycle/llms.txt | L | 2026-12-22 |
 | hf-m5-1222 | https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md | L | 2026-12-22 |
+| rel31-1222 | https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt | L | 2026-12-22 |
+| generate-1222 | https://docs.mistral.ai/llms/studio/audio/text-to-speech/generate-speech/llms.txt | L | 2026-12-22 |
 | reasoning-1222 | https://docs.mistral.ai/llms/inference/conversations/reasoning/llms.txt | L | 2026-12-22 |

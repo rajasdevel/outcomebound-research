@@ -23,14 +23,17 @@ sources:
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://dev.meta.ai/docs/muse-glimmer (read 2026-12-22)
+  - https://artificialanalysis.ai/models/muse-glimmer (read 2026-12-22)
 ---
 
 # Muse Glimmer 30B
 
 Muse Glimmer 30B is an open-weight model from Meta (Apache-2.0), a dense transformer of about 29.6 billion parameters
 including a perception encoder of about 1.8 billion, released on 2026-08-10. It is distilled from Muse Spark and built
-for agents that run locally on a single consumer GPU or a Mac: tool use, long tasks and recovery from failed calls. It is the only model in its class and
-has no earlier generation. Unlike [Muse Spark](muse-spark-1.3.md), Meta's API does not serve it, so every setting
+for agents that run locally on a single consumer GPU or a Mac: tool use, long tasks and recovery from failed calls. It is version 1.0 of the class and has no
+earlier generation. [as-of 2026-12-22] [Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b.md), released 2026-12-18, succeeds
+it, and Meta recommends 1.5 for new work; 1.0 stays available to download [meta-glimmer-versions]. Unlike [Muse Spark](muse-spark-1.3.md), Meta's API does not serve it, so every setting
 below applies to self-hosted or third-party-hosted copies. Meta-wide context is on the [Meta page](README.md).
 
 ## At a glance
@@ -194,7 +197,8 @@ prompt wording, so the sections on wording say what Meta does not cover.
 
 ### Migrating from the previous generation
 
-There is no earlier Muse Glimmer. A prompt moved over from Muse Spark changes in these ways: the reasoning level is set in
+There is no earlier Muse Glimmer. For the move from this version to 1.5, which has a new chat format, see the
+[1.5 file](muse-glimmer-1.5-30b.md#migrating-from-the-previous-generation). A prompt moved over from Muse Spark changes in these ways: the reasoning level is set in
 the system prompt or template, not by an API field; tool calls follow the template's recipient format with the parser
 flags above; there is no 1-million-token window, audio or built-in search, and video is handled only as separate frames; and sampling values are not optional,
 since Meta recommends 1.0, 0.95 and 64 [hf-glimmer, meta-glimmer-prompting].
@@ -242,7 +246,8 @@ a system card. This is what the card says [hf-glimmer]:
 
 Independent (Artificial Analysis, class M):
 
-- Intelligence Index v4.3.2: 17 at `high`, 59 million output tokens, $0.06 a task [aa-glimmer].
+- Intelligence Index v4.3.2: 17 at `high`, 59 million output tokens, $0.06 a task [aa-glimmer]. [as-of 2026-12-22] The
+  same page now shows 6 under v5.1, a different index version [aa-glimmer-1222].
 - Components: AA-Briefcase 472, GDPval-AA v2.1 791, AutomationBench-AA 7%, Terminal-Bench 4.0 1%, SciCode 45%, Humanity's
   Last Exam 22%, GDP.pdf 10%, CritPt 3%, AA-Omniscience -33, AA-LCR 83% [aa-compare-glimmer].
 - Scale's SWE-Bench Pro (public V2) board, METR's time horizon and the tbench.ai board hold no entry for it
@@ -266,7 +271,6 @@ score) [hf-glimmer, meta-glimmer-methodology]:
 - Whether the model makes parallel tool calls: Meta's guide and its vLLM recipe disagree.
 - Quality of long tool-call runs on 4-bit builds; Meta's 0.2% and 1.0% losses are averages over 15 benchmarks.
 - Refusal, over-refusal and safety behaviour of the open weights without a guardrail layer; Meta publishes none.
-- Whether Meta will number later Glimmer generations.
 
 ## Sources
 
@@ -290,3 +294,8 @@ Read on 2026-10-03; kinds L lab, M independent measurement, A practitioner or pr
 - [scale-swe-pro-v2] Scale SWE-Bench Pro (public V2) leaderboard, read 2026-10-03. M. https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
 - [metr-horizons] METR time horizons, last update 2026-05-08. M. https://metr.org/time-horizons/
 - [tbench-4-leaderboard] Terminal-Bench 4.0 leaderboard (rows did not render). M. https://www.tbench.ai/leaderboard/terminal-bench/4.0
+
+Read on 2026-12-22:
+
+- [meta-glimmer-versions] Muse Glimmer overview, both versions. L. https://dev.meta.ai/docs/muse-glimmer
+- [aa-glimmer-1222] Artificial Analysis, Muse Glimmer (high). M. https://artificialanalysis.ai/models/muse-glimmer

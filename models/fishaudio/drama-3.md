@@ -49,13 +49,13 @@ Fish Audio Drama 3 (`drama-3`) is a speech synthesis model built to be directed,
 | Voice input audio | hosted: reference audio for cloning, and recordings for the infill endpoint; text carries directions and tags |
 | Voice output audio | wav, pcm, mp3 (64, 128 or 192 kbps) and opus (automatic by default, or 24 to 64 kbps); sample rate is the format default (44.1 kHz, 48 kHz for opus) unless set [openapi] |
 | Voices | Voice Library voices, saved voice models or inline reference audio; up to 16 speaker tags in the open weights [hf-card] |
-| Voice languages | language list for the hosted model not published; the weights card tags more than 80 language codes, including en, zh, ja, ko, es, pt, ar, ru, fr, de [hf-card] |
+| Voice languages | the sources read give no language list for the hosted model; the weights card tags 83 language codes, including en, zh, ja, ko, es, pt, ar, ru, fr, de [hf-card] |
 | Turn detection | unknown |
 | Interruption | unknown |
 | Voice latency | Self-hosted, one H200, streaming, concurrency 1: time to first audio p50 88.9 ms (maker) [hf-card]. Cekura, preview entry: 321 ms non-streaming, 650 ms streaming median [cekura]. Artificial Analysis: time to first audio 260 ms average, 257 ms median, page data, last 7 days [aa] |
 | Session limit | unknown |
 | Reasoning control | none |
-| Price | unknown per Mtok; US$50.00 per 1M UTF-8 bytes of input text (the US$10 launch price ended 2026-12-14) [pricing]. Artificial Analysis lists US$15 per 1M characters [aa]; Cekura lists US$50 per 1M characters [cekura] |
+| Price | unknown per Mtok; US$50.00 per 1M UTF-8 bytes of input text; pronunciation dictionary alias rules can change the billed length (the US$10 launch price ended 2026-12-14) [pricing]. Artificial Analysis lists US$15 per 1M characters [aa]; Cekura lists US$50 per 1M characters [cekura] |
 | Key benchmarks | none recorded |
 | Other benchmarks | Artificial Analysis quality Elo (text to speech, Provider Voice page): 1279.35 (blind listener votes; 95% interval 1265.35 to 1293.35; leaderboard data as read; read from the page's data, Artificial Analysis Speech Arena, independent) [aa](https://artificialanalysis.ai/text-to-speech); Artificial Analysis Pronunciation Robustness (English, percent of spans passed): 94.6 (human reviewers, 2041 of 2157 spans, one voice (Dax), prompts sent as written; read from the page's data; voice name from the methodology page [aa-method], Artificial Analysis, independent) [aa](https://artificialanalysis.ai/text-to-speech); Cekura text to speech: hard parts read right (percent): 97.3 (entry labelled Drama 3 (preview); voice Delia; speech-to-text estimate; numbers and shorthand subscore 95; 104 sentences, three reads; page updated 2026-12-03, Cekura CK-TTS Auto, independent) [cekura](https://benchmarks.cekura.ai/text-to-speech); Cekura text to speech: predicted naturalness (out of 5): 4.54 (entry labelled Drama 3 (preview); predicted listening score, Cekura CK-TTS Auto, independent) [cekura](https://benchmarks.cekura.ai/text-to-speech); Step-Audio-Edit style accuracy after three revisions (percent): 81.8 (voice-cloned takes revised by a note; judged by Gemini-2.5-Pro, maker's run of the benchmark protocol, maker) [report](https://arxiv.org/abs/2610.18010); Step-Audio-Edit emotion accuracy after three revisions (percent): 58.2 (voice-cloned takes revised by a note; judged by Gemini-2.5-Pro; Step-Audio-EditX reports 69.3, maker's run of the benchmark protocol, maker) [report](https://arxiv.org/abs/2610.18010) |
 | Prompting guides | [docs.fish.audio/features/text-to-speech/drama-3](https://docs.fish.audio/features/text-to-speech/drama-3); [docs.fish.audio/features/text-to-speech/audio-infill](https://docs.fish.audio/features/text-to-speech/audio-infill); [docs.fish.audio/developer-guide/core-features/emotions](https://docs.fish.audio/developer-guide/core-features/emotions); [docs.fish.audio/developer-guide/core-features/fine-grained-control](https://docs.fish.audio/developer-guide/core-features/fine-grained-control) |
@@ -169,10 +169,15 @@ In the report's Table 9 the same judge scored style accuracy at 81.8% against 63
 
 **Licence (deployment constraint).** The `LICENSE` file is the Fish Audio Community License 1.0 (2026-10-13). It names Drama 3 as a covered model and calls the Fish Audio Research License the licence of the S2-Pro weights. The weights card's text also names the Community License; only its metadata tag says `fish-audio-research-license` [hf-license] [hf-card]. The file says [hf-license]:
 
-- Research and non-commercial use are free. Commercial use is free for licensees with annual revenue below US$500,000.
-- A hosted speech service for third parties needs a separate licence at any revenue.
-- Products must show Built with Fish Audio.
-- It forbids imitating an identifiable person's voice without consent or another legal right, deceptive impersonation, removing watermarks, and training other speech or foundation models on the model or its output.
+- Research and non-commercial use are free.
+- Commercial use is free only while revenue is below US$500,000. The test counts the gross revenue of the licensee and its affiliates together, from all sources, over the prior 12 months (section III(a)).
+- Client work: to deploy, host or run the materials for a particular client, or to give a client a copy, the client's revenue must also be below the threshold. This does not apply if you deliver only output that you generate, or if you offer your own generally available product to users who get no copy (III(a)).
+- On reaching the threshold, notify Fish Audio within 30 days. Commercial uses already made on that date can continue for 90 days, then need a separate licence. The free licence applies again if revenue falls below the threshold (III(b)).
+- A Hosted Service needs a separate licence at any revenue and for any purpose (III(c)). It means making the materials available to third parties so that they generate speech or other audio from text, audio or voice samples that they supply: through an API, SDK or model hosting, or a site, app or feature mainly for text to speech, voiceover, voice generation or cloning.
+- Not a Hosted Service: speech for content that you create, select or control, or that your own product generates, delivered in or with your product; a production service where you direct each generation and deliver only finished output, without self-serve or automated access; and a free, non-commercial research or demonstration service that is not offered as production.
+- Products and services that use the model must show Built with Fish Audio. Distributed copies must carry the licence and its notice file (IV(a)).
+- It forbids, among other things, imitating an identifiable person's voice without consent or another legal right, impersonation to deceive, defraud or harass, unlawful telemarketing or robocalls, sexual content with a minor or with a real person's voice without consent, and removing watermarks (IV(b)). Breaking IV(b) ends the licence at once.
+- It also forbids using the model or its output to train other foundation or speech-generation models. Training detectors of synthetic audio is allowed. Voice generation offered to third parties must bind them to the same restrictions (IV(b)).
 
 For the hosted service, the website terms let Fish Audio train models on usage data and content [terms].
 
@@ -191,7 +196,7 @@ Maker: the report tables above [report]; self-hosted on one H200, time to first 
 
 **Open weights.** 35B parameters, 3B active per token, up to 16 speaker tags per text; SGLang-Omni or vLLM-Omni [hf-card].
 
-**Price.** US$50.00 per 1M UTF-8 bytes; the US$10 launch price ended on 2026-12-14 [pricing]. Artificial Analysis lists US$15 per 1M characters [aa], and Cekura lists US$50 per 1M characters [cekura].
+**Price.** US$50.00 per 1M UTF-8 bytes of input text. Pronunciation dictionary alias rules can change the billed length: the bill counts the text after replacement [pricing] [dict]. The US$10 launch price ended on 2026-12-14 [pricing]. Artificial Analysis lists US$15 per 1M characters [aa], and Cekura lists US$50 per 1M characters [cekura].
 
 ## Open questions
 

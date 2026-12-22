@@ -31,7 +31,7 @@
     "output_audio": "wav, pcm, mp3 (64, 128 or 192 kbps) and opus (automatic by default, or 24 to 64 kbps); sample rate is the format default (44.1 kHz, 48 kHz for opus) unless set [openapi]",
     "voices": "Voice Library voices, saved voice models or inline reference audio; up to 16 speaker tags in the open weights [hf-card]",
     "languages": [
-      "language list for the hosted model not published; the weights card tags more than 80 language codes, including en, zh, ja, ko, es, pt, ar, ru, fr, de [hf-card]"
+      "the sources read give no language list for the hosted model; the weights card tags 83 language codes, including en, zh, ja, ko, es, pt, ar, ru, fr, de [hf-card]"
     ],
     "turn_detection": null,
     "interruption": null,
@@ -47,7 +47,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "US$50.00 per 1M UTF-8 bytes of input text (the US$10 launch price ended 2026-12-14) [pricing]. Artificial Analysis lists US$15 per 1M characters [aa]; Cekura lists US$50 per 1M characters [cekura]"
+    "notes": "US$50.00 per 1M UTF-8 bytes of input text; pronunciation dictionary alias rules can change the billed length (the US$10 launch price ended 2026-12-14) [pricing]. Artificial Analysis lists US$15 per 1M characters [aa]; Cekura lists US$50 per 1M characters [cekura]"
   },
   "benchmarks": [
     {

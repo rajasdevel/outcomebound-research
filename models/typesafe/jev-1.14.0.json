@@ -54,6 +54,24 @@
       "measured_by": "maker",
       "source": "ts-jev114-charts",
       "read": "2026-10-28"
+    },
+    {
+      "name": "Artificial Analysis Decision Index v2.1",
+      "score": 66.2,
+      "setting": "[as-of 2026-12-22] index page data; Jev 1.16 scores 73.3",
+      "harness": "Artificial Analysis Decision Index v2.1, provider TypeSafe",
+      "measured_by": "independent",
+      "source": "aa-index",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Pydantic AI Decision Combined (mean of ten decision benchmarks)",
+      "score": 81.9,
+      "setting": "[as-of 2026-12-22] rank 21 on the model page; scores updated 2026-12-07",
+      "harness": "Pydantic AI's own benchmarks; Pydantic sells the framework that calls the model",
+      "measured_by": "third-party-vendor",
+      "source": "pydantic-jev114",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -134,22 +152,57 @@
       "read": "2026-10-27",
       "kind": "A",
       "quote": null
+    },
+    {
+      "id": "ts-models-dec22",
+      "url": "https://docs.typesafe.ai/models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-jagged-dec22",
+      "url": "https://docs.typesafe.ai/model-jaggedness",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ts-system-one-dec22",
+      "url": "https://docs.typesafe.ai/concepts/system-one",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-index",
+      "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "pydantic-jev114",
+      "url": "https://pydantic.dev/models/list/jev-1.14/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
     }
   ],
   "checked": "2026-10-28",
   "unknown": [
     "context_window: TypeSafe gives 64k tokens per request and 32k per question by default, and 262k for both with the opt-in long-context header, with no exact token count [ts-models]",
     "max_output: does not apply; Jev returns typed answers (a choice, a probability, a score or a box), not generated tokens",
-    "benchmarks: no independent score for jev-1.14.0 was found; the JevBench page could not be read on 2026-10-27 because it exceeded the fetch size limit",
+    "benchmarks: no independent score was found on 2026-10-28; [as-of 2026-12-22] Artificial Analysis lists one [aa-index]; the JevBench page could not be read on 2026-10-27 because it exceeded the fetch size limit",
     "SWE-Bench Pro (Scale, public V2): does not apply; Jev cannot write code or text",
     "Terminal-Bench 4.0: does not apply; Jev cannot run an agent loop that produces commands",
     "Artificial Analysis Intelligence Index: does not apply; the index measures generative models",
     "Artificial Analysis Coding Agent Index: does not apply; Jev cannot act as a coding agent",
     "METR 50% time horizon: does not apply; Jev cannot carry out a multi-step task",
     "pricing_usd_per_mtok.cached_input: no cache price published",
-    "system_card: TypeSafe publishes no system or model card, and its docs index of 2026-10-27 lists a weakness page for jev-1.13 only [ts-llms]",
+    "system_card: TypeSafe publishes no system or model card; [as-of 2026-12-22] its weakness page names no version [ts-jagged-dec22]",
     "access: search results list an OpenRouter page for jev-1.14, but the two OpenRouter addresses tried returned 404 on 2026-10-28, so OpenRouter is not recorded",
-    "modalities: image input is a preview behind the TypeSafe-Danger-Zone-Images header and is not called ready for production [ts-images]; the System One concept page still says text only [ts-system-one]",
-    "status: the release arrived as jev-preview, and the post announced that jev-latest would follow a week later [ts-jev114]; on 2026-10-27 the Models page showed both aliases on jev-1.14.0 and called jev-latest the most recent stable official release [ts-models], but TypeSafe has not said that the early access of the class has ended; recorded as preview"
+    "modalities: image input is a preview behind the TypeSafe-Danger-Zone-Images header and is not called ready for production [ts-images]; [as-of 2026-12-22] the System One concept page now says Jev understands images [ts-system-one-dec22]",
+    "status: recorded as preview from the 2026-10-27 reading, when TypeSafe had not said that the early access of the class had ended; [as-of 2026-12-22] jev-latest, called the latest stable release, still points to jev-1.14.0, and jev-preview points to jev-1.16.0 [ts-models-dec22]"
   ]
 }

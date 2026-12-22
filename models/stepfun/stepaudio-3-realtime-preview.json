@@ -34,7 +34,7 @@
       "Chinese",
       "English"
     ],
-    "turn_detection": "Server VAD is off by default and is turned on with turn_detection.type server_vad: prefix_padding_ms default 500, silence_duration_ms default 100, energy_awakeness_threshold 0 to 5000 default 2500; otherwise the client commits the audio buffer and sends response.create [step-realtime-api]",
+    "turn_detection": "Server VAD is off by default and is turned on with turn_detection.type server_vad: prefix_padding_ms default 500, silence_duration_ms default 100, energy_awakeness_threshold 0 to 5000 default 2500; without it, use input_audio_buffer.commit and response.create; the reference documents both events and does not say whether a commit alone starts a reply [step-realtime-api]",
     "interruption": "StepFun says the user and the model can speak at once, the model stops promptly on a real interruption and keeps the talk coherent through pauses and casual backchannels; with VAD on, the server sends input_audio_buffer.speech_started; response.cancel cancels a response [step-model-page-3] [step-realtime-api]",
     "latency": "StepFun publishes no figure; Artificial Analysis measured an average time to first audio of 8.83 seconds on its Big Bench Audio set [aa-s2s]",
     "session_limit": null
@@ -72,8 +72,8 @@
     {
       "name": "StepAudioChat, reasoning mode (macro average)",
       "score": 73.0,
-      "setting": "StepFun's technical report, own runs",
-      "harness": "StepFun harness",
+      "setting": "StepFun's technical report, own runs; section 6.2, Table 4 in version 3, the reasoning-mode model and not the full realtime system; macro average over eight dimensions",
+      "harness": "StepAudioChat, StepFun's closed text-based benchmark, run by StepFun",
       "measured_by": "maker",
       "source": "step-paper-3",
       "read": "2026-10-03"

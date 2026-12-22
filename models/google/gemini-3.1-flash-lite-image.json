@@ -54,7 +54,7 @@
     {
       "name": "Artificial Analysis Image Arena, Text to Image (AA-Image-T2I v2.1), Elo",
       "score": 1109,
-      "setting": "95% interval 1099 to 1119, 16,618 samples; rank 25, rank range 22 to 26; the board states no thinking level; AA methodology says first-party API defaults (Lite documents minimal), one 1:1 image a prompt",
+      "setting": "95% interval 1099 to 1119, 16,618 samples; rank 25, rank range 22 to 26; values rounded from data embedded in the page, and a copy saved later the same day reads 1108 with 16,680 samples; the board states no thinking level; AA methodology says first-party API defaults (Lite documents minimal), one 1:1 image a prompt",
       "harness": "Artificial Analysis blind pairwise votes by its private evaluators",
       "measured_by": "independent",
       "source": "aa-t2i",
@@ -255,6 +255,7 @@
   "checked": "2026-12-22",
   "unknown": [
     "pricing_usd_per_mtok.cached_input: the Gemini API model page marks context caching as not supported and lists no cached rate; the Agent Platform figure is in notes",
+    "modalities: the card gives the Gemini API values, with text and image output. The Agent Platform page lists text as input only, and also lists interleaved images and text as supported [model-page] [cloud-model]",
     "SWE-Bench Pro: not applicable, an image-generation model",
     "Terminal-Bench 4.0: not applicable, an image-generation model",
     "Artificial Analysis Intelligence Index: not applicable, an image-generation model",

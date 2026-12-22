@@ -31,6 +31,7 @@ sources:
   - https://www.eesel.ai/blog/muse-spark-1-3
   - https://research.meta.ai/static/muse-spark-1-3-multimodal-evaluation-methodology
   - https://artificialanalysis.ai/agents/coding-agents/comparisons/muse-code-vs-opencode
+  - https://dev.meta.ai/docs/reasoning (read 2026-12-22)
 ---
 
 # Muse Spark 1.2
@@ -59,7 +60,7 @@ once for the API.
 | Context window | 1,048,576 tokens |
 | Max output | unknown |
 | Modalities | input text, image, video, audio, pdf; output text |
-| Reasoning control | effort: minimal, low, medium, high, xhigh |
+| Reasoning control | effort: minimal, low, medium, high, xhigh (default high) |
 | Price | $1.25 in / $4.25 out per Mtok; cached input $0.15; Standard mode excludes content from training. Per team and model, 3,000 requests and 4,000,000 tokens per minute. Web search grounding adds US$2.50 per 1,000 queries. Meta removed the contributor API id on 2026-12-16 [meta-dec20]. |
 | Key benchmarks | Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v4.3.2): 7 (xhigh; resolved-task percentage, Artificial Analysis, independent) [aa-compare-1-3-vs-1-2](https://artificialanalysis.ai/models/comparisons/muse-spark-1-3-xhigh-vs-muse-spark-1-2); Terminal-Bench 2.1: 80 (xhigh; Artificial Analysis's 1.3 launch article names 80% as 1.2's score, Artificial Analysis, independent) [aa-muse-article](https://artificialanalysis.ai/articles/muse-spark-1-3); Artificial Analysis Intelligence Index (v4.3.2): 40 (xhigh; 130M output tokens, Artificial Analysis, independent) [aa-muse-1-2](https://artificialanalysis.ai/models/muse-spark-1-2) |
 | Other benchmarks | GDPval-AA v2 (Elo): 1615 (xhigh; Artificial Analysis's 1.3 launch article names 1615 as 1.2's score; its earlier article on 1.2 gave 1631 on an earlier index version, Artificial Analysis Stirrup harness, independent) [aa-muse-article](https://artificialanalysis.ai/articles/muse-spark-1-3); ZeroBench: 54.0 (Meta's multimodal post; vendor run; the post gives GPT-5.6 Sol 54.6, not stated, maker) [meta-muse-1-2-multimodal](https://research.meta.ai/blog/multimodal-intelligence-of-muse-spark-1-2); CharXiv Reasoning: 87.6 (Meta's multimodal post; vendor run; the post gives Opus 5 89.3, not stated, maker) [meta-muse-1-2-multimodal](https://research.meta.ai/blog/multimodal-intelligence-of-muse-spark-1-2); tau3-Bench Banking: 35 (xhigh; named as 1.2's score in Artificial Analysis's 1.3 launch article, Artificial Analysis, independent) [aa-muse-article](https://artificialanalysis.ai/articles/muse-spark-1-3) |
@@ -67,7 +68,7 @@ once for the API.
 | System card | unknown |
 | Model page | [research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2](https://research.meta.ai/blog/introducing-muse-code-and-muse-spark-1-2) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard (read 2026-10-03); Artificial Analysis Coding Agent Index: no run with 1.2 is listed; the Muse Code entries on Artificial Analysis's coding-agent pages use 1.3; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08); max_output: Meta's coding-agent page gives 131,072 for muse-spark-1.3 only; nothing published for 1.2; reasoning.default: Meta's reasoning page says the level is chosen by the model when the parameter is omitted, which is not a level; Muse Code's own default is high, a harness default; status: Meta's models page calls it the previous version and Artificial Analysis calls it deprecated; no retirement date is published; system_card: Meta published no evaluation report for 1.2; the 1.1 evaluation report and the 1.0 safety report are the nearest, and a capability methodology note exists for 1.2; audio input: Meta's docs list audio for 1.2 without the limitation they state for 1.3; Artificial Analysis also lists speech |
+| Not found | SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard (read 2026-10-03); Artificial Analysis Coding Agent Index: no run with 1.2 is listed; the Muse Code entries on Artificial Analysis's coding-agent pages use 1.3; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08); max_output: Meta's coding-agent page gives 131,072 for muse-spark-1.3 only; nothing published for 1.2; status: Meta's models page calls it the previous version and Artificial Analysis calls it deprecated; no retirement date is published; system_card: Meta published no evaluation report for 1.2; the 1.1 evaluation report and the 1.0 safety report are the nearest, and a capability methodology note exists for 1.2; audio input: Meta's docs list audio for 1.2 without the limitation they state for 1.3; Artificial Analysis also lists speech |
 <!-- card:end -->
 
 ## How to instruct it
@@ -94,7 +95,8 @@ models and name 1.2 only where behaviour differs (the `max` tier and audio). The
 
 - Levels are `minimal`, `low`, `medium`, `high` and `xhigh`. `max` is listed for 1.3 on the standard tier only, and Meta's
   own 1.2 methodology treats `xhigh` as the maximum available reasoning strength for the model [meta-api-reasoning,
-  meta-1-2-methodology]. `none` is unsupported (HTTP 400) [meta-api-reasoning].
+  meta-1-2-methodology]. `none` is unsupported (HTTP 400) [meta-api-reasoning]. A request that sets no level runs at
+  `high` [as-of 2026-12-22] [meta-api-reasoning].
 - Muse Code defaults to `high`; Meta's 1.2 benchmarks ran at `xhigh` [meta-muse-code-config, meta-1-2-methodology].
 - Reasoning shares the output budget and is billed as output, and the raw chain of thought is private; see the [Meta
   page](README.md#api-surface) [meta-api-reasoning].

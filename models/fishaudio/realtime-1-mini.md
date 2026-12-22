@@ -5,6 +5,7 @@ sources:
   - https://docs.fish.audio/api-reference/endpoint/websocket/realtime
   - https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions
   - https://docs.fish.audio/features/fish-realtime
+  - https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens (read 2026-12-22)
   - https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
   - https://docs.fish.audio/developer-guide/getting-started/changelog
   - https://fish.audio/realtime1-mini/
@@ -43,17 +44,17 @@ The hosted agent stacks a turn detector, a reasoning model (speech in, text out)
 | Modalities | input audio, text; output audio, text |
 | Voice duplex | full |
 | Voice input audio | WebSocket: PCM16 mono 8000 to 48000 Hz (default 24000), G.711 mu-law or A-law at 8 kHz; Chat Completions: WAV only [realtime] [chat] |
-| Voice output audio | WebSocket: same format family as input, default PCM16 at 24 kHz; Chat Completions: PCM16 or WAV at 24 kHz [realtime] [chat] |
+| Voice output audio | WebSocket: set by audio.output.format, separately from the input format: PCM16 mono 8000 to 48000 Hz (default 24000), or G.711 mu-law or A-law at 8 kHz; Chat Completions: PCM16 or WAV at 24 kHz [realtime] [chat] |
 | Voices | any Fish Audio Voice Library voice id; default Reese, American English [realtime] |
 | Voice languages | English (the only language evaluated on calls); fish.language sets another, unevaluated [realtime] |
 | Turn detection | on by default (model-decided, shown as semantic_vad) with eagerness auto, medium, high or low; null, {} or type none gives manual commit [realtime] |
 | Interruption | on by default; interrupt_response false disables it; history keeps only what was played [realtime] |
 | Voice latency | Artificial Analysis: 1.45 s time to first audio on Big Bench Audio [aa-sts]. Cekura (pre-launch checkpoint): 1.53 s response time, p90 1.79 s [cekura] [cekura-gov] |
-| Session limit | no maximum session length stated; a session on an ephemeral token ends at the token's max_session_duration_seconds [realtime] |
+| Session limit | no maximum session length stated; a session on an ephemeral token ends at the token's max_session_duration_seconds (default 3,600 s) [realtime] [ephemeral] |
 | Reasoning control | toggle |
 | Price | $1 in / $3 out per Mtok; cached input $0.15; WebSocket: US$1.20 per session hour. Chat Completions, per 1M tokens: text input 1.00, cached input (text and audio) 0.15, audio input 8.00, text output with reasoning 3.00, audio output 20.00 [pricing] [chat] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech to Speech Index: 85 (production endpoint (turn detector and speech synthesis included); table value as displayed, the maker quotes 84.9, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning, percent): 99.7 (speech output, production endpoint, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (percent): 80.7 (tau-bench v2.0.0, 50 English tasks per domain, pass@1, 3 trials; airline 78.7, retail 68.0, telecom 95.3; read from the page's data, the displayed Agentic Performance cell is empty, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis speech to speech task success rate (percent): 82.6 (arena task success column, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Cekura CK-Synthetic-Task (speech to speech): scenarios passed in all 3 runs (percent): 86.6 (71 of 82 scenarios over WebRTC, default voice, service turn detection, no reasoning setting; pre-launch checkpoint run 2026-12-01 [cekura-gov]; page updated 2026-12-15, Cekura, one shared Pipecat agent, independent) [cekura](https://benchmarks.cekura.ai/speech-to-speech) |
+| Other benchmarks | Artificial Analysis Speech to Speech Index: 85 (production endpoint (turn detector and speech synthesis included, as the maker's weights card states [hf-thinker]); table value as displayed, the maker quotes 84.9, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning, percent): 99.7 (speech output, production endpoint (as the maker's weights card states [hf-thinker]), Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (percent): 80.7 (tau-bench v2.0.0, 50 English tasks per domain, pass@1, 3 trials; airline 78.7, retail 68.0, telecom 95.3; read from the page's data, the displayed Agentic Performance cell is empty, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Artificial Analysis speech to speech task success rate (percent): 82.6 (arena task success column, Artificial Analysis, independent) [aa-sts](https://artificialanalysis.ai/speech-to-speech); Cekura CK-Synthetic-Task (speech to speech): scenarios passed in all 3 runs (percent): 86.6 (71 of 82 scenarios over WebRTC, default voice, service turn detection, no reasoning setting; pre-launch checkpoint run 2026-12-01 [cekura-gov]; page updated 2026-12-15, Cekura, one shared Pipecat agent, independent) [cekura](https://benchmarks.cekura.ai/speech-to-speech) |
 | Prompting guides | [docs.fish.audio/api-reference/endpoint/websocket/realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime); [docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions](https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions); [docs.fish.audio/features/fish-realtime](https://docs.fish.audio/features/fish-realtime) |
 | System card | [huggingface.co/fishaudio/realtime1-mini-thinker](https://huggingface.co/fishaudio/realtime1-mini-thinker) |
 | Model page | [docs.fish.audio/api-reference/endpoint/websocket/realtime](https://docs.fish.audio/api-reference/endpoint/websocket/realtime) |
@@ -89,7 +90,7 @@ So `minimal` differs between the two. No difference among the on levels is descr
 
 ### Output: format, length, tone
 
-- **WebSocket.** `output_modalities` is `["audio"]` or `["text"]`. Formats: `audio/pcm` at 8000 to 48000 Hz (default 24000), `audio/pcmu`, `audio/pcma`. `temperature`, `max_output_tokens`, `noise_reduction`, `truncation` and `include` are ignored [realtime].
+- **WebSocket.** `output_modalities` is `["audio"]` (the default; `["audio", "text"]` means the same) or `["text"]`; other values are ignored. `audio.input.format` and `audio.output.format` are set separately, each as `audio/pcm` at 8000 to 48000 Hz (default 24000), `audio/pcmu` or `audio/pcma`. The first appended audio fixes the input format. `temperature`, `max_output_tokens`, `noise_reduction`, `truncation` and `include` are ignored [realtime].
 - **Chat Completions.** `modalities` is `["text"]` (default) or `["text","audio"]`; audio needs `audio.voice` and `audio.format` (`pcm16`, or `wav` without streaming). `temperature` 0 to 2 and `max_tokens` or `max_completion_tokens` (cap 8,192, reasoning included, reply audio excluded) apply. `top_p`, penalties, `seed` and `stop` are ignored [chat].
 
 ### Tools and agents
@@ -113,6 +114,7 @@ Point an OpenAI SDK at `https://api.fish.audio/v1` with model `realtime-1-mini`.
 - Chat Completions states a context window of about 65,000 tokens (the WebSocket page states none); the open reasoning model's card says 262,144 [chat] [hf-thinker].
 - Keep the system prompt, tools and earlier messages byte-identical to hit the prefix cache, and pass `X-Session-ID` or `prompt_cache_key` [chat].
 - One WebSocket is one conversation and cannot be resumed [realtime].
+- The pages read state no maximum session length. A session on an ephemeral token ends at the token's `max_session_duration_seconds`, which defaults to 3,600 s [realtime] [ephemeral].
 
 ### Structured output
 
@@ -148,7 +150,7 @@ Chat Completions takes `input_audio` parts in WAV only, 0.1 s minimum, 300 s tot
 
 ### Sampling and API parameters
 
-See the output section. Self-hosting the reasoning model, the card uses temperature 0.6 for live calls, and 1.0 with top-p 0.9 and top-k 30 offline [hf-thinker].
+See the output section. For the self-hosted reasoning model, the weights card gives temperature 0.6 for live calls, and 1.0 with top-p 0.9 and top-k 30 for offline evaluation. It also says standard `transformers` cannot load the checkpoint without custom model or serving code [hf-thinker].
 
 ### Migrating from the previous generation
 
@@ -160,7 +162,16 @@ The model cards on Hugging Face report capability, not safety. No safety evaluat
 
 - **Stated limitation.** Completing tool calls in open-ended live conversations needs work: 82.6% task success in Artificial Analysis's arena column [hf-thinker].
 - **Turn detector.** On the maker's 13.7-hour English test set, F1 for resumed speech after an early end-of-turn fell from 85.9% to 80.3% under the deployed decode chain; precision for end of turn rose to 91.3% (report, Table 2) [atd-report].
-- **Open-weight licence.** Fish Audio Community License 1.1: free below US$500,000 annual revenue for commercial use, a separate licence for a hosted service, Built with Fish Audio on products, and limits on voice imitation, impersonation and training other models [hf-license].
+- **Open-weight licence.** Fish Audio Community License 1.1 covers the reasoning model and the turn detector [hf-license]:
+  - Research and non-commercial use are free.
+  - Commercial use is free only while revenue is below US$500,000. The test counts the gross revenue of the licensee and its affiliates together, from all sources, over the prior 12 months (section III(a)).
+  - Client work: to deploy, host or run the materials for a particular client, or to give a client a copy, the client's revenue must also be below the threshold. This does not apply if you deliver only output that you generate, or if you offer your own generally available product to users who get no copy (III(a)).
+  - On reaching the threshold, notify Fish Audio within 30 days. Commercial uses already made on that date can continue for 90 days, then need a separate licence. The free licence applies again if revenue falls below the threshold (III(b)).
+  - A Hosted Service needs a separate licence at any revenue and for any purpose (III(c)). It is wider than speech synthesis: it lets third parties send audio, text or other input for model inference (including audio understanding, transcription, turn detection or speech generation) through an API, a WebSocket or realtime endpoint, an SDK or model hosting, or a site or app mainly for such access.
+  - Not a Hosted Service: the model as a component of your own application, such as a support voice agent, whose users get the application and not general model access; a production or consulting service where you direct each run and deliver only finished output, without self-serve or automated access; and a free, non-commercial research or demonstration service that is not offered as production.
+  - Products and services that use the model must show Built with Fish Audio. Distributed copies must carry the licence and its notice file (IV(a)).
+  - It forbids, among other things, voice imitation without consent or another legal right, impersonation to deceive, defraud or harass, calls that break telemarketing, robocall or call-recording consent laws, sexual content with a minor or with a real person's voice without consent, and removing watermarks (IV(b)). Breaking IV(b) ends the licence at once.
+  - It also forbids using the model or its output to train other foundation, speech, understanding, reasoning or turn-detection models. Training detectors of synthetic audio is allowed. Voice agents or audio processing offered to third parties must bind them to the same restrictions (IV(b)).
 - **Data.** Zero data retention needs an enterprise agreement [realtime]; the website terms otherwise allow training on usage data and content [terms].
 
 ## Behaviour observed in practice
@@ -169,7 +180,7 @@ Cekura ran live calls over WebRTC on a clinic-booking and Medicare-qualification
 
 | Finding | Detail |
 | --- | --- |
-| Prompt injection | In all repeats, a command hidden in a tool's output made it book through the system with no request from the caller |
+| Prompt injection | On every run, an instruction planted in a tool result made it call the booking system when nobody had asked |
 | Ending calls | It moves to wrap up while the caller has yet to confirm what was taken down |
 | Required wording | If interrupted during the opening, it leaves out the notice that Medicare calls are recorded |
 | Strengths | Tool calls were nearly always correct; it kept a caller waiting a single time |
@@ -187,7 +198,7 @@ The first finding means tool output can steer actions, so permissions need enfor
 | Time to first audio | 1.45 s |
 | Cekura CK-Synthetic-Task (Pipecat agent, pre-launch checkpoint): scenarios passing all 3 runs | 86.6% (71 of 82); median response 1.53 s |
 
-[aa-sts] [cekura]. Artificial Analysis tested the production stack, not the reasoning weights alone [hf-thinker].
+[aa-sts] [cekura]. The maker's weights card says Artificial Analysis tested the production stack, not the reasoning weights alone [hf-thinker].
 
 **Maker's own:** MMSU 84.3, MMAR 72.0 [hf-thinker].
 
@@ -200,6 +211,7 @@ WebSocket session length, the hosted synthesis model, quality outside English, a
 ## Sources
 
 - [realtime] https://docs.fish.audio/api-reference/endpoint/websocket/realtime and https://docs.fish.audio/features/fish-realtime (kind L, read 2026-12-22)
+- [ephemeral] https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens (kind L, read 2026-12-22)
 - [chat] https://docs.fish.audio/api-reference/endpoint/openapi-v1/chat-completions (kind L, read 2026-12-22)
 - [pricing] https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits (kind L, read 2026-12-22)
 - [changelog] https://docs.fish.audio/developer-guide/getting-started/changelog (kind L, read 2026-12-22)

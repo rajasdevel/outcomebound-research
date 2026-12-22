@@ -18,15 +18,16 @@ sources:
   - https://community.vercel.com/t/typesafe-ai-jev-requests-shed-with-429-and-providerattemptcount-0-per-team-throttling/49779
   - https://typesafe.ai/blog/jev-1-14
   - https://docs.typesafe.ai/images.md
+  - https://docs.typesafe.ai/models (read 2026-12-22)
+  - https://docs.typesafe.ai/changelog (read 2026-12-22)
+  - https://typesafe.ai/blog/jev-1-16 (read 2026-12-22)
+  - https://docs.typesafe.ai/api/regional-endpoints (read 2026-12-22)
+  - https://www.netlify.com/changelog/typesafe-jev-1-16-0-ai-gateway/ (read 2026-12-22)
+  - https://openrouter.ai/api/v1/models/typesafe/jev-1.16/endpoints (read 2026-12-22)
+  - https://docs.typesafe.ai/concepts/system-one (read 2026-12-22)
 ---
 
 # TypeSafe API
-
-**Jev aliases and prices [as-of 2026-12-20].** `jev-preview` points to `jev-1.16.0`.
-The SDK default `jev-latest` points to `jev-1.14.0`. TypeSafe launched 1.16 on
-2026-12-16 and guarantees support through at least 2028-12-16. Input costs
-$0.021 per million tokens through 2026-12-31 UTC and $0.042 from 2027-01-01 UTC.
-Output is free. [TypeSafe models](https://docs.typesafe.ai/models) (L, read 2026-12-20).
 
 first-party lab API
 
@@ -39,12 +40,15 @@ category is described in [../practices/decision-models.md](../practices/decision
 
 | Model | File |
 | --- | --- |
-| Jev 1.14 (`jev-1.14.0`, aliases `jev-latest` and `jev-preview`) [as-of 2026-10-27] | [../models/typesafe/jev-1.14.0.md](../models/typesafe/jev-1.14.0.md) |
-| Jev 1.13 (`jev-1.13.0`; behind no alias on 2026-10-27) | [../models/typesafe/jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md) |
+| Jev 1.16 (`jev-1.16.0`, alias `jev-preview`) [as-of 2026-12-22] | [../models/typesafe/jev-1.16.0.md](../models/typesafe/jev-1.16.0.md) |
+| Jev 1.14 (`jev-1.14.0`, alias `jev-latest`, the SDK default) [as-of 2026-12-22] | [../models/typesafe/jev-1.14.0.md](../models/typesafe/jev-1.14.0.md) |
+| Jev 1.13 (`jev-1.13.0`; no alias) | Removed from this library; [archived copy](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md) |
 
-[models] [models-oct27] [jev114]. TypeSafe intends to give 60 days' warning before `jev-1.13.0` is
-formally deprecated and 30 days before `jev-1.14.0`, and to publish a deprecation policy first
-[as-of 2026-10-27] [jev114].
+[models-dec22]. **Price [as-of 2026-12-22].** $0.042 per million input tokens and free output;
+`jev-1.16.0` is $0.021 through 2026-12-31 UTC [models-dec22]. **Support [as-of 2026-12-22].** 1.16 is
+guaranteed through at least 2028-12-16, with 12 months' notice before retirement [models-dec22]. The
+launch post expects deprecation notices for 1.13 and 1.14 within a month of 2026-12-16; the changelog
+says this release deprecates neither [jev116, changelog].
 
 ## API surface
 
@@ -60,6 +64,9 @@ formally deprecated and 30 days before `jev-1.14.0`, and to publish a deprecatio
   TypeSafe-compatible API) and Pydantic AI Gateway. OpenRouter serves Jev through its own
   decisions endpoint, not chat completions. [gateways, openrouter] **[as-of 2026-10-27]** Netlify's
   AI Gateway also serves `jev-1.14.0`, with usage billed to Netlify credits. [netlify]
+  [as-of 2026-12-22] Netlify also serves `jev-1.16.0`, and OpenRouter serves it as `typesafe/jev-1.16`,
+  listed at US$0.021 per million input tokens during the introductory discount and a context of
+  262,144. [netlify116, openrouter116]
 
 ## Feature parity
 
@@ -72,13 +79,16 @@ First-party, so the full feature set. Against a generative API, much does not ex
 - **Batch.** No batch-job API. Many questions over one state in one request is the documented
   batching. [api]
 - **Long context.** 64k tokens per request for the state plus every question, and 32k for the state
-  plus the longest question; OpenRouter lists 32K. [models, openrouter] **[as-of 2026-10-27]** The
+  plus the longest question; OpenRouter lists 32K for `jev-1.13`. [models, openrouter] [as-of 2026-12-22]
+  For `typesafe/jev-1.16` OpenRouter lists 262,144. TypeSafe's default limits are unchanged, and it says
+  1.16 handles long context better but still slows down. [openrouter116, models-dec22] **[as-of 2026-10-27]** The
   header `TypeSafe-Danger-Zone-Long-Context: true` raises both limits to 262k tokens at the same price;
   TypeSafe says it is slower and less accurate. [models-oct27]
 - **Vision, audio.** **[as-of 2026-10-27]** Images (PNG or JPEG) are accepted by 1.13 and 1.14 as a
   preview behind the header `TypeSafe-Danger-Zone-Images: true`, and 1.14 adds a preview Box question;
-  TypeSafe calls neither ready for production. The System One concept page still says text only. No
-  audio. [images, jev114, system-one-oct28]
+  TypeSafe calls neither ready for production. The System One concept page said text only on
+  2026-10-28. No audio. [images, jev114, system-one-oct28] [as-of 2026-12-22] 1.16 reads images and
+  Box too, and the concept page now says Jev understands images. [models-dec22, system-one-dec22]
 - **Streaming.** Not found in the pages read.
 
 ## Pricing
@@ -104,13 +114,17 @@ whichever comes first, and promotional credits at TypeSafe's discretion. The pri
   lets TypeSafe derive telemetry from customer data in perpetuity. [legal, mca] **[as-of 2026-10-27]**
   The agreement still carries the date 2026-09-23 and these terms. [mca-oct27]
 - **Regions.** The announcement says the service is based on the US West Coast; no region choice is
-  documented. [announcement]
+  documented. [announcement] [as-of 2026-12-22] There is now a choice: `api.us.typesafe.ai` processes
+  in the US only, at 1.1 times the rate, and `api.typesafe.ai` routes by location and load. The launch
+  post says the default host will also process in the EU and APAC from mid-January 2027, not before
+  2027-01-16, to be confirmed. [regions, jev116]
 
 ## Notes for agents and harnesses
 
 - A Jev answer is a probability, not a verdict. TypeSafe advises setting thresholds from the user's
   own data and pinning a versioned id once they are tuned, because the aliases move when a release
-  ships; on 2026-10-27 both aliases had moved to `jev-1.14.0`. [models, models-oct27]
+  ships; on 2026-10-27 both aliases had moved to `jev-1.14.0`. [models, models-oct27] [as-of 2026-12-22]
+  `jev-preview` has since moved to `jev-1.16.0`; `jev-latest` has not. [models-dec22]
 - The JavaScript SDK's timeout is per attempt, with 2 retries by default and no total budget, so the
   worst case is several timeouts plus backoff; the SDK accepts an `AbortSignal`, and only the
   application's own deadline bounds the total wait. The Python SDK's 30 s timeout is a total budget
@@ -119,6 +133,13 @@ whichever comes first, and promotional credits at TypeSafe's discretion. The pri
 
 ## Sources
 
+- [models-dec22] <https://docs.typesafe.ai/models>, read 2026-12-22.
+- [changelog] <https://docs.typesafe.ai/changelog>, read 2026-12-22.
+- [jev116] <https://typesafe.ai/blog/jev-1-16>, read 2026-12-22.
+- [regions] <https://docs.typesafe.ai/api/regional-endpoints>, read 2026-12-22.
+- [netlify116] <https://www.netlify.com/changelog/typesafe-jev-1-16-0-ai-gateway/>, read 2026-12-22.
+- [openrouter116] <https://openrouter.ai/api/v1/models/typesafe/jev-1.16/endpoints>, read 2026-12-22.
+- [system-one-dec22] <https://docs.typesafe.ai/concepts/system-one>, read 2026-12-22.
 - [models] <https://docs.typesafe.ai/models>, read 2026-10-04.
 - [api] <https://docs.typesafe.ai/api>, read 2026-10-04.
 - [gateways] <https://docs.typesafe.ai/sdk/python/usage>, read 2026-10-04.

@@ -63,10 +63,19 @@
       "read": "2026-12-22"
     },
     {
+      "name": "Terminal-Bench 4.0 (Vals run)",
+      "score": 15.15,
+      "setting": "effort not shown on the board; 66 tasks, pass@1 averaged over 3 runs [vals-tb4]",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "vals-tb4",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.1 (Vals run)",
       "score": 14.14,
-      "setting": "plus or minus 3.06; temperature 0.9, top_p 1.0; effort not stated",
-      "harness": "not stated",
+      "setting": "plus or minus 3.06; temperature 0.9, top_p 1.0; effort not stated; 66 tasks, average of 3 pass@1 runs; the board says migrated 4.1 scores regrade the 4.0 runs [vals-tb41]",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "vals-flash",
       "read": "2026-12-22"
@@ -74,8 +83,8 @@
     {
       "name": "Terminal-Bench 4.1 (Artificial Analysis component)",
       "score": 17.2,
-      "setting": "high",
-      "harness": "not named on the model page",
+      "setting": "high; 66 tasks, pass@1 over 3 repeats [aa-method]",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "aa-flash",
       "read": "2026-12-22"
@@ -92,8 +101,8 @@
     {
       "name": "FrontierCode-AA 2.0",
       "score": 20.0,
-      "setting": "high",
-      "harness": "not named on the model page",
+      "setting": "high; 132 tasks, 3 attempts each [aa-method]",
+      "harness": "Stirrup",
       "measured_by": "independent",
       "source": "aa-flash",
       "read": "2026-12-22"
@@ -437,6 +446,27 @@
       "read": "2026-12-22",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb4",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
@@ -446,7 +476,7 @@
     "Artificial Analysis Coding Agent Index: no entry for this model on the coding-agents page [aa-coding]",
     "system_card: none found for Hy4 flash; its model card links none",
     "model_page: Tencent's research page was blocked; the Hugging Face page is recorded",
-    "Terminal-Bench 4.0 (tbench.ai leaderboard): the 4.0 board has no row for this model",
+    "Terminal-Bench 4.0 (tbench.ai leaderboard): the 4.0 board has no row for this model; the independent 4.0 row on this card is from Vals' board",
     "max_output: Tencent's model list says 64k [tc-models] without an exact integer; 65536 is the Tencent route on OpenRouter; DeepInfra lists 131072 and Vercel 64000",
     "reasoning.levels: the weights and Tencent's Deep Reasoning page give no_think and high; other Tencent pages also name low and medium; other hosts use none and more",
     "prompting_guides: Tencent publishes no prompting guide; the model card is recorded",

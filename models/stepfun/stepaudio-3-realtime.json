@@ -34,7 +34,7 @@
       "Chinese",
       "English"
     ],
-    "turn_detection": "Server VAD, off by default; turn_detection.type server_vad with prefix_padding_ms (default 500), silence_duration_ms (default 100) and energy_awakeness_threshold (0 to 5000, default 2500); without it the client commits the buffer and sends response.create [step-realtime-api]",
+    "turn_detection": "Server VAD, off by default; turn_detection.type server_vad with prefix_padding_ms (default 500), silence_duration_ms (default 100) and energy_awakeness_threshold (0 to 5000, default 2500); without it, use input_audio_buffer.commit and response.create; the reference documents both events and does not say whether a commit alone starts a reply [step-realtime-api]",
     "interruption": "StepFun says user and model can speak at once and the model stops on a real interruption; with VAD the server sends input_audio_buffer.speech_started; response.cancel stops a response [step-model-page] [step-realtime-api]",
     "latency": "StepFun publishes no figure; Artificial Analysis lists 8.83 seconds average time to first audio on its Big Bench Audio set, under its StepAudio 3 Realtime entry [aa-s2s]",
     "session_limit": null
@@ -72,8 +72,8 @@
     {
       "name": "StepAudioChat, realtime interactive mode (macro average)",
       "score": 70.4,
-      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability",
-      "harness": "StepFun harness",
+      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability; section 8, Table 10, realtime system with Think-While-Speaking; eight dimensions, items with case-specific criteria, each dimension the unweighted mean of validated capability-line scores (section 8.3)",
+      "harness": "StepAudioChat, StepFun's closed text-based benchmark, run by StepFun",
       "measured_by": "maker",
       "source": "step-paper-rt",
       "read": "2026-12-22"
@@ -81,8 +81,8 @@
     {
       "name": "StepAudioChat, reasoning mode (macro average)",
       "score": 73.0,
-      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability",
-      "harness": "StepFun harness",
+      "setting": "StepFun technical report (arXiv 2609.14005 v3), own run, published before general availability; section 6.2, Table 4, reasoning-mode model, not the full realtime system; eight dimensions, items with case-specific criteria, each dimension the unweighted mean of validated capability-line scores (section 8.3)",
+      "harness": "StepAudioChat, StepFun's closed text-based benchmark, run by StepFun",
       "measured_by": "maker",
       "source": "step-paper-rt",
       "read": "2026-12-22"

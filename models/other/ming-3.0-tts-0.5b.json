@@ -53,7 +53,7 @@
     {
       "name": "Artificial Analysis Speech Arena Elo (Provider Voice leaderboard)",
       "score": 1174,
-      "setting": "accent and category All; rank 31 (range 27 to 34), 95% interval 1162 to 1186, 3,235 samples, 3 voices; listed as Ming-3.0-tts with no size",
+      "setting": "accent and category All; rank 31 (range 27 to 34), 95% interval 1162 to 1186, 3,235 samples, 3 voices; listed as Ming-3.0-tts, no size in the name, with an open-weights link to the 0.5B repository",
       "harness": "Artificial Analysis Speech Arena",
       "measured_by": "independent",
       "source": "aa-pv",
@@ -62,7 +62,7 @@
     {
       "name": "Artificial Analysis Speech Arena Elo (Controlled Voice leaderboard, cloned voices)",
       "score": 1074,
-      "setting": "English US and UK, category All; rank 24 (range 20 to 28), 95% interval 1062 to 1086, 3,263 samples; listed as Ming-3.0-tts with no size",
+      "setting": "English US and UK, category All; rank 24 (range 20 to 28), 95% interval 1062 to 1086, 3,263 samples; listed as Ming-3.0-tts, no size in the name, with an open-weights link to the 0.5B repository",
       "harness": "Artificial Analysis Speech Arena",
       "measured_by": "independent",
       "source": "aa-cv",
@@ -71,7 +71,7 @@
     {
       "name": "Artificial Analysis Pronunciation Robustness (percent)",
       "score": 93.2,
-      "setting": "English; 1,800 highlighted spans judged by people, 95% interval 91.5 to 94.9; one voice; prompts sent as written; listed as Ming-3.0-tts with no size",
+      "setting": "English; 1,677 of 1,800 yes-or-no judgements of highlighted spans by people (several reviewers judge each span; counts from data embedded in the page), 95% interval 91.5 to 94.9; one voice; prompts sent as written; listed as Ming-3.0-tts with no size",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
       "source": "aa-tts",
@@ -168,6 +168,13 @@
     {
       "id": "ming30-model-code",
       "url": "https://raw.githubusercontent.com/inclusionAI/Ming-3.0-tts/main/modeling_bailingmm.py",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ming30-config",
+      "url": "https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B/raw/main/config.json",
       "read": "2026-12-22",
       "kind": "L",
       "quote": null
@@ -295,7 +302,7 @@
   "checked": "2026-12-22",
   "unknown": [
     "context_window: not stated as a product limit; the released code caps one fragment's prompt plus audio at 512 cache positions [ming30-model-code]",
-    "max_output: not published; the code default is max_decode_steps 1000 per fragment [ming30-api]",
+    "max_output: not published; the code gives one fragment (512 - prompt positions) // patch_size decode steps, with patch_size 1 in the released config, so the max_decode_steps default of 1000 is not reached [ming30-model-code] [ming30-config] [ming30-api]",
     "retires: open weights; no retirement",
     "released: the repository on Hugging Face was created on 2026-09-22; 2026-10-19 is the date the maker's training-data summary gives for placing the model on the EU market, and Artificial Analysis lists the same release date [ming30-tds] [hf-ming30-api] [aa-tts]",
     "voice.session_limit: not stated",

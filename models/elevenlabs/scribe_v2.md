@@ -16,11 +16,19 @@ sources:
   - https://elevenlabs.io/docs/changelog/2026/9/11
   - https://elevenlabs.io/docs/api-reference/speech-to-text/v-1-speech-to-text-realtime
   - https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/transcript-editing
+  - https://elevenlabs.io/docs/overview/models (read 2026-12-22)
+  - https://elevenlabs.io/docs/overview/capabilities/speech-to-text (read 2026-12-22)
+  - https://elevenlabs.io/docs/api-reference/speech-to-text/convert (read 2026-12-22)
+  - https://elevenlabs.io/docs/api-reference/agents/create (read 2026-12-22)
+  - https://elevenlabs.io/pricing/api (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-text (read 2026-12-22)
+  - https://artificialanalysis.ai/speech-to-text/methodology (read 2026-12-22)
+  - https://elevenlabs.io/docs/changelog (read 2026-12-22)
 ---
 
 # Scribe v2
 
-Scribe v2 is the batch transcription model of the Scribe class, generation 2. It turns audio and video files into text in 90+ languages, with word timestamps, speaker labels, audio-event tags, keyterm prompting, entity detection and transcript editing. ElevenLabs made it for long and complex recordings. The launch post and Artificial Analysis date it 2026-01-09 (the changelog entry is dated 2026-01-12), and it replaced Scribe v1, whose removal the changelog set for 2026-07-09 [el-blog-scribe2] [el-changelog-scribe-v2] [aa-stt-board] [el-changelog-0608]. Family-wide rules are in the [ElevenLabs README](README.md).
+Scribe v2 is the batch transcription model of the Scribe class, generation 2. It turns audio and video files into text in 90+ languages, with word timestamps, speaker labels, audio-event tags, keyterm prompting, entity detection and transcript editing. ElevenLabs made it for long and complex recordings. The launch post and Artificial Analysis date it 2026-01-09 (the changelog entry is dated 2026-01-12), and it replaced Scribe v1, whose removal the changelog set for 2026-07-09 [el-blog-scribe2] [el-changelog-scribe-v2] [aa-stt-board] [el-changelog-0608]. Family-wide rules are in the [ElevenLabs README](README.md). [as-of 2026-12-22] ElevenLabs has succeeded it with [Scribe v3](scribe_v3.md) (`scribe_v3`), and Scribe v2 remains available [el-models-1222].
 
 ## At a glance
 
@@ -35,7 +43,7 @@ Scribe v2 is the batch transcription model of the Scribe class, generation 2. It
 | Released | 2026-01-09 |
 | Status | ga |
 | Weights | closed |
-| Access | ElevenLabs API: Speech to Text (batch, with optional webhook); ElevenCreative (transcripts, Studio); ElevenAgents (the speech recognition of an agent defaults to Scribe Realtime) |
+| Access | ElevenLabs API: Speech to Text (batch, with optional webhook); ElevenCreative (transcripts, Studio); ElevenAgents ([as-of 2026-12-22] the speech recognition of an agent defaults to Scribe v3 Live, not to this model [el-api-agents-1222]) |
 | Context window | unknown |
 | Max output | unknown |
 | Modalities | input audio, video; output text |
@@ -44,14 +52,14 @@ Scribe v2 is the batch transcription model of the Scribe class, generation 2. It
 | Voice output audio | none: the output is text, with word timestamps, speaker labels and audio-event tags |
 | Voices | unknown |
 | Voice languages | 90+ languages; the capability page groups them by word error rate: 36 at 5% or less, 21 at 5 to 10%, 18 at 10 to 20% and 19 above 25 up to 50% [el-stt-overview] |
-| Turn detection | none: a batch model for finished recordings; Scribe v2 Realtime serves live audio |
+| Turn detection | none: a batch model for finished recordings; [as-of 2026-12-22] Scribe v3 Live serves live audio [el-stt-1222] |
 | Interruption | not applicable to a transcription model |
-| Voice latency | Batch model, so no latency figure; Artificial Analysis measures a median speed factor of 83.2 (seconds of audio transcribed per second of processing) [aa-stt-board]. Files over 8 minutes are split into up to four parts and transcribed in parallel [el-stt-overview] |
-| Session limit | Up to 10 hours of audio per file in standard mode; file size up to 3 GB on the capability page and under 5 GB on the API reference; multichannel mode takes up to 5 channels [el-stt-overview] [el-api-stt] |
+| Voice latency | Batch model, so no latency figure; [as-of 2026-12-22] Artificial Analysis measures a median speed factor of 100.9 seconds of audio per second of processing [aa-stt-board-1222]. Files over 8 minutes are split into chunks, at most three at a time [el-stt-1222] |
+| Session limit | [as-of 2026-12-22] Up to 15 hours per file (all channels combined in multichannel mode), file under 5 GB, up to 5 channels [el-stt-1222] [el-api-stt-1222] |
 | Reasoning control | none |
-| Price | unknown per Mtok; Per hour of audio, not per token: US$0.22 per hour. The pricing page adds US$0.07 per hour for entity detection and US$0.05 per hour for keyterm prompting; the API reference states surcharges of 30% for entity detection, entity redaction and transcript editing, 20% for keyterms and 10% for speaker roles [el-pricing-api] [el-api-stt]. Artificial Analysis lists US$3.67 per 1,000 minutes, which equals the list rate [aa-stt-board] |
+| Price | unknown per Mtok; Per hour of audio, not per token. [as-of 2026-12-22] US$0.20 per hour; keyterm prompting US$0.050 and transcript editing US$0.066 per hour (US$0.22, 0.05 for keyterms and 0.07 for entity detection on 2026-10-03) [el-pricing-1222]. The 2026-11-17 changelog limits the base price to self-serve and Business plans [el-changelog-1222]. The API reference states surcharges of 20% for keyterms, 30% for transcript editing and 10% for speaker roles [el-api-stt-1222]. Artificial Analysis lists US$3.67 per 1,000 minutes, the earlier rate [aa-stt-board-1222] |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis AA-WER v2 index, non-streaming (word error rate, percent, lower is better): 2.18 (weighted mix of AA-AgentTalk (50%), VoxPopuli-Cleaned-AA (25%) and Earnings22-Cleaned-AA (25%), Artificial Analysis, independent) [aa-stt-board](https://artificialanalysis.ai/speech-to-text); Artificial Analysis AA-AgentTalk word error rate (percent, lower is better): 1.51 (non-streaming run, Artificial Analysis, independent) [aa-stt-board](https://artificialanalysis.ai/speech-to-text); Artificial Analysis VoxPopuli-Cleaned-AA word error rate (percent, lower is better): 1.74 (non-streaming run, Artificial Analysis, independent) [aa-stt-board](https://artificialanalysis.ai/speech-to-text); Artificial Analysis Earnings22-Cleaned-AA word error rate (percent, lower is better): 3.95 (non-streaming run, Artificial Analysis, independent) [aa-stt-board](https://artificialanalysis.ai/speech-to-text); Artificial Analysis speed factor (seconds of audio per second of processing): 83.2 (median over Artificial Analysis's runs, Artificial Analysis, independent) [aa-stt-board](https://artificialanalysis.ai/speech-to-text) |
+| Other benchmarks | Artificial Analysis AA-WER v2.2 index, non-streaming (word error rate, percent, lower is better): 2.11 (weighted mix of AA-AgentTalk (50%), VoxPopuli-Cleaned-AA (25%) and Earnings22-Cleaned-AA (25%); [as-of 2026-12-22] (2.18 on 2026-10-03); the English normaliser changed in December 2026 [aa-method-1222], Artificial Analysis, independent) [aa-stt-board-1222](https://artificialanalysis.ai/speech-to-text); Artificial Analysis AA-AgentTalk word error rate (percent, lower is better): 1.44 (non-streaming run; [as-of 2026-12-22] (1.51 on 2026-10-03); the English normaliser changed in December 2026 [aa-method-1222], Artificial Analysis, independent) [aa-stt-board-1222](https://artificialanalysis.ai/speech-to-text); Artificial Analysis VoxPopuli-Cleaned-AA word error rate (percent, lower is better): 1.68 (non-streaming run; [as-of 2026-12-22] (1.74 on 2026-10-03); the English normaliser changed in December 2026 [aa-method-1222], Artificial Analysis, independent) [aa-stt-board-1222](https://artificialanalysis.ai/speech-to-text); Artificial Analysis Earnings22-Cleaned-AA word error rate (percent, lower is better): 3.91 (non-streaming run; [as-of 2026-12-22] (3.95 on 2026-10-03); the English normaliser changed in December 2026 [aa-method-1222], Artificial Analysis, independent) [aa-stt-board-1222](https://artificialanalysis.ai/speech-to-text); Artificial Analysis speed factor (seconds of audio per second of processing): 100.9 (median over Artificial Analysis's runs; [as-of 2026-12-22] (83.2 on 2026-10-03), Artificial Analysis, independent) [aa-stt-board-1222](https://artificialanalysis.ai/speech-to-text) |
 | Prompting guides | [elevenlabs.io/docs/overview/capabilities/speech-to-text](https://elevenlabs.io/docs/overview/capabilities/speech-to-text); [elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting](https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/keyterm-prompting) |
 | System card | unknown |
 | Model page | [elevenlabs.io/docs/overview/models](https://elevenlabs.io/docs/overview/models) |
@@ -67,7 +75,7 @@ Scribe v2 has no system prompt. Request fields steer it on `POST /v1/speech-to-t
 
 - **Language.** `language_code` (ISO 639-1 or 639-3) can improve results when the language is known. Without it, the model predicts the language. One file can hold several languages, and the model detects each one [el-api-stt] [el-blog-scribe2].
 - **Keyterms.** `keyterms` biases the output toward names, product words and rare terms. The model still uses context to decide whether a term is there. A request can hold up to 1,000 keyterms of under 50 characters and at most five words each. Some characters are not allowed. More than 100 keyterms bring a minimum billed duration of 20 seconds. The launch post named 100 terms, so the docs are newer [el-stt-keyterm] [el-api-stt] [el-blog-scribe2].
-- **Cleaner text.** `no_verbatim` removes fillers, false starts and non-speech sounds. The batch API reference says only Scribe v2 supports it. The capability page, the models page and the changelog entry of 2026-09-11 say it also works on Scribe v2 Medical, and the realtime API reference lists it for Scribe v2 Realtime [el-api-stt] [el-stt-overview] [el-models] [el-changelog-scribe-med] [el-api-stt-rt].
+- **Cleaner text.** `no_verbatim` removes fillers, false starts and non-speech sounds. [as-of 2026-12-22] The batch API reference lists Scribe v2, v2 Medical and v3 [el-api-stt-1222]. On 2026-10-03 it named only Scribe v2; the capability page, the models page and the changelog entry of 2026-09-11 say it also works on Scribe v2 Medical, and the realtime API reference lists it for Scribe v2 Realtime [el-api-stt] [el-stt-overview] [el-models] [el-changelog-scribe-med] [el-api-stt-rt].
 - **Entities.** `entity_detection` returns detected entities with positions. The value can be `all`, a category (`pii`, `phi`, `pci`, `other`, `offensive_language`) or single types. `entity_redaction` removes them from the text, with a choice of placeholder style [el-api-stt] [el-stt-overview].
 - **Transcript editing.** `transcript_edit` takes a natural-language instruction of up to 2,000 characters. The edited text comes back in `edited_transcript` next to the unchanged original. The feature is experimental. It cannot be combined with entity detection, entity redaction or multichannel. The transcript-editing guide says the dedicated parameters (keyterms, `no_verbatim`) are cheaper and more predictable, and keeps editing for changes they do not cover [el-api-stt] [el-stt-overview] [el-stt-edit].
 - **Speakers.** `diarize` labels speakers, up to 32. `num_speakers` sets an upper bound. `diarization_threshold` tunes how readily speakers merge, and works only when `diarize` is on and `num_speakers` is unset. `detect_speaker_roles` returns `agent` and `customer` labels. `use_speaker_library` matches known speakers [el-api-stt].
@@ -81,12 +89,12 @@ None. ElevenLabs describes no reasoning control for Scribe v2.
 ### Output: format, length, tone
 
 - **Format.** A JSON transcript. Items are `word`, `spacing` (not for languages without spaces) or `audio_event`. `additional_formats` exports other file types [el-stt-overview] [el-api-stt].
-- **Length.** Up to 10 hours of audio in standard mode. File size is up to 3 GB on the capability page and under 5 GB on the API reference. The minimum is 100 ms of audio [el-stt-overview] [el-api-stt].
+- **Length.** [as-of 2026-12-22] Up to 15 hours of audio in standard mode, and under 15 hours for all channels combined in multichannel mode. Files are under 5 GB, or below 2 GB through the deprecated `cloud_storage_url` field [el-stt-1222] [el-api-stt-1222] (10 hours and 3 GB on the capability page on 2026-10-03). The minimum is 100 ms of audio [el-api-stt].
 - **Tone.** Not applicable. `transcript_edit` can restyle the text [el-api-stt].
 
 ### Tools and agents
 
-Not applicable to the model. In ElevenAgents the speech recognition defaults to `scribe_realtime`, not to this batch model [el-api-agents].
+Not applicable to the model. [as-of 2026-12-22] In ElevenAgents the speech recognition defaults to `scribe_v3_live`, not to this batch model [el-api-agents-1222].
 
 ### Coding
 
@@ -94,7 +102,7 @@ The SDKs call `speech_to_text.convert` with `model_id="scribe_v2"`. A webhook mo
 
 ### Long context and retrieval
 
-A file over 8 minutes is split into up to four parts and transcribed in parallel. Concurrency is the smaller of 4 and the duration in seconds divided by 480, rounded up. Plan limits for concurrent transcriptions: 8 (Free), 12, 20, 40, 60 and 60 (Scale and Business). Requests over the limit wait in a queue [el-stt-overview] [el-models].
+[as-of 2026-12-22] A file over 8 minutes is split into chunks of up to 8 minutes, at most three at a time. Concurrency is the smaller of 3 and the duration in seconds divided by 480, rounded up, times the channel count in multichannel mode [el-stt-1222]. Plan limits for concurrent transcriptions: 8 (Free), 12, 20, 40, 60 and 60 (Scale and Business). Requests over the limit wait in a queue [el-stt-overview] [el-models].
 
 ### Structured output
 
@@ -110,6 +118,8 @@ Audio and video files. Audio: AAC, AIFF, OGG, MP3, Opus, WAV, FLAC, M4A, WebM. V
 
 ### Migrating from the previous generation
 
+[as-of 2026-12-22] To move on to [Scribe v3](scribe_v3.md), change `model_id` to `scribe_v3`; the maker says existing parameters work unchanged [el-models-1222].
+
 The previous generation is Scribe v1. The launch post lists these gains: better handling of long audio, pauses, tone changes and long silences; keyterm prompting; entity detection; and several languages in one file. The changelog names `scribe_v2` and `scribe_v2_realtime` as the replacements [el-blog-scribe2] [el-changelog-0608].
 
 ## What the system card reports
@@ -120,19 +130,18 @@ ElevenLabs publishes no system card for Scribe v2 in the pages read. The launch 
 
 - **Word error rate (M).** Artificial Analysis gives an AA-WER v2 index of 2.18% (non-streaming). By dataset: 1.51% on AA-AgentTalk, 1.74% on VoxPopuli-Cleaned and 3.95% on Earnings22-Cleaned. In the page data read, three entries have a lower index (StepAudio 3 ASR, Fun-Realtime-ASR-preview and MAI-Transcribe-2). This library counted that rank from the page data [aa-stt-board].
 - **Speed (M).** A median speed factor of 83.2: 83 seconds of audio per second of processing [aa-stt-board].
-- **Price (M).** US$3.67 per 1,000 minutes, equal to the list rate [aa-stt-board].
+- **Price (M).** US$3.67 per 1,000 minutes, equal to the list rate on 2026-10-03 [aa-stt-board].
+- **Later reading (M) [as-of 2026-12-22].** Artificial Analysis lists an index of 2.11% (1.44% AA-AgentTalk, 1.68% VoxPopuli-Cleaned, 3.91% Earnings22-Cleaned), a speed factor of 100.9 and US$3.67 per 1,000 minutes. Seven of 59 entries in the page data have a lower index (counted by this library), Scribe v3 among them. It changed its English normaliser in December 2026, so these figures and the ones above are not on one scale. The listed price is above the maker's US$0.20 per hour [aa-stt-board-1222] [aa-method-1222] [el-pricing-1222].
 - **Maker claims.** "Over 98%" accuracy on the pricing page, and the lowest word error rate on industry benchmarks in the launch post. Neither gives a method [el-pricing-api] [el-blog-scribe2].
 - **Maker language bands.** Word error rate of 5% or less in 36 languages, 5 to 10% in 21, 10 to 20% in 18 and above 25% up to 50% in 19 [el-stt-overview].
 
 ## Benchmarks
 
-Independent: AA-WER v2 index 2.18%, with its three parts, and a speed factor of 83.2 [aa-stt-board]. Maker: the language bands above and the claims above.
+Independent: AA-WER v2 index 2.18%, with its three parts, and a speed factor of 83.2 [aa-stt-board]. [as-of 2026-12-22] 2.11% and 100.9 on a changed normaliser [aa-stt-board-1222]. Maker: the language bands above and the claims above.
 
 ## Open questions
 
-- The file size limit (3 GB or under 5 GB) and the multichannel limit (10 hours of combined audio, or 1 hour) [el-stt-overview] [el-api-stt].
 - The entity count: 65 types on the models page and 56 categories in the launch post [el-models] [el-blog-scribe2].
-- Whether the note in the batch API reference that only `scribe_v2` supports `no_verbatim` is out of date. Three other maker pages say Scribe v2 Medical supports it.
 - Independent word error rates on noisy phone audio.
 
 ## Sources
@@ -151,3 +160,14 @@ Independent: AA-WER v2 index 2.18%, with its three parts, and a speed factor of 
 - [el-stt-edit] https://elevenlabs.io/docs/eleven-api/guides/how-to/speech-to-text/batch/transcript-editing (kind L, read 2026-10-03)
 - [el-zrm] https://elevenlabs.io/docs/eleven-api/resources/zero-retention-mode (kind L, read 2026-10-03)
 - [el-pricing-api] https://elevenlabs.io/pricing/api (kind L, read 2026-10-03)
+
+Sources added for the claims dated 2026-12-22:
+
+- [el-models-1222] https://elevenlabs.io/docs/overview/models (kind L, read 2026-12-22)
+- [el-stt-1222] https://elevenlabs.io/docs/overview/capabilities/speech-to-text (kind L, read 2026-12-22)
+- [el-api-stt-1222] https://elevenlabs.io/docs/api-reference/speech-to-text/convert (kind L, read 2026-12-22)
+- [el-api-agents-1222] https://elevenlabs.io/docs/api-reference/agents/create (kind L, read 2026-12-22)
+- [el-pricing-1222] https://elevenlabs.io/pricing/api (kind L, read 2026-12-22)
+- [aa-stt-board-1222] https://artificialanalysis.ai/speech-to-text (kind M, read 2026-12-22)
+- [aa-method-1222] https://artificialanalysis.ai/speech-to-text/methodology (kind M, read 2026-12-22)
+- [el-changelog-1222] https://elevenlabs.io/docs/changelog (kind L, read 2026-12-22)

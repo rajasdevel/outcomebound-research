@@ -66,6 +66,14 @@ sources:
   - https://artificialintelligenceact.eu/article/50/
   - https://huggingface.co/bosonai/higgs-tts-3-4b
   - https://docs.aws.amazon.com/polly/latest/dg/supportedtags.html
+  - https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro (read 2026-12-22)
+  - https://docs.fish.audio/features/text-to-speech/drama-3 (read 2026-12-22)
+  - https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt (read 2026-12-22)
+  - https://docs.mistral.ai/studio/audio/text-to-speech/emotion-tags (read 2026-12-22)
+  - https://docs.mistral.ai/studio/audio/text-to-speech/generate-speech (read 2026-12-22)
+  - https://platform.stepfun.ai/docs/en/api-reference/audio/create-audio (read 2026-12-22)
+  - https://platform.stepfun.ai/docs/en/api-reference/audio/create-voice (read 2026-12-22)
+  - https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B (read 2026-12-22)
 ---
 
 # Voice acting with speech synthesis models
@@ -90,7 +98,9 @@ and session limits do not apply to a synthesis model, so this page leaves them o
 models are in the maker folders: [ElevenLabs](../models/elevenlabs/README.md),
 [Google](../models/google/README.md), [OpenAI](../models/openai/README.md),
 [Hume](../models/hume/README.md), [Alibaba](../models/alibaba/README.md),
-[MiniMax](../models/minimax/README.md), [Boson AI](../models/boson/README.md) and [xAI](../models/xai/README.md). General rules for
+[MiniMax](../models/minimax/README.md), [Boson AI](../models/boson/README.md), [xAI](../models/xai/README.md),
+[Fish Audio](../models/fishaudio/README.md), [Mistral](../models/mistral/README.md), [StepFun](../models/stepfun/README.md) and
+[others](../models/other/README.md). General rules for
 prompts are in [prompting.md](prompting.md) and [writing-for-models.md](writing-for-models.md). Rules
 for judges that score output are in [llm-as-judge.md](llm-as-judge.md).
 
@@ -109,7 +119,9 @@ Voxtral TTS 3 (`voxtral-mini-tts-3-0`), takes inline emotion and pace tags such 
 so it is a voice actor model, and Mistral has deprecated the first model
 (<https://docs.mistral.ai/studio/audio/text-to-speech/emotion-tags>, read 2026-10-31;
 <https://docs.mistral.ai/studio/audio/migrate-from-voxtral-2>, read 2026-10-31;
-[the Voxtral TTS 3 file](../models/mistral/voxtral-mini-tts-3-0.md)). Amazon Polly is an example of the SSML kind: its generative voices take
+[the Voxtral TTS 3 file](../models/mistral/voxtral-mini-tts-3-0.md)). [as-of 2026-12-22]
+[Voxtral Mini TTS 3.1](../models/mistral/voxtral-mini-tts-3-1.md) (public preview, 2026-12-21) follows it
+(<https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt>, read 2026-12-22). Amazon Polly is an example of the SSML kind: its generative voices take
 SSML for pauses, prosody, pronunciation and language, and its only style element (a newscaster style)
 is for some neural voices only [vd-polly].
 
@@ -124,7 +136,8 @@ vd-cart-vse, vd-mistral, vd-higgs]. L.
 
 **VD2. No tag syntax is shared.** ElevenLabs, Fish Audio and Inworld use square brackets. Google uses
 angle brackets for sounds and a metadata field for style. MiniMax uses round brackets. xAI uses square
-brackets for sounds and paired angle-bracket tags for style. Google says a stage direction left in the
+brackets for sounds and paired angle-bracket tags for style. [as-of 2026-12-22] StepAudio 3 TTS reads text in
+parentheses as a direction (<https://platform.stepfun.ai/docs/en/api-reference/audio/create-audio>, read 2026-12-22). Google says a stage direction left in the
 transcript is read aloud. Inworld says older models may read its tags aloud [vd-g-tts, vd-inw-steer,
 vd-mm-t2a, vd-xai-tts]. L.
 
@@ -165,8 +178,8 @@ still fail an instruction test, and the reverse [vd-aa-method, vd-instructtts, v
 
 | Way | Who documents it on 2026-10-04 | Form |
 | --- | --- | --- |
-| Free-text instruction for the whole request or turn | Google (`speech_metadata.style`), Hume Octave 1 (`description`), OpenAI (`instructions`), Alibaba (Qwen3-TTS-Instruct-Flash), Inworld (request-level `instruction` field), Xiaomi (MiMo-V2.5-TTS) | A sentence or a page of text, kept apart from the spoken text |
-| Tags inside the text, free-form or from a fixed list | Free-form: Inworld (square brackets that last until `[reset]`), Fish Audio S2 (square brackets), ElevenLabs v3 and v4 (audio tags). Free-form tags are also in Xiaomi MiMo-V2.5-TTS. Fixed list: Google (sound tags in angle brackets), MiniMax (interjection tags in round brackets), xAI (inline and paired tags), Microsoft HD voices (style markers and paralinguistic tags), Boson AI Higgs TTS 3 (`<\|category:value\|>` tags), Chatterbox Turbo (three named tags "and more") | A short phrase or a listed tag at the point where it applies |
+| Free-text instruction for the whole request or turn | Google (`speech_metadata.style`), Hume Octave 1 (`description`), OpenAI (`instructions`), Alibaba (Qwen3-TTS-Instruct-Flash), Inworld (request-level `instruction` field), Xiaomi (MiMo-V2.5-TTS); [as-of 2026-12-22] [StepAudio 3 TTS](../models/stepfun/stepaudio-3-tts.md) (`instruction`, up to 500 characters, <https://platform.stepfun.ai/docs/en/api-reference/audio/create-audio>) and [Ming-3.0-tts 0.5B](../models/other/ming-3.0-tts-0.5b.md) (`FREEFORM` task, <https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B>), both read 2026-12-22 | A sentence or a page of text, kept apart from the spoken text |
+| Tags inside the text, free-form or from a fixed list | Free-form: Inworld (square brackets that last until `[reset]`), Fish Audio S2 (square brackets), ElevenLabs v3 and v4 (audio tags). Free-form tags are also in Xiaomi MiMo-V2.5-TTS. Fixed list: Google (sound tags in angle brackets), MiniMax (interjection tags in round brackets), xAI (inline and paired tags), Microsoft HD voices (style markers and paralinguistic tags), Boson AI Higgs TTS 3 (`<\|category:value\|>` tags), Chatterbox Turbo (three named tags "and more"). [as-of 2026-12-22] Free-form square brackets with paired tags such as `<whisper>`: [Fish Audio S3 Pro](../models/fishaudio/s3-pro.md) (<https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro>) and [Drama 3](../models/fishaudio/drama-3.md) (<https://docs.fish.audio/features/text-to-speech/drama-3>). Fixed list: [Voxtral Mini TTS 3.1](../models/mistral/voxtral-mini-tts-3-1.md) (`[emotion=…]`, `[pace=…]`, `[pause]`, <https://docs.mistral.ai/studio/audio/text-to-speech/emotion-tags>) and Ming-3.0-tts (tags for non-verbal sounds, <https://huggingface.co/inclusionAI/Ming-3.0-tts-0.5B>). StepAudio 3 TTS takes a short direction in parentheses (<https://platform.stepfun.ai/docs/en/api-reference/audio/create-audio>). All read 2026-12-22 | A short phrase or a listed tag at the point where it applies |
 | Named parameters and SSML elements | Microsoft (`mstts:express-as` with a style, a degree and a role), Cartesia (an emotion setting, speed and volume), MiniMax (an emotion value), Hume (`speed`) | Values the maker defines per voice or per model |
 | Reference clip | Mistral Voxtral TTS (delivery copied from the clip), every cloning product | Audio, from 2 seconds to 120 seconds across the docs read |
 
@@ -283,7 +296,8 @@ events [vd-g-31, vd-g-model, vd-g-tts]. L.
   the same speaker. OpenAI takes at most 30 seconds. Fish Audio asks for at least 10 seconds, suggests 30 to 60 seconds when a
   clone sounds robotic, and says the sample should keep a steady tone and volume. xAI takes at most 120 seconds and says clips under 30 seconds may
   lack detail. Mistral says 2 to 3 seconds can work [vd-g-repl, vd-oai-voices, vd-fish-clone,
-  vd-xai-voices, vd-mistral]. L.
+  vd-xai-voices, vd-mistral]. L. [as-of 2026-12-22] Voxtral Mini TTS 3.1 takes a clip of up to 30 seconds (<https://docs.mistral.ai/llms/resources/release-notes/2026-12-21-voxtral-3-1-audio-family/llms.txt>), and StepAudio 3 TTS
+  takes 5 to 10 seconds (<https://platform.stepfun.ai/docs/en/api-reference/audio/create-voice>), both read 2026-12-22.
 - **Delivery control on a clone.** ElevenLabs says the agent mode with expressive tags does not keep the
   identity of a professional clone, and v3 gives lower clone quality for professional clones. Cartesia says
   request-time speed changes do not apply to its professional clones [vd-el-expr, vd-el-bp, vd-cart-vse]. L.
@@ -542,6 +556,8 @@ L.
 - **Gaps.** The statement on SynthID was found on the Google launch post and not on the three Google
   documentation pages [vd-g-tts, vd-g-design, vd-g-repl, vd-g-blog]. The xAI, Mistral and MiniMax pages
   read give no watermark statement [vd-xai-tts, vd-mistral, vd-mm-t2a]. L.
+- **Voxtral Mini TTS 3.1 [as-of 2026-12-22].** A `watermarking` request field adds a mark that says the audio
+  is AI-generated. It is off by default (<https://docs.mistral.ai/studio/audio/text-to-speech/generate-speech>, read 2026-12-22). L.
 - **European Union.** Article 50 of the AI Act says that people must be told when they interact with an AI
   system, unless this is obvious. It says providers of systems that generate synthetic audio must mark the
   output in a machine-readable form that is detectable, where this is technically feasible. It applies from

@@ -45,7 +45,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "US$15.00 per 1M UTF-8 bytes of input text for s3-pro, tags and spaces included; s3-pro-free is US$0 under fair-use limits, without TTFA, DPA or ZDR guarantees [pricing] [s3-page]"
+    "notes": "US$15.00 per 1M UTF-8 bytes of input text for s3-pro, tags and spaces included (pronunciation dictionary alias rules can change the billed length) [pricing]; s3-pro-free is US$0 under fair-use limits, without TTFA, DPA or ZDR guarantees [pricing] [s3-page]"
   },
   "benchmarks": [
     {

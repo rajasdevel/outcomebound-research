@@ -51,7 +51,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "US$14.00 per 1M billable input characters (English letter 1, Japanese character 2.5, Chinese character 3, other 1); US$1.50 per cloned or designed voice [step-pricing]"
+    "notes": "US$14.00 per 1M billable input characters (English letter 1, Japanese character 2.5, Chinese character 3, other 1); US$1.50 per cloned or designed voice, charged when it is added to the voice library; trial calls are charged only for synthesis [step-pricing]"
   },
   "benchmarks": [
     {

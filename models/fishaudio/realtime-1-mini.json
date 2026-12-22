@@ -29,7 +29,7 @@
   "voice": {
     "duplex": "full",
     "input_audio": "WebSocket: PCM16 mono 8000 to 48000 Hz (default 24000), G.711 mu-law or A-law at 8 kHz; Chat Completions: WAV only [realtime] [chat]",
-    "output_audio": "WebSocket: same format family as input, default PCM16 at 24 kHz; Chat Completions: PCM16 or WAV at 24 kHz [realtime] [chat]",
+    "output_audio": "WebSocket: set by audio.output.format, separately from the input format: PCM16 mono 8000 to 48000 Hz (default 24000), or G.711 mu-law or A-law at 8 kHz; Chat Completions: PCM16 or WAV at 24 kHz [realtime] [chat]",
     "voices": "any Fish Audio Voice Library voice id; default Reese, American English [realtime]",
     "languages": [
       "English (the only language evaluated on calls); fish.language sets another, unevaluated [realtime]"
@@ -37,7 +37,7 @@
     "turn_detection": "on by default (model-decided, shown as semantic_vad) with eagerness auto, medium, high or low; null, {} or type none gives manual commit [realtime]",
     "interruption": "on by default; interrupt_response false disables it; history keeps only what was played [realtime]",
     "latency": "Artificial Analysis: 1.45 s time to first audio on Big Bench Audio [aa-sts]. Cekura (pre-launch checkpoint): 1.53 s response time, p90 1.79 s [cekura] [cekura-gov]",
-    "session_limit": "no maximum session length stated; a session on an ephemeral token ends at the token's max_session_duration_seconds [realtime]"
+    "session_limit": "no maximum session length stated; a session on an ephemeral token ends at the token's max_session_duration_seconds (default 3,600 s) [realtime] [ephemeral]"
   },
   "reasoning": {
     "control": "toggle",
@@ -54,7 +54,7 @@
     {
       "name": "Artificial Analysis Speech to Speech Index",
       "score": 85,
-      "setting": "production endpoint (turn detector and speech synthesis included); table value as displayed, the maker quotes 84.9",
+      "setting": "production endpoint (turn detector and speech synthesis included, as the maker's weights card states [hf-thinker]); table value as displayed, the maker quotes 84.9",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
       "source": "aa-sts",
@@ -63,7 +63,7 @@
     {
       "name": "Big Bench Audio (speech reasoning, percent)",
       "score": 99.7,
-      "setting": "speech output, production endpoint",
+      "setting": "speech output, production endpoint (as the maker's weights card states [hf-thinker])",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
       "source": "aa-sts",
@@ -108,6 +108,13 @@
     {
       "id": "realtime",
       "url": "https://docs.fish.audio/api-reference/endpoint/websocket/realtime",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "ephemeral",
+      "url": "https://docs.fish.audio/developer-guide/getting-started/ephemeral-tokens",
       "read": "2026-12-22",
       "kind": "L",
       "quote": null

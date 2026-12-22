@@ -103,13 +103,13 @@ The capability table on the docs model page lists function calling as not suppor
 
 When the frontend delegates by itself, both modes send `session.delegation.created` with `delegation_id`, and optionally `summary`, a `context` snapshot (messages, with `incomplete` and `truncated` flags) and `supplements` with later details. Deduplicate by `event_id`. A backend task that your app starts with `response.create` sends no such event [ql-server] [ql-client].
 
-**Client mode.** Your application does the work and answers with one of three events. Each takes `content` and the `delegation_id` [ql-client]:
+**Client mode.** Your application does the work and answers with one of three events. Send the task's `delegation_id` with each. `content` is required for progress and for questions. On `session.commentary.append` it is optional, and that event also has an `error` object for a task failure. Without a `delegation_id`, the same event submits user text [ql-client]:
 
 | To do this | Send | Acknowledgment |
 | --- | --- | --- |
 | Share progress without having it spoken | `session.thinking.append` | `session.thinking.appended` |
 | Have the model ask the user for a detail | `session.instruction.append` | `session.instructions.appended` |
-| Give a result to speak | `session.commentary.append` | `session.commentary.appended` |
+| Give a result to speak, or report a task error | `session.commentary.append` | `session.commentary.appended` |
 
 Alibaba advises running slow calls in a background task so audio keeps flowing, and returning verified facts only. An acknowledgment means the service accepted the text, not that the user heard it [ql-guide] [qwen-agent].
 
@@ -179,7 +179,7 @@ The Qwen Audio Agent project adds: replace any Realtime voice id, because Live h
 
 ## What the system card reports
 
-Alibaba has published no system card for the service or for `qwen-audio-4.0-realtime-preview` in the pages read. No refusal, jailbreak or agentic safety results exist. The only related mechanism seen is the `content` value of `session.closed.reason`, which the docs do not explain [ql-server].
+Alibaba has published no system card for the service or for `qwen-audio-4.0-realtime-preview` in the pages read. The sources read publish no refusal, jailbreak or agentic safety results. The only related mechanism seen is the `content` value of `session.closed.reason`, which the docs do not explain [ql-server].
 
 ## Behaviour observed in practice
 
@@ -204,7 +204,7 @@ Maker claims, seen only as relayed by press, with no harness setting or frontend
 | Rate of continuing through user backchannels | 0.9694 |
 | Average over ten dual-subcapability tests (Dataconomy's term) | 83.65 |
 
-[ithome] reports the launch and design, and none of these figures.
+[ithome] reports the launch and design, and none of these figures. All five values are UNVERIFIED against any Alibaba page read.
 
 ## Open questions
 

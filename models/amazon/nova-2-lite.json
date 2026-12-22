@@ -46,8 +46,8 @@
     {
       "name": "Terminal-Bench 2.1 (Artificial Analysis run)",
       "score": 16.1,
-      "setting": "high reasoning effort; percent",
-      "harness": "Artificial Analysis evaluation, Amazon Bedrock",
+      "setting": "high reasoning effort; percent; 89 tasks, pass@1 across 3 repeats",
+      "harness": "Terminus 2 (E2B), Artificial Analysis",
       "measured_by": "independent",
       "source": "aa-nova-2-lite",
       "read": "2026-12-22"
@@ -55,8 +55,8 @@
     {
       "name": "tau2-bench Telecom (Artificial Analysis)",
       "score": 72.8,
-      "setting": "high reasoning effort, value from page data; percent; medium 75.7, low 71.9, non-reasoning 62.0",
-      "harness": "Artificial Analysis evaluation, Amazon Bedrock",
+      "setting": "high reasoning effort, value from page data; percent; medium 75.7, low 71.9, non-reasoning 62.0; 114 tasks, 3 repeats, pass@1",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
       "measured_by": "independent",
       "source": "aa-nova-2-lite",
       "read": "2026-12-22"
@@ -64,8 +64,8 @@
     {
       "name": "IFBench (Artificial Analysis)",
       "score": 70.7,
-      "setting": "high; percent; medium 68.5, low 61.2, non-reasoning 40.5",
-      "harness": "Artificial Analysis evaluation, Amazon Bedrock",
+      "setting": "high; percent; medium 68.5, low 61.2, non-reasoning 40.5; 294 questions, 5 repeats, pass@1, official IFBench code",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
       "measured_by": "independent",
       "source": "aa-nova-2-lite",
       "read": "2026-12-22"
@@ -73,8 +73,8 @@
     {
       "name": "GPQA Diamond (Artificial Analysis)",
       "score": 81.1,
-      "setting": "high; percent; medium 76.8, low 69.8, non-reasoning 60.3",
-      "harness": "Artificial Analysis evaluation, Amazon Bedrock",
+      "setting": "high; percent; medium 76.8, low 69.8, non-reasoning 60.3; 198 questions, pass@1, repeats not stated",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
       "measured_by": "independent",
       "source": "aa-nova-2-lite",
       "read": "2026-12-22"
@@ -82,8 +82,8 @@
     {
       "name": "Humanity's Last Exam (Artificial Analysis)",
       "score": 11.6,
-      "setting": "high; percent; medium 9.0, low 4.0, non-reasoning 2.9",
-      "harness": "Artificial Analysis evaluation, Amazon Bedrock",
+      "setting": "high; percent; medium 9.0, low 4.0, non-reasoning 2.9; 2,158 text-only questions, pass@1, repeats not stated",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
       "measured_by": "independent",
       "source": "aa-nova-2-lite",
       "read": "2026-12-22"
@@ -91,8 +91,8 @@
     {
       "name": "AA-LCR v1.1 long-context reasoning (Artificial Analysis)",
       "score": 60.3,
-      "setting": "high; percent; medium 60.0, low 54.3, non-reasoning 18.7",
-      "harness": "Artificial Analysis evaluation, Amazon Bedrock",
+      "setting": "high; percent; medium 60.0, low 54.3, non-reasoning 18.7; 100 questions, pass@1, repeats not stated",
+      "harness": "Artificial Analysis evaluation; no agent harness named",
       "measured_by": "independent",
       "source": "aa-nova-2-lite",
       "read": "2026-12-22"
@@ -100,8 +100,8 @@
     {
       "name": "GDPval-AA v2.1 (Artificial Analysis, Elo)",
       "score": 376,
-      "setting": "high; the only level with a value",
-      "harness": "Artificial Analysis evaluation, Amazon Bedrock",
+      "setting": "high; the only level with a value; 220 tasks, 1 repeat",
+      "harness": "Stirrup (E2B), Artificial Analysis",
       "measured_by": "independent",
       "source": "aa-nova-2-lite",
       "read": "2026-12-22"
@@ -110,7 +110,7 @@
       "name": "Time to first answer token (seconds; lower is better)",
       "score": 15.7,
       "setting": "high; medium 17.4, low 9.4, non-reasoning 1.6",
-      "harness": "Artificial Analysis evaluation, Amazon Bedrock",
+      "harness": "Artificial Analysis measurement of Amazon's API; no harness named",
       "measured_by": "independent",
       "source": "aa-nova-2-lite",
       "read": "2026-12-22"
@@ -378,6 +378,13 @@
       "quote": null
     },
     {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
       "id": "vectara-hhem",
       "url": "https://github.com/vectara/hallucination-leaderboard",
       "read": "2026-12-22",
@@ -405,6 +412,7 @@
     "Terminal-Bench 4.0: no row on tbench.ai and no 4.0 value on Artificial Analysis; other Terminal-Bench versions are recorded above",
     "Artificial Analysis Intelligence Index: the model page shows no value (read 2026-12-22)",
     "Artificial Analysis Coding Agent Index: no Nova row found",
+    "Artificial Analysis runs: the model page gives no run date, method version or per-result provider (it lists one provider, Amazon Bedrock); harness, task counts and repeats come from the methodology page as read 2026-12-22",
     "METR 50% time horizon: none found; AWS says METR reviewed its AI R&D evaluation",
     "reasoning.default: extended thinking is off by default, so no effort level is the default",
     "retires: no retirement announced; the Bedrock card gives end of life no sooner than 2026-12-02 with at least 6 months of legacy",

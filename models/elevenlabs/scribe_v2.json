@@ -12,7 +12,7 @@
   "access": [
     "ElevenLabs API: Speech to Text (batch, with optional webhook)",
     "ElevenCreative (transcripts, Studio)",
-    "ElevenAgents (the speech recognition of an agent defaults to Scribe Realtime)"
+    "ElevenAgents ([as-of 2026-12-22] the speech recognition of an agent defaults to Scribe v3 Live, not to this model [el-api-agents-1222])"
   ],
   "context_window": null,
   "max_output": null,
@@ -33,10 +33,10 @@
     "languages": [
       "90+ languages; the capability page groups them by word error rate: 36 at 5% or less, 21 at 5 to 10%, 18 at 10 to 20% and 19 above 25 up to 50% [el-stt-overview]"
     ],
-    "turn_detection": "none: a batch model for finished recordings; Scribe v2 Realtime serves live audio",
+    "turn_detection": "none: a batch model for finished recordings; [as-of 2026-12-22] Scribe v3 Live serves live audio [el-stt-1222]",
     "interruption": "not applicable to a transcription model",
-    "latency": "Batch model, so no latency figure; Artificial Analysis measures a median speed factor of 83.2 (seconds of audio transcribed per second of processing) [aa-stt-board]. Files over 8 minutes are split into up to four parts and transcribed in parallel [el-stt-overview]",
-    "session_limit": "Up to 10 hours of audio per file in standard mode; file size up to 3 GB on the capability page and under 5 GB on the API reference; multichannel mode takes up to 5 channels [el-stt-overview] [el-api-stt]"
+    "latency": "Batch model, so no latency figure; [as-of 2026-12-22] Artificial Analysis measures a median speed factor of 100.9 seconds of audio per second of processing [aa-stt-board-1222]. Files over 8 minutes are split into chunks, at most three at a time [el-stt-1222]",
+    "session_limit": "[as-of 2026-12-22] Up to 15 hours per file (all channels combined in multichannel mode), file under 5 GB, up to 5 channels [el-stt-1222] [el-api-stt-1222]"
   },
   "reasoning": {
     "control": "none",
@@ -47,53 +47,53 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "Per hour of audio, not per token: US$0.22 per hour. The pricing page adds US$0.07 per hour for entity detection and US$0.05 per hour for keyterm prompting; the API reference states surcharges of 30% for entity detection, entity redaction and transcript editing, 20% for keyterms and 10% for speaker roles [el-pricing-api] [el-api-stt]. Artificial Analysis lists US$3.67 per 1,000 minutes, which equals the list rate [aa-stt-board]"
+    "notes": "Per hour of audio, not per token. [as-of 2026-12-22] US$0.20 per hour; keyterm prompting US$0.050 and transcript editing US$0.066 per hour (US$0.22, 0.05 for keyterms and 0.07 for entity detection on 2026-10-03) [el-pricing-1222]. The 2026-11-17 changelog limits the base price to self-serve and Business plans [el-changelog-1222]. The API reference states surcharges of 20% for keyterms, 30% for transcript editing and 10% for speaker roles [el-api-stt-1222]. Artificial Analysis lists US$3.67 per 1,000 minutes, the earlier rate [aa-stt-board-1222]"
   },
   "benchmarks": [
     {
-      "name": "Artificial Analysis AA-WER v2 index, non-streaming (word error rate, percent, lower is better)",
-      "score": 2.18,
-      "setting": "weighted mix of AA-AgentTalk (50%), VoxPopuli-Cleaned-AA (25%) and Earnings22-Cleaned-AA (25%)",
+      "name": "Artificial Analysis AA-WER v2.2 index, non-streaming (word error rate, percent, lower is better)",
+      "score": 2.11,
+      "setting": "weighted mix of AA-AgentTalk (50%), VoxPopuli-Cleaned-AA (25%) and Earnings22-Cleaned-AA (25%); [as-of 2026-12-22] (2.18 on 2026-10-03); the English normaliser changed in December 2026 [aa-method-1222]",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
-      "source": "aa-stt-board",
-      "read": "2026-10-03"
+      "source": "aa-stt-board-1222",
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis AA-AgentTalk word error rate (percent, lower is better)",
-      "score": 1.51,
-      "setting": "non-streaming run",
+      "score": 1.44,
+      "setting": "non-streaming run; [as-of 2026-12-22] (1.51 on 2026-10-03); the English normaliser changed in December 2026 [aa-method-1222]",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
-      "source": "aa-stt-board",
-      "read": "2026-10-03"
+      "source": "aa-stt-board-1222",
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis VoxPopuli-Cleaned-AA word error rate (percent, lower is better)",
-      "score": 1.74,
-      "setting": "non-streaming run",
+      "score": 1.68,
+      "setting": "non-streaming run; [as-of 2026-12-22] (1.74 on 2026-10-03); the English normaliser changed in December 2026 [aa-method-1222]",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
-      "source": "aa-stt-board",
-      "read": "2026-10-03"
+      "source": "aa-stt-board-1222",
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis Earnings22-Cleaned-AA word error rate (percent, lower is better)",
-      "score": 3.95,
-      "setting": "non-streaming run",
+      "score": 3.91,
+      "setting": "non-streaming run; [as-of 2026-12-22] (3.95 on 2026-10-03); the English normaliser changed in December 2026 [aa-method-1222]",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
-      "source": "aa-stt-board",
-      "read": "2026-10-03"
+      "source": "aa-stt-board-1222",
+      "read": "2026-12-22"
     },
     {
       "name": "Artificial Analysis speed factor (seconds of audio per second of processing)",
-      "score": 83.2,
-      "setting": "median over Artificial Analysis's runs",
+      "score": 100.9,
+      "setting": "median over Artificial Analysis's runs; [as-of 2026-12-22] (83.2 on 2026-10-03)",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
-      "source": "aa-stt-board",
-      "read": "2026-10-03"
+      "source": "aa-stt-board-1222",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -156,6 +156,62 @@
       "id": "aa-stt-board",
       "url": "https://artificialanalysis.ai/speech-to-text",
       "read": "2026-10-03",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "el-models-1222",
+      "url": "https://elevenlabs.io/docs/overview/models",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-stt-1222",
+      "url": "https://elevenlabs.io/docs/overview/capabilities/speech-to-text",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-api-stt-1222",
+      "url": "https://elevenlabs.io/docs/api-reference/speech-to-text/convert",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-api-agents-1222",
+      "url": "https://elevenlabs.io/docs/api-reference/agents/create",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-pricing-1222",
+      "url": "https://elevenlabs.io/pricing/api",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "el-changelog-1222",
+      "url": "https://elevenlabs.io/docs/changelog",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-stt-board-1222",
+      "url": "https://artificialanalysis.ai/speech-to-text",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method-1222",
+      "url": "https://artificialanalysis.ai/speech-to-text/methodology",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     }

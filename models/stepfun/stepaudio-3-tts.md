@@ -48,7 +48,7 @@ StepAudio 3 TTS is StepFun's hosted speech synthesis model, in the StepAudio TTS
 | Voice latency | StepFun publishes no figure; Artificial Analysis gives a median time to first audio of 1.67 seconds and an average of 2.54 seconds for the StepFun endpoint (72 samples over 6 days), in data embedded in the page [aa-tts] |
 | Session limit | 1,000 characters per HTTP request and per tts.text.delta; a WebSocket closes after 60 seconds without activity [step-speech-api] [step-ws-api] |
 | Reasoning control | none |
-| Price | unknown per Mtok; US$14.00 per 1M billable input characters (English letter 1, Japanese character 2.5, Chinese character 3, other 1); US$1.50 per cloned or designed voice [step-pricing] |
+| Price | unknown per Mtok; US$14.00 per 1M billable input characters (English letter 1, Japanese character 2.5, Chinese character 3, other 1); US$1.50 per cloned or designed voice, charged when it is added to the voice library; trial calls are charged only for synthesis [step-pricing] |
 | Key benchmarks | none recorded |
 | Other benchmarks | Artificial Analysis Speech Arena Quality Elo: 1309.27 (provider voices; 95% interval 1295 to 1323; user preference votes; read from the data embedded in the page, Artificial Analysis Speech Arena, independent) [aa-tts](https://artificialanalysis.ai/text-to-speech) |
 | Prompting guides | [platform.stepfun.ai/docs/en/api-reference/audio/create-audio](https://platform.stepfun.ai/docs/en/api-reference/audio/create-audio); [platform.stepfun.ai/docs/en/api-reference/audio/ws-audio](https://platform.stepfun.ai/docs/en/api-reference/audio/ws-audio); [platform.stepfun.ai/docs/en/guides/developer/tts](https://platform.stepfun.ai/docs/en/guides/developer/tts) |
@@ -135,7 +135,7 @@ StepFun says the model adapts tone, emphasis and pauses to context on its own an
 
 No sampling field such as temperature is documented. Authentication is `Authorization: Bearer`. The WebSocket closes after 60 seconds without activity. Its sequence is: wait for `tts.connection.done` (which gives `data.session_id`), send `tts.create`, wait for `tts.response.created`, send `tts.text.delta` events, then `tts.text.done`. Every client event needs `data.session_id`. Audio arrives in `tts.response.audio.delta` (`data.audio`, Base64), and `tts.response.audio.done` ends the task. Errors arrive as `tts.response.error` [step-ws-api].
 
-Billing is US$14.00 per million billable characters. An English letter counts 1, a Japanese character 2.5, a Chinese character 3, and digits, punctuation and spaces 1 each. A cloned or designed voice costs US$1.50 when saved [step-pricing]. Billing is by the characters of the input text, and inline directions are part of that text. No page read says they are excluded, or whether `instruction` is billed [step-pricing].
+Billing is US$14.00 per million billable characters. An English letter counts 1, a Japanese character 2.5, a Chinese character 3, and digits, punctuation and spaces 1 each. A cloned or designed voice costs US$1.50 when saved; trial calls are charged only for synthesis [step-pricing]. Billing is by the characters of the input text, and inline directions are part of that text. No page read says they are excluded, or whether `instruction` is billed [step-pricing].
 
 ### Migrating from the previous generation
 

@@ -10,6 +10,7 @@ sources:
   - https://dev.meta.ai/docs/prompt-caching
   - https://dev.meta.ai/docs/structured-output
   - https://dev.meta.ai/docs/media-understanding
+  - https://dev.meta.ai/docs/file-handling (read 2026-12-22)
   - https://dev.meta.ai/docs/computer-use
   - https://dev.meta.ai/docs/code-execution
   - https://dev.meta.ai/docs/protocols/responses
@@ -27,6 +28,9 @@ sources:
   - https://artificialanalysis.ai/models/muse-ember-1-1
   - https://artificialanalysis.ai/models/muse-ember
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4 (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4-1 (read 2026-12-22)
   - https://www.vals.ai/models/meta_muse-ember-1-1
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
@@ -61,13 +65,13 @@ planner. Its weights are closed, its context window is 1,048,576 tokens and its 
 | Modalities | input text, image, video, audio, pdf; output text |
 | Reasoning control | effort: minimal, low, medium, high, xhigh, max (default max) |
 | Price | $0.07 in / $0.35 out per Mtok; cached input $0.002; Meta list price, Standard mode, same rate at any context length. muse-ember-1.0: 0.10 / 0.004 cached / 0.50 up to 200K input tokens, 0.30 / 0.012 / 1.50 above. Web search 2.50 USD per 1,000 queries. |
-| Key benchmarks | Terminal-Bench 4.1 (tbench.ai leaderboard): 47.3 (xhigh; plus or minus 3.6; the board does not name who ran the row, Muse Code, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1 (Artificial Analysis component): 54.0 (max; Meta's post names the harness, mini-swe-agent, independent) [aa-ember11](https://artificialanalysis.ai/models/muse-ember-1-1); Terminal-Bench 4.1 (Vals): 44.95 (max; plus or minus 5.17; rank 20 of 48, Vals, independent) [vals-ember11](https://www.vals.ai/models/meta_muse-ember-1-1); Artificial Analysis Intelligence Index (v5.1): 37.1 (max; page data value, Artificial Analysis, independent) [aa-ember11](https://artificialanalysis.ai/models/muse-ember-1-1); Artificial Analysis Coding Agent Index (v2.1): 45.9 (max; Muse Code 1.4.25-R9361.1; page names Terminal-Bench 4.1, row data labels it v4, Muse Code, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
-| Other benchmarks | Vals Index: 61.72 (max; temperature, top_p and top_k at provider default; plus or minus 1.32; rank 16 of 39, Vals, independent) [vals-ember11](https://www.vals.ai/models/meta_muse-ember-1-1); Agents' Last Exam (v1.0 Linux, 100 tasks, partial credit): 66.4 (max; internal Meta run, Meta evaluation suite, maker) [blog-ember11](https://research.meta.ai/blog/muse-ember-1-1); AutomationBench-AA: 42.2 (max; tasks completed in full (pass@1); Meta's post reproduces Artificial Analysis results under Intelligence Index v5.0.2, Artificial Analysis, maker) [blog-ember11](https://research.meta.ai/blog/muse-ember-1-1); OSWorld 2.1 (partial credit): 75.7 (max; internal; binary success 39.1, Meta evaluation suite, maker) [blog-ember11](https://research.meta.ai/blog/muse-ember-1-1) |
+| Key benchmarks | Terminal-Bench 4.1 (tbench.ai leaderboard): 47.3 (xhigh; plus or minus 3.6; the board does not name who ran the row, Muse Code, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1 (Artificial Analysis component): 54.0 (max; Meta's post names the harness; 66 tasks, pass@1 over 3 repeats [aa-method], mini-swe-agent, independent) [aa-ember11](https://artificialanalysis.ai/models/muse-ember-1-1); Terminal-Bench 4.1 (Vals): 44.95 (max; plus or minus 5.17; rank 20 of 48; 66 tasks, average of 3 pass@1 runs; the board says migrated 4.1 scores regrade the 4.0 runs [vals-tb41], mini-swe-agent, independent) [vals-ember11](https://www.vals.ai/models/meta_muse-ember-1-1); Terminal-Bench 4.0 (Vals): 45.96 (effort not shown on the board; 66 tasks, pass@1 averaged over 3 runs [vals-tb4], mini-swe-agent, independent) [vals-tb4](https://www.vals.ai/benchmarks/terminal-bench-4); Artificial Analysis Intelligence Index (v5.1): 37.1 (max; page data value, Artificial Analysis, independent) [aa-ember11](https://artificialanalysis.ai/models/muse-ember-1-1); Artificial Analysis Coding Agent Index (v2.1): 45.9 (max; Muse Code 1.4.25-R9361.1; page names Terminal-Bench 4.1, row data labels it v4, Muse Code, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
+| Other benchmarks | Vals Index: 61.72 (max; temperature, top_p and top_k at provider default; plus or minus 1.32; rank 16 of 39, Vals, independent) [vals-ember11](https://www.vals.ai/models/meta_muse-ember-1-1); Agents' Last Exam (v1.0 Linux, 100 tasks, partial credit): 66.4 (max; internal Meta run, Meta evaluation suite, maker) [blog-ember11](https://research.meta.ai/blog/muse-ember-1-1); AutomationBench-AA: 42.2 (max; tasks completed in full (pass@1) on 657 private tasks; Artificial Analysis run under Intelligence Index v5.0.2, relayed by Meta's post [method-ember11], not named in Meta's methodology, independent) [blog-ember11](https://research.meta.ai/blog/muse-ember-1-1); OSWorld 2.1 (partial credit): 75.7 (max; internal; binary success 39.1, Meta evaluation suite, maker) [blog-ember11](https://research.meta.ai/blog/muse-ember-1-1) |
 | Prompting guides | [dev.meta.ai/docs/muse-ember](https://dev.meta.ai/docs/muse-ember); [dev.meta.ai/docs/muse-code/agents](https://dev.meta.ai/docs/muse-code/agents); [dev.meta.ai/docs/reasoning](https://dev.meta.ai/docs/reasoning); [dev.meta.ai/docs/tool-calling](https://dev.meta.ai/docs/tool-calling) |
 | System card | unknown |
 | Model page | [dev.meta.ai/docs/muse-ember](https://dev.meta.ai/docs/muse-ember) |
 | Card checked | 2026-12-22 |
-| Not found | system_card: no model card or preparedness report was found for Muse Ember 1.1; the release post carries a short safety statement without scores; SWE-Bench Pro (Scale V2): no Muse Ember row in the HARD or the Full view (read 2026-12-22); Terminal-Bench 4.0 (tbench.ai leaderboard): no Muse Ember 1.1 row (read 2026-12-22); the tbench.ai row on this card is from the 4.1 board; METR 50% time horizon: no Muse Ember entry in METR's time-horizon data (read 2026-12-22) |
+| Not found | system_card: no model card or preparedness report was found for Muse Ember 1.1; the release post carries a short safety statement without scores; SWE-Bench Pro (Scale V2): no Muse Ember row in the HARD or the Full view (read 2026-12-22); Terminal-Bench 4.0 (tbench.ai leaderboard): no Muse Ember 1.1 row (read 2026-12-22); the tbench.ai row on this card is from the 4.1 board, and the 4.0 row is from Vals' board; METR 50% time horizon: no Muse Ember entry in METR's time-horizon data (read 2026-12-22) |
 <!-- card:end -->
 
 ## How to instruct it
@@ -198,9 +202,12 @@ The default is `max` on every version. A request that omits the field therefore 
 
 - 1,048,576 tokens. Ember 1.1 has one price at every length; `muse-ember-1.0` charges long-context rates for the whole
   request above 200K input tokens. [ember-docs, ember-pricing]
-- Cached input is $0.002 per million tokens against $0.07 uncached. `prompt_cache_key` and `prompt_cache_retention`
-  (`in_memory` or `24h`) are accepted. Cached counts appear in `usage.input_tokens_details.cached_tokens` or
-  `usage.prompt_tokens_details.cached_tokens`. [ember-pricing, ember-cache, ember-chat]
+- Cached input is $0.002 per million tokens against $0.07 uncached. Cached counts appear in
+  `usage.input_tokens_details.cached_tokens` or `usage.prompt_tokens_details.cached_tokens`. [ember-pricing,
+  ember-cache, ember-chat]
+- Responses and Chat Completions accept `prompt_cache_key` and `prompt_cache_retention` (`in_memory` or `24h`).
+  Retention is a hint that the server manages, not a guarantee. On Responses, `24h` asks for extended retention of up
+  to 24 hours, and the server can evict an entry early under load. [ember-cache, ember-chat, ember-responses]
 - `POST /v1/responses/input_tokens` counts a request, including Meta's own scaffolding. [ember-media, ember-cache]
 - No page read says where to place long documents, or how quality changes with length.
 
@@ -222,8 +229,10 @@ The default is `max` on every version. A request that omits the field therefore 
 - Meta lists text, image, video, audio and PDF input, and text output. Artificial Analysis lists text and image only.
   Vals lists text, image and file, and no video. [ember-docs, aa-ember11, vals-ember11]
 - The media page is worded largely for Muse Spark. It says: images go only in `user` messages; at most 50 per request;
-  a PDF contributes text from its first 100 pages and its first 50 page images; 50 MB inline and 1 GiB through the Files API; JPEG, PNG, GIF, WebP and
-  x-icon; video as MP4; audio as MP3 or WAV; an image of about 1280 px costs about 1,300 to 1,500 tokens. [ember-media]
+  50 MB inline and 1 GiB through the Files API; JPEG, PNG, GIF, WebP and x-icon; video as MP4; audio as MP3 or WAV; an
+  image of about 1280 px costs about 1,300 to 1,500 tokens. [ember-media]
+- **PDF.** Text comes from the first 100 pages only. Only the first 50 page images are kept, and they count toward the
+  limit of 50 images per request. [ember-files]
 - Grounding coordinates use a 0 to 1000 grid. Meta advises putting the grounding instruction in the user message next to
   the image, keeping the system prompt minimal and pairing it with structured output. [ember-media]
 - Meta's model-choice page recommends Muse Spark 1.2, not Ember, for audio understanding. [ember-choose]
@@ -300,32 +309,36 @@ Independent measurements:
 | Artificial Analysis Intelligence Index v5.1 | 37.1 (`max`); 35.4 (`xhigh`); 33.6 (`high`) | Artificial Analysis | aa-ember11 |
 | Artificial Analysis Coding Agent Index v2.1 | 45.9 (1.0: 39.7) | Muse Code, `max` | aa-coding |
 | Terminal-Bench 4.1 (tbench.ai) | 47.3 ± 3.6 (1.0: 30.6 ± 3.8) | Muse Code, `xhigh`; the board does not name who ran the row | tbench |
-| Terminal-Bench 4.1 (Artificial Analysis component) | 54.0 (`max`); 44.9 (`xhigh`); 41.9 (`high`) | mini-swe-agent, as Meta's post describes it | aa-ember11, blog-ember11 |
-| Terminal-Bench 4.1 (Vals) | 44.95 ± 5.17 | `max`; rank 20 of 48 | vals-ember11 |
+| Terminal-Bench 4.1 (Artificial Analysis component) | 54.0 (`max`); 44.9 (`xhigh`); 41.9 (`high`) | mini-swe-agent; 66 tasks, pass@1 over 3 repeats | aa-ember11, aa-method, method-ember11 |
+| Terminal-Bench 4.1 (Vals) | 44.95 ± 5.17 | `max`; mini-swe-agent; 66 tasks, 3 runs; rank 20 of 48 | vals-ember11, vals-tb41 |
+| Terminal-Bench 4.0 (Vals) | 45.96 | mini-swe-agent; 66 tasks, 3 runs; the board does not show the effort | vals-tb4 |
 | Vals Index | 61.72 ± 1.32 | `max`; rank 16 of 39 | vals-ember11 |
 | Vibe Code Bench v1.1.1 (Vals) | 70.94 | `max` | vals-ember11 |
 | HLAB-Vals-1.1 | 27.92 | `max`; rank 1 of 56 | vals-ember11 |
 
-- The tbench.ai 4.0 board has no Muse Ember 1.1 row. [tbench40]
+- The tbench.ai 4.0 board has no Muse Ember 1.1 row; the 4.0 row above is from the Vals board. [tbench40, vals-tb4]
 - Meta's methodology document labels the Vals Index v2.2; the Vals page read gives no version. [method-ember11,
   vals-ember11]
 - The coding agent page names Terminal-Bench 4.1 in its text, while its row data labels that component `v4`.
   [aa-coding]
 - The Vals page also carries a note dated 2026-12-08 with other figures: index 61.73 at rank 14, and Terminal-Bench 4.0
   45.96 against 39.39 for 1.0. [vals-ember11]
+- The Vals 4.1 board says its migrated 4.1 scores regrade the 4.0 runs, so do not count the two Vals Terminal-Bench
+  rows as separate runs. [vals-tb41]
 - Scale's SWE-Bench Pro V2 lists no Muse Ember in either the HARD or the Full view, and METR's time-horizon data have no
   Muse Ember entry. [scale, metr]
 
-The maker's own table, all at `max` unless the post says otherwise (Ember 1.1, 1.0, Claude Haiku 5.5, GPT-6 Luna):
+Results that Meta reports, with the runner of each row. Meta's methodology gives `max` for Ember 1.1 and for the three
+comparison models (Ember 1.0, Claude Haiku 5.5, GPT-6 Luna). Only the rows run by Meta are maker measurements.
 
-| Benchmark | 1.1 | 1.0 | Haiku 5.5 | Luna |
-| --- | --- | --- | --- | --- |
-| AutomationBench-AA | 42.2 | 37.8 | 13.9 | 20.2 |
-| Agents' Last Exam v1.0 Linux, 100 tasks, partial credit, internal | 66.4 | 61.6 | 57.0 | 57.1 |
-| Terminal-Bench 4.1-AA, mini-swe-agent | 54.0 | 41.9 | 33.3 | 12.6 |
-| Coding Agent Index-AA v2.1 | 46 | 40 | 30 | 26 |
-| FrontierCode 2.0.1-AA | 29.7 | 27.0 | 34.9 | 25.2 |
-| GDP.pdf-AA | 27.4 | 22.8 | 20.8 | 22.8 |
+| Benchmark | Run by; setting | 1.1 | 1.0 | Haiku 5.5 | Luna |
+| --- | --- | --- | --- | --- | --- |
+| AutomationBench-AA | Artificial Analysis; 657 tasks, share completed in full | 42.2 | 37.8 | 13.9 | 20.2 |
+| Agents' Last Exam v1.0 Linux, partial credit | Meta, internal agent loop; 100 tasks | 66.4 | 61.6 | 57.0 | 57.1 |
+| Terminal-Bench 4.1-AA | Artificial Analysis; mini-swe-agent, 66 tasks | 54.0 | 41.9 | 33.3 | 12.6 |
+| Coding Agent Index-AA v2.1 | Artificial Analysis; Muse Code, Claude Code for Haiku, Codex for Luna | 46 | 40 | 30 | 26 |
+| FrontierCode 2.0.1-AA | Artificial Analysis; 132 tasks | 29.7 | 27.0 | 34.9 | 25.2 |
+| GDP.pdf-AA | Artificial Analysis; no tools, all-pass | 27.4 | 22.8 | 20.8 | 22.8 |
 
 [blog-ember11, method-ember11]
 
@@ -337,7 +350,7 @@ The maker's own table, all at `max` unless the post says otherwise (Ember 1.1, 1
   completed in full. Artificial Analysis's v5.1 index also moved to AutomationBench-AA v1.5 (from v1.0.6), which no
   longer reports that metric, and to GDP.pdf v1.1. Neither pair is the same test. [aa-ember11, method-ember11]
 - Meta's internal OSWorld 2.1 figures are 75.7 partial and 39.1 binary, against 69.5 and 33.8 for 1.0. [blog-ember11]
-- Haiku 5.5 leads FrontierCode in Meta's own table. [blog-ember11]
+- Haiku 5.5 leads FrontierCode in the table that Meta reports. [blog-ember11]
 - The 1.0 evaluation report says refusals got zero credit; the 1.1 methodology says refusals are graded like other
   responses. [eval-ember10, method-ember11]
 
@@ -361,6 +374,7 @@ The maker's own table, all at `max` unless the post says otherwise (Ember 1.1, 1
 | ember-cache | https://dev.meta.ai/docs/prompt-caching | L | 2026-12-22 |
 | ember-structured | https://dev.meta.ai/docs/structured-output | L | 2026-12-22 |
 | ember-media | https://dev.meta.ai/docs/media-understanding | L | 2026-12-22 |
+| ember-files | https://dev.meta.ai/docs/file-handling | L | 2026-12-22 |
 | ember-computer | https://dev.meta.ai/docs/computer-use | L | 2026-12-22 |
 | ember-code | https://dev.meta.ai/docs/code-execution | L | 2026-12-22 |
 | ember-responses | https://dev.meta.ai/docs/protocols/responses | L | 2026-12-22 |
@@ -381,5 +395,8 @@ The maker's own table, all at `max` unless the post says otherwise (Ember 1.1, 1
 | vals-ember11 | https://www.vals.ai/models/meta_muse-ember-1-1 | M | 2026-12-22 |
 | tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M | 2026-12-22 |
 | tbench40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-12-22 |
+| aa-method | https://artificialanalysis.ai/methodology/intelligence-benchmarking | M | 2026-12-22 |
+| vals-tb4 | https://www.vals.ai/benchmarks/terminal-bench-4 | M | 2026-12-22 |
+| vals-tb41 | https://www.vals.ai/benchmarks/terminal-bench-4-1 | M | 2026-12-22 |
 | scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
 | metr | https://metr.org/time-horizons | M | 2026-12-22 |

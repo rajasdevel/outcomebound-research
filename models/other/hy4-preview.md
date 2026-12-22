@@ -17,6 +17,13 @@ sources:
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://huggingface.co/tencent/Hy4 (read 2026-12-22)
+  - https://huggingface.co/tencent/Hy4/raw/main/chat_template.jinja (read 2026-12-22)
+  - https://huggingface.co/tencent/Hy4-preview/raw/main/chat_template.jinja (read 2026-12-22)
+  - https://technode.com/2026/11/20/tencent-releases-hy4-model-weights-with-million-token-context/ (read 2026-12-22)
+  - https://www.tencentcloud.com/document/product/1300/78934 (read 2026-12-22)
+  - https://www.tencentcloud.com/document/product/1300/78937 (read 2026-12-22)
+  - https://www.tencentcloud.com/document/product/1300/80637 (read 2026-12-22)
 ---
 
 # Tencent Hy4 preview
@@ -24,7 +31,7 @@ sources:
 Hy4 preview is Tencent's fourth-generation Hy model, released on 2026-08-28 as open weights (Apache-2.0) and still labelled a preview. It is a
 text-only mixture-of-experts model with 770B total and 49B active parameters and a 1M-token context, built for software engineering, office
 and data work, game development and research, with reasoning on by default. It follows Hy3 (July 2026, 295B with 21B active, 256K context) and
-the Hy3-preview before it. Tencent describes it as an early version with known issues. Maker-level facts are in [the maker README](README.md).
+the Hy3-preview before it. Tencent describes it as an early version with known issues. [as-of 2026-12-22] [Hy4](hy4.md), the full release, replaced it (first served 2026-11-04, weights 2026-11-20), and the smaller [Hy4 flash](hy4-flash.md) followed the preview too [hf-hy4-full] [technode-hy4]. Tencent's TokenHub model list marks `hy4-preview` as to be discontinued and gives no date [tc-models]. Maker-level facts are in [the maker README](README.md).
 
 ## At a glance
 
@@ -37,7 +44,7 @@ the Hy3-preview before it. Tencent describes it as an early version with known i
 | Class | Tencent Hy |
 | Generation | 4 |
 | Released | 2026-08-28 |
-| Status | preview |
+| Status | deprecated |
 | Weights | open (Apache-2.0) |
 | Access | Hugging Face weights (tencent/Hy4-preview and the FP8 build Hy4-preview-FP8); OpenRouter; Aihubmix; Vercel AI Gateway; CodeBuddy; WorkBuddy; Yuanbao; vLLM; SGLang; Tencent Cloud TokenHub; ima |
 | Context window | 1M tokens |
@@ -51,7 +58,7 @@ the Hy3-preview before it. Tencent describes it as an early version with known i
 | System card | [huggingface.co/tencent/Hy4-preview](https://huggingface.co/tencent/Hy4-preview) |
 | Model page | [huggingface.co/tencent/Hy4-preview](https://huggingface.co/tencent/Hy4-preview) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model); Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text); Artificial Analysis Intelligence Index: Artificial Analysis lists Hy3-preview but no Hy4 page was found (two direct URLs returned 404); context_window: Tencent's card says 1M; aggregators say 1.0M and 1.05M, and TechNode says more than 1 million; total parameters: the card says 770B while the aggregator says 780B; 770B used; instruction-file loading in CodeBuddy: not read for this card; system_card: Tencent has published no system card; the Hugging Face model card is recorded here and holds a known-limitations paragraph and no safety evaluation; reasoning.levels: only high and no_think appear in the Hy4 card; Hy3 also had low, and whether Hy4 accepts it is not stated; max_output and cached_input: from a price aggregator, not a Tencent page; input and output prices are Tencent's as relayed by TechNode, and the yuan list (6 in, 18 out, 0.3 cache hit per million tokens) is relayed by OrcaRouter; no Tencent pricing page was read |
+| Not found | SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model); Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03; METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text); Artificial Analysis Intelligence Index: Artificial Analysis listed Hy3-preview but no Hy4 preview page was found on 2026-10-03 (two direct URLs returned 404); context_window: Tencent's card says 1M; aggregators say 1.0M and 1.05M, and TechNode says more than 1 million; total parameters: the card says 770B while the aggregator says 780B; 770B used; instruction-file loading in CodeBuddy: not read for this card; system_card: Tencent has published no system card for the preview; the Hugging Face model card is recorded here and holds a known-limitations paragraph and no safety evaluation; reasoning.levels: only high and no_think appear in the Hy4 card; Hy3 also had low, and whether Hy4 accepts it is not stated; max_output and cached_input: from a price aggregator, not a Tencent page; input and output prices are Tencent's as relayed by TechNode, and the yuan list (6 in, 18 out, 0.3 cache hit per million tokens) is relayed by OrcaRouter; on 2026-12-22 Tencent's own TokenHub pages gave the same 64k output and the prices 0.834, 2.501 and 0.042 [tc-models] [tc-pricing]; status: Tencent's TokenHub model list marks hy4-preview To Be Discontinued with no date (read 2026-12-22) [tc-models]; the weights remain published |
 <!-- card:end -->
 
 ## How to instruct it
@@ -68,14 +75,16 @@ workspace); how they load instruction files was not read.
   The card names no other level. Its predecessor accepted `no_think`, `low` and `high` with `no_think` the default [hf-hy3].
 - **Cost of thinking.** The card's known-issues paragraph says the model spends longer than necessary reasoning on complex tasks and tends to
   over-verify its own work; a gateway vendor's blog post says that makes it a poor fit for latency-sensitive use (A) [hf-hy4] [orcarouter-hy4-vllm].
-- **Interleaving and history.** Not described. The serving recipes use a `hy_v4` reasoning parser [hf-hy4].
+- **Interleaving and history [as-of 2026-12-22].** The chat template has a `preserved_thinking` variable. Unset, it is true when the request has tools and false when it does not [hf-preview-template]. TokenHub takes `reasoning_effort` `none` or `high` for this model [tc-reasoning]. The serving recipes use a `hy_v4` reasoning parser [hf-hy4].
 
 ### Output: format, length, tone
 
-No verbosity, formatting or tone controls are published. Aggregators list a 64K output limit, which Tencent's pages do not state [cloudprice-hy4].
+No verbosity, formatting or tone controls are published. Aggregators list a 64K output limit [cloudprice-hy4], and Tencent's TokenHub model list gives the same [tc-models] [as-of 2026-12-22].
 The card describes office outputs (documents, spreadsheets, presentations) and playable game prototypes as target outputs; it gives no format advice.
 
 ### Tools and agents
+
+[as-of 2026-12-22] The preview template also expands `tool_reference` parts in a tool result by looking the names up in `tools`; Hy4 expects `tool_search_output` parts that carry the definitions [hf-preview-template] [hf-template].
 
 Tool calling and reasoning each need a parser in self-hosted serving: `--tool-call-parser hy_v4 --reasoning-parser hy_v4 --enable-auto-tool-choice`
 on vLLM; `--tool-call-parser auto --reasoning-parser auto` on SGLang [hf-hy4]. An aggregator lists function calling and web search [cloudprice-hy4]. Maker-run
@@ -103,7 +112,7 @@ carry agentic rows only. No retrieval results are published.
 
 ### Structured output
 
-Tencent's card says nothing. An aggregator lists native JSON-schema structured output (A) [cloudprice-hy4]. Nothing from Tencent confirms it.
+Tencent's card says nothing. An aggregator lists native JSON-schema structured output (A) [cloudprice-hy4]. [as-of 2026-12-22] Tencent's TokenHub model list marks `hy4-preview` with structured output, function calling and caching, with a 1M context, 960k input and 64k output [tc-models]. Schema enforcement was not tested.
 
 ### Images, audio, other inputs
 
@@ -130,7 +139,7 @@ From Hy3 (the generally available release of 2026-07-06) to Hy4 preview, as the 
 
 ## What the system card reports
 
-Tencent publishes no system card. The Hugging Face card is a model card with a capabilities description, an expert evaluation, a benchmark appendix and one paragraph of known limitations,
+Tencent publishes no system card for the preview. The Hugging Face card is a model card with a capabilities description, an expert evaluation, a benchmark appendix and one paragraph of known limitations,
 and no safety, refusal, injection, sycophancy or deception evaluation [hf-hy4]. What it does state:
 
 - **Expert evaluation.** On 203 engineering tasks blind-rated by 163 Tencent experts, Hy4 preview averaged 2.99 against 2.92 for GLM 5.3 (46.8% wins, 40.4% losses) and 2.94 for Kimi K3
@@ -154,7 +163,7 @@ and no safety, refusal, injection, sycophancy or deception evaluation [hf-hy4]. 
 The tbench.ai boards list Hy4 Preview at 19.4 ± 3.1 on Terminal-Bench 4.0 and 19.1 ± 3.1 on 4.1 (max, Claude Code); they
 do not say who ran the rows [as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22]. Other independent results: none found.
 Scale's SWE-Bench Pro V2 table has no Hy4 row, METR lists no entry (its latest update shown is 2026-05-08), and Artificial
-Analysis has no page for Hy4 (it lists Hy3-preview) and no Hy4 run on its Coding Agent Index page [scale-swe-pro-v2] [metr-horizons] [aa-coding-agents]. Maker-run, highest reasoning setting, Tencent's own harness choices as noted above:
+Analysis had no page for the preview (it listed Hy3-preview) and no run of it on its Coding Agent Index page [scale-swe-pro-v2] [metr-horizons] [aa-coding-agents]. Maker-run, highest reasoning setting, Tencent's own harness choices as noted above:
 Terminal-Bench 2.1 85.4, SWE-bench Pro 65.7 (a swe-agent scaffold, split not named, not Scale's V2 leaderboard), SWE-bench Multilingual 82.9, DeepSWE 64.3, MCP-Atlas 83.7, Toolathlon-Verified 74.1, GPQA Diamond 92.3, HLE
 without tools 43.4 [hf-hy4-page]. Against the comparison models in the same appendix (DeepSeek V4 Pro 0813, Qwen 3.8 Max, GLM 5.3, Kimi K3, GPT 5.6 Sol, Claude Opus 5; mostly Tencent's own runs) the picture is mixed: Hy4 preview is above five of the six on
 SWE-bench Multilingual and above four on SWE-bench Pro; on Terminal-Bench 2.1 it is below the first figure of every comparator (comparator figures 80.3 to 88.8, with two figures given for every
@@ -162,10 +171,10 @@ comparator and the pair not defined on the card); on DeepSWE it is above DeepSee
 
 ## Open questions
 
-- Independent runs of any benchmark.
-- Whether `low` or other effort levels exist for Hy4.
-- How the preview differs from the eventual release, and whether the over-verification issue is fixed.
-- Structured-output and tool-choice behaviour; the output cap and list price on Tencent's own pages.
+- Independent runs beyond the two Terminal-Bench rows [as-of 2026-12-22].
+- Whether `low` or other effort levels exist for the preview. The Hy4 weights take only `no_think` and `high` [hf-template] [as-of 2026-12-22].
+- Whether Hy4 fixes the over-verification issue. Its card does not list it and does not say that it is fixed; [hy4.md](hy4.md) records the other differences [hf-hy4-full] [as-of 2026-12-22].
+- Structured-output and tool-choice behaviour. [as-of 2026-12-22] Tencent's pages now give the preview a 64k output cap and a list price of US$0.834 in, 2.501 out and 0.042 cached per million tokens [tc-models] [tc-pricing].
 - Safety behaviour: nothing published.
 
 ## Sources
@@ -185,3 +194,10 @@ comparator and the pair not defined on the card); on DeepSWE it is above DeepSee
 - [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, read 2026-12-22)
 - [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, read 2026-12-22)
 - [aa-coding-agents] https://artificialanalysis.ai/agents/coding-agents (kind M, read 2026-10-03)
+- [hf-hy4-full] https://huggingface.co/tencent/Hy4 (kind L, read 2026-12-22)
+- [hf-template] https://huggingface.co/tencent/Hy4/raw/main/chat_template.jinja (kind L, read 2026-12-22)
+- [hf-preview-template] https://huggingface.co/tencent/Hy4-preview/raw/main/chat_template.jinja (kind L, read 2026-12-22)
+- [technode-hy4] https://technode.com/2026/11/20/tencent-releases-hy4-model-weights-with-million-token-context/ (kind A, read 2026-12-22)
+- [tc-models] https://www.tencentcloud.com/document/product/1300/78934 (kind L, read 2026-12-22)
+- [tc-pricing] https://www.tencentcloud.com/document/product/1300/78937 (kind L, read 2026-12-22)
+- [tc-reasoning] https://www.tencentcloud.com/document/product/1300/80637 (kind L, read 2026-12-22)

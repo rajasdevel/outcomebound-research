@@ -164,14 +164,14 @@ Compared with the guide values recorded in the [3.0 file](voxtral-mini-tts-3-0.m
 
 | Area | 3.0 record | Now | Effect |
 | --- | --- | --- | --- |
-| Emotion values | 34 | 29: `appreciative`, `critical`, `grateful`, `hopeful`, `warm` are gone [m-tags] | Old tags fail silently |
+| Emotion values | 34 | Shared list: 29. `appreciative`, `critical`, `grateful`, `hopeful`, `warm` are absent [m-tags] | Effect on each endpoint version unverified. An unrecognized tag gives no error [m-limits] |
 | `expressiveness` | 1.0 to 5.0 | 1.0 to 4.0 [m-limits] | Values above 4 get error 422 |
 | `ref_audio` | Seconds to minutes | Up to 30 s [m31-release] | Trim long clips |
 | `conversation_history` | Contextual delivery | Deprecated, contextual TTS unsupported [m-apiref] | Remove it |
 | Phoneme set | 50 | 77 [m-limits] | More symbols accepted |
 | New | | `language`, `voice_locale`, pause tags, 7 voices [m31-release]; `watermarking` [m-generate] | Opt in |
 
-The release note does not announce the dropped emotion values or the `conversation_history` removal, and the pages do not say whether these two also apply to the 3.0 id. Only a test of the tags and voices in use shows what changed (inference). Public Preview models may change silently [m-lifecycle]. The 3.1 page lists no alias, while the 3.0 page still lists `voxtral-mini-tts-latest`: pin the versioned id [m31-page] [m30-page]. From Voxtral 2, Mistral says its preset IDs still work and emotion moves from the voice to tags [m-migrate2].
+The release note announces neither the shorter emotion list nor the `conversation_history` removal, and the pages do not say which version these two apply to. Only a test of the tags and voices in use shows what changed (inference). Public Preview models may change silently [m-lifecycle]. The 3.1 page lists no alias, while the 3.0 page still lists `voxtral-mini-tts-latest`: pin the versioned id [m31-page] [m30-page]. From Voxtral 2, Mistral says its preset IDs still work and emotion moves from the voice to tags [m-migrate2].
 
 ## What the system card reports
 
@@ -200,7 +200,7 @@ Elo moves as votes arrive. Maker: no score for 3.1 was found.
 
 ## Open questions
 
-- Whether 3.0 also lost the five emotion values and `conversation_history`, and whether it now takes the 1.0 to 4.0 range and 77 phonemes.
+- What each version does with the five emotion values absent from the shared list, whether `conversation_history` is also gone for 3.0, and whether 3.0 now takes the 1.0 to 4.0 range and 77 phonemes.
 - When `instruction` will work, and when `-latest` will move.
 - Latency to first audio for 3.1.
 - Whether the `expressiveness` default differs from 3.0; the default is not stated.

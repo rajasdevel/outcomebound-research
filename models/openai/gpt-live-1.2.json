@@ -62,9 +62,9 @@
   },
   "benchmarks": [
     {
-      "name": "Artificial Analysis Speech to Speech Index",
+      "name": "Artificial Analysis Speech to Speech Index v2.1",
       "score": 88.3,
-      "setting": "Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED",
+      "setting": "index version per the methodology page [aa-method]; published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED",
       "harness": "Artificial Analysis; equal parts Big Bench Audio, tau-Voice 2.0, arena preference and arena task success (not conversational dynamics)",
       "measured_by": "independent",
       "source": "aa",
@@ -301,6 +301,13 @@
       "url": "https://deploymentsafety.openai.com/gpt-live-1-2",
       "read": "2026-12-22",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/speech-to-speech-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     },
     {

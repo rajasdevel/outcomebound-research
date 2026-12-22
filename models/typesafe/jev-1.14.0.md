@@ -11,6 +11,14 @@ sources:
   - https://docs.typesafe.ai/llms.txt
   - https://netlify.com/changelog/typesafe-jev-1-14-0-ai-gateway
   - https://dev.classmethod.jp/en/articles/devio2026-tokyo-decision-model-report/
+  - https://docs.typesafe.ai/models (read 2026-12-22)
+  - https://docs.typesafe.ai/changelog (read 2026-12-22)
+  - https://typesafe.ai/blog/jev-1-16 (read 2026-12-22)
+  - https://docs.typesafe.ai/model-jaggedness (read 2026-12-22)
+  - https://docs.typesafe.ai/concepts/system-one (read 2026-12-22)
+  - https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index (read 2026-12-22)
+  - https://artificialanalysis.ai/decision-models/jev-1-16 (read 2026-12-22)
+  - https://pydantic.dev/models/list/jev-1.14/ (read 2026-12-22)
 ---
 
 # Jev 1.14
@@ -21,7 +29,9 @@ probabilities: Choice, Score and Noul; it adds Box, a preview type that returns 
 image [ts-primitives] [ts-box]. It is for fast, cheap classification, routing, ranking and gating
 inside software, not for chat, code or explanation. It was released as `jev-preview`, with
 `jev-latest` announced to follow a week later [ts-jev114]; on 2026-10-27 both aliases pointed to it
-and `jev-1.13.0` was still listed [ts-models]. The previous generation is
+and `jev-1.13.0` was still listed [ts-models]. [as-of 2026-12-22] It is now the previous version:
+[Jev 1.16](jev-1.16.0.md) launched on 2026-12-16. `jev-latest` still points to 1.14 and `jev-preview`
+points to 1.16 [ts-models-dec22] [ts-changelog]. The version before 1.14 has an archived copy,
 [jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md), maker-level facts are in [README.md](README.md), and the category is in
 [../../practices/decision-models.md](../../practices/decision-models.md).
 
@@ -45,19 +55,20 @@ and `jev-1.13.0` was still listed [ts-models]. The previous generation is
 | Reasoning control | none |
 | Price | $0.042 in / $0 out per Mtok; TypeSafe charges input tokens only ($42 per billion), the same as for jev-1.13.0; output tokens are free; the long-context option costs the same per token; no cache price, batch price or per-question fee is published |
 | Key benchmarks | none recorded |
-| Other benchmarks | TypeSafe internal intelligence measure (chart in the Jev 1.14 release post; higher is better): 60.0 (jev-1.14.0; jev-1.13.0 scored 58.9 on the same chart; the chart carries a warning not to trust benchmarks, TypeSafe's own unpublished measure, compared only with models the post calls open-weight; the post calls it a best guess likely biased towards its own models, maker) [ts-jev114-charts](https://typesafe.ai/blog/jev-1-14); TypeSafe internal calibration error (chart in the Jev 1.14 release post; lower is better): 1.6 (jev-1.14.0; jev-1.13.0 scored 1.8 on the same chart; units not stated, TypeSafe's own unpublished measure, as above, maker) [ts-jev114-charts](https://typesafe.ai/blog/jev-1-14) |
+| Other benchmarks | TypeSafe internal intelligence measure (chart in the Jev 1.14 release post; higher is better): 60.0 (jev-1.14.0; jev-1.13.0 scored 58.9 on the same chart; the chart carries a warning not to trust benchmarks, TypeSafe's own unpublished measure, compared only with models the post calls open-weight; the post calls it a best guess likely biased towards its own models, maker) [ts-jev114-charts](https://typesafe.ai/blog/jev-1-14); TypeSafe internal calibration error (chart in the Jev 1.14 release post; lower is better): 1.6 (jev-1.14.0; jev-1.13.0 scored 1.8 on the same chart; units not stated, TypeSafe's own unpublished measure, as above, maker) [ts-jev114-charts](https://typesafe.ai/blog/jev-1-14); Artificial Analysis Decision Index v2.1: 66.2 ([as-of 2026-12-22] index page data; Jev 1.16 scores 73.3, Artificial Analysis Decision Index v2.1, provider TypeSafe, independent) [aa-index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index); Pydantic AI Decision Combined (mean of ten decision benchmarks): 81.9 ([as-of 2026-12-22] rank 21 on the model page; scores updated 2026-12-07, Pydantic AI's own benchmarks; Pydantic sells the framework that calls the model, third-party-vendor) [pydantic-jev114](https://pydantic.dev/models/list/jev-1.14/) |
 | Prompting guides | [docs.typesafe.ai/primitives](https://docs.typesafe.ai/primitives); [docs.typesafe.ai/concepts/how-to-build-with-system-one](https://docs.typesafe.ai/concepts/how-to-build-with-system-one); [docs.typesafe.ai/images.md](https://docs.typesafe.ai/images.md); [docs.typesafe.ai/primitives/box.md](https://docs.typesafe.ai/primitives/box.md) |
 | System card | unknown |
 | Model page | [docs.typesafe.ai/models](https://docs.typesafe.ai/models) |
 | Card checked | 2026-10-28 |
-| Not found | context_window: TypeSafe gives 64k tokens per request and 32k per question by default, and 262k for both with the opt-in long-context header, with no exact token count [ts-models]; max_output: does not apply; Jev returns typed answers (a choice, a probability, a score or a box), not generated tokens; benchmarks: no independent score for jev-1.14.0 was found; the JevBench page could not be read on 2026-10-27 because it exceeded the fetch size limit; SWE-Bench Pro (Scale, public V2): does not apply; Jev cannot write code or text; Terminal-Bench 4.0: does not apply; Jev cannot run an agent loop that produces commands; Artificial Analysis Intelligence Index: does not apply; the index measures generative models; Artificial Analysis Coding Agent Index: does not apply; Jev cannot act as a coding agent; METR 50% time horizon: does not apply; Jev cannot carry out a multi-step task; pricing_usd_per_mtok.cached_input: no cache price published; system_card: TypeSafe publishes no system or model card, and its docs index of 2026-10-27 lists a weakness page for jev-1.13 only [ts-llms]; access: search results list an OpenRouter page for jev-1.14, but the two OpenRouter addresses tried returned 404 on 2026-10-28, so OpenRouter is not recorded; modalities: image input is a preview behind the TypeSafe-Danger-Zone-Images header and is not called ready for production [ts-images]; the System One concept page still says text only [ts-system-one]; status: the release arrived as jev-preview, and the post announced that jev-latest would follow a week later [ts-jev114]; on 2026-10-27 the Models page showed both aliases on jev-1.14.0 and called jev-latest the most recent stable official release [ts-models], but TypeSafe has not said that the early access of the class has ended; recorded as preview |
+| Not found | context_window: TypeSafe gives 64k tokens per request and 32k per question by default, and 262k for both with the opt-in long-context header, with no exact token count [ts-models]; max_output: does not apply; Jev returns typed answers (a choice, a probability, a score or a box), not generated tokens; benchmarks: no independent score was found on 2026-10-28; [as-of 2026-12-22] Artificial Analysis lists one [aa-index]; the JevBench page could not be read on 2026-10-27 because it exceeded the fetch size limit; SWE-Bench Pro (Scale, public V2): does not apply; Jev cannot write code or text; Terminal-Bench 4.0: does not apply; Jev cannot run an agent loop that produces commands; Artificial Analysis Intelligence Index: does not apply; the index measures generative models; Artificial Analysis Coding Agent Index: does not apply; Jev cannot act as a coding agent; METR 50% time horizon: does not apply; Jev cannot carry out a multi-step task; pricing_usd_per_mtok.cached_input: no cache price published; system_card: TypeSafe publishes no system or model card; [as-of 2026-12-22] its weakness page names no version [ts-jagged-dec22]; access: search results list an OpenRouter page for jev-1.14, but the two OpenRouter addresses tried returned 404 on 2026-10-28, so OpenRouter is not recorded; modalities: image input is a preview behind the TypeSafe-Danger-Zone-Images header and is not called ready for production [ts-images]; [as-of 2026-12-22] the System One concept page now says Jev understands images [ts-system-one-dec22]; status: recorded as preview from the 2026-10-27 reading, when TypeSafe had not said that the early access of the class had ended; [as-of 2026-12-22] jev-latest, called the latest stable release, still points to jev-1.14.0, and jev-preview points to jev-1.16.0 [ts-models-dec22] |
 <!-- card:end -->
 
 ## How to instruct it
 
-TypeSafe documents one request format and one set of question types for both versions, and has
-published no guidance written for 1.14 alone [ts-primitives] [ts-llms]. The detailed advice, read on
-2026-10-04, is in [jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#how-to-instruct-it); what follows is what was checked
+On 2026-10-28 TypeSafe documented one request format and one set of question types for 1.13 and 1.14,
+with no guidance written for 1.14 alone [ts-primitives] [ts-llms]. The later reading for 1.16 is in
+[its file](jev-1.16.0.md#how-to-instruct-it). The detailed advice, read on
+2026-10-04, is in the archived copy of [jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#how-to-instruct-it); what follows is what was checked
 for 1.14 and what differs.
 
 ### Setting up the prompt
@@ -86,7 +97,7 @@ so the page pairs it with a Noul question [ts-box].
 ### Tools and agents
 
 Not an agent model. Its documented uses are as a component that chooses, routes, screens or scores;
-see [jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#tools-and-agents) (L, read 2026-10-04).
+see [archived jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#tools-and-agents) (L, read 2026-10-04).
 
 ### Coding
 
@@ -102,7 +113,7 @@ release post advises keeping context short [ts-jev114].
 ### Structured output
 
 Every answer is typed. Values cannot be generated, so extraction is a Choice over candidates that code
-found, as for 1.13 ([jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#structured-output)).
+found, as for 1.13 ([archived jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#structured-output)).
 
 ### Images, audio, other inputs
 
@@ -112,18 +123,24 @@ with each side from 280 to 1,568 pixels and a 32 MiB request body; it says Jev 1
 accept images, Box needs 1.14, and neither images nor Box are ready for production [ts-images]. The
 release post adds that all models, Jev included, do worse on images than on text alone [ts-jev114].
 TypeSafe's System One concept page still said on 2026-10-28 that Jev accepts text only and that
-images, audio and video are not supported [ts-system-one]; the two pages conflict. No audio or video
-input is documented.
+images, audio and video are not supported [ts-system-one]. [as-of 2026-12-22] That page now says Jev
+understands images, so the conflict is gone [ts-system-one-dec22]. No audio or video input is
+documented.
 
 ### Sampling and API parameters
 
-No temperature or sampling parameter is documented. The aliases `jev-latest` and `jev-preview` both
-point to `jev-1.14.0`; TypeSafe says an alias moves when a release ships and advises sending a
+No temperature or sampling parameter is documented. [as-of 2026-12-22] `jev-latest` points to
+`jev-1.14.0` and `jev-preview` to `jev-1.16.0` (both pointed to 1.14 on 2026-10-27) [ts-models-dec22]; TypeSafe says an alias moves when a release ships and advises sending a
 versioned id once thresholds are tuned [ts-models]. The release arrived as `jev-preview`, and the
 post announced that `jev-latest` would follow a week later [ts-jev114]; the day of that switch was
 not observed.
 
 ### Migrating from the previous generation
+
+[as-of 2026-12-22] To move on to 1.16, see [its migration notes](jev-1.16.0.md#migrating-from-the-previous-generation).
+Answers and probabilities can shift, so test tuned thresholds first. The changelog says 1.14 is not
+deprecated by that release; the launch post expects a deprecation notice for 1.14 within a month of
+2026-12-16 [ts-changelog] [ts-blog116].
 
 TypeSafe calls the changes small improvements across the board and expects the largest gain in
 multilingual input; it gives no number for the multilingual gain [ts-jev114]. Its overall charts
@@ -137,8 +154,9 @@ on both versions shows whether tuned thresholds still hold (inference).
 
 TypeSafe publishes no system or model card. Its docs index of 2026-10-27 lists a weakness
 ("jaggedness") page for `jev-1.13` only [ts-llms], so the nine weaknesses in
-[jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#what-the-system-card-reports) are the latest list; whether each holds
-for 1.14 is not documented. The release post describes an internal measurement of intelligence that
+[archived jev-1.13.0.md](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md#what-the-system-card-reports) were the latest list on 2026-10-28; whether each holds
+for 1.14 is not documented. [as-of 2026-12-22] TypeSafe's [weakness page](https://docs.typesafe.ai/model-jaggedness) now names no
+version [ts-jagged-dec22]. The release post describes an internal measurement of intelligence that
 covers only open-weight comparison models, may favour TypeSafe's models and may not stay consistent
 across releases [ts-jev114]; its charts are under Benchmarks (L).
 
@@ -159,13 +177,16 @@ across releases [ts-jev114]; its charts are under Benchmarks (L).
   place six other decision models, which the post calls open-weight, from 33.8 to 46.7 on intelligence and from 10.3 to 35.0 on
   calibration error. The post calls the measure a best guess that is likely biased towards
   TypeSafe's models and may not stay consistent between releases [ts-jev114-charts] [ts-jev114] (L).
-- **Independent.** None recorded. The JevBench page could not be read on 2026-10-27; see the card.
+- **Independent.** [as-of 2026-12-22] The Artificial Analysis Decision Index v2.1 gives Jev 1.14 66.2
+  and Jev 1.16 73.3 [aa-index] [aa-jev116] (M). None was recorded on 2026-10-28.
+- **Third-party vendor.** [as-of 2026-12-22] Pydantic's own decision benchmarks give a combined 81.9%
+  (rank 21, updated 2026-12-07) [pydantic-jev114].
 
 ## Open questions
 
-- TypeSafe's deprecation policy, and the dates on which 1.13.0 and 1.14.0 will be retired.
-- Whether image input and Box leave preview, and which of TypeSafe's two pages on input types is
-  corrected.
+- The dates on which 1.13.0 and 1.14.0 will be deprecated and retired. The stated long-term support
+  covers 1.16 and later LTSafe models [as-of 2026-12-22] [ts-models-dec22].
+- Whether image input and Box leave preview.
 - How large the multilingual gain is; no measurement was published.
 - Whether the weaknesses listed for 1.13 hold for 1.14.
 - Whether OpenRouter and Vercel AI Gateway serve `jev-1.14.0` by its versioned id; this was not
@@ -188,3 +209,14 @@ across releases [ts-jev114]; its charts are under Benchmarks (L).
   2026-10-27, kind L, read 2026-10-28.
 - [classmethod] <https://dev.classmethod.jp/en/articles/devio2026-tokyo-decision-model-report/>,
   2026-10-24, kind A, read 2026-10-27.
+
+Sources added for the claims dated 2026-12-22:
+
+- [ts-models-dec22] <https://docs.typesafe.ai/models>, kind L, read 2026-12-22.
+- [ts-changelog] <https://docs.typesafe.ai/changelog>, kind L, read 2026-12-22.
+- [ts-blog116] <https://typesafe.ai/blog/jev-1-16>, kind L, read 2026-12-22.
+- [ts-jagged-dec22] <https://docs.typesafe.ai/model-jaggedness>, kind L, read 2026-12-22.
+- [ts-system-one-dec22] <https://docs.typesafe.ai/concepts/system-one>, kind L, read 2026-12-22.
+- [aa-index] <https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index>, kind M, read 2026-12-22.
+- [aa-jev116] <https://artificialanalysis.ai/decision-models/jev-1-16>, kind M, read 2026-12-22.
+- [pydantic-jev114] <https://pydantic.dev/models/list/jev-1.14/>, kind A, read 2026-12-22.

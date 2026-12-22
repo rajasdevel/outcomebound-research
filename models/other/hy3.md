@@ -9,11 +9,16 @@ sources:
   - https://artificialanalysis.ai/models/hy3
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://huggingface.co/tencent/Hy4-preview
+  - https://huggingface.co/tencent/Hy4 (read 2026-12-22)
+  - https://huggingface.co/tencent/Hy4-flash (read 2026-12-22)
+  - https://huggingface.co/tencent/Hy4/raw/main/LICENSE (read 2026-12-22)
+  - https://recipes.vllm.ai/tencent/Hy4.md (read 2026-12-22)
+  - https://www.tencentcloud.com/document/product/1300/78934 (read 2026-12-22)
 ---
 
 # Tencent Hy3
 
-Hy3 is Tencent's Hy-team model released in July 2026: a mixture-of-experts model with 295B parameters in total and 21B active per token, a 256K-token window and text input only, under the Apache 2.0 licence. It belongs to the class Tencent Hy, generation 3, the generation before [Hy4 preview](hy4-preview.md). It replaced Hy3 preview (April 2026), which Tencent retrained with feedback from more than 50 of its products and a larger post-training run. Tencent presents it for coding, office work, search and agent tasks, with a stress on reliable tool calls and fewer hallucinations. What the Other-makers folder says in general is on the [folder page](README.md); this file covers Hy3.
+Hy3 is Tencent's Hy-team model released in July 2026: a mixture-of-experts model with 295B parameters in total and 21B active per token, a 256K-token window and text input only, under the Apache 2.0 licence. It belongs to the class Tencent Hy, generation 3, the generation before generation 4: [Hy4 preview](hy4-preview.md) (August 2026) and then [Hy4](hy4.md) (first served 2026-11-04), with the smaller [Hy4 flash](hy4-flash.md) [as-of 2026-12-22]. It replaced Hy3 preview (April 2026), which Tencent retrained with feedback from more than 50 of its products and a larger post-training run. Tencent presents it for coding, office work, search and agent tasks, with a stress on reliable tool calls and fewer hallucinations. What the Other-makers folder says in general is on the [folder page](README.md); this file covers Hy3.
 
 ## At a glance
 
@@ -58,7 +63,7 @@ Tencent publishes a Hugging Face model card for Hy3 and no prompt-writing guide.
 - **The control.** `reasoning_effort` goes in `chat_template_kwargs` on an OpenAI-compatible server: `no_think` (the default, direct answers), `low` or `high` (deep chain of thought). Tencent says to use `high` for maths, coding and reasoning tasks and `no_think` for direct responses [hf-hy3].
 - **What `low` is for.** The code comment lists `low` and the prose does not describe it; no guidance on when to pick it.
 - **Evaluation setting.** Tencent's benchmark notes say every result, its own and the comparison models', used the highest effort tier [hf-hy3].
-- **Default differs from the successor.** Hy4 preview makes thinking the default; Hy3 and Hy3 preview default to direct answers [hf-hy3] [hf-hy4].
+- **Default differs from the successor.** Hy4 preview, and Hy4 and Hy4 flash [as-of 2026-12-22], make thinking the default; Hy3 and Hy3 preview default to direct answers [hf-hy3] [hf-hy4] [hf-hy4-full] [hf-hy4-flash].
 - **Reasoning output.** The serving commands attach a reasoning parser (`hy_v3` in vLLM, `hunyuan` in SGLang), which splits reasoning text from the answer [hf-hy3].
 - **Step-by-step prompting.** No advice.
 
@@ -105,7 +110,8 @@ Text only [hf-hy3].
 
 - **From Hy3 preview.** Same architecture and size (295B, 21B active, 256K). The licence changed from the Tencent Hy Community licence to Apache 2.0; the request interface and recommended sampling are the same. Tencent's table shows large gains: SWE-bench Pro 46.0 to 57.9, Terminal-Bench 2.1 58.0 to 71.7, BrowseComp 67.1 to 84.2, DeepSWE 0.9 to 28.0, MathArena Apex 12.6 to 38.7 [hf-hy3] [hf-hy3-preview] [hf-hy3-license].
 - **Reliability figures (maker, internal).** Hallucination rate 12.5% to 5.4%, commonsense error rate 25.4% to 12.7% [hf-hy3].
-- **To Hy4 preview.** Hy4 preview has 770B total and 49B active parameters, a 1M-token window and thinking by default with the effort values `high` and `no_think`; see the [Hy4 preview file](hy4-preview.md#migrating-from-the-previous-generation).
+- **To Hy4 [as-of 2026-12-22].** [Hy4](hy4.md) has a 770B backbone with 49B active, a 1M-token window, text, image and video input, and thinking by default with the self-hosted effort values `high` and `no_think` (no `low`). The licence is the Tencent Hy License 1.0, not Apache 2.0, and the vLLM parsers are `hy_v4` [hf-hy4-full] [hf-hy4-license] [vllm-hy4]. [Hy4 flash](hy4-flash.md) is the smaller, cheaper choice [hf-hy4-flash].
+- **Hy4 preview** replaced Hy3 first and is now marked to be discontinued on TokenHub; its [file](hy4-preview.md#migrating-from-the-previous-generation) records the changes from Hy3 [tc-models].
 
 ## What the system card reports
 
@@ -163,3 +169,8 @@ Where the card prints two numbers for one competitor (for example 85 / 85.4*), t
 | aa-hy3 | https://artificialanalysis.ai/models/hy3 | M | 2026-10-03 |
 | scale-swe-pro-v2 | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-03 |
 | hf-hy4 | https://huggingface.co/tencent/Hy4-preview | L | 2026-10-03 |
+| hf-hy4-full | https://huggingface.co/tencent/Hy4 | L | 2026-12-22 |
+| hf-hy4-flash | https://huggingface.co/tencent/Hy4-flash | L | 2026-12-22 |
+| hf-hy4-license | https://huggingface.co/tencent/Hy4/raw/main/LICENSE | L | 2026-12-22 |
+| vllm-hy4 | https://recipes.vllm.ai/tencent/Hy4.md | A | 2026-12-22 |
+| tc-models | https://www.tencentcloud.com/document/product/1300/78934 | L | 2026-12-22 |

@@ -49,8 +49,8 @@ A provider page can cover a release before it has a standalone card.
 - Size variants of an open-weight family are separate models. Each has its own card and file.
 - Conversational and voice actor models fall into two groups, from any maker, hosted or open-weight:
   - A full-duplex or realtime speech-to-speech model, for example the realtime models of OpenAI,
-    the Live models of Google, Amazon Nova Sonic, the Qwen realtime models and the open full-duplex
-    models. Its card has a `voice` object, and its file has a section on turn-taking, interruption
+    the Live models of Google, Amazon Nova Sonic, the Qwen realtime models, the realtime models of
+    Fish Audio, Meta and StepFun and the open full-duplex models. Its card has a `voice` object, and its file has a section on turn-taking, interruption
     and speech style.
   - A voice actor model: a speech synthesis model whose delivery (emotion, tone, pace, accent,
     character, non-verbal sounds) can be directed with natural-language instructions or inline tags
@@ -71,6 +71,7 @@ A provider page can cover a release before it has a standalone card.
   the file states where a heading does not apply to a model that returns pictures. Their cards have no
   `voice` object and record the five standard text benchmarks as not applicable. GPT Image 2.5 and
   Nano Banana 2 have no file; the migration section of the newer model's file says what changed.
+  Nano Banana 2 Lite has a file; the original Nano Banana (`gemini-2.5-flash-image`) has none.
   Image models of other makers, and video, music and embedding models, do not have files.
 - Out of scope: plain read-aloud speech synthesis (the text-to-speech models of other makers that
   are not voice actor models), standalone speech-to-text outside the coverage above, and other speech
@@ -109,8 +110,9 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | Deepslate | Opal | A platform with no separate model id or price; audio output depends on the configured speech synthesis provider |
 | ElevenLabs | `eleven_multilingual_sts_v2`, `eleven_english_sts_v2` | Voice changers; they convert a recording and do not hold a conversation |
 | ElevenLabs | `turn_v2`, `turn_v3` (agent turn-taking settings) | Only the setting names are published; no description, no price |
-| ElevenLabs | Multilingual v1, Monolingual v1, Scribe v1 | Removal date passed or set; removal not confirmed with a key |
-| Fish Audio | S1, S1 mini (OpenAudio S1 mini), Drama 3 (`drama-3`, formerly `drama-3-preview`) | S1 and S1 mini take parenthesis cues and are older than the two generations of their class (S2.1 Pro and S2 Pro have files in `fishaudio/`); Drama 3 (`drama-3`) has no file yet: its weights are on Hugging Face, and the OpenAPI schema now lists `drama-3` in place of `drama-3-preview` [as-of 2026-10-31] ([fishaudio/README.md](fishaudio/README.md)) |
+| ElevenLabs | Multilingual v1, Monolingual v1, Scribe v1 | Removal date passed or set; removal not confirmed with a key. [as-of 2026-12-22] Requests that name `scribe_v1` ids are now served by `scribe_v3` ([changelog](https://elevenlabs.io/docs/changelog), read 2026-12-22) |
+| Fish Audio | S2 Pro, S1, S1 mini (OpenAudio S1 mini) | [as-of 2026-12-22] Older than the two generations kept of the S Pro class ([S3 Pro](fishaudio/s3-pro.md) and [S2.1 Pro](fishaudio/s2.1-pro.md)). The last S2 Pro file is [here](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/fishaudio/s2-pro.md). S1 is deprecated and retires on 2026-12-31, after which `s1` requests are served by `s3-pro` ([deprecations](https://docs.fish.audio/developer-guide/models-pricing/deprecations), read 2026-12-22). [Drama 3](fishaudio/drama-3.md) now has a file |
+| Amazon | Nova Sonic (`amazon.nova-sonic-v1:0`) | [as-of 2026-12-22] Older than the two generations kept ([Nova 2.5 Sonic](amazon/nova-2-5-sonic.md) and [Nova 2 Sonic](amazon/nova-2-sonic.md)). The last file is [here](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/amazon/nova-sonic.md) |
 | Google | Gemini 2.5 Flash native audio preview | Older generation of the Live class |
 | Google | Gemini 2.5 Flash TTS (`gemini-2.5-flash-tts`, `gemini-2.5-flash-preview-tts`) | A third generation of the Flash TTS class (3.8, 3.1, then 2.5) |
 | Google | Chirp 3: HD voices (Cloud Text-to-Speech) | Pace, pause and pronunciation controls; no emotion or style direction |
@@ -124,11 +126,11 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | LMNT | Speech models | The site says the service has ended |
 | Maya Research | Maya 2 Native, Global and Flash, Maya Calyx, Veena | Maya 2 and Calyx: voice, language and speed only in the Pipecat documentation; Veena has no direction |
 | Meituan | LongCat-AudioDiT 1B and 3.5B | The card read describes zero-shot voice cloning and names no delivery direction |
-| Meta | Muse Realtime Voice, Muse Voice Transcribe | [as-of 2026-12-22] Realtime Voice is a speech-to-speech model on Meta's Model API since 2026-12-17 ([announcement](https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice), read 2026-12-22) and has no file yet; see the [Meta README](meta/README.md). Voice Transcribe is speech-to-text only |
+| Meta | Muse Voice Transcribe | Speech-to-text only. [as-of 2026-12-22] Meta's speech-to-speech model has a file: [Muse Realtime Voice](meta/muse-realtime-voice-1.0.md) |
 | Microsoft | MAI-Voice-2.1, MAI-Voice-2.1-Flash, MAI-Voice-2, MAI-Voice-2-Flash, Azure neural voices with SSML speaking styles, Azure OpenAI voices, Dragon HD Flash voices, the Voice Live API, MAI-Voice-1 | Fixed per-voice style presets in SSML (MAI-Voice and the Azure neural voices; the MAI-Voice-2 launch post claims emotion tags that the documentation read does not show), a conversation product that uses these voices, or older than two generations (MAI-Voice-1); Dragon HD and Dragon HD Omni take inline style and sound tags and have files |
 | Microsoft | VibeVoice 1.5B, 7B and Realtime | No delivery direction documented |
 | MiniMax | Speech 2.6 HD and Turbo, Speech-02, Speech-01 | An `emotion` request field only, with no inline tags (2.6), or older |
-| Mistral | The Voxtral 3 transcription models (Mini Transcribe 3, Mini Transcribe Realtime 3, Small Transcribe 3), the deprecated Voxtral 2 models (Voxtral TTS `voxtral-mini-tts-2603`, Mini Transcribe 2, Mini Transcribe Realtime 2602), Voxtral-4B-TTS-2603 (open weights, CC BY-NC), Voice Agents | [as-of 2026-10-31] Speech-to-text (the transcription models); Voxtral TTS 2603 set the emotion through the choice of a preset voice or a reference clip, with no instruction or tags; Voice Agents is a chained pipeline, not a model that a person can select. Voxtral TTS 3 takes inline tags and has a [file](mistral/voxtral-mini-tts-3-0.md) ([mistral/README.md](mistral/README.md)) |
+| Mistral | The Voxtral 3 transcription models (Mini Transcribe 3, Mini Transcribe Realtime 3, Small Transcribe 3), the Voxtral 3.1 transcription models, the deprecated Voxtral 2 models (Voxtral TTS `voxtral-mini-tts-2603`, Mini Transcribe 2, Mini Transcribe Realtime 2602), Voxtral-4B-TTS-2603 (open weights, CC BY-NC), Voice Agents | [as-of 2026-10-31] Speech-to-text (the transcription models); Voxtral TTS 2603 set the emotion through the choice of a preset voice or a reference clip, with no instruction or tags; Voice Agents is a chained pipeline, not a model that a person can select. Voxtral TTS 3 takes inline tags and has a [file](mistral/voxtral-mini-tts-3-0.md); [as-of 2026-12-22] so does [Voxtral Mini TTS 3.1](mistral/voxtral-mini-tts-3-1.md) ([mistral/README.md](mistral/README.md)) |
 | Murf | Falcon 2, Gen2 | Per-voice style presets chosen by name; no tags or instructions |
 | Nari Labs | Dia2 (1B and 2B), the first Dia-1.6B revision | Dia2 documents speaker tags only, no non-verbal or delivery tags; the first revision is superseded by Dia-1.6B (0626), which has a file |
 | nineninesix | KaniTTS2 | Real-time speech; the card names emotion only as a fine-tuning use; no direction |
@@ -149,7 +151,7 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | SparkAudio | Spark-TTS 0.5B | Attribute levels for gender, pitch and speed only; no update since March 2025 |
 | Speechify | Simba Dialogue 1.0 (`simba-dialogue-1.0`) | A multi-speaker model listed by the models endpoint; no public page says how to direct its delivery |
 | StepFun | Step-Audio R1.1 (Realtime), `step-audio-2`, `step-1o-audio`, `step-audio-r1.5`, StepAudio 3 ASR | No StepFun page or realtime guide found, older, or not speech-to-speech |
-| StepFun | StepAudio 2.5 TTS, StepAudio 3 TTS (hosted), Step-Audio-TTS-3B | The hosted models may take direction in natural language, but their StepFun pages were not read (a candidate); Step-Audio-TTS-3B is older than two generations; Step-Audio-EditX has a file |
+| StepFun | StepAudio 2.5 TTS, Step-Audio-TTS-3B | [as-of 2026-12-22] [StepAudio 3 TTS](stepfun/stepaudio-3-tts.md) has a file. StepAudio 2.5 TTS takes natural-language and inline direction, so it fits the scope as the previous generation, is still sold and has no file; a candidate ([audio models](https://platform.stepfun.ai/docs/en/guides/models/audio), read 2026-12-22). Step-Audio-TTS-3B is older than two generations; Step-Audio-EditX has a file |
 | Suno | Bark (MIT) | Bracket cues for non-speech sounds such as laughs meet the definition. No file was written, because the weights were last changed in October 2023 and the maker calls it a research and demo model; the same decision about age; a candidate |
 | Typecast | `ssfm-v30`, `ssfm-v21` | Request-level emotion presets and a context-based Smart Emotion; no inline tags, no instructions, no SSML |
 | VUI Labs | Luna-TTS | A research page and an arXiv report (2608.11593) describe emotion and non-verbal control, and the maker sells an Expressive TTS model, but the API docs host did not connect on 2026-10-04 and no public page says how to direct delivery; no open weights were found; revisit |
@@ -167,7 +169,7 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | Folder | Holds |
 | --- | --- |
 | [alibaba/](alibaba/README.md) | The Qwen models of Alibaba, with the Qwen Omni and Qwen-Audio realtime voice models, the hosted Qwen-Audio 3.1 TTS voice actor models [as-of 2026-10-31] and the open Qwen3-TTS and CosyVoice voice actor models |
-| [amazon/](amazon/README.md) | Amazon Ergo and Nova Sonic models |
+| [amazon/](amazon/README.md) | Amazon Ergo, Nova 2 Lite and the Nova Sonic voice models |
 | [anthropic/](anthropic/README.md) | The Claude models of Anthropic |
 | [boson/](boson/README.md) | The Higgs Realtime voice model and the Higgs TTS 3 voice actor model of Boson AI |
 | [cambai/](cambai/README.md) | The MARS-Instruct voice actor model of CAMB.AI |
@@ -175,23 +177,23 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | [cursor/](cursor/README.md) | The own models of Cursor |
 | [deepseek/](deepseek/README.md) | The models of DeepSeek |
 | [elevenlabs/](elevenlabs/README.md) | The speech synthesis and transcription models of ElevenLabs, with the Eleven Realtime speech-to-speech models [as-of 2026-10-31] |
-| [fishaudio/](fishaudio/README.md) | The S2 voice actor models of Fish Audio |
-| [google/](google/README.md) | The Gemini and Gemma models of Google, with the Gemini Live, transcription and translation models and the Gemini TTS voice actor models |
+| [fishaudio/](fishaudio/README.md) | The S3 Pro, S2.1 Pro and Drama 3 voice actor models of Fish Audio, with the Live 3 and Realtime1-Mini voice models |
+| [google/](google/README.md) | The Gemini and Gemma models of Google, with the Gemini image, decision, Live, transcription and translation models and the Gemini TTS voice actor models |
 | [hume/](hume/README.md) | Retired EVI and Octave APIs, with archived cards |
 | [inworld/](inworld/README.md) | The Realtime TTS-2 voice actor model of Inworld |
 | [krafton/](krafton/README.md) | The Raon-SpeechChat voice model of KRAFTON |
 | [kyutai/](kyutai/README.md) | The Moshi voice models of Kyutai |
-| [meta/](meta/README.md) | The Muse models of Meta |
+| [meta/](meta/README.md) | The Muse models of Meta, with the Muse Realtime Voice model |
 | [microsoft/](microsoft/README.md) | The Dragon HD voice actor models of Microsoft |
 | [minimax/](minimax/README.md) | The models of MiniMax, with the Speech 2.8 voice actor models |
-| [mistral/](mistral/README.md) | The models of Mistral, with the Voxtral TTS 3 voice actor model [as-of 2026-10-31] |
+| [mistral/](mistral/README.md) | The models of Mistral, with the Voxtral TTS 3 and 3.1 voice actor models |
 | [moonshot/](moonshot/README.md) | The Kimi models of Moonshot |
 | [openai/](openai/README.md) | The GPT and gpt-oss models of OpenAI, with its realtime, GPT-Live, translation and transcription voice models and the GPT-4o mini TTS voice actor model |
 | [other/](other/README.md) | Models of makers that have a few models in scope, including the NVIDIA voice models and the open-weight voice actor models of eleven makers |
 | [resemble-ai/](resemble-ai/README.md) | The Chatterbox-Turbo, Chatterbox-Nano and Dramabox voice actor models of Resemble AI |
 | [soniox/](soniox/README.md) | The TTS Real-Time v2 voice actor model of Soniox |
 | [speechify/](speechify/README.md) | [as-of 2026-10-31] The Simba 3.5 and 3.2 speech synthesis models of Speechify. They accept emotion and emphasis tags and do not apply them |
-| [stepfun/](stepfun/README.md) | The StepAudio realtime voice models of StepFun, with the open Step-Audio-EditX voice actor model |
+| [stepfun/](stepfun/README.md) | The Step 5 model of StepFun, with the StepAudio realtime voice models, the StepAudio 3 TTS model and the open Step-Audio-EditX voice actor model |
 | [typesafe/](typesafe/README.md) | The Jev models of TypeSafe AI |
 | [xai/](xai/README.md) | The Grok models of xAI (the cards name the maker SpaceXAI), with Grok Voice |
 | [zai/](zai/README.md) | The GLM models of Z.ai (the cards name the maker Zhipu) |
@@ -411,7 +413,7 @@ and run `make render`.
 | Step-Audio-EditX | StepFun | Step-Audio EditX | unknown | ga | 2025-11-12 | voice, no duplex | [stepfun/step-audio-editx.md](stepfun/step-audio-editx.md) |
 | Tencent Hy4 flash | Tencent | Tencent Hy Flash | 4 | ga | 2026-11-16 | - | [other/hy4-flash.md](other/hy4-flash.md) |
 | Tencent Hy4 | Tencent | Tencent Hy | 4 | ga | 2026-11-04 | - | [other/hy4.md](other/hy4.md) |
-| Tencent Hy4 preview | Tencent | Tencent Hy | 4 | preview | 2026-08-28 | - | [other/hy4-preview.md](other/hy4-preview.md) |
+| Tencent Hy4 preview | Tencent | Tencent Hy | 4 | deprecated | 2026-08-28 | - | [other/hy4-preview.md](other/hy4-preview.md) |
 | Tencent Hy3 | Tencent | Tencent Hy | 3 | ga | 2026-07-06 | - | [other/hy3.md](other/hy3.md) |
 | Inkling 2 Mini | Thinking Machines Lab | Inkling | 2 | ga | 2026-11-20 | - | [other/inkling-2-mini.md](other/inkling-2-mini.md) |
 | Inkling 2 Small | Thinking Machines Lab | Inkling | 2 | ga | 2026-11-05 | - | [other/inkling-2-small.md](other/inkling-2-small.md) |

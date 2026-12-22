@@ -21,6 +21,8 @@ sources:
   - https://artificialanalysis.ai/models/muse-glimmer-1-5
   - https://artificialanalysis.ai/models/muse-glimmer
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://artificialanalysis.ai/methodology/intelligence-benchmarking (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4-1 (read 2026-12-22)
   - https://www.vals.ai/models/meta_muse-glimmer-1.5-30b
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
@@ -55,7 +57,7 @@ defaults to `xhigh` effort and has a 1,048,576-token window. Meta's documentatio
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: low, medium, high, xhigh (default xhigh) |
 | Price | unknown |
-| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis component): 34.8 (xhigh; Meta names the harness, mini-swe-agent, independent) [aa](https://artificialanalysis.ai/models/muse-glimmer-1-5); Terminal-Bench 4.1 (Vals): 37.37 (xhigh; self-hosted by Vals; plus or minus 4.64; rank 29 of 48, Vals, independent) [vals](https://www.vals.ai/models/meta_muse-glimmer-1.5-30b); Artificial Analysis Intelligence Index (v5.1): 31.0 (xhigh; page data value, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/muse-glimmer-1-5); Artificial Analysis Coding Agent Index (v2.1): 35.8 (xhigh; Muse Code 1.4.25-R9361.1; page names Terminal-Bench 4.1, row data labels it v4, Muse Code, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
+| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis component): 34.8 (xhigh; 66 tasks, pass@1 over 3 repeats [aa-method], mini-swe-agent, independent) [aa](https://artificialanalysis.ai/models/muse-glimmer-1-5); Terminal-Bench 4.1 (Vals): 37.37 (xhigh; self-hosted by Vals; plus or minus 4.64; rank 29 of 48; 66 tasks, average of 3 pass@1 runs [vals-tb41], mini-swe-agent, independent) [vals](https://www.vals.ai/models/meta_muse-glimmer-1.5-30b); Artificial Analysis Intelligence Index (v5.1): 31.0 (xhigh; page data value, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/muse-glimmer-1-5); Artificial Analysis Coding Agent Index (v2.1): 35.8 (xhigh; Muse Code 1.4.25-R9361.1; page names Terminal-Bench 4.1, row data labels it v4, Muse Code, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | Vals Index: 56.78 (xhigh; temperature 1, top_p 0.95, top_k 64, max output 131,072; plus or minus 1.24; rank 24 of 39, Vals, independent) [vals](https://www.vals.ai/models/meta_muse-glimmer-1.5-30b); DeepSWE v1.1: 74.1 (xhigh; internal Meta run, pass@1 over 4 attempts per task (k=4), mini_swe_agent_v2, maker) [hf](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md); Siren AgentDojo (attack pass@5, lower is better): 1.3 (xhigh; internal Meta run over 949 task pairs, 6-turn adaptive attacks driven by Claude 5 Sonnet, k=1, Siren AgentDojo, maker) [hf](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md); OSWorld v2.1 (full completion): 32.1 (xhigh; internal Meta run, 108 tasks, 4 attempts per task (k=4), 256k compaction window, not stated, maker) [hf](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md) |
 | Prompting guides | [dev.meta.ai/docs/muse-glimmer/prompting](https://dev.meta.ai/docs/muse-glimmer/prompting); [dev.meta.ai/docs/muse-glimmer/settings](https://dev.meta.ai/docs/muse-glimmer/settings) |
 | System card | [huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/raw/main/README.md) |
@@ -101,8 +103,11 @@ chat template is part of the prompt. [g-prompt, tmpl]
 
 [g-settings]
 
-- Set `reasoning_effort` on the request, or `chat_template_kwargs={"reasoning_effort": ...}`. Any other value, such as
-  `none` or `max`, is rejected. Reasoning cannot be turned off. [g-settings, hf]
+- Set `reasoning_effort` on the request, or `chat_template_kwargs={"reasoning_effort": ...}`. The documented values are
+  the four above; Meta says the model rejects others, such as `none` or `max`. Reasoning cannot be turned off.
+  [g-settings, hf]
+- The raw template treats an omitted or falsy value, for example null or an empty string, as `xhigh`. It raises an error
+  for any other value outside the four. [tmpl]
 - A system-prompt line such as `Reasoning strength: 256.` fixes it for every request. It takes the number, never the
   level name, and takes precedence over `reasoning_effort`. [g-prompt, tmpl]
 - Set the level explicitly when you want shorter reasoning, because the default is the highest. The model card advises
@@ -206,9 +211,10 @@ chat template is part of the prompt. [g-prompt, tmpl]
   Blackwell GPUs, INT4 and GGUF for other hardware. The card reports 1.3% average accuracy loss for NVFP4 and 2.0% for
   INT4. [hf, gs]
 - **Licence and policy.** The repository is not gated and its LICENSE file is Apache 2.0. A separate Usage Policy, to
-  which the card refers, prohibits among others military and warfare use, weapons, critical infrastructure and heavy
-  machinery operation, self-harm, fraud, disinformation, passing output off as human and circumventing safety measures. It
-  asks developers to disclose known dangers to users, and says the model is not for people under 18. [license, policy, hf,
+  which the card refers, prohibits among others military and warfare uses, guns and illegal weapons (including weapon
+  development), operation of critical infrastructure, transportation technologies or heavy machinery, self-harm or harm
+  to others, fraud, disinformation, passing output off as human and circumventing safety measures. It
+  asks developers to disclose known dangers to users, and Meta says the model is not intended for people under 18. [license, policy, hf,
   hf-api]
 
 ### Migrating from the previous generation
@@ -284,8 +290,8 @@ Independent measurements:
 | --- | --- | --- | --- |
 | Artificial Analysis Intelligence Index v5.1 | 31.0 | `xhigh`; Artificial Analysis | aa |
 | Artificial Analysis Coding Agent Index v2.1 | 35.8 | Muse Code, `xhigh` | aa-coding |
-| Terminal-Bench 4.1 (Artificial Analysis component) | 34.8 | `xhigh`; mini-swe-agent, as Meta describes it | aa |
-| Terminal-Bench 4.1 (Vals) | 37.37 ± 4.64 | `xhigh`; rank 29 of 48 | vals |
+| Terminal-Bench 4.1 (Artificial Analysis component) | 34.8 | `xhigh`; mini-swe-agent; 66 tasks, pass@1 over 3 repeats | aa, aa-method |
+| Terminal-Bench 4.1 (Vals) | 37.37 ± 4.64 | `xhigh`; mini-swe-agent; 66 tasks, 3 runs; rank 29 of 48 | vals, vals-tb41 |
 | Vals Index | 56.78 ± 1.24 | `xhigh`; rank 24 of 39 | vals |
 | Vibe Code Bench v1.1.1 (Vals) | 61.09 | `xhigh`; rank 50 of 62 | vals |
 
@@ -294,21 +300,23 @@ Independent measurements:
 - The tbench.ai 4.0 and 4.1 boards have no Muse Glimmer row. Scale's SWE-Bench Pro V2 lists none in the HARD or Full
   view. METR's time-horizon data have no entry. [tbench40, tbench, scale, metr]
 
-The maker's own table (1.5 at `xhigh`, 1.0 at `high`):
+Results in Meta's release table, which gives 1.5 at `xhigh` and 1.0 at `high`. Meta did not run every row: "AA" means that
+Meta took the result from Artificial Analysis, and "Meta" means an internal Meta run.
 
-| Benchmark | 1.5 | 1.0 |
-| --- | --- | --- |
-| AA Intelligence Index v5.0.2 | 34 | 6 |
-| Terminal-Bench 4.1-AA | 34.9 | 0.5 |
-| DeepSWE v1.1, mini-swe-agent v2, internal, `k=4` | 74.1 | 4.4 |
-| FrontierCode-AA 2.0 | 26.2 | 1.3 |
-| AutomationBench (AA) | 65.0 | 6.8 |
-| Agents' Last Exam v1.1, pass rate | 39.7 | 13.2 |
-| OSWorld v2.1, full completion | 32.1 | 1.9 |
-| ScreenSpot Pro (with Python) | 72.6 (83.9) | 60.4 (53.7) |
-| MMMU Pro | 80 | 74 |
-| VideoMME v2 | 66.0 | 52.3 |
-| HLE Diamond | 24.7 | 9.1 |
+| Benchmark | Run by; setting | 1.5 | 1.0 |
+| --- | --- | --- | --- |
+| AA Intelligence Index v5.0.2 | AA, taken 2026-12-04 | 34 | 6 |
+| Terminal-Bench 4.1-AA | AA; mini-swe-agent, 66 tasks, 3 attempts | 34.9 | 0.5 |
+| DeepSWE v1.1 | Meta; mini-swe-agent v2, 113 tasks, `k=4` | 74.1 | 4.4 |
+| FrontierCode-AA 2.0 | AA; Stirrup, 132 tasks, 3 attempts | 26.2 | 1.3 |
+| AutomationBench-AA v1.0.6, partial credit, zero on a guardrail violation | AA; 657 held-out tasks, one run, 50-turn cap | 65.0 | 6.8 |
+| GDP.pdf, all-pass | AA; 100 tasks, 5 attempts, one turn without tools | 26.8 | 10.0 |
+| Agents' Last Exam v1.1, pass rate | Meta; 121 tasks, `k=1` | 39.7 | 13.2 |
+| OSWorld v2.1, full completion | Meta; 108 tasks, `k=4`, 256k compaction window | 32.1 | 1.9 |
+| ScreenSpot-Pro (with Python) | Meta; 1,581 examples, `k=4` | 72.6 (83.9) | 60.4 (53.7) |
+| MMMU-Pro | AA; the setting is not stated | 80 | 74 |
+| Video-MME v2, raw accuracy | Meta; 3,200 questions, `k=1`, subtitles, no audio | 66.0 | 52.3 |
+| HLE Diamond | AA; 1,000 questions, no tools | 24.7 | 9.1 |
 
 [hf, method]
 
@@ -353,5 +361,7 @@ The maker's own table (1.5 at `xhigh`, 1.0 at `high`):
 | vals | https://www.vals.ai/models/meta_muse-glimmer-1.5-30b | M | 2026-12-22 |
 | tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M | 2026-12-22 |
 | tbench40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-12-22 |
+| aa-method | https://artificialanalysis.ai/methodology/intelligence-benchmarking | M | 2026-12-22 |
+| vals-tb41 | https://www.vals.ai/benchmarks/terminal-bench-4-1 | M | 2026-12-22 |
 | scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
 | metr | https://metr.org/time-horizons | M | 2026-12-22 |

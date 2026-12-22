@@ -69,7 +69,7 @@ Nova 2.5 Sonic (`amazon.nova-2-5-sonic`) is Amazon's speech-to-speech model for 
 
 ## How to instruct it
 
-The event model and API rules that all Sonic models share are on the [Amazon page](README.md). AWS publishes two documents written for 2.5 in a sample repository: a prompting guide and a migration guide. The Nova 2 user guide still names Nova 2 Sonic on its Sonic pages. Where this file takes an event field from those pages, it relies on the service card's statement that 2.5 has the same API surface. [prompting-2-5, migration-2-5, service-card-2-5]
+The event model and API rules that all Sonic models share are on the [Amazon page](README.md). AWS publishes two documents written for 2.5 in a sample repository: a prompting guide and a migration guide. The Nova 2 user guide still names Nova 2 Sonic on its Sonic pages. Where this file takes an event field, limit or value from those pages, it relies on the service card's statement that 2.5 has the same API surface. Those limits and values are documented for Nova 2 Sonic; the sources read do not confirm them one by one for 2.5, so treat them as UNVERIFIED on the 2.5 endpoint. [prompting-2-5, migration-2-5, service-card-2-5]
 
 ### Setting up the prompt
 
@@ -130,7 +130,7 @@ Not applicable: a voice model, and no AWS page read advises on coding with it.
 
 ### Long context and retrieval
 
-The window is 256K tokens. The Nova 2 Sonic card says 1M. [bedrock-card-nova-2-5-sonic, bedrock-card-nova-2-sonic] Chat history goes in once per session, after the system prompt and before audio, as `contentStart`, `textInput` and `contentEnd` for each `USER` or `ASSISTANT` message; at most 200 KB in total and 50 KB per `textInput`. Save the `FINAL` transcripts, not the `SPECULATIVE` ones. These limits are documented for Nova 2 Sonic. [sonic-chat-history]
+The window is 256K tokens. The Nova 2 Sonic card says 1M. [bedrock-card-nova-2-5-sonic, bedrock-card-nova-2-sonic] Chat history goes in once per session, after the system prompt (and any speech prompt) and before audio, as `contentStart`, `textInput` and `contentEnd` for each `USER` or `ASSISTANT` message; at most 200 KB in total and 50 KB per `textInput`. Save the `FINAL` transcripts, not the `SPECULATIVE` ones. These limits are documented for Nova 2 Sonic. [sonic-chat-history]
 
 For injected context such as user preferences, the 2.5 guide says: one short line per item, no ids, scores or timestamps, only the current domain, and check generated summaries like your own prompt text. [prompting-2-5] The service card advises tools or RAG for facts, and gives no knowledge cutoff. [service-card-2-5] The Bedrock card lists Knowledge Bases as not supported, although the service card recommends RAG with them for attribution. A retrieval tool that you build avoids the question. [bedrock-card-nova-2-5-sonic, service-card-2-5]
 
@@ -176,7 +176,7 @@ AWS's steps [migration-2-5]:
 
 1. Change the model id. It has no `-v1:0` suffix.
 2. Review the prompt for brevity, refusal, tool and persona rules. Words such as never and always now bite harder, and counter-instructions written for Nova 2 Sonic can cause curt answers or refusals of harmless requests.
-3. Update libraries: `livekit-plugins-aws` 1.8.5 or later (choose 2.5 with `with_nova_sonic_2_5()`; the default stays Nova 2 Sonic); `pipecat-ai` 1.13.0 or later makes 2.5 the default, and older versions accept the id in `model`; `strands-agents` 1.59.0 or later.
+3. Update libraries: for LiveKit, `livekit-plugins-aws[realtime]>=1.8.5` with Python 3.12 or later and `livekit-agents>=1.8`; the base package without `[realtime]` has no Sonic speech-to-speech support (choose 2.5 with `with_nova_sonic_2_5()`; the default stays Nova 2 Sonic); `pipecat-ai` 1.13.0 or later makes 2.5 the default, and older versions accept the id in `model`; `strands-agents` 1.59.0 or later, with Python 3.12 or later (the guide installs the `bidi`, `bidi-io` and `bidi-pyaudio` extras).
 4. Re-run your tool, multi-turn, latency, cost and safety tests.
 
 Also apply the guide's changes of method: silent tool-call turns, client-side fillers, no thinking tags, positive wording. A prompt that lists phrases to avoid conflicts with the positive-wording rule. [prompting-2-5]

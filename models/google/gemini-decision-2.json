@@ -54,7 +54,7 @@
     {
       "name": "Artificial Analysis Decision Index v2.1, Brier score (lower is better)",
       "score": 0.138,
-      "setting": "weighted average of five evaluations; one-decimal value from data embedded in the model page, which renders rounded figures",
+      "setting": "weighted average of five evaluations; 0.138 from data embedded in the model page",
       "harness": "Artificial Analysis Decision Index v2.1, through the Gemini Developer API (Google AI Studio)",
       "measured_by": "independent",
       "source": "aa-model",

@@ -28,7 +28,7 @@
     "duplex": "full",
     "input_audio": "pcm_s16le mono at 8000, 16000, 24000, 44100 or 48000 Hz, or mulaw at 8000 Hz, in 20 to 100 ms frames [ws]",
     "output_audio": "PCM at the output_sample_rate (same list; defaults to the input rate) [ws]; configure playback from session.started [duplex]",
-    "voices": "Duplex API: 12 preset reference ids, any Voice Library voice or clone [duplex]. Agent Platform: 8 built-in English-only voices, or a Voice Library voice or clone [agent-voice]",
+    "voices": "Duplex API: 12 preset reference ids, any Voice Library voice or clone [duplex] [changelog]. Agent Platform: 8 built-in English-only voices, or a Voice Library voice or clone [agent-voice]",
     "languages": [
       "en",
       "zh",
@@ -53,7 +53,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "US$1.00 per session hour, billed per second from session.started; the language model is the caller's own cost [pricing] [duplex]"
+    "notes": "US$1.00 per session hour, from session.started until close, silence and listen.pause time included, billed per second and rounded up to the whole second (idle timeout 300 s while paused [ws]); the language model is the caller's own cost [pricing] [duplex]"
   },
   "benchmarks": [],
   "prompting_guides": [
@@ -97,6 +97,13 @@
       "read": "2026-12-22",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "cekura-wf",
+      "url": "https://benchmarks.cekura.ai/voice-agent-workflows",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
@@ -104,13 +111,13 @@
     "context_window: not applicable to the caller-supplied-LLM design; not published",
     "max_output: not published",
     "system_card: no system card or model card found",
-    "voice.latency: the maker publishes no figure and no independent measurement was found",
+    "voice.latency: the sources read give no figure for Live 3 alone; the 1.33 s that Cekura reports is for the whole Agent Platform with an external language model [cekura-wf], see the model file",
     "pricing_usd_per_mtok: the unit differs (US$ per session hour), see notes",
     "SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no independent run found",
     "Terminal-Bench 4.0: not applicable to a speech model; no independent run found",
     "Artificial Analysis Intelligence Index: not applicable to a speech model; no independent run found",
     "Artificial Analysis Coding Agent Index: not applicable to a speech model; no independent run found",
     "METR 50% time horizon: not applicable to a speech model; no independent run found",
-    "benchmarks: no maker or independent benchmark of Live 3 found on the Fish Audio, Artificial Analysis or Cekura pages read"
+    "benchmarks: the sources read give no maker or independent benchmark of Live 3 alone; Cekura scores Fish's Agent Platform with the Live 3 engine and an external language model, which is reported in the model file and not recorded as a model score [cekura-wf]"
   ]
 }

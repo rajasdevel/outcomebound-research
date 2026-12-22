@@ -65,7 +65,7 @@
     {
       "name": "Terminal-Bench 4.1 (Artificial Analysis component)",
       "score": 34.8,
-      "setting": "xhigh; Meta names the harness",
+      "setting": "xhigh; 66 tasks, pass@1 over 3 repeats [aa-method]",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "aa",
@@ -74,8 +74,8 @@
     {
       "name": "Terminal-Bench 4.1 (Vals)",
       "score": 37.37,
-      "setting": "xhigh; self-hosted by Vals; plus or minus 4.64; rank 29 of 48",
-      "harness": "Vals",
+      "setting": "xhigh; self-hosted by Vals; plus or minus 4.64; rank 29 of 48; 66 tasks, average of 3 pass@1 runs [vals-tb41]",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "vals",
       "read": "2026-12-22"
@@ -288,6 +288,20 @@
     {
       "id": "metr",
       "url": "https://metr.org/time-horizons",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
       "read": "2026-12-22",
       "kind": "M",
       "quote": null

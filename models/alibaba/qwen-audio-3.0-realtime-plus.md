@@ -9,6 +9,7 @@ sources:
   - https://docs.qwencloud.com/developer-guides/speech/s2s-models
   - https://docs.qwencloud.com/changelog/models
   - https://artificialanalysis.ai/speech-to-speech
+  - https://docs.qwencloud.com/developer-guides/speech/s2s-models (read 2026-12-22)
 ---
 
 # Qwen-Audio-3.0-Realtime-Plus
@@ -100,7 +101,7 @@ The rate limit is 100K tokens and 60 requests per minute [qwencloud-page-audio30
 
 ### Migrating from the previous generation
 
-This is the first generation of the Qwen Audio realtime line in this library. Alibaba's earlier realtime speech models were the Qwen3-Omni and Qwen3.5-Omni realtime models. Alibaba's migration table points users of closed-source realtime models to the 3.1 Plus model, and users of cost-sensitive models to the 3.0 Flash model [qwencloud-s2s-models].
+This is the first generation of the Qwen Audio realtime line in this library. Alibaba's earlier realtime speech models were the Qwen3-Omni and Qwen3.5-Omni realtime models. Alibaba's migration table points users of closed-source realtime models to the 3.1 Plus model, and users of cost-sensitive models to the 3.0 Flash model, as read on 2026-10-03 [qwencloud-s2s-models]. [as-of 2026-12-22] The table now names [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) for conversation while tools run and [Qwen-Audio-3.1-Realtime-Flash](qwen-audio-3.1-realtime-flash.md) for cost-sensitive conversation [qc-s2s-1222].
 
 ## What the system card reports
 
@@ -136,3 +137,4 @@ Independent: the Artificial Analysis results above [aa-s2s]. Maker: none publish
 - [qwencloud-s2s-models] https://docs.qwencloud.com/developer-guides/speech/s2s-models (kind L, read 2026-10-03)
 - [qwencloud-changelog] https://docs.qwencloud.com/changelog/models (kind L, read 2026-10-03)
 - [aa-s2s] https://artificialanalysis.ai/speech-to-speech (kind M, read 2026-10-03)
+- [qc-s2s-1222] https://docs.qwencloud.com/developer-guides/speech/s2s-models (kind L, read 2026-12-22)
