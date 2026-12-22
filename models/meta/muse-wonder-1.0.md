@@ -177,7 +177,9 @@ Independent:
   [aa-coding-muse-code]
 - SWE-Bench Pro (Scale, public V2) with mini-swe-agent at `xhigh`: 96.73 on the Full tab (rank 6) and 90.2 on the HARD
   tab (rank 5). M [scale-swe-pro-v2]
-- METR: no entry. The tbench.ai 4.0 board data has no Muse Wonder row. M [metr-horizons] [tbench-4-leaderboard]
+- METR: no entry. M [metr-horizons]
+- tbench.ai boards, Muse Code at `xhigh`: 47.0% ± 3.8 on both Terminal-Bench 4.0 and 4.1. The board does not name who ran a row.
+  An earlier version of this file said there was no row. [as-of 2026-12-22] M [tbench-40-dec22] [tbench-41-dec22]
 
 The maker's (Meta's table at `max`, against Claude Fable 5.1, GPT-6 Astra and Claude Opus 5.5 run at `max`): DeepSWE
 v1.1 78.8 (Datacurve's run, per Meta), SWE-Marathon 53.1, OSWorld V2.1 72.6 partial and 34.3 binary, ProgramBench 50.0,
@@ -214,3 +216,5 @@ All read on 2026-10-31. Kinds: L lab, M independent measurement, A reseller or p
 - [metr-horizons] METR time horizons. M. https://metr.org/time-horizons/
 - [tbench-4-leaderboard] Terminal-Bench 4.0 leaderboard. M. https://www.tbench.ai/leaderboard/terminal-bench/4.0
 - [openrouter-models] OpenRouter model list. A. https://openrouter.ai/api/v1/models
+- [tbench-40-dec22] Terminal-Bench 4.0 leaderboard, rendered in a browser, read 2026-12-22. M. https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- [tbench-41-dec22] Terminal-Bench 4.1 leaderboard, rendered in a browser, read 2026-12-22. M. https://www.tbench.ai/leaderboard/terminal-bench/4.1

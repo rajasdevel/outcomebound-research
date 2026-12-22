@@ -46,6 +46,15 @@
   },
   "benchmarks": [
     {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 62.1,
+      "setting": "max; +/-2.3 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0 (Artificial Analysis evaluation)",
       "score": 64.1,
       "setting": "max, pass@1 averaged across three repeats per task",
@@ -284,13 +293,27 @@
       "read": "2026-11-24",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-11-24",
   "unknown": [
     "reasoning.default: OpenAI recommends medium for new integrations. Its model page and reasoning guide do not state the server default for this model. Artificial Analysis lists medium as its default effort metadata.",
     "SWE-Bench Pro (Scale, public V2): no row for this model in Scale's public V2 leaderboard on the read date.",
-    "Terminal-Bench 4.0 (tbench.ai leaderboard): no verified row for this model in the evaluator's 4.0 view. Its current 4.1 result is a different variant.",
+    "Terminal-Bench 4.0 (tbench.ai leaderboard): the rendered 4.0 board has no row for this model (read 2026-12-22); the 4.1 board has one",
     "METR 50% time horizon: neither METR's published results page nor its linked Time Horizon 1.1 data contains this model.",
     "Artificial Analysis Coding Agent Index component version: the page labels the current suite v2.1 with Terminal-Bench 4.1. The cited row's embedded dataset label says Terminal-Bench v4. The exact minor version for that component of the row is unconfirmed.",
     "access: the cited sources do not establish general availability through Google Cloud or a listing through Microsoft Foundry or Amazon Bedrock."

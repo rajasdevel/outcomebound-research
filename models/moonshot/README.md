@@ -3,13 +3,13 @@ last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
   - https://platform.kimi.ai/docs/models
-  - https://www.kimi.ai/blog/kimi-k3-1-pro (read 2026-10-28)
+  - https://www.kimi.ai/blog/kimi-k3-1-pro (read 2026-12-22)
   - https://platform.kimi.ai/docs/api/models-overview (read 2026-10-28)
   - https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway (read 2026-10-28)
   - https://platform.kimi.ai/docs/platform-changelog
   - https://platform.kimi.ai/docs/api/overview
   - https://platform.kimi.ai/docs/api/models-overview
-  - https://platform.kimi.ai/docs/pricing/chat
+  - https://platform.kimi.ai/docs/pricing/chat (read 2026-12-22)
   - https://platform.kimi.ai/docs/pricing/limits
   - https://platform.kimi.ai/docs/guide/kimi-k3-quickstart
   - https://platform.kimi.ai/docs/guide/kimi-k3-tool-calling-best-practice
@@ -41,11 +41,26 @@ sources:
   - https://arxiv.org/html/2607.24653
   - https://www.aisi.gov.uk/blog/preliminary-assessment-of-kimi-k3s-cyber-capabilities
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3.html
+  - https://platform.kimi.ai/docs/models.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/chat.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/responses.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/api/messages.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/context-caching.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-tool-choice.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/tool-calling-best-practices.md (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/benchmark-best-practice.md (read 2026-12-22)
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE (read 2026-12-22)
+  - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md (read 2026-12-22)
+  - https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=12 (read 2026-12-22)
+  - https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges (read 2026-12-22)
+  - https://www.kimi.ai/blog/kimi-k3-2-flash (read 2026-12-22)
 ---
 
 # Moonshot Kimi models
 
-Moonshot AI trains the Kimi models and serves them through its API platform. Current and previous general generations have files here: [K3.1 Pro](kimi-k3.1-pro.md), its [Highspeed variant](kimi-k3.1-pro-highspeed.md), and [K3](kimi-k3.md). [K2.7 Code](kimi-k2.7-code.md) remains a separate coding class. K2.6 is retained in the lineage below, with no standalone file under the two-generation policy. The K3.1 catalogue and parameter changes were read on 2026-10-28; the older family research keeps its original dates. L [kimi-k31-models] [kimi-k31-parameters].
+Moonshot AI trains the Kimi models and serves them through its API platform. Current and previous general generations have files here: [K3.1 Pro](kimi-k3.1-pro.md), its [Highspeed variant](kimi-k3.1-pro-highspeed.md), and [K3](kimi-k3.md). [K2.7 Code](kimi-k2.7-code.md) remains a separate coding class; [as-of 2026-12-22] Moonshot lists it, its Highspeed id
+and K2.6 as deprecated [k1222-models]. K2.6 is retained in the lineage below, with no standalone file under the two-generation policy. The K3.1 catalogue and parameter changes were read on 2026-10-28; the older family research keeps its original dates. L [kimi-k31-models] [kimi-k31-parameters].
 
 ## Models and lineage
 
@@ -56,17 +71,23 @@ What Moonshot's changelog, model list, blog and model cards record ([kimi-change
 | 2025-07 | Kimi K2 | Open-weight mixture-of-experts model; a `0905` revision followed in 2025-09. |
 | 2025-11 | K2 Thinking | A reasoning model; the `kimi-k2` ids were retired on 2026-05-25. |
 | 2026-01 | K2.5 | Retired from the API on 2026-08-31, together with the `moonshot-v1` models. |
-| 2026-04-20 | K2.6 | General model with text, image and video input, thinking on by default and switchable, 256K context; 1T total parameters and 32B active. Still served. |
-| 2026-06 | K2.7 Code | Coding-focused model built on K2.6; thinking always on; a `kimi-k2.7-code-highspeed` id serves the same weights faster at twice the price. Public weights first appeared on 2026-06-11. |
+| 2026-04-20 | K2.6 | General model with text, image and video input, thinking on by default and switchable, 256K context; 1T total parameters and 32B active. Still served to users registered before November 1; deprecated [as-of 2026-12-22]. [k1222-models] |
+| 2026-06 | K2.7 Code | Coding-focused model built on K2.6; thinking always on; a `kimi-k2.7-code-highspeed` id serves the same weights faster at twice the price. Public weights first appeared on 2026-06-11. Deprecated [as-of 2026-12-22]: closed to newly registered users, while users registered before November 1 can keep using it; deprecation expected in late December 2026. [k1222-models] |
 | 2026-07-16 | K3 | 2.8T total parameters, 104B active, 1M-token context, native vision; weights published 2026-07-27. On Amazon Bedrock from 2026-09-18. |
-| 2026-10-23 | K3.1 Pro and Highspeed | Post-trained K3 successor, 1M context; API available; [weights and licence](kimi-k3.1-pro.md) confirmed [as-of 2026-12-20]. Vercel dates availability to October 23. L [kimi-k31-launch] [kimi-k31-release], read 2026-10-28. |
+| 2026-10-23 | K3.1 Pro and Highspeed | Post-trained K3 successor, 1M context; API available; [weights and licence](kimi-k3.1-pro.md) public [as-of 2026-12-22] (Hugging Face repository created 2026-11-02). [k1222-hflist, k1222-lic] Vercel dates availability to October 23. L [kimi-k31-launch] [kimi-k31-release], read 2026-10-28. |
+
+[as-of 2026-12-22] The pricing page also lists `kimi-k3.2-flash` (US$0.30 input, $1.20 output, $0.006 cached per million
+tokens) and says it is not yet available on the API platform without contacting sales. Moonshot's K3.2 Flash post says the
+model is available in Kimi Work, Kimi Code, Kimi.ai and the Kimi app, with API access and open weights to come in the
+following weeks; there is no file for it here. [k1222-pricing, k1222-flash]
 
 How the models are classed here [as-of 2026-10-28]:
 
 - **Kimi K, generations 3.1 and 3.** K3.1 Pro is current; K3 is the previous general generation. K2.6 is outside the two-generation file scope. L [kimi-k31-models].
 - **Kimi K Code, generation 2.7.** K2.7 Code has no successor: Moonshot has not released a K3 coding variant, and its pages describe K3 itself as the model for long-horizon coding.
 - **Architecture.** K2.6 and K2.7 Code are one-trillion-parameter models with 384 experts, 8 chosen per token, and multi-head latent attention. K3 changes the attention (Kimi Delta Attention, a linear-attention layer, in 69 of 93 layers with gated latent attention in the rest) and uses 896 experts with 16 chosen per token. K3's weights are trained for 4-bit weights with 8-bit activations (MXFP4/MXFP8); K2.7 Code uses 4-bit integer weights [kimi-k3-hf] [kimi-k27-code-hf].
-- **Licences.** K2.7 Code (and K2.6) use a modified MIT licence that adds one condition: a product with more than 100 million monthly users or more than $20 million a month in revenue must show the model's name in its interface. The K3 licence is custom: it allows use, copying, modification and resale, keeps the same name-display condition, and adds a rule for "Model as a Service" businesses (offering third parties meaningful control over inference or fine-tuning) with more than $20 million in revenue over twelve months, which must sign a separate agreement; internal use and use through Moonshot's own products or certified inference partners is exempt. This is a summary, not legal advice [kimi-k3-license].
+- **Licences.** K2.7 Code (and K2.6) use a modified MIT licence that adds one condition: a product with more than 100 million monthly users or more than $20 million a month in revenue must show the model's name in its interface. The K3 licence is custom: it allows use, copying, modification and resale, keeps the same name-display condition, and adds a rule for "Model as a Service" businesses (offering third parties meaningful control over inference or fine-tuning) with more than $20 million in revenue over twelve months, which must sign a separate agreement; internal use and use through Moonshot's own products or certified inference partners is exempt. This is a summary, not legal advice [kimi-k3-license]. [as-of 2026-12-22] K3.1 Pro has its own Kimi K3.1-Pro
+  License with conditions of the same shape; see the [K3.1 Pro file](kimi-k3.1-pro.md) [k1222-lic].
 
 ## API surface
 
@@ -75,21 +96,31 @@ All from Moonshot's documentation read on 2026-10-03 ([kimi-api-overview], [kimi
 **Endpoints and ids**
 
 - Base URL `https://api.moonshot.ai`. OpenAI Chat Completions and the OpenAI Responses format at `/v1`; the Anthropic Messages format at `/anthropic`. Authentication is a bearer key from the Kimi platform console.
-- Ids: `kimi-k3`, `kimi-k2.7-code`, `kimi-k2.7-code-highspeed` (same model as the previous, faster), `kimi-k2.6`. Retired and returning 404: the `kimi-k2` series (2026-05-25), `kimi-k2.5` and `moonshot-v1` (2026-08-31). Claude Code reaches K3 through the alias `kimi-k3[1m]` on the Anthropic endpoint [kimi-claude-code].
+- Ids: [as-of 2026-12-22] `kimi-k3.1-pro` and `kimi-k3.1-pro-highspeed` (Chat Completions, Responses and Messages)
+  [k1222-chat, k1222-resp, k1222-msgs]; `kimi-k3`, and the deprecated `kimi-k2.7-code`, `kimi-k2.7-code-highspeed` (same model as the previous, faster), `kimi-k2.6`. Retired and returning 404: the `kimi-k2` series (2026-05-25), `kimi-k2.5` and `moonshot-v1` (2026-08-31). Claude Code reaches K3 through the alias `kimi-k3[1m]` on the Anthropic endpoint [kimi-claude-code].
 - K3 is unlocked after a first top-up of at least one dollar; rate limits follow cumulative top-ups, from 1 concurrent request and 3 requests a minute at the lowest level to 100 and 300 at the top [kimi-limits].
 
 **Limits and defaults**
 
-- Context windows: 1,048,576 tokens for K3 and 262,144 for K2.7 Code and K2.6. Output is bounded by the window minus the prompt; K3's `max_completion_tokens` defaults to 131,072 and can reach 1,048,576 [kimi-troubleshooting].
+- Context windows: 1,048,576 tokens for K3 and K3.1 Pro [as-of 2026-12-22] and 262,144 for K2.7 Code and K2.6. Output is bounded by the window minus the prompt; K3's `max_completion_tokens` defaults to 131,072 and can reach 1,048,576 [kimi-troubleshooting], and [as-of 2026-12-22]
+  so does that of both K3.1 variants [k1222-chat].
 - Sampling is fixed, as the [model-parameter rules below](#family-wide-behaviour) set out. The OpenAI SDK needs `extra_body` for the Kimi-specific `thinking` field; `partial` is a flag on an assistant message, not a top-level field [kimi-api-overview].
-- Prices per million tokens: K3 $3.00 input, $15.00 output, $0.30 cached input, with cache writes at $3.00 for a five-minute lifetime or $6.00 for one hour. K2.7 Code $0.95, $4.00 and $0.19. K2.6 $0.95, $4.00 and $0.16. There are no context-length surcharges [kimi-pricing].
+- Prices per million tokens: K3 $3.00 input, $15.00 output, $0.30 cached input, with cache writes at $3.00 for a five-minute lifetime or $6.00 for one hour. K2.7 Code $0.95, $4.00 and $0.19. K2.6 $0.95, $4.00 and $0.16. There are no context-length surcharges [kimi-pricing]. [as-of 2026-12-22] K3.1 Pro: $2 input, $10 output, $0.20
+  cached, cache writes $2 (5 minutes) and $4 (1 hour). K3.1 Pro Highspeed: $4, $20, $0.20, writes $4 and $8
+  [k1222-pricing].
 
 **Features**
 
-- Context caching is automatic for repeated prefixes. K3 entries live five minutes by default or one hour when the request asks for it (`prompt_cache_options.ttl` on Chat Completions and Responses, a top-level `cache_control` on the Messages format, where a request without it only reads the cache and writes nothing); each hit refreshes the entry; caches are isolated per organisation and cannot be cleared by hand. Separately billed cache writes apply to K3 only; Moonshot's caching FAQ says K2.7 Code and K2.6 do not support them [kimi-context-caching].
-- Tool calling with `tool_choice` (`auto`, `none`, `required` on K3), dynamic tool loading (K3 only), official tools through a Formula endpoint, and a web-search API launched in September 2026. Moonshot says the older built-in web search is being updated and is not recommended for the near term [kimi-k3-quickstart].
+- Context caching is automatic for repeated prefixes. K3 and K3.1 [as-of 2026-12-22] entries live five minutes by default or one hour when the request asks for it (`prompt_cache_options.ttl` on Chat Completions and Responses, a top-level `cache_control` on the Messages format, where a
+  request without it reads and writes with the five-minute lifetime [as-of 2026-12-22] [k1222-cc, k1222-msgs]); each hit refreshes the entry; caches are isolated per organisation and cannot be cleared by hand. [as-of 2026-12-22] Cache writes are billed separately on K3-series models (K3 and K3.1), not on K2 models
+  [k1222-cc, k1222-pricing].
+- Tool calling with `tool_choice`, which [as-of 2026-12-22] differs by endpoint: Chat Completions takes `auto`, `none`,
+  `required` or a named function (which returns 400 with thinking on); Messages takes `auto`, `any`, `none`; Responses
+  lists only `auto` [k1222-chat, k1222-tc, k1222-msgs, k1222-resp]. Dynamic tool loading (K3 and later; K2 models fail)
+  [k1222-dyn], official tools through a Formula endpoint, and a web-search API launched in September 2026. Moonshot says the older built-in web search is being updated and is not recommended for the near term [kimi-k3-quickstart].
 - Files API for text extraction, images and videos (referenced as `ms://<file id>`); a Batch API; Zero Data Retention for enterprise customers, which does not cover images or videos sent as direct file uploads. The ZDR page says enterprise data is not used for training by default and that automated content-safety review applies to all traffic [kimi-zdr].
-- Self-hosting: vLLM, SGLang and (K3) TokenSpeed are listed runtimes; K3's weights need large accelerator groups, and Moonshot recommends supernode deployments of 64 or more accelerators [kimi-k3-hf] [kimi-k3-blog].
+- Self-hosting: vLLM, SGLang and (K3, and K3.1 Pro [as-of 2026-12-22]) TokenSpeed are listed runtimes; K3.1 Pro replaces
+  K3's Gated MLA layers with Gated DeepSeek Sparse Attention [k1222-card]; K3's weights need large accelerator groups, and Moonshot recommends supernode deployments of 64 or more accelerators [kimi-k3-hf] [kimi-k3-blog].
 - Third-party hosting: Amazon Bedrock lists K3 (global and US cross-Region profiles, 1M context, explicit prompt caching with at least 30-minute retention, priority and flex service levels at 1.75 and 0.5 times the standard price) and recommends its OpenAI-compatible APIs over Converse [aws-bedrock-kimi-k3].
 
 ## Prompting guides
@@ -99,23 +130,26 @@ Moonshot's guides, and what each says:
 | Guide | Content |
 | --- | --- |
 | Best practices for prompts | A general, model-independent guide: give details, assign a role, separate parts with delimiters such as XML tags or triple quotes, write the steps, show examples, ask for lengths in paragraphs or bullets rather than word counts, supply reference text, split complex tasks and summarise long chats. |
-| Kimi K3 tool-calling best practices | For large tool inventories: declare a search tool plus a few core tools, force the first turn with `tool_choice: required`, inject definitions as they are found, set the effort level before the conversation starts. |
+| Kimi API Tool Calling Best Practices (formerly the K3 tool-calling guide; examples use `kimi-k3.1-pro`) [as-of 2026-12-22] [k1222-tools] | For large tool inventories: declare a search tool plus a few core tools, force the first turn with `tool_choice: required`, inject definitions as they are found, set the effort level before the conversation starts. |
 | Reasoning effort, thinking models | Effort values and defaults; preserved thinking; keep `reasoning_content`; set `max_tokens` high; stream. |
 | Tool choice, dynamic tool loading | How `tool_choice` works, and how appending tool definitions keeps the prefix cache. |
 | How to fix repeated tool calls | Check the message layout first; detect identical consecutive calls on the client and add a reminder to the system prompt after 3 repeats and a stronger one after 5 and 8. |
 | Structured output, partial mode, vision, context caching | Request formats, limits and cost behaviour. |
-| Benchmarking best practices | Temperature 1.0, top-p 0.95 and streaming for any unlisted benchmark; at least 500 to 1,000 samples for reasoning benchmarks; 128K output tokens for reasoning and 256K for coding; 16K to 64K or more for agent tasks. Written for K2.6, and the page's table lists K2.6 settings. |
+| Benchmarking best practices | [as-of 2026-12-22] Use the official API and current models, stream, set sampling and effort from the current parameter reference, and decide maximum tokens, sample counts and set sizes by evaluating the current model. [k1222-bench] |
 | Launch blog's limitations note (K3) | Two cautions in Moonshot's words: quality can become unstable when a harness does not pass thinking back or a session is switched to K3 mid-way, and K3 can make unexpected decisions on the user's behalf when it meets small problems or ambiguity, so it suggests explicit behavioural limits in the system prompt or AGENTS.md. |
 
 Moonshot names its own Kimi Code command-line tool as the framework each model works best with, and its report trained K3 with environments that can instantiate Kimi Code, Claude Code, Codex, OpenClaw and Hermes [kimi-k3-hf] [kimi-k3-report].
 
-How the advice has moved from K2.6 to K3: K2.6 leaves `reasoning_content` optional across turns (it keeps it when `thinking.keep` is `all`); K2.7 Code made keeping it mandatory; K3 requires the whole assistant message, reasoning and tool calls included, and replaced the `thinking` object with a top-level `reasoning_effort` field that has three levels and a maximum default. Moonshot added a required-tool choice and dynamic tool loading with K3 only.
+How the advice has moved from K2.6 to K3: K2.6 leaves `reasoning_content` optional across turns (it keeps it when `thinking.keep` is `all`); K2.7 Code made keeping it mandatory; K3 requires the whole assistant message, reasoning and tool calls included, and replaced the `thinking` object with a top-level `reasoning_effort` field that has three levels and a maximum default. Moonshot added a required-tool choice and dynamic tool loading with K3 (K3 and later [as-of 2026-12-22]) [k1222-dyn].
 
 ## System-card practice
 
 For a release Moonshot publishes a blog post, a Hugging Face model card with a benchmark table and footnotes, and for K3 a technical report (on arXiv and GitHub). Documents differ by model:
 
 - **K3.** The blog, the card and the [report](https://arxiv.org/html/2607.24653) give per-benchmark settings and harnesses and say which rows are internal or cited from others. The report has an internal cyber-security evaluation (vulnerability discovery, and an exploit suite of 36 tasks) and cites an independent UK AISI and CAISI assessment. It has no alignment, refusal, over-refusal, sycophancy or prompt-injection evaluation and no deployment-safeguard section ([kimi-k3-report], [uk-aisi-caisi-k3]).
+- **K3.1 Pro [as-of 2026-12-22].** No system card was found. The launch post has a cybersecurity section, and the
+  Hugging Face card a benchmark table with footnotes. See the [K3.1 Pro file](kimi-k3.1-pro.md#what-the-system-card-reports).
+  [k1222-blog, k1222-card]
 - **K2.7 Code.** The Hugging Face card only: a six-row table against GPT-5.5 and Claude Opus 4.8 and the run settings. No report, no safety content [kimi-k27-code-hf].
 - **K2.6.** The Hugging Face card and the tech blog only: a benchmark table against GPT-5.4, Claude Opus 4.6 and Gemini 3.1 Pro, the run settings, and deployment notes. No system card, no safety content [kimi-k26-hf].
 
@@ -129,7 +163,8 @@ Moonshot's own tables disclose some run caveats that are useful to read: for K3'
 
 **Effort [as-of 2026-10-28].** K3 and both K3.1 variants have `reasoning_effort` (low, high, max; default max). Changing it in the middle of a conversation invalidates the prefix cache [kimi-model-params] [kimi-k31-parameters].
 
-**Tool choice [as-of 2026-10-28].** `required` works on K3 and both K3.1 variants and returns an error on K2.7 Code and K2.6. Forcing one named function is incompatible with thinking and returns 400, so it is unavailable for K3 and K2.7 Code [kimi-tool-choice]. The K3.1 parameter table confirms `auto`, `none` and `required` [kimi-k31-parameters].
+**Tool choice [as-of 2026-10-28].** On Chat Completions (see API surface for the other endpoints [as-of 2026-12-22]),
+`required` works on K3 and both K3.1 variants and returns an error on K2.7 Code and K2.6. Forcing one named function is incompatible with thinking and returns 400, so it is unavailable for K3 and K2.7 Code [kimi-tool-choice]. The K3.1 parameter table confirms `auto`, `none` and `required` [kimi-k31-parameters].
 
 **Multi-step tool use.** For K2.7 Code and K2.6, Moonshot says to keep all reasoning from the current task in the context, set `max_tokens` to at least 16,000, stream, and leave `temperature` alone; for K3 its rule is to return each complete assistant message unchanged [kimi-thinking-models] [kimi-k3-quickstart].
 
@@ -141,14 +176,22 @@ Moonshot's own tables disclose some run caveats that are useful to read: for K3'
 
 **Safeguards as measured by others.** The UK AI Security Institute and CAISI, in a joint preliminary assessment of K3 (2026-07-23), found that its safeguards did not stop it attempting exploit development or offensive cyber operations, and that its cyber capability sat well below the leading US models ([uk-aisi-caisi-k3], with the figures in the [K3 file](kimi-k3.md#what-the-system-card-reports)).
 
+[as-of 2026-12-22] On K3.1 Pro, the UK AI Security Institute reported on 2026-12-08 that the model refused none of its
+cyber tasks and, on three new cyber ranges, performed comparably with Claude Mythos 5 run with system safeguards
+disabled. The ranges had no active defenders, with 10 attempts on two and 12 on the third; neither model completed the
+hardest. [k1222-aisi]
+
 ### K3.1 release and K2 access changes [as-of 2026-10-28]
 
-Moonshot applies K3's parameter constraints to both K3.1 variants. The [new model files](kimi-k3.1-pro.md) record the current API details and benchmark limits. The weight release is promised, not completed; its future license was not verified. New accounts lose K2-series access from 2026-10-31; existing accounts are unaffected by that cutoff, and all K2 models are planned for retirement by the end of December. No exact retirement day is given. L [kimi-k31-models] [kimi-k31-parameters] [kimi-k31-launch].
+Moonshot applies K3's parameter constraints to both K3.1 variants. The [new model files](kimi-k3.1-pro.md) record the current API details and benchmark limits. [as-of 2026-12-22] The weights are public under the Kimi K3.1-Pro License [k1222-lic, k1222-hflist]. New accounts lose K2-series access from 2026-10-31; existing accounts are unaffected by that cutoff, and all K2 models are planned for retirement by the end of December. No exact retirement day is given. [as-of 2026-12-22]
+The model list marks `kimi-k2.7-code`, its Highspeed id and `kimi-k2.6` deprecated and expects deprecation in late
+December 2026 [k1222-models]. L [kimi-k31-models] [kimi-k31-parameters] [kimi-k31-launch].
 
 ## Open questions
 
 - Whether Moonshot will publish an alignment, refusal or prompt-injection evaluation for K3; the report has only a cyber section.
-- K2.6's exact release day and how long the API keeps serving it; Moonshot's pages say only April 2026 and now point to K3.
+- K2.6's exact release day (Moonshot's pages say only April 2026) and the exact day in late December 2026 on which the
+  API stops serving the K2 models [as-of 2026-12-22].
 - K2.7 Code's exact release day; the changelog gives only June 2026.
 - Independent results for K3 on the METR time horizon and Artificial Analysis's coding-agent index, neither of which listed it.
 - Whether a distinct K3.1 coding variant will follow; the general K3.1 release is now documented [kimi-k31-launch] [as-of 2026-10-28].
@@ -190,3 +233,22 @@ Sources added for the sections dated 2026-10-28:
 - [kimi-k31-models] <https://platform.kimi.ai/docs/models> (L), read 2026-10-28.
 - [kimi-k31-parameters] <https://platform.kimi.ai/docs/api/models-overview> (L), read 2026-10-28.
 - [kimi-k31-release] <https://vercel.com/changelog/kimi-k3-1-pro-and-kimi-k3-1-pro-highspeed-are-available-now-in-ai-gateway> (L), read 2026-10-28.
+
+Sources added for the passages dated 2026-12-22:
+
+- [k1222-models] <https://platform.kimi.ai/docs/models.md> (L), read 2026-12-22.
+- [k1222-chat] <https://platform.kimi.ai/docs/api/chat.md> (L), read 2026-12-22.
+- [k1222-resp] <https://platform.kimi.ai/docs/api/responses.md> (L), read 2026-12-22.
+- [k1222-msgs] <https://platform.kimi.ai/docs/api/messages.md> (L), read 2026-12-22.
+- [k1222-pricing] <https://platform.kimi.ai/docs/pricing/chat> (L), read 2026-12-22.
+- [k1222-cc] <https://platform.kimi.ai/docs/guide/context-caching.md> (L), read 2026-12-22.
+- [k1222-dyn] <https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading.md> (L), read 2026-12-22.
+- [k1222-tc] <https://platform.kimi.ai/docs/guide/use-tool-choice.md> (L), read 2026-12-22.
+- [k1222-tools] <https://platform.kimi.ai/docs/guide/tool-calling-best-practices.md> (L), read 2026-12-22.
+- [k1222-bench] <https://platform.kimi.ai/docs/guide/benchmark-best-practice.md> (L), read 2026-12-22.
+- [k1222-lic] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/LICENSE> (L), read 2026-12-22.
+- [k1222-card] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md> (L), read 2026-12-22.
+- [k1222-hflist] <https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=12> (L), read 2026-12-22.
+- [k1222-blog] <https://www.kimi.ai/blog/kimi-k3-1-pro> (L), read 2026-12-22.
+- [k1222-flash] <https://www.kimi.ai/blog/kimi-k3-2-flash> (L), read 2026-12-22.
+- [k1222-aisi] <https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges> (M), read 2026-12-22.

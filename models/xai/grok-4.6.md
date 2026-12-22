@@ -162,7 +162,7 @@ Independent:
 - AA-Omniscience hallucination rate: 34% at high (lower is better) [aa-grok-47].
 - SWE-Bench Pro (Scale, public V2): no Grok entry on 2026-10-03 [scale-swe-pro-v2].
 - METR 50% time horizon: not measured [metr-time-horizons].
-- Terminal-Bench 4.0 leaderboard: rows not readable without scripts.
+- tbench.ai boards, Grok Build at high: 20.3% ± 3.1 on Terminal-Bench 4.0 and 19.7% ± 3.1 on 4.1. The board does not name who ran a row. [as-of 2026-12-22] M [tbench-40-dec22] [tbench-41-dec22].
 
 Maker-reported (outside parties named where the card names them): see the capability paragraph above and the card block. Terminal-Bench 4.0 20.3% (high) comes from the Grok 4.7 card, run by Harbor [xai-47-card]. CursorBench 4.0 figures are on Cursor's own board [cursor-bench-board].
 
@@ -202,3 +202,5 @@ Maker-reported (outside parties named where the card names them): see the capabi
 - [grok-f19] <https://artificialanalysis.ai/articles/grok-4-5-brings-spacexai-to-the-the-intelligence-frontier>, kind M, read 2026-10-03.
 - [scale-swe-pro-v2] <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2>, kind M, read 2026-10-03.
 - [metr-time-horizons] <https://metr.org/time-horizons/>, kind M, read 2026-10-03.
+- [tbench-40-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.0>, rendered in a browser, kind M, read 2026-12-22.
+- [tbench-41-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.1>, rendered in a browser, kind M, read 2026-12-22.

@@ -59,6 +59,24 @@
       "read": "2026-10-03"
     },
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 16.1,
+      "setting": "effort not shown on the board; +/-3.4 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 16.1,
+      "setting": "effort not shown on the board; +/-3.4 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 28.8,
       "setting": "vendor run",
@@ -319,12 +337,25 @@
       "read": "2026-10-03",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model)",
-    "Terminal-Bench 4.0: no independent run and no tbench.ai row (the leaderboard did not render); Xiaomi's own 28.8 is recorded as a maker score",
     "Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03",
     "METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08; no numbers in the page text)",
     "modalities: Xiaomi's model page and docs list text, image, video and audio input; Artificial Analysis lists text and image only",

@@ -46,6 +46,10 @@ sources:
   - https://platform.claude.com/docs/en/build-with-claude/overview
   - https://aws.amazon.com/about-aws/whats-new/2026/10/openai-gpt-6-1-terra-on-amazon-bedrock/
   - https://developers.openai.com/api/docs/guides/agents-api/bedrock-managed-agents (read 2026-11-03)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/general/latest/gr/bedrock.html (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html (read 2026-12-22)
 ---
 
 # Amazon Bedrock
@@ -68,12 +72,20 @@ AWS's overview page says Bedrock supports more than 100 foundation models. The t
   on 2026-12-01. Bedrock serves it through the US and Global cross-Region inference profiles
   on `bedrock-runtime`. L, [AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html),
   read 2026-12-02.
+  [as-of 2026-12-22] AWS says Ergo reasons at a fixed effort: `low` through `max` are accepted and change
+  nothing, and `none` returns HTTP 400 ([card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html), read 2026-12-22). The US profile routes to
+  `us-east-1`, `us-east-2`, `us-west-1` and `us-west-2`; AWS corrected an earlier table
+  ([history](https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html), read 2026-12-22). The default quota is 10,000,000 tokens a minute per supported
+  Region, counted separately for US and Global cross-Region inference, and adjustable
+  ([quotas](https://docs.aws.amazon.com/general/latest/gr/bedrock.html), read 2026-12-22). L.
 - **GLM 5.4 [as-of 2026-12-07].** AWS announced general availability on 2026-12-04 for
   eligible enterprise customers. Calls use the `us.zai.glm-5.4` or `global.zai.glm-5.4`
   cross-Region inference profile. L [refresh-dec7-3].
-  [as-of 2026-12-20] The [AWS card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html)
-  lists `low`, `high` and `max` for reasoning effort. Reasoning stays on and defaults to
-  `max` (L, read 2026-12-20). Account eligibility and runtime behavior are UNVERIFIED.
+  [as-of 2026-12-22] The [model file](../models/zai/glm-5.4.md) holds the details. The
+  [AWS card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html) (read 2026-12-22) lists `low`, `high` and `max` effort; reasoning stays on and
+  defaults to `max`. Chat Completions returns it in a field named `reasoning`, and there
+  are no reasoning summaries. AWS says the GLM 5.3 licence applies until a GLM 5.4
+  licence is published. L. Account eligibility and runtime behavior are UNVERIFIED.
 - **Listed without a file here.** DeepSeek V3.2, V3.1 and R1; MiniMax M2.5, M2.1 and M2; Z.ai GLM 5, 4.7 and 4.7 Flash; NVIDIA Nemotron 3 Super and Nano; Meta Llama 3 and 4; Cohere Command R and R+, Embed and Rerank; Amazon Nova 2 Lite, Nova Premier, Pro, Lite, Micro, Canvas, Reel and Sonic; AI21 Jamba 1.5; Writer Palmyra; image, video and embedding models.
 - **Not on the October 3 catalogue page:** Gemini models, DeepSeek V4, MiniMax M3, Kimi K2.7 Code, GLM 5.2 and later, and Meta's Muse models.
 

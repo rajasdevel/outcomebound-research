@@ -190,6 +190,7 @@ Source: the GPT-5.6 system card and its August update; later comparisons from th
 | Benchmark | Score | Setting | Source |
 | --- | --- | --- | --- |
 | Terminal-Bench 4.0 (tbench.ai leaderboard) | 17.3 | Codex, max | [tbench-4-0] |
+| Terminal-Bench 4.1 (tbench.ai leaderboard) [as-of 2026-12-22] | 17.6 ± 2.9 | Codex, max; runner not named | [tbench-41-dec22] |
 | Terminal-Bench 4.0 (Artificial Analysis Intelligence Index run) | 11.6 | max; harness not stated | [aa-model-gpt-5-6-luna] |
 | Artificial Analysis Intelligence Index v4.3.2 | 37 | max; 35, 32, 25, 21 at xhigh, high, medium, low; 16 with no reasoning | [aa-model-gpt-5-6-luna] |
 | Artificial Analysis Coding Agent Index | 43 (43.2) | Codex, max | [aa-coding-agents] |
@@ -235,3 +236,4 @@ Read 2026-10-03. Kinds: L lab or vendor, M independent measurement, A secondary.
 - [ms-foundry-models] <https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure> (L)
 
 - [cache-oct27] <https://developers.openai.com/api/docs/guides/prompt-caching> (L, read 2026-10-27).
+- [tbench-41-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (M, rendered in a browser, read 2026-12-22).

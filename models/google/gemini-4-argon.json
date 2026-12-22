@@ -10,8 +10,8 @@
   "retires": "2027-10-13",
   "weights": "closed",
   "access": [
-    "Gemini Developer API: existing projects route to Carbon at Carbon rates from 2026-12-15. New projects cannot call Argon. Google AI Studio removed Argon [as-of 2026-12-20] [gemini-argon-api-dec20]",
-    "Gemini Enterprise Agent Platform: GA, retirement on 2027-10-13 or later. Model locations are global, us, eu, europe-west2 and asia-southeast1, with availability by feature [as-of 2026-12-20] [gemini-argon-cloud-dec20]",
+    "Gemini Developer API: existing projects route to Carbon at Carbon rates from 2026-12-15. New projects cannot call Argon. Google AI Studio removed Argon [as-of 2026-12-22] [gemini-argon-api-dec20]",
+    "Gemini Enterprise Agent Platform: GA, retirement on 2027-10-13 or later. Model locations are global, us, eu, europe-west2 and asia-southeast1, with availability by feature [as-of 2026-12-22] [gemini-argon-cloud-dec20]",
     "Historical Managed Agents access through Antigravity. On 2026-12-20 Google's migration guide says to change Argon agent_config overrides to Carbon [gemini-argon-migration-dec20]",
     "CodeMender on Agent Platform (preview, selectable model)",
     "Fairwind Program (vetted cyber defenders), as a managed model on Gemini Enterprise or inside CodeMender",
@@ -48,6 +48,42 @@
     "notes": "Historical Gemini API paid-tier rates for Argon, USD per million tokens from 2026-12-01 until routing changed on 2026-12-15. Calls that now route to Carbon use Carbon rates [gemini-argon-api-dec20]. Earlier Standard rates were $2 input, $10 output and $0.10 cached input. Batch and Flex are $2/$10/$0.10 each. Priority is $7.20/$36/$0.36. Output includes thinking. Implicit caching only. The invite-only Contributor tier lists $1/$5/$0.05 and lets Google use the data to improve its products. [api-pricing-dec1]"
   },
   "benchmarks": [
+    {
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
+      "score": 92.16,
+      "setting": "high; the view the page opens on; rank 3; 18 rows; no interval shown",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 99.22,
+      "setting": "high; rank 2; interval +/-0.45; 18 rows",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 54.8,
+      "setting": "high; +/-3.0 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Antigravity CLI",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 55.5,
+      "setting": "high; +/-2.8 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Antigravity CLI",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
     {
       "name": "Terminal-Bench 4.0",
       "score": 57.4,
@@ -431,14 +467,14 @@
     {
       "id": "gemini-argon-api-dec20",
       "url": "https://aistudio.google.com/docs/deprecations#gemini-4-models",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
     {
       "id": "gemini-argon-cloud-dec20",
       "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon",
-      "read": "2026-12-20",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
@@ -448,16 +484,36 @@
       "read": "2026-12-20",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "scale-swe-pro-v2",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "maker benchmark results table: the table in the methodology PDF is an image and was not read; the figures above come from the text table on Google's Gemini page",
-    "SWE-Bench Pro (Scale, public V2): no row on Scale's V2 leaderboard (page dated 2026-09-22)",
     "max_output: 1,048,576 needs long decode (background execution, or continuation on GenerateContent); the default synchronous limit is 65,536 [gemini-spec-argon] [gemini-latest-model-argon]",
     "maker benchmark results table: the historical Google Gemini page no longer shows these results; the Argon model card shows the same numbers as of October 2026 [gemini-argon-card] (read 2026-11-03). The historical read dates and settings are retained.",
     "METR 50% time horizon: the METR source was inaccessible on 2026-11-03; no current absence claim is established.",
     "checked: kept at 2026-10-03; this is a partial update on 2026-11-03. The historical archive, METR page and separate safety report were inaccessible, and other historical claims remain unverified.",
-    "Route-specific dates: status reflects the GA Cloud route. The retires field is its earliest announced retirement date. Developer API access ended on 2026-12-15, after which existing calls route to Carbon [gemini-argon-api-dec20] [gemini-argon-cloud-dec20]."
+    "Route-specific dates: status reflects the GA Google Cloud route, and retires is its earliest announced retirement date [gemini-argon-cloud-dec20]. The Developer API deprecated the id and its shutdown date was 2026-12-15, after which calls from existing projects route to Carbon [gemini-argon-api-dec20]."
   ]
 }

@@ -25,7 +25,7 @@ sources:
   - https://artificialanalysis.ai/models/gpt-5-6-terra-low
   - https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v4-3
   - https://artificialanalysis.ai/agents/coding-agents
-  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://metr.org/time-horizons/
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-terra.html
@@ -41,7 +41,7 @@ sources:
 GPT-5.6 Terra (`gpt-5.6-terra`) is the middle model of OpenAI's GPT-5.6 family, released on 2026-07-09 with
 Sol and Luna. OpenAI describes it as strong performance at a lower price and as comparable to the mini-class
 models of earlier GPT-5 generations; it is the replacement OpenAI names for the GPT-5 mini snapshot shutting
-down on 2026-12-11. Its price, $2 in and $12 out per million tokens, followed a 20% cut on 2026-07-30. OpenAI released GPT-6.1 Terra on 2026-10-26 as the next Terra generation [as-of 2026-10-27] L [terra-oct27]. The family guidance (prompting guides, effort migration, programmatic tool calling and the GPT-5.6 system-card findings) is in the
+down on 2026-12-11. Its price, $2 in and $12 out per million tokens, followed a 20% cut on 2026-07-30. OpenAI released [GPT-6.1 Terra](gpt-6.1-terra.md) on 2026-10-26 as the next Terra generation [as-of 2026-10-27] L [terra-oct27]. The family guidance (prompting guides, effort migration, programmatic tool calling and the GPT-5.6 system-card findings) is in the
 [OpenAI README](README.md); this file records what differs for Terra.
 
 ## At a glance
@@ -117,8 +117,9 @@ down on 2026-12-11. Its price, $2 in and $12 out per million tokens, followed a 
 
 ### Coding
 
-- Scale's SWE-Bench Pro V2 lists Terra (Codex, xhigh) at 86.3, above GPT-5.6 Sol's 82.4 in the same table;
-  neither row is grayed, which Scale's legend reads as uncapped cost and a 250-turn limit for both. The tbench.ai leaderboard has Terra at
+- [as-of 2026-12-22] Scale's [SWE-Bench Pro V2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) (read 2026-12-22) lists Terra (Codex, xhigh) at 86.3 on the
+  HARD view, which the page opens on, above GPT-5.6 Sol's 82.4, and at 92.37 (plus or minus 1.81) on the Full view,
+  below Sol's 95.5. The page footnote gives uncapped cost and a 250-turn limit to rows that are not grayed out. The tbench.ai leaderboard has Terra at
   21.5% on Terminal-Bench 4.0 (Codex, max), against 37.3% for Sol; Artificial Analysis's own run gives 35.4%
   [scale-swe-pro-v2] [tbench-4-0] [aa-model-gpt-5-6-terra].
 - OpenAI's validation and frontend advice for the family (also in the [README](README.md#prompting-guides)): give the model tools that validate its output and say which validation matters, such as targeted tests, type or lint checks, build checks, a minimal smoke test, and an explanation when validation cannot run; for frontend work keep existing design tokens and components, add no unrequested features, keep responsive behaviour, and render and inspect the result before finishing [openai-gpt56-prompting].
@@ -194,8 +195,10 @@ list is in the [README](README.md#gpt-56-system-card-findings).
 
 | Benchmark | Score | Setting | Source |
 | --- | --- | --- | --- |
-| SWE-Bench Pro V2 (Scale, public) | 86.3 | Codex, xhigh | [scale-swe-pro-v2] |
+| SWE-Bench Pro V2 (Scale, public, HARD view) [as-of 2026-12-22] | 86.3 | Codex, xhigh | [scale-swe-pro-v2] |
+| SWE-Bench Pro V2 (Scale, public, Full view) [as-of 2026-12-22] | 92.37 (plus or minus 1.81) | Codex, xhigh | [scale-swe-pro-v2] |
 | Terminal-Bench 4.0 (tbench.ai leaderboard) | 21.5 | Codex, max | [tbench-4-0] |
+| Terminal-Bench 4.1 (tbench.ai leaderboard) [as-of 2026-12-22] | 21.5 ± 3.3 | Codex, max; runner not named | [tbench-41-dec22] |
 | Terminal-Bench 4.0 (Artificial Analysis Intelligence Index run) | 35.4 | max; harness not stated | [aa-model-gpt-5-6-terra] |
 | Artificial Analysis Intelligence Index v4.3.2 | 42 | max; 38, 34, 30, 28 at xhigh, high, medium, low | [aa-model-gpt-5-6-terra] |
 | AA-Omniscience hallucination rate | 87.9% | max, lower is better | [aa-model-gpt-5-6-terra] |
@@ -204,9 +207,9 @@ list is in the [README](README.md#gpt-56-system-card-findings).
 
 ## Open questions
 
-- Why Scale's SWE-Bench Pro V2 ranks Terra above Sol while both Terminal-Bench measures rank it below; no
-  source explains it.
-- When GPT-5.6 models retire.
+- [as-of 2026-12-22] Why the HARD view of Scale's SWE-Bench Pro V2 ranks Terra above Sol while its Full view and
+  both Terminal-Bench measures rank it below; no source explains it.
+- When GPT-5.6 models retire. [as-of 2026-12-22] The Codex move of Terra threads is in [GPT-6.1 Terra](gpt-6.1-terra.md).
 - No Coding Agent Index or METR entry exists.
 
 ## Sources
@@ -229,7 +232,7 @@ Read 2026-10-03. Kinds: L lab or vendor, M independent measurement, A secondary.
 - [aa-model-gpt-5-6-terra] <https://artificialanalysis.ai/models/gpt-5-6-terra>, with the effort variants under
   <https://artificialanalysis.ai/models/> (M)
 - [aa-coding-agents] <https://artificialanalysis.ai/agents/coding-agents> (M)
-- [scale-swe-pro-v2] <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (M)
+- [scale-swe-pro-v2] <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (M, read 2026-12-22)
 - [tbench-4-0] <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (M)
 - [metr-time-horizons] <https://metr.org/time-horizons/> (M)
 - [aws-card-gpt-5-6-terra] <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-56-terra.html> (L)
@@ -237,3 +240,4 @@ Read 2026-10-03. Kinds: L lab or vendor, M independent measurement, A secondary.
 
 - [terra-oct27] <https://developers.openai.com/api/docs/models/gpt-6.1-terra> (L, read 2026-10-27).
 - [cache-oct27] <https://developers.openai.com/api/docs/guides/prompt-caching> (L, read 2026-10-27).
+- [tbench-41-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (M, rendered in a browser, read 2026-12-22).

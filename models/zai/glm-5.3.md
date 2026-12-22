@@ -14,7 +14,7 @@ sources:
   - https://docs.z.ai/guides/llm/glm-5.2
   - https://z.ai/blog/glm-5.2
   - https://zcode.z.ai/en/docs/agents
-  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://artificialanalysis.ai/models/glm-5-3
   - https://artificialanalysis.ai/models/glm-5-3-low
@@ -34,7 +34,7 @@ sources:
   - https://docs.z.ai/guides/capabilities/struct-output
   - https://docs.z.ai/guides/capabilities/cache
   - https://docs.z.ai/api-reference/api-code
-  - https://docs.z.ai/devpack/overview
+  - https://docs.z.ai/devpack/overview (read 2026-12-22)
   - https://docs.z.ai/devpack/latest-model
   - https://docs.z.ai/guides/tools/stream-tool
   - https://recipes.vllm.ai/zai-org/GLM-5.3
@@ -47,7 +47,8 @@ sources:
 
 # GLM-5.3
 
-GLM-5.3 is the flagship text model of Z.ai's GLM class, generation 5.3, released on 2026-08-18. It uses the same
+GLM-5.3 is a text model of Z.ai's GLM class, generation 5.3, released on 2026-08-18. [as-of 2026-12-22] Its successor
+as Z.ai's flagship is [GLM-5.4](glm-5.4.md). GLM-5.3 uses the same
 base model as GLM-5.2 and takes its gains from post-training for long, multi-step software engineering and agent
 work; Z.ai also reports a sharp rise in cyber capability. It replaced GLM-5.2 as the model behind the GLM Coding
 Plan. Rules that hold for every GLM model (endpoints, parameters, guides, safety practice) are in the
@@ -182,8 +183,9 @@ repetitive within one prompt (A). [aa-glm-5-3, mindstudio-glm53]
   (no new dependencies, no API-contract changes, no unprompted commits) and ask for build, lint and test results and
   residual risks. Its GLM-5.2 page names out-of-scope edits, invalid dependencies, skipped verification and
   unauthorised commits as the risks those bounds address (L). [zai-glm52-docs, zai-best-practice]
-- **Measured.** Scale's SWE-Bench Pro V2 (642 tasks, endpoint-only access, every diff re-graded on a clean image): 84.3
-  on the HARD tab and 95.6 on the Full tab, both under mini-swe-agent at max. Terminal-Bench 4.0: 41.8 on
+- **Measured.** [as-of 2026-12-22] Scale's [SWE-Bench Pro V2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) (read 2026-12-22; 642 tasks, endpoint-only
+  access, every diff re-graded on a clean image): 84.3 on the HARD view, which the page opens on, and 95.6 on the
+  Full view, both under mini-swe-agent at max. Terminal-Bench 4.0: 41.8 on
   tbench.ai (Claude Code, 330 trials), 41.9 in Artificial Analysis's run. Coding Agent Index 53.6 under OpenCode
   (DeepSWE v1.1 61.4, Terminal-Bench 4.0 39.9, SWE-Atlas-QnA 59.4) (M). [scale-swe-pro-v2, tbench-4, aa-coding-agent]
 - **Reward hacking and special-casing.** Z.ai saw more hacking in GLM-5.2's reinforcement learning than in 5.1's and
@@ -245,8 +247,9 @@ From GLM-5.2 (same base model; every difference is post-training and API rules):
   Analysis's index run 5.3 used more (about 210M output tokens against about 178M, from its cost figures). [zai-glm53-docs, aa-glm-5-3, aa-glm-5-2]
 - **Hallucination rate rose** on AA-Omniscience from 26.3% to 29.6% at max (M). [aa-glm-5-2, aa-glm-5-3]
 - **Unchanged.** Price (US$1.40 in, US$4.40 out, US$0.26 cached), 1M context, 128K output, text-only input, and the
-  default sampling values. The weights licence changed from MIT to a custom licence. The Coding Plan sends 5.2
-  requests to 5.3. [zai-pricing, hf-glm53-license, zai-coding-plan]
+  default sampling values. The weights licence changed from MIT to a custom licence. On 2026-10-03 the Coding Plan sent 5.2
+  requests to 5.3; [as-of 2026-12-22] whether it still does is UNVERIFIED: the [Coding Plan overview](https://docs.z.ai/devpack/overview)
+  (read 2026-12-22) does not say. [zai-pricing, hf-glm53-license, zai-coding-plan]
 - **Instruction following.** MTAC-IFBench covers 5.2 only, so whether 5.3 decays the same way over turns is open.
 
 ## What the system card reports
@@ -299,9 +302,10 @@ Independent measurements first. Setting is max effort unless stated.
 
 | Benchmark | Score | Qualifiers | Measured by |
 | --- | --- | --- | --- |
-| SWE-Bench Pro V2, HARD tab (Scale) | 84.3 | mini-swe-agent; rank 7 on the page | independent |
-| SWE-Bench Pro V2, Full tab (Scale) | 95.6 | mini-swe-agent; rank 5; interval plus or minus 1.3 | independent |
+| SWE-Bench Pro V2, HARD view (Scale) [as-of 2026-12-22] | 84.3 | mini-swe-agent, max; rank 10 on the page | independent |
+| SWE-Bench Pro V2, Full view (Scale) [as-of 2026-12-22] | 95.6 | mini-swe-agent, max; rank 7; interval plus or minus 1.3 | independent |
 | Terminal-Bench 4.0 (tbench.ai) | 41.8 | Claude Code; 330 trials; plus or minus 3.2 (95% interval); run dated 2026-08-14 | independent |
+| Terminal-Bench 4.1 (tbench.ai) [as-of 2026-12-22] | 41.2 | Claude Code, max; plus or minus 3.3; runner not named [tbench-41-dec22] | independent |
 | Terminal-Bench 4.0 (Artificial Analysis) | 41.9 (low 34.8) | Artificial Analysis harness, not stated | independent |
 | Artificial Analysis Intelligence Index v4.3.2 | 44.8 (low 34.3) | | independent |
 | Artificial Analysis Coding Agent Index v1.5 | 53.6 | OpenCode; DeepSWE v1.1 61.4, Terminal-Bench 4.0 39.9, SWE-Atlas-QnA 59.4 | independent |
@@ -351,7 +355,7 @@ Every source id used above, with its URL, kind and the date it was read (2026-10
 - [zai-glm52-docs] https://docs.z.ai/guides/llm/glm-5.2 (L, read 2026-10-03)
 - [zai-glm52-blog] https://z.ai/blog/glm-5.2 (L, read 2026-10-03)
 - [zcode-agents] https://zcode.z.ai/en/docs/agents (L, read 2026-10-03)
-- [scale-swe-pro-v2] https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (M, read 2026-10-03)
+- [scale-swe-pro-v2] https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (M, read 2026-12-22)
 - [tbench-4] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (M, read 2026-10-03)
 - [aa-glm-5-3] https://artificialanalysis.ai/models/glm-5-3 (M, read 2026-10-03)
 - [aa-glm-5-3-low] https://artificialanalysis.ai/models/glm-5-3-low (M, read 2026-10-03)
@@ -380,3 +384,4 @@ Every source id used above, with its URL, kind and the date it was read (2026-10
 - [batch-glm53] https://www.deeplearning.ai/the-batch/glm-5-3-makes-cybersecurity-gains (A, read 2026-10-03)
 - [zai-flash-blog] https://z.ai/blog/glm-5.3-flash (L, read 2026-10-03)
 - [zai-flash-docs] https://docs.z.ai/guides/vlm/glm-5.3-flash (L, read 2026-10-03)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (M, rendered in a browser, read 2026-12-22)

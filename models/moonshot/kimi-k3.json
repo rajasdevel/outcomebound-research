@@ -47,13 +47,40 @@
   },
   "benchmarks": [
     {
-      "name": "SWE-Bench Pro (Scale, public V2)",
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
       "score": 88.2,
-      "setting": "max effort; the default Full tab; uncapped cost and a 250-turn limit",
+      "setting": "max effort; the view the page opens on; rank 6; 18 rows; no interval shown",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 97.7,
+      "setting": "max effort; rank 3; interval +/-0.9; 18 rows",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 22.4,
+      "setting": "max; +/-3.8 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 23.0,
+      "setting": "max; +/-3.7 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0",
@@ -245,7 +272,7 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": null
     },
@@ -315,7 +342,7 @@
     {
       "id": "kimi-models",
       "url": "https://platform.kimi.ai/docs/models",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
@@ -549,13 +576,26 @@
       "read": "2026-10-03",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "Artificial Analysis Coding Agent Index: UNVERIFIED; the page (index v1.5) marks its scores as not publicly available and K3 is not shown.",
     "METR 50% time horizon: UNVERIFIED; the graph did not render in the page text, and the page's update log names only Kimi K2 Thinking (2025-11-19) among Moonshot models.",
-    "Terminal-Bench 4.0 on the official tbench.ai leaderboard: UNVERIFIED; the table did not render. The 13% is from Artificial Analysis's comparison page and the 12.6 from DeepSeek's table.",
     "SWE-Bench Pro (maker-reported): Moonshot's K3 card gives no SWE-Bench Pro figure.",
     "Artificial Analysis harness for Terminal-Bench 4.0 not stated; scores at low and high effort not found.",
     "Maker rows: Terminal-Bench 2.1, DeepSWE (v1.1 tasks) and ProgramBench are Moonshot's own runs in Kimi Code at max effort; Moonshot's card says other models in those tables used other harnesses (best across harnesses for Terminal-Bench 2.1), so the rows are not like-for-like. GPQA Diamond names no harness.",

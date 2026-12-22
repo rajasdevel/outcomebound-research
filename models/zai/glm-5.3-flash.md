@@ -118,8 +118,9 @@ Function tools are supported (up to 128); `tool_choice` accepts only `auto` (L).
 on a loop in which it renders its own output, inspects it and revises, and ships it in ZCode with browser use and
 computer use that click through pages and operate desktop applications (L). [zai-flash-blog] Z.ai says it tested
 Flash before release under the name ox-alpha on OpenCode and OpenRouter. Independent agent data: Flash has no row on
-Artificial Analysis's Coding Agent Index or on the tbench.ai Terminal-Bench 4.0 board; Artificial Analysis's own
-Terminal-Bench 4.0 run scored 32.8, against 41.9 for GLM-5.3 (M). [aa-coding-agent, aa-flash-vs-53]
+Artificial Analysis's Coding Agent Index; Artificial Analysis's own Terminal-Bench 4.0 run scored 32.8, against 41.9
+for GLM-5.3 (M). [aa-coding-agent, aa-flash-vs-53] The tbench.ai 4.0 board gives Flash 36.7 ± 3.7 and GLM-5.3 41.8 ± 3.2,
+both in Claude Code at `max` [as-of 2026-12-22] (M). [tbench-40-dec22]
 
 ### Coding
 
@@ -196,7 +197,8 @@ error 1301 apply. [zai-flash-blog, zai-errors]
 
 Independent (Artificial Analysis, max effort, index v4.3.2): Intelligence Index 41.8; Terminal-Bench 4.0 32.8;
 Terminal-Bench 2.1 84.3; AA-LCR 80.0; GPQA Diamond 91.2; HLE (no tools) 39.9; SciCode 51.6; AA-Omniscience 7.5.
-No row on Scale, the tbench.ai board, the Coding Agent Index or METR.
+No row on Scale, the Coding Agent Index or METR. The tbench.ai boards give 36.7 ± 3.7 on Terminal-Bench 4.0 and 37.0 ± 3.6
+on 4.1, in Claude Code at `max`; they do not name who ran a row [as-of 2026-12-22]. [tbench-40-dec22, tbench-41-dec22]
 
 Maker-reported (Z.ai; Claude Code 2.1.207 for Terminal-Bench and Code Bench; footnotes in the card): Terminal-Bench 2.1
 84.3; DeepSWE v1.1 63.4; NL2Repo 56.3; Toolathlon Verified 78.4; AutomationBench 48.8; Agents' Last Exam 26.3; HLE with
@@ -246,3 +248,5 @@ Every source id used above, with its URL, kind and the date it was read (2026-10
 - [mtac-ifbench] https://arxiv.org/abs/2609.14992 (L, read 2026-10-03)
 - [aa-glm-5-3] https://artificialanalysis.ai/models/glm-5-3 (M, read 2026-10-03)
 - [zcode-agents] https://zcode.z.ai/en/docs/agents (L, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (M, rendered in a browser, read 2026-12-22)

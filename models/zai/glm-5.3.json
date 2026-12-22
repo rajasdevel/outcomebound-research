@@ -48,22 +48,22 @@
   },
   "benchmarks": [
     {
-      "name": "SWE-Bench Pro (Scale, public V2, HARD tab)",
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
       "score": 84.3,
-      "setting": "max; the tab labelled SWE-Bench Pro V2 HARD on Scale's page (rank 7 on the read date)",
+      "setting": "max; the view the page opens on; rank 10; 18 rows; no interval shown",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
-      "name": "SWE-Bench Pro (Scale, public V2, Full tab)",
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
       "score": 95.6,
-      "setting": "max; the tab labelled SWE-Bench Pro V2 Full on Scale's page (rank 5, interval +/-1.3 on the page); same run family as the HARD tab",
+      "setting": "max; rank 7; interval +/-1.3; 18 rows",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "scale-swe-pro-v2",
-      "read": "2026-10-03"
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0",
@@ -73,6 +73,15 @@
       "measured_by": "independent",
       "source": "tbench-4",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 41.2,
+      "setting": "max; +/-3.3 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0",
@@ -496,7 +505,7 @@
     {
       "id": "scale-swe-pro-v2",
       "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "M",
       "quote": "Every agent diff is re-graded on a pristine image, and we publish both grades."
     },
@@ -694,6 +703,13 @@
       "url": "https://docs.z.ai/guides/vlm/glm-5.3-flash",
       "read": "2026-10-03",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],

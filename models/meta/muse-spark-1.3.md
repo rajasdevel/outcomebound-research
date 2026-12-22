@@ -338,8 +338,9 @@ Independent (Artificial Analysis, class M):
 - Launch article: GDPval-AA v2 1709 Elo (`xhigh`) and 1754 (`max`); tau3-Bench Banking 47% and 52%; Terminal-Bench 2.1
   85% and 86%; GPQA Diamond 94% (xhigh); CritPt 26% [aa-1-3-article].
 - Coding Agent Index v1.5 in Muse Code: 54 (`max`) and 48 (`xhigh`) [aa-coding-muse-code].
-- Scale's SWE-Bench Pro (public V2), METR's time horizon and the tbench.ai Terminal-Bench 4.0 board hold no entry for the
-  model [scale-swe-pro-v2, metr-horizons, tbench-4-leaderboard].
+- Scale's SWE-Bench Pro (public V2) and METR's time horizon hold no entry for the model [scale-swe-pro-v2, metr-horizons].
+- tbench.ai boards, Muse Code at `xhigh`: 14.5% ± 2.9 on Terminal-Bench 4.0 and 14.8% ± 3.0 on 4.1. The board does not name who ran a row.
+  An earlier version of this file said there was no entry. [as-of 2026-12-22] M [tbench-40-dec22, tbench-41-dec22]
 
 Maker-reported (Meta's scorecard, an image in the post, relayed by third parties; Meta compares 1.3 at `max` with 1.2
 at `xhigh` and with peers at `max`, and reports the highest comparable value from its own run, the official leaderboard
@@ -398,3 +399,5 @@ URLs are on the [Meta page](README.md#sources).
 - [mindstudio-muse-1-3] MindStudio, benchmark and hands-on discrepancy. A. https://www.mindstudio.ai/blog/meta-muse-spark-1-3-benchmark-confusion
 - [note-muse-1-3] note.com analysis of Meta's post and scorecard, no hands-on use, 2026-09-07. A. https://note.com/ai_driven/n/nca2f4463fc06
 - [meta-dec20] https://dev.meta.ai/docs/pricing-rate-limits (kind L, read 2026-12-20)
+- [tbench-40-dec22] Terminal-Bench 4.0 leaderboard, rendered in a browser, read 2026-12-22. M. https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- [tbench-41-dec22] Terminal-Bench 4.1 leaderboard, rendered in a browser, read 2026-12-22. M. https://www.tbench.ai/leaderboard/terminal-bench/4.1

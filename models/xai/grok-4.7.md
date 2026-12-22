@@ -198,7 +198,7 @@ Independent (Artificial Analysis, Scale, METR, Terminal-Bench board):
 - AA-Omniscience hallucination rate: 29% (xhigh; lower is better) [aa-grok-47].
 - SWE-Bench Pro (Scale, public V2): no Grok entry on the leaderboard of 2026-10-03 (11 rows, none Grok) [scale-swe-pro-v2].
 - METR 50% time horizon: not measured; METR's page last updated 2026-05-08 and lists Grok 4.3 among recent models without a measurement [metr-time-horizons].
-- Terminal-Bench 4.0 leaderboard: the page renders no rows without scripts, so no value could be read there.
+- tbench.ai boards, Grok Build at xhigh: 37.6% ± 3.5 on Terminal-Bench 4.0, the figure in xAI's announcement, and 38.8% ± 3.6 on 4.1. The board does not name who ran a row. [as-of 2026-12-22] M [tbench-40-dec22] [tbench-41-dec22].
 
 Maker-reported or reported in the maker's card (third-party-run where stated):
 
@@ -215,7 +215,7 @@ Maker-reported or reported in the maker's card (third-party-run where stated):
 - How well 4.7 follows long or highly specified system prompts: no independent measurement found.
 - Whether summarised reasoning is stable enough to display to users: only the docs' example exists.
 - Knowledge cutoff: the docs say May 2026, the card says June 2026 (data to August 2026).
-- The Terminal-Bench 4.0 public leaderboard could not be read, so the card's harness-specific figures lack an independent check of the board itself.
+- The Terminal-Bench 4.0 public board shows 37.6%, and the card gives 38.0%. No source explains the difference. [as-of 2026-12-22] [tbench-40-dec22] [xai-47-card]
 - No source compares Fast and standard output quality.
 
 ## Sources
@@ -264,3 +264,5 @@ Maker-reported or reported in the maker's card (third-party-run where stated):
 - [aa-grok-46-model] <https://artificialanalysis.ai/models/grok-4-6-xhigh>, kind M, read 2026-10-03.
 - [scale-swe-pro-v2] <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2>, kind M, read 2026-10-03.
 - [metr-time-horizons] <https://metr.org/time-horizons/>, kind M, read 2026-10-03.
+- [tbench-40-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.0>, rendered in a browser, kind M, read 2026-12-22.
+- [tbench-41-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.1>, rendered in a browser, kind M, read 2026-12-22.

@@ -103,6 +103,24 @@
       "read": "2026-10-03"
     },
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 16.4,
+      "setting": "max; +/-2.7 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 15.2,
+      "setting": "max; +/-2.7 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0 (Artificial Analysis Intelligence Index run)",
       "score": 12.6,
       "setting": "max; historical, read 2026-10-03",
@@ -393,13 +411,26 @@
       "read": "2026-11-03",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "SWE-Bench Pro (Scale, public V2): not on Scale's V2 table on 2026-10-03",
     "METR 50% time horizon: METR's time-horizon page lists no GPT-5.5 or later entry on 2026-10-03",
-    "Terminal-Bench 4.0 on the tbench.ai leaderboard: the prior leaderboard URL redirected to the home page on 2026-11-03; current entries are unverified. The historical rows above are Artificial Analysis measurements, whose Intelligence Index harness was not stated",
     "Artificial Analysis Coding Agent Index: the current table was not extractable on 2026-11-03; the max-effort Codex result above is historical",
     "system_card: OpenAI has no card of its own for GPT-6 Luna; the card cited is the GPT-6 Astra system card, whose appendix covers this model",
     "reasoning.context all_turns and multi-agent support: the pages read list them for the GPT-5.6 models and GPT-6.1 Sol and do not mention GPT-6 Luna"

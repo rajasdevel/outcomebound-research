@@ -9,11 +9,14 @@ sources:
   - https://arxiv.org/abs/2605.23463
   - https://www.llmreference.com/model/step-audio-2-5-realtime/stepfun
   - https://artificialanalysis.ai/speech-to-speech
+  - https://platform.stepfun.ai/docs/en/guides/model-migration (read 2026-12-22)
 ---
 
 # StepAudio 2.5 Realtime
 
-StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5 generation. It takes streaming audio or text and gives back streaming speech with a matching transcript, with no separate speech recognition or synthesis step. StepFun says it hears tone, hesitation and laughter as well as words. A reference site dates the release 2026-05-24 and the technical report was submitted on 2026-05-22. It is billed by token. The newer [StepAudio 3 Realtime](stepaudio-3-realtime-preview.md) is a free preview. Maker-wide facts are in the [StepFun README](README.md) [step-25-realtime] [step-paper-25] [llmreference-step25].
+StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5 generation. It takes streaming audio or text and gives back streaming speech with a matching transcript, with no separate speech recognition or synthesis step. StepFun says it hears tone, hesitation and laughter as well as words. A reference site dates the release 2026-05-24 and the technical report was submitted on 2026-05-22. It is billed by token. Maker-wide facts are in the [StepFun README](README.md) [step-25-realtime] [step-paper-25] [llmreference-step25].
+
+**Retirement [as-of 2026-12-22].** StepFun expects to retire `stepaudio-2.5-realtime` on 2026-12-24 and points callers to `stepaudio-3-realtime`, the general-availability id of the model that the [StepAudio 3 Realtime preview](stepaudio-3-realtime-preview.md) file covers. The event protocol differs, so session settings, audio format, interruption handling and tool calls all need a change, and billing moves from tokens to session time [step-migration-dec22].
 
 ## At a glance
 
@@ -131,3 +134,4 @@ None recorded. The technical report claims that the model matches or exceeds spe
 - [step-paper-25] https://arxiv.org/abs/2605.23463 (kind P, read 2026-10-03)
 - [llmreference-step25] https://www.llmreference.com/model/step-audio-2-5-realtime/stepfun (kind A, read 2026-10-03)
 - [aa-s2s] https://artificialanalysis.ai/speech-to-speech (kind M, read 2026-10-03)
+- [step-migration-dec22] https://platform.stepfun.ai/docs/en/guides/model-migration (kind L, read 2026-12-22)

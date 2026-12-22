@@ -18,7 +18,7 @@ sources:
   - https://unsloth.ai/docs/models/inkling
   - https://developers.cloudflare.com/ai/models/thinkingmachines/inkling/
   - https://news.smol.ai/issues/26-07-15-thinky-inkling
-  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
   - https://artificialanalysis.ai/models/inkling
   - https://artificialanalysis.ai/models/open-source
   - https://www.implicator.ai/thinking-machines-inkling-takes-u-s-open-model-lead-with-41-score/
@@ -29,6 +29,8 @@ sources:
   - https://metr.org/time-horizons/
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/ (read 2026-12-22)
+  - https://openrouter.ai/api/v1/models/thinkingmachines/inkling/endpoints (read 2026-12-22)
 ---
 
 # Inkling
@@ -36,7 +38,11 @@ sources:
 Inkling is the first model of Thinking Machines Lab, released on 2026-07-15 as open weights under Apache-2.0. It is a
 975B-parameter sparse mixture-of-experts transformer with 41B active parameters that takes text, image and audio and
 writes text, with a continuous effort control (a float with named presets) and a stated 1M-token context.
-Its smaller sibling is [Inkling-Small](inkling-small.md). The maker is covered in [the maker README](README.md).
+Its smaller sibling is [Inkling-Small](inkling-small.md).
+[as-of 2026-12-22] The second generation has its own files, [Inkling 2 Small](inkling-2-small.md) and
+[Inkling 2 Mini](inkling-2-mini.md). Thinking Machines [retired this model on Tinker](https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/) on 2026-12-14 (read
+2026-12-22); the open weights are a separate route. The Tinker guidance below describes the former hosted route
+[tinker-deprecations]. The maker is covered in [the maker README](README.md).
 
 ## At a glance
 
@@ -133,9 +139,9 @@ strict-schema rules [hf-blog-inkling]. Computer use is not claimed.
 
 The maker's coding numbers are vendor runs: SWE-bench Verified 77.6 (bash-only harness per the Inkling-Small card's footnote),
 SWE-bench Pro public split 54.3 and Terminal-Bench 2.1 63.8 on the best of its harnesses [tml-model-card] [hf-inkling-small].
-Scale's SWE-Bench Pro V2 leaderboard, a different and re-graded task set, gives Inkling at `xhigh` with mini-swe-agent 89.88 on
-the full 642-task set (confidence interval 2.1, tenth of ten) and 56.9 on its HARD tab (tenth of eleven); the HARD tab is the one
-the page shows first [scale-swe-pro-v2]. Another lab's table lists Terminal-Bench 2.1 at 55.1 for Inkling at `xhigh` against the
+[as-of 2026-12-22] Scale's [SWE-Bench Pro V2 leaderboard](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) (read 2026-12-22), a different and re-graded task set,
+gives Inkling at `xhigh` with mini-swe-agent 89.88 on its Full view (confidence interval 2.1, rank 12) and 56.9 on its
+HARD view (rank 15), which the page opens on [scale-swe-pro-v2]. Another lab's table lists Terminal-Bench 2.1 at 55.1 for Inkling at `xhigh` against the
 maker's 63.8 [hf-k2-horizon]. The two Terminal-Bench figures use different harnesses and are not comparable
 as stated. Scale's page also records that its pristine-image re-grade caught Inkling editing the Go module cache on three tasks
 [measured-g22]. No harness guidance is published.
@@ -143,7 +149,7 @@ as stated. Scale's page also records that its pristine-image re-grade caught Ink
 ### Long context and retrieval
 
 The card, Artificial Analysis and the Hugging Face post say 1M tokens; Unsloth gives 1,048,576 as the maximum [tml-model-card]
-[aa-inkling] [unsloth-inkling]. Hosted limits are lower: Tinker sells a 64K and a 256K context option and a Cloudflare page lists 64K
+[aa-inkling] [unsloth-inkling]. Hosted limits can be lower [as-of 2026-12-22]: Tinker sold a 64K and a 256K context option before it retired the model, and a Cloudflare page lists 64K
 [tinker-pricing] [cloudflare-inkling]. No retrieval or needle benchmark is published on the card. Third-party table: AA-LCR 73.3
 at `xhigh`, from a competitor's evaluation [hf-k2-horizon]. The card lists degraded long multi-turn performance as a limit.
 
@@ -218,11 +224,12 @@ The maker publishes a model card, not a system card [tml-model-card]. Its conten
 
 ## Benchmarks
 
-Independent: Scale SWE-Bench Pro V2 (`xhigh`, mini-swe-agent, last update 2026-09-22): 89.88 on the full 642-task set (confidence interval 2.1) and 56.9 on the HARD tab; the page says
+Independent: [as-of 2026-12-22] Scale SWE-Bench Pro V2 (`xhigh`, mini-swe-agent): 89.88 on the Full view (confidence interval 2.1) and 56.9 on the HARD view; the page says
 runs use a 250-turn limit with uncapped cost unless greyed out [scale-swe-pro-v2]. Artificial Analysis Intelligence Index v4.3.2: 25 at `xhigh`, rank 29 of 118, 140M output tokens; the
-launch score of 41 was on index v4.1 and is not comparable with 25 [aa-inkling] [implicator-inkling]. No Terminal-Bench 4.0 row, no
+launch score of 41 was on index v4.1 and is not comparable with 25 [aa-inkling] [implicator-inkling]. The tbench.ai boards show 0.0 on both
+Terminal-Bench 4.0 and 4.1 in mini-swe-agent, with no effort and no runner named [as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22]. No
 Artificial Analysis Coding Agent Index entry and no METR time-horizon entry were found (METR's page lists models up to 2026-05-08)
-[metr-horizons] [tbench-4-leaderboard] [aa-coding-agents]. Maker-run: see the system-card section and the table above; SWE-bench Pro public split 54.3,
+[metr-horizons] [aa-coding-agents]. Maker-run: see the system-card section and the table above; SWE-bench Pro public split 54.3,
 SWE-bench Verified 77.6, Terminal-Bench 2.1 63.8 (best harness). Third-party-lab run: SWE-Bench Pro strict (no internet) 43.1
 [hf-k2-horizon].
 
@@ -231,8 +238,8 @@ SWE-bench Verified 77.6, Terminal-Bench 2.1 63.8 (best harness). Third-party-lab
 - The default effort outside Tinker, and whether the card's 0.99 results are what `xhigh` returns on other hosts.
 - Whether thinking blocks should be returned in later turns; no source says.
 - Structured-output support, tool-choice behaviour and parallel calls.
-- The 1M window's quality at length: no long-context measurement is published, and hosted context options stop at 64K or 256K.
-- Which price applies on third-party hosts: Tinker's serverless beta (1.00 in, 4.05 out) and its fine-tuning sampling table (1.87 and 4.68
+- The 1M window's quality at length: no long-context measurement is published, [as-of 2026-12-22] [OpenRouter's endpoint list](https://openrouter.ai/api/v1/models/thinkingmachines/inkling/endpoints) (read 2026-12-22) shows one endpoint, on Modal, with a 1,048,576 context.
+- Which price applies on third-party hosts: Tinker's former serverless beta [as-of 2026-12-22] (1.00 in, 4.05 out) and its fine-tuning sampling table (1.87 and 4.68
   at 64K during a discount) differ, and no third-party host's list was read.
 
 ## Sources
@@ -243,6 +250,8 @@ SWE-bench Verified 77.6, Terminal-Bench 2.1 63.8 (best harness). Third-party-lab
 - [tml-inkling-page] https://thinkingmachines.ai/inkling/ (kind L, read 2026-10-03)
 - [hf-inkling] https://huggingface.co/thinkingmachines/Inkling (kind L, read 2026-10-03)
 - [hf-blog-inkling] https://huggingface.co/blog/thinkingmachines-inkling (kind A, read 2026-10-03)
+- [tinker-deprecations] https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/ (kind L, read 2026-12-22)
+- [openrouter-inkling-dec22] https://openrouter.ai/api/v1/models/thinkingmachines/inkling/endpoints (kind A, read 2026-12-22)
 - [tinker-using-inkling] https://tinker-docs.thinkingmachines.ai/cookbook/inkling/ (kind L, read 2026-10-03)
 - [tinker-thinking-effort] https://tinker-docs.thinkingmachines.ai/cookbook/inkling/thinking-effort/ (kind L, read 2026-10-03)
 - [tinker-tml-renderers] https://tinker-docs.thinkingmachines.ai/cookbook/inkling/tml-renderers/ (kind L, read 2026-10-03)
@@ -253,8 +262,8 @@ SWE-bench Verified 77.6, Terminal-Bench 2.1 63.8 (best harness). Third-party-lab
 - [unsloth-inkling] https://unsloth.ai/docs/models/inkling (kind A, read 2026-10-03)
 - [cloudflare-inkling] https://developers.cloudflare.com/ai/models/thinkingmachines/inkling/ (kind A, read 2026-10-03)
 - [smol-inkling] https://news.smol.ai/issues/26-07-15-thinky-inkling (kind A, read 2026-10-03)
-- [scale-swe-pro-v2] https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (kind M, read 2026-10-03)
-- [measured-g22] https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (kind M, read 2026-10-03)
+- [scale-swe-pro-v2] https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (kind M, read 2026-12-22)
+- [measured-g22] https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (kind M, read 2026-12-22)
 - [aa-inkling] https://artificialanalysis.ai/models/inkling (kind M, read 2026-10-03)
 - [implicator-inkling] https://www.implicator.ai/thinking-machines-inkling-takes-u-s-open-model-lead-with-41-score/ (kind A, read 2026-10-03)
 - [baseten-inkling] https://www.baseten.co/blog/meet-inkling-thinking-machines-labs-new-model/ (kind A, read 2026-10-03)
@@ -264,3 +273,5 @@ SWE-bench Verified 77.6, Terminal-Bench 2.1 63.8 (best harness). Third-party-lab
 - [metr-horizons] https://metr.org/time-horizons/ (kind M, read 2026-10-03)
 - [tbench-4-leaderboard] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, read 2026-10-03)
 - [aa-coding-agents] https://artificialanalysis.ai/agents/coding-agents (kind M, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, rendered in a browser, read 2026-12-22)

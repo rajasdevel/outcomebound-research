@@ -62,6 +62,24 @@
       "read": "2026-10-03"
     },
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 27.0,
+      "setting": "listed as Qwen3.8-Max-0902; max; +/-3.8 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 27.0,
+      "setting": "listed as Qwen3.8-Max-0902; max; +/-3.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0",
       "score": 38.9,
       "setting": "0902 snapshot; Artificial Analysis's own run inside its Intelligence Index v4.3.2; effort not stated; value read from the chart data embedded in the model page (the chart renders client-side), not from page text",
@@ -477,6 +495,20 @@
       "url": "https://docs.qwencloud.com/developer-guides/accuracy-tuning/text-generation",
       "read": "2026-10-03",
       "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],

@@ -145,7 +145,7 @@ Safeguards: updated safeguards against chemical, biological, radiological and nu
 Independent:
 
 - Artificial Analysis Intelligence Index v4.3.2: 39 (high) [M: aa-gemini-3-7-flash].
-- Terminal-Bench 4.0: 11.2 percent plus or minus 2.4 (high, mini-SWE-agent) [M: tbench-4-leaderboard].
+- Terminal-Bench 4.0: 11.2 percent plus or minus 2.4 (high, mini-SWE-agent) [M: tbench-4-leaderboard]. The 4.1 board gives 12.4 plus or minus 2.5 in the same setting [as-of 2026-12-22] [M: tbench-41-dec22].
 - DeepSWE v1.1: 65 percent plus or minus 3 (medium; Datacurve, updated 2026-09-22) [M: deepswe-leaderboard].
 
 Maker-reported by Google: the values in the system-card section above; the methodology PDF names the harness for the coding figures (mini-swe-agent for DeepSWE and Terminal-Bench 3.0, Terminus 2 for Terminal-Bench 2.1), and the Cloud guides' variants differ [L: gemini-3-7-flash-card, gemini-3-7-flash-eval, gemini-cloud-guide-3-7].
@@ -194,3 +194,4 @@ Read 2026-10-31:
 - gemini-deprecations-3-7 (L, read 2026-10-31): https://ai.google.dev/gemini-api/docs/deprecations
 - gemini-cloud-3-7-flash-retirement (L, read 2026-10-31): https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-7-flash
 - gemini-computer-use-october (L, read 2026-10-31): https://ai.google.dev/gemini-api/docs/computer-use
+- tbench-41-dec22 (M, rendered in a browser, read 2026-12-22): https://www.tbench.ai/leaderboard/terminal-bench/4.1

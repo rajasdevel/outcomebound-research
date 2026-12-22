@@ -150,6 +150,24 @@
       "read": "2026-10-03"
     },
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 14.5,
+      "setting": "xhigh; +/-2.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Muse Code",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 14.8,
+      "setting": "xhigh; +/-3.0 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Muse Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v4.3.2)",
       "score": 17,
       "setting": "xhigh; resolved-task percentage",
@@ -512,13 +530,26 @@
       "read": "2026-12-20",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard (read 2026-10-03)",
     "METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08)",
-    "Terminal-Bench 4.0: the figures on this card are Artificial Analysis's own runs (inside its Intelligence Index and its Coding Agent Index); the tbench.ai leaderboard rows did not render for the fetcher, so no leaderboard row is confirmed",
     "Artificial Analysis Coding Agent Index: scores of 64 (xhigh) and 68 (max) on an earlier index version circulated at launch through a social-media post that did not open; only the v1.5 scores on Artificial Analysis's page are used",
     "reasoning.default: Meta's reasoning page says the model chooses the level when the parameter is omitted, which is not a level; Muse Code's default of high is a harness default",
     "Meta's scorecard numbers: the launch post shows them as an image; the maker scores on this card come from third-party relays (eesel.ai, VentureBeat, note.com), which agree with each other but are not Meta's own text",

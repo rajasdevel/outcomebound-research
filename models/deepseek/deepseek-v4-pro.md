@@ -111,7 +111,7 @@ DeepSeek publishes no prompt-writing guide for V4-Pro; the [prompting-guides sec
 
 - **What the maker reports.** On an internal set of 30 research-and-development tasks, kept from about 200 collected from more than 50 engineers (PyTorch, CUDA, Rust, C++), the Preview in max mode passed 67% against 47% for Claude Sonnet 4.5, 70% for Opus 4.5, 73% for Opus 4.5 with thinking and 80% for Opus 4.6 with thinking [open-weight-f16] (class L, internal). For the 0813 release it reports Terminal-Bench 2.1 87.9, DeepSWE 62.7 and NL2Repo 61.5, run in DeepSeek Harness in minimal mode at max effort with temperature 1.0 and top-p 0.95 [hf-v4-pro-0813].
 - **Harnesses.** DeepSeek's integration pages configure Claude Code (names that start `claude-opus` map to this model; its page sets effort to max and an auto-compact window of 786,432 tokens, and points the opus slot at V4.1-Flash unless changed) and Codex (through the Responses format, with a script that lists V4-Pro as option 2) [deepseek-claude-code] [deepseek-codex]. DeepSeek publishes no per-harness table for V4-Pro; its harness comparison, in the [V4.1-Flash file](deepseek-flash.md#tools-and-agents), covers V4.1-Flash only.
-- **Observed.** No independent agentic-coding run of 0813 was found beyond Artificial Analysis's Terminal-Bench 4.0 component (14%, against the maker's own 12.4) [aa-cmp-pro-k3] [hf-v41-flash]. NIST's CAISI measured the earlier Preview at 74% on SWE-Bench Verified, below Opus 4.6 (79%) and GPT-5.5 (81%) [nist-caisi-v4-pro].
+- **Observed.** Artificial Analysis's Terminal-Bench 4.0 component gives 0813 14%, against the maker's own 12.4 [aa-cmp-pro-k3] [hf-v41-flash]. The tbench.ai boards give it 6.7 ± 2.5 on both 4.0 and 4.1, in Claude Code at `max`, and do not name who ran a row [as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22]. NIST's CAISI measured the earlier Preview at 74% on SWE-Bench Verified, below Opus 4.6 (79%) and GPT-5.5 (81%) [nist-caisi-v4-pro].
 
 ### Long context and retrieval
 
@@ -168,6 +168,7 @@ Independent measurements first.
 | --- | --- | --- |
 | Artificial Analysis Intelligence Index | 36, rank 10 of 118 | v4.3.2, ten evaluations, 0813 at max effort [aa-pro] |
 | Terminal-Bench 4.0 (Artificial Analysis component) | 14% | max variant [aa-cmp-pro-k3] |
+| Terminal-Bench, tbench.ai boards [as-of 2026-12-22] | 6.7 ± 2.5 (4.0 and 4.1) | 0813, max, Claude Code; runner not named [tbench-40-dec22] [tbench-41-dec22] |
 | AA-LCR v1.1, AA-Omniscience | 80%, 1 | same run [aa-cmp-pro-k3] |
 | Other index components | AA-Briefcase 1,256 (Elo), GDPval-AA 1,455 (Elo), AutomationBench-AA 57%, SciCode 51%, Humanity's Last Exam 41%, GDP.pdf 11%, CritPt 18% | same run [aa-cmp-pro-k3] |
 | SWE-Bench Verified (CAISI) | 74 | Preview, not 0813; own scaffold; Opus 4.6 79, GPT-5.5 81 [nist-caisi-v4-pro] |
@@ -230,3 +231,5 @@ DeepSeek's V4.1-Flash table adds, for V4-Pro at max effort [hf-v41-flash]: Termi
 | deepseek-news-260910 | https://api-docs.deepseek.com/news/news260910 | L | 2026-10-03 |
 | scale-swe-pro-v2 | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-03 |
 | metr-time-horizons | https://metr.org/time-horizons/ | M | 2026-10-03 |
+| tbench-40-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 (rendered in a browser) | M | 2026-12-22 |
+| tbench-41-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.1 (rendered in a browser) | M | 2026-12-22 |

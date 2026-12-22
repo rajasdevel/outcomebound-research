@@ -6,8 +6,8 @@
   "class": "StepAudio Realtime",
   "generation": "2.5",
   "released": "2026-05-24",
-  "status": "ga",
-  "retires": null,
+  "status": "retiring",
+  "retires": "2026-12-24",
   "weights": "closed",
   "access": [
     "StepFun Open Platform Realtime API (wss://api.stepfun.ai/v1/realtime)"
@@ -105,10 +105,18 @@
       "read": "2026-10-03",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "step-migration-dec22",
+      "url": "https://platform.stepfun.ai/docs/en/guides/model-migration",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
+    "retires: StepFun says \"expected to retire\"; whether the id still answers after 2026-12-24 is not stated [step-migration-dec22]",
     "released: a reference site gives 2026-05-24 and the technical report was submitted 2026-05-22; StepFun's pages show no release date [llmreference-step25] [step-paper-25]",
     "context_window: not published",
     "max_output: not published",

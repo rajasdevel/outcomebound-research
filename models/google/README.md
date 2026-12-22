@@ -138,6 +138,58 @@ sources:
   - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-11-24)
   - https://aistudio.google.com/docs/changelog (read 2026-11-24)
   - https://aistudio.google.com/docs/choosing-a-model (read 2026-11-24)
+  - https://aistudio.google.com/docs/changelog.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/deprecations.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/latest-model.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/choosing-a-model.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/antigravity-agent.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/computer-use.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/video-understanding.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/prompting-strategies.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/whats-new-gemini-4-neon.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/caching.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/thinking.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/long-decode.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/mid-conversation-instructions.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/tool-retrieval.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/image-generation.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/whats-new-gemini-helium.md (read 2026-12-22)
+  - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions (read 2026-12-22)
+  - https://aistudio.google.com/docs/models.md (read 2026-12-22)
+  - https://aistudio.google.com/learn/gemini-4-carbon-developer-guide (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/live-interactions.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/session-management.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/tools.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/thinking.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/live-translate.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/live-transcribe.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/best-practices.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/live-api/capabilities.md (read 2026-12-22)
+  - https://aistudio.google.com/docs/models/gemini-live-1.md (read 2026-12-22)
+  - https://discuss.ai.google.dev/t/212432 (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/4-carbon (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/helium (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3 (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/4-live-translate (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1 (read 2026-12-22)
+  - https://cloud.google.com/model-garden/pricing (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-4-carbon/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-4-neon/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-4-hydrogen/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-helium/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-4-audio/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-live-1/ (read 2026-12-22)
+  - https://deepmind.google/models/model-cards/gemini-live-duplex-1/ (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf (read 2026-12-22)
+  - https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf (read 2026-12-22)
 ---
 
 # Google models
@@ -168,9 +220,9 @@ The order follows release dates when Google restarts the numbering.
 | --- | --- | --- | --- |
 | Gemini Flash | [3.8 Flash](gemini-3.8-flash.md), generally available 2026-09-02 | [3.7 Flash](gemini-3.7-flash.md), generally available 2026-08-13 | [as-of 2026-10-31] 3.8 is stable. On the Gemini API, 3.7 Flash is deprecated since 2026-10-08: AI Studio no longer offers it, and requests to `gemini-3.7-flash` are routed to `gemini-3.8-flash`; the endpoint does not shut down. Agent Platform still lists 3.7 Flash as GA, with retirement on 2027-01-28 [L: google-changelog-oct31, google-deprecations-oct31, google-cloud-3-7-oct31] |
 | Gemini Flash-Lite | [3.5 Flash-Lite](gemini-3.5-flash-lite.md), generally available 2026-07-21 | [3.1 Flash-Lite](gemini-3.1-flash-lite.md), generally available 2026-05-07 | Both stable. The deprecations page lists 2027-05-07 as the earliest shutdown for 3.1 Flash-Lite and names 3.5 Flash-Lite as its replacement [L: gemini-deprecations] |
-| Gemini Live (voice) | [Live 1](gemini-live-1.md) | [4 Live](gemini-4-live.md) | [as-of 2026-12-20] Google recommends Live 1 for production. Existing BidiGenerateContent clients can keep 4 Live. |
+| Gemini Live (voice) | [Live 1](gemini-live-1.md) | [4 Live](gemini-4-live.md) | [as-of 2026-12-20] Google recommends Live 1 for production. Existing BidiGenerateContent clients can keep 4 Live. [as-of 2026-12-22] On that interface 4 Live keeps some things Live 1 lacks, such as history seeding, thought summaries and a resumption handle valid for 2 hours (Live 1 drops detached state after 1 hour) [L: d22-live-1-model, d22-live-session, d22-live-thinking]. |
 | Gemini Live Duplex | [Live Duplex 1](gemini-live-duplex-1.md) | none | [as-of 2026-12-20] Full-duplex audio and video on Live Interactions v1beta. |
-| Gemini Helium | [Helium](gemini-helium.md) | none in this class | [as-of 2026-12-20] Succeeds Hydrogen, which has no announced shutdown date. |
+| Gemini Helium | [Helium](gemini-helium.md) | none in this class | [as-of 2026-12-20] Succeeds Hydrogen, which has no announced shutdown date. [as-of 2026-12-22] GA 2026-12-18. Google lists it with the Gemini 4 models, gives it no number and names it the default general-purpose model [L: d22-changelog, d22-deprecations, d22-latest]. |
 | Gemini Flash TTS (speech synthesis) | [3.8 Flash TTS](gemini-3.8-flash-tts.md), generally available 2026-09-22 | [3.1 Flash TTS Preview](gemini-3.1-flash-tts-preview.md), launched 2026-04-15 | [as-of 2026-12-20] 3.1 Flash Preview can shut down from 2027-01-30 on the Gemini API. Cloud retirement is 2027-02-28. See the speech synthesis schedule above. |
 | Gemini Flash-Lite TTS (speech synthesis) | [3.8 Flash-Lite TTS](gemini-3.8-flash-lite-tts.md), generally available 2026-09-22 | [2.5 Flash-Lite Preview TTS](gemini-2.5-flash-lite-preview-tts.md), a preview served only by Google Cloud | [as-of 2026-12-20] Cloud retirement for 2.5 Flash-Lite Preview is 2027-01-28. See the speech synthesis schedule above. |
 | Gemini Pro TTS (speech synthesis) | [2.5 Pro TTS](gemini-2.5-pro-tts.md), generally available on Google Cloud since 2025-09-30 | none | [as-of 2026-12-20] 2.5 Pro Preview can shut down from 2027-01-30 on the Gemini API. Cloud retirement is 2027-06-15. See the speech synthesis schedule above. |
@@ -179,12 +231,14 @@ The order follows release dates when Google restarts the numbering.
 | Gemini Transcribe (speech recognition) | [Transcribe 1](gemini-transcribe-1.md) | [3.5 Transcribe](gemini-3.5-transcribe.md) | [as-of 2026-12-20] File transcription with optional speaker labels. |
 | Gemini Transcribe Live (speech recognition) | [Transcribe Live 1](gemini-transcribe-live-1.md) | [3.5 Transcribe Live](gemini-3.5-transcribe-live.md) | [as-of 2026-12-20] Streaming recognition. |
 | Gemini Argon | [4 Argon](gemini-4-argon.md), announced 2026-09-30, generally available 2026-10-13 | none | [as-of 2026-10-31] Originally stable as `gemini-4-argon` on the Gemini API (paid tier only) and GA on Agent Platform. Introductory price $2 input and $10 output per million tokens through 2026-11-30, then $4 and $20. Agent Platform also offers `gemini-4-argon-cyber-permissive`, a defensive-cyber version, behind the Fairwind allowlist [L: google-changelog-oct31, google-argon-spec-oct31, google-latest-model-oct31, google-cloud-release-notes-oct31]. [as-of 2026-12-20] The Gemini API routes existing projects to Carbon from December 15 and does not accept the ID from new projects. The Agent Platform still lists Argon as GA [refresh-dec20-1, refresh-dec20-2]. |
-| Gemini Carbon | [4 Carbon](gemini-4-carbon.md), announced 2026-10-28, API GA 2026-11-10 | none | [as-of 2026-11-24] Stable as `gemini-4-carbon` on the paid API tier. Google recommends it for its most difficult reasoning and debugging tasks [L: g4-release, g4-choice] |
-| Gemini Hydrogen | [4 Hydrogen](gemini-4-hydrogen.md), API GA 2026-11-12 | none | [as-of 2026-11-24] Stable as `gemini-4-hydrogen` on the free and paid API tiers. Google recommends it for everyday coding and as an upgrade from 3.8 Flash [L: g4-release, g4-choice] |
+| Gemini Carbon | [4 Carbon](gemini-4-carbon.md), announced 2026-10-28, API GA 2026-11-10 | none | [as-of 2026-11-24] Stable as `gemini-4-carbon` on the paid API tier. Google recommends it for its most difficult reasoning and debugging tasks [L: g4-release, g4-choice]. [as-of 2026-12-22] Calls to `gemini-4-argon` from existing projects route here since 2026-12-15; $4 input and $20 output per million tokens since 2026-12-01 [L: d22-changelog, d22-carbon-guide] |
+| Gemini Hydrogen | [4 Hydrogen](gemini-4-hydrogen.md), API GA 2026-11-12 | none | [as-of 2026-11-24] Stable as `gemini-4-hydrogen` on the free and paid API tiers. [as-of 2026-12-22] Helium succeeds it and is the upgrade Google names for it. Hydrogen has no announced shutdown date and is still the Antigravity agent's default model [L: d22-changelog, d22-choosing, d22-deprecations, d22-antigravity] |
 | Gemini Neon | [4 Neon](gemini-4-neon.md), API GA 2026-11-18 | none | [as-of 2026-11-24] Stable as `gemini-4-neon` on the paid API tier. Google recommends it for complex engineering and as an upgrade from 3.1 Pro Preview [L: g4-release, g4-choice] |
+| Gemini Nano Banana (image generation and editing) | [Nano Banana 3](gemini-nano-banana-3.md), generally available 2026-12-08 | [Nano Banana 2.1](gemini-nano-banana-2.1.md), generally available 2026-10-06 | [as-of 2026-12-22] 2.1 stays available with no announced shutdown date [L: d22-changelog, d22-deprecations] |
+| Gemini Nano Banana Pro (image generation and editing) | [Gemini 3 Pro Image](gemini-3-pro-image.md), preview 2025-11-20, stable id 2026-05-28 | none in this library | [as-of 2026-12-22] Stable, no announced shutdown date [L: d22-deprecations] |
 | Gemma (open weights) | Gemma 4 in five sizes: [E2B](gemma-4-e2b-it.md), [E4B](gemma-4-e4b-it.md), [12B](gemma-4-12b-it.md), [26B A4B](gemma-4-26b-a4b-it.md), [31B](gemma-4-31b-it.md) | Gemma 3 (class Gemma, generation 3), in five instruction-tuned sizes: [270M](gemma-3-270m-it.md) (2025-08-14), [1B](gemma-3-1b-it.md), [4B](gemma-3-4b-it.md), [12B](gemma-3-12b-it.md) and [27B](gemma-3-27b-it.md) (all 2025-03-10); and Gemma 3n, the on-device models [E2B](gemma-3n-e2b-it.md) and [E4B](gemma-3n-e4b-it.md) (2025-06-26), recorded here as part of generation 3 so that the class holds two generations | Google's release list shows the E2B, E4B, 26B A4B and 31B sizes on 2026-03-31 and the 12B on 2026-06-03. Gemma uses its own chat format and special tokens, not Gemini's [L: gemma-releases, gemma-formatting] |
 
-Models that exist but have no file here: 3.6 Flash (2026-07-21), 3.5 Flash (2026-05-19) and 3 Flash Preview (2025-12-17), all older than the two generations in scope ([as-of 2026-10-31] 3.5 Flash is deprecated on the Gemini API since 2026-10-08, and its requests are routed to 3.6 Flash [L: google-changelog-oct31, google-deprecations-oct31]); the 3.8 Flash Cyber variant (id gemini-3.8-flash-cyber), a post-trained version of 3.8 Flash that Google Cloud lists as generally available behind an allowlist, with access through a Google account team or the Fairwind Program; Gemini 2.5 Flash TTS (gemini-2.5-flash-tts on Google Cloud, a third generation of the Flash TTS class, and gemini-2.5-flash-preview-tts on the Gemini API), and Google Cloud's Chirp 3: HD voices, which take pace, pause and pronunciation controls and no direction for emotion or style [L: gemini-tts-guide, gemini-tts-cloud, gemini-deprecations, gemini-chirp3], the 2.5 native-audio Live models that the 3.8 generation replaces, and Google's image-generation, video-generation, embedding and robotics models, which are other classes [L: gemini-models-page, google-3-8-flash-blog, gemini-cloud-3-8-flash-cyber].
+Models that exist but have no file here: 3.6 Flash (2026-07-21), 3.5 Flash (2026-05-19) and 3 Flash Preview (2025-12-17), all older than the two generations in scope ([as-of 2026-10-31] 3.5 Flash is deprecated on the Gemini API since 2026-10-08, and its requests are routed to 3.6 Flash [L: google-changelog-oct31, google-deprecations-oct31]); the 3.8 Flash Cyber variant (id gemini-3.8-flash-cyber), a post-trained version of 3.8 Flash that Google Cloud lists as generally available behind an allowlist, with access through a Google account team or the Fairwind Program; Gemini 2.5 Flash TTS (gemini-2.5-flash-tts on Google Cloud, a third generation of the Flash TTS class, and gemini-2.5-flash-preview-tts on the Gemini API), and Google Cloud's Chirp 3: HD voices, which take pace, pause and pronunciation controls and no direction for emotion or style [L: gemini-tts-guide, gemini-tts-cloud, gemini-deprecations, gemini-chirp3], the 2.5 native-audio Live models that the 3.8 generation replaces, and Google's video-generation, embedding and robotics models, which are other classes [L: gemini-models-page, google-3-8-flash-blog, gemini-cloud-3-8-flash-cyber]. [as-of 2026-12-22] Of the image models, Nano Banana 3, 2.1 and Pro have files (table above); Nano Banana 2 Lite (`gemini-3.1-flash-lite-image`, listed as stable, GA 2026-06-30, no announced shutdown date) has none [L: d22-models, d22-deprecations].
 
 Gemini 3.5 Pro was announced in May 2026 with a rollout promised for the following month. It is absent from the API model list, the DeepMind Gemini page and the changelog on 2026-10-03. Press accounts describe an indefinite delay with partner testing and no cancellation notice [A: letsdatascience-3-5-pro, gemini-models-page, gemini-deepmind-page].
 
@@ -192,12 +246,15 @@ Gemini 3.5 Pro was announced in May 2026 with a rollout promised for the followi
 
 The current and previous language and voice generations remain the scope. The three dedicated 3.5 speech endpoints above are covered. At the October review, no generation before 3.5 was found for dedicated Gemini Translate or Transcribe in Google's official inventory; older general Gemini models with audio understanding and Cloud Chirp are different classes [L: google-inventory-october].
 
+[as-of 2026-12-22] The image classes Gemini Nano Banana and Gemini Nano Banana Pro are now covered too; the rows below give their files.
+
 | Selectable model or family | Disposition and checked fact |
 | --- | --- |
-| Nano Banana 2.1 (`gemini-nano-banana-2.1`) | Image generation and editing remains outside scope. GA 2026-10-06; the earlier Nano Banana 2 id (`gemini-3.1-flash-image`) is deprecated, with no shutdown date announced [L: google-releases-october, google-nano-banana-21] |
-| Nano Banana Pro (`gemini-3-pro-image`) | Outside image-generation scope; the models page lists it as stable [L: google-inventory-october] |
-| Nano Banana 2 Lite (`gemini-3.1-flash-lite-image`) | Outside image-generation scope; GA 2026-06-30 [L: google-releases-october] |
-| Omni Flash (`gemini-omni-1.1-flash`) | Video generation and editing remains outside scope. Its model page marks the id stable and the changelog records GA 2026-08-27, while the catalogue still places it under preview. The old `gemini-omni-flash-preview` id has an earliest shutdown of 2026-10-22 [L: google-omni-flash, google-releases-october, google-inventory-october, google-deprecations-october] |
+| Nano Banana 3 (`gemini-nano-banana-3`) | [as-of 2026-12-22] Covered: [model file](gemini-nano-banana-3.md). GA 2026-12-08; on the Gemini API, paid tier [L: d22-changelog, d22-image] |
+| Nano Banana 2.1 (`gemini-nano-banana-2.1`) | [as-of 2026-12-22] Covered: [model file](gemini-nano-banana-2.1.md). The earlier Nano Banana 2 id (`gemini-3.1-flash-image`) is deprecated, with no shutdown date announced; the deprecations page names Nano Banana 3 as its replacement, and the 2.1 release note named 2.1 [L: d22-deprecations, d22-changelog] |
+| Nano Banana Pro (`gemini-3-pro-image`) | [as-of 2026-12-22] Covered: [model file](gemini-3-pro-image.md) [L: d22-deprecations] |
+| Nano Banana 2 Lite (`gemini-3.1-flash-lite-image`) | [as-of 2026-12-22] No model file here; listed as stable, GA 2026-06-30 [L: d22-models, d22-deprecations] |
+| Omni Flash (`gemini-omni-1.2-flash`) | [as-of 2026-12-22] Video generation and editing remains outside scope; no model file here. 1.2 was released 2026-11-05. `gemini-omni-1.1-flash` is listed with a shutdown date of 2026-12-10, and its requests are routed to 1.2 [L: d22-deprecations] |
 | Gemini 3.8 Flash Cyber (`gemini-3.8-flash-cyber`) | Full base research is deferred for this specialized post-trained variant. Cloud lists GA behind an allowlist, with access through a Google account team or Fairwind. This is an explicit coverage limit; it does not imply ordinary unrestricted availability or that the model does not exist [L: google-cyber-october] |
 
 
@@ -214,6 +271,10 @@ Google's model cards name a base model for each release and defer to that model'
 | 3.6 Flash | 3.5 Flash | Better token efficiency than 3.5 Flash |
 | 3.7 Flash | 3.6 Flash | Changes to the reasoning core and agentic video understanding |
 | 3.8 Flash | 3.7 Flash | Gains in software engineering and agentic knowledge work; effort levels kept |
+| 4 Carbon [as-of 2026-12-22] | 4 Argon | [File](gemini-4-carbon.md) [L: d22-carbon-card] |
+| 4 Neon [as-of 2026-12-22] | Adapted from 4 Carbon | [File](gemini-4-neon.md) [L: d22-neon-card] |
+| 4 Hydrogen [as-of 2026-12-22] | Adapted from 4 Carbon | [File](gemini-4-hydrogen.md) [L: d22-hydrogen-card] |
+| Helium [as-of 2026-12-22] | Adapted from 4 Hydrogen | [File](gemini-helium.md) [L: d22-helium-card] |
 
 ### Release timeline and what it changed for prompting
 
@@ -238,10 +299,13 @@ Google's model cards name a base model for each release and defer to that model'
 | 2026-11-12 | Gemini 4 Hydrogen API GA | Free and paid tiers [L: g4-release, g4-lifecycle] |
 | 2026-11-18 | Gemini 4 Neon API GA | Paid tier [L: g4-release, g4-lifecycle] |
 | 2026-10-30 | Computer use generally available | GA on the Interactions and GenerateContent APIs [L: google-changelog-oct31] |
+| 2026-12-15 | 4 Argon routed to 4 Carbon on the Gemini API [as-of 2026-12-22] | Existing projects' calls run on Carbon; new projects cannot call Argon [L: d22-changelog] |
+| 2026-12-16 | Live 1, Live Duplex 1 and the Live Interactions API [as-of 2026-12-22] | A second Live protocol; see the Live API guide below [L: d22-changelog] |
+| 2026-12-18 | [Helium](gemini-helium.md) API GA [as-of 2026-12-22] | Free and paid tiers. Accepts `minimal`, which the other Gemini 4 text models do not; adds `auto` video processing, its default in supported SDK versions (REST callers fall back to static); PDFs give page images only by default [L: d22-changelog, d22-thinking, d22-video] |
 
 ### Product names that moved
 
-Google's command-line coding agent Gemini CLI was succeeded by Antigravity CLI on 2026-05-19. On 2026-06-18 Gemini CLI stopped serving Google AI Pro and Ultra subscribers and free Code Assist users; organisations with Code Assist Standard or Enterprise licences, and users with paid Gemini API keys, keep access [L: gemini-cli-sunset-blog]. Google's cloud platform for Gemini is called Gemini Enterprise Agent Platform in current documentation; the February 2026 3.1 Pro card calls it Vertex AI [L: gemini-cloud-guide-3-8, gemini-3-1-pro-card].
+Google's command-line coding agent Gemini CLI was succeeded by Antigravity CLI on 2026-05-19. On 2026-06-18 Gemini CLI stopped serving Google AI Pro and Ultra subscribers and free Code Assist users; organisations with Code Assist Standard or Enterprise licences, and users with paid Gemini API keys, keep access [L: gemini-cli-sunset-blog]. Google's cloud platform for Gemini is called Gemini Enterprise Agent Platform in current documentation; the February 2026 3.1 Pro card calls it Vertex AI [L: gemini-cloud-guide-3-8, gemini-3-1-pro-card]. [as-of 2026-12-22] Cloud model pages now sit under `/gemini/platform/` and say Gemini platform, while still using Agent Platform in places. The API documentation titles three of the models Gemini Carbon, Gemini Neon and Gemini Hydrogen (their model cards keep Gemini 4 in the name); the ids keep the 4 [L: d22-cloud-carbon, d22-latest, d22-carbon-card, d22-neon-card, d22-hydrogen-card].
 
 ## API surface
 
@@ -251,23 +315,26 @@ The Gemini API has two ways to call a model. The Interactions API is the one the
 
 - State. The Interactions API stores each interaction by default and chains turns with previous_interaction_id; the server then keeps the history, the thought blocks and their signatures. Setting store to false stores nothing and rules out previous_interaction_id and background execution. Paid projects keep interactions 55 days (configurable to 7, 14, 28 or 55); free projects keep them 1 day [L: gemini-interactions-api]. [as-of 2026-10-31] From 2026-10-26, generateContent, streamGenerateContent and batchGenerateContent also store requests by default (`store=true`) for paid-tier projects created on or after that date. Older projects keep their setting, which is off unless it was turned on in AI Studio. A request can opt out with `store=false`, or a project can turn off Generate Content logging in the AI Studio Logs and Datasets settings. Stored logs expire after 55 days by default (7, 14, 28 or 55 can be set), except logs saved to a dataset, which do not expire. Log storage is offered only on the paid tier [L: google-changelog-oct31, google-logs-oct31].
 - Output shape. A response is a list of steps (thought, model output, function call, function result, built-in tool calls) rather than a candidate list. Google changed this schema in 2026: outputs became steps and response_format replaced older output settings, with the new schema the default from 2026-05-26 and the old one removed on 2026-06-08 [L: gemini-changelog].
-- Caching. Only implicit caching works in the Interactions API; explicit cache objects need generateContent [L: gemini-caching].
+- Caching. Only implicit caching works in the Interactions API; explicit cache objects need generateContent [L: gemini-caching]. [as-of 2026-12-22] The Gemini 4 text models, Helium included, have implicit caching only [L: d22-caching].
 - Signatures. In generateContent a signature is metadata that can sit on any part, and the full unmodified history, signatures included, must be sent back for reasoning to carry over; the SDKs do this. In the Interactions API signatures sit only on thought steps and built-in tool steps [L: gemini-thinking, gemini-f15].
 - SDK. Google recommends google-genai 2.0.0 or later, which has breaking changes to the Interactions API; computer use needs the Python SDK at 2.7.0 or later [L: gemini-f15, gemini-computer-use].
+- [as-of 2026-12-22] Preview features of the Interactions API (`v1beta`): a `system_input` step that changes system instructions or custom function tools mid-conversation, on Carbon, Neon, Helium and Hydrogen; and tool retrieval with `defer_loading`, on those four and 3.8 and 3.6 Flash [L: d22-midconv, d22-tool-retrieval].
 
 ### Model ids and retirement
 
 Google names four version patterns. Stable is a fixed model for production. Preview may be used in production, has billing on and tighter limits, and gets at least two weeks notice before deprecation. Latest is an alias that moves to each new release of a variant, with two weeks notice by email for breaking changes. Experimental is not for production [L: gemini-models-page]. A shutdown date on the deprecations page is the earliest possible date, and Google says it will give notice before the exact date [L: gemini-deprecations].
 
-Ids in this library: [as-of 2026-10-31] gemini-4-argon, gemini-3.8-flash, gemini-3.7-flash (routed to gemini-3.8-flash on the Gemini API since 2026-10-08), gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3.1-pro-preview and gemini-3.1-pro-preview-customtools [L: google-inventory-oct31, google-changelog-oct31]. Google limits access to the 2.5 models to accounts that used them before and tells new projects to use 3.5 Flash-Lite or 3.8 Flash [L: gemini-models-page].
+Ids in this library: [as-of 2026-12-22] the Gemini 4 group text ids are gemini-4-carbon, gemini-4-neon, gemini-4-hydrogen and gemini-helium; gemini-4-argon is deprecated [L: d22-deprecations]. Older ids [as-of 2026-10-31]: gemini-3.8-flash, gemini-3.7-flash (routed to gemini-3.8-flash on the Gemini API since 2026-10-08), gemini-3.5-flash-lite, gemini-3.1-flash-lite, gemini-3.1-pro-preview and gemini-3.1-pro-preview-customtools [L: google-inventory-oct31, google-changelog-oct31]. Google limits access to the 2.5 models to accounts that used them before and tells new projects to use 3.5 Flash-Lite or 3.8 Flash [L: gemini-models-page].
 
 ### Consumption options and price structure
 
-For the models checked, a text model is sold four ways: standard, batch and flex (batch and flex both at half the standard price), and priority (1.8 times standard for 3.8 Flash and 3.7 Flash; for 3.1 Pro $3.60 input and $21.60 output per million tokens). Cached input is billed at one tenth of the input price, plus an hourly storage charge per million cached tokens ($0.50 for Flash before 2027, $1.00 for Flash-Lite, $4.50 for 3.1 Pro). Search grounding and Maps grounding include 5,000 free requests a month shared across Gemini 3.x, then $14 per 1,000. The free plan lets Google use the data to improve its products; the paid plan does not [L: gemini-pricing]. [as-of 2026-10-31] An exception is the Contributor tier, an invite-only private preview for 4 Argon, 3.1 Pro Preview, 3.8 Flash and 3.5 Flash-Lite. It gives up to 50 percent off token prices, and in exchange the project's data on those models is handled under the terms for unpaid services, so Google can use it to improve its products [L: google-pricing-oct31, google-logs-policy-oct31]. 4 Argon has no free tier, and its introductory price ends on 2026-11-30, earlier than the Flash prices [L: google-pricing-oct31]. Per-model prices are in each model file's card block. 3.6, 3.7 and 3.8 Flash have introductory prices through 2026-12-31 that double on 2027-01-01.
+For the models checked, a text model is sold four ways: standard, batch and flex (batch and flex both at half the standard price), and priority (1.8 times standard for 3.8 Flash and 3.7 Flash; for 3.1 Pro $3.60 input and $21.60 output per million tokens). Cached input is billed at one tenth of the input price, plus an hourly storage charge per million cached tokens ($0.50 for Flash before 2027, $1.00 for Flash-Lite, $4.50 for 3.1 Pro). Search grounding and Maps grounding include 5,000 free requests a month shared across Gemini 3.x, then $14 per 1,000. The free plan lets Google use the data to improve its products; the paid plan does not [L: gemini-pricing]. [as-of 2026-10-31] An exception is the Contributor tier, an invite-only private preview for 4 Argon, 3.1 Pro Preview, 3.8 Flash and 3.5 Flash-Lite. It gives up to 50 percent off token prices, and in exchange the project's data on those models is handled under the terms for unpaid services, so Google can use it to improve its products [L: google-pricing-oct31, google-logs-policy-oct31]. 4 Argon has no free tier, and its introductory price ends on 2026-11-30, earlier than the Flash prices [L: google-pricing-oct31]. Per-model prices are in each model file's card block. 3.6, 3.7 and 3.8 Flash have introductory prices through 2026-12-31 that double on 2027-01-01. [as-of 2026-12-22] On the Gemini API, the one-tenth rate and storage charge do not apply to the Gemini 4 text models (Carbon, Neon, Helium, Hydrogen): implicit caching only, 95 percent off cached reads (0.05 times the input rate), no storage fee, 4,096-token minimum. From 2027-01-12 cache writes on all Gemini 4 models cost 1.25 times the tier's input rate with a default minimum lifetime of 5 minutes, unless a request turns writes off (`cache_control` mode `off`); Batch is unchanged for now [L: d22-caching].
 
 ### Google Cloud
 
 The same ids are served on Gemini Enterprise Agent Platform, where Google lists the Interactions API as a preview. Limits Google states there differ from the Gemini API: 3,000 images and 3,000 files a prompt and 3,000 pages a file (the Gemini API says 3,600 images a request and 1,000 pages a PDF), video up to about 45 minutes with audio, and fixed default values listed for the sampling parameters on 3.8 Flash, 3.7 Flash and 3.5 Flash-Lite. Provisioned Throughput is offered for 3.8 Flash, 3.7 Flash, 3.5 Flash-Lite, 3.1 Flash-Lite and 3.1 Pro, though not for the customtools id. Agentic video understanding, offered on the Gemini API for 3.8 Flash, is listed as not supported for 3.8 Flash there. Regions are global plus us and eu multi-regions, except 3.1 Pro, which is global only [L: gemini-cloud-guide-3-8, gemini-cloud-3-8-flash, gemini-cloud-3-1-pro, gemini-cloud-3-1-lite, gemini-cloud-3-5-lite, gemini-cloud-guide-3-7].
+
+[as-of 2026-12-22] The paragraph above is about the 3.x models. The Cloud [Helium](gemini-helium.md) page lists the Interactions API as supported, with no preview mark, and the Cloud Interactions overview carries no page-wide preview banner either (only some features are marked Preview) and says interactions are stored for 7 days by default; Helium is served in the global location and the us multi-region only, and non-global list prices are 10 percent higher. The Carbon and Neon pages list global, us and eu [L: d22-cloud-helium, d22-cloud-interactions, d22-cloud-price, d22-cloud-carbon, d22-cloud-neon]. [Nano Banana 3](gemini-nano-banana-3.md) is global only, and us and eu endpoints return HTTP 404 [L: d22-cloud-nb3, d22-cloud-image-limits]. 4 Live Translate is listed in global only, and [Transcribe 1](gemini-transcribe-1.md) in the us and eu multi-regions only [L: d22-cloud-translate, d22-cloud-transcribe].
 
 ### OpenAI-compatible endpoint
 
@@ -275,21 +342,21 @@ The Gemini API also accepts OpenAI chat-completions requests at a /v1beta/openai
 
 ### Tools Google hosts
 
-Search grounding, Maps grounding, code execution, URL context, file search and computer use run as built-in tools, and Gemini 3 models can combine them with custom function calling in one request. [as-of 2026-10-31] Computer use is generally available on the Gemini API since 2026-10-30, in both the Interactions and GenerateContent APIs. Google's list of supported models is 4 Argon, 3.8 Flash (the model Google recommends for it), 3.5 Flash-Lite and 3 Flash Preview. The list no longer names 3.7 Flash or 3.5 Flash, whose ids are now routed to newer models. It is not offered on 3.1 Pro or 3.1 Flash-Lite [L: google-changelog-oct31, google-computer-use-oct31, gemini-spec-3-1-flash-lite, gemini-spec-3-1-pro]. Whether the tool is GA on Agent Platform is not confirmed in the sources read.
+Search grounding, Maps grounding, code execution, URL context, file search and computer use run as built-in tools, and Gemini 3 models can combine them with custom function calling in one request. [as-of 2026-10-31] Computer use is generally available on the Gemini API since 2026-10-30, in both the Interactions and GenerateContent APIs. [as-of 2026-12-22] Google's list of supported models is now Carbon, Neon, Helium, Hydrogen, 3.8 Flash, 3.5 Flash-Lite and 3 Flash Preview; it no longer names 4 Argon [L: d22-computer-use]. [as-of 2026-10-31] The list no longer names 3.7 Flash or 3.5 Flash, whose ids are now routed to newer models. It is not offered on 3.1 Pro or 3.1 Flash-Lite [L: google-changelog-oct31, google-computer-use-oct31, gemini-spec-3-1-flash-lite, gemini-spec-3-1-pro]. Whether the tool is GA on Agent Platform is not confirmed in the sources read.
 
 ## Prompting guides
 
 ### The guides
 
 - Prompt design strategies, updated 2026-09-17: the general guide, with a Gemini 3 section [L: gemini-prompting].
-- What is new in Gemini 3.8 Flash (the "latest model" page), updated 2026-09-23: model behaviour, effort levels and a migration checklist [L: gemini-latest-model]. [as-of 2026-10-31] The "latest model" page now holds "What's new in Gemini 4 Argon": thinking levels, long decode, output limits, caching and a migration checklist. The 3.8 Flash guide has its own page; its title was confirmed and its content was not read again [L: google-latest-model-oct31, google-3-8-guide-oct31].
+- What is new in Gemini 3.8 Flash (the "latest model" page), updated 2026-09-23: model behaviour, effort levels and a migration checklist [L: gemini-latest-model]. [as-of 2026-10-31] The "latest model" page now holds "What's new in Gemini 4 Argon": thinking levels, long decode, output limits, caching and a migration checklist. The 3.8 Flash guide has its own page; its title was confirmed and its content was not read again [L: google-latest-model-oct31, google-3-8-guide-oct31]. [as-of 2026-12-22] The page is now a model comparison that starts from Helium as the general default, with Carbon and Neon for deep reasoning, and links What's new pages for Carbon, Neon, Helium and 3.5 Flash-Lite [L: d22-latest].
 - What is new in Gemini 3.5 Flash, updated 2026-09-23: the fullest list of rules for 3.x requests, covering sampling, effort, function responses, multimodal responses, inline instructions and tool-call reduction [L: gemini-f15].
 - The Gemini 3 developer guide, marked deprecated on its own page but still online (updated 2026-09-23): media resolution, thought signatures and migration from 2.5 [L: gemini-3-guide].
 - The thinking, function-calling, structured-output, long-context, media-resolution and multimodal-file guides, cited below [L: gemini-thinking, gemini-f14, gemini-structured-output, gemini-long-context, gemini-media-resolution, gemini-files-prompting].
 - Google Cloud's developer guides for 3.8 Flash and 3.7 Flash, which add a list of mandatory rules and the Cloud limits [L: gemini-cloud-guide-3-8, gemini-cloud-guide-3-7].
 - Text-to-speech generation, updated 2026-10-01, with the voice design and voice replication pages: the one guide for the TTS models. It covers the `speech_metadata` style field, the inline vocal tags, multi-speaker input and voice limits. See the speech generation guide below [L: gemini-tts-guide, gemini-tts-voice-design, gemini-tts-voice-replication].
 
-Google publishes no prompting guide for any single Gemini text model. The guidance below applies to the family, and each model file adds what is specific to it.
+Google publishes no prompting guide for any single Gemini text model. The guidance below applies to the family, and each model file adds what is specific to it. [as-of 2026-12-22] Neon has a What's new page on the Gemini API and a developer guide on Google Cloud, mostly about requests and migration with little wording advice, Carbon has a developer guide on AI Studio with advice on when and how to use it, and Helium has a What's new page on the Gemini API and a developer guide on Google Cloud [L: d22-neon-new, d22-cloud-neon-guide, d22-carbon-guide, d22-helium-new, d22-cloud-helium-guide].
 
 ### Setting up the prompt
 
@@ -330,15 +397,15 @@ Too many tool calls: Google's first remedy is a lower thinking level, because hi
 
 Agentic system-instruction template: the prompt guide gives a long template that Google says researchers evaluated on benchmarks where an agent must follow a rulebook and talk to a user. It has nine parts. They are dependencies and constraints (with an order for resolving conflicts); risk assessment (reads are low risk, and prefer calling a tool with what is known over asking, unless a later step needs the missing value); abductive reasoning (look past the obvious cause and keep unlikely hypotheses); outcome evaluation; information sources; precision and grounding (quote the policy relied on); completeness; persistence (retry transient errors up to a stated limit and change approach on other errors); and not acting until the reasoning is done [L: gemini-prompting]. The guide lists the behaviours a prompt can set: logical decomposition, problem diagnosis, information exhaustiveness, adaptability, persistence and recovery, risk assessment, when to ask or assume, verbosity next to tool calls, and precision [L: gemini-prompting].
 
-Computer use: the tool returns a UI action with an intent field and a safety decision, on a normalised 0 to 1000 grid that the client scales; the client runs the action and sends back a new screenshot. [as-of 2026-10-31] The tool is GA (see Tools Google hosts). Google still recommends a sandboxed machine and close supervision for important tasks, advises against tasks with critical decisions, sensitive data or errors that cannot be corrected, and offers an opt-in screenshot scan for hidden instructions [L: google-computer-use-oct31].
+Computer use: the tool returns a UI action with an intent field and a safety decision, on a normalised grid that the client scales ([as-of 2026-12-22] the action arguments are integers from 0 to 999, and Google's sample code divides by 1000 [L: d22-computer-use]); the client runs the action and sends back a new screenshot. [as-of 2026-10-31] The tool is GA (see Tools Google hosts). Google still recommends a sandboxed machine and close supervision for important tasks, advises against tasks with critical decisions, sensitive data or errors that cannot be corrected, and offers an opt-in screenshot scan for hidden instructions [L: google-computer-use-oct31].
 
 ### Coding
 
-Google's coding-specific guidance is thin. The 3.8 Flash page names long-horizon software engineering and multi-file refactoring as intended uses, and the prompt guide recommends code execution for any arithmetic or counting [L: gemini-latest-model, gemini-prompting]. Google offers a customtools id of 3.1 Pro for work that mixes bash with custom tools such as file viewers and code search, and its Gemini 3 guide says to try that id when the standard one ignores custom tools in favour of bash commands [L: gemini-spec-3-1-pro, gemini-3-guide]. Google's agent harnesses are the Antigravity agent (in preview on the Gemini API, running in a Google-hosted Linux sandbox, with 3.8 Flash as its default model and a settable token budget), the Antigravity CLI and the older Gemini CLI [L: gemini-antigravity-agent, gemini-cli-sunset-blog].
+Google's coding-specific guidance is thin. The 3.8 Flash page names long-horizon software engineering and multi-file refactoring as intended uses, and the prompt guide recommends code execution for any arithmetic or counting [L: gemini-latest-model, gemini-prompting]. Google offers a customtools id of 3.1 Pro for work that mixes bash with custom tools such as file viewers and code search, and its Gemini 3 guide says to try that id when the standard one ignores custom tools in favour of bash commands [L: gemini-spec-3-1-pro, gemini-3-guide]. Google's agent harnesses are the Antigravity agent (in preview on the Gemini API, running in a Google-hosted Linux sandbox, with `gemini-4-hydrogen` as its default model [as-of 2026-12-22], `gemini-4-carbon` or `gemini-4-neon` selectable in `agent_config` [L: d22-antigravity], and a settable token budget), the Antigravity CLI and the older Gemini CLI [L: gemini-antigravity-agent, gemini-cli-sunset-blog].
 
 ### Long context and retrieval
 
-Every Gemini text model in this library accepts 1,048,576 input tokens and returns up to 65,536 in one synchronous response. [as-of 2026-10-31] On 4 Argon the 1,048,576 tokens are one window for input and output together, and long decode with background execution lets one response go past 64K tokens [L: google-argon-spec-oct31, google-latest-model-oct31]. Google advises supplying documents first and putting the question or instruction at the end, bridged by a phrase such as "Based on the information above" [L: gemini-prompting, gemini-long-context]. Google's long-context page says single-fact retrieval can reach about 99 percent, that accuracy drops when several facts must be found, and that tokens that are not needed are best left out [L: gemini-long-context]. Implicit caching is on by default for 2.5 and newer models; to raise the hit rate, put large shared content at the start of the prompt and send similar prefixes close together in time. The stated minimum is 4,096 tokens for 3.1 Pro and for 3.5 to 3.8 Flash; the page does not list the two Flash-Lite models [L: gemini-caching]. Cache hits show in the usage field for cached tokens.
+Every Gemini text model in this library accepts 1,048,576 input tokens and returns up to 65,536 in one synchronous response. [as-of 2026-10-31] On 4 Argon the 1,048,576 tokens are one window for input and output together, and long decode with background execution lets one response go past 64K tokens [L: google-argon-spec-oct31, google-latest-model-oct31]. [as-of 2026-12-22] Carbon, Neon, Helium and Hydrogen share the same window and long decode. Within a long decode, a non-streaming hop on Carbon is capped at 32,768 instead of 65,536 [L: d22-long-decode]. Google advises supplying documents first and putting the question or instruction at the end, bridged by a phrase such as "Based on the information above" [L: gemini-prompting, gemini-long-context]. Google's long-context page says single-fact retrieval can reach about 99 percent, that accuracy drops when several facts must be found, and that tokens that are not needed are best left out [L: gemini-long-context]. Implicit caching is on by default for 2.5 and newer models; to raise the hit rate, put large shared content at the start of the prompt and send similar prefixes close together in time. The stated minimum is 4,096 tokens for 3.1 Pro and for 3.5 to 3.8 Flash; the page does not list the two Flash-Lite models [L: gemini-caching]. [as-of 2026-12-22] It is also 4,096 for the Gemini 4 text models [L: d22-caching]. Cache hits show in the usage field for cached tokens.
 
 ### Structured output
 
@@ -360,11 +427,11 @@ Media resolution is set per item on Gemini 3 models. Approximate token counts [L
 
 Google says high is best for most uses and names computer use as a case for ultra_high. Its per-type recommendations: high for images; medium for PDFs, where it says quality usually stops improving; low or medium for video (both give 70 tokens a frame), and high only when frames hold dense text. Audio is tokenised at a fixed rate whatever the setting; the media-resolution page says 25 tokens a second and the audio page says 32 [L: gemini-media-resolution, gemini-audio-understanding]. Limits on the Gemini API: 3,600 images a request; PDFs up to 50 MB or 1,000 pages at 258 tokens a page, with text embedded in the PDF extracted and not charged; audio up to 9.5 hours a prompt, downsampled to 16 Kbps and mixed to mono; inline data counts toward a 20 MB request limit, and the Files API keeps files 48 hours [L: gemini-image-understanding, gemini-document-processing, gemini-audio-understanding, gemini-video-understanding]. Moving from 2.5 can raise PDF token use and lower video token use; if a request then exceeds the window, reduce the resolution [L: gemini-f15].
 
-Video has two modes on the models that support both (3.8, 3.7 and 3.6 Flash and 3.5 Flash-Lite). Static mode takes frames at 1 per second, about 100 tokens a second at default resolution and 300 at high. In agentic mode the model fetches transcript, frames or audio on demand; Google says this is up to 88 percent more token-efficient and about 7 percent better in quality on long video, and recommends static mode for latency-sensitive questions on clips under five minutes [L: gemini-video-understanding]. Image segmentation is not supported in Gemini 3.x; Google says to keep using 2.5 Flash with thinking off for it [L: gemini-f15].
+Video has two base modes, plus `auto`, which picks by duration. [as-of 2026-12-22] Agentic and `auto` are listed for Carbon, Neon, Helium, Hydrogen, 3.8 and 3.6 Flash and 3.5 Flash-Lite; Helium defaults to `auto` (only for requests from supported SDK versions; older SDKs and direct REST callers fall back to static) and earlier models, Neon included, to static [L: d22-video]. Static mode takes frames at 1 per second, about 100 tokens a second at default resolution and 300 at high. In agentic mode the model fetches transcript, frames or audio on demand; Google says this is up to 88 percent more token-efficient and about 7 percent better in quality on long video, and recommends static mode for latency-sensitive questions on clips under five minutes [L: gemini-video-understanding]. Image segmentation is not supported in Gemini 3.x; Google says to keep using 2.5 Flash with thinking off for it [L: gemini-f15].
 
 ### Sampling and API parameters
 
-For all Gemini 3.x models Google "strongly" recommends leaving temperature, top_p and top_k at their defaults, and says that lowering temperature below 1.0 can cause looping or degraded performance, especially in maths and reasoning [L: gemini-prompting]. From 3.6 Flash and 3.5 Flash-Lite these parameters are deprecated and ignored, with an HTTP 400 error promised for future generations, and Google says to control determinism with a system instruction with explicit rules; its Cloud guides add the thinking level and a response schema [L: gemini-latest-model-archive, gemini-cloud-guide-3-8]. Frequency and presence penalties raise an error on 3.8 Flash and 3.5 Flash-Lite. candidate_count is unsupported in Gemini 3 and later and raises an error on 3.8 Flash on Cloud. A request whose last non-empty turn is a model turn (a prefilled turn) returns an HTTP 400 error from 3.6 Flash and 3.5 Flash-Lite on, and Google says this applies to all future releases; Google's Cloud guides add that empty turns in the history are dropped or rejected [L: gemini-latest-model, gemini-latest-model-archive, gemini-cloud-guide-3-8, gemini-cloud-3-5-lite]. The 3.1 models still list temperature as adjustable from 0 to 2 on Google Cloud [L: gemini-cloud-3-1-pro]. Some of Google's general advice predates this, for example raising temperature after a fallback refusal or lowering it to reduce hallucination in image descriptions, and does not apply where the parameter is ignored [L: gemini-prompting, gemini-files-prompting].
+For all Gemini 3.x models Google "strongly" recommends leaving temperature, top_p and top_k at their defaults, and says that lowering temperature below 1.0 can cause looping or degraded performance, especially in maths and reasoning [L: gemini-prompting]. From 3.6 Flash and 3.5 Flash-Lite these parameters are deprecated and ignored, with an HTTP 400 error promised for future generations, and Google says to control determinism with a system instruction with explicit rules; its Cloud guides add the thinking level and a response schema [L: gemini-latest-model-archive, gemini-cloud-guide-3-8]. [as-of 2026-12-22] The prompting page now says that 3.5 Flash to 3.8 Flash, all Gemini 4 models and later releases ignore in-range values with HTTP 200, return 400 for out-of-range values, and may in future return 400 for any custom value; on the Interactions API `top_k` returns 400. The Neon What's new page says in-range values are ignored, the Neon Cloud guide says custom values are, and neither names a `top_k` exception [L: d22-prompting, d22-neon-new, d22-cloud-neon-guide]. Image models differ: see [Nano Banana 3](gemini-nano-banana-3.md). Frequency and presence penalties raise an error on 3.8 Flash and 3.5 Flash-Lite. candidate_count is unsupported in Gemini 3 and later and raises an error on 3.8 Flash on Cloud. A request whose last non-empty turn is a model turn (a prefilled turn) returns an HTTP 400 error from 3.6 Flash and 3.5 Flash-Lite on, and Google says this applies to all future releases; Google's Cloud guides add that empty turns in the history are dropped or rejected [L: gemini-latest-model, gemini-latest-model-archive, gemini-cloud-guide-3-8, gemini-cloud-3-5-lite]. The 3.1 models still list temperature as adjustable from 0 to 2 on Google Cloud [L: gemini-cloud-3-1-pro]. Some of Google's general advice predates this, for example raising temperature after a fallback refusal or lowering it to reduce hallucination in image descriptions, and does not apply where the parameter is ignored [L: gemini-prompting, gemini-files-prompting].
 
 ### Migrating between generations
 
@@ -374,6 +441,8 @@ Google's checklists, in the order they apply [L: gemini-f15, gemini-latest-model
 2. To 3.5: remove temperature, top_p and top_k; put id and name on every function response; expect default effort of medium rather than high and thought preservation on, which can raise token use; reduce tool calls by lowering effort.
 3. To 3.6 and later: remove the sampling parameters (now deprecated), remove prefilled model turns, and use previous_interaction_id for multi-turn state.
 4. To 3.7 and 3.8: stop sending the minimal level (it returns an error), and expect more tokens on long tasks with 3.8.
+
+[as-of 2026-12-22] Google's upgrade table names Helium for Hydrogen, 3.8 Flash, 3.6 Flash, 3 Flash Preview and 2.5 Pro (Carbon for the hardest problems), and Helium or 3.5 Flash-Lite for 2.5 Flash and 2.5 Flash-Lite [L: d22-choosing].
 
 ### Where the guidance disagrees with itself
 
@@ -396,6 +465,15 @@ For each Gemini model Google posts a model card on the DeepMind site on the rele
 - Google says it keeps improving its evaluations, so deltas are not comparable from one card to the next.
 - Benchmark tables are run by Google and name Google's choice of comparison models; the methodology PDF linked from each card says which harness and effort were used, and which numbers Google computed itself and which it took from public leaderboards or other makers' reports. The 3.8 Flash methodology says Gemini runs used the Gemini API with default sampling settings, Terminal-Bench 2.1 used the Terminus 2 harness, and DeepSWE used mini-swe-agent at high thinking; the 3.5 Flash-Lite, 3.1 Flash-Lite and 3.1 Pro methodologies name high thinking; for Argon all of Google's scores use the highest thinking setting [L: gemini-3-8-flash-eval, gemini-argon-eval].
 - A frontier-safety conclusion names the framework version (v3 in September 2025, v3.1 in April 2026) and says whether a model reached an alert threshold or a critical or tracked capability level.
+
+### Gemini 4 and Helium safety reports [as-of 2026-12-22]
+
+Carbon, Neon, Hydrogen and Helium each have a model card and a separate Safety & Security Report. For all four, Google ran a Material Capability Change assessment against Argon in place of a full critical-capability evaluation; Hydrogen and Helium also had targeted biological or CBRN and cyber assessments. The model files hold the results: [Carbon](gemini-4-carbon.md), [Neon](gemini-4-neon.md), [Hydrogen](gemini-4-hydrogen.md), [Helium](gemini-helium.md) [L: d22-carbon-safety, d22-neon-card, d22-hydrogen-safety, d22-helium-safety].
+
+### December 2026 audio model cards [as-of 2026-12-22]
+
+- **Gemini 4 Audio** (4 Live and 4 Live Translate), **Live 1** and **Live Duplex 1** have cards of December 2026. Each is based primarily on Gemini 3 Pro with extended capabilities from 4 Hydrogen, states a January 2025 cutoff, gives no safety scores, and for frontier safety relies on 3.7 Flash and 4 Hydrogen, which reached no Tracked or Critical Capability Level [L: d22-g4audio-card, d22-live1-card, d22-duplex-card].
+- **Transcribe 1 and Transcribe Live 1** share a December 2026 card. They are adapted from 3 Pro, and frontier safety relies on 3.1 Pro and 3.7 Flash. It gives no refusal, injection or invented-text figures [L: d22-transcribe-card].
 
 ### Findings that carry across the family
 
@@ -434,13 +512,17 @@ The individual model files cover their deployment limits and the disagreements b
 | Model | Levels accepted | Default | Sampling parameters | Computer use | Agentic video (Gemini API) |
 | --- | --- | --- | --- | --- | --- |
 | 4 Argon [as-of 2026-10-31] | low, medium, high | medium | ignored | GA | yes |
+| Helium [as-of 2026-12-22] | minimal, low, medium, high, xhigh | high | ignored in range | listed | yes |
+| 4 Neon [as-of 2026-12-22] | low, medium, high, xhigh | high | ignored in range | listed | yes |
+| 4 Hydrogen [as-of 2026-12-22] | low, medium, high, xhigh | high | ignored in range | listed | yes |
+| 4 Carbon [as-of 2026-12-22] | low, medium, high | medium | ignored in range | listed | yes |
 | 3.8 Flash | low, medium, high | medium | ignored | GA [as-of 2026-10-31] | yes |
 | 3.7 Flash | low, medium, high | medium | ignored | not listed [as-of 2026-10-31]; the Gemini API routes the id to 3.8 Flash | yes |
 | 3.5 Flash-Lite | minimal, low, medium, high | minimal | ignored | GA [as-of 2026-10-31] | yes |
 | 3.1 Flash-Lite | minimal, low, medium, high | minimal | adjustable on Cloud | no | no |
 | 3.1 Pro | low, medium, high | high | adjustable on Cloud | no | no |
 
-Sources for the table: [L: google-argon-spec-oct31, google-latest-model-oct31, google-computer-use-oct31, gemini-thinking, gemini-spec-3-8-flash, gemini-spec-3-7-flash, gemini-spec-3-5-flash-lite, gemini-spec-3-1-flash-lite, gemini-spec-3-1-pro, gemini-cloud-guide-3-8, gemini-cloud-3-1-pro, gemini-video-understanding]. Requesting minimal on 3.7 or 3.8 Flash returns an error. 3.5 Flash-Lite defaults to minimal, and Google says to use medium or high when it works as an autonomous subagent that writes code, runs commands or calls external APIs, because minimal can end tool use early [L: gemini-cloud-3-5-lite].
+Sources for the table: [L: google-argon-spec-oct31, google-latest-model-oct31, google-computer-use-oct31, gemini-thinking, gemini-spec-3-8-flash, gemini-spec-3-7-flash, gemini-spec-3-5-flash-lite, gemini-spec-3-1-flash-lite, gemini-spec-3-1-pro, gemini-cloud-guide-3-8, gemini-cloud-3-1-pro, gemini-video-understanding]. Requesting minimal on 3.7 or 3.8 Flash returns an error. 3.5 Flash-Lite defaults to minimal, and Google says to use medium or high when it works as an autonomous subagent that writes code, runs commands or calls external APIs, because minimal can end tool use early [L: gemini-cloud-3-5-lite]. Rows dated 2026-12-22: [L: d22-thinking, d22-latest, d22-prompting, d22-computer-use, d22-video].
 
 ### Token use and cost
 
@@ -465,6 +547,14 @@ turn-based agents and [Duplex 1](gemini-live-duplex-1.md) for simultaneous liste
 speaking. [4 Live](gemini-4-live.md) remains available for existing integrations.
 L, [Live API guide](https://aistudio.google.com/docs/live-api.md), read 2026-12-20.
 
+### Live 1, Duplex 1, 4 Live and Live Translate [as-of 2026-12-22]
+
+- **Two protocols.** BidiGenerateContent (WebSocket) serves Live 1 and 4 Live. Since 2026-12-16 the Live Interactions API (`v1beta`, WebRTC or WebSocket) serves Live 1 and Duplex 1, and Duplex 1 only there. It requires `store: false` and offers interaction-scoped `auth_tokens` [L: d22-live, d22-live-interactions].
+- **Sessions.** Live Interactions compacts context by itself and has no 15-minute or 2-minute cut-off; single connections are still drained periodically, and the in-memory state of an interaction lasts up to 24 hours while active and does not survive host task restarts. On BidiGenerateContent, Live 1 and 4 Live keep the 15-minute audio and 2-minute audio-video limits without compression, one connection lasts about 60 minutes, and Live 1 rejects transparent resumption. A BidiGenerateContent session with no client input for 120 seconds is closed (WebSocket 1008) with no GoAway. A 4 Live resumption handle is valid for 2 hours; Live 1 drops detached state after 1 hour. The [Live 1](gemini-live-1.md) model page gives 131,072 input and 65,536 output tokens [L: d22-live-interactions, d22-live-session, d22-live-1-model].
+- **Thinking.** Live 1 takes minimal (default), low, medium and high on one id; Duplex 1 takes low, medium (default) and high and rejects minimal [L: d22-live-thinking].
+- **Live Translate.** 4 Live Translate sessions run up to 60 minutes with server-side connection refresh, so no resumption or compression setting is needed. A system instruction can be given at setup only, to guide translation [L: d22-live-session, d22-live-translate].
+- **Response modality.** A Google staff reply says audio is the supported response modality for 4 Live and 3.8 Live, the two models asked about, with text through `outputAudioTranscription`, although model pages list text output [L: d22-live-forum].
+
 ### Earlier Live interfaces [as-of 2026-10-03]
 
 The Live API is the interface of the Gemini API for voice and video conversations. This section covers the conversational Gemini Live models; dedicated translation and transcription have separate model files. Each model file says what differs: [3.8 Live](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.8-live.md), [3.8 Live Extended Thinking](gemini-3.8-live-extended-thinking.md) and [3.1 Flash Live Preview](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/google/gemini-3.1-flash-live-preview.md). The facts come from the Live pages of the Gemini API and of Gemini Enterprise Agent Platform, read on 2026-10-03. Where a fact is true on one surface only, the text says so. Where Google's pages disagree, the last subsection lists the points.
@@ -482,23 +572,23 @@ gives no shutdown date for `gemini-3.1-flash-live-preview` and lists 2027-03-31
 for `gemini-2.5-flash-native-audio-preview-12-2025`. Google names `gemini-live-1`
 as the replacement for both (L, read 2026-12-20). The separate [Live Translate](gemini-3.5-live-translate-preview.md) and [Transcribe Live](gemini-3.5-transcribe-live.md) models now have files. Their dedicated guides govern their controls and limits: the conversation guidance below does not establish that those features also work on translation or transcription [L: google-35-translate-guide, google-35-transcribe-live-guide].
 
-The capabilities guide and the best-practices page of the Live API carry a banner that says the Live API is in preview. This is in conflict with the status "generally available" of the 3.8 models [L: gemini-live-capabilities, gemini-live-best-practices].
+[as-of 2026-12-22] The capabilities guide and the best-practices page read on this date carry no banner saying the Live API is in preview [L: d22-live-capabilities, d22-live-practices].
 
 ### Connection and formats
 
-The Live API uses a stateful WebSocket connection. Google names three ways to connect: server to server, client to server (with ephemeral tokens), and the Agent Development Kit. Google also lists partner platforms that connect to the Live API: LiveKit, Pipecat, Fishjam, Vision Agents, Voximplant, Agora and the Firebase AI SDK [L: gemini-live-overview].
+[as-of 2026-12-22] This subsection is about BidiGenerateContent, a stateful WebSocket connection; Live Interactions is described above. Google names three ways to connect: server to server, client to server (with ephemeral tokens), and the Agent Development Kit. [as-of 2026-12-22] Google lists partner integrations for LiveKit, Pipecat, Agora, Stream Agents, Vercel, Fishjam, Voximplant and the Firebase AI SDK. They connect through BidiGenerateContent, for Live 1 and 4 Live, not Duplex 1 [L: d22-live].
 
-- Gemini API: an API key. Google recommends ephemeral tokens for a client that connects from a browser. A token gives 1 minute to start a session and 30 minutes of messages by default, and it can start one session. The client must reconnect about every 10 minutes, and the same token works for that [L: gemini-live-ephemeral].
+- Gemini API: an API key. Google recommends ephemeral tokens for a client that connects from a browser. A token gives 1 minute to start a session and 30 minutes of messages by default, and it can start one session. The client must reconnect when a connection ends ([as-of 2026-12-22] about every 60 minutes on Live 1 and 4 Live, about every 10 on earlier conversational Live models [L: d22-live-session]), and the same token works for that [L: gemini-live-ephemeral].
 - Gemini Enterprise Agent Platform: a regional endpoint and an OAuth bearer token [L: gemini-cloud-live-session].
 - Audio in: raw 16-bit PCM, little-endian, 16 kHz natively. Other rates are resampled if the MIME type states the rate. Audio out: raw 16-bit PCM at 24 kHz. Images and video go in as JPEG frames, at most 1 frame a second [L: gemini-live-capabilities].
 - send_realtime_input is optimised for responsiveness, and the API answers audio on its own with voice activity detection. send_client_content adds turns to the context in order. Google warns that the ordering of send_realtime_input is not deterministic [L: gemini-live-capabilities].
-- Google advises audio chunks of 20 to 40 ms in its streaming advice, and 20 to 100 ms in its client-buffering advice on the same page. It advises no buffering of about a second, and resampling of microphone audio to 16 kHz [L: gemini-live-best-practices].
+- Google advises audio chunks of 20 to 40 ms in its streaming advice, and 20 to 100 ms in its client-buffering advice on the same page. It advises no buffering of about a second, and resampling of microphone audio to 16 kHz [L: gemini-live-best-practices]. [as-of 2026-12-22] The Live Translate and Live Transcribe guides give 100 ms chunks instead [L: d22-live-translate, d22-live-transcribe].
 
 ### Sessions, limits and resumption
 
-- Without context window compression, an audio-only session ends after 15 minutes and an audio-plus-video session after 2 minutes. With compression, a session can run without a time limit. One connection lasts about 10 minutes, and the session ends with it unless the client uses session resumption [L: gemini-live-session].
+- Without context window compression, an audio-only session ends after 15 minutes and an audio-plus-video session after 2 minutes. With compression, a session can run without a time limit. One connection lasts about 10 minutes ([as-of 2026-12-22] on earlier conversational models; about 60 on Live 1 and 4 Live [L: d22-live-session]), and the session ends with it unless the client uses session resumption [L: gemini-live-session].
 - The server sends a GoAway message with the time left before it closes a connection. On Gemini Enterprise Agent Platform it arrives 60 seconds before the end [L: gemini-live-session, gemini-cloud-live-session].
-- Resumption: the client keeps the last handle from SessionResumptionUpdate messages and passes it in the next setup. A handle stays valid for 2 hours after the session ends. On Gemini Enterprise Agent Platform, transparent resumption also gives a message index so the client can replay messages the server did not process [L: gemini-live-session, gemini-cloud-live-best-practices].
+- Resumption: the client keeps the last handle from SessionResumptionUpdate messages and passes it in the next setup. A handle stays valid for 2 hours after the session ends ([as-of 2026-12-22] on 4 Live and earlier; not Live 1, see above). On Gemini Enterprise Agent Platform, transparent resumption also gives a message index so the client can replay messages the server did not process [L: gemini-live-session, gemini-cloud-live-best-practices].
 - Compression: a sliding window with a trigger and a target size in tokens. Google warns that it loses conversation history. Native audio uses about 25 tokens a second. The session context window is 128k tokens for native audio models and 32k for other Live models [L: gemini-live-best-practices, gemini-live-capabilities].
 - On Gemini Enterprise Agent Platform a project can have 1,000 concurrent sessions on pay-as-you-go. The limit does not apply to Provisioned Throughput. Priority pay-as-you-go is not supported for the Live API [L: gemini-cloud-live-session, gemini-cloud-live-troubleshooting].
 
@@ -519,7 +609,7 @@ The Live API uses a stateful WebSocket connection. Google names three ways to co
 
 [L: gemini-live-capabilities, gemini-spec-3-8-live, gemini-spec-3-8-live-et, gemini-spec-3-1-flash-live]
 
-The Live API has no automatic handling of tool responses. The client sends each FunctionResponse with the id of the call [L: gemini-live-tools]. Google's Live tool-use page still lists only 3.1 Flash Live and a 2.5 Live model in its tool table. On Gemini Enterprise Agent Platform, a BLOCKING call is cancelled automatically when the user interrupts, and a tool response with INTERRUPT becomes WHEN_IDLE while the user speaks [L: gemini-live-tools, gemini-cloud-live-guide].
+The Live API has no automatic handling of tool responses. The client sends each FunctionResponse with the id of the call [L: gemini-live-tools]. [as-of 2026-12-22] Google's Live tool-use page now has table columns for Live 1, Duplex 1, 4 Live, 3.8 Live, 3.8 Extended Thinking, 3.1 Flash Live and 2.5 Flash Live [L: d22-live-tools]. On Gemini Enterprise Agent Platform, a BLOCKING call is cancelled automatically when the user interrupts, and a tool response with INTERRUPT becomes WHEN_IDLE while the user speaks [L: gemini-live-tools, gemini-cloud-live-guide].
 
 ### Thinking in the Live API
 
@@ -556,11 +646,11 @@ Practitioner reports (A) are in the model files: an interrupted BLOCKING call th
 
 ### Pricing and billing
 
-The older Live routes below bill by tokens. One table covers 3.8 Live, 3.8 Live Extended Thinking and 3.1 Flash Live Preview: input $0.75 for text, $3.00 for audio and $1.00 for image or video per million tokens, and output $4.50 for text and $12.00 for audio, with thinking tokens included in the output price [L: gemini-pricing]. Each turn bills the whole session context again, so cost per turn grows as the session grows. Audio transcription adds text output tokens. With proactive audio (always on in 3.8), input tokens are billed for the whole listening time, and output tokens only when the model answers. 3.1 Flash Live does not support proactive audio, and Google says the API bills audio only while the client streams input [L: gemini-live-best-practices].
+The older Live routes below bill by tokens. One table covers 3.8 Live, 3.8 Live Extended Thinking and 3.1 Flash Live Preview: input $0.75 for text, $3.00 for audio and $1.00 for image or video per million tokens, and output $4.50 for text and $12.00 for audio, with thinking tokens included in the output price [L: gemini-pricing]. Each turn bills the whole session context again, so cost per turn grows as the session grows. Audio transcription adds text output tokens. With proactive audio (always on in 3.8), input tokens are billed for the whole listening time, and output tokens only when the model answers. 3.1 Flash Live does not support proactive audio, and Google says the API bills audio only while the client streams input [L: gemini-live-best-practices]. [as-of 2026-12-22] Live 1 bills by tokens and also discounts implicitly cached input; Duplex 1 bills by session time plus thinking tokens; see [Live 1](gemini-live-1.md) and [Duplex 1](gemini-live-duplex-1.md) [L: d22-live, d22-caching].
 
 ### Where Google's pages disagree
 
-- Status: the model pages say stable or generally available, and the Live guides say the Live API is in preview.
+- [as-of 2026-12-22] Status of 4 Live: the Live API overview calls `gemini-4-live` stable and GA, while the launch post calls developer access a preview [L: d22-live, d22-live-blog].
 - Languages: 97 (launch post and Cloud blog), 99 (capabilities guide), 70 (Live API overview) and 24 (Enterprise Agent Platform overview) [L: google-3-8-live-blog, gemini-live-capabilities, gemini-live-overview, gemini-cloud-live-overview].
 - Affective dialogue: removed from the Gemini API for 3.8 Live, and on by default on Gemini Enterprise Agent Platform [L: gemini-spec-3-8-live, gemini-cloud-live-guide].
 - Thinking: the Gemini API page lists interleaved reasoning for 3.8 Live, and the Gemini Enterprise Agent Platform page lists thinking as not supported [L: gemini-spec-3-8-live, gemini-cloud-3-8-live].
@@ -628,14 +718,13 @@ Per token on the Gemini API pricing page. 3.8 Flash TTS costs US$0.50 per Mtok o
 ## Open questions
 
 - Whether Google will ship a generally available Pro model: 3.1 Pro has been in preview since February 2026 and 3.5 Pro has no release date.
-- [as-of 2026-11-24] The Gemini API lifecycle table gives no shutdown date for any of the four stable Gemini 4 models [L: g4-lifecycle].
+- [as-of 2026-12-22] The Gemini API lifecycle table gives no shutdown date for Carbon, Neon, Hydrogen or Helium; Argon is deprecated [L: d22-deprecations].
 - Whether the knowledge cutoff for 3.5 to 3.8 Flash is January 2025, March 2026 or domain-dependent in a way users can predict.
 - Why Google's own benchmark numbers for one model differ between pages.
-- Whether future Gemini generations will reject the sampling parameters with an error, as Google's July 2026 notice says they will.
+- Whether and when Gemini will reject every custom sampling value: [as-of 2026-12-22] out-of-range values already return 400, and in-range ones are still ignored apart from `top_k` on Interactions [L: d22-prompting].
 - Which model first solved the maximum-tokens situational-awareness challenge: the 3.1 Pro card and the 3.7 Flash report disagree.
 - Whether Gemma 3n counts as its own generation of the Gemma class; Google names it as a separate release, and the cards here record it as generation 3 so the class keeps two generations (3 and 4).
 - Whether Google still serves any Gemma 3 model on the Gemini API; its current Gemma page lists only Gemma 4 sizes.
-- Whether the Live API leaves preview: the guides say preview and the 3.8 model pages say stable.
 - Which count of supported Live languages is right: Google gives 97, 99, 70 and 24.
 - Whether Gemini 3.8 Live Extended Thinking reaches Gemini Enterprise Agent Platform as a generally available model, and when.
 - How strongly a free-text `style` string acts on the 3.8 TTS models, and where it starts to cause voice drift. Google gives no scale.
@@ -778,3 +867,58 @@ Read 2026-11-24 (class L), for the Gemini 4 inventory
 - g4-release https://aistudio.google.com/docs/changelog
 - g4-lifecycle https://aistudio.google.com/docs/deprecations#gemini-4-models
 - g4-choice https://aistudio.google.com/docs/choosing-a-model
+
+Read 2026-12-22 (class L), for passages tagged `[as-of 2026-12-22]`; the whole document was not reverified. The `ai.google.dev` documentation URL tried on that day redirected to `aistudio.google.com/docs/`.
+
+- d22-changelog (L, read 2026-12-22): https://aistudio.google.com/docs/changelog.md
+- d22-deprecations (L, read 2026-12-22): https://aistudio.google.com/docs/deprecations.md
+- d22-latest (L, read 2026-12-22): https://aistudio.google.com/docs/latest-model.md
+- d22-choosing (L, read 2026-12-22): https://aistudio.google.com/docs/choosing-a-model.md
+- d22-antigravity (L, read 2026-12-22): https://aistudio.google.com/docs/antigravity-agent.md
+- d22-computer-use (L, read 2026-12-22): https://aistudio.google.com/docs/computer-use.md
+- d22-video (L, read 2026-12-22): https://aistudio.google.com/docs/video-understanding.md
+- d22-prompting (L, read 2026-12-22): https://aistudio.google.com/docs/prompting-strategies.md
+- d22-neon-new (L, read 2026-12-22): https://aistudio.google.com/docs/whats-new-gemini-4-neon.md
+- d22-helium-new (L, read 2026-12-22): https://aistudio.google.com/docs/whats-new-gemini-helium.md
+- d22-live-blog (L, read 2026-12-22): https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/
+- d22-cloud-interactions (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions
+- d22-caching (L, read 2026-12-22): https://aistudio.google.com/docs/caching.md
+- d22-thinking (L, read 2026-12-22): https://aistudio.google.com/docs/thinking.md
+- d22-long-decode (L, read 2026-12-22): https://aistudio.google.com/docs/long-decode.md
+- d22-midconv (L, read 2026-12-22): https://aistudio.google.com/docs/mid-conversation-instructions.md
+- d22-tool-retrieval (L, read 2026-12-22): https://aistudio.google.com/docs/tool-retrieval.md
+- d22-image (L, read 2026-12-22): https://aistudio.google.com/docs/image-generation.md
+- d22-models (L, read 2026-12-22): https://aistudio.google.com/docs/models.md
+- d22-carbon-guide (L, read 2026-12-22): https://aistudio.google.com/learn/gemini-4-carbon-developer-guide
+- d22-live (L, read 2026-12-22): https://aistudio.google.com/docs/live-api.md
+- d22-live-interactions (L, read 2026-12-22): https://aistudio.google.com/docs/live-api/live-interactions.md
+- d22-live-session (L, read 2026-12-22): https://aistudio.google.com/docs/live-api/session-management.md
+- d22-live-tools (L, read 2026-12-22): https://aistudio.google.com/docs/live-api/tools.md
+- d22-live-thinking (L, read 2026-12-22): https://aistudio.google.com/docs/live-api/thinking.md
+- d22-live-translate (L, read 2026-12-22): https://aistudio.google.com/docs/live-api/live-translate.md
+- d22-live-transcribe (L, read 2026-12-22): https://aistudio.google.com/docs/live-api/live-transcribe.md
+- d22-live-practices (L, read 2026-12-22): https://aistudio.google.com/docs/live-api/best-practices.md
+- d22-live-capabilities (L, read 2026-12-22): https://aistudio.google.com/docs/live-api/capabilities.md
+- d22-live-1-model (L, read 2026-12-22): https://aistudio.google.com/docs/models/gemini-live-1.md
+- d22-live-forum (L, read 2026-12-22): https://discuss.ai.google.dev/t/212432
+- d22-cloud-neon-guide (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/guides/gemini-4-neon
+- d22-cloud-carbon (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/gemini/4-carbon
+- d22-cloud-neon (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/gemini/4-neon
+- d22-cloud-helium (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/gemini/helium
+- d22-cloud-helium-guide (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/guides/gemini-helium
+- d22-cloud-nb3 (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3
+- d22-cloud-image-limits (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations
+- d22-cloud-translate (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/gemini/4-live-translate
+- d22-cloud-transcribe (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/gemini/transcribe-1
+- d22-cloud-price (L, read 2026-12-22): https://cloud.google.com/model-garden/pricing
+- d22-carbon-card (L, read 2026-12-22): https://deepmind.google/models/model-cards/gemini-4-carbon/
+- d22-neon-card (L, read 2026-12-22): https://deepmind.google/models/model-cards/gemini-4-neon/
+- d22-hydrogen-card (L, read 2026-12-22): https://deepmind.google/models/model-cards/gemini-4-hydrogen/
+- d22-helium-card (L, read 2026-12-22): https://deepmind.google/models/model-cards/gemini-helium/
+- d22-g4audio-card (L, read 2026-12-22): https://deepmind.google/models/model-cards/gemini-4-audio/
+- d22-live1-card (L, read 2026-12-22): https://deepmind.google/models/model-cards/gemini-live-1/
+- d22-duplex-card (L, read 2026-12-22): https://deepmind.google/models/model-cards/gemini-live-duplex-1/
+- d22-transcribe-card (L, read 2026-12-22): https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf
+- d22-helium-safety (L, read 2026-12-22): https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf
+- d22-carbon-safety (L, read 2026-12-22): https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf
+- d22-hydrogen-safety (L, read 2026-12-22): https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_safety_report.pdf

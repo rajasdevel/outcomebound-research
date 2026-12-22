@@ -6,11 +6,11 @@
   "class": "Mistral Large",
   "generation": "4",
   "released": "2026-10-06",
-  "status": "preview",
+  "status": "ga",
   "retires": null,
   "weights": "open (Mistral Ecosystem Open-Weight License, a modified MIT licence)",
   "access": [
-    "Mistral API and Mistral Studio (ids mistral-large-4 and mistral-large-4-0; public preview)",
+    "Mistral API and Mistral Studio (ids mistral-large-4, mistral-large-4-0 and mistral-large-latest; GA on the model page read 2026-12-22)",
     "Hugging Face weights (Mistral-Large-4-1T-A52B in FP8, published 2026-10-29; Mistral-Large-4-1T-A52B-NVFP4 for Blackwell GPUs)",
     "Mistral Vibe (select mistral-large-4)",
     "Microsoft Foundry (per Mistral's launch post)",
@@ -72,6 +72,24 @@
       "measured_by": "independent",
       "source": "aa-coding-agents",
       "read": "2026-10-31"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 27.9,
+      "setting": "max; +/-3.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 27.6,
+      "setting": "max; +/-3.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     },
     {
       "name": "Terminal-Bench 4.0 (component of the Artificial Analysis Intelligence Index v5.0)",
@@ -229,6 +247,27 @@
       "read": "2026-10-31",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "mistral-large-4-page-dec22",
+      "url": "https://docs.mistral.ai/llms/models/mistral-large-4-0/llms.txt",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-10-31",
@@ -237,11 +276,10 @@
     "context_window: published as '1M'; the checkpoint's generation config allows 1,048,576 positions, and the API limit as an exact number is not stated",
     "SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard (read 2026-10-31)",
     "METR 50% time horizon: no entry for this model on METR's time-horizons page (read 2026-10-31)",
-    "Terminal-Bench 4.0: no row for this model on the tbench.ai leaderboard (read 2026-10-31); the figures on this card are Artificial Analysis's runs",
     "system_card: Mistral publishes no system card; the card field holds the Hugging Face model card, and the launch post says a technical report is coming",
-    "status: the docs page and the changelog say public preview; the launch post of 2026-10-29 calls the open-weight model an improved Mistral Large 4 and gives no new status",
-    "released: 2026-10-06 is the public-preview date on the docs page and in the changelog; the weights were published on 2026-10-29",
-    "API checkpoint: the docs page still shows version 26.10 and the date 2026-10-06; whether the API id now serves the improved checkpoint of 2026-10-29 is not stated",
+    "status: the model page read 2026-12-22 says GA; the day it left public preview was not found",
+    "released: 2026-10-06 is the public-preview date in the changelog; the model page read 2026-12-22 gives 2026-10-05; the weights were published on 2026-10-29",
+    "API checkpoint: the model page still gives version 26.10 (read 2026-12-22); whether the API id now serves the improved checkpoint of 2026-10-29 is not stated",
     "parameters: the model card gives about 1T total and 49B active (52B with embeddings and output layers); the docs page gives 1.05T total and 52B active",
     "retires: the models page lists no retirement date"
   ]

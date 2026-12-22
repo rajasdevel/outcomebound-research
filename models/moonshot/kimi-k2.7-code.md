@@ -5,7 +5,7 @@ sources:
   - https://artificialanalysis.ai/models/comparisons/kimi-k2-7-code-vs-minimax-m3
   - https://huggingface.co/moonshotai/Kimi-K2.7-Code
   - https://huggingface.co/moonshotai/Kimi-K2.7-Code/raw/main/README.md
-  - https://platform.kimi.ai/docs/models
+  - https://platform.kimi.ai/docs/models (read 2026-12-22)
   - https://platform.kimi.ai/docs/pricing/chat
   - https://artificialanalysis.ai/models/comparisons/kimi-k3-vs-minimax-m3
   - https://artificialanalysis.ai/agents/coding
@@ -36,7 +36,10 @@ sources:
 
 Kimi K2.7 Code is a coding-focused model that Moonshot AI built on its general K2.6 model: a one-trillion-parameter mixture-of-experts model (32B active per token) with a 256K-token window that reads text, images and video, always thinks, and is released with open weights under a modified MIT licence. It belongs to the class Kimi K Code, generation 2.7, and appeared in June 2026 (the weights were first uploaded on 2026-06-11). It targets long-horizon coding and, according to Moonshot, follows instructions more reliably over long contexts than K2.6 while using about 30% fewer thinking tokens. A faster id, `kimi-k2.7-code-highspeed`, serves the same weights at twice the price. What Moonshot's models share (API, fixed parameters, preserved reasoning, vision rules, safety evidence) is on the [Moonshot page](README.md); this file says what is specific to K2.7 Code.
 
-**Access and retirement [as-of 2026-10-28].** Moonshot says K2-series models will stop being available to new accounts from 2026-10-31. Existing users are unaffected by that cutoff. It plans to retire all K2-series models by the end of December, without an exact retirement day. The card below keeps its October 3 verification date; this notice updates access guidance only. L, <https://platform.kimi.ai/docs/models>, read 2026-10-28.
+**Access and retirement [as-of 2026-12-22].** Moonshot's [model list](https://platform.kimi.ai/docs/models) files `kimi-k2.7-code` and
+`kimi-k2.7-code-highspeed` under deprecated models (L, read 2026-12-22). Newly registered users cannot use them;
+users registered before November 1 still can. Moonshot expects the deprecation in late December 2026 and names no
+day. The same list's current flagship is [Kimi K3.1 Pro](kimi-k3.1-pro.md). The open weights are a separate route.
 
 ## At a glance
 
@@ -111,7 +114,7 @@ Moonshot publishes a quickstart for K2.7 Code and shared pages on thinking model
 
 - **Limits.** 262,144 tokens of context; output up to the window minus the prompt [kimi-pricing] [kimi-troubleshooting].
 - **Quality.** Moonshot claims better instruction following in long contexts without a long-context score. Artificial Analysis's long-context reasoning test gives 79% (AA-LCR v1.1), against 89% for K3 [aa-cmp-k27code-m3] [aa-cmp-k3-m3].
-- **Caching.** Automatic; cached input is $0.19 against $0.95 for a miss. The caching guide's rules (stable material first, nothing that changes in the prefix, entries refreshed by use) are written around K3, and its FAQ says separately billed cache writes apply to K3 only, not to K2.7 Code [kimi-pricing] [kimi-context-caching].
+- **Caching.** Automatic; cached input is $0.19 against $0.95 for a miss. The caching guide's rules (stable material first, nothing that changes in the prefix, entries refreshed by use) are written around K3, and its FAQ said, at the 2026-10-03 reading, that separately billed cache writes apply to K3 only, not to K2.7 Code [kimi-pricing] [kimi-context-caching]. Moonshot's current pages give them for the K3 series, K3.1 included ([Moonshot API](../../providers/moonshot.md)) [as-of 2026-12-22].
 
 ### Structured output
 

@@ -141,8 +141,9 @@ named evaluation areas.
 
 Independent: Artificial Analysis Intelligence Index v4.3.2, 26 with a reasoning variant, 140M output tokens, rank 26 of 118
 [aa-inkling-small]. Thinking Machines' own table lists index v4.1 scores of 40 for Small and 41 for Inkling; v4.1 and v4.3.2 are
-different tests [hf-inkling-small]. No Scale V2, Terminal-Bench 4.0, Coding Agent Index or METR entry was found
-[scale-swe-pro-v2] [metr-horizons] [tbench-4-leaderboard] [aa-coding-agents]. Maker-run: SWE-bench Verified 80.2, SWE-bench Pro public 55.9, Terminal-Bench 2.1
+different tests [hf-inkling-small]. The tbench.ai boards give 0.9 ± 0.9 on both Terminal-Bench
+4.0 and 4.1 in mini-swe-agent, with no effort and no runner named [as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22].
+No Scale V2, Coding Agent Index or METR entry was found [scale-swe-pro-v2] [metr-horizons] [aa-coding-agents]. Maker-run: SWE-bench Verified 80.2, SWE-bench Pro public 55.9, Terminal-Bench 2.1
 64.7, GPQA Diamond 89.5, AIME 2026 95.5, HMMT Feb 2026 90.2 [hf-inkling-small].
 
 ## Open questions
@@ -169,3 +170,5 @@ different tests [hf-inkling-small]. No Scale V2, Terminal-Bench 4.0, Coding Agen
 - [metr-horizons] https://metr.org/time-horizons/ (kind M, read 2026-10-03)
 - [tbench-4-leaderboard] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, read 2026-10-03)
 - [aa-coding-agents] https://artificialanalysis.ai/agents/coding-agents (kind M, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, rendered in a browser, read 2026-12-22)

@@ -125,6 +125,24 @@
       "measured_by": "maker",
       "source": "hf-inkling-small",
       "read": "2026-10-03"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 0.9,
+      "setting": "effort not shown on the board; +/-0.9 as the board shows it; rendered 4.0 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-40-dec22",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
+      "score": 0.9,
+      "setting": "effort not shown on the board; +/-0.9 as the board shows it; rendered 4.1 board; the board does not say who ran the row",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "tbench-41-dec22",
+      "read": "2026-12-22"
     }
   ],
   "prompting_guides": [
@@ -225,12 +243,26 @@
       "read": "2026-10-03",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tbench-40-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench-41-dec22",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-03",
   "unknown": [
     "SWE-Bench Pro (Scale, public V2): no row on Scale's leaderboard (11 rows read, none for this model)",
-    "Terminal-Bench 4.0: no standalone score; Artificial Analysis counts Terminal-Bench 4.0 inside its v4.3.2 index without per-model numbers, and the tbench.ai leaderboard rows did not render for the fetcher",
+    "Terminal-Bench 4.0 inside the Artificial Analysis v4.3.2 index: no per-model number was found",
     "Artificial Analysis Coding Agent Index: no entry for this model among the runs on Artificial Analysis's Coding Agent Index v1.5 page (artificialanalysis.ai/agents/coding-agents), read 2026-10-03",
     "METR 50% time horizon: no entry for this model on METR's time-horizons page (latest update shown 2026-05-08)",
     "max_output: not stated on the model card, Tinker's pages or Artificial Analysis",

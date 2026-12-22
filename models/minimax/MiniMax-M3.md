@@ -150,9 +150,10 @@ minimax-openai-api, aa-minimax-m3, aa-glm-5-3]
   timeout, 128K output); SWE-fficiency 34.8; KernelBench Hard 28.8; MCP Atlas 74.2 (L). MiniMax overrode the default
   system prompt for SWE-Bench Verified runs, and added anti-cheating monitoring to NL2Repo. [minimax-m3-blog]
 - **Measured independently.** Artificial Analysis: Terminal-Bench 2.1 65.2 (agreeing with MiniMax's 66.0) but
-  Terminal-Bench 4.0 only 2.0; the newer benchmark nearly defeats M3, as it did M2.7 (0.0) (M). M3 has no row on Scale's
-  SWE-Bench Pro V2 page, the tbench.ai board, Artificial Analysis's Coding Agent Index or METR's page. [aa-minimax-m3,
-  scale-swe-pro-v2, tbench-4]
+  Terminal-Bench 4.0 only 2.0; the newer benchmark nearly defeats M3, as it did M2.7 (0.0) (M). The tbench.ai
+  boards give M3 7.3 ± 2.7 on 4.0 and 7.6 ± 2.8 on 4.1 in mini-swe-agent, with no effort and no runner named [as-of
+  2026-12-22] (M). M3 has no row on Scale's SWE-Bench Pro V2 page, Artificial Analysis's Coding Agent Index or METR's
+  page. [aa-minimax-m3, scale-swe-pro-v2, tbench-40-dec22, tbench-41-dec22]
 - **Special-casing.** No MiniMax or independent finding on test special-casing or reward hacking was found.
 
 ### Long context and retrieval
@@ -238,8 +239,9 @@ discrimination) is the only stated policy. [minimax-m3-blog, minimax-m3-page, mi
 
 Independent (Artificial Analysis, index v4.3.2): Intelligence Index 29.2; Terminal-Bench 4.0 2.0; Terminal-Bench 2.1 65.2; IFBench
 82.9; AA-LCR 83.0; GPQA Diamond 92.9; HLE (no tools) 39.0; SciCode 47.1; CritPt 3.7; GDPval-AA 1245; MMMU-Pro 78.6; AA-Omniscience 1.4 with
-a 18.4% hallucination rate. No row on Scale's SWE-Bench Pro V2 page, the tbench.ai Terminal-Bench 4.0 board, Artificial Analysis's
-Coding Agent Index or METR's page.
+a 18.4% hallucination rate. No row on Scale's SWE-Bench Pro V2 page, Artificial Analysis's Coding Agent Index or METR's page.
+The tbench.ai boards: 7.3 ± 2.7 on Terminal-Bench 4.0 and 7.6 ± 2.8 on 4.1, mini-swe-agent [as-of 2026-12-22].
+[tbench-40-dec22, tbench-41-dec22]
 
 Maker-reported (MiniMax, internal infrastructure; thinking mode not stated): SWE-Bench Verified 80.5 (Claude Code with its
 default system prompt overridden, mean of 4 runs); SWE-Bench Pro 59.0 (Claude Code; published 2026-06-01, before Scale's V2
@@ -302,3 +304,5 @@ Every source id used above, with its URL, kind and the date it was read (2026-10
 - [aa-minimax-m2-7] https://artificialanalysis.ai/models/minimax-m2-7 (M, read 2026-10-03)
 - [willison-glm52] https://simonwillison.net/2026/jun/17/glm-52/ (A, read 2026-10-03)
 - [minimax-m21-news] https://www.minimax.io/news/minimax-m21 (L, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (M, rendered in a browser, read 2026-12-22)

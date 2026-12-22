@@ -134,8 +134,8 @@ results from Xiaomi's runs, CyberGym 95.1, MiMo Cyber Bench 77.2, ExploitGym 6.0
 
 ## Benchmarks
 
-Independent: Artificial Analysis Intelligence Index v4.3.2, 38 (reasoning, 240M output tokens) [aa-mimo-flash]. No Scale SWE-Bench Pro V2 row, Terminal-Bench 4.0 row, Coding Agent Index entry or METR entry
-[scale-swe-pro-v2] [metr-horizons] [tbench-4-leaderboard] [aa-coding-agents]. Maker-run (Xiaomi's table): Terminal-Bench 4.0 28.8, Terminal-Bench 2.1 87.6, DeepSWE v1.1 67.9, OSWorld-Verified 80.8, AutomationBench 52.3,
+Independent: Artificial Analysis Intelligence Index v4.3.2, 38 (reasoning, 240M output tokens) [aa-mimo-flash]. The tbench.ai boards give 16.1 ± 3.4 on both Terminal-Bench 4.0 and 4.1 in mini-swe-agent, below Xiaomi's own 28.8; they show no effort and do not name who ran a row [as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22]. No Scale SWE-Bench Pro V2 row, Coding Agent Index entry or METR entry
+[scale-swe-pro-v2] [metr-horizons] [aa-coding-agents]. Maker-run (Xiaomi's table): Terminal-Bench 4.0 28.8, Terminal-Bench 2.1 87.6, DeepSWE v1.1 67.9, OSWorld-Verified 80.8, AutomationBench 52.3,
 Toolathlon-Verified 73.6, CyberGym 95.1 [hf-mimo-flash].
 
 ## Open questions
@@ -166,3 +166,5 @@ Toolathlon-Verified 73.6, CyberGym 95.1 [hf-mimo-flash].
 - [mimo-tech-report] https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf (kind L, read 2026-10-03)
 - [hf-mimo-config] https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/raw/main/config.json (kind L, read 2026-10-03)
 - [aa-coding-agents] https://artificialanalysis.ai/agents/coding-agents (kind M, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, rendered in a browser, read 2026-12-22)

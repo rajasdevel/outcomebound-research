@@ -291,7 +291,7 @@ methods and covers only what changed [openai-61-card]. Numbers are OpenAI's.
 | --- | --- | --- | --- |
 | Artificial Analysis Intelligence Index v4.3.2 | 52 (51.8) | max; 51, 50, 48, 42 at xhigh, high, medium, low | [aa-model-gpt-6-1-sol] |
 | Artificial Analysis Coding Agent Index | 60 at max; 63 xhigh; 61 medium; 57 low | Codex | [aa-coding-agents] |
-| Terminal-Bench 4.0 (tbench.ai leaderboard) | no entry | | [tbench-4-0] |
+| Terminal-Bench, tbench.ai boards [as-of 2026-12-22] | 58.2 ± 3.1 (4.0), 60.9 ± 3.0 (4.1) | Codex, max; runner not named | [tbench-40-dec22] [tbench-41-dec22] |
 | Terminal-Bench 4.0 (Artificial Analysis Intelligence Index run) | 56.1 | max; harness not stated | [aa-index-v4-3] |
 | AA-Omniscience hallucination rate | 54.3% | max, lower is better | [aa-model-gpt-6-1-sol] |
 | AA-LCR v1.1 | 83.0% | max | [aa-model-gpt-6-1-sol] |
@@ -303,7 +303,7 @@ OSWorld 2.0 offline 71.4 at max [vellum-gpt-6-1-sol].
 
 ## Open questions
 
-- No independent coding benchmark beyond Artificial Analysis's; Scale, tbench.ai and METR list no 6.1 Sol run.
+- Scale and METR list no 6.1 Sol run. The tbench.ai boards do, without saying who ran it [as-of 2026-12-22].
 - Whether OpenAI's Astra-derived prompts transfer to this model; no per-model measurement exists.
 - How `text.verbosity` behaves on 6.1 Sol, and its image patch budgets; OpenAI's pages are silent.
 - Ultrafast throughput and end-to-end latency under a real tool workflow; the service documentation
@@ -352,3 +352,5 @@ Partial correction sources, read 2026-10-09 (L):
 - [openai-fast-mode-oct09] <https://developers.openai.com/api/docs/guides/fast-mode> (L, read 2026-10-09).
 
 - [cache-oct27] <https://developers.openai.com/api/docs/guides/prompt-caching> (L, read 2026-10-27).
+- [tbench-40-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (M, rendered in a browser, read 2026-12-22).
+- [tbench-41-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (M, rendered in a browser, read 2026-12-22).

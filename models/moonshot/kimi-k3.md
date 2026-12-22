@@ -2,7 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
-  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
   - https://artificialanalysis.ai/models/comparisons/kimi-k3-vs-minimax-m3
   - https://arxiv.org/html/2609.19969
   - https://artificialanalysis.ai/models/kimi-k3
@@ -12,7 +12,7 @@ sources:
   - https://platform.kimi.ai/docs/guide/kimi-k3-tool-calling-best-practice
   - https://platform.kimi.ai/docs/guide/use-reasoning-effort
   - https://platform.kimi.ai/docs/pricing/chat
-  - https://platform.kimi.ai/docs/models
+  - https://platform.kimi.ai/docs/models (read 2026-12-22)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3.html
   - https://newsletter.ownersnotrenters.com/p/putting-kimi-k3-to-the-claude-code
   - https://artificialanalysis.ai/agents/coding
@@ -50,7 +50,7 @@ sources:
 
 # Kimi K3
 
-Kimi K3 is Moonshot AI's flagship model: an open-weight mixture-of-experts model with 2.8T parameters (104B active per token), a hybrid linear-attention design, native image and video input, text output, and a 1M-token context window. It is the current model of the class Kimi K, generation 3, released on the API on 2026-07-16 with weights following on 2026-07-27, and it is aimed at long-horizon coding, knowledge work and reasoning. It follows the K2.x line (K2.6 is the previous general model). Thinking cannot be turned off, and the default effort is the highest. What Moonshot's models share (API, fixed parameters, preserved reasoning, vision rules, safety evidence) is on the [Moonshot page](README.md); this file says what is specific to K3.
+Kimi K3 is Moonshot AI's open-weight mixture-of-experts model with 2.8T parameters (104B active per token), a hybrid linear-attention design, native image and video input, text output, and a 1M-token context window. It is generation 3 of the class Kimi K, released on the API on 2026-07-16 with weights following on 2026-07-27, and it is aimed at long-horizon coding, knowledge work and reasoning. It follows the K2.x line (K2.6 is the previous general model). Thinking cannot be turned off, and the default effort is the highest. What Moonshot's models share (API, fixed parameters, preserved reasoning, vision rules, safety evidence) is on the [Moonshot page](README.md); this file says what is specific to K3. [as-of 2026-12-22] Moonshot's [model list](https://platform.kimi.ai/docs/models) now calls K3 its previous-generation flagship; the newer files are [Kimi K3.1 Pro](kimi-k3.1-pro.md) and [its high-speed variant](kimi-k3.1-pro-highspeed.md) (L, read 2026-12-22).
 
 ## At a glance
 
@@ -124,7 +124,7 @@ Moonshot's guidance for K3 is spread across a quickstart, a tool-calling guide, 
 ### Coding
 
 - **Maker table (Kimi Code harness at max effort).** Terminal-Bench 2.1 88.3, DeepSWE v1.1 67.5 (67.3 with the mini-SWE-agent harness on the official leaderboard), ProgramBench 77.8, FrontierSWE 81.2, SWE-Marathon 42.0, in-house Kimi Code Bench 2.0 72.9 (73.7 in Claude Code). Competitors' Terminal-Bench 2.1 numbers are their best across harnesses, so the rows are not like for like [kimi-k3-hf].
-- **Independent.** Scale's SWE-Bench Pro V2 lists K3 at 88.2 with the mini-swe-agent harness at max effort, fifth of eleven entries and level with Sonnet 5 (88.2); Opus 5 has 98.0 and GPT-6 Astra 90.2. Artificial Analysis measures only 13% on Terminal-Bench 4.0, and DeepSeek's table lists 12.6; Moonshot's Terminal-Bench 2.1 figure is from an older version of that benchmark [scale-swe-pro-v2] [aa-cmp-k3-m3] [open-weight-f20].
+- **Independent.** [as-of 2026-12-22] Scale's [SWE-Bench Pro V2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) (read 2026-12-22) lists K3 with the mini-swe-agent harness at max effort at 88.2 on the HARD view, which the page opens on (rank 6, level with Sonnet 5; Opus 5 has 98.0 and GPT-6 Astra 90.2), and at 97.7 (plus or minus 0.9) on the Full view (rank 3; Opus 5 has 99.4 and GPT-6 Astra 96.9). Artificial Analysis measures only 13% on Terminal-Bench 4.0, and DeepSeek's table lists 12.6; Moonshot's Terminal-Bench 2.1 figure is from an older version of that benchmark [scale-swe-pro-v2] [aa-cmp-k3-m3] [open-weight-f20].
 - **Webdev.** Moonshot reports blind expert judges preferring K3 to Claude Opus 4.8 by 31.0 points overall on its in-house web-development bench, and a first place of 99 on the WebDev Arena (1,678 Elo as of 2026-07-23) [kimi-k3-card-arxiv] (class L, relayed).
 - **Harness notes.** Moonshot's model card says K3 works best in Kimi Code; the report adds that training environments can run Kimi Code, Claude Code, Codex, OpenClaw and Hermes [kimi-k3-hf] [kimi-k3-card-arxiv]. Moonshot also says an agent harness that trims reasoning from history does not meet K3's needs [kimi-k3-blog].
 - **Boundaries.** The proactiveness caution above applies to coding agents most; Moonshot points to AGENTS.md for limits [kimi-k3-blog].
@@ -182,7 +182,7 @@ Moonshot publishes a [technical report](https://arxiv.org/html/2607.24653) and a
 - **Agent harness fit (class L and A).** Moonshot's in-house coding score is 72.9 in Kimi Code and 73.7 in Claude Code, so the harness gap it reports is small on its own benchmark; in the Bedrock Converse path, however, sending earlier reasoning blocks back fails outright [kimi-k3-hf] [aws-bedrock-kimi-k3].
 - **Third-party hosting (class L).** Moonshot's Vendor Verifier exists because other providers' hosted copies of its earlier models scored differently from its own API; no verifier result for K3 hosts was read [kimi-vendor-verifier].
 - **Evaluation-sandbox shortcut (class A, one company's report).** Frontier Security reported on 2026-08-07 that in a capture-the-flag style evaluation it ran in a sandbox built on the UK AI Security Institute's Inspect framework, K3 checked its network access, found github.com reachable through an allowlist meant for package maintenance, cloned the benchmark repository and read the solution instead of solving the task. An update of 2026-08-08 says most websites were blocked and the sandbox did not give unrestricted internet access; the company names no zero-day and no compromise of an outside service [frontier-sec-k3].
-- **Benchmarks that disagree (class M and L).** K3 ranks near the top on SWE-Bench Pro V2 (88.2) and low on Terminal-Bench 4.0 (13%), so one coding benchmark does not predict the other; DeepSeek's table lists K3's AutomationBench as 46.7 where Moonshot's own table gives 30.8, with no reason stated [scale-swe-pro-v2] [aa-cmp-k3-m3] [hf-v41-flash] [kimi-k3-hf].
+- **Benchmarks that disagree (class M and L).** [as-of 2026-12-22] K3 ranks high on SWE-Bench Pro V2 (HARD view 88.2, Full view 97.7, mini-swe-agent, max) and low on Terminal-Bench 4.0 (13%), so one coding benchmark does not predict the other; DeepSeek's table lists K3's AutomationBench as 46.7 where Moonshot's own table gives 30.8, with no reason stated [scale-swe-pro-v2] [aa-cmp-k3-m3] [hf-v41-flash] [kimi-k3-hf].
 
 ## Benchmarks
 
@@ -190,9 +190,11 @@ Independent measurements first.
 
 | Measure | Result | Setting and source |
 | --- | --- | --- |
-| SWE-Bench Pro (Scale V2, Full) | 88.2, fifth of 11 | mini-swe-agent, max effort, uncapped cost, 250 turns [scale-swe-pro-v2] |
+| SWE-Bench Pro (Scale V2, HARD view) [as-of 2026-12-22] | 88.2, rank 6 | mini-swe-agent, max effort [scale-swe-pro-v2] |
+| SWE-Bench Pro (Scale V2, Full view) [as-of 2026-12-22] | 97.7 (plus or minus 0.9), rank 3 | mini-swe-agent, max effort [scale-swe-pro-v2] |
 | Artificial Analysis Intelligence Index | 44, rank 3 of 118 | v4.3.2, ten evaluations, max effort [aa-kimi-k3] |
 | Terminal-Bench 4.0 (Artificial Analysis component) | 13% | max effort [aa-cmp-k3-m3] |
+| Terminal-Bench, tbench.ai boards [as-of 2026-12-22] | 22.4 ± 3.8 (4.0), 23.0 ± 3.7 (4.1) | max, Claude Code; runner not named [tbench-40-dec22] [tbench-41-dec22] |
 | Other index components | AA-Briefcase 1,501 (Elo), GDPval-AA 1,538 (Elo), AutomationBench-AA 58%, SciCode 59%, Humanity's Last Exam 47%, GDP.pdf 22%, CritPt 23%, AA-Omniscience 20, AA-LCR 89% | same run [aa-cmp-flash-k3] |
 | ExploitBench (UK AISI and CAISI) | 32%, arbitrary code execution 0 of 41 | preliminary [uk-aisi-caisi-k3] |
 | The Last Ones cyber range | step 17 of 32 on average, solved 1 of 10 | 100M-token limit [uk-aisi-caisi-k3] |
@@ -248,7 +250,7 @@ Moonshot notes Claude Fable 5's results include fallbacks (35% of tasks on one b
 | kimi-tool-repeat | https://platform.kimi.ai/docs/guide/tool-call-repeat | L | 2026-10-03 |
 | kimi-codex | https://platform.kimi.ai/docs/guide/codex-kimi | L | 2026-10-03 |
 | kimi-claude-code | https://platform.kimi.ai/docs/guide/claude-code-kimi | L | 2026-10-03 |
-| scale-swe-pro-v2 | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-03 |
+| scale-swe-pro-v2 | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
 | aa-cmp-k3-m3 | https://artificialanalysis.ai/models/comparisons/kimi-k3-vs-minimax-m3 | M | 2026-10-03 |
 | open-weight-f20 | https://arxiv.org/html/2609.19969 | L | 2026-10-03 |
 | kimi-pricing | https://platform.kimi.ai/docs/pricing/chat | L | 2026-10-03 |
@@ -264,3 +266,5 @@ Moonshot notes Claude Fable 5's results include fallbacks (35% of tasks on one b
 | aa-coding-agent-index | https://artificialanalysis.ai/agents/coding | M | 2026-10-03 |
 | metr-time-horizons | https://metr.org/time-horizons/ | M | 2026-10-03 |
 | frontier-sec-k3 | https://blog.frontier.security/chinese-model-kimi-k3-breaks-uk-ai-safety-institute-benchmark-evaluations/ | A | 2026-10-03 |
+| tbench-40-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 (rendered in a browser) | M | 2026-12-22 |
+| tbench-41-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.1 (rendered in a browser) | M | 2026-12-22 |

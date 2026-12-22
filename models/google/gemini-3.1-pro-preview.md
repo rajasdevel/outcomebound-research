@@ -145,7 +145,7 @@ Independent:
 
 Maker-reported (Google, February 2026 card, high effort): the values in the system-card section [L: gemini-3-1-pro-card].
 
-No Terminal-Bench 4.0 row, no SWE-Bench Pro V2 row and no Coding Agent Index value was found.
+The tbench.ai boards give 2.7 percent plus or minus 1.7 on both Terminal-Bench 4.0 and 4.1, at high in Antigravity CLI; they do not name who ran a row [as-of 2026-12-22] [M: tbench-40-dec22, tbench-41-dec22]. No SWE-Bench Pro V2 row and no Coding Agent Index value was found.
 
 ## Open questions
 
@@ -184,3 +184,5 @@ Each source id used above, its kind (M independent measurement, L maker, A pract
 - gemini-f14 (L, read 2026-10-03): https://ai.google.dev/gemini-api/docs/function-calling
 - gemini-models-page (L, read 2026-10-03): https://ai.google.dev/gemini-api/docs/models
 - gemini-3-1-pro-eval (L, read 2026-10-03): https://storage.googleapis.com/deepmind-media/gemini/gemini_3-1_pro_model_evaluation.pdf
+- tbench-40-dec22 (M, rendered in a browser, read 2026-12-22): https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- tbench-41-dec22 (M, rendered in a browser, read 2026-12-22): https://www.tbench.ai/leaderboard/terminal-bench/4.1

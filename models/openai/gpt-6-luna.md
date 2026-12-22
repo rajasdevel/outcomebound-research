@@ -137,8 +137,9 @@ about half that model's token price, and it is one of the models in OpenAI's GPT
 ### Coding
 
 - On 2026-10-03, Artificial Analysis rated Luna below Sol and Astra on its Coding Agent Index (41 against
-  57 and 62); Luna had no row on Scale's SWE-Bench Pro V2 or the tbench.ai leaderboard [aa-coding-agents] [scale-swe-pro-v2]
-  [tbench-4-0].
+  57 and 62); Luna had no row on Scale's SWE-Bench Pro V2 [aa-coding-agents] [scale-swe-pro-v2]. The tbench.ai
+  boards give it 16.4 ± 2.7 on Terminal-Bench 4.0 and 15.2 ± 2.7 on 4.1 [as-of 2026-12-22]
+  [tbench-40-dec22] [tbench-41-dec22].
 - The card puts Luna at High for cyber capability, below GPT-6 Sol on every cyber evaluation (ExploitBench
   43.4%, SEC-Bench Pro 34.2%, ExploitGym 11.6%, none of the internal recent-vulnerability tasks)
   [openai-astra-card].
@@ -250,7 +251,8 @@ of a result.
 | Terminal-Bench 4.0 (Coding Agent Index run) | 15.2 | Codex, max | [aa-coding-agents] |
 | AA-Omniscience hallucination rate | 76.7% | max, lower is better | [aa-model-gpt-6-luna] |
 | AA-LCR v1.1 | 83.3% | max | [aa-model-gpt-6-luna] |
-| SWE-Bench Pro V2 (Scale), tbench.ai, METR | no entry | | [scale-swe-pro-v2] [tbench-4-0] [metr-time-horizons] |
+| Terminal-Bench, tbench.ai boards [as-of 2026-12-22] | 16.4 ± 2.7 (4.0), 15.2 ± 2.7 (4.1) | Codex, max; runner not named | [tbench-40-dec22] [tbench-41-dec22] |
+| SWE-Bench Pro V2 (Scale), METR | no entry | | [scale-swe-pro-v2] [metr-time-horizons] |
 
 ## Open questions
 
@@ -259,7 +261,7 @@ of a result.
   multi-agent orchestration (preview) for it [ms-foundry-models].
 - Whether the shorter deliverables can be fixed by naming required elements; the GPT-5.6 guide recommends it
   but no source tests it on Luna.
-- Whether current independent SWE-Bench Pro V2, tbench.ai or METR results exist. The 2026-10-03
+- Whether current independent SWE-Bench Pro V2 or METR results exist. The 2026-10-03
   observations above do not establish that no other runs exist.
 
 ## Sources
@@ -308,3 +310,5 @@ Partial verification sources, read 2026-11-03:
   <https://artificialanalysis.ai/models/gpt-6-luna-high>,
   <https://artificialanalysis.ai/models/gpt-6-luna-medium>,
   <https://artificialanalysis.ai/models/gpt-6-luna-low> (M).
+- [tbench-40-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (M, rendered in a browser, read 2026-12-22).
+- [tbench-41-dec22] <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (M, rendered in a browser, read 2026-12-22).

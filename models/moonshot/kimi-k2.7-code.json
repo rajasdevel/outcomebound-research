@@ -6,7 +6,7 @@
   "class": "Kimi K Code",
   "generation": "2.7",
   "released": null,
-  "status": "ga",
+  "status": "deprecated",
   "retires": null,
   "weights": "open (Modified MIT)",
   "access": [
@@ -164,7 +164,7 @@
     {
       "id": "kimi-models",
       "url": "https://platform.kimi.ai/docs/models",
-      "read": "2026-10-03",
+      "read": "2026-12-22",
       "kind": "L",
       "quote": null
     },
@@ -340,6 +340,7 @@
     "reasoning default and levels: none documented beyond forced on.",
     "Maker rows (Kimi Code Bench v2, ProgramBench, MLS Bench Lite, Kimi Claw 24/7 Bench, MCP Atlas, MCP Mark Verified): Moonshot's own runs with thinking on at temperature 1.0, top-p 0.95; Kimi Code Bench v2 and Kimi Claw 24/7 Bench are in-house sets.",
     "max_output: Moonshot gives no separate output limit; its troubleshooting page says output is bounded by 262,144 tokens minus the prompt, and the card uses that ceiling.",
-    "system_card: Moonshot publishes no system card or technical report for K2.7 Code; the Hugging Face card is its only document."
+    "system_card: Moonshot publishes no system card or technical report for K2.7 Code; the Hugging Face card is its only document.",
+    "retires: Moonshot expects to deprecate the id in late December 2026 and names no day [kimi-models]"
   ]
 }

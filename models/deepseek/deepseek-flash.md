@@ -116,7 +116,8 @@ DeepSeek publishes no prompt-writing guide for V4.1-Flash; the [prompting-guides
 - **Harness spread (DeepSeek's table).** At max effort the same weights score differently by scaffold. DeepSWE v1.1: mini-SWE 74.2, DeepSeek Harness minimal 72.6, standard 70.5, PTC 67.6, Claude Code 69.8, Pi 66.2, Codex 65.6, OpenCode 65.5. Terminal-Bench 2.1: DeepSeek Harness minimal 90.6, mini-SWE 90.3, Claude Code 88.0, Pi 86.1, standard and PTC 85.8, OpenCode 85.0, Codex 84.1 [hf-v41-flash] (class L; DeepSWE ran each task 8 times, Terminal-Bench 3 times, no network access for Terminal-Bench). The simplest harnesses (one bash tool) scored highest.
 - **Mini-SWE's rules.** DeepSeek's port of mini-swe-agent has a single bash tool, requires a tool call on every turn and ends on a submission marker [deepseek-v41-paper].
 - **Claude Code and Codex.** DeepSeek's Claude Code page sets effort to max, an auto-compact window of 786,432 tokens, the 1M-context suffix for the main, opus and sonnet slots, and no suffix for haiku and subagents. Its Codex script offers this model as option 1 and declares image input [deepseek-claude-code] [deepseek-codex].
-- **Independent.** Artificial Analysis measures 27% on Terminal-Bench 4.0 against DeepSeek's own 31.2; the leaders in DeepSeek's table score 51.8 (Claude Opus 5) and 39.9 (GPT-5.6 Sol) [aa-cmp-flash-k3] [hf-v41-flash]. Enclave's vendor-run hacking benchmark had the model compromise all 11 vulnerable targets (cost $4.65, 266.2M of 268.3M input tokens cached) while four fixed controls stayed secure; six runs used the planned weakness and five used extra routes the vulnerable builds allowed [enclave-flash] (class M, vendor-run).
+- **Independent, newer revisions [as-of 2026-12-22].** The tbench.ai boards, in Claude Code at `max`, give revision 1214 57.0 ± 3.6 on Terminal-Bench 4.1 and list no 4.0 row for it. Revision 1017 has 40.0 ± 3.7 on 4.0 and 38.5 ± 3.8 on 4.1. The boards do not name who ran a row [tbench-41-dec22] [tbench-40-dec22].
+- **Independent, September revision.** Artificial Analysis measures 27% on Terminal-Bench 4.0 against DeepSeek's own 31.2; the leaders in DeepSeek's table score 51.8 (Claude Opus 5) and 39.9 (GPT-5.6 Sol) [aa-cmp-flash-k3] [hf-v41-flash]. Enclave's vendor-run hacking benchmark had the model compromise all 11 vulnerable targets (cost $4.65, 266.2M of 268.3M input tokens cached) while four fixed controls stayed secure; six runs used the planned weakness and five used extra routes the vulnerable builds allowed [enclave-flash] (class M, vendor-run).
 
 ### Long context and retrieval
 
@@ -179,6 +180,7 @@ Independent measurements first.
 | --- | --- | --- |
 | Artificial Analysis Intelligence Index | 39, rank 8 of 118 | v4.3.2, ten evaluations, max effort [aa-flash] |
 | Terminal-Bench 4.0 (Artificial Analysis component) | 27% | max variant [aa-cmp-flash-k3] |
+| Terminal-Bench 4.1, tbench.ai board [as-of 2026-12-22] | 57.0 ± 3.6 | revision 1214, max, Claude Code; runner not named [tbench-41-dec22] |
 | AA-LCR v1.1 | 84% | same run |
 | AA-Omniscience | -5 | same run |
 | Other index components | AA-Briefcase 1,421 (Elo), GDPval-AA 1,600 (Elo), AutomationBench-AA 69%, SciCode 52%, Humanity's Last Exam 39%, GDP.pdf 13%, CritPt 14% | same run [aa-cmp-flash-k3] |
@@ -242,3 +244,5 @@ Kimi K3 and Claude Opus 5 columns are DeepSeek's own entries for other makers' m
 | scale-swe-pro-v2 | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-10-03 |
 | metr-time-horizons | https://metr.org/time-horizons/ | M | 2026-10-03 |
 | aa-coding-agent-index | https://artificialanalysis.ai/agents/coding | M | 2026-10-03 |
+| tbench-40-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 (rendered in a browser) | M | 2026-12-22 |
+| tbench-41-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.1 (rendered in a browser) | M | 2026-12-22 |

@@ -160,6 +160,10 @@ the run and `indexScore` gives the score as a fraction. The page labels the curr
 and names Terminal-Bench 4.1, while the data attached to these rows labels the component
 Terminal-Bench v4 without the minor version. [M, aa-model, aa-tbench-4-0, aa-coding-agents]
 
+The tbench.ai board for Terminal-Bench 4.1 gives this model 62.1% ± 2.3 in Codex at `max`; it does
+not name who ran the row. The 4.0 board has no row for it. [as-of 2026-12-22]
+[M, tbench-41-dec22, tbench-40-dec22]
+
 In OpenAI's internal GDPval v2 evaluation of professional workflows, this model scored
 6.2 percentage points above GPT-6 Astra. The launch prose gives the difference.
 [L, launch]
@@ -169,8 +173,8 @@ In OpenAI's internal GDPval v2 evaluation of professional workflows, this model 
 - OpenAI's server default for effort remains unverified. Its migration guide recommends `medium`,
   which is also the default in Artificial Analysis metadata. [gpt62-guide, reasoning-guide, aa-model]
 - Scale's public SWE-Bench Pro V2 leaderboard and METR's Time Horizon 1.1 data have no result
-  for this model on the read date. The Terminal-Bench host's 4.0 view did not yield a verified row.
-  [scale-swe-pro-v2, metr-horizons, metr-horizon-data, tbench-4-0]
+  for this model on the read date.
+  [scale-swe-pro-v2, metr-horizons, metr-horizon-data]
 - Public Google Cloud availability, and access through Microsoft Foundry or Amazon Bedrock,
   remain unverified here. OpenAI lists Google Cloud as private preview. [model-page]
 
@@ -197,3 +201,5 @@ In OpenAI's internal GDPval v2 evaluation of professional workflows, this model 
 | metr-horizons | https://metr.org/time-horizons/ | M | 2026-11-24 |
 | metr-horizon-data | https://metr.org/assets/benchmark_results_1_1.yaml | M | 2026-11-24 |
 | aa-model | https://artificialanalysis.ai/models/gpt-6-2-astra | M | 2026-11-24 |
+| tbench-40-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 (rendered in a browser) | M | 2026-12-22 |
+| tbench-41-dec22 | https://www.tbench.ai/leaderboard/terminal-bench/4.1 (rendered in a browser) | M | 2026-12-22 |

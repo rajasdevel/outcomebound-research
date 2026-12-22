@@ -14,9 +14,9 @@ sources:
   - https://ai.google.dev/gemini-api/docs/function-calling
   - https://ai.google.dev/gemini-api/docs/computer-use
   - https://ai.google.dev/gemini-api/docs/changelog
-  - https://ai.google.dev/gemini-api/docs/antigravity-agent
+  - https://aistudio.google.com/docs/antigravity-agent (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0
-  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
   - https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
   - https://ai.google.dev/gemini-api/docs/pricing
   - https://ai.google.dev/gemini-api/docs/structured-output
@@ -31,11 +31,13 @@ sources:
   - https://ai.google.dev/gemini-api/docs/changelog (read 2026-10-31)
   - https://ai.google.dev/gemini-api/docs/computer-use (read 2026-10-31)
   - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash (read 2026-10-31)
+  - https://ai.google.dev/gemini-api/docs/models (read 2026-12-22)
+  - https://ai.google.dev/gemini-api/docs/computer-use (read 2026-12-22)
 ---
 
 # Gemini 3.8 Flash
 
-Gemini 3.8 Flash is Google's current Flash-class model (generation 3.8), generally available since 2026-09-02. It is built on Gemini 3.7 Flash and is aimed at long software-engineering tasks, autonomous agents and enterprise workflows; it is the default model of Google's Antigravity managed agent. It succeeds 3.7 Flash as the Flash model Google recommends [L: gemini-latest-model, gemini-3-8-flash-card, google-3-8-flash-blog]. [as-of 2026-10-31] On the Gemini API, 3.7 Flash is deprecated since 2026-10-08, and requests to `gemini-3.7-flash` now run on 3.8 Flash [L: gemini-changelog-october-31].
+Gemini 3.8 Flash is a Google Flash-class model (generation 3.8), generally available since 2026-09-02. It is built on Gemini 3.7 Flash and is aimed at long software-engineering tasks, autonomous agents and enterprise workflows. It succeeded 3.7 Flash as the Flash model Google recommends [L: gemini-latest-model, gemini-3-8-flash-card, google-3-8-flash-blog]. [as-of 2026-10-31] On the Gemini API, 3.7 Flash is deprecated since 2026-10-08, and requests to `gemini-3.7-flash` now run on 3.8 Flash [L: gemini-changelog-october-31]. [as-of 2026-12-22] Google's [models page](https://ai.google.dev/gemini-api/docs/models) (read 2026-12-22) now calls 3.8 Flash its previous-generation Flash model, and the default of the Antigravity managed agent is [Gemini 4 Hydrogen](gemini-4-hydrogen.md) [L: gemini-models-dec22, gemini-antigravity-agent].
 
 Evidence tags: L is Google's own text, M is an independent measurement, A is one practitioner's or outlet's account. Family-wide guidance lives in [the Google README](README.md); this file says what is specific to 3.8 Flash.
 
@@ -97,15 +99,15 @@ The family defaults apply (direct answers; ask for conversation or detail). Arti
 
 Function calling follows the family rules in [README.md](README.md#tools-and-agents): every function response carries the call id and name; multimodal results go inside the response; extra instructions go at the end of the response text after a blank line; the 3.8 migration list also warns that required text before a tool call can produce Malformed_Function_Call, and gives the dedicated update-function workaround [L: gemini-latest-model, gemini-f14].
 
-Computer use: [as-of 2026-10-31] the computer-use tool is generally available on the Gemini API since 2026-10-30, in the Interactions and GenerateContent APIs, and Google names 3.8 Flash as the recommended model for it [L: gemini-changelog-october-31, gemini-computer-use-october-31]. The Agent Platform model page lists computer use as supported for 3.8 Flash, with no preview mark; no Agent Platform GA notice for the tool was found [L: gemini-cloud-3-8-flash-october-31]. Google's card gives OSWorld-2.0 at 59.0 percent (partial score, batch tool enabled), against 50.6 percent for 3.7 Flash [L: gemini-3-8-flash-card].
+Computer use: [as-of 2026-10-31] the computer-use tool is generally available on the Gemini API since 2026-10-30, in the Interactions and GenerateContent APIs [L: gemini-changelog-october-31, gemini-computer-use-october-31]. [as-of 2026-12-22] The [computer-use page](https://ai.google.dev/gemini-api/docs/computer-use) (read 2026-12-22) lists 3.8 Flash as a previous-generation model that supports the tool, listed after four newer models [L: gemini-computer-use-dec22]. The Agent Platform model page lists computer use as supported for 3.8 Flash, with no preview mark; no Agent Platform GA notice for the tool was found [L: gemini-cloud-3-8-flash-october-31]. Google's card gives OSWorld-2.0 at 59.0 percent (partial score, batch tool enabled), against 50.6 percent for 3.7 Flash [L: gemini-3-8-flash-card].
 
-Agents: 3.8 Flash is the default model of the Antigravity managed agent, whose id antigravity-preview-09-2026 replaced the 05-2026 id that shuts down on 2026-10-05; the underlying model can be changed in the agent configuration, and a token budget can be set [L: gemini-changelog, gemini-antigravity-agent]. Google describes the model as reducing failed loops in multi-step planning; no independent measurement of loops or failed runs for 3.8 Flash was found [L: gemini-latest-model].
+Agents: [as-of 2026-12-22] the [Antigravity managed agent](https://aistudio.google.com/docs/antigravity-agent) (id antigravity-preview-09-2026, read 2026-12-22) defaults to Gemini 4 Hydrogen and lists 3.8 Flash as a model that can be chosen in the agent configuration, and a token budget can be set [L: gemini-antigravity-agent]. Google describes the model as reducing failed loops in multi-step planning; no independent measurement of loops or failed runs for 3.8 Flash was found [L: gemini-latest-model].
 
 Independent agent results: Artificial Analysis attributes most of the model's three-point index gain over 3.7 Flash to agentic evaluations, including a 12-point rise on tau3-Banking to 45 percent [M: aa-gemini-3-8-flash-article]. On the Terminal-Bench 4.0 leaderboard the model scores 19.1 percent (plus or minus 3.4, 330 trials, mini-SWE-agent, high effort), rank 23 among 27 rows; the top row is 58.2 percent [M: tbench-4-leaderboard]. Google's own card prints the same 19.1 next to 51.8 for Claude Opus 5 and 37.3 for GPT-5.6 Sol [L: gemini-3-8-flash-card]. On Terminal-Bench 2.1, an easier suite, the card reports 89.4 percent.
 
 ### Coding
 
-Independent: DeepSWE v1.1 at high effort scores 74 percent (plus or minus 1) on Datacurve's leaderboard, level with GPT-6 Astra at xhigh (74, plus or minus 3) and Claude Opus 5 at max (74, plus or minus 4); Datacurve runs every model on mini-swe-agent [M: deepswe-leaderboard]. Scale's SWE-Bench Pro V2 page (642 tasks, a locked protocol, web tools off) has two views. Its default HARD view lists the model at 58.8 percent under mini-swe-agent at high effort, ninth of eleven rows; its Full view lists 94.86 percent (plus or minus 1.46), seventh of ten rows, with every model there between 89.88 and 99.4 percent. The two views are not comparable with each other [M: scale-swe-pro-v2].
+Independent: DeepSWE v1.1 at high effort scores 74 percent (plus or minus 1) on Datacurve's leaderboard, level with GPT-6 Astra at xhigh (74, plus or minus 3) and Claude Opus 5 at max (74, plus or minus 4); Datacurve runs every model on mini-swe-agent [M: deepswe-leaderboard]. [as-of 2026-12-22] Scale's [SWE-Bench Pro V2 page](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) (read 2026-12-22; 642 tasks, a locked protocol, web tools off) has two views of 18 rows each. The HARD view, which the page opens on, lists the model at 58.8 percent under mini-swe-agent at high effort (rank 14); the Full view lists 94.86 percent (plus or minus 1.46, rank 9), with every model there between 87.23 and 99.4 percent. The two views are not comparable with each other [M: scale-swe-pro-v2].
 
 Google's own figures: the card reports DeepSWE v1.1 at 73.7 percent and Terminal-Bench 2.1 at 89.4 percent [L: gemini-3-8-flash-card]. Google's methodology PDF says both were computed by Google: DeepSWE with the mini-swe-agent harness at high thinking, Terminal-Bench 2.1 with the default Terminus 2 harness [L: gemini-3-8-flash-eval]. Google Cloud's developer guide gives Terminal-Bench 2.1 at 90.8 percent, SWE-Bench Pro at 61.6 percent, SWE-Atlas at 51.9 percent and tau3-bench Banking at 38.1 percent for the same model, without settings [L: gemini-cloud-guide-3-8].
 
@@ -158,9 +160,9 @@ Not reported in the card for 3.8 Flash: prompt-injection or agentic-safety figur
 Independent:
 
 - Artificial Analysis Intelligence Index v4.3.2: 41 (high); launch-day version: 59 high, 57 medium, 52 low [M: aa-gemini-3-8-flash-page, aa-gemini-3-8-flash-article].
-- Terminal-Bench 4.0: 19.1 percent plus or minus 3.4 (high, mini-SWE-agent, 330 trials) [M: tbench-4-leaderboard].
+- Terminal-Bench 4.0: 19.1 percent plus or minus 3.4 (high, mini-SWE-agent, 330 trials) [M: tbench-4-leaderboard]. The 4.1 board gives 18.2 plus or minus 3.4 in the same setting [as-of 2026-12-22] [M: tbench-41-dec22].
 - DeepSWE v1.1: 74 percent plus or minus 1 (high; Datacurve, updated 2026-09-22) [M: deepswe-leaderboard].
-- SWE-Bench Pro V2 (Scale): 58.8 percent on the HARD view and 94.86 percent (plus or minus 1.46) on the Full view (high, mini-swe-agent) [M: scale-swe-pro-v2].
+- SWE-Bench Pro V2 (Scale): 58.8 percent on the HARD view and 94.86 percent (plus or minus 1.46) on the Full view (high, mini-swe-agent) [as-of 2026-12-22] [M: scale-swe-pro-v2].
 - tau3-Banking: 45 percent (Artificial Analysis, launch-day index) [M: aa-gemini-3-8-flash-article].
 
 Maker-reported (Google): DeepSWE v1.1 73.7 (mini-swe-agent, high); Terminal-Bench 2.1 89.4 (card, Terminus 2) or 90.8 (Cloud guide, settings not stated); SWE-Bench Pro 61.6 (Cloud guide, subset and settings not stated); OSWorld-2.0 59.0 (partial score, batch tool enabled); HLE-Verified 54.9; CharXiv Reasoning 86.2 (no tools); LVBench 87.8 agentic [L: gemini-3-8-flash-card, gemini-3-8-flash-eval, gemini-cloud-guide-3-8].
@@ -190,9 +192,11 @@ Each source id used above, its kind (M independent measurement, L maker, A pract
 - gemini-f14 (L, read 2026-10-03): https://ai.google.dev/gemini-api/docs/function-calling
 - gemini-computer-use (L, read 2026-10-03): https://ai.google.dev/gemini-api/docs/computer-use
 - gemini-changelog (L, read 2026-10-03): https://ai.google.dev/gemini-api/docs/changelog
-- gemini-antigravity-agent (L, read 2026-10-03): https://ai.google.dev/gemini-api/docs/antigravity-agent
+- gemini-antigravity-agent (L, read 2026-12-22): https://aistudio.google.com/docs/antigravity-agent
+- gemini-models-dec22 (L, read 2026-12-22): https://ai.google.dev/gemini-api/docs/models
+- gemini-computer-use-dec22 (L, read 2026-12-22): https://ai.google.dev/gemini-api/docs/computer-use
 - tbench-4-leaderboard (M, read 2026-10-03): https://www.tbench.ai/leaderboard/terminal-bench/4.0
-- scale-swe-pro-v2 (M, read 2026-10-03): https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
+- scale-swe-pro-v2 (M, read 2026-12-22): https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
 - gemini-cli-sunset-blog (L, read 2026-10-03): https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/
 - gemini-pricing (L, read 2026-10-03): https://ai.google.dev/gemini-api/docs/pricing
 - gemini-structured-output (L, read 2026-10-03): https://ai.google.dev/gemini-api/docs/structured-output
@@ -210,3 +214,4 @@ Read 2026-10-31:
 - gemini-changelog-october-31 (L, read 2026-10-31): https://ai.google.dev/gemini-api/docs/changelog
 - gemini-computer-use-october-31 (L, read 2026-10-31): https://ai.google.dev/gemini-api/docs/computer-use
 - gemini-cloud-3-8-flash-october-31 (L, read 2026-10-31): https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash
+- tbench-41-dec22 (M, rendered in a browser, read 2026-12-22): https://www.tbench.ai/leaderboard/terminal-bench/4.1

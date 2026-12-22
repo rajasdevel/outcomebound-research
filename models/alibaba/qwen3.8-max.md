@@ -260,7 +260,9 @@ Independent first: Artificial Analysis Intelligence Index v4.3.2, 45 (0902 snaps
 [aa-qwen3-8-max]; Artificial Analysis Coding Agent Index v1.5, 43.3 in Claude Code [aa-coding-agents];
 Terminal-Bench 4.0 38.9% and Terminal-Bench 2.1 88.8% on Artificial Analysis's own harness, read from chart data
 [aa-qwen3-8-max]; v4.1 launch-snapshot figures of 58 (Intelligence) and 58 (Agentic), not comparable with v4.3.2
-[nyu-rits]; MathArena ArXivMath Overall 67.59% and BrokenArXiv 48.71% [matharena-max]. Scale SWE-Bench Pro V2 and
+[nyu-rits]; MathArena ArXivMath Overall 67.59% and BrokenArXiv 48.71% [matharena-max]. The tbench.ai boards
+give the 0902 snapshot 27.0 ± 3.8 on Terminal-Bench 4.0 and 27.0 ± 3.9 on 4.1, in Claude Code at `max`, without naming who ran it
+[as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22]. Scale SWE-Bench Pro V2 and
 METR list no Max entry [scale-swe-pro-v2] [metr-horizons]. Maker-run (Claude Code unless stated): Terminal-Bench 2.1
 86.6, SWE-bench Pro 67.7 (refined set), DeepSWE 1.1 56.6, NL2Repo-Bench 55.9, FrontierSWE 73.5, PaperBench 93.0
 (Code-Dev, judged by Claude Opus 4.6), CoWorkBench 74.8 (in-house), Toolathlon Verified 72.5, GPQA Diamond 92.6,
@@ -316,3 +318,5 @@ is the 2026-08-03 build, not the 0902 snapshot [hf-qwen3-8-2-4t].
 - [qwencloud-prompting] https://docs.qwencloud.com/developer-guides/accuracy-tuning/text-generation (kind L, read 2026-10-03)
 - [qwen-trend]: a ledger record in `_evidence/` with no URL; kind F (forecast) or O (own note)
 - [qwen-next]: a ledger record in `_evidence/` with no URL; kind F (forecast) or O (own note)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, rendered in a browser, read 2026-12-22)

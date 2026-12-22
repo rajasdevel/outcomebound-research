@@ -1,8 +1,9 @@
 ---
 last_checked: 2026-10-31
-volatility: VOLATILE (a public-preview model: its status, prices, served checkpoint and guidance can change; the technical report is not yet published)
+volatility: VOLATILE (a recent model: its prices, served checkpoint and guidance can change; the technical report was not published at the last full read)
 sources:
   - https://docs.mistral.ai/models/mistral-large-4-0 (read 2026-10-31)
+  - https://docs.mistral.ai/llms/models/mistral-large-4-0/llms.txt (read 2026-12-22)
   - https://mistral.ai/news/mistral-large-4-oss/ (read 2026-10-31)
   - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B (read 2026-10-31)
   - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE (read 2026-10-31)
@@ -28,7 +29,8 @@ Mistral Large 4 is a mixture-of-experts model with about 1 trillion parameters a
 the Mistral Large class. It combines instruction following, reasoning, coding and agent work in one set of weights, with
 three effort levels. It replaces Mistral Large 3 and, as the deprecation table names it, Mistral Medium 3.5. It entered
 public preview on Mistral's API on 2026-10-06, and Mistral published improved open weights on 2026-10-29 under its
-Mistral Ecosystem Open-Weight License. Rules shared by Mistral's models are on the [Mistral page](README.md); this file
+Mistral Ecosystem Open-Weight License. Mistral's model page now gives its status as GA, adds the id `mistral-large-latest`
+and dates the release 2026-10-05 [as-of 2026-12-22] [mistral-large-4-page-dec22]. Rules shared by Mistral's models are on the [Mistral page](README.md); this file
 says what is specific to Large 4.
 
 ## At a glance
@@ -221,8 +223,10 @@ Independent (Artificial Analysis, class M):
   SWE-Atlas-QnA 58.9) and 35.4 at `medium` [aa-coding-agents].
 - Terminal-Bench 4.0 inside the Intelligence Index: 24.7 at `high`. This is a different setup from the Coding Agent
   Index run, so the two Terminal-Bench numbers are not comparable [aa-large-4].
-- Scale's SWE-Bench Pro (public V2), METR's time horizons and the tbench.ai Terminal-Bench 4.0 board hold no entry for
-  it on 2026-10-31 [scale-swe-pro-v2, metr-horizons, tbench-4-leaderboard].
+- Scale's SWE-Bench Pro (public V2) and METR's time horizons held no entry for it on 2026-10-31 [scale-swe-pro-v2,
+  metr-horizons].
+- tbench.ai boards, Claude Code at `max`: 27.9% ± 3.9 on Terminal-Bench 4.0 and 27.6% ± 3.9 on 4.1. The board does not name who ran a row.
+  An earlier version of this file said there was no entry. [as-of 2026-12-22] M [tbench-40-dec22, tbench-41-dec22]
 
 Maker-reported (Mistral's launch post and card, class L): FrontierCode 2.0 (Cognition's private benchmark) 19.7%;
 Terminal-Bench 4.0 41%, which Mistral says is 13 points above the preview with 30% fewer output tokens; Artificial
@@ -261,3 +265,6 @@ Read on 2026-10-31 unless a line says otherwise; kinds L lab, M independent meas
 - [scale-swe-pro-v2] Scale SWE-Bench Pro (public V2) leaderboard. M. https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
 - [metr-horizons] METR time horizons. M. https://metr.org/time-horizons/
 - [tbench-4-leaderboard] Terminal-Bench 4.0 leaderboard. M. https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- [tbench-40-dec22] Terminal-Bench 4.0 leaderboard, rendered in a browser, read 2026-12-22. M. https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- [tbench-41-dec22] Terminal-Bench 4.1 leaderboard, rendered in a browser, read 2026-12-22. M. https://www.tbench.ai/leaderboard/terminal-bench/4.1
+- [mistral-large-4-page-dec22] Mistral Large 4 model page, read 2026-12-22. L. https://docs.mistral.ai/llms/models/mistral-large-4-0/llms.txt

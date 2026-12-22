@@ -2,8 +2,9 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
-  - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-12-20)
-  - https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon (read 2026-12-20)
+  - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon (read 2026-10-31)
   - https://aistudio.google.com/docs/whats-new-gemini-4-carbon#migrate-from-gemini-4-argon (read 2026-12-20)
   - https://aistudio.google.com/docs/pricing#gemini-4-argon (read 2026-12-01)
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
@@ -24,7 +25,6 @@ sources:
   - https://ai.google.dev/gemini-api/docs/changelog (read 2026-10-31)
   - https://deepmind.google/models/model-cards/gemini-4-argon/ (read 2026-10-31)
   - https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes (read 2026-10-31)
-  - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon (read 2026-10-31)
   - https://ai.google.dev/gemini-api/docs/computer-use (read 2026-10-31)
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/ (read 2026-10-31)
   - https://blog.google/intl/en-in/products/introducing-gemini-4-argon/ (read 2026-11-03)
@@ -32,21 +32,24 @@ sources:
   - https://artificialanalysis.ai/evaluations/terminalbench-4-0 (read 2026-11-03)
   - https://aistudio.google.com/docs/deprecations#gemini-4-models (read 2026-11-24)
   - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon (read 2026-11-24)
+  - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
 ---
 
 # Gemini 4 Argon
 
-Gemini 4 Argon (class Gemini Argon, generation 4) is a Google model for complex long-horizon work in software engineering, enterprise knowledge work such as legal and finance, and cybersecurity defence. It has no earlier generation in this library and sits above the Flash class; the previous Pro-class model is Gemini 3.1 Pro. Google announced it on 2026-09-30 for vetted cyber defenders in its Fairwind Program only, who can use it on its own (as a managed model on Gemini Enterprise, with zero data retention) or inside Google's CodeMender security agent [L: google-gemini-4-argon, gemini-deepmind-page, gemini-fairwind]. [as-of 2026-10-31] Google released it as generally available on 2026-10-13, as `gemini-4-argon` on the Gemini API (paid tier only), in Google AI Studio and on Gemini Enterprise Agent Platform. On the same day the Agent Platform added `gemini-4-argon-cyber-permissive`, a version for defensive cyber work behind the Fairwind allowlist [L: gemini-changelog-argon, gemini-spec-argon, gemini-cloud-release-notes-argon]. [as-of 2026-11-03] Google said its 2026-10-13 launch made Argon available to Google AI Pro and Ultra subscribers in the Gemini app and AI Mode in Search, and to Ultra subscribers in Antigravity [L: gemini-argon-ga]. On 2026-10-28 Google announced Gemini 4 Carbon, which Google calls its strongest model, for a subset of cyber defenders only; the [maker README](README.md#classes-in-this-library) records it [L: google-gemini-4-carbon].
+Gemini 4 Argon (class Gemini Argon, generation 4) is a Google model for complex long-horizon work in software engineering, enterprise knowledge work such as legal and finance, and cybersecurity defence. It has no earlier generation in this library and sits above the Flash class; the previous Pro-class model is Gemini 3.1 Pro. Google announced it on 2026-09-30 for vetted cyber defenders in its Fairwind Program only, who can use it on its own (as a managed model on Gemini Enterprise, with zero data retention) or inside Google's CodeMender security agent [L: google-gemini-4-argon, gemini-deepmind-page, gemini-fairwind]. [as-of 2026-10-31] Google released it as generally available on 2026-10-13, as `gemini-4-argon` on the Gemini API (paid tier only), in Google AI Studio and on Gemini Enterprise Agent Platform. On the same day the Agent Platform added `gemini-4-argon-cyber-permissive`, a version for defensive cyber work behind the Fairwind allowlist [L: gemini-changelog-argon, gemini-spec-argon, gemini-cloud-release-notes-argon]. [as-of 2026-11-03] Google said its 2026-10-13 launch made Argon available to Google AI Pro and Ultra subscribers in the Gemini app and AI Mode in Search, and to Ultra subscribers in Antigravity [L: gemini-argon-ga]. On 2026-10-28 Google announced Gemini 4 Carbon, which Google then offered to a subset of cyber defenders only [L: google-gemini-4-carbon]. [as-of 2026-12-22] The Developer API has since deprecated Argon in favour of [Gemini 4 Carbon](gemini-4-carbon.md), and Google points to [Gemini 4 Neon](gemini-4-neon.md) for faster responses [L: gemini-argon-api-dec20].
 
 Evidence tags: L is Google's own text, M is an independent measurement, A is one practitioner's or outlet's account. [as-of 2026-10-31] Google now publishes an API id, a model page, a developer guide ("What's new in Gemini 4 Argon") and a model card for Argon. The sections below give that guidance where it exists. Family-wide guidance is in [the Google README](README.md).
 
-**Availability [as-of 2026-12-20].** From December 15 the Gemini Developer
-API routes existing projects' Argon calls to Carbon and rejects the Argon ID
-for new projects. Google also removed Argon from Google AI Studio. The Cloud
-model page still lists Argon as generally available on Gemini Enterprise
-Agent Platform, with retirement on October 13, 2027 or later. The card
-uses the Cloud status and earliest Cloud retirement date. The guidance
-and benchmark results below apply to Argon at their stated dates. L [refresh-dec20-1, refresh-dec20-2].
+**Availability [as-of 2026-12-22].** The two routes differ. On the Gemini
+Developer API, `gemini-4-argon` is [deprecated](https://aistudio.google.com/docs/deprecations#gemini-4-models) (read 2026-12-22). Since
+December 15, calls from existing projects route to Carbon at Carbon rates, new
+projects cannot call the id, and Google AI Studio no longer offers it. On Google
+Cloud, the [model page](https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon) (read 2026-12-22) still lists Argon as generally
+available on Gemini Enterprise Agent Platform, with retirement on October 13,
+2027 or later. The card takes its status and retirement date from the Cloud route; the Developer
+API's deprecation table gives December 15, 2026 as its shutdown date. The guidance and benchmark results below
+apply to Argon at their stated dates. L [gemini-argon-api-dec20, gemini-argon-cloud-dec20].
 
 ## At a glance
 
@@ -98,7 +101,7 @@ Google's output-limit advice: keep the 65,536 default for standard tasks; raise 
 
 ### Coding
 
-Independent: Artificial Analysis measured Terminal-Bench 4.0 at 57 percent at high effort (its own run of all 66 tasks, three times each; its current methodology describes the mini-swe-agent harness), which it placed behind two Claude models and GPT-6 Astra in its 2026-09-30 report [M: aa-gemini-4-argon-article, aa-index-v4-3, aa-terminal-method]. On 2026-10-03, no Argon row was found on the tbench.ai leaderboard, Scale's SWE-Bench Pro V2 page or Datacurve's DeepSWE board. On 2026-11-03, the tbench.ai table did not expose readable rows.
+Independent: Artificial Analysis measured Terminal-Bench 4.0 at 57 percent at high effort (its own run of all 66 tasks, three times each; its current methodology describes the mini-swe-agent harness), which it placed behind two Claude models and GPT-6 Astra in its 2026-09-30 report [M: aa-gemini-4-argon-article, aa-index-v4-3, aa-terminal-method]. On 2026-10-03, no Argon row was found on Scale's SWE-Bench Pro V2 page or Datacurve's DeepSWE board; [as-of 2026-12-22] Scale has since listed it (see Benchmarks). The tbench.ai boards, rendered in a browser, give Argon at high in Antigravity CLI 54.8 plus or minus 3.0 on Terminal-Bench 4.0 and 55.5 plus or minus 2.8 on 4.1; they do not name who ran a row [as-of 2026-12-22] [M: tbench-40-dec22, tbench-41-dec22].
 
 Google's table: DeepSWE v1.1 77.9 percent (self-computed with the mini-swe-agent harness; GPT-6 Astra's figure comes from Datacurve's board and the two Claude figures from their makers' system cards), Terminal-Bench 4.0 57.4 percent (self-computed), FrontierSWE v2 55.0 percent, Vibe Code Bench 91.9 percent, PostTrainBench 45.3 percent (ten-hour budget on one GPU, OpenCode harness). In the same table Argon trails the comparison models on FrontierSWE v2 and Terminal-Bench 4.0 and leads on DeepSWE v1.1 and Vibe Code Bench [L: gemini-deepmind-page, gemini-argon-eval]. Harnesses differ by benchmark and source.
 
@@ -147,16 +150,17 @@ Independent:
 - Terminal-Bench 4.0: 57 percent (high; Artificial Analysis's own run; its current methodology describes the mini-swe-agent harness) [M: aa-gemini-4-argon-article, aa-terminal-method].
 - AutomationBench-AA: 78 percent (high) [M: aa-gemini-4-argon-article].
 - AA-Omniscience hallucination rate: 15 percent, lower is better [M: aa-gemini-4-argon-article].
+- [as-of 2026-12-22] Scale [SWE-Bench Pro V2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) (read 2026-12-22), mini-swe-agent, high: 92.16 on the HARD view, which the page opens on, and 99.22 (plus or minus 0.45) on the Full view [M: scale-swe-pro-v2].
 
 Maker-reported (Google, highest thinking setting; several self-computed): the table in the system-card section above [L: gemini-argon-card, gemini-argon-eval]. [as-of 2026-11-03] The historical Google Gemini page no longer displays the Argon benchmark table. The model card displays the same figures for October 2026 [L: gemini-argon-card].
 
-[as-of 2026-11-03] No Argon row was visible in the readable Scale SWE-Bench Pro page; the METR page was inaccessible, so its current coverage could not be checked. These observations do not establish that no other result exists.
+[as-of 2026-11-03] The METR page was inaccessible, so its current coverage could not be checked.
 
 ## Open questions
 
 - [as-of 2026-10-31] The id, availability, effort levels, window, modalities, cutoff, prices, model card and developer guide are now published (see above).
 - What the separate Argon safety and security report adds to the model card.
-- [as-of 2026-11-24] Carbon is now generally available. Google had given no Gemini API shutdown date for Argon at that reading. Google Cloud lists 2027-10-13 or later for retirement of support on Gemini Enterprise Agent Platform [L: api-lifecycle-nov24, cloud-argon-nov24].
+- [as-of 2026-12-22] The Developer API shutdown date is 2026-12-15, with existing projects' calls routed to Carbon. Google Cloud lists 2027-10-13 or later for retirement of support on Gemini Enterprise Agent Platform [L: gemini-argon-api-dec20, gemini-argon-cloud-dec20].
 
 ## Sources
 
@@ -164,6 +168,9 @@ The 2026-11-03 pass was partial. The 2026-08-02 archive could not be opened. The
 
 Each source id used above, its kind (M independent measurement, L maker, A practitioner or outlet) and the day it was read.
 
+- gemini-argon-api-dec20 (L, read 2026-12-22): https://aistudio.google.com/docs/deprecations#gemini-4-models
+- gemini-argon-cloud-dec20 (L, read 2026-12-22): https://docs.cloud.google.com/gemini/platform/models/gemini/4-argon
+- scale-swe-pro-v2 (M, read 2026-12-22): https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
 - api-pricing-dec1 (L, read 2026-12-01): https://aistudio.google.com/docs/pricing#gemini-4-argon
 - google-gemini-4-argon (L, read 2026-10-03): https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/
 - gemini-deepmind-page (L, read 2026-10-03): https://deepmind.google/models/gemini/
@@ -200,3 +207,5 @@ Read 2026-11-24, for the lifecycle update
 
 - api-lifecycle-nov24 (L) https://aistudio.google.com/docs/deprecations#gemini-4-models
 - cloud-argon-nov24 (L) https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon
+- tbench-40-dec22 (M, rendered in a browser, read 2026-12-22): https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- tbench-41-dec22 (M, rendered in a browser, read 2026-12-22): https://www.tbench.ai/leaderboard/terminal-bench/4.1

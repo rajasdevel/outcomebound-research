@@ -163,8 +163,8 @@ covers training; neither has a refusal, injection, sycophancy or deception evalu
 
 ## Benchmarks
 
-Independent: Artificial Analysis Intelligence Index v4.3.2, 46 (reasoning, 140M output tokens) [aa-mimo-pro]. A news relay quotes 46.32 on v4.3 [datanorth-mimo]. No Scale SWE-Bench Pro V2 row, no Terminal-Bench 4.0 row (the page did not render), no Coding Agent Index entry and no METR entry
-[scale-swe-pro-v2] [metr-horizons] [tbench-4-leaderboard] [aa-coding-agents]. Xiaomi's report notes that it ran comparison models with configurable effort at their highest
+Independent: Artificial Analysis Intelligence Index v4.3.2, 46 (reasoning, 140M output tokens) [aa-mimo-pro]. A news relay quotes 46.32 on v4.3 [datanorth-mimo]. The tbench.ai boards give 27.0 ± 3.6 on both Terminal-Bench 4.0 and 4.1 in mini-swe-agent, below Xiaomi's own 34.9; they show no effort and do not name who ran a row [as-of 2026-12-22] [tbench-40-dec22] [tbench-41-dec22]. No Scale SWE-Bench Pro V2 row, no Coding Agent Index entry and no METR entry
+[scale-swe-pro-v2] [metr-horizons] [aa-coding-agents]. Xiaomi's report notes that it ran comparison models with configurable effort at their highest
 setting [mimo-tech-report]. Maker-run (Xiaomi's table; comparison columns are MiMo-V2.6-Flash, MiMo-V2.5-Pro, Claude Opus 5, GPT-5.6 Sol and Claude Fable 5): DeepSWE v1.1 71.9 (Opus 5 74.0), ProgramBench 26.5, MiMo Code Bench 63.2, AutomationBench 53.1, Toolathlon-Verified 76.9 (Opus 5 80.6), GDPval-AA 1,673,
 Terminal-Bench 4.0 34.9, Terminal-Bench 2.1 89.9, OSWorld-Verified 82.0, JobBench 62.0, CyberGym 94.0 [hf-mimo-pro].
 
@@ -201,3 +201,5 @@ Terminal-Bench 4.0 34.9, Terminal-Bench 2.1 89.9, OSWorld-Verified 82.0, JobBenc
 - [mimo-tech-report] https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/blob/main/MiMo_V2_6_technical_report.pdf (kind L, read 2026-10-03)
 - [hf-mimo-config] https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/raw/main/config.json (kind L, read 2026-10-03)
 - [aa-coding-agents] https://artificialanalysis.ai/agents/coding-agents (kind M, read 2026-10-03)
+- [tbench-40-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.0 (kind M, rendered in a browser, read 2026-12-22)
+- [tbench-41-dec22] https://www.tbench.ai/leaderboard/terminal-bench/4.1 (kind M, rendered in a browser, read 2026-12-22)

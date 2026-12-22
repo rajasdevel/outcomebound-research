@@ -124,7 +124,7 @@ because its pages were not read in depth or because no rule settles it yet. The 
 | LMNT | Speech models | The site says the service has ended |
 | Maya Research | Maya 2 Native, Global and Flash, Maya Calyx, Veena | Maya 2 and Calyx: voice, language and speed only in the Pipecat documentation; Veena has no direction |
 | Meituan | LongCat-AudioDiT 1B and 3.5B | The card read describes zero-shot voice cloning and names no delivery direction |
-| Meta | Muse Voice Transcribe | Speech-to-text only; no Meta speech-to-speech model was found |
+| Meta | Muse Realtime Voice, Muse Voice Transcribe | [as-of 2026-12-22] Realtime Voice is a speech-to-speech model on Meta's Model API since 2026-12-17 ([announcement](https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice), read 2026-12-22) and has no file yet; see the [Meta README](meta/README.md). Voice Transcribe is speech-to-text only |
 | Microsoft | MAI-Voice-2.1, MAI-Voice-2.1-Flash, MAI-Voice-2, MAI-Voice-2-Flash, Azure neural voices with SSML speaking styles, Azure OpenAI voices, Dragon HD Flash voices, the Voice Live API, MAI-Voice-1 | Fixed per-voice style presets in SSML (MAI-Voice and the Azure neural voices; the MAI-Voice-2 launch post claims emotion tags that the documentation read does not show), a conversation product that uses these voices, or older than two generations (MAI-Voice-1); Dragon HD and Dragon HD Omni take inline style and sound tags and have files |
 | Microsoft | VibeVoice 1.5B, 7B and Realtime | No delivery direction documented |
 | MiniMax | Speech 2.6 HD and Turbo, Speech-02, Speech-01 | An `emotion` request field only, with no inline tags (2.6), or older |
