@@ -70,18 +70,23 @@ Models in this library that SGLang's release notes or parser lists name:
   [as-of 2026-12-22] From 1.0.1 the server returns HTTP 400 for a media URL whose host resolves to a
   private, loopback or link-local address, which includes cloud metadata addresses. To fetch from an
   internal host, pass `--allow-private-media-hosts` or name the host in `--allowed-media-domains`. The
-  diffusion server always blocks these addresses. L [refresh-dec22-10]
+  sources disagree on the diffusion server: the release notes say that it always blocks these addresses,
+  but its [CLI page](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/sglang-diffusion/api/cli.mdx) and [argument source](https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/server_args/server_args.py)
+  at the same tag have the same flag. Runtime behavior is UNVERIFIED. L [refresh-dec22-10]
   ([argument guide](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/advanced_features/server_arguments.mdx), read 2026-12-22).
 - **SDKs.** The Python package and an offline `Engine`; no client SDK beyond the OpenAI and Anthropic SDKs. [sg-overview, sg-readme]
 - **Model ids.** The path used at start; `--served-model-name` overrides what `/v1/models` returns. [sg-args]
-- **Install [as-of 2026-12-22].** Docker, `uv pip` or source. SGLang 1.0.1 needs Python 3.11 or newer
-  and PyTorch 2.15 built for CUDA 13.4. PyPI's PyTorch 2.15 is a CUDA 13.2 build, so the release notes
-  add an index:
+- **Install [as-of 2026-12-22].** Docker, `uv pip` or source. On Linux with NVIDIA GPUs, SGLang 1.0.1
+  needs Python 3.11 or newer and PyTorch 2.15 built for CUDA 13.4. The PyTorch 2.15 build for Linux on
+  PyPI is for CUDA 13.2, so the release notes add an index:
   `uv pip install --prerelease=allow --extra-index-url https://download.pytorch.org/whl/cu134 sglang==1.0.1`.
-  SGLang warns at startup when the PyTorch build is a different one. NVIDIA images stay in
+  SGLang warns at startup when the PyTorch build is a different one. Other platforms use other builds:
+  for example, the [tagged manifest](https://github.com/sgl-project/sglang/blob/v1.0.1/python/pyproject_other.toml) pins PyTorch 2.11 for ROCm 7.2.4. NVIDIA images stay in
   `lmsysorg/sglang`. From 1.0.1, images for AMD (`lmsysorg/sglang-rocm`), Intel GPU
   (`lmsysorg/sglang-xpu`), Ascend (`lmsysorg/sglang-npu`) and CPU (`lmsysorg/sglang-cpu`), the runtime
-  image and the nightly images have their own repositories. Older tags stay where they were. The last
+  image and the nightly images have their own repositories. A tag has no platform suffix where the
+  repository names the platform: `sglang-xpu:v1.0.1` replaces the tag `v1.0.1-xpu`. Older tags stay
+  where they were. The last
   CUDA 12 tag is v0.5.19-cu129. L [refresh-dec22-8, refresh-dec22-9]
   ([release notes](https://github.com/sgl-project/sglang/releases/tag/v1.0.1) and [install page](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/get-started/install.mdx), read 2026-12-22).
 
@@ -94,7 +99,7 @@ Parity is against the makers' APIs and the OpenAI and Anthropic APIs SGLang imit
 | Reasoning control | `reasoning_effort` on chat completions accepts `none`, `minimal`, `low`, `medium`, `high`, `xhigh`, `max` or a float from 0.0 to 0.99; `none` defaults `thinking` and `enable_thinking` to false in `chat_template_kwargs`; the source says it is not supported on the harmony (gpt-oss) path. `chat_template_kwargs` such as `enable_thinking` (Qwen3) or `thinking` (DeepSeek-V3) works per request or as a server default (`--default-chat-template-kwargs`, which applies to Chat Completions, Responses and Anthropic requests but not the Ollama route); a per-request value wins. The docs say the reasoning parser only separates reasoning text; it does not turn reasoning on. |
 | Tools | OpenAI-style tool use with a per-family `--tool-call-parser` (or `auto`, detected from the template); the Anthropic route shares the parsers. `parallel_tool_calls` defaults to true in the request schema. |
 | Structured output | JSON schema, regular expression or EBNF constraints, one per request, with xgrammar as the default backend, or outlines (no EBNF) or llguidance; `response_format` with a JSON schema on the OpenAI route. For reasoning models, a `--reasoning-parser` lets the model think freely before the grammar applies. |
-| Vision, audio | vision-language input on the OpenAI route, with media-domain limits and a 64 MiB default cap per remote media download; the protocol source defines a transcription request model for speech. |
+| Vision, audio | vision-language input on the OpenAI route, with media-domain limits and a 64 MiB default cap per remote media download (the diffusion server has its own cap, 512 MiB by default [as-of 2026-12-22], [diffusion CLI page](https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/sglang-diffusion/api/cli.mdx), read 2026-12-22); the protocol source defines a transcription request model for speech. |
 | Prompt caching | RadixAttention prefix caching, on unless `--disable-radix-cache` is set; `--enable-cache-report` returns cached-token counts in `usage.prompt_tokens_details`; HiCache adds cache levels in host memory and external storage. No explicit cache markers. |
 | Batch | no batch API described in the pages read (the protocol source defines OpenAI-style file and batch request models); continuous batching and `--max-running-requests`. |
 | Long context | `--context-length` (default: the model's configuration), chunked prefill (`--chunked-prefill-size`), context and prefill parallelism, and a quantised KV cache (`fp8_e4m3`, `fp8_e5m2`, `nvfp4`, `fp4_mx_block16`). |
@@ -139,7 +144,9 @@ Free, open-source software; no charge, plans or cloud. Cost is hardware and oper
 - **Schema in the prompt too.** The structured-outputs page advises describing the wanted format in the prompt in addition to constraining it, for output quality. For reasoning models, the native API needs `require_reasoning` set to true for the model to think before the constrained output; chat completions do not. [sg-struct, sg-structr]
 - **Upgrade from 1.0.0 to 1.0.1 [as-of 2026-12-22].** `sgl-router` now defaults `--chat-routing` to
   `reorg`, so a flag that only the legacy routing supports stops startup unless `--chat-routing legacy`
-  is also set. The router now retries a failed request once; `--retry-max-attempts 1` turns this off.
+  is also set. By default the router can now send a request again once, to a worker that it has not
+  tried, when the request fails before any response reaches the client. `--retry-max-attempts 1` turns
+  this off ([router reference](https://github.com/sgl-project/sglang/blob/v1.0.1/sgl-router/REFERENCE.md#retries), read 2026-12-22).
   `--schedule-policy priority` is removed. `--grpc-port` fails at startup without
   `SGLANG_RUST_SERVER=1`. Control routes of the diffusion server return HTTP 403 until an admin key is
   set. The LoRA flags have new names, and the old names still work on the command line with a warning.

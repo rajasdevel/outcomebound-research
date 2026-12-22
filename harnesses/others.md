@@ -387,12 +387,13 @@ L [refresh-dec7-8].
 ### Qwen Code 0.31.0 reads outside the workspace [as-of 2026-12-22]
 
 In Auto approval mode, the file read, image zoom, content search, glob and directory list tools now
-need manual approval for a path outside the workspace. A run with no person and text input declines
-the call. A host that uses `stream-json` input can still answer the request, by the
-[tagged scheduler](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/core/coreToolScheduler.ts). The [change description](https://github.com/QwenLM/qwen-code/pull/21673) says that a `qwen -p` run in a
-trusted folder defaults to Auto, and that earlier versions approved such a read there with no prompt,
-for example of an SSH key. An explicit allow rule and the built-in read folders still work. The change
-does not cover reads through shell commands. Runtime behavior is UNVERIFIED. L [refresh-dec22-12]
+need manual approval for a path outside the workspace. An ordinary text run with no person declines
+the call. The [tagged scheduler](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/core/coreToolScheduler.ts) makes two exceptions: a host that uses `stream-json` input,
+which can answer the request, and the experimental Zed integration. The [change description](https://github.com/QwenLM/qwen-code/pull/21673)
+says that `qwen -p` defaults to Auto in a trusted folder when no `--approval-mode` flag is set, and
+that earlier versions approved such a read there with no prompt, for example of an SSH key. A read
+that an explicit allow rule or a built-in read folder covers still runs with no prompt. The change does
+not cover reads through shell commands. Runtime behavior is UNVERIFIED. L [refresh-dec22-12]
 ([release notes](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) and [tagged source](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts), read 2026-12-22).
 
 ## Kimi Code (Moonshot)

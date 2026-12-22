@@ -328,9 +328,11 @@ From the [release notes](https://github.com/earendil-works/pi/releases/tag/v1.11
 
 - **Decision and image models in `models.json`.** An entry can set `"type": "classifier"` or
   `"type": "image"` on any provider. A new entry needs its own `api`, because the provider-level `api`
-  applies to chat models. Earlier Pi versions ignore `type` and read the entry as a chat model. If it
-  shares an ID with a chat model, it replaces that model, so a `models.json` that two Pi versions share
-  can lose the chat model on the older one (inference). L [refresh-dec22-5].
+  applies to chat models. It also needs a base URL, from the entry or from the provider. Earlier Pi
+  versions ignore `type` and read the entry as a chat model. They read the entries of one provider in
+  order, and a later entry replaces an earlier one with the same ID ([1.10.0 loader](https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/provider-composer.ts), read
+  2026-12-22). If two Pi versions share a `models.json`, the older one can thus lose a chat model when a
+  decision or image entry with the same ID comes after it (inference). L [refresh-dec22-5].
 - **Leading `@` in paths.** File tools now keep a leading `@`, as in `@types/global.d.ts`. Before,
   `read` removed it and failed, and `write` created a new `types/` directory. Custom tools no longer
   need to remove it. L [refresh-dec22-6].

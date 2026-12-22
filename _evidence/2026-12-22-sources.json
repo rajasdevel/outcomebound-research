@@ -85,7 +85,13 @@
         "https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0",
         "https://github.com/QwenLM/qwen-code/pull/21673",
         "https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts",
-        "https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/core/coreToolScheduler.ts"
+        "https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/core/coreToolScheduler.ts",
+        "https://github.com/earendil-works/pi/blob/v1.10.0/packages/coding-agent/src/core/provider-composer.ts",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/python/pyproject_other.toml",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/docs/docs/sglang-diffusion/api/cli.mdx",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/sgl-router/REFERENCE.md",
+        "https://github.com/sgl-project/sglang/pull/51738",
+        "https://github.com/sgl-project/sglang/blob/v1.0.1/python/sglang/multimodal_gen/runtime/server_args/server_args.py"
       ],
       "read_scope": "Checked the twelve ledger claims against these sources."
     }
