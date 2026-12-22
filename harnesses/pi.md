@@ -148,7 +148,8 @@ read 2026-11-03.
 ## 7. Pi 1.0 and Pi Durable (VOLATILE) [as-of 2026-10-09]
 
 Earendil's 2026-10-01 release introduced Pi Durable as a separate experimental framework;
-it does not replace the terminal coding agent. The release observed on 2026-10-09 was
+it does not replace the terminal coding agent. [pi-durable.md](pi-durable.md) covers its recovery
+contract at v1.11.0 [as-of 2026-12-22]. The release observed on 2026-10-09 was
 [v1.1.0](https://github.com/earendil-works/pi/releases/tag/v1.1.0), published 2026-10-07.
 That release reports a fix for standalone binaries loading launch-directory `.env` files (L;
 release notes, read 2026-10-09; runtime behaviour UNVERIFIED).

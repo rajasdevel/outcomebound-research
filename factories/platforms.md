@@ -71,6 +71,8 @@ sources:
   - https://github.com/ghuntley/overalls (read 2026-10-23)
   - https://ampcode.com/news/agents-in-orbs (read 2026-10-23)
   - https://ampcode.com/news/assign-it-to-amp (read 2026-10-23)
+  - https://docs.factory.ai/changelog (read 2026-12-22)
+  - https://vercel.com/changelog/vercel-sandbox-now-supports-arm (read 2026-12-22)
 ---
 
 # Software factory platforms: what queues, runs, checks and merges the work
@@ -272,6 +274,10 @@ L [refresh-dec3-16].
   The release notes also say an SDK session now applies subagent instruction
   inheritance or fails, and that subagents start or resume with the session's
   current tool limits. Runtime behavior is UNVERIFIED. L [refresh-dec6-9].
+- **Factory SDK message queue in 1.28.0 [as-of 2026-12-22].** Through the SDK, a message put in the queue can redirect a turn that is
+  still in progress, and messages still waiting can be moved or removed. Runtime behavior is
+  UNVERIFIED.
+  L [refresh-dec5-8] ([Factory changelog](https://docs.factory.ai/changelog), read 2026-12-22).
 - **Devin.** A session can coordinate "managed Devins", child sessions each in its own VM with its
   own limits; by default the coordinator starts child sessions without asking, and a setting can turn
   that off ([Devin](https://docs.devin.ai/work-with-devin/advanced-capabilities)) (L). The 2026
@@ -368,6 +374,14 @@ L [refresh-dec3-16].
   `experimental_minRetention` names remain deprecated aliases for `hook` and
   `minRetention`. The API rejects a call that gives both names different values.
   Runtime behavior is UNVERIFIED. L [refresh-dec4-13].
+
+### Arm in Vercel Sandbox [as-of 2026-12-22]
+
+Vercel offers `arm64` sandboxes in public beta in `iad1`. A caller passes `architecture: "arm64"` at
+creation, and `amd64` stays the default. The `universal`, `node`, `python` and `ubuntu` managed
+images have Arm builds. The release post asks for the latest Sandbox SDK or CLI and shows
+`@vercel/sandbox@5.2.0` for JavaScript. Runtime behavior is UNVERIFIED. L [refresh-dec5-9]
+([Vercel changelog](https://vercel.com/changelog/vercel-sandbox-now-supports-arm), read 2026-12-22).
 
 ### Devin identity headers for MCP [as-of 2026-12-20]
 

@@ -2,6 +2,11 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Claude Code ships several releases a week; loading, hooks and settings keys change between them)
 sources:
+  - https://code.claude.com/docs/en/hooks.md (read 2026-12-22)
+  - https://code.claude.com/docs/en/hooks-guide.md (read 2026-12-22)
+  - https://code.claude.com/docs/en/worktrees.md (read 2026-12-22)
+  - https://code.claude.com/docs/en/settings.md (read 2026-12-22)
+  - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md (read 2026-12-22)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.353/CHANGELOG.md (read 2026-12-20)
   - https://code.claude.com/docs/en/mcp.md (read 2026-12-20)
   - https://raw.githubusercontent.com/anthropics/claude-code/v2.1.337/CHANGELOG.md (read 2026-12-06)
@@ -327,15 +332,20 @@ Source: <https://code.claude.com/docs/en/hooks>, read 2026-09-29 from the page s
 
 | Finish event | Holds the finish and returns a reason | Loop guard | Time limit | Project configuration |
 | --- | --- | --- | --- | --- |
-| `Stop` (doc) | `decision: "block"` + `reason`, or exit 2 with stderr; or a `prompt` or `agent` handler's `ok: false` (doc) | `stop_hook_active`; cap of 8 consecutive continuations (doc) | `timeout`, seconds, default 600 (doc) | `.claude/settings.json`, committable (doc); runs untrusted under `-p` (doc) |
+| `Stop` (doc) | `decision: "block"` + `reason`, or exit 2 with stderr; or a `prompt` or `agent` handler's `ok: false` (doc) | `stop_hook_active`; cap of 8 consecutive continuations, reset by each tool call (doc) [as-of 2026-12-22] | `timeout`, seconds, default 600 (doc) | `.claude/settings.json`, committable (doc); runs untrusted under `-p` (doc) |
 
 - `Stop` fires "When Claude finishes responding"; `SubagentStop` is the same for a subagent.
+  `Stop` does not fire on a user interrupt, which has its own `Interrupt` event; an API error fires
+  `StopFailure` instead. L, [hooks reference](https://code.claude.com/docs/en/hooks), read
+  2026-12-22 [as-of 2026-12-22].
 - Exit code 2 on `Stop` "Prevents Claude from stopping, continues the conversation". JSON on
   stdout: top-level `"decision": "block"` with `reason`. `hookSpecificOutput.additionalContext`
   also keeps the conversation going "through the same loop protections as `decision: "block"`",
   labelled "Stop hook feedback" with no error notice.
 - "The `stop_hook_active` field is `true` when Claude Code is already continuing as a result of a stop hook." The page tells hook authors to check this value, so a hook never blocks on a condition that cannot resolve; Claude Code also caps the loop at 8 consecutive continuations, then overrides the next block and ends the turn.
-  `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises it.
+  `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises it. The count is of continuations in a row, and each
+  tool call resets it, so the cap does not bound a loop in which every continuation calls a tool
+  (inference). L, same page, read 2026-12-22 [as-of 2026-12-22].
 - `timeout`: "Seconds before canceling", default 600 for `command`, `http` and `mcp_tool` hooks.
 - A model can judge the finish without a script: on `Stop` and `SubagentStop` a `prompt` handler
   (one model call that returns `{"ok", "reason", "impossible"}`, 30 s default) or an experimental
@@ -354,8 +364,18 @@ Source: <https://code.claude.com/docs/en/hooks>, read 2026-09-29 from the page s
   during a session (`CwdChanged` fires "When the working directory changes, for example when Claude
   executes a `cd` command"), so a hook's `cwd` need not be the project root: the input's `cwd`
   follows the agent into a worktree while `CLAUDE_PROJECT_DIR`, exported to the hook process, stays
-  where the session started. `systemMessage` is a "Warning message shown to the user" and does not
-  reach the model.
+  where the session started, apart from the two cases in the next bullet. `systemMessage` is a
+  "Warning message shown to the user" and does not reach the model.
+- **Which directory a hook gets** [as-of 2026-12-22]. In a worktree session started from the
+  desktop app, Claude Code reads settings, hooks, skills, agents, commands and `.mcp.json` from the
+  main checkout; hook commands run there and `CLAUDE_PROJECT_DIR` points there. The input's `cwd`
+  names the worktree (or, after a `cd`, the directory Claude moved to); `CLAUDE.md` and
+  `.claude/rules/` are the exception and come from the worktree. A hook that
+  checks files therefore takes the directory to check from `cwd`, not from where its script lives
+  (inference). From v2.1.345, a command hook that exists only in the settings of a directory
+  entered with `/cd` has `CLAUDE_PROJECT_DIR` set to that directory. L,
+  [worktrees](https://code.claude.com/docs/en/worktrees#what-worktrees-share-with-the-main-checkout)
+  and [hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-22.
 - Trust: "Claude Code checks workspace trust before it runs any hook from a settings file."
   Interactively, hooks from every settings file are held back "until you accept the workspace trust
   dialog". In a `-p` or SDK session, the page says, Claude Code never shows the dialog and treats the folder as trusted, so hooks committed in a repository's `.claude/settings.json` "run in a folder you've never trusted". `--settings '{"disableAllHooks": true}'` turns hooks off for a run. Frontmatter
@@ -368,6 +388,10 @@ Source: <https://code.claude.com/docs/en/hooks>, read 2026-09-29 from the page s
   removed worktree, for example), command hooks run from the first that still exists of the
   session's start directory, the project root, the home directory and the temporary directory
   [as-of 2026-10-01].
+- **Environment** [as-of 2026-12-22]. A hook process inherits Claude Code's environment, less the
+  variables that Claude Code removes (some credentials and telemetry settings among them). A `PATH`
+  entry or a virtual environment that exists only in another shell is therefore not in the hook
+  (inference). L, hooks reference, read 2026-12-22.
 - **Observed (O, the maintainers' own run, 2026-09-30).** A `Stop` hook committed to `.claude/settings.json` ran
   at the end of a turn and its message reached the transcript, including in a session started
   before the entry was added. A harness launched from a desktop app without the hook's command on
@@ -388,11 +412,41 @@ Source: <https://code.claude.com/docs/en/hooks>, read 2026-09-29 from the page s
   Stdout is parsed as JSON only when it starts with `{` and ends with `}`; an object that fails
   schema validation is a non-blocking error on every exit code but 2. Stderr from a hook that exits
   0 goes to the debug log only. A hook that reaches its `timeout` is cancelled and its output
-  discarded, so a timed-out `PreToolUse` command hook lets the tool call continue ("don't count on a
-  stalled hook to act as a gate"), while a timed-out `PreModelSwitch` hook blocks the switch;
+  discarded, so a timed-out `PreToolUse` command, HTTP or MCP hook passes the call on to the normal
+  permission checks ("don't count on a stalled hook to act as a gate"), unless its failure policy is `"block"`. Two
+  cases differ [as-of 2026-12-22]. In Code Mode, on v2.1.329 or later, a `command` or `http` hook that
+  times out on a call from code refuses the call when `onFailure` is unset or `"block"`; only `"continue"`
+  sends it on to the permission checks. Any other failure of such a hook with `onFailure` unset goes on to
+  those checks, with rare exceptions. After Claude has run code, the timeout refusal can also reach calls
+  outside code (L, [Code Mode](https://code.claude.com/docs/en/code-mode.md#tool-call-refused-by-a-hook)). An
+  Agent SDK callback on `PreToolUse` that times out blocks the call (L, [hooks](https://code.claude.com/docs/en/hooks#pretooluse)). A
+  timed-out `PreModelSwitch` hook blocks the switch;
   `WorktreeCreate` fails on any non-zero exit. Lab-guidance, hooks reference read 2026-09-29 and
   2026-10-01.
-- **Explicit failure policy.** Version 2.1.295 added `onFailure: block` for command and HTTP hooks that cannot start, time out or exit unexpectedly. The default failures above therefore do not describe a hook with that policy. This is a vendor-reported change from October 8, read 2026-10-28, not a new October 22 release. L, 2.1.295 release notes.
+- **Explicit failure policy** [as-of 2026-12-22]. `onFailure: "block"` on a `command`, `http` or
+  `mcp_tool` hook makes a failure block: the hook cannot start, exits with a code other than 0 or 2,
+  gets an HTTP error or a failed MCP call, times out or returns invalid JSON output. It needs
+  v2.1.295, or v2.1.328 for `mcp_tool` hooks. With `"block"` set on a gate such as `PreToolUse`, the reply of
+  an `mcp_tool` hook is checked as well: an empty reply or `{}` passes, and any other reply is a failure
+  unless it is JSON that sets a hook output field besides `reason`. Left unset, a missing script is a non-blocking error.
+  2.1.353 made an `mcp_tool` hook block in some cases when its server's connection or session
+  is lost, unless set to `"continue"`. 2.1.354 changed that to a retry when the server restarts or the
+  connection keeps dropping, so such a hook can run twice; only `onFailure: "block"` blocks the action
+  if the retry fails. 2.1.354 also fixed `mcp_tool` hooks that were sometimes skipped just after the
+  server's session expired, or that stayed off after a remote HTTPS server had refused connections (L, [changelog](https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md), read 2026-12-22).
+  `onFailure` has no effect on
+  `Stop`, `SubagentStop`, `TaskCompleted` or `TeammateIdle` hooks, nor on command hooks with `async`
+  or `asyncRewake`, so a `Stop` hook whose command is missing still holds nothing. On Windows
+  without Git Bash, a failing shell-form command hook on `PreToolUse`, `PermissionRequest` or
+  `PreSkillShellCommand` can block even with `onFailure` unset. L,
+  [failure control](https://code.claude.com/docs/en/hooks#block-the-action-when-a-hook-fails), read
+  2026-12-22.
+- **Background processes a hook starts** [as-of 2026-12-22]. A deny printed by a background process
+  after Claude Code stops reading does not block the call. A hook that prints an allow and then
+  starts a background process without redirecting its stdout and stderr has the tool call blocked.
+  The page's advice is to print the decision first and redirect the child's output. L,
+  [hooks that start a background process](https://code.claude.com/docs/en/hooks#hooks-that-start-a-background-process),
+  read 2026-12-22.
 - **PowerShell hooks and exit 2 [as-of 2026-10-31].** Before 2.1.316, a PowerShell hook did not
   block on exit code 2 when its command began with a type cast, `param`, `using` or an attribute.
   On an earlier version such a gate fails open (inference). L, 2.1.316 release notes.
@@ -418,6 +472,13 @@ Source: <https://code.claude.com/docs/en/hooks>, read 2026-09-29 from the page s
   hooks get 1.5 s, raised to the largest per-hook `timeout` in the settings files up to 60 s. All
   matching handlers run in parallel; a handler defined in several settings files runs once.
   Lab-guidance.
+- **Timeout exceptions** [as-of 2026-12-22]. The 30 s default also covers `Interrupt` and
+  `PostModelSwitch`. Claude Code does not enforce `timeout` on a command hook running with
+  `async: true`; it does on one with `asyncRewake`. L,
+  [hooks reference](https://code.claude.com/docs/en/hooks#timeouts), read 2026-12-22.
+- **Events added to the list** [as-of 2026-12-22]. The page read that day lists 35 events: the 33
+  above, `Interrupt` and `PreSkillShellCommand`. L,
+  [hooks reference](https://code.claude.com/docs/en/hooks), read 2026-12-22.
 - **Enforcement.** A `PreToolUse` hook blocks independently of the model. Privileged mods can change that outcome under the conditions in [the mods guide](claude-code-mods.md#9-trust-consent-and-organisation-control). Instruction
   files cannot [harness-loading-coverage-9]. Hooks that touch the auto-mode classifier
   (`PermissionDenied`, `classifierContext`) are in
@@ -595,6 +656,14 @@ setting below.
 
 ## 11. Observing what loaded, and surface signals
 
+- **Settings reload** [as-of 2026-12-22]. Claude Code applies most edits to settings files, `hooks`
+  included, to a running session. It loads a settings file created mid-session if its folder existed
+  at session start, and a project's `.claude/` file even when that folder was created in the session.
+  `/status` lists the setting sources in use and `claude doctor` the rejected entries. L,
+  [settings](https://code.claude.com/docs/en/settings#when-edits-take-effect), read 2026-12-22. A
+  loaded hook is not a hook that ran: the hooks guide points to the hook's effect and the debug log
+  (L, [hooks guide](https://code.claude.com/docs/en/hooks-guide#check-what-a-hook-did), read
+  2026-12-22).
 - `/context` and `/memory` show the loaded context; an interactive session prints when it reads
   `AGENTS.md` directly [harness-loading-coverage-3].
 - The `InstructionsLoaded` hook logs which files loaded and why (memory page, from the detail of
@@ -675,14 +744,14 @@ read 2026-11-25, describe these changes (L):
 - After three compaction replies hit the output limit, the final attempt requests a shorter
   summary.
 
-## 15. Local code review instructions in 2.1.333 and 2.1.334 [as-of 2026-12-02]
+## 15. Local code review instructions in 2.1.333 and 2.1.334 [as-of 2026-12-22]
 
-The 2.1.333 release notes say local `/code-review` follows the root `REVIEW.md` on the
-repository's default branch. The 2.1.334 notes also describe reading `REVIEW.md`
-in folders above a committed change. On 2026-12-02, the local review guide and the
-managed review customization guide still say that the local command skips `REVIEW.md`
-and reads `CLAUDE.md`. Runtime behavior in both versions is UNVERIFIED.
-(L) [refresh-dec1-5, refresh-dec2-4]
+Local `/code-review` follows the root `REVIEW.md` from the default branch of the `origin` remote, as
+of the last fetch, in 2.1.333 and later. In 2.1.334 and later it also follows `REVIEW.md` files in most
+subdirectories with committed changes, when the command gets a commit range or no target. The release
+notes and the current guides agree. Runtime behavior is UNVERIFIED. (L)
+[refresh-dec1-5, refresh-dec2-4], [local review guide](https://code.claude.com/docs/en/code-review-local)
+and [customization guide](https://code.claude.com/docs/en/code-review-customize), read 2026-12-22.
 
 ## 16. Managed settings in Claude Code 2.1.336 [as-of 2026-12-04]
 
@@ -729,6 +798,11 @@ Desktop app sessions on Claude Code 2.1.347 or later. L [refresh-dec20-11].
   reference <https://code.claude.com/docs/en/plugins-reference> and loading
   <https://code.claude.com/docs/en/plugins/loading>, Agent SDK features, Python reference and cost
   tracking <https://code.claude.com/docs/en/agent-sdk/claude-code-features>.
+- Read 2026-12-22 from their Markdown sources, for the passages dated that day in §7 and §11:
+  <https://code.claude.com/docs/en/hooks>, <https://code.claude.com/docs/en/hooks-guide>,
+  <https://code.claude.com/docs/en/worktrees> and <https://code.claude.com/docs/en/settings>; and
+  the changelog <https://raw.githubusercontent.com/anthropics/claude-code/v2.1.354/CHANGELOG.md>. These
+  are documentation claims; no hook was run.
 - Read 2026-10-09: skills <https://code.claude.com/docs/en/skills> (verification recipes and
   v2.1.286 commit instructions); headless <https://code.claude.com/docs/en/headless> (bare-mode
   exceptions and version limits).

@@ -2,6 +2,15 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Codex CLI releases weekly; loader, hooks, sandbox and app-server change between them)
 sources:
+  - https://learn.chatgpt.com/docs/config-file/config-basic.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/config-file/config-reference.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/hooks.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/agent-approvals-security.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/permissions.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/app-server.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/cli/reference.md (read 2026-12-22)
+  - https://learn.chatgpt.com/docs/agent-configuration/subagents.md (read 2026-12-22)
+  - https://github.com/openai/codex/blob/main/codex-rs/config/src/loader/mod.rs (read 2026-12-22)
   - https://github.com/openai/codex/releases/tag/rust-v0.179.0 (read 2026-12-20)
   - https://github.com/openai/codex/releases/tag/rust-v0.173.0 (read 2026-12-02)
   - https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/core/config.schema.json (read 2026-12-02)
@@ -146,8 +155,16 @@ From `codex-rs/models-manager/models.json` at `rust-v0.157.0` [chk-codex-models,
 - In an untrusted project only user instructions load [harness-loading-coverage-19].
 - Marking a project untrusted also makes commands need approval unless an execution-policy rule
   allows them, and disables project-local configuration [instruction-file-security-authority-20].
-- Project configuration loads only in a trusted project and ignores the provider, notification,
-  approval and sandbox keys (config reference) [as-of 2026-09-27].
+- **Project configuration** [as-of 2026-12-22]. `.codex/config.toml` loads only in a trusted
+  project. Codex ignores in it the keys for provider, auth, notification, profile selection,
+  telemetry and some other machine settings. The approval and sandbox keys (`approval_policy`,
+  `sandbox_mode`, `sandbox_workspace_write.*`) are not on that list. CLI flags and `--config`
+  override project files, project files override profile and user files, and managed requirements
+  constrain the result. A trusted repository can therefore set its own approval and sandbox
+  defaults (inference). L, [Config basics](https://learn.chatgpt.com/docs/config-file/config-basic)
+  and [Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference), read
+  2026-12-22; not run. The [loader's denylist on `main`](https://github.com/openai/codex/blob/main/codex-rs/config/src/loader/mod.rs), read the same day, holds no
+  approval or sandbox key either.
 - Project hooks additionally need per-hook review, by hash (§7).
 
 ## 7. Hooks
@@ -182,6 +199,13 @@ record, named), `UNVERIFIED`.
   directory. A hook that reads `cwd` as the project root is therefore wrong for a command run
   elsewhere (inference). L, pull requests #57198 and #57203, merged 2026-10-26 and listed in the
   0.166.0 changelog; the hooks page was not re-read [as-of 2026-10-31].
+- **Session directory, linked worktrees** [as-of 2026-12-22]. The hooks page advises resolving
+  repository hook scripts from the Git root, because a session can start in a subdirectory. It also
+  says that the main checkout can supply a project layer's hooks to a linked worktree, from the same
+  relative directory. In the App Server, a turn's `cwd` override becomes the default for later turns on the thread. The
+  page still calls the input's `cwd` the session's working directory and does not mention the 0.166.0
+  change above. L, [Hooks](https://learn.chatgpt.com/docs/hooks) and
+  [App Server](https://learn.chatgpt.com/docs/app-server), read 2026-12-22; not run.
 - **Output limit.** Codex limits each model-visible hook-output message to roughly 2,500 tokens;
   past it, the full text is saved under `<temp_dir>/hook_outputs/<session_id>/<uuid>.txt` and the
   model receives a head-and-tail preview with that path ("spilling"). A handler's
@@ -204,6 +228,8 @@ record, named), `UNVERIFIED`.
   on 2026-05-21, on 0.132.0 in both `codex exec` and the interactive TUI with trust granted. One
   reporter's `codex exec` run used `--dangerously-bypass-hook-trust`, the documented flag above, with
   a project trust level pre-seeded in `config.toml`. Which account is right is `UNVERIFIED`.
+  On 2026-12-22 the GitHub API still reported the issue open with eight comments, the last on
+  2026-05-21 (<https://github.com/openai/codex/issues/17532>) [as-of 2026-12-22].
 
 ### 7.2 The hook runtime
 
@@ -260,7 +286,7 @@ harness runs.
 
 | Project files | Executes | Tool servers | Enables all servers | Endpoint overrides | Permission bypass | Deny rules |
 | --- | --- | --- | --- | --- | --- | --- |
-| `.codex/config.toml`, `.codex/hooks.json` | `hooks` | `mcp_servers` | — | — (project config ignores provider keys) | — (project config ignores approval and sandbox keys) | not settled |
+| `.codex/config.toml`, `.codex/hooks.json` | `hooks` | `mcp_servers` | — | — (project config ignores provider keys) | `approval_policy`, `sandbox_mode`, `sandbox_workspace_write.*`, subject to precedence and managed requirements (§6; inference) [as-of 2026-12-22] | not settled |
 
 Codex's TOML configuration can hold an inline table or a multi-line string that a line-by-line
 reader cannot settle; a lexical scan reports those as `UNVERIFIED`.
@@ -273,17 +299,34 @@ reader cannot settle; a lexical scan reports those as `UNVERIFIED`.
   a proxy. A tool call can request more access inside the sandbox or request execution outside it.
   The harness evaluates the request under the user's preferences. L,
   [OpenAI sandbox design](https://openai.com/index/inside-the-codex-sandbox/).
-- **Protected paths.** "In the default `workspace-write` sandbox policy, writable roots still include
-  protected paths": `<writable_root>/.git` is read-only "whether it appears as a directory or file",
-  and where `.git` is a pointer file (`gitdir: …`, as in a linked worktree) the resolved Git
-  directory is read-only too; `<writable_root>/.agents` and `<writable_root>/.codex` are read-only
-  when they exist as directories; and "Protection is recursive, so everything under those paths is
-  read-only" (approvals and security page, read 2026-10-01; no version is stated). The built-in
-  `:workspace` permission profile likewise keeps `.codex/` and `.git/` read-only (permissions page,
-  same day).
-- **What follows.** Under `workspace-write` an agent cannot commit unless the repository's `.git` is
-  added as a writable directory, and cannot write anything a project keeps under `.agents/`
-  (skills, working files, notes, worktrees nested there) unless that folder is added too.
+- **Protected paths** [as-of 2026-12-22]. In the default `workspace-write` policy, writable roots
+  still hold read-only paths: `<writable_root>/.git`, as a file or a directory, with the Git
+  directory that a pointer file resolves to (as in a linked worktree), and `.agents`, `.codex` and
+  `.aws` where they exist as directories. The protection is recursive. The `:workspace` permission
+  profile keeps `.git`, `.agents`, `.codex` and `.aws` read-only, and a profile that extends it does
+  too unless it overrides those rules. L,
+  [approvals and security](https://learn.chatgpt.com/docs/agent-approvals-security#protected-paths-in-writable-roots)
+  and [Permissions](https://learn.chatgpt.com/docs/permissions), read 2026-12-22; no minimum version
+  stated.
+- **What follows** [as-of 2026-12-22]. A writable workspace does not by itself let an agent commit
+  or write under those folders. That takes added access, such as `--add-dir` (the CLI reference says
+  it grants write access to more directories), `sandbox_workspace_write.writable_roots` under the
+  older settings, a profile rule or an approved request (inference). L,
+  [CLI reference](https://learn.chatgpt.com/docs/cli/reference) and
+  [Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference), read
+  2026-12-22.
+- **Older settings and permission profiles** [as-of 2026-12-22]. Profiles (beta:
+  `default_permissions` and `[permissions]`) do not compose with `sandbox_mode` and
+  `sandbox_workspace_write`. A `sandbox_mode` in any loaded config file or in the selected config
+  profile, or the `--sandbox` flag, selects the older settings, except where a managed `allowed_permission_profiles`
+  makes Codex use profiles. A more specific path rule wins; on the same path `deny` beats `write`,
+  which beats `read`. L, [Permissions](https://learn.chatgpt.com/docs/permissions), read 2026-12-22.
+- **Grant scope and delegation** [as-of 2026-12-22]. An App Server permission request grants only
+  the subset the client returns, for one turn unless the client sets session scope. Subagents
+  inherit the parent's sandbox policy, and instructions that ask a custom agent not to edit do not
+  make its sandbox read-only. L, [App Server](https://learn.chatgpt.com/docs/app-server) and
+  [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents), read 2026-12-22. What an
+  installed client allows after resume or a worktree handoff was not tested.
 - **Observed (O).** With `--add-dir <repository>/.git`, a probe's `git commit` exited 0 (codex-cli
   0.156.1, gpt-6-sol at low effort, 2026-09-24); without it, a run cannot commit, so an evaluation
   fixture that needs commits measures the sandbox rather than the agent. Under codex-cli 0.159.2's
@@ -435,6 +478,14 @@ sandbox restrictions. L [refresh-dec20-10].
 
 ## Sources
 
+- Read 2026-12-22 from their Markdown sources, for the passages dated that day in §§6–9: Config
+  basics <https://learn.chatgpt.com/docs/config-file/config-basic>; Configuration Reference
+  <https://learn.chatgpt.com/docs/config-file/config-reference>; approvals and security
+  <https://learn.chatgpt.com/docs/agent-approvals-security>; Permissions
+  <https://learn.chatgpt.com/docs/permissions>; hooks <https://learn.chatgpt.com/docs/hooks>; App
+  Server <https://learn.chatgpt.com/docs/app-server>; CLI
+  <https://learn.chatgpt.com/docs/cli/reference>; subagents
+  <https://learn.chatgpt.com/docs/agent-configuration/subagents>.
 - `AGENTS.md` <https://learn.chatgpt.com/docs/agent-configuration/agents-md>; loader source
   <https://github.com/openai/codex/blob/main/codex-rs/core/src/agents_md.rs> (last commit
   2026-09-16); `models.json` at `rust-v0.157.0`

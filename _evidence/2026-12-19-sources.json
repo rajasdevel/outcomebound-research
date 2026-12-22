@@ -1,0 +1,118 @@
+{
+  "scope": {
+    "read_date": "2026-12-19",
+    "repository_commit": "b64426ae10013846cc6ce136d8b22a778fa3970b",
+    "read_scope": "Screened public releases since the December 7 sweep. The stale report gave priority to access, billing and permission changes. The ledger identifies sources for the findings included.",
+    "coverage_limit": "This was a section review. Whole-document and whole-card checks, live account access, runtime behavior and realized billing are UNVERIFIED. The changelogs document GPT-6.3 Astra on December 11, Gemini Live 1 and Live Duplex 1 on December 16, and Gemini Helium as Hydrogen's successor on December 18. This pass keeps the existing model generation scope. Full model files, the generation rollover and tier effects for these releases are UNVERIFIED.",
+    "carried_forward": "Added to this library on 2026-12-22. The coverage lists below describe the 2026-12-19 sweep. On 2026-12-22 the quoted sources of these records were opened again: refresh-dec19-1, refresh-dec19-2, refresh-dec19-7, refresh-dec19-10, refresh-dec19-12, refresh-dec19-13, refresh-dec19-14. Other records of that sweep are not in the ledger: the library already held the finding under a later id, or the source no longer supported it."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra.md",
+        "https://developers.openai.com/api/docs/guides/persistent-reasoning.md",
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/models/overview.md",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://ai.google.dev/gemini-api/docs/models",
+        "https://aistudio.google.com/docs/deprecations.md",
+        "https://aistudio.google.com/docs/caching.md",
+        "https://aistudio.google.com/docs/whats-new-gemini-4-carbon.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.z.ai/release-notes/new-released",
+        "https://docs.grok.com/developers/release-notes",
+        "https://platform.minimax.io/docs/guides/models-intro",
+        "https://platform.kimi.ai/docs/models",
+        "https://elevenlabs.io/docs/changelog"
+      ],
+      "read_scope": "Screened first-party model catalogs, release notes and voice changes. Read the OpenAI reasoning and model guides, Anthropic telemetry migration, and Gemini Developer API lifecycle, migration and caching rules in detail."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/",
+        "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
+        "https://docs.together.ai/docs/changelog",
+        "https://docs.fireworks.ai/updates/changelog",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=12",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=12",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=12",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=12",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=12"
+      ],
+      "read_scope": "Screened platform notices, gateways and local runtimes. Read the Argon Agent Platform card, Bedrock announcements and LiteLLM cost defaults. Selected release notes do not establish full catalogs or account limits."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/openai/codex/releases?per_page=12",
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=12",
+        "https://code.claude.com/docs/en/mcp.md",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=12",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=12",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=12",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=12",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=12",
+        "https://api.github.com/repos/cline/cline/releases?per_page=12",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=12",
+        "https://api.github.com/repos/OpenHands/OpenHands/releases?per_page=12",
+        "https://api.github.com/repos/vercel/workflow/releases?per_page=12",
+        "https://cursor.com/changelog",
+        "https://ampcode.com/chronicle",
+        "https://kiro.dev/changelog/cli/",
+        "https://antigravity.google/docs/changelog",
+        "https://jules.google/docs/changelog/",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.factory.com/changelog/release-notes",
+        "https://vercel.com/changelog"
+      ],
+      "read_scope": "Screened local and hosted harness releases and workflow platforms. Read the tagged Codex, Claude Code and Copilot CLI notes and the Devin changes in detail."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/abs/2612.29124",
+        "https://arxiv.org/html/2612.29124v1"
+      ],
+      "read_scope": "Screened recent primary research and read the SWElsp benchmark method and results."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://docs.mistral.ai/resources/release-notes",
+      "reason": "The response timed out before the release notes could be read."
+    },
+    {
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-release-notes",
+      "reason": "The request timed out. Qwen Code release notes cover the harness."
+    },
+    {
+      "url": "https://openrouter.ai/docs/changelog",
+      "reason": "The full response timed out."
+    },
+    {
+      "url": "https://docs.portkey.ai/changelog",
+      "reason": "The server returned HTTP 526."
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/whats-new-foundry",
+      "reason": "The page did not establish the latest Microsoft Foundry release state."
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config",
+      "reason": "The attempted guide path returned HTTP 404. The release notes describe the versioned behavior.",
+      "read_instead": "https://github.com/github/copilot-cli/releases/tag/v1.0.129"
+    },
+    {
+      "url": "https://kiro.dev/changelog/cli/3-12-1/",
+      "reason": "The attempted version URL returned HTTP 404. The CLI changelog was readable.",
+      "read_instead": "https://kiro.dev/changelog/cli/"
+    }
+  ]
+}

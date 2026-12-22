@@ -68,6 +68,9 @@ AWS's overview page says Bedrock supports more than 100 foundation models. The t
   on 2026-12-01. Bedrock serves it through the US and Global cross-Region inference profiles
   on `bedrock-runtime`. L, [AWS model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html),
   read 2026-12-02.
+- **GPT-6.3 Astra and Opus 5.5 in Seoul [as-of 2026-12-22].** AWS announced general availability of
+  GPT-6.3 Astra on 2026-12-11. It added in-Region inference for Claude Opus 5.5 in Asia Pacific
+  (Seoul) on 2026-12-18. L [refresh-dec19-13, refresh-dec19-14].
 - **GLM 5.4 [as-of 2026-12-07].** AWS announced general availability on 2026-12-04 for
   eligible enterprise customers. Calls use the `us.zai.glm-5.4` or `global.zai.glm-5.4`
   cross-Region inference profile. L [refresh-dec7-3].
