@@ -64,8 +64,8 @@
     {
       "name": "Terminal-Bench 4.0 (Artificial Analysis run)",
       "score": 55.6,
-      "setting": "max; percent",
-      "harness": "not stated on the page",
+      "setting": "max; percent; pass@1 over 3 repeats (harness and scoring from the methodology page [aameth])",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "aa-model",
       "read": "2026-12-22"
@@ -73,16 +73,25 @@
     {
       "name": "Terminal-Bench 4.1 (Artificial Analysis run)",
       "score": 56.6,
-      "setting": "max; percent",
-      "harness": "not stated on the page",
+      "setting": "max; percent; pass@1 over 3 repeats; the methodology rescores saved 4.0 outputs with 4.1 verifiers for models it ran on 4.0; whether this value is such a rescore is UNVERIFIED [aameth]",
+      "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "aa-model",
       "read": "2026-12-22"
     },
     {
+      "name": "Terminal-Bench 4.0 (tbench.ai leaderboard)",
+      "score": 51.8,
+      "setting": "max; plus or minus 2.8, release-date column 2026-10-26; the board does not name who ran it",
+      "harness": "Codex",
+      "measured_by": "independent",
+      "source": "tbench40",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
       "score": 53.3,
-      "setting": "max; 330 trials, plus or minus 3.1; entry lists OpenAI as agent organisation and does not say who ran it",
+      "setting": "max; 330 trials, plus or minus 3.1; entry lists OpenAI as agent organisation; the board does not name who ran it",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "tbench",
@@ -91,10 +100,10 @@
     {
       "name": "Terminal-Bench 4.1 (Vals run)",
       "score": 51.01,
-      "setting": "max; plus or minus 1.82",
-      "harness": "not stated on the page",
+      "setting": "max (effort from the model page [vals]); plus or minus 1.82",
+      "harness": "mini-SWE-agent",
       "measured_by": "independent",
-      "source": "vals",
+      "source": "valstb",
       "read": "2026-12-22"
     },
     {
@@ -154,7 +163,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index",
       "score": 48.6,
-      "setting": "max (index v2.1, read from page data, score times 100)",
+      "setting": "max (index v2.1, read from page data, score times 100; page text names Terminal-Bench 4.1 as a component)",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "aa-coding",
@@ -506,6 +515,13 @@
       "quote": null
     },
     {
+      "id": "aameth",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
       "id": "tbench",
       "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "read": "2026-12-22",
@@ -513,8 +529,22 @@
       "quote": null
     },
     {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
       "id": "vals",
       "url": "https://www.vals.ai/models/openai_gpt-6.1-terra",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "valstb",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
       "read": "2026-12-22",
       "kind": "M",
       "quote": null

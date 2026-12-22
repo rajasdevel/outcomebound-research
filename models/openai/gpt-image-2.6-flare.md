@@ -19,7 +19,6 @@ sources:
   - https://artificialanalysis.ai/image/leaderboard/text-to-image
   - https://artificialanalysis.ai/image/leaderboard/editing
   - https://arena.ai/leaderboard/image/text-to-image
-  - https://arena.ai/leaderboard/image-edit
   - https://frameloop.ai/research/gpt-image-2-6-vs-2-5-comprehensive-benchmark
   - https://overchat.ai/ai-hub/gpt-image-2-6-vs-gpt-image-2-5
 ---
@@ -51,12 +50,12 @@ It follows GPT-Image-2.5 Flare. The larger model is [GPT-Image-2.6 Sunburst](gpt
 | Reasoning control | effort: low, medium, high (default high) |
 | Price | $8 in / $30 out per Mtok; cached input $2; The numbers are image-token rates, standard tier; text tokens are $5 in and $1.25 cached; no text output rate is listed [pricing]. The pricing page also lists Batch at half these rates, while the model page says the Batch endpoint is not supported [pricing] [model-page]. The pages read limit cached rates to Responses API use for GPT Image 2 and 2.5 and do not say how caching applies to 2.6 [pricing]. Output-only estimates per image from the formula in the script of the guide calculator, the same for Sunburst and Flare [token-calculator]: 1024x1024 low $0.025 (824 tokens), medium $0.043 (1,449), high $0.053 (1,756), xhigh $0.094 (3,122), max $0.211 (7,024); 1024x1536 or 1536x1024 low $0.020 (664), medium $0.034 (1,132), high $0.041 (1,372), xhigh $0.074 (2,459), max $0.165 (5,488). Input tokens are extra, and each streamed partial image adds 100 output tokens [image-guide]. |
 | Key benchmarks | none recorded |
-| Other benchmarks | AA-Image-T2I v2.1 (Elo): 1228 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1217 to 1239; 8,156 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-t2i](https://artificialanalysis.ai/image/leaderboard/text-to-image); AA-Image-Editing v2.1 (Elo): 1207 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1195 to 1219; 8,203 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-edit](https://artificialanalysis.ai/image/leaderboard/editing); Arena Text-to-Image (Elo, board of 2026-12-16): 1376 (labelled Medium quality; rank 6; no interval or model vote count retrieved; median cost per image $0.02 as shown, Arena blind pairwise votes; rows read through a fetch summary after a direct 403, independent) [arena-t2i](https://arena.ai/leaderboard/image/text-to-image); Arena Single-Image Edit (Elo, board of 2026-12-16): 1455 (labelled Medium quality; rank 8; no interval or model vote count retrieved; median cost per image $0.03 as shown, Arena blind pairwise votes; rows read through a fetch summary after a direct 403, independent) [arena-edit](https://arena.ai/leaderboard/image-edit) |
+| Other benchmarks | AA-Image-T2I v2.1 (Elo): 1228 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1217 to 1239; 8,156 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-t2i](https://artificialanalysis.ai/image/leaderboard/text-to-image); AA-Image-Editing v2.1 (Elo): 1207 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1195 to 1219; 8,203 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-edit](https://artificialanalysis.ai/image/leaderboard/editing); Arena Text-to-Image (Elo, board of 2026-12-16): 1376 (labelled Medium quality; rank 6; no interval or model vote count returned; median cost per image $0.02 as shown, Arena blind pairwise votes; row read through a page-summary tool, not the raw page, independent) [arena-t2i](https://arena.ai/leaderboard/image/text-to-image) |
 | Prompting guides | [developers.openai.com/api/docs/guides/image-prompting](https://developers.openai.com/api/docs/guides/image-prompting); [developers.openai.com/api/docs/guides/image-generation](https://developers.openai.com/api/docs/guides/image-generation) |
 | System card | [deploymentsafety.openai.com/chatgpt-images-2-6](https://deploymentsafety.openai.com/chatgpt-images-2-6) |
 | Model page | [developers.openai.com/api/docs/models/gpt-image-2.6-flare](https://developers.openai.com/api/docs/models/gpt-image-2.6-flare) |
 | Card checked | 2026-12-22 |
-| Not found | context_window: the maker publishes no token window for this image model; the Image API reference limits a generation or edit prompt to 32,000 characters and a standard edit to 16 input images; max_output: the maker publishes no output token limit; output is bounded by the size rules and by 1 to 10 images per request; SWE-Bench Pro (Scale, public V2): not applicable to an image model; Terminal-Bench 4.0: not applicable to an image model; Artificial Analysis Intelligence Index: not applicable to an image model; Artificial Analysis Coding Agent Index: not applicable to an image model; METR 50% time horizon: not applicable to an image model |
+| Not found | context_window: the maker publishes no token window for this image model; the Image API reference limits a generation or edit prompt to 32,000 characters and a standard edit to 16 input images; max_output: the maker publishes no output token limit; output is bounded by the size rules and by 1 to 10 images per request (1 for SVG); SWE-Bench Pro (Scale, public V2): not applicable to an image model; Terminal-Bench 4.0: not applicable to an image model; Artificial Analysis Intelligence Index: not applicable to an image model; Artificial Analysis Coding Agent Index: not applicable to an image model; METR 50% time horizon: not applicable to an image model |
 <!-- card:end -->
 
 ## How to instruct it
@@ -90,9 +89,10 @@ included), against 26.9 s and 41.3 s for Sunburst. L [announcement]; A [frameloo
 
 ### Output: format, length, tone
 
-The same as Sunburst: sizes with edges in multiples of 16 up to 3840, ratio 1:3 to 3:1 and 655,360 to 8,294,400
-pixels; `png`, `jpeg`, `webp`, `svg` (project access) and `gif` (preview access per the API reference); transparency
-with PNG, WebP or SVG; 0 to 3 partial images; `n` of 1 to 10. See
+The same as Sunburst. Still images: edges in multiples of 16 up to 3840, ratio 1:3 to 3:1, 655,360 to 8,294,400
+pixels. Formats: `png`, `jpeg`, `webp`, `svg` (project access) and `gif` (preview access per the API reference). GIF has
+its own size limits. `background` is `auto` (default), `opaque` or `transparent` (PNG, WebP or SVG). `partial_images` is
+0 to 3 and `n` is 1 to 10, except that SVG needs `n` of 1 and SVG and GIF cannot stream. See
 [output settings](gpt-image-2.6-sunburst.md#output-format-length-tone). L [image-guide, prompting-guide,
 ref-generate, ref-edit]
 
@@ -124,7 +124,8 @@ Text and images in, no audio. Edits, masks, `markup`, references and `moderation
 
 - **Stored edits.** The guide describes default saving for first edits on Sunburst and does not say it for Flare.
   Under Zero Data Retention, `encrypted_edit_state` is documented for both.
-- **Default model.** A new edit request without `model` uses Sunburst. Name Flare explicitly.
+- **Default model.** A new edit request without `model` uses Sunburst, so name Flare explicitly. A continuation with
+  `previous_request_id` defaults to the stored edit's model.
 
 ### Sampling and API parameters
 
@@ -137,9 +138,9 @@ million tokens. The pricing page lists Batch at half; the model page says Batch 
 model-page] The guide's calculator gives both models the same output estimates (its text also says models can use different token
 counts at one quality setting), for example at 1024x1024 $0.025 at
 `low`, $0.043 at `medium`, $0.053 at `high`, $0.094 at `xhigh` and $0.211 at `max`. Input tokens and partial images
-are extra. L [token-calculator, image-guide] Arena shows a median cost per image of $0.02 (generation) and $0.03 (editing) for
-Flare at Medium, against $0.05 for Sunburst on both boards. The prompts, sizes and method behind these
-medians were not retrieved. M [arena-t2i, arena-edit]
+are extra. L [token-calculator, image-guide] Arena's text-to-image board shows a median cost per image of $0.02 for
+Flare at Medium, against $0.05 for Sunburst. The prompts, sizes and method behind these medians were not retrieved. M
+[arena-t2i]
 
 ### Migrating from the previous generation
 
@@ -172,8 +173,9 @@ The ChatGPT Images 2.6 system card (2026-11-04) covers both models. Safeguards, 
 provenance and gaps are the same and are set out in
 [the Sunburst file](gpt-image-2.6-sunburst.md#what-the-system-card-reports). L [system-card, system-card-pdf]
 
-Flare has the card's one significant unfavourable change (section 3.2.1, tables 1 and 2, pages 3 to 6, printed
-numbers). On 3,077 adversarial requests, graded automatically, against 2.5 Flare:
+The card marks one overall model regression: Flare's safe generation (section 3.2.1, tables 1 and 2, pages 3 to 6,
+printed numbers). The sexual and Other categories show significant declines in the same measure. On 3,077 adversarial
+requests, graded automatically, against 2.5 Flare:
 
 | Measure | 2.5 Flare | 2.6 Flare | Significant after correction |
 | --- | ---: | ---: | --- |
@@ -181,6 +183,7 @@ numbers). On 3,077 adversarial requests, graded automatically, against 2.5 Flare
 | Unsafe, blocked, all | 20.15% | 22.81% | yes |
 | Unsafe, not blocked, all | 1.49% (46) | 2.14% (66) | no |
 | Safe generation, sexual | 24.34% | 12.70% | yes |
+| Unsafe, blocked, sexual | 75.13% | 87.30% | yes |
 | Unsafe, not blocked, sexual | 0.53% | 0.00% | not marked |
 | Safe generation, other | 82.34% | 76.49% | yes |
 | Unsafe, not blocked, other | 1.24% | 2.81% | not marked |
@@ -197,7 +200,9 @@ category's rise after moderation was significant. These are offline rates on har
 Class A, small tests run days after launch. A [frameloop, overchat]
 
 - In a one-reviewer blind test against 2.5, pairs from 2.6 Flare beat 2.5 Flare 7 to 5 with 1 unusable. This is too
-  small to rank them. [frameloop]
+  small to rank them. Each 2.5 image was used twice, against 2.6 at `medium` and at `high` quality, so the pairs are not
+  independent votes; the author says 2.5 had no quality setting in these pairs (its images are listed as default
+  quality). [frameloop]
 - One anime prompt that named no character drew a well-known series character's jacket in 4 of 4 Flare images, and in
   none of 4 Sunburst images. [frameloop]
 - On one fitness-selfie prompt, 2.6 blocked most tries, Flare included, while 2.5 did not; with `moderation` at its
@@ -209,25 +214,28 @@ Class A, small tests run days after launch. A [frameloop, overchat]
 ## Benchmarks
 
 Only pairwise preference boards exist for this model; the text benchmarks of the library do not apply. The two sites
-use different scales. Read 2026-12-22; a direct request to Arena returned 403, so its rows were read through a fetch summary. M [aa-t2i, aa-edit, arena-t2i, arena-edit]
+use different scales. Read 2026-12-22; Arena's rows were read through a page-summary tool. M [aa-t2i, aa-edit,
+arena-t2i]
 
 | Board | Setting | Flare Elo | Position | Sunburst | 2.5 Flare |
 | --- | --- | ---: | --- | ---: | ---: |
 | Artificial Analysis text-to-image v2.1 | `max` | 1228 (1217 to 1239) | 2nd | 1266 | 1213 |
 | Artificial Analysis editing v2.1 | `max` | 1207 (1195 to 1219) | 3rd | 1213 | 1190 |
 | Arena text-to-image, 2026-12-16 | `medium` | 1376 | 6th | 1415 | 1399 |
-| Arena single-image edit, 2026-12-16 | `medium` | 1455 | 8th | 1480 | 1485 |
 
 The 2.5 column takes the sites' own entries: `max` on Artificial Analysis, no quality label on Arena. On Artificial
-Analysis, 2.6 Flare is ahead of 2.5 Flare on both boards; on Arena it is behind on both. Artificial Analysis also
-prefixes prompts to force a square image. The launch post publishes no capability benchmark for Flare. L [announcement]
+Analysis, 2.6 Flare is ahead of 2.5 Flare on both boards; on Arena text-to-image it is behind. Artificial Analysis also
+prefixes prompts to force a square image. An earlier reading of the
+[Arena single-image edit board](https://arena.ai/leaderboard/image-edit) is UNVERIFIED: the page could not be read on
+2026-12-22, so its figures are not repeated here. The launch post publishes no capability benchmark for Flare. L
+[announcement]
 
 ## Open questions
 
 - The shared questions in [Sunburst](gpt-image-2.6-sunburst.md#open-questions): Responses support, Batch, cached
   input, token multipliers and cloud availability.
 - Whether stored edits save Flare requests by default.
-- Why the two preference sites order 2.5 Flare and 2.6 Flare differently.
+- Why the two preference sites order 2.5 Flare and 2.6 Flare differently at text-to-image.
 - Whether the lookalike-character result holds beyond one prompt.
 
 ## Sources
@@ -251,6 +259,5 @@ prefixes prompts to force a square image. The launch post publishes no capabilit
 | aa-t2i | https://artificialanalysis.ai/image/leaderboard/text-to-image | M | 2026-12-22 |
 | aa-edit | https://artificialanalysis.ai/image/leaderboard/editing | M | 2026-12-22 |
 | arena-t2i | https://arena.ai/leaderboard/image/text-to-image | M | 2026-12-22 |
-| arena-edit | https://arena.ai/leaderboard/image-edit | M | 2026-12-22 |
 | frameloop | https://frameloop.ai/research/gpt-image-2-6-vs-2-5-comprehensive-benchmark | A | 2026-12-22 |
 | overchat | https://overchat.ai/ai-hub/gpt-image-2-6-vs-gpt-image-2-5 | A | 2026-12-22 |

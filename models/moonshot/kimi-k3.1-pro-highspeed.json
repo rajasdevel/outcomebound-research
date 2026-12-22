@@ -279,6 +279,13 @@
       "quote": null
     },
     {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
       "id": "vals",
       "url": "https://www.vals.ai/models/kimi_kimi-k3.1-pro",
       "read": "2026-12-22",
@@ -319,6 +326,13 @@
       "read": "2026-12-22",
       "kind": "A",
       "quote": null
+    },
+    {
+      "id": "partial",
+      "url": "https://platform.kimi.ai/docs/guide/use-partial-mode-feature-of-kimi-api",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
@@ -326,7 +340,7 @@
     "weights: no separate Highspeed checkpoint found among Moonshot's newest Hugging Face repositories, and no Moonshot source says which weights the endpoint serves beyond calling it a variant of K3.1 Pro; an aggregator lists the route as mxfp4 [openrouter].",
     "system_card: none found; the launch post's cybersecurity section names K3.1 Pro only.",
     "SWE-Bench Pro (Scale, public V2): no Highspeed row found.",
-    "Terminal-Bench: no result for this endpoint found on tbench.ai, Vals or in Moonshot's tables; Pro scores are not copied.",
+    "Terminal-Bench: no row for this endpoint on the tbench.ai 4.0 or 4.1 board, and no result found on Vals or in Moonshot's tables; Pro scores are not copied.",
     "Artificial Analysis Intelligence Index: no score for the Highspeed endpoint; the model-page score is Moonshot's standard endpoint.",
     "Artificial Analysis Coding Agent Index: no Highspeed row.",
     "METR 50% time horizon: no Highspeed result found."

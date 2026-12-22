@@ -51,7 +51,7 @@
     "input": null,
     "output": null,
     "cached_input": null,
-    "notes": "Paid tier: $0.09/min audio, $0.105/min audio and video, billed per second; $0.02/min opt-in standby (WebRTC). Background thinking $1.50 in, $7.50 out, $0.075 cached per Mtok. Free tier available."
+    "notes": "Paid tier: $0.09/min audio, $0.105/min audio and video, billed per second; $0.02/min opt-in standby (WebRTC). Background thinking $1.50 in, $7.50 out, $0.075 cached per Mtok. Free tier available. Google Search: 5,000 free queries a month shared across Gemini 3 and newer, then $14 per 1,000."
   },
   "benchmarks": [
     {
@@ -129,8 +129,8 @@
     {
       "name": "Hume Real-World VoiceEQ mean (1 to 5)",
       "score": 4.09,
-      "setting": "medium thinking",
-      "harness": "Hume Real-World VoiceEQ, speech-to-speech, mean of five human-rated scores",
+      "setting": "medium thinking, run by Hume with human raters",
+      "harness": "Hume Real-World VoiceEQ, run by Hume; speech-to-speech, mean of five human-rated scores",
       "measured_by": "third-party-vendor",
       "source": "hume",
       "read": "2026-12-22"
@@ -312,6 +312,20 @@
       "read": "2026-12-22",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
@@ -320,7 +334,7 @@
     "max_output: the model card says 64K [mc] without an exact count; the model page gives no limit",
     "pricing_usd_per_mtok: the call is billed per minute, so there is no input or output token rate for it",
     "SWE-Bench Pro (Scale, public V2): no row for this voice model in the leaderboard page read; it is a coding benchmark",
-    "Terminal-Bench 4.0: no row for this voice model in the pages read; it is a terminal coding benchmark",
+    "Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark",
     "Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index",
     "Artificial Analysis Coding Agent Index: no entry for this model in the pages read",
     "METR 50% time horizon: no run for this model in the pages read"

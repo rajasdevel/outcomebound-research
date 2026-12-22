@@ -166,6 +166,20 @@
       "quote": null
     },
     {
+      "id": "genc-guide",
+      "url": "https://ai.google.dev/gemini-api/docs/generate-content/image-generation",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cloud-pro",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/gemini/3-pro-image",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
       "id": "pricing",
       "url": "https://ai.google.dev/gemini-api/docs/pricing",
       "read": "2026-12-22",
@@ -400,6 +414,7 @@
   "checked": "2026-12-22",
   "unknown": [
     "pricing_usd_per_mtok.cached_input: the Gemini API model page marks context caching as not supported and lists no cached rate; the Agent Platform figure is in notes",
+    "modalities: document input (PDF, plain text) is from Google Cloud's pages [cloud-model]; the Gemini API model page lists text, image and video only, so document input on the Gemini API is UNVERIFIED",
     "SWE-Bench Pro: not applicable, an image-generation model has no result on this coding benchmark",
     "Terminal-Bench 4.0: not applicable to an image-generation model",
     "Artificial Analysis Intelligence Index: not applicable, it scores text models; image arena Elo is recorded instead",

@@ -27,7 +27,7 @@
       "image",
       "video",
       "audio",
-      "pdf"
+      "document"
     ],
     "output": [
       "text"
@@ -162,7 +162,7 @@
     {
       "name": "Terminal-Bench 4.1 (public leaderboard)",
       "score": 61.2,
-      "setting": "xhigh; 330 trials; 95% CI ±2.85 points; rank 9 as listed; the board does not say who ran the submission",
+      "setting": "xhigh; 330 trials; 95% CI ±2.8 points as the board shows it; rank 9 as listed; the board does not say who ran the submission",
       "harness": "Antigravity CLI",
       "measured_by": "independent",
       "source": "tb-board",
@@ -189,9 +189,9 @@
     {
       "name": "FrontierCode 2.0 (main score)",
       "score": 46.2,
-      "setting": "high; Google says it took the figure from the public leaderboard, which was not read",
+      "setting": "high; Google says it took the figure from the official public leaderboard, which was not read; who ran it is UNVERIFIED",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "model-card",
       "read": "2026-12-22"
     },
@@ -207,9 +207,9 @@
     {
       "name": "CWE-bench v2",
       "score": 70.7,
-      "setting": "high; pass@1 over four trials of 250 tasks, one-hour limit; safety filters off for cyber; Collinear AI benchmark that Google describes as independently evaluated with Artificial Analysis and sourced from the public leaderboard, which was not read",
+      "setting": "high; pass@1 over four trials of 250 tasks, one-hour limit; safety filters off for cyber; Google's method says it took the figure from the public leaderboard of Collinear AI, the benchmark's developer, which was not read, and that the benchmark was independently evaluated with Artificial Analysis",
       "harness": "Antigravity",
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "safety-report",
       "read": "2026-12-22"
     },
@@ -244,6 +244,27 @@
     {
       "id": "api-guide",
       "url": "https://aistudio.google.com/docs/whats-new-gemini-4-neon.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "midconv",
+      "url": "https://aistudio.google.com/docs/mid-conversation-instructions.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "structured",
+      "url": "https://aistudio.google.com/docs/structured-output.md",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "api-guide-gc",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-4-neon.md?generate-content=true",
       "read": "2026-12-22",
       "kind": "L",
       "quote": null
@@ -412,6 +433,13 @@
     {
       "id": "tb-board",
       "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tb-board-40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
       "read": "2026-12-22",
       "kind": "M",
       "quote": null

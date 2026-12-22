@@ -4,6 +4,8 @@ volatility: VOLATILE (launched 2026-12-08; prices, API parameters, documented li
 sources:
   - https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3 (read 2026-12-22)
   - https://ai.google.dev/gemini-api/docs/image-generation (read 2026-12-22)
+  - https://ai.google.dev/gemini-api/docs/generate-content/image-generation (read 2026-12-22)
+  - https://docs.cloud.google.com/gemini/platform/models/gemini/3-pro-image (read 2026-12-22)
   - https://ai.google.dev/gemini-api/docs/pricing (read 2026-12-22)
   - https://ai.google.dev/gemini-api/docs/changelog (read 2026-12-22)
   - https://ai.google.dev/gemini-api/docs/deprecations (read 2026-12-22)
@@ -72,7 +74,7 @@ segmentation, upscaling, layered SVG, binary masks and 8K. Google recommends it 
 | System card | [deepmind.google/models/model-cards/nano-banana-3/](https://deepmind.google/models/model-cards/nano-banana-3/) |
 | Model page | [ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3](https://ai.google.dev/gemini-api/docs/models/gemini-nano-banana-3) |
 | Card checked | 2026-12-22 |
-| Not found | pricing_usd_per_mtok.cached_input: the Gemini API model page marks context caching as not supported and lists no cached rate; the Agent Platform figure is in notes; SWE-Bench Pro: not applicable, an image-generation model has no result on this coding benchmark; Terminal-Bench 4.0: not applicable to an image-generation model; Artificial Analysis Intelligence Index: not applicable, it scores text models; image arena Elo is recorded instead; Artificial Analysis Coding Agent Index: not applicable to an image-generation model; METR 50% time horizon: not applicable to an image-generation model |
+| Not found | pricing_usd_per_mtok.cached_input: the Gemini API model page marks context caching as not supported and lists no cached rate; the Agent Platform figure is in notes; modalities: document input (PDF, plain text) is from Google Cloud's pages [cloud-model]; the Gemini API model page lists text, image and video only, so document input on the Gemini API is UNVERIFIED; SWE-Bench Pro: not applicable, an image-generation model has no result on this coding benchmark; Terminal-Bench 4.0: not applicable to an image-generation model; Artificial Analysis Intelligence Index: not applicable, it scores text models; image arena Elo is recorded instead; Artificial Analysis Coding Agent Index: not applicable to an image-generation model; METR 50% time horizon: not applicable to an image-generation model |
 <!-- card:end -->
 
 ## How to instruct it
@@ -256,12 +258,23 @@ Set `response_format.background` (`imageConfig.background` on `generateContent`)
 
 #### Upscaling
 
-Set `generation_config.image_config.task` to `upscale` (`UPSCALE` on `generateContent`) with `image_size` `2K` (default),
-`4K` or `8K`, on `v1beta`. [image-guide, cloud-upscale]
+Set the `task` field and the target size. They have different parents.
+
+| Route (`v1beta` on the Gemini API) | Task | Target size |
+| --- | --- | --- |
+| Gemini API, Interactions | `generation_config.image_config.task`: `"upscale"` | `response_format.image_size` |
+| Gemini API, `generateContent` | `generationConfig.imageConfig.task`: `"UPSCALE"` | `generationConfig.imageConfig.imageSize` |
+| Cloud, `generateContent` | `generationConfig.imageConfig.task`: `"UPSCALE"` | `generationConfig.imageConfig.imageSize` |
+
+The target is `2K` (default), `4K` or `8K`. For Cloud's Interactions route, the upscaling page names
+`generation_config.image_config.task`. [image-guide, genc-guide, cloud-upscale]
 
 - Send 1 to 14 images and no prompt, or follow a previous turn. One result per input, in order.
 - HTTP 400: user text and `aspect_ratio`. Cloud adds a `1K` or custom target, system instructions, tools, audio, video,
-  documents and mask tags.
+  documents and `BASE_IMAGE` or `MASK` tags. The Gemini API guide says tools are not supported and states no status code
+  for them.
+- Set a client timeout of 300 seconds or more for `4K` and `8K`. For `8K`, Cloud also advises Cloud Storage output or
+  `streamGenerateContent`.
 - Inputs: sides 16 to 16,384 px, at most 67.1 MP, ratio 1:8 to 8:1.
 - `8K` needs about a 2K input (over about 2.1 MP, or long side 4,096 px). From 1K or 1920x1080, go to `2K` first.
 - A 512x512 input with a `4K` target gives 2048x2048, billed as 2K. Each input costs 1,120 tokens. `thinking_level` has
@@ -269,8 +282,9 @@ Set `generation_config.image_config.task` to `upscale` (`UPSCALE` on `generateCo
 
 #### Layered SVG
 
-Set `task` to `svg_layering` (`SVG_LAYERING`). The reply is an SVG with live text and groups, then a flattened PNG.
-[image-guide, cloud-svg]
+Set `generation_config.image_config.task` to `"svg_layering"` (Interactions) or `generationConfig.imageConfig.task` to
+`"SVG_LAYERING"` (`generateContent`, Gemini API and Cloud). The reply is an SVG with live text and groups, then a
+flattened PNG. [image-guide, genc-guide, cloud-svg]
 
 - Ask for layers and editable text, an inpainted background and movable objects; quote every string with its role and
   name web fonts. Converting an existing graphic is a rebuild, not a trace. [cloud-best, cloud-guide]
@@ -281,9 +295,20 @@ Set `task` to `svg_layering` (`SVG_LAYERING`). The reply is an SVG with live tex
 
 #### Binary mask editing
 
-Send the image tagged `base_image` and a PNG tagged `mask` of the same size, after EXIF rotation. White (over 127) is
-editable; black is kept. [image-guide, cloud-limits]
+Send the base image, a PNG mask of the same size (after EXIF rotation) and a text part that describes the edit, for
+example "Replace the masked mug with a terracotta one". White (over 127) is editable; black is kept. There is no `task`
+value for this. Tag each image:
 
+| Route | Where the tag goes | Values |
+| --- | --- | --- |
+| Gemini API, Interactions | `input[].annotations[]`: `{"type": "image_metadata", "reference_type": ...}` | `base_image`, `mask` |
+| Cloud, Interactions | `input[].content[].annotations[]`, same object, inside a `user_input` step | `base_image`, `mask` |
+| `generateContent`, Gemini API and Cloud | `contents[].parts[].imageMetadata.referenceType` (`image_metadata.reference_type` in Python) | `BASE_IMAGE`, `MASK` |
+
+[image-guide, genc-guide, cloud-mask, cloud-limits]
+
+- Tag both. Cloud says one untagged image beside a mask is taken as the base, two or more non-mask images need the
+  `BASE_IMAGE` tag, and a base tag without a mask is HTTP 400. [cloud-mask]
 - **How hard is the mask?** The Gemini API says unmasked pixels are preserved. Cloud says there is a blended transition
   at the edge and no guarantee of identical pixels. Cover the object's shadow and reflection, with a margin.
   [image-guide, cloud-mask, cloud-best]
@@ -327,8 +352,11 @@ editable; black is kept. [image-guide, cloud-limits]
 - Input limit goes from 65,536 to 131,072 and output from 32,768 to 65,536. [pro-page, model-page]
 - References change from 6 objects, 5 characters and 3 style images to 10 objects and 4 characters, with no separate
   style allowance listed. [image-guide]
-- Thinking level becomes selectable; new 1:4, 4:1, 1:8 and 8:1 ratios and 8K. The Gemini API pages list video input for 3
-  and not for Pro; Cloud lists it for both. [image-guide, pro-page, cloud-limits]
+- Thinking level becomes selectable; new 1:4, 4:1, 1:8 and 8:1 ratios and 8K. [image-guide]
+- Video input: the Gemini API pages list it for 3 and not for Pro, and Cloud lists it for 3. For Pro, Cloud's own pages
+  conflict: its model page marks video as unsupported under Modalities but supported for image generation from video
+  under Capabilities, and its image limits page says Pro takes video. This is unresolved. [image-guide, pro-page,
+  cloud-model, cloud-limits, cloud-pro]
 - List price per image falls from $0.134 (1K or 2K) and $0.24 (4K) to $0.0336, $0.0504 and $0.113. [pricing]
 
 **When to choose which.** For new work, or any feature above, 3 is the candidate: its price matches 2.1 (bar the 4K
@@ -485,6 +513,8 @@ All read 2026-12-22.
 - model-card (L): https://deepmind.google/models/model-cards/nano-banana-3/
 - announcement (L): https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/
 - cloud-model (L): https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3
+- cloud-pro (L): https://docs.cloud.google.com/gemini/platform/models/gemini/3-pro-image
+- genc-guide (L): https://ai.google.dev/gemini-api/docs/generate-content/image-generation
 - cloud-best (L): https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices
 - cloud-limits (L): https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-limitations
 - cloud-rai (L): https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-responsible-ai

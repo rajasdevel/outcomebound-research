@@ -30,7 +30,7 @@
     "duplex": "full",
     "input_audio": "WebRTC negotiated track; WebSocket PCM16 mono 24 or 16 kHz, or G.711 mu-law or A-law 8 kHz [ws]",
     "output_audio": "WebRTC negotiated track; WebSocket uses the same format as input [ws]",
-    "voices": "38 presets in the guide table plus the default marin, which the table omits; the launch post says 40 API voices; custom voices also possible [ls] [launch]",
+    "voices": "38 presets in the guide table plus the default marin, which the table omits; the launch post says 40 API voices; custom voices from a description (generally available) or from a recording (eligible, approved projects only), passed as {\"id\": ...} [ls] [launch] [cv]",
     "languages": [
       "Arabic",
       "English",
@@ -46,7 +46,7 @@
     ],
     "turn_detection": "Model decides when to speak; speech_eagerness low, medium (default) or high, fixed at start; separate wake VAD for WebRTC standby [ls] [ref]",
     "interruption": "Barge-in by talking over the model; yielding is steered by prompt; backend work continues [lp]",
-    "latency": "1.40 s time to first audio on Big Bench Audio with an Astra high backend (independent) [aa]; the maker publishes no figure",
+    "latency": "1.40 s time to first audio on Big Bench Audio, entry 'GPT-Live-1.2 (Astra, high)' (independent; Astra version not stated; released snapshot UNVERIFIED, model slug openai-gpt-live-aji-alpha) [aa]; the maker publishes no figure",
     "session_limit": "2 hours for a connected outbound SIP call [sip]; none published for WebRTC or WebSocket"
   },
   "reasoning": {
@@ -64,8 +64,8 @@
     {
       "name": "Artificial Analysis Speech to Speech Index",
       "score": 88.3,
-      "setting": "Astra backend (version not stated), high effort",
-      "harness": "Artificial Analysis speech-to-speech suite, four equal components",
+      "setting": "Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED",
+      "harness": "Artificial Analysis; equal parts Big Bench Audio, tau-Voice 2.0, arena preference and arena task success (not conversational dynamics)",
       "measured_by": "independent",
       "source": "aa",
       "read": "2026-12-22"
@@ -73,7 +73,7 @@
     {
       "name": "Big Bench Audio (speech reasoning, percent)",
       "score": 97.4,
-      "setting": "Astra backend (version not stated), high effort",
+      "setting": "Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED",
       "harness": "Artificial Analysis",
       "measured_by": "independent",
       "source": "aa",
@@ -82,7 +82,7 @@
     {
       "name": "Full Duplex Bench v1 and v1.5 subset (conversational dynamics, percent)",
       "score": 93.8,
-      "setting": "Astra backend (version not stated), high effort",
+      "setting": "Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED",
       "harness": "Artificial Analysis implementation",
       "measured_by": "independent",
       "source": "aa",
@@ -91,7 +91,7 @@
     {
       "name": "Speech Agent Arena preference Elo",
       "score": 995,
-      "setting": "Astra backend (version not stated), high effort",
+      "setting": "Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED",
       "harness": "Artificial Analysis arena; GPT Realtime 1.5 anchored at 1000",
       "measured_by": "independent",
       "source": "aa",
@@ -100,7 +100,7 @@
     {
       "name": "Speech Agent Arena task success rate (percent)",
       "score": 91.3,
-      "setting": "Astra backend (version not stated), high effort",
+      "setting": "Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED",
       "harness": "Artificial Analysis arena",
       "measured_by": "independent",
       "source": "aa",
@@ -109,8 +109,8 @@
     {
       "name": "tau-Voice 2.0 English (percent)",
       "score": 91.3,
-      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
-      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED",
+      "harness": "OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs",
       "measured_by": "maker",
       "source": "launch",
       "read": "2026-12-22"
@@ -118,8 +118,8 @@
     {
       "name": "tau-Voice 2.0 multilingual (percent)",
       "score": 88.3,
-      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
-      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED",
+      "harness": "OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs",
       "measured_by": "maker",
       "source": "launch",
       "read": "2026-12-22"
@@ -127,8 +127,8 @@
     {
       "name": "tau-Entity multilingual, pass^3 (percent)",
       "score": 60.8,
-      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
-      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED",
+      "harness": "OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs",
       "measured_by": "maker",
       "source": "launch",
       "read": "2026-12-22"
@@ -136,8 +136,8 @@
     {
       "name": "Full-Duplex-Bench 1.5 interruptions and backchannels, equal weight (percent)",
       "score": 95.5,
-      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
-      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED",
+      "harness": "OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs",
       "measured_by": "maker",
       "source": "launch",
       "read": "2026-12-22"
@@ -145,8 +145,8 @@
     {
       "name": "Full-Duplex-Bench 1.5 side conversations and background speech, equal weight (percent)",
       "score": 94.0,
-      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
-      "harness": "Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models",
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED",
+      "harness": "OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs",
       "measured_by": "maker",
       "source": "launch",
       "read": "2026-12-22"
@@ -154,7 +154,7 @@
     {
       "name": "ProactiveVideoQA PAUC@0.5 (percent)",
       "score": 52.3,
-      "setting": "GPT-6.3 Astra backend; delegation settings not stated",
+      "setting": "GPT-6.3 Astra backend; delegation settings not stated; full set (50.6 on the WEB+EGO subset, the one Gemini 4 Live reports)",
       "harness": "Maker's launch table; streaming evaluation",
       "measured_by": "maker",
       "source": "launch",
@@ -257,6 +257,13 @@
     {
       "id": "sip",
       "url": "https://developers.openai.com/api/docs/guides/voice-sip.md?api=live",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "cv",
+      "url": "https://developers.openai.com/api/docs/guides/custom-voices.md",
       "read": "2026-12-22",
       "kind": "L",
       "quote": null

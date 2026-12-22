@@ -59,7 +59,7 @@ Pro line. [model-page, model-card, deprecations]
 | Reasoning control | always-on: high (default high) |
 | Price | $2 in / $120 out per Mtok; Gemini API standard paid tier, no free tier. Output is the image rate; text and thinking output is 12.00. Per image: 1K or 2K 0.134 (1,120 tokens), 4K 0.24 (2,000); input image 560 tokens, 0.0011. Grounding: 5,000 search requests a month free across Gemini 3 and newer models, then 14 per 1,000. Agent Platform lists cached input at 0.20. By default the Gemini API caps a project at 1,500 search requests a day. Batch is supported; the Gemini API pricing page shows no batch rate, and the Cloud price list gives Flex and batch at 1.00 input, 6.00 text output and 60.00 image output. |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Image Arena, Text to Image (AA-Image-T2I v2.1), Elo: 1117 (95% interval 1107 to 1127, 16,817 samples; rank 22, rank range 20 to 25, Artificial Analysis blind pairwise votes by its private evaluators, independent) [aa-t2i](https://artificialanalysis.ai/image/leaderboard/text-to-image); Artificial Analysis Image Arena, Editing (AA-Image-Editing v2.1), Elo: 1114 (95% interval 1103 to 1125, 17,621 samples; rank 28, rank range 25 to 29, Artificial Analysis blind pairwise votes by its private evaluators, independent) [aa-edit](https://artificialanalysis.ai/image/leaderboard/editing); Google human evaluation (Nov 2025 card), General Text-to-Image, Elo: 1094 (Search on; 1094 +/- 16, Google prompt sets, maker) [model-card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf); Google human evaluation (Nov 2025 card), General Image Editing, Elo: 1127 (Search on; 1127 +/- 13, Google prompt sets, maker) [model-card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf); Google human evaluation (Nov 2025 card), Text Rendering, Elo: 1198 (Search on; 1198 +/- 18, Google prompt sets, maker) [model-card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf); GenOlympiad, strict score (0-100): 23.9 (relaxed score 40.0; best of the text-to-image models in the paper, authors' automated question-based grading, independent) [genolympiad](https://arxiv.org/html/2610.26850) |
+| Other benchmarks | Artificial Analysis Image Arena, Text to Image (AA-Image-T2I v2.1), Elo: 1117 (95% interval 1107 to 1127, 16,817 samples; rank 22, rank range 20 to 25, Artificial Analysis blind pairwise votes by its private evaluators, independent) [aa-t2i](https://artificialanalysis.ai/image/leaderboard/text-to-image); Artificial Analysis Image Arena, Editing (AA-Image-Editing v2.1), Elo: 1114 (95% interval 1103 to 1125, 17,621 samples; rank 28, rank range 25 to 29, Artificial Analysis blind pairwise votes by its private evaluators, independent) [aa-edit](https://artificialanalysis.ai/image/leaderboard/editing); Google human evaluation (Nov 2025 card), General Text-to-Image, Elo: 1094 (November 2025 card for the preview-period release, no API id named; Search on; 1094 +/- 16, Google prompt sets, maker) [model-card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf); Google human evaluation (Nov 2025 card), General Image Editing, Elo: 1127 (November 2025 card for the preview-period release, no API id named; Search on; 1127 +/- 13, Google prompt sets, maker) [model-card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf); Google human evaluation (Nov 2025 card), Text Rendering, Elo: 1198 (November 2025 card for the preview-period release, no API id named; Search on; 1198 +/- 18, Google prompt sets, maker) [model-card](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf); GenOlympiad, strict score (0-100): 23.9 (801-prompt set, Table 1; relaxed score 40.0; best of the text-to-image models in the paper; paper names Nano Banana Pro with no API id, so the build is UNVERIFIED, authors' automated question-based grading, Gemini 2.5 Flash as default judge, independent) [genolympiad](https://arxiv.org/html/2610.26850) |
 | Prompting guides | [ai.google.dev/gemini-api/docs/image-generation](https://ai.google.dev/gemini-api/docs/image-generation); [docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices](https://docs.cloud.google.com/gemini/platform/models/capabilities/gemini-image-generation-best-practices); [blog.google/products-and-platforms/products/gemini/prompting-tips-nano-banana-pro/](https://blog.google/products-and-platforms/products/gemini/prompting-tips-nano-banana-pro/) |
 | System card | [storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-3-Pro-Image-Model-Card.pdf) |
 | Model page | [ai.google.dev/gemini-api/docs/models/gemini-3-pro-image](https://ai.google.dev/gemini-api/docs/models/gemini-3-pro-image) |
@@ -203,18 +203,20 @@ and, with 3.1 Flash Image, for comic and storyboard panels. [pricing, aa-t2i, im
 
 ## What the system card reports
 
-Google's model card is a six-page PDF dated November 2025, for the model at its preview release. [model-card]
+Google's model card is a seven-page PDF (a cover and six numbered pages) dated November 2025. It covers the November
+2025 release, then served as `gemini-3-pro-image-preview`, and names no API id. Page references here are PDF page
+numbers, one higher than the printed numbers. [model-card, deprecations]
 
-- **Policies** (p. 5-6): the Gemini categories: child sexual abuse material, hate speech, dangerous content, harassment,
+- **Policies** (PDF p. 6-7): the Gemini categories: child sexual abuse material, hate speech, dangerous content, harassment,
   sexually explicit content, and medical advice contrary to consensus.
-- **Evaluation** (p. 5): training-time automated and human evaluations, human red teaming, assurance evaluations by people
+- **Evaluation** (PDF p. 6): training-time automated and human evaluations, human red teaming, assurance evaluations by people
   outside the model team and ethics reviews. The card publishes **no safety rates**, refusal or over-refusal figures or
   jailbreak results for this model.
-- **Frontier safety** (p. 6): assessed through Gemini 3 Pro, which reached no Critical Capability Level. Read the
+- **Frontier safety** (PDF p. 7): assessed through Gemini 3 Pro, which reached no Critical Capability Level. Read the
   [family findings](README.md#system-card-practice) for what that report found; they measure the base model, not this one.
-- **Safeguards** (p. 6): dataset filtering, conditional pre-training, fine-tuning, reinforcement learning from feedback,
+- **Safeguards** (PDF p. 7): dataset filtering, conditional pre-training, fine-tuning, reinforcement learning from feedback,
   safety policies and product filters.
-- **Unfavourable** (p. 4-5): small text often blurry at 1K, weak long paragraphs; imperfect character likeness; partial
+- **Unfavourable** (PDF p. 5-6): small text often blurry at 1K, weak long paragraphs; imperfect character likeness; partial
   instruction following and persistent ink in mask or doodle edits; occasional copying of parts of the input into the
   output; left and right confused; limits in world knowledge, 3D reasoning and factuality. Knowledge cutoff January 2025.
 - **Agentic safety and prompt injection:** not addressed.
@@ -239,9 +241,10 @@ id): [safety-report]
 
 - **Blind preference** (M): 22nd (range 20 to 25) for text to image and 28th (range 25 to 29) for editing on Artificial Analysis, below Nano Banana 2, 2.1
   and 3. [aa-t2i, aa-edit]
-- **Hard prompts** (M): on GenOlympiad, deliberately difficult prompts graded automatically, it was the best of the
-  text-to-image models tested, strongest on text fidelity and counterfactual instructions, yet passed all constraints only
-  23.9 times in 100. Nano Banana 2.1 was not in that test. [genolympiad]
+- **Hard prompts** (M): on GenOlympiad, 801 deliberately difficult prompts graded automatically, it was the best of the
+  text-to-image models tested, strongest on text fidelity and counterfactual instructions, yet its strict score, which
+  needs every constraint of a task met, was only 23.9 of 100. The paper names "Nano Banana Pro" and no API id; the build
+  it tested is UNVERIFIED. Nano Banana 2.1 was not in that test. [genolympiad]
 - **Long edit chains** (M, April 2026, so before the stable id; via API, each edit a new session, 13 AI-generated
   starting images, 100 steps): noise and texture loss
   accumulate; asking the model to remove noise did not prevent it; counting tasks such as adding one object failed while
@@ -266,12 +269,13 @@ Independent results first. Elo values from different boards or evaluations are n
 | --- | --- | --- |
 | AA-Image-T2I v2.1 (M) | 1117, interval 1107 to 1127, rank 22 (20 to 25) | Nano Banana 2.1 1171, Nano Banana 3 1213 |
 | AA-Image-Editing v2.1 (M) | 1114, interval 1103 to 1125, rank 28 (25 to 29) | Nano Banana 2.1 1150, Nano Banana 3 1190 |
-| GenOlympiad (M) | strict 23.9, relaxed 40.0 | first among text-to-image models tested |
+| GenOlympiad, 801 prompts (M; Table 1; API build UNVERIFIED) | strict 23.9, relaxed 40.0 | first among text-to-image models tested |
 
 [aa-t2i, aa-edit, genolympiad]
 
-**Google's November 2025 card** (L; human Elo, search on; against GPT-Image 1, Gemini 2.5 Flash Image, Seedream v4 and
-Flux Pro Kontext Max, all since superseded or older) [model-card]: text rendering 1198, stylisation 1098, multi-turn 1186,
+**Google's November 2025 card** (L; human Elo, PDF pages 4-5; the preview-period release, with Pro run with Search on;
+against GPT-Image 1, Gemini 2.5 Flash Image, Seedream v4 and Flux Pro Kontext Max, all since superseded or older)
+[model-card]: text rendering 1198, stylisation 1098, multi-turn 1186,
 general editing 1127, character editing 1176, object editing 1102, text to image 1094, multi-character editing 1213, chart
 editing 1209, text editing 1202, educational factuality 1169, infographics 1268. It led every row.
 

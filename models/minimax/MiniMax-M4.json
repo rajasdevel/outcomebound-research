@@ -44,7 +44,7 @@
     "input": 0.8,
     "output": 3.1,
     "cached_input": 0.05,
-    "notes": "Pay-as-you-go, default endpoint. US partner hosting: $1.20 input, $4.65 output, $0.075 cached. MiniMax-M4-Highspeed is a separate model id at twice these prices. The server-side web_search tool costs $0.01 per request."
+    "notes": "Pay-as-you-go, default endpoint. US partner hosting: $1.20 input, $4.65 output, $0.075 cached. MiniMax-M4-Highspeed is a separate model id at twice the price on the same route: $1.60 input, $6.20 output, $0.10 cached by default; $2.40, $9.30, $0.15 on US partner hosting. The server-side web_search tool costs $0.01 per request."
   },
   "benchmarks": [
     {
@@ -95,10 +95,19 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 44.95,
-      "setting": "percent, mean of three runs; effort not stated on the benchmark page",
+      "setting": "percent, mean of three runs; effort not stated on the benchmark page; regrade of the Vals 4.0 runs with 4.1 verifiers",
       "harness": "mini-swe-agent (Vals AI)",
       "measured_by": "independent",
       "source": "vals-tb41",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0",
+      "score": 44.95,
+      "setting": "percent, mean of three runs; effort not stated on the benchmark page; archived 4.0 page; the same runs as the Vals 4.1 row",
+      "harness": "mini-swe-agent (Vals AI)",
+      "measured_by": "independent",
+      "source": "vals-tb40",
       "read": "2026-12-22"
     },
     {
@@ -396,6 +405,20 @@
       "read": "2026-12-22",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "vals-tb40",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
@@ -404,7 +427,7 @@
     "system_card: MiniMax publishes no system card or safety report for M4. Its technical report has no safety evaluation section.",
     "max_output: MiniMax publishes 256K without an integer; 262,144 is the value Vals AI lists and ran with",
     "SWE-Bench Pro: no M4 row on Scale's public V2 leaderboard, and none in MiniMax's report",
-    "Terminal-Bench 4.0: no M4 row on the tbench.ai 4.0 leaderboard; the rows here are for version 4.1",
+    "Terminal-Bench 4.0: no M4 row on the tbench.ai 4.0 or 4.1 board as rendered in a browser; the 4.0 result here is Vals AI's",
     "Artificial Analysis Coding Agent Index: no M4 row on the coding agents page",
     "METR: no M4 entry on the time horizons page"
   ]

@@ -17,6 +17,9 @@ sources:
   - https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-audio-replays-previous-turn-mumbles-on-repeated-sentence-prefixes-outputtranscription-is-right/212159 (read 2026-12-22)
   - https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-drops-or-misrecognizes-first-words-after-pauses-regression-from-3-5/215384 (read 2026-12-22)
   - https://discuss.ai.google.dev/t/paid-tier-project-hitting-websocket-1008-request-rejected-in-accordance-with-our-terms-of-use-and-policies-on-gemini-4-live-translate-while-text-models-return-200-ok/214602 (read 2026-12-22)
+  - https://aistudio.google.com/api-reference/live.md (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini 4 Live Translate
@@ -62,7 +65,7 @@ Statements are Google's documentation (L) unless marked.
 | System card | [storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-4-Audio-Model-Card.pdf) |
 | Model page | [aistudio.google.com/docs/models/gemini-4-live-translate.md](https://aistudio.google.com/docs/models/gemini-4-live-translate.md) |
 | Card checked | 2026-12-22 |
-| Not found | pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported; voice.duplex: the guide describes translation that continues while the speaker talks but gives no full- or half-duplex classification; voice.interruption: no translation-specific barge-in or cancellation behaviour is documented; reasoning: the model page lists thinking as not supported, so there are no levels or default; SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read; Terminal-Bench: a coding-agent benchmark; no result for this speech model in the sources read; Artificial Analysis Intelligence Index: no entry for this speech model in the pages read; Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read; METR 50% time horizon: no measurement for this speech model in the sources read |
+| Not found | pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported; voice.duplex: the guide describes translation that continues while the speaker talks but gives no full- or half-duplex classification; voice.interruption: no translation-specific barge-in or cancellation behaviour is documented; reasoning: the model page lists thinking as not supported, so there are no levels or default; SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read; Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this speech model in the pages read; Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read; METR 50% time horizon: no measurement for this speech model in the sources read |
 <!-- card:end -->
 
 ## How to instruct it
@@ -72,14 +75,26 @@ are on the [maker page](README.md). [guide]
 
 ### Setting up the prompt
 
-Put these fields in `generationConfig.translationConfig` at setup:
+The first message is `setup`. The shape differs by route [guide, cloud, apiref]:
+
+| | Gemini API | Google Cloud |
+| --- | --- | --- |
+| WebSocket | `wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent` | `wss://aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent` |
+| Auth | API key; or an ephemeral token on `…GenerativeService.BidiGenerateContentConstrained` | `Authorization: Bearer <OAuth token>` |
+| `setup.model` | `models/gemini-4-live-translate` | `projects/PROJECT_ID/locations/global/publishers/google/models/gemini-4-live-translate` |
+
+On the Gemini API, wait for `setupComplete`, then stream audio. Transcripts arrive in `serverContent.inputTranscription.text` and
+`serverContent.outputTranscription.text`, each with an optional `languageCode`; audio arrives in
+`serverContent.modelTurn.parts[].inlineData.data`. [guide] The Cloud example reads the same three fields. [cloud]
+
+Put these fields in `setup.generationConfig.translationConfig`:
 
 - `targetLanguageCode`: a BCP-47 code for the output language. It defaults to `en`.
 - `echoTargetLanguage`: what to do with speech already in the target language. `true` repeats it; `false` stays silent.
   The default is `false`, although Google's samples often set `true`. [guide]
 
-A system instruction (`systemInstruction`, set next to `generationConfig` in the setup) is supported. Google names
-three uses [guide]:
+A system instruction is supported, as text in `setup.systemInstruction.parts[].text`. Google names three uses
+[guide]:
 
 | Behaviour wanted | What to write | Caveat |
 | --- | --- | --- |
@@ -92,7 +107,8 @@ code, ask for a different output format or ask for another task are unsupported;
 may make the translation worse. The instruction cannot change during a session, either through a client-content message
 or through realtime text. To change it, open a new session. [guide]
 
-For browser or mobile clients, Google offers ephemeral tokens (`v1beta`) so that the API key is not exposed. A token created with connect constraints and without
+For browser or mobile clients on the Gemini API, Google offers ephemeral tokens (`v1beta`) so that the API key is not
+exposed; send one in the `access_token` query parameter or an `Authorization: Token …` header. [apiref] A token created with connect constraints and without
 `lock_additional_fields` locks the whole setup, so a system instruction or translation setting that the client sends is
 ignored. To let the user choose a language, leave those fields out of the token request and pass an empty
 `lock_additional_fields` list. [guide]
@@ -104,8 +120,8 @@ Thinking is not supported. Requests to reason or plan are non-translation instru
 
 ### Output: format, length, tone
 
-The output is translated speech. Add `inputAudioTranscription` and `outputAudioTranscription` (empty objects) to the
-setup to receive source and translated text; set `responseModalities` to `AUDIO`. Tone and pacing follow the speaker
+The output is translated speech. Add `setup.inputAudioTranscription` and `setup.outputAudioTranscription` (empty
+objects) to receive source and translated text; set `generationConfig.responseModalities` to `["AUDIO"]`. Tone and pacing follow the speaker
 unless a preset voice is selected. There is no length, verbosity or format control, no prefill and no stop setting in
 the guide. [guide]
 
@@ -132,6 +148,13 @@ context window compression are not needed. Before the limit or server maintenanc
 model output that follows input) closes the socket with code 1008 and no warning, and WebSocket pings do not count.
 Open the session when audio is ready, close it for long pauses, or stream PCM silence, which is billed. [guide, sessions]
 
+Read the close code and reason together [apiref]:
+
+| Close code | Backend status | Causes that matter here |
+| --- | --- | --- |
+| `1007` | `400 INVALID_ARGUMENT` or `400 FAILED_PRECONDITION` | unsupported voice ID, text input, unsupported setup parameter, invalid language code, malformed JSON |
+| `1008` | several, including `409 ABORTED` | 120-second inactivity (reason `Session closed due to client inactivity.`), or a `GoAway` left past its drain deadline (both `409 ABORTED`); also credentials, unsupported model or region, duplicate resumption |
+
 ### Structured output
 
 Not supported. Parse the transcript fields of the server messages. [model]
@@ -151,7 +174,7 @@ output. [guide, best]
   pauses or in fast multi-speaker exchanges. For one stable voice, set
   `speechConfig.voiceConfig.prebuiltVoiceConfig.voiceName`; it then applies to every speaker and cannot change
   mid-session. List the choices with `GET /v1beta/voices?type=prebuilt`. A designed or replicated voice from the Voices
-  API (`voice_` or `voicekey_` id) fails setup with a 400. Keep replication when listeners must tell speakers apart. [guide]
+  API (`voice_` or `voicekey_` id) fails setup with a 400 (close `1007`). Keep replication when listeners must tell speakers apart. [guide, apiref]
 - **Echo and noise.** Google says echo handling improved, so the model is better at ignoring its own output from
   speakers. It filters noise and music, though not necessarily all of it. With `echoTargetLanguage` on, noise or music can
   add artefacts to echoed speech. [guide, blog]
@@ -171,7 +194,9 @@ Priority are not offered. [guide, model]
 Tokens-per-minute limits (no request limits set): Free 20,000, Tier 1 100,000, Tier 2
 1,000,000 and Tier 3 5,000,000. Google says the Tier 2 and Tier 3 limits are higher than the predecessor's. [limits, changelog]
 
-One user reports (A) silent audio at `temperature` 0.0 or 0.5, with correct transcripts. [forum-replay]
+One user reports (A), on the Gemini API `BidiGenerateContent` route: silent audio with correct transcripts at
+`temperature` 0.0 or 0.5, output stalling for good after the first turn at 1.5, and close `1007` for `frequencyPenalty`
+and `presencePenalty`. [forum-replay]
 
 ### Migrating from the previous generation
 
@@ -190,10 +215,11 @@ Google's [Gemini 4 Audio card](https://storage.googleapis.com/deepmind-media/Mod
   cutoff January 2025. [card pp.2, 5]
 - **Limitations.** Hallucinations, occasional slowness or timeouts, and higher token use at times. Google says it is
   still working on jailbreak resistance and recently strengthened frontier-safety mitigations. [card p.5]
-- **Evaluation.** Automated, human, red-team and child-safety evaluations are named, without results. [card pp.5–6]
-- **Thresholds.** Frontier Safety Framework 3.1. Google did not test this model separately: it relies on 3.7 Flash and
-  4 Hydrogen, which reached no Tracked or Critical Capability Level, and judges that the audio models add nothing
-  material. [card p.6]
+- **Evaluation.** Automated, human, red-team and child-safety work is reported for Gemini 4 Audio as a whole, with no
+  results and none specific to Translate. [card pp.5–6]
+- **Thresholds.** Frontier Safety Framework. Google gives no separate Translate result: it relies on 3.7 Flash and
+  4 Hydrogen, which reached no Tracked or Critical Capability Level, and says its assessments found no meaningful new
+  capability or material performance increase in the audio models. It does not name the tests run on each. [card p.6]
 - **Not reported.** No refusal or over-refusal rate, no prompt-injection or adversarial-audio result, no sycophancy,
   deception or reward-hacking finding, and no per-language safety or accuracy figure for translation. Policies and
   mitigations are in the 3 Pro and Hydrogen cards; see [system-card practice](README.md#system-card-practice). [card]
@@ -224,7 +250,8 @@ be detected as AI speech. [blog] Free-tier data is used to improve Google's prod
 
 ## Benchmarks
 
-No independent benchmark of translation quality was found; see the outside reports above (A).
+No independent benchmark of translation quality was found; see the outside reports above (A). Neither the tbench.ai
+4.0 nor the 4.1 board has a row for this model. [tbench40, tbench41]
 
 **Maker's own** (L, [eval]): 1,500 segments, 12 language pairs, outputs from the Live API, Google's implementations of
 public metrics.
@@ -265,3 +292,6 @@ results or voice setting are given.
 - [forum-replay] A · <https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-audio-replays-previous-turn-mumbles-on-repeated-sentence-prefixes-outputtranscription-is-right/212159> (read 2026-12-22)
 - [forum-first-words] A · <https://discuss.ai.google.dev/t/bug-gemini-4-live-translate-drops-or-misrecognizes-first-words-after-pauses-regression-from-3-5/215384> (read 2026-12-22)
 - [forum-1008] A · <https://discuss.ai.google.dev/t/paid-tier-project-hitting-websocket-1008-request-rejected-in-accordance-with-our-terms-of-use-and-policies-on-gemini-4-live-translate-while-text-models-return-200-ok/214602> (read 2026-12-22)
+- [apiref] L · <https://aistudio.google.com/api-reference/live.md> (read 2026-12-22)
+- [tbench40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tbench41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)

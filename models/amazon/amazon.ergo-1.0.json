@@ -37,7 +37,7 @@
     "input": 1.0,
     "output": 3.0,
     "cached_input": 0.03,
-    "notes": "Bedrock Global profile, Standard, Flex and Batch at the same rate; cache write $1.25 (30 minutes). US profile: $1.10 input, $3.30 output, $0.033 cache read, $1.375 cache write."
+    "notes": "Bedrock Global profile: the input and output rates are the same on Standard, Flex and Batch. Cache read $0.03 and cache write $1.25 (30 minutes) are Standard-tier on-demand rates; AWS says the batch inference API has no prompt caching. US profile, Standard tier: $1.10 input, $3.30 output, $0.033 cache read, $1.375 cache write."
   },
   "benchmarks": [
     {
@@ -52,7 +52,7 @@
     {
       "name": "Terminal-Bench 4.0",
       "score": 42.93,
-      "setting": "percent, mean of three runs; labelled max effort on the model page (AWS says effort values do not change how much Ergo reasons on Bedrock); archived board",
+      "setting": "percent, mean of three pass@1 runs, 8-hour task limit, no step cap; labelled max effort on the model page (AWS says effort values do not change how much Ergo reasons on Bedrock); archived board",
       "harness": "mini-swe-agent (Vals AI)",
       "measured_by": "independent",
       "source": "vals-tb40",
@@ -79,7 +79,7 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 33.94,
-      "setting": "percent, plus or minus 3.8 (95% interval), 330 trials, labelled max effort; the board row names no submitter",
+      "setting": "percent, plus or minus 3.8 (95% interval), 112 successes in 330 trials, labelled max effort; the board does not name who ran the row",
       "harness": "mini-swe-agent, tbench.ai leaderboard",
       "measured_by": "independent",
       "source": "tbench",
@@ -88,7 +88,7 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 43.94,
-      "setting": "percent, entry \"Ergo 1.0\" (provider Bedrock, max effort label); its 4.0 runs regraded with 4.1 verifiers",
+      "setting": "percent, entry \"Ergo 1.0\" (provider Bedrock, max effort label); its 4.0 runs regraded with 4.1 verifiers; mean of three pass@1 runs, 8-hour task limit, no step cap",
       "harness": "mini-swe-agent (Vals AI)",
       "measured_by": "independent",
       "source": "vals-tb41",
@@ -97,35 +97,35 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 48.99,
-      "setting": "percent, entry \"Ergo 1.0 (12/11/26)\"; no effort label on its model page",
+      "setting": "percent, entry \"Ergo 1.0 (12/11/26)\"; no effort label on its model page; absent from the 4.0 archive; mean of three pass@1 runs, 8-hour task limit, no step cap",
       "harness": "mini-swe-agent (Vals AI)",
       "measured_by": "independent",
       "source": "vals-tb41",
       "read": "2026-12-22"
     },
     {
-      "name": "Vals Index",
+      "name": "Vals Index (v2.3)",
       "score": 56.59,
-      "setting": "percent, entry \"Ergo 1.0\" (provider Bedrock, max effort label); index version not stated on the page",
+      "setting": "percent, entry \"Ergo 1.0\" (provider Bedrock, max effort label); index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1",
       "harness": "Vals AI benchmark harnesses",
       "measured_by": "independent",
-      "source": "vals",
+      "source": "vals-index",
       "read": "2026-12-22"
     },
     {
-      "name": "Vals Index",
+      "name": "Vals Index (v2.3)",
       "score": 57.48,
-      "setting": "percent, entry \"Ergo 1.0 (12/11/26)\"; index version not stated on the page",
+      "setting": "percent, entry \"Ergo 1.0 (12/11/26)\"; index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1",
       "harness": "Vals AI benchmark harnesses",
       "measured_by": "independent",
-      "source": "vals-1211",
+      "source": "vals-index",
       "read": "2026-12-22"
     },
     {
       "name": "FrontierCode-AA 2.0",
       "score": 28.8,
       "setting": "percent; the model page states no effort",
-      "harness": "Artificial Analysis",
+      "harness": "Stirrup (Artificial Analysis), 132 tasks, three attempts, 500-turn cap",
       "measured_by": "independent",
       "source": "ergo-aa",
       "read": "2026-12-22"
@@ -134,7 +134,7 @@
       "name": "AutomationBench-AA v1.5",
       "score": 70.1,
       "setting": "percent; the model page states no effort",
-      "harness": "Artificial Analysis",
+      "harness": "AutomationBench multi-turn environment (Artificial Analysis), 100 private tasks, three runs, 50-turn cap",
       "measured_by": "independent",
       "source": "ergo-aa",
       "read": "2026-12-22"
@@ -143,7 +143,7 @@
       "name": "Terminal-Bench-Science 0.1",
       "score": 19.5,
       "setting": "percent; the model page states no effort",
-      "harness": "Artificial Analysis",
+      "harness": "mini-swe-agent (Artificial Analysis), 70 tasks, pass@1 over three repeats, 1,000-step cap",
       "measured_by": "independent",
       "source": "ergo-aa",
       "read": "2026-12-22"
@@ -351,6 +351,13 @@
     {
       "id": "vals-tb41",
       "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-index",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
       "read": "2026-12-22",
       "kind": "M",
       "quote": null

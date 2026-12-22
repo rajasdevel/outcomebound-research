@@ -63,9 +63,18 @@
       "read": "2026-12-22"
     },
     {
+      "name": "Terminal-Bench 4.0 (official leaderboard)",
+      "score": 60.9,
+      "setting": "max effort; 95% interval 4.1 points either way; 3.2B tokens and about USD 1.1k shown; dated 2026-10-24; the board does not name who ran the row",
+      "harness": "Claude Code",
+      "measured_by": "independent",
+      "source": "tbench40",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Terminal-Bench 4.1 (official leaderboard)",
       "score": 59.7,
-      "setting": "max effort; 330 trials; 95% interval 4.2 points either way; total cost USD 1,086.66; dated 2026-10-24; the row does not say who submitted the run",
+      "setting": "max effort; 330 trials; 95% interval 4.2 points either way; total cost USD 1,086.66; dated 2026-10-24; the board does not name who ran the row",
       "harness": "Claude Code",
       "measured_by": "independent",
       "source": "tbench",
@@ -692,7 +701,6 @@
   "unknown": [
     "system_card: the launch post, model card and documentation read for this card offer no system card; the launch post has a cybersecurity section.",
     "SWE-Bench Pro (Scale, public V2): no K3.1 Pro row on the leaderboard page, and Moonshot's tables give no figure.",
-    "METR 50% time horizon: no K3.1 Pro result found on the METR page.",
-    "Terminal-Bench 4.0 on the official tbench.ai leaderboard: the 4.0 address shows a 4.0 footer but carries the data of the leaderboard titled 4.1 [tbench40]; the 4.0 rows here come from Vals and Moonshot, and Artificial Analysis labels its 67.2 inconsistently (4.0 field and v4 in data, 4.1 in page text)."
+    "METR 50% time horizon: no K3.1 Pro result found on the METR page."
   ]
 }

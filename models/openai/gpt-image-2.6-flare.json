@@ -63,19 +63,10 @@
     {
       "name": "Arena Text-to-Image (Elo, board of 2026-12-16)",
       "score": 1376,
-      "setting": "labelled Medium quality; rank 6; no interval or model vote count retrieved; median cost per image $0.02 as shown",
-      "harness": "Arena blind pairwise votes; rows read through a fetch summary after a direct 403",
+      "setting": "labelled Medium quality; rank 6; no interval or model vote count returned; median cost per image $0.02 as shown",
+      "harness": "Arena blind pairwise votes; row read through a page-summary tool, not the raw page",
       "measured_by": "independent",
       "source": "arena-t2i",
-      "read": "2026-12-22"
-    },
-    {
-      "name": "Arena Single-Image Edit (Elo, board of 2026-12-16)",
-      "score": 1455,
-      "setting": "labelled Medium quality; rank 8; no interval or model vote count retrieved; median cost per image $0.03 as shown",
-      "harness": "Arena blind pairwise votes; rows read through a fetch summary after a direct 403",
-      "measured_by": "independent",
-      "source": "arena-edit",
       "read": "2026-12-22"
     }
   ],
@@ -199,13 +190,6 @@
       "quote": null
     },
     {
-      "id": "arena-edit",
-      "url": "https://arena.ai/leaderboard/image-edit",
-      "read": "2026-12-22",
-      "kind": "M",
-      "quote": null
-    },
-    {
       "id": "frameloop",
       "url": "https://frameloop.ai/research/gpt-image-2-6-vs-2-5-comprehensive-benchmark",
       "read": "2026-12-22",
@@ -216,7 +200,7 @@
   "checked": "2026-12-22",
   "unknown": [
     "context_window: the maker publishes no token window for this image model; the Image API reference limits a generation or edit prompt to 32,000 characters and a standard edit to 16 input images",
-    "max_output: the maker publishes no output token limit; output is bounded by the size rules and by 1 to 10 images per request",
+    "max_output: the maker publishes no output token limit; output is bounded by the size rules and by 1 to 10 images per request (1 for SVG)",
     "SWE-Bench Pro (Scale, public V2): not applicable to an image model",
     "Terminal-Bench 4.0: not applicable to an image model",
     "Artificial Analysis Intelligence Index: not applicable to an image model",

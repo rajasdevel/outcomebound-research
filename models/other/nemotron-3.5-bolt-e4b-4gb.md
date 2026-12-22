@@ -23,7 +23,8 @@ sources:
   - https://wumbolabs.dev/evaluations/nemotron-3-5-bolt-e4b/
   - https://artificialanalysis.ai/models/nemotron-3-5-bolt-e4b-4gb
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
-  - https://www.tbench.ai/?version=4.1
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
   - https://artificialanalysis.ai/agents/coding-agents
   - https://metr.org/time-horizons/
 ---
@@ -57,10 +58,13 @@ Nemotron 3.5 Bolt E4B 4GB is NVIDIA's 4-bit (Q4_K_M) small language model, relea
 | System card | [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) |
 | Model page | [huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB) |
 | Card checked | 2026-12-22 |
-| Not found | pricing_usd_per_mtok: no first-party per-token price found.; reasoning: the default conflicts by route; the model card and the NIM section of the report say on, the published chat template defaults enable_thinking to false.; modalities: the model card lists text input only; the report says the BF16 NIM accepts image and audio, and the repository ships an image projector file.; SWE-Bench Pro (Scale, public V2): no result found for this checkpoint on the pages read today.; Terminal-Bench 4.0: no result found for this checkpoint on the pages read today.; Artificial Analysis Intelligence Index: no result found for this checkpoint on the pages read today.; Artificial Analysis Coding Agent Index: no result found for this checkpoint on the pages read today.; METR 50% time horizon: no result found for this checkpoint on the pages read today; the page says it is no longer actively updated. |
+| Not found | pricing_usd_per_mtok: no first-party per-token price found.; reasoning: the default conflicts by route; the model card and the NIM section of the report say on, the published chat template defaults enable_thinking to false.; modalities: the model card lists text input only; the report says the BF16 NIM accepts image and audio, and the repository ships an image projector file.; SWE-Bench Pro (Scale, public V2): no result found for this checkpoint on the pages read today.; Terminal-Bench 4.0: neither the tbench.ai 4.0 nor the 4.1 board has a row, and no other result was found.; Artificial Analysis Intelligence Index: no result found for this checkpoint on the pages read today.; Artificial Analysis Coding Agent Index: no result found for this checkpoint on the pages read today.; METR 50% time horizon: no result found for this checkpoint on the pages read today; the page says it is no longer actively updated.; max_output: the model card gives up to 64K input and 64K output; the two limits do not establish that a caller can use both at once. |
 <!-- card:end -->
 
 `4GB` is a target footprint, not a file or memory guarantee. The GGUF file is 6.18 GB, and NVIDIA measured 3.1 to 4.3 GB of VRAM on an RTX 5070 and RTX Spark. [files, blog] It has 8 billion parameters, 4 billion effective. NVIDIA also hosts a catalog page. [model-card, nim]
+
+The model card's Governing Terms put this model under OpenMDW 1.1 and, as it is post-trained on Google's Gemma 4, put
+use of that Gemma 4 base under Apache 2.0. [model-card]
 
 ## How to instruct it
 
@@ -118,7 +122,7 @@ NVIDIA lists code generation among application fields in a safety subcard but re
 
 ### Long context and retrieval
 
-The card gives up to 64K input and 64K output, and the GGUF metadata declares a context of 65,536. [model-card, gguf] The card does not say whether the two add up. The DFlash card names 131,072 tokens as the maximum context length, set in llama.cpp with `-c`, but NVIDIA publishes no quality evidence past 64K. [dflash, model-card] The Ollama library lists 128K for its own E4B tag; that is another packaging. [ollama]
+The card gives up to 64K input and 64K output, and the GGUF metadata declares a context of 65,536. [model-card, gguf] The card does not say whether the two add up. The DFlash card gives 131,072 tokens as an input property of the drafter, set in llama.cpp with `-c`. That does not validate a window above 64K for the Q4 target or for the Ollama package: the model card's llama.cpp examples use `-c 65536`, and NVIDIA publishes no quality evidence past 64K. [dflash, model-card] The Ollama library lists 128K for its own E4B tag; that is another packaging. [ollama]
 
 Maker results for Q4 at long context: RULER 64K 85.8, LongMemEval 69.9, LongBench v2 (48K subset) 48.7; Qwen3.5-4B is higher on all three. [model-card] One third-party run passed its context checks at 16,384 configured tokens only. [welp]
 
@@ -133,7 +137,16 @@ Training included structured-output environments, and the maker reports 80.0 on 
 The model card lists text input only. [model-card] Other statements differ by packaging:
 
 - The technical report says the model was trained on text only yet keeps Gemma's multimodal ability, and that the BF16 NIM accepts text, image and audio. [report]
-- Vision got worse: MMMU-Pro 42.0 against 47.6 for Gemma with thinking on, and OmniDocBench error 0.42 against 0.21 (lower is better). Audio improved slightly on VoiceBench (80.3 against 78.2), with audio limited to 30 seconds per input. [report]
+- Benchmarks in the technical report (Table 8), Bolt E4B 4GB against Gemma-4-E4B-it. These measure quality in NVIDIA's
+  setup; they do not show that a given runtime or package accepts images or audio. Both models take at most 30 seconds
+  of speech per input. [report]
+
+| Benchmark | Reasoning on: Bolt / Gemma | Reasoning off: Bolt / Gemma |
+| --- | --- | --- |
+| OmniDocBench 1.5, error (lower is better) | 0.42 / 0.21 | 0.47 / 0.24 |
+| MMMU-Pro Vision (higher is better) | 42.02 / 47.63 | 39.08 / 46.18 |
+| VoiceBench (higher is better) | 80.30 / 78.20 | 72.60 / 71.70 |
+
 - The 4 GB repository also ships an image projector file (`mmproj`), and the Ollama tag lists text and image. [files, ollama]
 
 Output is text only.
@@ -144,7 +157,7 @@ NVIDIA recommends temperature 1.0 and top-p 0.95 with thinking on or off. [model
 
 ### Migrating from the previous generation
 
-NVIDIA compares it with Nemotron 3 Nano 4B and reports about 40% higher average scores on its chosen benchmarks. [blog] It publishes no migration guide. The base changes to Gemma 4: the checkpoint ships a modified Gemma 4 template, takes the `gemma4` parsers and needs object-valued tool arguments. [report, template, model-card] Gemma-4-E4B-it remains ahead on EQ-Bench v3 and on the vision scores above. [report] The sources disagree on training languages: the report says post-training was English only, and the model card names English, French, German, Italian, Japanese, Spanish and Chinese as primary post-training languages. [report, model-card] MMLU-ProX scores fall by about 1.5 points with reasoning on against Gemma across 12 languages, while WMT24++ translation is essentially unchanged. [report]
+NVIDIA's launch blog reports roughly 40% higher average scores than Nemotron 3 Nano 4B on its chosen benchmarks. This is a BF16 aggregate, not a Q4 result; each benchmark uses one reasoning mode across models, and the mode varies by benchmark. [blog] It publishes no migration guide. The base changes to Gemma 4: the checkpoint ships a modified Gemma 4 template, takes the `gemma4` parsers and needs object-valued tool arguments. [report, template, model-card] Gemma-4-E4B-it remains ahead on EQ-Bench v3 and on the vision scores above. [report] The sources disagree on training languages: the report says post-training was English only, and the model card names English, French, German, Italian, Japanese, Spanish and Chinese as primary post-training languages. [report, model-card] MMLU-ProX scores fall by about 1.5 points with reasoning on against Gemma across 12 languages, while WMT24++ translation is essentially unchanged. [report]
 
 ## What the system card reports
 
@@ -155,6 +168,10 @@ NVIDIA publishes no system card. It publishes a model card, four short subcards 
 - **Data safeguards.** A guard model filtered harmful content from training data, and synthetic reasoning traces with political slant were filtered by pattern. [safety, model-card]
 - **Safety evaluation.** The safety subcard names a content-safety dataset and an internal set, without results. [safety]
 - **Bias.** Testing covers English only. [bias]
+- **Training method: the sources disagree.** The bias subcard lists supervised fine-tuning and RLHF as bias
+  mitigations. The technical report, section 3.3, says the released model had no supervised fine-tuning stage and was
+  post-trained with reinforcement learning only. This file follows the report, which describes this checkpoint. [bias,
+  report]
 
 The AdvBench safety subset is inside the VoiceBench aggregate, but no separate safety number is printed. [report]
 
@@ -166,7 +183,7 @@ The AdvBench safety subset is inside the VoiceBench aggregate, but no separate s
 
 ## Benchmarks
 
-No independent result for any of the five standard benchmarks in this library was found on the pages read. Artificial Analysis has a model page with no Intelligence Index value; it lists 131K context and image input, which disagree with the card. [aa-model] No Scale, Terminal-Bench, Coding Agent Index or METR row was found, and the METR page, last updated September 8, 2026 (before this release), says it is no longer actively updated. [scale, tbench, aa-coding, metr]
+No independent result for any of the five standard benchmarks in this library was found on the pages read. Artificial Analysis has a model page with no Intelligence Index value; it lists 131K context and image input, which disagree with the card. [aa-model] No Scale, Coding Agent Index or METR row was found, neither the tbench.ai 4.0 nor the 4.1 board has a row for this model, and the METR page, last updated September 8, 2026 (before this release), says it is no longer actively updated. [scale, tbench, tbench40, aa-coding, metr]
 
 Maker results, Q4_K_M with importance-matrix calibration, NeMo Gym, reasoning on unless noted (M): MultiChallenge 55.6, ToolSandbox 74.1, Tau2-Bench 52.3, BFCL-v3 67.3, IHEval 82.4, IFBench 64.0, RelyToolBench 69.3, RULER 64K 85.8 (reasoning off). Judges and simulated users are other models, so do not compare these with other harnesses. Repeats were chosen to limit variation to 1 to 2 points. [model-card, report] NVIDIA picked the benchmarks and comparison models. It says it wins 15 of 21 with reasoning on in BF16. [report]
 
@@ -204,6 +221,7 @@ Speed (maker, llama.cpp, Q4_K_M, batch 1, 3K input and 50 output tokens): RTX 50
 | welp | https://wumbolabs.dev/evaluations/nemotron-3-5-bolt-e4b/ | M | 2026-12-22 |
 | aa-model | https://artificialanalysis.ai/models/nemotron-3-5-bolt-e4b-4gb | M | 2026-12-22 |
 | scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M | 2026-12-22 |
-| tbench | https://www.tbench.ai/?version=4.1 | M | 2026-12-22 |
+| tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M | 2026-12-22 |
+| tbench40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M | 2026-12-22 |
 | aa-coding | https://artificialanalysis.ai/agents/coding-agents | M | 2026-12-22 |
 | metr | https://metr.org/time-horizons/ | M | 2026-12-22 |

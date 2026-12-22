@@ -66,7 +66,7 @@
     {
       "name": "Google human evaluation (Nov 2025 card), General Text-to-Image, Elo",
       "score": 1094,
-      "setting": "Search on; 1094 +/- 16",
+      "setting": "November 2025 card for the preview-period release, no API id named; Search on; 1094 +/- 16",
       "harness": "Google prompt sets",
       "measured_by": "maker",
       "source": "model-card",
@@ -75,7 +75,7 @@
     {
       "name": "Google human evaluation (Nov 2025 card), General Image Editing, Elo",
       "score": 1127,
-      "setting": "Search on; 1127 +/- 13",
+      "setting": "November 2025 card for the preview-period release, no API id named; Search on; 1127 +/- 13",
       "harness": "Google prompt sets",
       "measured_by": "maker",
       "source": "model-card",
@@ -84,7 +84,7 @@
     {
       "name": "Google human evaluation (Nov 2025 card), Text Rendering, Elo",
       "score": 1198,
-      "setting": "Search on; 1198 +/- 18",
+      "setting": "November 2025 card for the preview-period release, no API id named; Search on; 1198 +/- 18",
       "harness": "Google prompt sets",
       "measured_by": "maker",
       "source": "model-card",
@@ -93,8 +93,8 @@
     {
       "name": "GenOlympiad, strict score (0-100)",
       "score": 23.9,
-      "setting": "relaxed score 40.0; best of the text-to-image models in the paper",
-      "harness": "authors' automated question-based grading",
+      "setting": "801-prompt set, Table 1; relaxed score 40.0; best of the text-to-image models in the paper; paper names Nano Banana Pro with no API id, so the build is UNVERIFIED",
+      "harness": "authors' automated question-based grading, Gemini 2.5 Flash as default judge",
       "measured_by": "independent",
       "source": "genolympiad",
       "read": "2026-12-22"

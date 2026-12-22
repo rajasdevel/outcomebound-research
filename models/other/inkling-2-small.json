@@ -51,7 +51,7 @@
     "input": 0.3,
     "output": 1.0,
     "cached_input": 0.03,
-    "notes": "Tinker list price for prefill and sampling; training $1.50 (64K) or $3.00 (256K) per Mtok. The serving id is 256K. Resellers differ."
+    "notes": "Tinker list price for prefill and sampling; training $1.50 (64K) or $3.00 (256K) per Mtok. Serving id thinkingmachines/Inkling-2-Small:peft:262144:serving (256K). Resellers differ."
   },
   "benchmarks": [
     {
@@ -82,7 +82,7 @@
       "read": "2026-12-22"
     },
     {
-      "name": "Terminal-Bench 4.0",
+      "name": "Terminal-Bench 4.0 (Artificial Analysis)",
       "score": 13.1,
       "setting": "xhigh, 66 tasks, pass@1 over three repeats",
       "harness": "mini-swe-agent (Artificial Analysis)",
@@ -91,9 +91,36 @@
       "read": "2026-12-22"
     },
     {
-      "name": "Terminal-Bench 4.1",
+      "name": "Terminal-Bench 4.1 (Artificial Analysis)",
+      "score": 13.6,
+      "setting": "xhigh; value from the model page's data field terminalBench41, not shown in the page text; repeats and harness for this field not read",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (Vals AI)",
+      "score": 12.63,
+      "setting": "mini-swe-agent run at temperature 1, top_p 1, reasoning effort 0.99, max output 262,000 (model page [vals-model]); cost per test USD 8.22",
+      "harness": "mini-SWE-agent",
+      "measured_by": "independent",
+      "source": "vals-tb",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Vals AI)",
+      "score": 12.12,
+      "setting": "mini-swe-agent run at temperature 1, top_p 1, reasoning effort 0.99, max output 262,000 (model page [vals-model]); cost and tokens equal the Vals 4.0 row and Vals says migrated 4.1 results regrade its 4.0 runs, so it is not a second run",
+      "harness": "mini-SWE-agent",
+      "measured_by": "independent",
+      "source": "vals-tb41",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (official leaderboard)",
       "score": 13.0,
-      "setting": "xhigh; 330 trials, interval ±2.8; row labelled Inkling Small 2 and linked to the Inkling 2 Small post; the row does not say who ran it; its agent organization is SWE-agent, the harness author",
+      "setting": "xhigh; 330 trials, interval ±2.8; row labelled Inkling Small 2 and linked to the Inkling 2 Small post; the board does not name who ran the row",
       "harness": "mini-swe-agent",
       "measured_by": "independent",
       "source": "tbench",
@@ -111,9 +138,9 @@
     {
       "name": "DeepSWE v1.1",
       "score": 72.1,
-      "setting": "score from the maker card; the maker post names Datacurve as the source and states effort 0.99 and temperature 1.0 for its evaluations; Datacurve page not read",
+      "setting": "as reported by the maker, whose post names Datacurve for this benchmark; effort of this run not read; no row seen on Datacurve's leaderboard page (dated 2026-09-22, before release), so the primary result is unverified",
       "harness": "mini-swe-agent 2.4.6",
-      "measured_by": "maker",
+      "measured_by": "independent",
       "source": "card",
       "read": "2026-12-22"
     },
@@ -269,7 +296,42 @@
     },
     {
       "id": "tbench",
-      "url": "https://www.tbench.ai/?version=4.1",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-model",
+      "url": "https://www.vals.ai/models/thinkingmachines_inkling-2-small",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "deepswe",
+      "url": "https://deepswe.datacurve.ai/",
       "read": "2026-12-22",
       "kind": "M",
       "quote": null
@@ -321,6 +383,7 @@
   "unknown": [
     "max_output: the maker gives a context window but no separate maximum output length; reseller listings cap it differently.",
     "Artificial Analysis Coding Agent Index: no row found on the Coding Agents page read today.",
-    "METR 50% time horizon: no result found on the time-horizons page read today; the page says it is no longer actively updated."
+    "METR 50% time horizon: no result found on the time-horizons page read today; the page says it is no longer actively updated.",
+    "Terminal-Bench 4.0 on the official tbench.ai leaderboard: the 4.0 board has no row for this model."
   ]
 }

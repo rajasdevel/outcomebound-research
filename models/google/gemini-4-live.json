@@ -61,9 +61,9 @@
   },
   "benchmarks": [
     {
-      "name": "AA Speech-to-Speech Index",
+      "name": "AA Speech-to-Speech Index v2.1",
       "score": 86.6,
-      "setting": "high thinking",
+      "setting": "high thinking; index version 2.1 as named in Google's Duplex evaluation [evd]",
       "harness": "Artificial Analysis speech-to-speech suite",
       "measured_by": "independent",
       "source": "aa",
@@ -117,7 +117,7 @@
     {
       "name": "Voice Benchmark, 6 English phone scenarios, calls finished with every detail right (%)",
       "score": 85.0,
-      "setting": "thinking level not set, 8 kHz audio without a carrier network, 60 calls",
+      "setting": "models/gemini-4-live, catalogue version 3.1-flash-live-03-2026, tested 2026-12-03; thinking level not set, 8 kHz audio without a carrier network, 60 calls",
       "harness": "Dasha test harness, Live API v1beta",
       "measured_by": "third-party-vendor",
       "source": "dv",
@@ -429,13 +429,34 @@
       "read": "2026-12-22",
       "kind": "A",
       "quote": null
+    },
+    {
+      "id": "evd",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
   "unknown": [
     "pricing_usd_per_mtok.cached_input: context caching is not supported and Google staff say all session tokens bill at standard rates [f211385]",
     "SWE-Bench Pro (Scale, public V2): no run found for this voice model; it is a coding benchmark",
-    "Terminal-Bench 4.0: no run found for this voice model; it is a terminal coding benchmark",
+    "Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark",
     "Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index",
     "Artificial Analysis Coding Agent Index: no entry for this model in the pages read",
     "METR 50% time horizon: no run for this model in the pages read"

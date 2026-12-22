@@ -231,6 +231,20 @@
       "read": "2026-12-22",
       "kind": "A",
       "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
@@ -238,7 +252,7 @@
     "pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported",
     "reasoning: the model page lists thinking as not supported, so there are no levels or default",
     "SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read",
-    "Terminal-Bench: a coding-agent benchmark; no result for this speech model in the sources read",
+    "Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark",
     "Artificial Analysis Intelligence Index: no entry for this speech model in the pages read",
     "Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read",
     "METR 50% time horizon: no measurement for this speech model in the sources read"

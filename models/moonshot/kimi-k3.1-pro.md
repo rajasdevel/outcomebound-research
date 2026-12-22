@@ -87,23 +87,34 @@ public under a licence with commercial conditions. L [launch] [models], M [aa].
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: low, high, max (default max) |
 | Price | $2 in / $10 out per Mtok; cached input $0.2; Moonshot list price; the pricing table gives one price for the model, with no context-length bands; cache write 2.00 (5 min) or 4.00 (1 h); Batch at 60% of standard [batch]; taxes excluded. Third-party routes set their own prices. |
-| Key benchmarks | Terminal-Bench 4.1 (official leaderboard): 59.7 (max effort; 330 trials; 95% interval 4.2 points either way; total cost USD 1,086.66; dated 2026-10-24; the row does not say who submitted the run, Claude Code, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (Vals AI): 63.64 (max effort, temperature 1, 262k output (settings from the model page [vals]); mean of three pass@1 runs; no step or cost limit, task time limit applies, mini-SWE-agent, independent) [vals-tb](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench (Artificial Analysis coding-agent component): 67.2 (max effort; 198 attempts; the page text names Terminal-Bench 4.1, its embedded data says v4; the model page's data [aa] holds 67.2 as terminalBench40 and 68.2 as terminalBench41, Kimi Code CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Terminal-Bench 4.0 (Moonshot): 65.7 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95; competitor cells cite other sources, Claude Code, maker) [launch](https://www.kimi.ai/blog/kimi-k3-1-pro); Terminal-Bench 4.1 (Vals AI): 64.14 (max effort; spread of 5.00 as shown on the model page [vals]; cost, tokens and duration equal the Vals 4.0 row and Vals says migrated 4.1 results regrade its 4.0 runs, so it is not a second run, mini-SWE-agent, independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Artificial Analysis Intelligence Index (v5.1): 43 (max effort; no score listed for high effort; not comparable with other index versions, independent) [aa](https://artificialanalysis.ai/models/kimi-k3-1-pro); Artificial Analysis Coding Agent Index (v2.1): 48.6 (max effort; value from the page's embedded data, equal to the mean of its FrontierCode 2.0, SWE-Atlas-QnA and Terminal-Bench components, Kimi Code CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
+| Key benchmarks | Terminal-Bench 4.0 (official leaderboard): 60.9 (max effort; 95% interval 4.1 points either way; 3.2B tokens and about USD 1.1k shown; dated 2026-10-24; the board does not name who ran the row, Claude Code, independent) [tbench40](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (official leaderboard): 59.7 (max effort; 330 trials; 95% interval 4.2 points either way; total cost USD 1,086.66; dated 2026-10-24; the board does not name who ran the row, Claude Code, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (Vals AI): 63.64 (max effort, temperature 1, 262k output (settings from the model page [vals]); mean of three pass@1 runs; no step or cost limit, task time limit applies, mini-SWE-agent, independent) [vals-tb](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench (Artificial Analysis coding-agent component): 67.2 (max effort; 198 attempts; the page text names Terminal-Bench 4.1, its embedded data says v4; the model page's data [aa] holds 67.2 as terminalBench40 and 68.2 as terminalBench41, Kimi Code CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Terminal-Bench 4.0 (Moonshot): 65.7 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95; competitor cells cite other sources, Claude Code, maker) [launch](https://www.kimi.ai/blog/kimi-k3-1-pro); Terminal-Bench 4.1 (Vals AI): 64.14 (max effort; spread of 5.00 as shown on the model page [vals]; cost, tokens and duration equal the Vals 4.0 row and Vals says migrated 4.1 results regrade its 4.0 runs, so it is not a second run, mini-SWE-agent, independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Artificial Analysis Intelligence Index (v5.1): 43 (max effort; no score listed for high effort; not comparable with other index versions, independent) [aa](https://artificialanalysis.ai/models/kimi-k3-1-pro); Artificial Analysis Coding Agent Index (v2.1): 48.6 (max effort; value from the page's embedded data, equal to the mean of its FrontierCode 2.0, SWE-Atlas-QnA and Terminal-Bench components, Kimi Code CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | Vals Index: 61.15 (max effort, temperature 1, top_p 0.95; 1.33 spread as shown; rank 18 of 39, independent) [vals](https://www.vals.ai/models/kimi_kimi-k3.1-pro); SWE-Atlas-QnA (Artificial Analysis coding-agent component): 56.7 (max effort; 372 attempts, Kimi Code CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); FrontierCode 2.0 (Artificial Analysis coding-agent component): 22.0 (max effort; 396 attempts, Kimi Code CLI, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Safety Index: 66.6 (max effort; weights served by Artificial Analysis with no provider filter; refusal 68.2% on harmful tasks, compliance 86.4% on harmless ones, Artificial Analysis, independent) [aa-safety](https://artificialanalysis.ai/evaluations/artificial-analysis-safety-index); Artificial Analysis Cyber Index (v1): 64.1 (max effort; defensive tasks; no safety blocks recorded, Artificial Analysis, independent) [aa-cyber](https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index); AA-Omniscience hallucination rate (percent, lower is better): 37.3 (max effort; accuracy 48.9% on the same run, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/kimi-k3-1-pro); AA-Briefcase v1.1 (Elo): 1663 (max effort; interval 9 either way, Artificial Analysis, independent) [aa-briefcase](https://artificialanalysis.ai/evaluations/aa-briefcase); UK AISI Doing Life cyber range (mean steps of 23): 20 (10 attempts, 200M-token budget each; 3 full solves; no active defenders, ReAct agent with context compaction and Kali tools, independent) [aisi](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges); Kodus Code Review Bench (recall, percent): 53.8 (Balanced mode; 30 pull requests, 236 known bugs, one run; precision 75.2%; effort not read, Kodus review agent, third-party-vendor) [kodus](https://kodus.io/en/kimi-vs-claude/); DeepSWE v1.1: 75.5 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95, Claude Code, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md); SWE Marathon v1.1: 51.7 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95, Claude Code, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md); ProgramBench (binary: share of tasks scoring at least 95%): 31.5 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95, Claude Code, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md); Kimi Code Bench 3.0 Long-horizon (in-house): 61.2 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95, Claude Code, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md); OfficeQA Pro v2: 64.4 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95; PDFs given as page images only, Claude Code, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md); BrowseComp: 92.1 (max effort, temperature 1.0, top-p 1.0; compaction at 200K tokens; up to 500 steps, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md); HLE-Full without tools: 51.1 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md); xdev-bench-hard (in-house cyber, pass@3): 81.0 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95; no hard timeout or output limit, Kimi Code, maker) [launch](https://www.kimi.ai/blog/kimi-k3-1-pro); ExploitBench (pass@5 capability score): 74.7 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95; 300-turn budget, official ExploitBench harness, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md); Kimi Hallu Bench Hard with tools (in-house, claim-level hallucination %, lower is better): 8.3 (Moonshot's own run; max effort, temperature 1.0, top_p 0.95; stress test, not an everyday error rate, maker) [hf-card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md) |
 | Prompting guides | [platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart); [platform.kimi.ai/docs/api/models-overview](https://platform.kimi.ai/docs/api/models-overview); [platform.kimi.ai/docs/guide/use-reasoning-effort](https://platform.kimi.ai/docs/guide/use-reasoning-effort); [platform.kimi.ai/docs/guide/use-thinking-models](https://platform.kimi.ai/docs/guide/use-thinking-models); [platform.kimi.ai/docs/guide/use-tool-choice](https://platform.kimi.ai/docs/guide/use-tool-choice); [platform.kimi.ai/docs/guide/tool-calling-best-practices](https://platform.kimi.ai/docs/guide/tool-calling-best-practices); [platform.kimi.ai/docs/guide/use-dynamic-tool-loading](https://platform.kimi.ai/docs/guide/use-dynamic-tool-loading); [platform.kimi.ai/docs/guide/tool-call-repeat](https://platform.kimi.ai/docs/guide/tool-call-repeat); [platform.kimi.ai/docs/guide/response_format](https://platform.kimi.ai/docs/guide/response_format); [platform.kimi.ai/docs/guide/context-caching](https://platform.kimi.ai/docs/guide/context-caching); [platform.kimi.ai/docs/guide/prompt-best-practice](https://platform.kimi.ai/docs/guide/prompt-best-practice) |
 | System card | unknown |
 | Model page | [platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) |
 | Card checked | 2026-12-22 |
-| Not found | system_card: the launch post, model card and documentation read for this card offer no system card; the launch post has a cybersecurity section.; SWE-Bench Pro (Scale, public V2): no K3.1 Pro row on the leaderboard page, and Moonshot's tables give no figure.; METR 50% time horizon: no K3.1 Pro result found on the METR page.; Terminal-Bench 4.0 on the official tbench.ai leaderboard: the 4.0 address shows a 4.0 footer but carries the data of the leaderboard titled 4.1 [tbench40]; the 4.0 rows here come from Vals and Moonshot, and Artificial Analysis labels its 67.2 inconsistently (4.0 field and v4 in data, 4.1 in page text). |
+| Not found | system_card: the launch post, model card and documentation read for this card offer no system card; the launch post has a cybersecurity section.; SWE-Bench Pro (Scale, public V2): no K3.1 Pro row on the leaderboard page, and Moonshot's tables give no figure.; METR 50% time horizon: no K3.1 Pro result found on the METR page. |
 <!-- card:end -->
 
 **Weights and licence.** The Hugging Face repository was created on 2026-11-02; AISI likewise dates the open weights
 to November. The model has 2.8T total and 104B active parameters in MXFP4 weights, and the card lists vLLM, SGLang
-and TokenSpeed. The Kimi K3.1-Pro License allows use, modification and resale with conditions. A Model as a Service
-business (giving third parties meaningful control over inference or fine-tuning) whose group revenue exceeds $20
-million over 12 consecutive months needs a separate agreement before commercial use (section 2). A commercial product
-with over 100 million monthly users or $20 million monthly revenue must display the model name (section 3). Section 4
-exempts internal use and access through Moonshot's products or certified inference partners from both. This is a
-summary, not legal advice. L [hf-list] [hf-card] [license], M [aisi].
+and TokenSpeed. The Kimi K3.1-Pro License allows use, modification and resale with the conditions below. L [hf-list] [hf-card] [license],
+M [aisi].
+
+- **Notice (section 1).** Keep the copyright and permission notice in all copies or substantial portions.
+- **Separate agreement (section 2).** It is needed before any commercial use of the software or a derivative when the
+  licensee or an affiliate runs a Model as a Service business and the licensee and its affiliates together earn over
+  $20 million in any 12 consecutive months. Model as a Service means giving a third party inference or fine-tuning
+  access with meaningful control over inputs, parameters or training data. It excludes end-user products whose model
+  capabilities are solely embedded in features or harnesses, and mere relaying to models that others host.
+- **Name display (section 3).** A commercial product or service that uses the software or a derivative and has over 100
+  million monthly active users, or over $20 million monthly revenue, must show "Kimi K3.1-Pro" prominently in its user
+  interface.
+- **Exceptions to sections 2 and 3 (section 4).** Internal use, meaning use that makes neither the software, its outputs
+  nor its capabilities available to third parties; and use through Moonshot's official products or certified inference
+  partners.
+
+This is a summary, not legal advice.
 
 ## How to instruct it
 
@@ -138,18 +149,16 @@ K3.1 quickstart and feature guides. API rules that hold for every Kimi model are
   level on launch day: `low` and `max` both passed every hidden test, `low` in 2.2 minutes at about $0.16 to
   $0.21 and `max` slower, at about the cost of the Opus 5.5 run it was compared with. At `max` it averaged 28 model
   calls a run. One easy task says nothing about hard ones. A [atomic].
-- **Reasoning comes back.** `reasoning_content` precedes `content` in a stream. Append the whole assistant message,
-  reasoning and tool calls included, unchanged to the next request. Past reasoning stays in context and is billed.
-  L [thinking].
+- **Reasoning comes back.** Past reasoning stays in context and is billed. Send the model's turn back unchanged, in
+  the format of the protocol in use (see [history](#history-and-tool-results-by-protocol)). In a Chat Completions stream
+  `reasoning_content` precedes `content`. L [thinking].
 - **Room to think.** For multi-step tool use, Moonshot's thinking guide says to allow at least 16,000 output tokens
   and to stream. Reasoning
   counts against the output limit; with a small limit the reply can end inside the reasoning with empty `content`.
   L [thinking] [partial].
 - **Chain-of-thought prompts.** No page read advises asking it to think step by step. Effort is the documented lever.
 - **Self-hosting.** The published encoder writes the effort, `tool_choice` and `response_format` into the
-  conversation as internal system messages. It adds an effort message only when the caller passes
-  `thinking_effort`, so a self-hosted run that omits it
-  does not get the hosted API's stated default in the prompt text. L [encoder].
+  conversation as internal system messages. See [self-hosted calls](#self-hosted-calls). L [encoder].
 
 ### Output: format, length, tone
 
@@ -168,6 +177,20 @@ K3.1 quickstart and feature guides. API rules that hold for every Kimi model are
 
 ### Tools and agents
 
+#### History and tool results by protocol
+
+The client holds the history. On every protocol, send the model's turn back complete, then the tool result with the
+matching call id. L [chat-api] [responses-api] [messages-api].
+
+| Protocol | Model's turn to send back | Tool result | Id that must match |
+| --- | --- | --- | --- |
+| Chat Completions | the whole assistant message in `messages`: `content`, `reasoning_content`, `tool_calls` | a message `{"role": "tool", "tool_call_id", "content"}` | `tool_call_id` = `tool_calls[].id` |
+| Responses | the previous `output` items appended to `input` as they are (reasoning, message, `function_call`) | an item `{"type": "function_call_output", "call_id", "output"}` | `call_id` = the `function_call` item's `call_id` |
+| Messages | an `assistant` message with the returned `thinking` (with `signature`), `text` and `tool_use` blocks | a `user` message with a `{"type": "tool_result", "tool_use_id", "content"}` block | `tool_use_id` = the `tool_use` block's `id` |
+
+Responses reports `store` as `false` and `previous_response_id` as `null`, so do not rely on server-side history. L
+[responses-api].
+
 - **Definitions.** Function names match `^[a-zA-Z_][a-zA-Z0-9-_]{0,127}$`. Parameters follow Moonshot's JSON Schema
   subset (MFJS), and `strict` defaults to true on Chat Completions functions. L [chat-api].
 - **Tool choice differs by endpoint.** Chat Completions takes `auto`, `none` and `required`; naming one function
@@ -178,6 +201,10 @@ K3.1 quickstart and feature guides. API rules that hold for every Kimi model are
   append the full definitions of matches in a `system` message that has a `tools` field and no `content`; keep those
   messages unchanged later, because the server does not store them. Inserting or editing earlier messages loses
   cache from that point. L [tool-practice] [dynamic-tools].
+- **`required` does not pick the tool.** It guarantees at least one call, of any declared tool, although Moonshot's
+  pattern relies on it for the search. If retrieval must happen, declare only `search_tools` on that turn, or check in
+  the client that the call is `search_tools`. Keep the system-prompt guidance when other tools stay available. L
+  [tool-choice].
 - **Repeated calls.** Moonshot says first check that the assistant message went back whole, each call has a `tool`
   result with the matching id and streamed arguments were assembled. If an identical call repeats with no new
   result, have the client add a system reminder after 3 repeats and a stronger one naming the call after 5 and
@@ -228,13 +255,27 @@ K3.1 quickstart and feature guides. API rules that hold for every Kimi model are
 
 ### Structured output
 
-Use `response_format` of type `json_schema` with a name, a schema and `strict: true` (the Chat Completions default).
+| Protocol | Field | Shape |
+| --- | --- | --- |
+| Chat Completions | `response_format` | `{"type": "json_schema", "json_schema": {"name", "strict", "schema"}}`, or `{"type": "json_object"}` |
+| Responses | `text.format` | `{"type": "json_schema", "name", "schema", "strict"}`; `name` defaults to `output` |
+| Messages | `output_config.format` | `{"type": "json_schema", "schema"}` |
+
+L [chat-api] [responses-api] [messages-api].
+
+On Chat Completions, `strict` defaults to `true`. A strict schema must follow MFJS, Moonshot's JSON Schema subset; the
+guide offers the `walle` checker. With `strict: false` only a valid JSON object is guaranteed. Set
+`additionalProperties: false` to bar extra fields: one note in the guide says extra fields are allowed when it is `true`
+or omitted, while the guide's comparison table says strict mode forbids them. L [format] [chat-api].
+
+With `json_object`, the system or user prompt must ask for JSON and name the fields and types. The mode guarantees only a
+JSON object. Do not combine it with Partial Mode. L [chat-api].
+
 The guide says K3.1 Pro handles nested objects, arrays, `anyOf`, `oneOf` and `$ref`, yet also says complex `oneOf`
 or `$ref` schemas may not be strictly followed and that a reply may arrive wrapped in a Markdown code fence: validate
 in the client. Required fields always appear, so Moonshot advises nullable types for data that may be missing, to
 avoid invented values. Parse `content` only, check `finish_reason` for `length`, and avoid Partial Mode with complex
-schemas. Setting or removing `response_format` keeps the prefix cache. `json_object` guarantees only a JSON object.
-The Messages API takes `output_config.format`. L [format] [chat-api] [messages-api].
+schemas. Setting or removing `response_format` keeps the prefix cache. L [format].
 
 ### Images, audio, other inputs
 
@@ -253,6 +294,25 @@ The base URL is `https://api.moonshot.ai/v1`, or `/anthropic` for Messages. The 
 is deprecated on Chat Completions in favour of `max_completion_tokens` and is required on Messages. Send a hashed
 `safety_identifier` (or `metadata.user_id`) per end user. Model access needs a top-up of at least $1; rate limits
 rise with cumulative top-up. L [parameters] [chat-api] [messages-api] [quickstart].
+
+### Self-hosted calls
+
+These rules come from the published encoder, not the hosted API. L [encoder].
+
+- **`thinking`.** `build_chat_segments` takes a separate `thinking` argument, default `True`. With `False` it drops the
+  reasoning channel and writes no effort message.
+- **`thinking_effort`.** `low`, `high` or `max`; another value fails an assertion when `thinking` is on. The encoder adds
+  an effort message only when the caller passes it, so leaving it out does not put the hosted default in the prompt.
+- **Tool results.** A run of `role: "tool"` messages is re-sorted into call order when every `tool_call_id` matches an
+  `id` in the preceding assistant `tool_calls`; the call's function name then wins. Otherwise the run stays as sent, and
+  the name comes from `tool` or `name`, else from the call at the same position. With none of these the encoder raises
+  an error.
+
+The model card gives MXFP4 weights with MXFP8 activations and links runtime recipes for
+[vLLM](https://recipes.vllm.ai/moonshotai/Kimi-K3.1-Pro),
+[SGLang](https://docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3.1-Pro) and
+[TokenSpeed](https://lightseek.org/tokenspeed/recipes/models#kimi-k3-1-pro). L [hf-card]. The current flags of each
+recipe were not read and are UNVERIFIED.
 
 ### Migrating from the previous generation
 
@@ -336,7 +396,8 @@ Independent results first; all at `max` unless noted.
 | Artificial Analysis Intelligence Index v5.1 | 43 | `high` is listed without a score | M [aa] |
 | AA Coding Agent Index v2.1 | 48.6 | Kimi Code CLI; from the page's embedded data | M [aa-coding] |
 | Its components: Terminal-Bench / SWE-Atlas-QnA / FrontierCode 2.0 | 67.2 / 56.7 / 22.0 | Kimi Code CLI; the page text names Terminal-Bench 4.1, its embedded data says v4; the model page's data holds 67.2 as `terminalBench40` and 68.2 as `terminalBench41` | M [aa-coding] [aa] |
-| Terminal-Bench 4.1, official leaderboard | 59.7 ± 4.2 | Claude Code, 330 trials, rank 14; the row does not say who ran it; the 4.0 address showed a 4.0 footer but carried this 4.1 leaderboard's data | M [tbench] [tbench40] |
+| Terminal-Bench 4.1, official leaderboard | 59.7 ± 4.2 | Claude Code, `max`, 330 trials, rank 13; the board does not name who ran the row | M [tbench] |
+| Terminal-Bench 4.0, official leaderboard | 60.9 ± 4.1 | Claude Code, `max`, rank 3; the board does not name who ran the row | M [tbench40] |
 | Terminal-Bench 4.0, Vals | 63.64 | mini-SWE-agent, mean of three pass@1 runs, `max`, 262k output | M [vals-tb] [vals] |
 | Terminal-Bench 4.1, Vals | 64.14 ± 5.00 | not a second run: cost, tokens and duration equal the 4.0 row, and Vals says its migrated 4.1 results regrade the 4.0 runs | M [vals] [vals-tb41] |
 | Vals Index | 61.15 ± 1.33 | rank 18 of 39 on the read date | M [vals] |

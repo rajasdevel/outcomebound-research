@@ -278,7 +278,14 @@
     },
     {
       "id": "tbench",
-      "url": "https://www.tbench.ai/?version=4.1",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
       "read": "2026-12-22",
       "kind": "M",
       "quote": null
@@ -304,9 +311,10 @@
     "reasoning: the default conflicts by route; the model card and the NIM section of the report say on, the published chat template defaults enable_thinking to false.",
     "modalities: the model card lists text input only; the report says the BF16 NIM accepts image and audio, and the repository ships an image projector file.",
     "SWE-Bench Pro (Scale, public V2): no result found for this checkpoint on the pages read today.",
-    "Terminal-Bench 4.0: no result found for this checkpoint on the pages read today.",
+    "Terminal-Bench 4.0: neither the tbench.ai 4.0 nor the 4.1 board has a row, and no other result was found.",
     "Artificial Analysis Intelligence Index: no result found for this checkpoint on the pages read today.",
     "Artificial Analysis Coding Agent Index: no result found for this checkpoint on the pages read today.",
-    "METR 50% time horizon: no result found for this checkpoint on the pages read today; the page says it is no longer actively updated."
+    "METR 50% time horizon: no result found for this checkpoint on the pages read today; the page says it is no longer actively updated.",
+    "max_output: the model card gives up to 64K input and 64K output; the two limits do not establish that a caller can use both at once."
   ]
 }

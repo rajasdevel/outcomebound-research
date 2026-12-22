@@ -18,6 +18,8 @@ sources:
   - https://artificialanalysis.ai/methodology/speech-to-text (read 2026-12-22)
   - https://computingforgeeks.com/gemini-transcribe-1-api-test/ (read 2026-12-22)
   - https://flaviocopes.com/gemini-transcribe/ (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini Transcribe 1
@@ -64,7 +66,7 @@ Google Cloud route only, it says Cloud.
 | System card | [storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf](https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf) |
 | Model page | [aistudio.google.com/docs/models/gemini-transcribe-1.md](https://aistudio.google.com/docs/models/gemini-transcribe-1.md) |
 | Card checked | 2026-12-22 |
-| Not found | pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported; reasoning: the model page lists thinking as not supported, so there are no levels or default; SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read; Terminal-Bench: a coding-agent benchmark; no result for this speech model in the sources read; Artificial Analysis Intelligence Index: no entry for this speech model in the pages read; Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read; METR 50% time horizon: no measurement for this speech model in the sources read |
+| Not found | pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported; reasoning: the model page lists thinking as not supported, so there are no levels or default; SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read; Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this speech model in the pages read; Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read; METR 50% time horizon: no measurement for this speech model in the sources read |
 <!-- card:end -->
 
 ## How to instruct it
@@ -84,17 +86,31 @@ In the Interactions API the fields are in `generation_config.transcription_confi
 | Clean, readable text | `mode` `smart` (`SMART`) | Drops fillers and false starts, applies spoken self-corrections, formats lists, dates and numbers |
 | Literal record, timestamps or speakers | `mode` `verbatim`, the default | Keeps fillers and repetitions |
 
+**Smart mode does not combine with word timestamps or diarization**; both need verbatim. [guide, guide-gc]
+
 Spelling differs between the two APIs. Interactions takes a `mode` object with `type`, `diarization_mode: "speaker"`
 and `timestamp_granularities: ["word"]`. `generateContent` takes booleans `diarization` and `word_timestamp`, and `mode`
 as the string `VERBATIM` or `SMART`. [guide, guide-gc]
+
+A verbatim request with annotations, inside `generation_config.transcription_config` (Interactions):
+
+```json
+{"mode": {"type": "verbatim", "diarization_mode": "speaker", "timestamp_granularities": ["word"]}}
+```
 
 On vocabulary size, the Live API page for Google's conversational models' input transcription says results are usually
 best with up to 100 terms; neither transcription page says so for this model. [caps]
 
 **Voice editing** is on by default in smart mode. Spoken commands in the recording, such as a request to replace a time
-or make a list, are applied instead of transcribed. To edit existing text, pass it as `source_text` (up to 64 KiB) and
-send the spoken instruction as audio. Each request is independent: pass the returned text back as `source_text` for
-the next edit. [guide, guide-gc]
+or make a list, are applied instead of transcribed. To edit existing text, give it as `source_text` (up to 64 KiB) and
+send the spoken instruction as audio:
+
+| API | Where `source_text` goes |
+| --- | --- |
+| Interactions | `generation_config.transcription_config.mode`: `{"type": "smart", "source_text": "…"}` |
+| `generateContent` | `audio_transcription_config` (REST `generationConfig.audioTranscriptionConfig`), beside `mode: "SMART"` |
+
+Each request is independent: pass the returned text back as `source_text` for the next edit. [guide, guide-gc]
 
 One practitioner found vocabulary terms fixed product names in a two-voice podcast (error rate 0.95% to 0.82%) but did
 not rescue an invented word [practitioner-test]. Another moved a meeting from 15.39% to 14.68% with four phrases, and judged that
@@ -106,11 +122,14 @@ Thinking is not supported and there is no effort control. [model]
 
 ### Output: format, length, tone
 
-The full text is in `response.output_text` (Interactions). In verbatim mode, `word_info` annotations carry text,
-speaker (`spk:0`, `spk:1`) and language. Start and end offsets appear only with word timestamps; without them each entry
-is a segment. `start_index` and `end_index` are UTF-8 byte offsets, so slice the encoded bytes, not characters. [guide]
+Interactions: the full text is in `response.output_text`. Verbatim annotations of type `word_info` sit in
+`steps[].content[].annotations[]` and carry `text`, `speaker` (`spk:0`, `spk:1`) and `language_code`. `start_offset` and
+`end_offset` appear only with word timestamps; without them each entry is a segment. `start_index` and `end_index` are
+UTF-8 byte offsets into the `text` of the same `content[]` item, so encode that string and slice the bytes. [guide]
 
-In `generateContent`, diarized and code-switched transcripts span several parts, and one tester on Vertex AI also got
+In `generateContent`, read `candidates[].content.parts[].audio_transcription` (Python names): `text`, and with
+diarization or word timestamps `speaker_label` and `words[]` (`word`, `start_offset`, `end_offset`). [guide-gc]
+Diarized and code-switched transcripts span several parts, and one tester on Vertex AI also got
 three parts for a 30-second clip with word timestamps on [cfg] (A). Iterate all parts and join them with spaces;
 `response.text` joins speaker turns without spaces. A smart-mode command that deletes everything leaves the text unset,
 so default it to an empty string. [guide-gc]
@@ -188,8 +207,9 @@ Google's [shared card](https://storage.googleapis.com/deepmind-media/Model-Cards
   timestamps. Google says it recently strengthened jailbreak mitigations across speech-to-text tasks and is still working
   on resistance. [card p.5]
 - **Evaluation.** Automated, human and child-safety evaluations are named; no results are given. [card pp.6–7]
-- **Thresholds.** Frontier Safety Framework 3.1; not tested separately. Google relies on 3.1 Pro and 3.7 Flash, which
-  reached no Tracked or Critical Capability Level. [card p.7]
+- **Thresholds.** Frontier Safety Framework; no separate result. Google relies on 3.1 Pro and 3.7 Flash, which reached
+  no Tracked or Critical Capability Level, and says its assessments found no meaningful new capability or material
+  performance increase in the Transcribe models. It does not name the tests run on each. [card p.7]
 - **Not reported.** No refusal rate, no result for spoken prompt injection, no sycophancy or reward-hacking finding, no
   invented-text rate. Policies and mitigations are deferred to the 3 Pro card; see
   [system-card practice](README.md#system-card-practice). [card]
@@ -224,6 +244,8 @@ Two practitioner tests (A), each on few recordings:
   VoxPopuli-Cleaned 1.46%, Earnings22-Cleaned 4.04%. [aa]
 - Speed Factor: 152.2, a 7-day median on 10-minute audio that includes network time. It measures throughput, not time to
   a first word. [aa, aa-method]
+
+Neither the tbench.ai 4.0 nor the 4.1 board has a row for this model. [tbench40, tbench41]
 
 The practitioner error rates are in the card; their datasets and normalisation differ from the above, so do not compare
 the numbers across tests.
@@ -261,3 +283,5 @@ missed in that test. FLEURS: 1.35% (Italian) to 17.79% (Tamil) word or character
 - [aa-method] M · <https://artificialanalysis.ai/methodology/speech-to-text> (read 2026-12-22)
 - [cfg] A · <https://computingforgeeks.com/gemini-transcribe-1-api-test/> (read 2026-12-22)
 - [practitioner-test] A · <https://flaviocopes.com/gemini-transcribe/> (read 2026-12-22)
+- [tbench40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tbench41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)

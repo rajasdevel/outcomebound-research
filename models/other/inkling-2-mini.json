@@ -45,7 +45,7 @@
     "input": 0.15,
     "output": 0.5,
     "cached_input": 0.015,
-    "notes": "Tinker list price for prefill and sampling; training $0.75 (64K) or $1.50 (256K) per Mtok. Serving ids are 256K. The free option is limited to 64K and rate-limited. Resellers differ."
+    "notes": "Tinker list price for prefill and sampling; training $0.75 (64K) or $1.50 (256K) per Mtok. Serving id thinkingmachines/Inkling-2-Mini:peft:262144:serving (256K). Free id thinkingmachines/Inkling-2-Mini:peft:65536:free, 64K and rate-limited. Resellers differ."
   },
   "benchmarks": [
     {
@@ -58,12 +58,39 @@
       "read": "2026-12-22"
     },
     {
-      "name": "Terminal-Bench 4.0",
+      "name": "Terminal-Bench 4.0 (Artificial Analysis)",
       "score": 5.6,
       "setting": "66 tasks, pass@1 over three repeats (method from the evaluation page); score read from model-page data; effort not shown",
       "harness": "mini-swe-agent (Artificial Analysis)",
       "measured_by": "independent",
       "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis)",
+      "score": 5.6,
+      "setting": "effort not shown; value from the model page's data field terminalBench41, not shown in the page text; repeats and harness for this field not read",
+      "harness": "Artificial Analysis",
+      "measured_by": "independent",
+      "source": "aa-model",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.0 (Vals AI)",
+      "score": 6.57,
+      "setting": "mini-swe-agent run at temperature 1, top_p 1, reasoning effort 0.99, max output 1,024,000 (model page [vals-model]); cost per test USD 3.46",
+      "harness": "mini-SWE-agent",
+      "measured_by": "independent",
+      "source": "vals-tb",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Vals AI)",
+      "score": 6.57,
+      "setting": "mini-swe-agent run at temperature 1, top_p 1, reasoning effort 0.99, max output 1,024,000 (model page [vals-model]); cost and tokens equal the Vals 4.0 row and Vals says migrated 4.1 results regrade its 4.0 runs, so it is not a second run",
+      "harness": "mini-SWE-agent",
+      "measured_by": "independent",
+      "source": "vals-tb41",
       "read": "2026-12-22"
     },
     {
@@ -245,7 +272,35 @@
     },
     {
       "id": "tbench",
-      "url": "https://www.tbench.ai/?version=4.1",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-tb41",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "vals-model",
+      "url": "https://www.vals.ai/models/thinkingmachines_inkling-2-mini",
       "read": "2026-12-22",
       "kind": "M",
       "quote": null
@@ -347,6 +402,7 @@
     "max_output: the maker gives a context window but no separate maximum output length; reseller listings cap it differently.",
     "Artificial Analysis Coding Agent Index: no row found on the Coding Agents page read today.",
     "METR 50% time horizon: no result found on the time-horizons page read today; the page says it is no longer actively updated.",
-    "SWE-Bench Pro (Scale, public V2): no Mini row on the Scale table; only the maker-reported Hard-subset result is recorded."
+    "SWE-Bench Pro (Scale, public V2): no Mini row on the Scale table; only the maker-reported Hard-subset result is recorded.",
+    "Terminal-Bench on the official tbench.ai leaderboard: neither the 4.0 nor the 4.1 board has a Mini row."
   ]
 }

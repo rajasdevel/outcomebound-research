@@ -27,6 +27,7 @@ sources:
   - https://www.vals.ai/models/amazon_ergo-1.0-2026-12-11 (read 2026-12-22)
   - https://www.vals.ai/benchmarks/terminal-bench-4 (read 2026-12-22)
   - https://www.vals.ai/benchmarks/terminal-bench-4-1 (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/vals_index (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
   - https://aws.amazon.com/bedrock/pricing/ (read 2026-12-22)
@@ -63,9 +64,9 @@ earlier Ergo model. [ergo-bedrock, ergo-launch, ergo-weights]
 | Max output | 131,072 tokens |
 | Modalities | input text; output text |
 | Reasoning control | always-on |
-| Price | $1 in / $3 out per Mtok; cached input $0.03; Bedrock Global profile, Standard, Flex and Batch at the same rate; cache write $1.25 (30 minutes). US profile: $1.10 input, $3.30 output, $0.033 cache read, $1.375 cache write. |
-| Key benchmarks | Terminal-Bench 4.0: 42.93 (percent, mean of three runs; labelled max effort on the model page (AWS says effort values do not change how much Ergo reasons on Bedrock); archived board, mini-swe-agent (Vals AI), independent) [vals-tb40](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench 4.0: 46.2 (percent, pass@1, Amazon run; harness not named, maker) [ergo-weights](https://huggingface.co/Amazon-FMR/Ergo); Terminal-Bench 4.1: 49.0 (percent; the model page states no effort, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, 500-step cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); Terminal-Bench 4.1: 33.94 (percent, plus or minus 3.8 (95% interval), 330 trials, labelled max effort; the board row names no submitter, mini-swe-agent, tbench.ai leaderboard, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 43.94 (percent, entry "Ergo 1.0" (provider Bedrock, max effort label); its 4.0 runs regraded with 4.1 verifiers, mini-swe-agent (Vals AI), independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.1: 48.99 (percent, entry "Ergo 1.0 (12/11/26)"; no effort label on its model page, mini-swe-agent (Vals AI), independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench-Science 0.1: 19.5 (percent; the model page states no effort, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); Artificial Analysis Intelligence Index (v5.1): 34.8 (page shows 35; no effort stated, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo) |
-| Other benchmarks | Vals Index: 56.59 (percent, entry "Ergo 1.0" (provider Bedrock, max effort label); index version not stated on the page, Vals AI benchmark harnesses, independent) [vals](https://www.vals.ai/models/amazon_ergo-1.0); Vals Index: 57.48 (percent, entry "Ergo 1.0 (12/11/26)"; index version not stated on the page, Vals AI benchmark harnesses, independent) [vals-1211](https://www.vals.ai/models/amazon_ergo-1.0-2026-12-11); FrontierCode-AA 2.0: 28.8 (percent; the model page states no effort, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); AutomationBench-AA v1.5: 70.1 (percent; the model page states no effort, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); AA-Omniscience v1.1 non-hallucination rate (higher is better): 77.37 (percent; the model page states no effort, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); DeepSWE: 74.2 (percent, pass@1, Amazon run; harness not named, maker) [ergo-report](https://www.aboutamazon.com/amazon-ergo); FrontierSWE v2: 31.5 (score; the AI Service Card gives 32.0, Amazon run; harness not named, maker) [ergo-report](https://www.aboutamazon.com/amazon-ergo) |
+| Price | $1 in / $3 out per Mtok; cached input $0.03; Bedrock Global profile: the input and output rates are the same on Standard, Flex and Batch. Cache read $0.03 and cache write $1.25 (30 minutes) are Standard-tier on-demand rates; AWS says the batch inference API has no prompt caching. US profile, Standard tier: $1.10 input, $3.30 output, $0.033 cache read, $1.375 cache write. |
+| Key benchmarks | Terminal-Bench 4.0: 42.93 (percent, mean of three pass@1 runs, 8-hour task limit, no step cap; labelled max effort on the model page (AWS says effort values do not change how much Ergo reasons on Bedrock); archived board, mini-swe-agent (Vals AI), independent) [vals-tb40](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench 4.0: 46.2 (percent, pass@1, Amazon run; harness not named, maker) [ergo-weights](https://huggingface.co/Amazon-FMR/Ergo); Terminal-Bench 4.1: 49.0 (percent; the model page states no effort, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, 500-step cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); Terminal-Bench 4.1: 33.94 (percent, plus or minus 3.8 (95% interval), 112 successes in 330 trials, labelled max effort; the board does not name who ran the row, mini-swe-agent, tbench.ai leaderboard, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 43.94 (percent, entry "Ergo 1.0" (provider Bedrock, max effort label); its 4.0 runs regraded with 4.1 verifiers; mean of three pass@1 runs, 8-hour task limit, no step cap, mini-swe-agent (Vals AI), independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.1: 48.99 (percent, entry "Ergo 1.0 (12/11/26)"; no effort label on its model page; absent from the 4.0 archive; mean of three pass@1 runs, 8-hour task limit, no step cap, mini-swe-agent (Vals AI), independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench-Science 0.1: 19.5 (percent; the model page states no effort, mini-swe-agent (Artificial Analysis), 70 tasks, pass@1 over three repeats, 1,000-step cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); Artificial Analysis Intelligence Index (v5.1): 34.8 (page shows 35; no effort stated, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo) |
+| Other benchmarks | Vals Index (v2.3): 56.59 (percent, entry "Ergo 1.0" (provider Bedrock, max effort label); index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1, Vals AI benchmark harnesses, independent) [vals-index](https://www.vals.ai/benchmarks/vals_index); Vals Index (v2.3): 57.48 (percent, entry "Ergo 1.0 (12/11/26)"; index board updated 2026-12-21; its coding sector includes Terminal-Bench 4.1, Vals AI benchmark harnesses, independent) [vals-index](https://www.vals.ai/benchmarks/vals_index); FrontierCode-AA 2.0: 28.8 (percent; the model page states no effort, Stirrup (Artificial Analysis), 132 tasks, three attempts, 500-turn cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); AutomationBench-AA v1.5: 70.1 (percent; the model page states no effort, AutomationBench multi-turn environment (Artificial Analysis), 100 private tasks, three runs, 50-turn cap, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); AA-Omniscience v1.1 non-hallucination rate (higher is better): 77.37 (percent; the model page states no effort, Artificial Analysis, independent) [ergo-aa](https://artificialanalysis.ai/models/amazon-ergo); DeepSWE: 74.2 (percent, pass@1, Amazon run; harness not named, maker) [ergo-report](https://www.aboutamazon.com/amazon-ergo); FrontierSWE v2: 31.5 (score; the AI Service Card gives 32.0, Amazon run; harness not named, maker) [ergo-report](https://www.aboutamazon.com/amazon-ergo) |
 | Prompting guides | unknown |
 | System card | [docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html](https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html) |
 | Model page | [docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html) |
@@ -77,7 +78,7 @@ earlier Ergo model. [ergo-bedrock, ergo-launch, ergo-weights]
 
 Shared notes on Amazon models are on the [maker page](README.md). Amazon publishes no Ergo prompting guide that this
 review found. The advice below comes from the Bedrock model card, the coding-tools page, the weights repository and one
-independent study. [ergo-bedrock, ergo-coding-tools, ergo-weights]
+security vendor's study. [ergo-bedrock, ergo-coding-tools, ergo-weights, causal]
 
 ### Setting up the prompt
 
@@ -90,18 +91,19 @@ independent study. [ergo-bedrock, ergo-coding-tools, ergo-weights]
 - **Structure.** No source says whether Ergo prefers Markdown, XML tags or examples, how literally it follows
   instructions, or where long documents should go.
 - **Knowledge cutoff.** June 2026, on both the Bedrock card and the weights repository. [ergo-bedrock, ergo-weights]
-- **Let it verify.** Amazon says first-attempt accuracy trails the strongest closed models and recommends that a long
-  agent run lets the model test and check its own changes. No effect size is published. [ergo-weights]
+- **Let it verify.** Amazon says Ergo gets less right on the first try than the best closed models. It suggests that a
+  long agent run have the model test and check its own edits. No effect size is published. [ergo-weights]
 - **Task style in Amazon's demos.** The launch report shows single prompts that name the deliverable, the constraints
   and, for data tasks, the output files and columns. One asks for a test in a headless browser before handover. These
   are chosen showcases, not measured advice. [ergo-report]
-- **Do not take the first "done" as final.** In a security vendor's runs, a completion check refused early finishes, and
-  21 of Ergo's 41 credited issues were first saved after its first request to finish. This is one harness and one run
-  per project. [causal]
+- **Do not take the first "done" as final.** In one security vendor's comparison, a completion check could refuse a
+  request to finish. About half of Ergo's credited issues (21 of 41) appeared in its saved reports only after its first
+  such request, and about 78% of its agent inference spend came after it. This is one harness and one run per project,
+  with no run without the check. [causal]
 
 ### Reasoning and effort
 
-- **Always on, fixed.** AWS says Ergo always reasons at a fixed effort level. It accepts `low`, `medium`, `high`,
+- **Always on, fixed.** AWS says reasoning cannot be turned off or tuned: the effort is fixed. It accepts `low`, `medium`, `high`,
   `xhigh` and `max`, and none of them changes how much it reasons. `none` returns HTTP 400. [ergo-bedrock]
 - **This changed after launch.** AWS clarified the model card and coding-tools page after the first publication, and the
   weights repository states the same limitation. Choosing a level therefore saves no reasoning tokens.
@@ -117,11 +119,11 @@ independent study. [ergo-bedrock, ergo-coding-tools, ergo-weights]
 
 ### Output: format, length, tone
 
-- The maximum output is 131,072 tokens. Reasoning uses part of the limit. AWS says to allow at least 8,192; a smaller
-  limit can produce an empty answer with `finish_reason: "length"`, status `incomplete` or `stopReason: "max_tokens"`.
-  [ergo-bedrock, ergo-coding-tools]
-- In the Causal Security study the cap was 64,000 tokens, with one retry at 128,000 after an empty reply. That is the
-  study's setting; AWS states 8,192 as a minimum. [causal]
+- The maximum output is 131,072 tokens, and reasoning uses part of the limit. On Bedrock, AWS says to set at least
+  8,192. A lower limit can leave the answer empty, with `finish_reason: "length"`, status `incomplete` or
+  `stopReason: "max_tokens"`. The weights card gives a maximum and no minimum. [ergo-bedrock, ergo-coding-tools,
+  ergo-weights]
+- The Causal Security study capped Ergo's output at 64,000 tokens and retried an empty reply once with 128,000. [causal]
 - **A large limit costs quota.** Bedrock deducts input plus the requested maximum from the token quota when a request
   starts, and returns the unused part at the end. Set the limit near what you need. The default output burn-down rate is
   1 to 1 unless a model card says otherwise, and Ergo's card gives no other rate. [ergo-quotas, ergo-coding-tools]
@@ -131,41 +133,76 @@ independent study. [ergo-bedrock, ergo-coding-tools, ergo-weights]
 
 ### Tools and agents
 
-- **Client tools.** Send function schemas, run the call in your code, append the assistant message, then a `tool` message
-  with the matching `tool_call_id`. [ergo-bedrock]
-- **Keep the history whole.** The template writes the earlier `reasoning_content` back into each assistant turn, and the
+- **Client tools (Chat Completions).** Send function schemas in `tools`, run the call in your code, append the assistant
+  message, then one `{"role": "tool", "tool_call_id": ..., "content": ...}` message per call. [ergo-bedrock]
+- **Keep the history whole.** The template writes the earlier `reasoning_content` back into each assistant turn. The
   SGLang cookbook says to append the full assistant message with reasoning, content and calls. [ergo-template,
   ergo-sglang]
-- **Self-hosted format.** The template has no call ids in the prompt text: results are matched to calls by order, and it
-  first writes the results in the order of their calls, matched by `tool_call_id`, then any unmatched ones. It puts tool
-  definitions at the end of the first system turn and accepts text
-  parts only. For vLLM, the recipe uses `--enable-auto-tool-choice`, `--tool-call-parser ergo`,
-  `--reasoning-parser ergo` and strict tool schemas at function level. SGLang selects its Ergo parsers itself.
-  [ergo-template, ergo-vllm, ergo-sglang]
-- **Web search.** A server-side tool on the Responses API through `bedrock-runtime`, on the US or Global profile, from
-  `us-east-1`, `us-east-2` or `us-west-2`: add `{"type": "web_search"}` to `tools`. `external_web_access` defaults to true; `false` keeps search and page
-  fetch inside AWS's index and cache. It needs search and fetch IAM permissions, and live fetching needs a third one.
-  AWS bills per call; OpenRouter lists $0.012 per search (A). [ergo-web-search, aws-pricing, openrouter]
 - **AgentCore.** The managed harness can use Ergo as the default or for one invocation, mid-session, keeping the
   conversation. It calls Converse through a cross-Region profile. [ergo-agentcore]
 - No computer use, memory tool or subagent feature is documented for the model. It cannot read screenshots.
   [ergo-bedrock, ergo-weights]
+- **Self-hosted format.** The prompt text has no call ids, so results match calls by order. Put all `tool` messages
+  directly after the assistant turn that made the calls, with nothing between. The template sorts only that unbroken run
+  into call order by `tool_call_id`, then adds unmatched results. It puts tool definitions at the end of the first system
+  turn and accepts text parts only. [ergo-template]
+
+| Self-hosting | vLLM | SGLang |
+| --- | --- | --- |
+| Build | image `vllm/vllm-openai:amazon-fmr-ergo` until a release has Ergo support | a build with Ergo support (image `lmsysorg/sglang:ergo`) and `xgrammar>=0.2.9` |
+| Parsers | `--enable-auto-tool-choice --tool-call-parser ergo --reasoning-parser ergo` | leave both parser flags unset |
+| Enforce tool schemas | `--tool-strict-level function` | env `SGLANG_TOOL_STRICT_LEVEL=1` and `"strict": true` on the tool |
+
+The SGLang cookbook validated its AWS Trainium recipes through the native `/generate` API only. Reasoning and tool-call
+parsing are not validated there. [ergo-vllm, ergo-sglang]
+
+#### Web search
+
+A server-side tool on the Responses API through `bedrock-runtime`, with the `us.` or `global.` profile, called from
+`us-east-1`, `us-east-2` or `us-west-2`. `us-west-1` is not on the Web Search list. [ergo-web-search]
+
+```json
+{"model": "global.amazon.ergo-1.0", "input": "...",
+ "tools": [{"type": "web_search", "external_web_access": false}]}
+```
+
+- **Set `external_web_access` explicitly.** It defaults to `true`. With `false`, search and page fetch use Amazon's web
+  index and cache, and request data stays inside AWS. [ergo-web-search]
+- **IAM.** `bedrock-websearch:InvokeSearch` and `bedrock-websearch:InvokeFetch` are needed. `true` also needs
+  `bedrock-websearch:ExternalWebAccess`, which `AmazonBedrockFullAccess` does not grant. [ergo-web-search]
+- **Silent failure.** With `true` and no `ExternalWebAccess`, every fetch fails, even for cached pages. The request can
+  still return HTTP 200 with `url_citation` annotations. [ergo-web-search]
+- **Live fetch.** With `true` and the permission, a cache miss goes to the external web and request data may leave AWS.
+  AWS warns of data exfiltration through fetched URLs. [ergo-web-search]
+- **Where it runs.** Search, fetch, authorization and CloudTrail stay in the source Region. Only model inference follows
+  the profile. [ergo-web-search]
+- **Citations.** If end users see the output, AWS requires you to keep its citations and source links and to show them.
+  [ergo-web-search]
+- **Price.** AWS bills per call. OpenRouter lists $0.012 per search for `amazon/ergo-1.0` (A). [aws-pricing,
+  openrouter]
 
 ### Coding
 
-AWS gives setup steps for three harnesses and names a fourth, Kiro [ergo-coding-tools, ergo-bedrock]:
+AWS gives setup steps for three harnesses and names a fourth, Kiro. All three use `bedrock-runtime` with the API key
+in `AWS_BEARER_TOKEN_BEDROCK`. [ergo-coding-tools, ergo-bedrock]
 
-- **Codex CLI** (Responses API). Set `model = "global.amazon.ergo-1.0"`, a `bedrock-runtime` base URL ending in
-  `/openai/v1`, `wire_api = "responses"`, `model_context_window = 1048568`, and export `AWS_REGION`. Codex uses Bedrock
-  web search by default, from `us-east-1`, `us-east-2` or `us-west-2`; set `web_search = "disabled"` to stop it, which is
-  also the fix for a web-search error. A "model metadata not found" notice can be ignored.
+- **Codex CLI** (Responses API). In `config.toml`: `model = "global.amazon.ergo-1.0"`,
+  `model_provider = "bedrock-runtime"` and `model_context_window = 1048568`. Under
+  `[model_providers.bedrock-runtime]`: `base_url` (the `/openai/v1` base below),
+  `env_key = "AWS_BEARER_TOKEN_BEDROCK"` and `wire_api = "responses"`. Export `AWS_REGION` with the Region in
+  `base_url`. Codex turns Bedrock web search on by default and sends `external_web_access: false`. It works from the
+  three Regions above. `web_search = "disabled"` turns it off and is also the fix for a web-search error. A "model
+  metadata not found" notice can be ignored.
 - **OpenCode** (Chat Completions). The sample limits are context 1,048,568 and output 32,000.
-- **Claude Code.** It speaks the Messages API, so AWS routes it through a local LiteLLM proxy that calls Responses, with
-  `drop_params: true`, and maps the main, Opus, Sonnet, Haiku and subagent model settings to Ergo.
+- **Claude Code.** It speaks the Messages API, so AWS runs a local LiteLLM proxy that calls Responses, with
+  `drop_params: true`. Set `ANTHROPIC_BASE_URL` to the proxy and `ANTHROPIC_AUTH_TOKEN` to any string that matches the
+  proxy's `master_key`. Point the main, Opus, Sonnet, Haiku and subagent model variables at Ergo, set
+  `CLAUDE_CODE_MAX_CONTEXT_TOKENS` to 1048568 and unset `CLAUDE_CODE_USE_BEDROCK`. An `env` block in
+  `~/.claude/settings.json` overrides the launcher.
 - **Kiro.** The launch report says Ergo is available there.
 
-In AWS's Claude Code setup the main model and subagents run on Ergo. Amazon warns that it can produce code that
-looks right and fails, and advises review before merging. [ergo-coding-tools, ergo-weights]
+In AWS's Claude Code setup the main model and the subagents run on Ergo. Amazon warns that Ergo's code can appear
+correct and still not work, and advises a review before merging. [ergo-coding-tools, ergo-weights]
 
 ### Long context and retrieval
 
@@ -173,21 +210,33 @@ looks right and fails, and advises review before merging. [ergo-coding-tools, er
   route. No degradation curve by length is published. [ergo-weights, ergo-coding-tools, openrouter]
 - The study above capped context at 500,000 tokens and condensed at 90%; that is its setting, not an Ergo limit.
   [causal]
-- **Caching.** Implicit and explicit caching are supported. Explicit checkpoints need at least 1,024 tokens, at most four
-  per request, last 30 minutes and go in `system` and `tools`; `messages` is not among the listed fields.
-  [ergo-bedrock, ergo-cache]
-- Global profile: cache reads $0.03 and writes $1.25 per million tokens, against $1.00 uncached input. Writes cost more
-  than plain input. Cache reads do not count against the token quota; writes do. AWS's caching guide supports caching on
-  on-demand inference only, not with the batch inference API. [ergo-bedrock, ergo-quotas, ergo-cache]
+- **Caching.** Implicit and explicit caching are supported. For Ergo, an explicit checkpoint goes in `system` or
+  `tools` (`messages` is not listed), at most four per request, with a 30-minute TTL that each cache hit resets. No page
+  read shows the checkpoint field for Ergo on the OpenAI-compatible APIs. [ergo-bedrock, ergo-cache]
+- **The 1,024-token minimum is cumulative.** It counts the whole prefix up to a checkpoint, so later checkpoints can be
+  closer together. A checkpoint below it does not fail the request, but nothing is cached. Put stable content first.
+  [ergo-cache]
+- Global profile, Standard tier: cache reads $0.03 and writes $1.25 per million tokens, against $1.00 uncached input.
+  Writes cost more than plain input. Cache reads do not count against the token quota; writes do. AWS says the batch
+  inference API has no prompt caching. [ergo-bedrock, ergo-quotas, ergo-cache]
 - Bedrock Knowledge Bases, the token-counting API and intelligent prompt routing are not supported. [ergo-bedrock]
 
 ### Structured output
 
-Bedrock lists structured outputs for Ergo. Its general guide gives `response_format` with a JSON schema for open-weight
-models on InvokeModel, `outputConfig.textFormat` for Converse, and `strict: true` on a tool. It lists a general JSON
-Schema subset (no recursive schemas, no numeric or string-length constraints, `additionalProperties: false` on every
-object) and does not name Ergo. Artificial Analysis lists JSON mode on all three providers it tests.
-[ergo-bedrock, ergo-structured, ergo-aa-prov]
+Bedrock lists structured outputs for Ergo. These rules come from its general guide, which does not name Ergo:
+[ergo-bedrock, ergo-structured]
+
+| Point | Bedrock rule |
+| --- | --- |
+| Fields | `response_format` with a JSON schema (open-weight models, InvokeModel); `outputConfig.textFormat` (Converse); `strict: true` on a tool |
+| Schema | no recursive schemas, numeric or string-length constraints; `additionalProperties: false` on every object |
+| Limits | at most 12 optional properties and 16 union-typed properties (type array or `anyOf`), counted over the whole schema |
+| First call | a new schema can take about 90 seconds to compile; set the client read timeout to 120 seconds or more |
+| Token cap | a reply that reaches the limit holds incomplete JSON |
+
+The guide does not list the Responses or Chat Completions APIs, so schema enforcement there is UNVERIFIED. Artificial
+Analysis reports JSON mode on all three providers it tests, which is not a schema guarantee. [ergo-structured,
+ergo-aa-prov]
 
 ### Images, audio, other inputs
 
@@ -198,14 +247,28 @@ Text in and text out. This release cannot read images, screenshots or diagrams, 
 
 - **Model ids.** Call `global.amazon.ergo-1.0` or `us.amazon.ergo-1.0`. The bare `amazon.ergo-1.0` cannot be called, and
   there is no in-Region inference. [ergo-bedrock, ergo-coding-tools]
-- **Routing.** The US profile routes among `us-east-1`, `us-east-2`, `us-west-1` and `us-west-2`. Global may process a
-  request in any Region where the model is enabled, including the EU and Asia Pacific. AWS says it is not available in
-  China. [ergo-bedrock, ergo-launch]
-- **APIs.** Responses, Chat Completions, Converse and InvokeModel on `bedrock-runtime`. The output-limit field is
-  `max_output_tokens`, `max_completion_tokens`, `inferenceConfig.maxTokens` and `max_tokens` respectively.
-  [ergo-coding-tools]
+- **Source Regions.** `us.amazon.ergo-1.0` is called from `us-east-1`, `us-east-2`, `us-west-1` or `us-west-2`, and
+  routes among the same four. `GetInferenceProfile` from the source Region shows the current routing.
+  `global.amazon.ergo-1.0` can be called from most commercial Regions. The model card's availability table is the list to
+  check; it excludes `ap-east-1`, `me-central-1` and `me-south-1`. Global may process a request in a Region outside
+  yours. AWS says it is not available in China. [ergo-bedrock, ergo-launch]
+- **APIs and auth.** All four run on `bedrock-runtime`. [ergo-coding-tools]
+
+| API | Request | Output-limit field |
+| --- | --- | --- |
+| Responses | `POST /openai/v1/responses` | `max_output_tokens` |
+| Chat Completions | `POST /openai/v1/chat/completions` | `max_completion_tokens` |
+| Converse | `POST /model/{id}/converse` | `inferenceConfig.maxTokens` |
+| InvokeModel | `POST /model/{id}/invoke` | `max_tokens` |
+
+The OpenAI SDK takes `base_url="https://bedrock-runtime.<region>.amazonaws.com/openai/v1"` and
+`api_key=os.environ["AWS_BEARER_TOKEN_BEDROCK"]`. boto3 uses that variable when set, else AWS credentials. AWS's IAM
+policy allows `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` on both the inference-profile and the
+foundation-model resources. Converse is authorized as `InvokeModel`. [ergo-coding-tools]
+
 - **Sampling.** For the weights, Amazon recommends temperature 1.0 and `top_p` 0.99, which are also the repository's
-  generation defaults. The Bedrock pages give no Ergo defaults or ranges. [ergo-weights]
+  generation defaults. The Bedrock pages give no Ergo defaults or ranges. The SGLang recipes for AWS Trainium decode
+  greedily only and ignore sampling settings such as `temperature`. [ergo-weights, ergo-sglang]
 - **Features not offered:** watermarking, prompt routing. Guardrails, invocation logs, batch inference and application
   inference profiles are offered. [ergo-bedrock]
 - **Quotas.** The AWS General Reference lists 10,000,000 tokens a minute per supported Region, once for the US
@@ -218,15 +281,30 @@ Text in and text out. This release cannot read images, screenshots or diagrams, 
 No source read names an earlier Ergo. When you move a workload from another model:
 
 1. Drop image inputs, effort-based cost routing and any reliance on turning reasoning off.
-2. Use an inference-profile id and raise small output limits to at least 8,192.
-3. Read the licence before self-hosting. Use is free and may be commercial, under an acceptable use policy. A
-   model-as-a-service business whose gross revenue with affiliates passes US$20 million in any 12 consecutive months needs a
-   separate agreement before offering Ergo that way. The licence also bars trying to reconstruct the training data, and
-   the policy bars intentional disinformation and intentionally circumventing safety measures, and says the model is not intended for
-   people under 18. [ergo-license, ergo-license-faq]
+2. Use an inference-profile id. On Bedrock, raise small output limits to at least 8,192.
+3. Read the licence below before you host or distribute the weights.
 
 Self-hosting downloads are 626 GB (MXFP4), 1.17 TB (MXFP8) and 2.22 TB (BF16); Transformers users need BF16. The vLLM
 and SGLang recipes assume multi-GPU nodes. [ergo-weights, ergo-vllm, ergo-sglang]
+
+### Licence and terms
+
+On Bedrock, the AWS Customer Agreement, Service Terms and related policies apply. The Amazon Ergo Open-Weights License
+covers downloaded weights. It is free and allows commercial use, changes and redistribution, subject to these points.
+[ergo-license, ergo-license-faq]
+
+- **Copies.** Include the licence in every copy or substantial portion of the model.
+- **Model-as-a-service.** A separate written agreement is needed before offering Ergo, or a customized version, in such
+  a business if two things hold: you or an affiliate operates one, and your combined gross revenue with affiliates
+  passes US$20 million in any 12 consecutive months. Internal use, research, other commercial activity and use as a
+  component of your own product outside such a business are excepted.
+- **Training data.** No attempt to reverse engineer or reconstruct it.
+- **Acceptable use (Exhibit A).** Among other limits, no illegal use and no intentional disinformation or deception. No
+  intentional bypass of safety measures to enable functions that Amazon disabled or that otherwise break the policy.
+- **Your duties.** Add guardrails suited to the use case and tell end users the risks. For consequential decisions
+  (rights, health, safety, hiring, credit, legal or financial advice and the like), assess the risk and add human
+  oversight and testing. The model is not intended for people under 18, or for uses that the EU AI Act prohibits or
+  classes as high-risk.
 
 ## What the system card reports
 
@@ -234,44 +312,46 @@ Amazon publishes an AI Service Card for the release of 2026-12-01, and the weigh
 sections. A Frontier Model Safety Report is announced as forthcoming; none was found on 2026-12-22.
 [ergo-service-card, ergo-weights]
 
-- **Method (service card, "Safety").** Pre-release tests of harmful content and agent behaviour, in both directions:
-  refusing what it should and still helping with legitimate work. Human red-teaming across safety policies. In automated
-  red-teaming Amazon reports above 90% resilience "across key policies". The card gives no policy list, attack count or
-  per-policy figure.
-- **Harmful requests.** Amazon says Ergo consistently declines them, including role-play, fiction and claimed-authority
-  framings, while answering sensitive questions. No refusal or over-refusal rate is given. [ergo-weights]
-- **Agent safety.** In sandboxed scenarios Amazon says it checked that Ergo stops and asks before a dangerous action and
-  proceeds on safe ones. It says Ergo is trained to resist instructions planted in content it reads. It publishes no
-  injection attack success rate. [ergo-weights]
-- **Frontier risks (service card).** CBRN: benchmarks plus review with a third party, Alice.io; no uplift to non-experts
-  beyond public resources. Harmful manipulation: tested with Alice.io on running a multi-agent influence campaign.
-  Loss of control: benchmarks for deceptive behaviour, concluded within Amazon's threshold. Cyber ("Security" section):
-  Amazon experts and Gray Swan red-teaming; concluded it does not advance the offensive frontier and keeps defensive and
-  penetration-testing ability. No scores are published for any of these, and the card names a Frontier Safety threshold
-  without defining it.
+- **Method (service card, "Safety").** Before release Amazon tested harmful content and agent behaviour, both for wrong
+  compliance and for wrong refusal. People red-teamed the safety policies. For automated attacks Amazon reports
+  resilience above 90% "across key policies". The card gives no policy list, attack count or per-policy figure.
+  [ergo-service-card]
+- **Harmful requests.** Amazon reports that in its own tests Ergo steadily refused harmful asks, also when they were
+  dressed up as a story, a persona or a claim of authority, and still answered legitimate sensitive questions. No
+  refusal or over-refusal rate is given. [ergo-weights, ergo-service-card]
+- **Agent safety.** Amazon tested in sandboxes whether Ergo pauses for confirmation before risky actions and carries on
+  with harmless ones. It says training aims to make Ergo resist hostile instructions hidden in material that it reads.
+  It publishes no injection attack success rate. [ergo-weights]
+- **Frontier risks (service card).** CBRN: benchmarks and a review with Alice.io; Amazon concludes that non-experts gain
+  nothing beyond what public sources give. Harmful manipulation: an influence-campaign test with Alice.io. Loss of
+  control: deception benchmarks, judged within Amazon's threshold. Cyber ("Security" section): Amazon experts and Gray
+  Swan red-teaming; Amazon concludes that Ergo does not push offensive capability forward and remains useful for defence
+  and penetration testing. No scores are published for any of these, and the card does not define the threshold.
 - **Narrower focus.** Amazon says it concentrated on coding and agent work and expects lower relative scores in general
   knowledge and scientific reasoning. [ergo-weights]
 - **Not covered in the pages read:** reward hacking, test special-casing, sycophancy and sandbagging have no reported
   measurement.
-- **Privacy testing.** Amazon says it evaluated privacy before release and checked that Ergo avoids outputting private
-  information about people. No rate is published. [ergo-weights, ergo-service-card]
-- **Privacy and data.** On Bedrock, zero data retention and zero operator access, and no training on your content.
-  Bedrock still runs automated abuse detection. [ergo-service-card, ergo-launch]
+- **Privacy testing.** Amazon says its pre-release evaluation included whether Ergo discloses personal information.
+  No rate is published. [ergo-weights, ergo-service-card]
+- **Privacy and data (Bedrock inference).** AWS states zero data retention, zero operator access and no training on
+  your content, with automated abuse detection still running. This does not cover what you switch on yourself:
+  invocation logging keeps prompts and completions in your own S3 bucket, and web search with live fetch can send
+  request data outside AWS. [ergo-service-card, ergo-launch, ergo-web-search]
 - **Scope.** Parts of the service card do not apply to customised models on SageMaker AI or to self-hosted weights. If
   you self-host or fine-tune, evaluation and safeguards are yours. [ergo-service-card, ergo-weights]
 
-These safety claims are the maker's and mostly unquantified. Amazon itself notes that an agent that runs commands can
-delete files or expose credentials, and asks self-hosters to apply runtime controls. [ergo-weights]
+These safety claims are the maker's and mostly unquantified. Amazon itself notes the risk that a command-running agent
+destroys files or leaks secrets, and asks self-hosters to apply runtime controls. [ergo-weights]
 
 ## Behaviour observed in practice
 
 - **Security review (M, a vendor's study).** Causal Security ran Ergo 1.0 (Bedrock US profile, `max` label, its own
-  Cipher harness) against Kimi K3.1 Pro, GLM-5.3, DeepSeek V4.1 Flash (the 1017 release) and Inkling 2 Small on three web applications.
-  Ergo was credited with 19 critical or high issues, the most, and 41 issues in total against Kimi's 62, for $63.88
-  against $297.08. It tried to prove every finding live: all 49 reports were labelled verified and judges confirmed 84%.
-  On the C/C++ target EPICS Base it matched 1 of 4 known CVEs. Caveats from the study: one run per model and project, one
-  judge model family, no exploit replay, unequal provider settings, and Causal sells the harness and had reported the
-  EPICS CVEs itself. [causal]
+  Cipher harness) against Kimi K3.1 Pro, GLM-5.3, DeepSeek V4.1 Flash (the 1017 release) and Inkling 2 Small on three
+  web applications. Ergo was credited with 19 critical or high issues, the most, and 41 issues in total against Kimi's
+  62, for $63.88 against $297.08. Ergo marked each of its 49 reports as verified against the live target; that label is
+  the model's own. In the vendor's review, 48 records showed the claimed
+  impact, and its judges confirmed 41 reports (84%). On the C/C++ target EPICS Base it matched 1 of 4 known CVEs. Caveats: one run per model and project, one judge model family reading recorded evidence, no exploit
+  replay, unequal provider settings, and Causal sells the harness and had reported the EPICS CVEs itself. [causal]
 - **Speed (M).** Amazon claims over 400 output tokens a second on Bedrock. Artificial Analysis measured 342 end to end,
   17.39 seconds to the first answer token and 9.1 minutes per index task, at $2.12 per task. Two other providers took
   16.6 and 23.5 minutes. [ergo-bedrock, ergo-aa, ergo-aa-prov]
@@ -292,26 +372,33 @@ are subject to the fixed-effort note above.
 | Benchmark | Score | Setting and harness | Source |
 | --- | --- | --- | --- |
 | AA Intelligence Index v5.1 | 35 (34.8) | Artificial Analysis | M [ergo-aa] |
-| Terminal-Bench 4.0 | 42.93 | mini-swe-agent, three runs, Vals AI | M [vals-tb40] |
-| Terminal-Bench 4.1 | 49.0 | mini-swe-agent, three runs, 500-step cap, Artificial Analysis | M [ergo-aa, aa-meth] |
-| Terminal-Bench 4.1 | 48.99 | mini-swe-agent, Vals AI, 12/11 entry | M [vals-tb41] |
-| Terminal-Bench 4.1 | 43.94 | mini-swe-agent, Vals AI, first entry: its 4.0 runs regraded with 4.1 verifiers | M [vals-tb41] |
-| Terminal-Bench 4.1 | 33.94 ± 3.8 | mini-swe-agent, tbench.ai 4.1 board (the row names no submitter), `max` label, 330 trials | M [tbench] |
-| Vals Index | 57.48; 56.59 | 12/11 entry (rank 22 of 39); first entry (25 of 39) | M [vals-1211, vals] |
+| Terminal-Bench 4.0 | 42.93 | mini-swe-agent, Vals AI, mean of three pass@1 runs, 8-hour task limit, no step cap | M [vals-tb40] |
+| Terminal-Bench 4.1 | 49.0 | mini-swe-agent, Artificial Analysis, three repeats, 500-step cap | M [ergo-aa, aa-meth] |
+| Terminal-Bench 4.1 | 48.99 | mini-swe-agent, Vals AI, 12/11 entry, mean of three pass@1 runs, 8-hour task limit, no step cap | M [vals-tb41] |
+| Terminal-Bench 4.1 | 43.94 | same Vals settings, first entry: its 4.0 runs regraded with 4.1 verifiers | M [vals-tb41] |
+| Terminal-Bench 4.1 | 33.94 ± 3.8 | mini-swe-agent, tbench.ai 4.1 board (the board does not name who ran the row), `max` label, 112 successes in 330 trials | M [tbench] |
+| Vals Index v2.3 | 57.48; 56.59 | 12/11 entry (rank 22 of 39); first entry (25 of 39) | M [vals-index, vals-1211, vals] |
 | Vibe Code Bench v1.1.1 | 68.51; 65.97 | Vals AI, same order | M [vals-1211, vals] |
-| Terminal-Bench-Science | 19.5 (AA, 0.1); 15.71 and 14.29 (Vals, first and 12/11; its model pages state no version) | two evaluators | M [ergo-aa, vals, vals-1211] |
-| FrontierCode-AA 2.0 | 28.8 | Artificial Analysis | M [ergo-aa] |
-| AutomationBench-AA v1.5 | 70.1 | Artificial Analysis | M [ergo-aa] |
-| AA-Briefcase v1.1 | 1628 Elo | Artificial Analysis | M [ergo-aa] |
-| GDP.pdf v1.1; HLE-Diamond; FrontierPhysics | 24.6%; 20.5%; 1.4% | Artificial Analysis | M [ergo-aa] |
+| Terminal-Bench-Science 0.1 | 19.5 | mini-swe-agent, Artificial Analysis, 70 tasks, three repeats, 1,000-step cap | M [ergo-aa, aa-meth] |
+| Terminal-Bench-Science (version not stated) | 15.71; 14.29 | Vals AI, first entry; 12/11 entry | M [vals, vals-1211] |
+| FrontierCode-AA 2.0 | 28.8 | Stirrup, Artificial Analysis, three attempts, 500-turn cap | M [ergo-aa, aa-meth] |
+| AutomationBench-AA v1.5 | 70.1 | AutomationBench environment, Artificial Analysis, three runs, 50-turn cap | M [ergo-aa, aa-meth] |
+| AA-Briefcase v1.1 | 1628 Elo | Stirrup, Artificial Analysis, up to 500 turns | M [ergo-aa, aa-meth] |
+| GDP.pdf v1.1 | 24.6% | Stirrup, Artificial Analysis, five attempts, up to 100 turns | M [ergo-aa, aa-meth] |
+| HLE-Diamond | 20.5% | Artificial Analysis, all 1,000 questions; a text-only model gets the 272 image questions as text alone | M [ergo-aa, aa-meth] |
+| FrontierPhysics | 1.4% | Stirrup, Artificial Analysis, three runs, up to 750 turns | M [ergo-aa, aa-meth] |
 | AA-Omniscience v1.1 | accuracy 34.0%; non-hallucination 77.37% | Artificial Analysis | M [ergo-aa] |
 | DeepSWE | 74.2 | maker, pass@1 | L [ergo-report] |
 | Terminal-Bench 4.0 | 46.2 | maker, pass@1 | L [ergo-weights] |
 | Terminal-Bench-Science 0.1 | 21.3 | maker, pass@1 | L [ergo-report] |
 | FrontierSWE v2 | 31.5 (service card: 32.0) | maker | L [ergo-report, ergo-service-card] |
 | ProgramBench | 23.5 | maker, "almost resolved" metric | L [ergo-report] |
-| GDPval-AA 1.0 | 86.2 | maker's run | L [ergo-report] |
-| FMR-Bench AI SWE | 65.4 | maker's internal benchmark, held out | L [ergo-report] |
+| GDPval-AA 1.0 | 86.2 | maker's run, weighted score | L [ergo-report] |
+| FMR-Bench AI SWE | 65.4 | maker's internal benchmark, held out, pass@1 | L [ergo-report] |
+
+The two Vals entries differ in history. The first has 4.0 runs, and its 4.1 score is a regrade of them. The 12/11 entry
+is absent from the Vals 4.0 archive, and Vals says models first evaluated on 4.1 get fresh runs. The Artificial Analysis
+500-step cap and the Vals setting of no step cap differ, among other things. [vals-tb40, vals-tb41, aa-meth]
 
 SWE-Bench Pro (public V2), the Artificial Analysis Coding Agent Index, METR's time horizon and the tbench.ai 4.0 board
 have no Ergo result. [scale-swe-pro-v2, aa-coding-agents, metr-time-horizons, tbench40]
@@ -334,6 +421,7 @@ compare with either. [ergo-report]
 - Whether Bedrock's general JSON Schema subset applies to Ergo unchanged.
 - Injection resistance, over-refusal and reward-hacking rates, and the contents of the forthcoming safety report.
 - Behaviour near the full context window.
+- How to set an explicit cache checkpoint for Ergo on the Responses and Chat Completions APIs.
 
 ## Sources
 
@@ -367,6 +455,7 @@ measurement, A a third-party listing.
 | vals-1211 | https://www.vals.ai/models/amazon_ergo-1.0-2026-12-11 | M |
 | vals-tb40 | https://www.vals.ai/benchmarks/terminal-bench-4 | M |
 | vals-tb41 | https://www.vals.ai/benchmarks/terminal-bench-4-1 | M |
+| vals-index | https://www.vals.ai/benchmarks/vals_index | M |
 | tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M |
 | tbench40 | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M |
 | aws-pricing | https://aws.amazon.com/bedrock/pricing/ | L |

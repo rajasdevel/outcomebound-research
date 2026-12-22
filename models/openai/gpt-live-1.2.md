@@ -64,16 +64,16 @@ the voice models.
 | Voice duplex | full |
 | Voice input audio | WebRTC negotiated track; WebSocket PCM16 mono 24 or 16 kHz, or G.711 mu-law or A-law 8 kHz [ws] |
 | Voice output audio | WebRTC negotiated track; WebSocket uses the same format as input [ws] |
-| Voices | 38 presets in the guide table plus the default marin, which the table omits; the launch post says 40 API voices; custom voices also possible [ls] [launch] |
+| Voices | 38 presets in the guide table plus the default marin, which the table omits; the launch post says 40 API voices; custom voices from a description (generally available) or from a recording (eligible, approved projects only), passed as {"id": ...} [ls] [launch] [cv] |
 | Voice languages | Arabic, English, French, German, Hindi, Japanese, Korean, Mandarin Chinese, Portuguese, Spanish, Turkish |
 | Turn detection | Model decides when to speak; speech_eagerness low, medium (default) or high, fixed at start; separate wake VAD for WebRTC standby [ls] [ref] |
 | Interruption | Barge-in by talking over the model; yielding is steered by prompt; backend work continues [lp] |
-| Voice latency | 1.40 s time to first audio on Big Bench Audio with an Astra high backend (independent) [aa]; the maker publishes no figure |
+| Voice latency | 1.40 s time to first audio on Big Bench Audio, entry 'GPT-Live-1.2 (Astra, high)' (independent; Astra version not stated; released snapshot UNVERIFIED, model slug openai-gpt-live-aji-alpha) [aa]; the maker publishes no figure |
 | Session limit | 2 hours for a connected outbound SIP call [sip]; none published for WebRTC or WebSocket |
 | Reasoning control | none |
 | Price | unknown per Mtok; USD per minute, billed per second: active audio 0.05, with video 0.07, WebRTC standby 0.02. By default, WebRTC creation bills 15 s up front, counted toward the session. Backend models and tools are extra. |
 | Key benchmarks | none recorded |
-| Other benchmarks | Artificial Analysis Speech to Speech Index: 88.3 (Astra backend (version not stated), high effort, Artificial Analysis speech-to-speech suite, four equal components, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning, percent): 97.4 (Astra backend (version not stated), high effort, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full Duplex Bench v1 and v1.5 subset (conversational dynamics, percent): 93.8 (Astra backend (version not stated), high effort, Artificial Analysis implementation, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo: 995 (Astra backend (version not stated), high effort, Artificial Analysis arena; GPT Realtime 1.5 anchored at 1000, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (percent): 91.3 (Astra backend (version not stated), high effort, Artificial Analysis arena, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 English (percent): 91.3 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); tau-Voice 2.0 multilingual (percent): 88.3 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); tau-Entity multilingual, pass^3 (percent): 60.8 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Full-Duplex-Bench 1.5 interruptions and backchannels, equal weight (percent): 95.5 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Full-Duplex-Bench 1.5 side conversations and background speech, equal weight (percent): 94.0 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; its notes say voice scores mix published third-party results and own runs without marking which for OpenAI models, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); ProactiveVideoQA PAUC@0.5 (percent): 52.3 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Charades mean temporal IoU (percent): 37.7 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); RepCount-A accuracy within one repetition (percent): 44.7 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); OmniInteract global IA-QTF1 (percent): 61.5 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; its notes state no protocol for this test, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); AV-SpeakerBench multiple choice, adapted for streaming (percent): 80.0 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/) |
+| Other benchmarks | Artificial Analysis Speech to Speech Index: 88.3 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis; equal parts Big Bench Audio, tau-Voice 2.0, arena preference and arena task success (not conversational dynamics), independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (speech reasoning, percent): 97.4 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full Duplex Bench v1 and v1.5 subset (conversational dynamics, percent): 93.8 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis implementation, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo: 995 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis arena; GPT Realtime 1.5 anchored at 1000, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (percent): 91.3 (Published label GPT-Live-1.2 (Astra, high); Astra version not stated; model slug openai-gpt-live-aji-alpha, test of the released snapshot UNVERIFIED, Artificial Analysis arena, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 English (percent): 91.3 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); tau-Voice 2.0 multilingual (percent): 88.3 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); tau-Entity multilingual, pass^3 (percent): 60.8 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Full-Duplex-Bench 1.5 interruptions and backchannels, equal weight (percent): 95.5 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Full-Duplex-Bench 1.5 side conversations and background speech, equal weight (percent): 94.0 (GPT-6.3 Astra backend; delegation settings not stated; who ran this row is UNVERIFIED, OpenAI-reported launch table; voice scores combine published Artificial Analysis and tau-bench results with added OpenAI runs, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); ProactiveVideoQA PAUC@0.5 (percent): 52.3 (GPT-6.3 Astra backend; delegation settings not stated; full set (50.6 on the WEB+EGO subset, the one Gemini 4 Live reports), Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); Charades mean temporal IoU (percent): 37.7 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); RepCount-A accuracy within one repetition (percent): 44.7 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); OmniInteract global IA-QTF1 (percent): 61.5 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; its notes state no protocol for this test, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/); AV-SpeakerBench multiple choice, adapted for streaming (percent): 80.0 (GPT-6.3 Astra backend; delegation settings not stated, Maker's launch table; streaming evaluation, maker) [launch](https://openai.com/index/introducing-gpt-live-1-2/) |
 | Prompting guides | [developers.openai.com/api/docs/guides/live-prompting.md](https://developers.openai.com/api/docs/guides/live-prompting.md); [developers.openai.com/api/docs/guides/live-conversations.md](https://developers.openai.com/api/docs/guides/live-conversations.md); [developers.openai.com/api/docs/guides/live-delegation.md](https://developers.openai.com/api/docs/guides/live-delegation.md) |
 | System card | [deploymentsafety.openai.com/gpt-live-1-2](https://deploymentsafety.openai.com/gpt-live-1-2) |
 | Model page | [developers.openai.com/api/docs/models/gpt-live-1.2.md](https://developers.openai.com/api/docs/models/gpt-live-1.2.md) |
@@ -97,13 +97,20 @@ The guide's template for 1.2 and 1.1 gives a name, role and manner, then three b
 | Natural wording | In `session.instructions`, describe conduct, not lines; keep wording and ordering rules only where the product needs them | Retest on representative calls [lp] |
 | Accurate hand-offs | Under `Delegation policy`, list capabilities in plain words, when to delegate (a change, a correction, careful reasoning) and when not (greeting, repeat, short clarification) | Tool schemas go to the backend [lp, lm] |
 | No invented results | In the same block, wait for the backend before stating a result and do not guess | A spoken promise to check does not show work started [lp] |
-| Fixed opening | In a `developer` message in `session.input`, give language and greeting, and say to speak first and then listen | Speech is not guaranteed; a recorded clip is predictable [ls] |
+| No repeated lookups | In the same block, reuse an earlier backend result while it still answers; delegate again if information is missing or out of date, or the caller asks for a fresh check | The application tracks which result is current, returns that with the result, and checks for the same work running or done before it starts more [lp] |
+| Fixed opening | In a `developer` message in `session.input` (one `input_text` part), give language and greeting, and say to speak first and then listen | Needs input audio running (below). Speech is not guaranteed; a recorded clip is predictable [ls] |
 
-**Limits and channels.** `session.instructions` takes up to 16,384 tokens and is replaced only by a new session;
-`session.input` takes up to 128 messages and 8,192 tokens. During a call, `session.instructions.append` changes
+**Greeting audio.** After `session.started`, keep input audio running, with silence while the caller has not spoken.
+On WebRTC, keep the input track active. On WebSocket, keep sending `session.input_audio.append` with base64 of raw
+bytes, no WAV or other container header, in the codec set in `session.audio.format`. PCM chunks must hold whole 16-bit
+samples (an even byte count). Then check the output audio and transcript for the greeting. [ls, ws]
+
+**Limits and channels.** `session.instructions` takes up to 16,384 tokens and is replaced only by a new session.
+`session.input` takes up to 128 messages and 8,192 tokens; the API reference calls 8,192 the default of a configured
+rendered-token limit. During a call, `session.instructions.append` changes
 behaviour and can interrupt speech, `session.thinking.append` adds silent facts and `session.commentary.append`
-gives something to say, possibly paraphrased. Each takes 500 tokens and a `delegation_id` (`null` for session-wide
-text). An acknowledgment marks estimated injection, not use or playback. The prompting guide warns that large context
+gives something to say, possibly paraphrased. Each takes 500 tokens and a `delegation_id`: `null` for session-wide
+text, otherwise the ID of a known client delegation. An acknowledgment marks estimated injection, not use or playback. The prompting guide warns that large context
 updates can raise hallucinations, so summarize JSON and tables first. [ls, ld, lp, ref]
 
 **Exact wording.** For text read word for word, send `session.instructions.append` naming it inside `<say>` tags and
@@ -145,10 +152,31 @@ the call (section 1). [card] Choose the delegation mode at session start; changi
 
 **Responses tools.** Web search, file search, Code Interpreter, hosted shell, image generation, MCP, tool search,
 programmatic tool calling, function and custom tools, computer use, local shell and apply patch. Hosted tools run
-without the application. For client-side calls, collect them from nested `response.output_item.done` events (the
-forwarded `response.completed` has an empty `output`), check permission, run them, return each with
-`response.item.create` under its `call_id`, then send `response.create`. Settings are validated after start: a
-`responses_validation_failed` error leaves the session open with the bad setting. [ld]
+without the application. For client-side calls and approvals: [ld]
+
+1. Backend events arrive with top-level `type: "response.event"`; dispatch on the nested `event.type`.
+2. Collect calls from the nested `response.output_item.done` events. The forwarded `response.completed` has an empty
+   `output`.
+3. Check permission, run the call or decide the approval, and send `response.item.create` with the result in `item`.
+
+| Received item | Result `item` | Link to the request |
+| --- | --- | --- |
+| `function_call`, `custom_tool_call`, `computer_call`, local `shell_call`, `apply_patch_call` | The matching `..._output` type, such as `function_call_output` | `call_id` |
+| `tool_search_call` with `execution: "client"` | `tool_search_output` with `execution: "client"` and the found `tools` | `call_id` |
+| `mcp_approval_request` | `mcp_approval_response` | `approval_request_id` = the request item's `id`, plus `approve`: `true` or `false` |
+
+4. Return a result for every pending call, then send `response.create`. An appended item alone does not resume the
+   backend. A missing result produces `tool_outputs_required` (`function_call_outputs_required` when only function
+   results are missing); duplicates and mismatched result types are rejected. [ld]
+
+A completed `mcp_call` needs no result. Programmatic function calls carry `caller` metadata to include, and computer
+use can require a safety acknowledgment. [ld]
+
+**Changing backend settings.** `session.update` with fields under `session.delegation.responses` keeps omitted
+settings. Validation is asynchronous, and `session.started` and `session.updated` do not wait for it. After an `error`
+with code `responses_validation_failed`, the session stays open and the invalid settings are not rolled back; send a
+corrected `session.update`. `include_input_audio` (default `false`) can be set only at creation; to change it, start a
+new session. If an update replaces `tools`, send the MCP `authorization` and `headers` again. [ld]
 
 **Backend prompt and long work.** Reuse the text-agent prompt, say that input is a voice transcript that can hold
 errors and corrections, and require tool confirmation before an action is reported done. Stopping speech does not
@@ -157,8 +185,9 @@ before a retry. A finished backend response does not show that the caller heard 
 
 **Waiting sounds and latency.** `delegation.acknowledgement_delay_ms` (0 to 800; default 400 for Decisions sessions
 and 0 for others) delays the automatic spoken acknowledgment. In client mode, an empty `session.thinking.append` sent
-at once cancels pending ones without guaranteeing silence. Latency levers are backend model and effort, `service_tier: "priority"`, parallel calls, warm connections and
-early lookups from transcript fragments. [ld, ref]
+at once cancels pending ones without guaranteeing silence. Latency levers are backend model and effort, parallel
+calls, warm connections, early lookups from transcript fragments and, where the backend model and project support Fast
+mode, `delegation.responses.service_tier: "priority"`. [ld, ref]
 
 **Untrusted frontends.** By default the WebRTC browser data channel may send and receive every event, instruction
 appends included. Narrow `client.data_channel.allowed_client_events` and `allowed_server_events` for a public client,
@@ -198,7 +227,7 @@ and on resumption use new frames. [wr]
 
 **What the backend gets.** With Responses delegation, up to eight sampled frames per delegation go to an
 image-capable backend, adding input tokens and latency. Client delegation gets none. With `include_input_audio: true`
-(set at start), up to 15 seconds from the end of the caller's latest turn go to a backend that accepts audio, such as
+(default `false`, set at start), up to 15 seconds from the end of the caller's latest turn go to a backend that accepts audio, such as
 GPT-6.3 Astra. [ld]
 
 ### Voice: turn-taking, interruption and speech style
@@ -223,9 +252,18 @@ question that has a pause in it. [ls, lp, ref]
 **Voices.** `audio.output.voice` is fixed at start and defaults to `marin`. The guide's table has 38 presets; `marin`
 is not a row in it, and the launch post says the API offers 40 voices. Ten were added on 2026-12-18: `tanyang`,
 `bailin`, `senda`, `lino`, `yaz`, `orkun`, `sandeul`, `aabha`, `yomna` and `nader`. The table's eleven language
-labels (in the card) describe preset voices, not which languages the model understands. A custom voice can be
-generated from a description (adult voices only, up to 100 per organization) or made from a recording with a consent
-recording. [ls, cl, cv, launch]
+labels (in the card) describe preset voices, not which languages the model understands. [ls, cl, launch]
+
+**Custom voices.** Pass a named voice as a string (`"marin"`) and a custom voice as an object with its ID, such as
+`"audio": {"output": {"voice": {"id": "voice_123"}}}` in the session configuration. [cv, ref]
+
+| Route | Access | Limit |
+| --- | --- | --- |
+| From a description (`POST /v1/audio/voices`, `type: "prompt"`) | Generally available to API customers; GPT-Live only; adult voices | 100 per organization |
+| From a recording, with a consent recording | Eligible customers only. A project-scoped key approved for both GPT-Live and custom voice creation; `api.voices.read` to use the voice, `api.voices.write` to create it; same project throughout | 20 per organization |
+
+For recorded voices, the guide states support for English accents, and its example, for `gpt-live-1.1`: also name the
+accent in `session.instructions` ("Speak British English"). It states neither for 1.2. [cv]
 
 **Accent and delivery.** Write the prompt in the target language, give pronunciations by respelling or IPA, and
 describe each accent once at start. For Hindi or Hebrew, state the gendered verb forms for the assistant. Say when a
@@ -234,8 +272,9 @@ material to translate. [lp]
 
 ### Sampling and API parameters
 
-Fixed at start: `model`, instructions (append only), voice, audio format, `speech_eagerness`, `store` and the
-delegation mode. `session.update` changes Responses or Decisions settings and Decisions `triggers`. Set
+Fixed at start: `model`, instructions (append only), `input`, voice, audio format, `speech_eagerness`, `store`,
+`include_input_audio` and the delegation mode. `session.update` changes other Responses or Decisions settings and
+Decisions `triggers`. Set
 `safety_identifier` (up to 128 characters) per end user. No temperature, top-p or penalty setting for the voice model
 appears in the pages read. [ls, ref, dv]
 
@@ -271,7 +310,7 @@ verbatim reading and with tool turns while video was on. [f-audio, f-tools]
 delegating to the backend. [lp] `gpt-live-1` was deprecated on 2026-12-01 and shuts down on 2027-06-01; the named
 replacement is `gpt-live-1.1`. [dp]
 
-**From Realtime.** Split the prompt, stream audio continuously, remove manual commits and turn triggers, and drive
+**From Realtime.** Split the prompt, stream audio continuously (the format rules are under "Greeting audio"), remove manual commits and turn triggers, and drive
 the speaking indicator from the player, since Live has no end-of-response event. [lm]
 
 ## What the system card reports
@@ -374,12 +413,14 @@ The model was four days old. These are single developers or users on the maker's
 No coding or task-horizon benchmark in the card format measures this voice frontend.
 
 **Independent (M), Artificial Analysis, entry `GPT-Live-1.2 (Astra, high)`.** [aa] The label names the backend
-family and effort, not the Astra version. The page's note on extra Sierra instructions for GPT-Live names GPT-Live-1
-entries, not this one.
+family and effort, not the Astra version. The page data gives the model slug `openai-gpt-live-aji-alpha`, and the page
+does not say that the released snapshot was tested: UNVERIFIED. The page's note on extra Sierra instructions for
+GPT-Live names GPT-Live-1 entries, not this one. The index weights four parts equally: Big Bench Audio, tau-Voice 2.0,
+arena preference (a score converted from a frozen Elo) and arena task success. Conversational dynamics is not a part.
 
 | Measure | Value |
 | --- | --- |
-| Speech to Speech Index (four equal parts; not the Intelligence Index) | 88.3 |
+| Speech to Speech Index (not the Intelligence Index) | 88.3 |
 | Speech reasoning, Big Bench Audio | 97.4% |
 | Conversational dynamics, Full Duplex Bench subset | 93.8% (pause 97.1, turn-taking 87.3, interruption 95.0, backchannel 95.9) |
 | Speech Agent Arena preference Elo | 995 |
@@ -390,8 +431,9 @@ entries, not this one.
 The visible table shows no tau-Voice 2.0 value. The page data holds 89.1 (three trials) and counts it in the 88.3
 index; the card leaves it out as a separate row. The page has no GPT-Live-1.1 entry.
 
-**Maker's own tables (L), GPT-Live-1.2 with a GPT-6.3 Astra backend.** [launch] The post's notes say voice scores
-mix published third-party results with OpenAI's own runs and mark only its runs of other makers' models.
+**OpenAI-reported tables (L), GPT-Live-1.2 with a GPT-6.3 Astra backend.** [launch] For voice, the post combines
+published Artificial Analysis and tau-bench results with added OpenAI runs. Its asterisk marks only OpenAI's runs of
+other makers' models, so who ran each OpenAI row below is UNVERIFIED.
 
 | Voice | 1.2 | 1.1 (Astra 6.0) |
 | --- | --- | --- |
@@ -406,25 +448,27 @@ are tau-Voice results and differ from the same numbers in the independent table.
 
 | Video (no 1.1 score) | 1.2 |
 | --- | --- |
-| ProactiveVideoQA, PAUC@0.5 | 52.3 |
+| ProactiveVideoQA, PAUC@0.5, full set (WEB+EGO subset: 50.6) | 52.3 |
 | Charades, mean temporal IoU | 37.7 |
 | RepCount-A, within one repetition | 44.7 |
 | OmniInteract, global IA-QTF1 | 61.5 |
 | AV-SpeakerBench, adapted for streaming, multiple choice | 80.0 |
 
 The post shows 1.2 highest or tied on four of five video tests, with Gemini 4 Live ahead on OmniInteract (62.0).
+On ProactiveVideoQA, Gemini 4 Live's 49.8 covers only the WEB+EGO subset; compare it with 1.2's 50.6, not 52.3.
 Competitor video scores mostly come from their makers' publications. [launch]
 The RepCount-A and Charades scores are low in absolute terms.
 
 ## Open questions
 
+- Who ran each OpenAI voice row in the launch table. [launch]
 - The context window, output limit, rate limit and WebRTC session length of 1.2 itself, and its video sampling rate.
 - Whether 1.2 is covered by data residency. [dr]
 - Whether the biology refusal message applies to API sessions. [card]
 - The card says delegation passes the request verbatim, but the client-mode event carries no task text. It also says
   the model can end a call, while the API guides end calls through the application. [card, ld, lm]
-- Which backend snapshot and caller setup the independent entry used (its slug reads `gpt-live-aji-alpha`, and the
-  page does not say it ran the released model), and whether the forum failures reproduce.
+- Whether the independent entry ran the released model, which Astra version and caller setup it used, and whether the
+  forum failures reproduce.
 
 ## Sources
 

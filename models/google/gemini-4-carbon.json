@@ -26,7 +26,7 @@
       "image",
       "video",
       "audio",
-      "pdf"
+      "document"
     ],
     "output": [
       "text"
@@ -236,6 +236,13 @@
       "quote": null
     },
     {
+      "id": "long-decode-gc",
+      "url": "https://aistudio.google.com/docs/long-decode.md?generate-content=true",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
       "id": "devguide",
       "url": "https://aistudio.google.com/learn/gemini-4-carbon-developer-guide",
       "read": "2026-12-22",
@@ -357,6 +364,13 @@
     {
       "id": "tbench",
       "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
       "read": "2026-12-22",
       "kind": "M",
       "quote": null

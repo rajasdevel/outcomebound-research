@@ -227,7 +227,7 @@ and run `make render`.
 | Qwen3.6-Plus | Alibaba (Qwen) | Qwen Plus | 3.6 | ga | 2026-04-02 | - | [alibaba/qwen3.6-plus.md](alibaba/qwen3.6-plus.md) |
 | Qwen3.5-Omni-Flash | Alibaba (Qwen) | Qwen Omni | 3.5 | ga | 2026-03-30 | half-duplex voice | [alibaba/qwen3.5-omni-flash.md](alibaba/qwen3.5-omni-flash.md) |
 | Qwen3.5-Omni-Plus-Realtime | Alibaba (Qwen) | Qwen Omni Realtime | 3.5 | ga | 2026-03-30 | half-duplex voice | [alibaba/qwen3.5-omni-plus-realtime.md](alibaba/qwen3.5-omni-plus-realtime.md) |
-| Qwen3-Coder-Next | Alibaba (Qwen) | Qwen Coder | 3 | ga | 2026-02-03 | - | [alibaba/qwen3-coder-next.md](alibaba/qwen3-coder-next.md) |
+| Qwen3-Coder-Next | Alibaba (Qwen) | Qwen Coder | 3 | deprecated (retires 2026-10-10) | 2026-02-03 | - | [alibaba/qwen3-coder-next.md](alibaba/qwen3-coder-next.md) |
 | Qwen3-TTS-12Hz-1.7B-CustomVoice | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-customvoice.md](alibaba/qwen3-tts-12hz-1.7b-customvoice.md) |
 | Qwen3-TTS-12Hz-1.7B-VoiceDesign | Alibaba (Qwen) | Qwen TTS | 3 | ga | 2026-01-22 | voice, no duplex | [alibaba/qwen3-tts-12hz-1.7b-voicedesign.md](alibaba/qwen3-tts-12hz-1.7b-voicedesign.md) |
 | Amazon Ergo 1.0 | Amazon | Ergo | 1.0 | ga | 2026-12-01 | - | [amazon/amazon.ergo-1.0.md](amazon/amazon.ergo-1.0.md) |
@@ -335,11 +335,11 @@ and run `make render`.
 | Mistral 5 Flash | Mistral | Mistral Flash | 5 | preview | 2026-12-17 | - | [mistral/mistral-5-flash.md](mistral/mistral-5-flash.md) |
 | Mistral 5 Nano | Mistral | Mistral Nano | 5 | preview | 2026-12-17 | - | [mistral/mistral-5-nano.md](mistral/mistral-5-nano.md) |
 | Voxtral TTS 3 | Mistral | Voxtral TTS | 3 | preview | 2026-10-20 | voice, no duplex | [mistral/voxtral-mini-tts-3-0.md](mistral/voxtral-mini-tts-3-0.md) |
-| Mistral Large 4 | Mistral | Mistral Large | 4 | preview | 2026-10-06 | - | [mistral/mistral-large-4.md](mistral/mistral-large-4.md) |
+| Mistral Large 4 | Mistral | Mistral Large | 4 | ga | 2026-10-06 | - | [mistral/mistral-large-4.md](mistral/mistral-large-4.md) |
 | Mistral Medium 3.5 | Mistral | Mistral Medium | 3.5 | deprecated (retires 2027-04-30) | 2026-04-28 | - | [mistral/mistral-medium-3-5.md](mistral/mistral-medium-3-5.md) |
 | Mistral Small 4 | Mistral | Mistral Small | 4 | ga | 2026-03-16 | - | [mistral/mistral-small-2603.md](mistral/mistral-small-2603.md) |
 | Mistral Large 3 | Mistral | Mistral Large | 3 | deprecated (retires 2027-04-30) | 2025-12-02 | - | [mistral/mistral-large-3.md](mistral/mistral-large-3.md) |
-| Kimi K2.7 Code | Moonshot (Kimi) | Kimi K Code | 2.7 | ga | unknown | - | [moonshot/kimi-k2.7-code.md](moonshot/kimi-k2.7-code.md) |
+| Kimi K2.7 Code | Moonshot (Kimi) | Kimi K Code | 2.7 | deprecated | unknown | - | [moonshot/kimi-k2.7-code.md](moonshot/kimi-k2.7-code.md) |
 | Kimi K3.1 Pro | Moonshot (Kimi) | Kimi K | 3.1 | ga | 2026-10-23 | - | [moonshot/kimi-k3.1-pro.md](moonshot/kimi-k3.1-pro.md) |
 | Kimi K3.1 Pro Highspeed | Moonshot (Kimi) | Kimi K | 3.1 | ga | 2026-10-23 | - | [moonshot/kimi-k3.1-pro-highspeed.md](moonshot/kimi-k3.1-pro-highspeed.md) |
 | Kimi K3 | Moonshot (Kimi) | Kimi K | 3 | ga | 2026-07-16 | - | [moonshot/kimi-k3.md](moonshot/kimi-k3.md) |
@@ -390,15 +390,15 @@ and run `make render`.
 | Grok Build 0.1 | SpaceXAI | Grok Build | 0.1 | deprecated (retires 2026-11-19) | 2026-05-29 | - | [xai/grok-build-0.1.md](xai/grok-build-0.1.md) |
 | Speechify Simba 3.5 | Speechify | Speechify Simba | 3.5 | ga | 2026-10-21 | voice, no duplex | [speechify/simba-3.5.md](speechify/simba-3.5.md) |
 | Speechify Simba 3.2 | Speechify | Speechify Simba | 3.2 | ga | 2026-07-08 | voice, no duplex | [speechify/simba-3.2.md](speechify/simba-3.2.md) |
-| StepAudio 3 Realtime (preview) | StepFun | StepAudio Realtime | 3 | preview | 2026-09-15 | full-duplex voice | [stepfun/stepaudio-3-realtime-preview.md](stepfun/stepaudio-3-realtime-preview.md) |
-| StepAudio 2.5 Realtime | StepFun | StepAudio Realtime | 2.5 | ga | 2026-05-24 | half-duplex voice | [stepfun/stepaudio-2.5-realtime.md](stepfun/stepaudio-2.5-realtime.md) |
+| StepAudio 3 Realtime (preview) | StepFun | StepAudio Realtime | 3 | retiring (retires 2026-12-31) | 2026-09-15 | full-duplex voice | [stepfun/stepaudio-3-realtime-preview.md](stepfun/stepaudio-3-realtime-preview.md) |
+| StepAudio 2.5 Realtime | StepFun | StepAudio Realtime | 2.5 | retiring (retires 2026-12-24) | 2026-05-24 | half-duplex voice | [stepfun/stepaudio-2.5-realtime.md](stepfun/stepaudio-2.5-realtime.md) |
 | Step-Audio-EditX | StepFun | Step-Audio EditX | unknown | ga | 2025-11-12 | voice, no duplex | [stepfun/step-audio-editx.md](stepfun/step-audio-editx.md) |
 | Tencent Hy4 preview | Tencent | Tencent Hy | 4 | preview | 2026-08-28 | - | [other/hy4-preview.md](other/hy4-preview.md) |
 | Tencent Hy3 | Tencent | Tencent Hy | 3 | ga | 2026-07-06 | - | [other/hy3.md](other/hy3.md) |
 | Inkling 2 Mini | Thinking Machines Lab | Inkling | 2 | ga | 2026-11-20 | - | [other/inkling-2-mini.md](other/inkling-2-mini.md) |
 | Inkling 2 Small | Thinking Machines Lab | Inkling | 2 | ga | 2026-11-05 | - | [other/inkling-2-small.md](other/inkling-2-small.md) |
 | Inkling-Small | Thinking Machines Lab | Inkling | unknown | ga | 2026-07-30 | - | [other/inkling-small.md](other/inkling-small.md) |
-| Inkling | Thinking Machines Lab | Inkling | unknown | ga | 2026-07-15 | - | [other/inkling.md](other/inkling.md) |
+| Inkling | Thinking Machines Lab | Inkling | unknown | deprecated (retires 2026-12-14) | 2026-07-15 | - | [other/inkling.md](other/inkling.md) |
 | Jev 1.14 | TypeSafe AI | Jev | 1.14 | preview | 2026-10-14 | - | [typesafe/jev-1.14.0.md](typesafe/jev-1.14.0.md) |
 | Jev 1.13 | TypeSafe AI | Jev | 1.13 | preview | 2026-09-15 | - | [typesafe/jev-1.13.0.md](typesafe/jev-1.13.0.md) |
 | MiMo-V2.6-Flash | Xiaomi | MiMo Flash | 2.6 | ga | 2026-09-21 | - | [other/mimo-v2.6-flash.md](other/mimo-v2.6-flash.md) |

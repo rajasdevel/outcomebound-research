@@ -153,7 +153,7 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 60.6,
-      "setting": "percent; xhigh; public leaderboard, 330 trials, 95% CI plus or minus 3.4 points, row dated 2026-12-18",
+      "setting": "percent; xhigh; public leaderboard, 330 trials, 95% CI plus or minus 3.4 points, row dated 2026-12-18; the board does not name who ran the row",
       "harness": "Antigravity CLI",
       "measured_by": "independent",
       "source": "tbench",
@@ -534,9 +534,44 @@
     },
     {
       "id": "tbench",
-      "url": "https://www.tbench.ai/?version=4.1",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "whatsnew-gc",
+      "url": "https://aistudio.google.com/docs/whats-new-gemini-helium.md?generate-content=true",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "funcall-gc",
+      "url": "https://aistudio.google.com/docs/function-calling.md?generate-content=true",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "structured-gc",
+      "url": "https://aistudio.google.com/docs/structured-output.md?generate-content=true",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "docs-gc",
+      "url": "https://aistudio.google.com/docs/document-processing.md?generate-content=true",
+      "read": "2026-12-22",
+      "kind": "L",
       "quote": null
     },
     {
@@ -586,7 +621,7 @@
   "unknown": [
     "generation: Google gives the name without a number, though its documents group it with the Gemini 4 models",
     "SWE-Bench Pro (Scale, public V2): no row for this model on Scale's leaderboard",
-    "Terminal-Bench 4.0: no result found for this model; the runs read here are Terminal-Bench 4.1",
+    "Terminal-Bench 4.0: the tbench.ai 4.0 board [tbench40] has no row for this model and Artificial Analysis' data holds no 4.0 value; the runs read here are Terminal-Bench 4.1",
     "METR 50% time horizon: METR's page says it is no longer actively updated and lists no such row"
   ]
 }

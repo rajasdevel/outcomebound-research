@@ -52,7 +52,7 @@ day. The same list's current flagship is [Kimi K3.1 Pro](kimi-k3.1-pro.md). The 
 | Class | Kimi K Code |
 | Generation | 2.7 |
 | Released | unknown |
-| Status | ga |
+| Status | deprecated |
 | Weights | open (Modified MIT) |
 | Access | Kimi API platform (platform.kimi.ai; OpenAI Chat Completions, Responses and Anthropic-compatible endpoints); a faster kimi-k2.7-code-highspeed id also exists; Kimi Code CLI; Claude Code through the Anthropic-compatible endpoint (Moonshot's guide uses it for the haiku slot); Hugging Face weights |
 | Context window | 262,144 tokens |
@@ -66,7 +66,7 @@ day. The same list's current flagship is [Kimi K3.1 Pro](kimi-k3.1-pro.md). The 
 | System card | unknown |
 | Model page | [huggingface.co/moonshotai/Kimi-K2.7-Code](https://huggingface.co/moonshotai/Kimi-K2.7-Code) |
 | Card checked | 2026-10-03 |
-| Not found | SWE-Bench Pro (Scale, public V2): no K2.7 Code row on the leaderboard.; Artificial Analysis Coding Agent Index: UNVERIFIED; scores are marked not publicly available on the page.; METR 50% time horizon: UNVERIFIED; the graph did not render in the page text, and the page's update log names only Kimi K2 Thinking (2025-11-19) among Moonshot models.; Terminal-Bench 4.0 on the official tbench.ai leaderboard: UNVERIFIED; the table did not render. The 1% is from Artificial Analysis's comparison page.; released: Moonshot's changelog and Artificial Analysis say only June 2026; the Hugging Face repository was first committed on 2026-06-11, so no day is recorded.; reasoning default and levels: none documented beyond forced on.; Maker rows (Kimi Code Bench v2, ProgramBench, MLS Bench Lite, Kimi Claw 24/7 Bench, MCP Atlas, MCP Mark Verified): Moonshot's own runs with thinking on at temperature 1.0, top-p 0.95; Kimi Code Bench v2 and Kimi Claw 24/7 Bench are in-house sets.; max_output: Moonshot gives no separate output limit; its troubleshooting page says output is bounded by 262,144 tokens minus the prompt, and the card uses that ceiling.; system_card: Moonshot publishes no system card or technical report for K2.7 Code; the Hugging Face card is its only document. |
+| Not found | SWE-Bench Pro (Scale, public V2): no K2.7 Code row on the leaderboard.; Artificial Analysis Coding Agent Index: UNVERIFIED; scores are marked not publicly available on the page.; METR 50% time horizon: UNVERIFIED; the graph did not render in the page text, and the page's update log names only Kimi K2 Thinking (2025-11-19) among Moonshot models.; Terminal-Bench 4.0 on the official tbench.ai leaderboard: UNVERIFIED; the table did not render. The 1% is from Artificial Analysis's comparison page.; released: Moonshot's changelog and Artificial Analysis say only June 2026; the Hugging Face repository was first committed on 2026-06-11, so no day is recorded.; reasoning default and levels: none documented beyond forced on.; Maker rows (Kimi Code Bench v2, ProgramBench, MLS Bench Lite, Kimi Claw 24/7 Bench, MCP Atlas, MCP Mark Verified): Moonshot's own runs with thinking on at temperature 1.0, top-p 0.95; Kimi Code Bench v2 and Kimi Claw 24/7 Bench are in-house sets.; max_output: Moonshot gives no separate output limit; its troubleshooting page says output is bounded by 262,144 tokens minus the prompt, and the card uses that ceiling.; system_card: Moonshot publishes no system card or technical report for K2.7 Code; the Hugging Face card is its only document.; retires: Moonshot expects to deprecate the id in late December 2026 and names no day [kimi-models] |
 <!-- card:end -->
 
 ## How to instruct it

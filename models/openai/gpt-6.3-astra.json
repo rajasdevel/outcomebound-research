@@ -150,7 +150,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
       "score": 55.3,
-      "setting": "max; from the data embedded in the page, Terminal-Bench component labelled v4 there",
+      "setting": "max; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "aac",
@@ -159,7 +159,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
       "score": 53.6,
-      "setting": "xhigh; from the data embedded in the page, Terminal-Bench component labelled v4 there",
+      "setting": "xhigh; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "aac",
@@ -168,7 +168,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
       "score": 53.6,
-      "setting": "high; from the data embedded in the page, Terminal-Bench component labelled v4 there",
+      "setting": "high; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "aac",
@@ -177,7 +177,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
       "score": 50.0,
-      "setting": "medium; from the data embedded in the page, Terminal-Bench component labelled v4 there",
+      "setting": "medium; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "aac",
@@ -186,7 +186,7 @@
     {
       "name": "Artificial Analysis Coding Agent Index v2.1 (percent)",
       "score": 34.4,
-      "setting": "low; from the data embedded in the page, Terminal-Bench component labelled v4 there",
+      "setting": "low; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "aac",
@@ -195,7 +195,7 @@
     {
       "name": "Terminal-Bench 4.1 (tbench.ai leaderboard)",
       "score": 68.18,
-      "setting": "max, 330 trials, 95% half-width 2.1, row dated 2026-12-11; agent and model organisation both OpenAI; the page does not state who ran the row",
+      "setting": "max, 330 trials, 95% half-width 2.1, release-date column 2026-12-11; agent and model organisation both OpenAI; the page does not state who ran the row",
       "harness": "Codex",
       "measured_by": "independent",
       "source": "tb",
@@ -501,6 +501,13 @@
       "quote": null
     },
     {
+      "id": "tb40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
       "id": "vals",
       "url": "https://www.vals.ai/models/openai_gpt-6.3-astra",
       "read": "2026-12-22",
@@ -546,7 +553,7 @@
   "checked": "2026-12-22",
   "unknown": [
     "SWE-Bench Pro (Scale, public V2): the leaderboard page read on 2026-12-22 has no GPT-6.3 Astra row.",
-    "Terminal-Bench 4.0: no GPT-6.3 Astra result on 4.0 was found. The tbench.ai 4.0 address fetched on 2026-12-22 carried the rows of the 4.1 board, and the other results found are 4.1.",
+    "Terminal-Bench 4.0: the tbench.ai 4.0 board read on 2026-12-22 has no GPT-6.3 Astra row [tb40], and no other 4.0 result was found.",
     "METR 50% time horizon: the METR time-horizons page read on 2026-12-22 does not name this model."
   ]
 }

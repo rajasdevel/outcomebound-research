@@ -25,6 +25,8 @@ sources:
   - https://github.com/googleapis/python-genai/issues/3577 (read 2026-12-22)
   - https://github.com/googleapis/python-genai/issues/3589 (read 2026-12-22)
   - https://www.hume.ai/benchmark (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini Live Duplex 1
@@ -65,19 +67,21 @@ and not under its preview heading [gd], while a leaderboard submission that name
 | Voice latency | 0.58 s average time to first audio on Big Bench Audio at medium thinking (Artificial Analysis) [aa]; 1.33 s median on phone-quality test calls (vendor) [ds] |
 | Session limit | state up to 24 h while connected; ends after 60 s idle or detached; each connection drains within 60 min |
 | Reasoning control | effort: low, medium, high (default medium) |
-| Price | unknown per Mtok; Paid tier: $0.09/min audio, $0.105/min audio and video, billed per second; $0.02/min opt-in standby (WebRTC). Background thinking $1.50 in, $7.50 out, $0.075 cached per Mtok. Free tier available. |
+| Price | unknown per Mtok; Paid tier: $0.09/min audio, $0.105/min audio and video, billed per second; $0.02/min opt-in standby (WebRTC). Background thinking $1.50 in, $7.50 out, $0.075 cached per Mtok. Free tier available. Google Search: 5,000 free queries a month shared across Gemini 3 and newer, then $14 per 1,000. |
 | Key benchmarks | none recorded |
-| Other benchmarks | AA Speech-to-Speech Index v2.1: 90.9 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (Artificial Analysis): 98.3 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (Artificial Analysis, English, 3 trials): 84.7 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full-Duplex-Bench subset (Artificial Analysis, v1 and v1.5 tasks): 95.2 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo (live rating): 1105.66 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (%): 94.7 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Sierra tau-Voice 3.0 as named by Google, overall pass@1 (%): 82.0 (medium thinking, Sierra tau-bench voice, as reported by Google, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/); LiveAV-Bench overall (maker's benchmark): 72.8 (medium thinking, LiveAV-Bench, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/); Hume Real-World VoiceEQ mean (1 to 5): 4.09 (medium thinking, Hume Real-World VoiceEQ, speech-to-speech, mean of five human-rated scores, third-party-vendor) [hume](https://www.hume.ai/benchmark); Full-Duplex-Bench v1.5 four-task average (%): 88.4 (medium thinking, Full-Duplex-Bench, run by Google, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/) |
+| Other benchmarks | AA Speech-to-Speech Index v2.1: 90.9 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (Artificial Analysis): 98.3 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (Artificial Analysis, English, 3 trials): 84.7 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full-Duplex-Bench subset (Artificial Analysis, v1 and v1.5 tasks): 95.2 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo (live rating): 1105.66 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (%): 94.7 (medium thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Sierra tau-Voice 3.0 as named by Google, overall pass@1 (%): 82.0 (medium thinking, Sierra tau-bench voice, as reported by Google, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/); LiveAV-Bench overall (maker's benchmark): 72.8 (medium thinking, LiveAV-Bench, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/); Hume Real-World VoiceEQ mean (1 to 5): 4.09 (medium thinking, run by Hume with human raters, Hume Real-World VoiceEQ, run by Hume; speech-to-speech, mean of five human-rated scores, third-party-vendor) [hume](https://www.hume.ai/benchmark); Full-Duplex-Bench v1.5 four-task average (%): 88.4 (medium thinking, Full-Duplex-Bench, run by Google, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-duplex-1/) |
 | Prompting guides | [aistudio.google.com/docs/live-api/duplex.md](https://aistudio.google.com/docs/live-api/duplex.md); [aistudio.google.com/docs/live-api/live-interactions.md](https://aistudio.google.com/docs/live-api/live-interactions.md) |
 | System card | [deepmind.google/models/model-cards/gemini-live-duplex-1/](https://deepmind.google/models/model-cards/gemini-live-duplex-1/) |
 | Model page | [aistudio.google.com/docs/models/gemini-live-duplex-1.md](https://aistudio.google.com/docs/models/gemini-live-duplex-1.md) |
 | Card checked | 2026-12-22 |
-| Not found | context_window: the model card says up to 64K [mc] without an exact count; the model page gives no limit; max_output: the model card says 64K [mc] without an exact count; the model page gives no limit; pricing_usd_per_mtok: the call is billed per minute, so there is no input or output token rate for it; SWE-Bench Pro (Scale, public V2): no row for this voice model in the leaderboard page read; it is a coding benchmark; Terminal-Bench 4.0: no row for this voice model in the pages read; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index; Artificial Analysis Coding Agent Index: no entry for this model in the pages read; METR 50% time horizon: no run for this model in the pages read |
+| Not found | context_window: the model card says up to 64K [mc] without an exact count; the model page gives no limit; max_output: the model card says 64K [mc] without an exact count; the model page gives no limit; pricing_usd_per_mtok: the call is billed per minute, so there is no input or output token rate for it; SWE-Bench Pro (Scale, public V2): no row for this voice model in the leaderboard page read; it is a coding benchmark; Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index; Artificial Analysis Coding Agent Index: no entry for this model in the pages read; METR 50% time horizon: no run for this model in the pages read |
 <!-- card:end -->
 
 ## How to instruct it
 
-Family-wide rules are in the [maker page](README.md). Shared Live Interactions mechanics (tokens, reconnection, event
+See the
+[maker page's Live API guide](README.md#live-api-guide), in its part on Live 1, Duplex 1, 4 Live and Live Translate;
+its "Earlier Live interfaces" part was written for older models. Shared Live Interactions mechanics (tokens, reconnection, event
 names) are described for [Live 1](gemini-live-1.md); this file gives what differs. This section is maker guidance (L),
 read 2026-12-22.
 
@@ -205,24 +209,43 @@ user; use echo cancellation or headphones. [gdu]
    buffer, and let the model stop itself instead of cutting audio when your own detector hears the user.
 3. Trigger any greeting through the system instruction, never a text turn.
 
-**Voice and language.** Preset voices only, default `Fola`, set through `speech_config`; no replicated or prompted
-voices. Optimised for English. [gdu] The launch post says Duplex also supports over 2,000 voices, which the docs do
+**Voice and language.** Preset voices only; no replicated or prompted voices. Set
+`generation_config.speech_config` to `{"voice": "…", "language": "en-US"}` or a one-element array of that object.
+Omit it for the default voice `Fola`. Optimised for English. [gdu, gi] The launch post says Duplex also supports over 2,000 voices, which the docs do
 not repeat for it; check the voice list for your project. [blog] Output carries a SynthID watermark. [gdu, blog]
 
-**Sessions and cost.** In-memory state lasts up to 24 hours from creation while connected. An idle or detached session ends after
+**Sessions and cost.** The 24-hour clock for in-memory state starts when the interaction is created, and it applies
+while a client is connected. An idle or detached session ends after
 60 seconds. Each connection drains within 60 minutes, often sooner; reconnect to the same id on
 `interaction.requires_reconnection`. There is no resumption across sessions. [gdu, gi]
 
 Session time is billed per second from connect to disconnect, silence and keepalive included: $0.09 a minute audio,
 $0.105 with video. A WebRTC session with no conversation is charged a 15 second minimum. End the call with `interaction.complete`. Opt-in standby (paid tier,
 WebRTC so far) bills quiet time at $0.02 a minute after 5 to 60 seconds of silence
-(`audio_config.standby_config.idle_timeout_seconds`). [gm]
+(`audio_config.standby_config.idle_timeout_seconds`). Two charges come on top: background thinking per million
+tokens ($1.50 in, $7.50 out, $0.075 cached) and each Google Search query (5,000 a month free, shared across Gemini 3
+and newer, then $14 per 1,000; the page adds a daily cap of 1,500 requests and links its pricing page). [gm]
 
 ### Sampling and API parameters
 
-No sampling guidance is published; Google's tests used defaults. [ev] Free tier: 1 concurrent session, 5 requests a
-minute, 5 a day, 65,000 tokens a minute. Paid tiers 1 to 3: 10, 25 or 50 concurrent sessions. [gdu] SDKs need
-`google-genai` or `@google/genai` 3.11.0 or later. [gdu]
+No sampling guidance is published; Google's tests used defaults. [ev] Limits [gr]:
+
+| Tier | Concurrent sessions | Requests a minute | Tokens a minute | Requests a day |
+| --- | --- | --- | --- | --- |
+| Free | 1 | 5 | 65,000 | 5 |
+| Paid 1 | 10 | 10 | 200,000 | 500 |
+| Paid 2 | 25 | 25 | 1,000,000 | unlimited |
+| Paid 3 | 50 | 50 | 2,000,000 | unlimited |
+
+Going over the session or token cap shows up differently by transport [gr]:
+
+| Where | Signal (backend status `RESOURCE_EXHAUSTED`) |
+| --- | --- |
+| REST or WebRTC handshake | HTTP `429` |
+| WebSocket | close code `1011` |
+| JSON `error` event | code `rate_limit_exceeded`, `quota_exceeded` or `too_many_requests` |
+
+SDKs need `google-genai` or `@google/genai` 3.11.0 or later. [gdu]
 
 ### Migrating from the previous generation
 
@@ -234,7 +257,7 @@ There is no previous Duplex model. From Live 1 or another turn-based Live model 
    `output.interrupted`.
 4. Rewrite the system instruction as a short peer brief, and move interruption rules to the fixed blocks.
 5. Stream silence on WebSockets, shrink the playback buffer and rework captions for overlap.
-6. Re-budget: minutes of connection, not audio tokens.
+6. Re-budget: connection minutes replace audio tokens, and thinking tokens and Search queries cost extra. [gm]
 
 ## What the system card reports
 
@@ -314,13 +337,15 @@ Reported by Google (maker), mostly at `medium` [ev, blog]:
 - Sierra tau-Voice 3.0 pass@1: 82.0 percent, below Live 1's 88.0 at `high` and above 4 Live's 79.2.
 - LiveAV-Bench, Google's own: 72.8 overall, turn-taking 75.2, latency 93.2, visual and proactive 62.3, below Live 1's
   63.7.
-- Hume Real-World VoiceEQ: 4.09 of 5. Hume's own page shows the same figure, first on its overall speech-to-speech
-  list. [hume]
+
+Measured by Hume with human raters (third-party vendor), `medium` thinking: Real-World VoiceEQ speech-to-speech
+overall mean 4.09 of 5, first on that list; Google's evaluation sheet shows the same figure. [hume, ev]
 
 A pull request to Sierra's leaderboard, whose submission metadata names Google as the submitter, reports 39.35 percent for Duplex
 on the banking knowledge domain at `medium`, six languages, 582 tasks, one trial. It was open and unmerged when
 read. [tau] None of this library's five
-standard benchmarks has a result.
+standard benchmarks has a result; neither the tbench.ai 4.0 nor the 4.1 board has a row for this model. [tbench40,
+tbench41]
 
 ## Open questions
 
@@ -356,3 +381,5 @@ standard benchmarks has a result.
 - [gh3577] A · <https://github.com/googleapis/python-genai/issues/3577> (read 2026-12-22)
 - [gh3589] A · <https://github.com/googleapis/python-genai/issues/3589> (read 2026-12-22)
 - [hume] M · <https://www.hume.ai/benchmark> (read 2026-12-22)
+- [tbench40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tbench41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)

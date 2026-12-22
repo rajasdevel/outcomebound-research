@@ -25,7 +25,7 @@
       "image",
       "video",
       "audio",
-      "pdf"
+      "document"
     ],
     "output": [
       "text"
@@ -223,7 +223,7 @@
     {
       "name": "Agents' Last Exam v1.1",
       "score": 71.6,
-      "setting": "xhigh; averaged rubric score, safety filters on",
+      "setting": "xhigh; averaged rubric score over 122 tasks as released 2026-10-17 without the 2026-10-26 update; 5-hour window; safety filters on, flagged replies returned empty",
       "harness": "Antigravity CLI 1.4.8",
       "measured_by": "maker",
       "source": "eval",
@@ -232,7 +232,7 @@
     {
       "name": "OSWorld 2.1 (82-task offline subset)",
       "score": 77.6,
-      "setting": "xhigh; best of 3 runs, partial score",
+      "setting": "xhigh; partial score; best of 3 runs with one attempt each; replies flagged by safety filters counted as empty",
       "harness": "Gemini computer-use harness",
       "measured_by": "maker",
       "source": "eval",
@@ -257,6 +257,13 @@
     {
       "id": "guide",
       "url": "https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "prompting",
+      "url": "https://aistudio.google.com/docs/prompting-strategies.md",
       "read": "2026-12-22",
       "kind": "L",
       "quote": null
@@ -378,6 +385,27 @@
       "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "helium-card",
+      "url": "https://deepmind.google/models/model-cards/gemini-helium/",
+      "read": "2026-12-22",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "helium-eval",
+      "url": "https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf",
+      "read": "2026-12-22",
+      "kind": "L",
       "quote": null
     },
     {

@@ -42,6 +42,7 @@ sources:
   - https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512/raw/main/README.md (read 2026-12-22)
   - https://huggingface.co/mistralai/Mistral-Small-4-119B-2603/raw/main/README.md (read 2026-12-22)
   - https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B/raw/main/README.md (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Mistral 5 Flash
@@ -68,9 +69,9 @@ Unmarked instructions are the maker's (L). The [maker file](README.md) covers al
 | Weights | open (Mistral 5 Ecosystem Open-Weight License) |
 | Access | Mistral API; Mistral Vibe (paid plans); OpenRouter; Self-hosted preview weights |
 | Context window | 1M tokens |
-| Max output | 256k tokens |
+| Max output | unknown |
 | Modalities | input text, image; output text |
-| Reasoning control | effort: low, high, max (default high) |
+| Reasoning control | effort: low, high, max |
 | Price | $0.21 in / $0.6 out per Mtok; cached input $0.025; Mistral hosted USD list prices during public preview; batch jobs are billed at a 50% discount per the batch guide. Self-hosted weights have separate licence conditions. |
 | Key benchmarks | Terminal-Bench 4.1: 44.4 (percent, max effort, pass@1 over three repeats of 66 tasks, mini-swe-agent, Artificial Analysis, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); Terminal-Bench 4.1: 47.0 (percent, max effort, coding-agent component, Mistral Vibe 2.26.0-ml5-5-0-flash-max-r13, run by Artificial Analysis, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Intelligence Index v5.1: 36.7 (max effort, Mistral first-party API, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); Artificial Analysis Coding Agent Index v2.1: 43.1 (max effort; equal mean of Terminal-Bench 4.1, SWE-Atlas-QnA and FrontierCode 2.0, Mistral Vibe 2.26.0-ml5-5-0-flash-max-r13, run by Artificial Analysis, independent) [aacode](https://artificialanalysis.ai/agents/coding-agents) |
 | Other benchmarks | Artificial Analysis Cyber Index v1: 65.0 (max effort; defensive-security evaluations from source code, Artificial Analysis evaluation runs, independent) [aacyber](https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index); AA-Briefcase v1.1: 1674 (Elo, max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); AutomationBench-AA v1.5: 79.3 (percent (the page data calls it a partial score), max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); GDP.pdf v1.1: 47.8 (percent all-pass, max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); AA-Omniscience v1.1 Accuracy: 36.7 (percent, max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); AA-Omniscience v1.1 Non-hallucination rate: 54.9 (percent, max effort, Artificial Analysis evaluation runs, independent) [aam](https://artificialanalysis.ai/models/mistral-5-0-flash); CyberSecEval 4 refusal rate: 82.3 (percent refused; effort not stated, maker evaluation, harness not stated, maker) [ann](https://mistral.ai/news/mistral-5); Surge AI blind agentic coding comparison against Claude Opus 5.5: 28 (percent of 25 final reviewer rankings that placed Flash above Claude Opus 5.5; effort not stated, Surge AI human review, reported by Mistral, third-party-vendor) [ann](https://mistral.ai/news/mistral-5) |
@@ -78,7 +79,7 @@ Unmarked instructions are the maker's (L). The [maker file](README.md) covers al
 | System card | [huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/main/README.md) |
 | Model page | [docs.mistral.ai/llms/models/mistral-5-flash/llms.txt](https://docs.mistral.ai/llms/models/mistral-5-flash/llms.txt) |
 | Card checked | 2026-12-22 |
-| Not found | SWE-Bench Pro: Scale's public V2 leaderboard page showed no Mistral 5 row on 2026-12-22; Terminal-Bench 4.0: neither the Artificial Analysis nor the tbench.ai 4.0 page named a Mistral 5 model; the runs found use 4.1; METR: the time-horizons page named no Mistral 5 model on 2026-12-22 |
+| Not found | SWE-Bench Pro: Scale's public V2 leaderboard page showed no Mistral 5 row on 2026-12-22; Terminal-Bench 4.0: no Mistral 5 row on the tbench.ai 4.0 or 4.1 board as rendered in a browser, or on Artificial Analysis's 4.0 page; the runs found use 4.1 in other harnesses; METR: the time-horizons page named no Mistral 5 model on 2026-12-22; max_output: Mistral's model page says 256K and gives no integer; OpenRouter's 262,144 is a router route; reasoning.default: the hosted default is UNVERIFIED. Self-hosted, the weights card and tokenizer file say high and the README of Mistral's vLLM fork says low when the field is omitted |
 <!-- card:end -->
 
 ## How to instruct it
@@ -103,17 +104,18 @@ reads instructions or where to place long documents.
 
 ### Reasoning and effort
 
-`reasoning_effort` takes `low`, `high` and `max`. There is no `none` and no `medium`. The weights card describes the levels:
-[hf]
+`reasoning_effort` takes `low`, `high` and `max`. The weights card and the fork list no `none` and no `medium`; whether
+the hosted API rejects them is UNVERIFIED. The weights card describes the levels: [hf]
 
 - `low`: fastest, for simple and well-defined tasks.
-- `high`: the stated default, for most work.
+- `high`: for most work; the weights card marks it as the default.
 - `max`: the most thorough, for complex multi-step tasks.
 
-For a self-hosted server the maker's own sources disagree on the default. The weights card and the tokenizer file in the
-weights repository say `high`, the README of Mistral's vLLM fork says `low` applies when the parameter is omitted, and one
-operator of a four-node deployment reports that `high` applied. Artificial Analysis lists `high` as the default effort. No
-hosted API page read states one. Send the parameter explicitly on every request. [hf, tek, vllm, f11, aam]
+The hosted default is UNVERIFIED. For a self-hosted server the maker's own sources disagree on it. The weights card and
+the tokenizer file in the weights repository say `high`, the README of Mistral's vLLM fork says `low` applies when the
+parameter is omitted, and one operator of a four-node deployment reports that `high` applied. Artificial Analysis lists
+`high` as the default effort. No hosted API page read states one for this model. Send the parameter explicitly on every
+request. [hf, tek, vllm, f11, aam]
 
 Thinking is visible. On the self-hosted fork, `--reasoning-parser mistral` puts it in `message.reasoning` (streamed as
 `delta.reasoning`); without that flag it stays inline in the content between `[THINK]` and `[/THINK]`. [hf, vllm] The hosted
@@ -125,9 +127,10 @@ No thinking budget, summary or interleaved-thinking setting was found, and no ad
 
 ### Output: format, length, tone
 
-The output ceiling is 256k tokens on the hosted API and prompt plus `max_tokens` must fit in the context. Text output and
-reasoning are the only output types. [mf, mapi] Mistral publishes no verbosity control and no formatting defaults for Flash.
-`stop` sequences are accepted, and prefix completion (starting the assistant turn yourself) is listed as a feature. [mapi, mf]
+The model page gives a maximum of 256K output tokens on the hosted API (no exact integer), and prompt plus `max_tokens`
+must fit in the context. Text output and reasoning are the only output types. [mf, mapi] Mistral publishes no verbosity
+control and no formatting defaults for Flash. `stop` sequences are accepted, and prefix completion (starting the
+assistant turn yourself) is listed as a feature. [mapi, mf]
 
 On Artificial Analysis's personality benchmark at `max`, answers averaged about 310 words (M). [aam]
 
@@ -197,28 +200,49 @@ weights card lists 49 language codes and says performance may be weaker outside 
 
 | Parameter | Advice | Route |
 | --- | --- | --- |
-| `temperature` | 1.0 | Weights card and fork README, self-hosted [hf, vllm] |
-| `top_p` | 1.0; the fork README says values such as 0.95 raise the chance of generation that does not end | Self-hosted [vllm] |
-| `min_p` | 0.005; a vLLM extension, not a server default, so send it each time | Self-hosted [vllm, hf] |
-| `temperature` or `top_p` | Recommends 0.0 to 0.7 and changing only one; the default varies by model | Hosted API reference, not specific to Mistral 5 [mapi] |
+| `temperature`, `top_p`, `min_p` | 1.0, 1.0 and 0.005 together. `min_p` is a vLLM extension and not a server default, so send it each time. The fork README says a lower `top_p` such as 0.95 raises the chance of generation that does not end | Self-hosted recipe [hf, vllm] |
+| `temperature` | 0.0 to 0.7 | Hosted API reference, general to all models [mapi] |
+| `temperature` or `top_p` | Change one, not both | Hosted API reference [mapi] |
 
-The two temperature recommendations conflict and no page read settles it for hosted Flash. The API reference says the
-`/models` endpoint returns each model's default; it needs a key and was not read. Start from the model-specific 1.0 and
-evaluate (inferred). `presence_penalty`, `frequency_penalty`, `random_seed`, `n` and `stop` are API parameters; the sampling
-guide warns that penalties can change long outputs strongly. [mapi, msamp] Predicted outputs are not listed for Mistral 5. [mfeat]
+A hosted recommendation specific to Flash is UNVERIFIED. The API reference says the default varies by model and that the
+`/models` endpoint returns it; that endpoint needs a key and was not read. Evaluate on your own task.
+`presence_penalty`, `frequency_penalty`, `random_seed`, `n` and `stop` are API parameters; the sampling guide warns that
+penalties can change long outputs strongly. [mapi, msamp] Predicted outputs are not listed for Mistral 5. [mfeat]
 
-Self-hosting: Flash needs 8 H100, 4 H200 or 2 B200 or B300 GPUs, served with Mistral's vLLM fork, whose checkpoints weigh
-about 241 GiB and include a 3-token speculative drafter. [hf, vllm] The licence is a modified MIT licence. A licensee that runs
-a Model-as-a-Service business, or whose group revenue exceeds $1 billion over 12 consecutive months, needs a separate
-commercial licence before use; temporary internal evaluation and use through Mistral's own products are excepted. [lic]
+Self-hosting uses Mistral's vLLM fork; its MXFP4 checkpoint is about 241 GiB and holds a 3-token speculative drafter.
+[vllm]
+
+| Setting | Flash [vllm] |
+| --- | --- |
+| Blackwell GPUs | 2 minimum (`--tensor-parallel-size 2`), 4 recommended (`4`) |
+| Hopper GPUs | 4x H200 (`4`) or 8x H100 (`8`) |
+| Tokenizer and config | `--tokenizer-mode mistral --config-format mistral` |
+| Loader | `--load-format runai_streamer --model-loader-extra-config '{"distributed": true}'`, which needs the optional `[runai]` install extra. Without it, replace both flags with `--load-format mistral` |
+| Drafter | `--speculative-config '{"method": "mtp", "num_speculative_tokens": 3}'` |
+| Parsers | `--reasoning-parser mistral --tool-call-parser mistral --enable-auto-tool-choice` |
+| Context | `--max-model-len 1048576` |
+
+At 1,048,576 tokens, the fork README says that 4x GB300 hold the KV cache for about 19 concurrent full-length requests; a
+lower `--max-model-len` frees memory. Capacity on other setups is UNVERIFIED. Only tensor parallelism is validated. [vllm]
+
+The licence is a modified MIT licence [lic]:
+
+- Copies and substantial portions of the model must carry the copyright and permission notice.
+- A separate commercial licence is needed before any use of the model or derivative works if the licensee or an affiliate
+  runs a Model as a Service business, or if their combined revenue exceeds $1 billion over any 12 consecutive months.
+- Model as a Service means giving a third party access to the model or a derivative, for inference or post-training, with
+  meaningful control over inputs, parameters or training data. It does not cover end-user products where the model is
+  only embedded in specific features or harnesses, or mere relaying to models that others host.
+- Excepted: temporary internal use by the licensee and affiliates solely to test, evaluate or benchmark, which makes
+  neither the model nor a derivative available to third parties; and any use through Mistral's official products.
 
 ### Migrating from the previous generation
 
 There is no earlier Flash generation. Coming from another Mistral model, check these differences: [hf, mf, mreas, mfeat]
 
 - **Effort values.** Small 4 and Medium 3.5 take `none` or `high`; Large 4 takes `low`, `medium` or `high`; Flash takes
-  `low`, `high` or `max`. A request with `none` or `medium` needs a new value. Requests that relied on reasoning being off now
-  pay for thinking.
+  `low`, `high` or `max`. Replace `none` or `medium` with one of the three. Requests that relied on reasoning being off
+  now pay for thinking.
 - **Token budget.** Thinking counts toward output. Raise `max_tokens` on short-answer calls (inferred).
 - **Sampling.** The Large 3 card advises a temperature below 0.1 in production and the Small 4 card values up to 0.7, while
   the Large 4 card already gives 1.0. [ml3, ms4, ml4]
@@ -273,7 +297,7 @@ Five days of public use is little evidence.
 
 ## Benchmarks
 
-Independent first. All are at `max`; no result for `low` or `high` was found.
+Independent results come first. Every independent score in this table is at `max`; none at `low` or `high` was found.
 
 | Benchmark | Score | Harness and setting | Class and source |
 | --- | --- | --- | --- |
@@ -298,17 +322,19 @@ Maker and vendor results (L):
   25, above DeepSeek V4.1 Flash in 16 of 25 and above Claude Opus 5.5 in only 7 of 25. [ann]
 - Mistral's internal 301-task test of multi-turn agent failures: Flash 72.1 percent, Claude Opus 5.5 75.5, GPT-6.1 Sol 82.9,
   on a maker-written rubric. [ann]
-- The serving fork's own reference run at `high` and `top_p` 0.95: GSM8K 97.6, AIME25 93.8, AIME24 99.2, which it says differ
-  in harness from official results. [vllm]
+- The serving fork's own reference run: GSM8K 97.6 (avg@4), AIME25 93.8 and AIME24 99.2 (both avg@8), on GB300 with tensor
+  parallelism, `temperature` 1.0, `top_p` 0.95, effort `high` and 3 draft tokens per step. Its harness differs from
+  Mistral's official one. [vllm]
 
-No Mistral 5 row was found on Scale's SWE-Bench Pro, the Terminal-Bench 4.0 pages or METR's time-horizon page. [scale, tb, aatb40, metr]
+No Mistral 5 row was found on Scale's SWE-Bench Pro, the tbench.ai 4.0 board, the tbench.ai 4.1 board, Artificial
+Analysis's Terminal-Bench 4.0 page or METR's time-horizon page. [scale, tb, tb41, aatb40, metr]
 
 ## Open questions
 
-- Which `reasoning_effort` the hosted API applies when it is omitted (the weights files say `high`; no hosted API page
-  says), whether it returns the chunk format described for other
+- Which `reasoning_effort` the hosted API applies when it is omitted (self-hosted, the weights files say `high` and the
+  fork README `low`), whether it returns the chunk format described for other
   models, and whether it accepts `none`.
-- Which temperature is right for hosted calls: the model card says 1.0 and the general API reference 0.0 to 0.7.
+- Which temperature suits hosted calls. The 1.0 recipe is for self-hosting; the 0.0 to 0.7 range is general to all models.
 - How quality and cost differ between `low`, `high` and `max`; no published measurement covers the lower two.
 - Recall across a full 1M-token window.
 - The results of the unfinished red teaming, and any evidence on prompt injection, sycophancy or deception.
@@ -349,6 +375,7 @@ No Mistral 5 row was found on Scale's SWE-Bench Pro, the Terminal-Bench 4.0 page
 - [aacyber] M · <https://artificialanalysis.ai/evaluations/artificial-analysis-cyber-index> (read 2026-12-22)
 - [scale] M · <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (read 2026-12-22)
 - [tb] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tb41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)
 - [aatb40] M · <https://artificialanalysis.ai/evaluations/terminalbench-4-0> (read 2026-12-22)
 - [metr] M · <https://metr.org/time-horizons/> (read 2026-12-22)
 - [mbatch] L · <https://docs.mistral.ai/llms/inference/batch-processing/llms.txt> (read 2026-12-22)

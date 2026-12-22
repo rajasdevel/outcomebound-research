@@ -28,6 +28,9 @@ sources:
   - https://github.com/googleapis/python-genai/issues/3584 (read 2026-12-22)
   - https://www.hume.ai/benchmark (read 2026-12-22)
   - https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf (read 2026-12-22)
+  - https://aistudio.google.com/api-reference/live.md (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # Gemini Live 1
@@ -65,20 +68,22 @@ Thinking, at the same paid list prices plus a discount on cached input. [gm, gc]
 | Voice latency | 0.55 s average time to first audio on Big Bench Audio at high thinking (Artificial Analysis) [aa]; Google's pages read give no figure |
 | Session limit | BidiGenerateContent without compression: 15 min audio, 2 min with video; connection about 60 min. Live Interactions: state up to 24 h while active, 1 h detached |
 | Reasoning control | effort: minimal, low, medium, high (default minimal) |
-| Price | $0.75 in / $4.5 out per Mtok; cached input $0.0375; Paid-tier text rates. Audio $3.00 in ($0.005/min), $12.00 out ($0.018/min); image or video in $1.00. Implicit cached audio $0.15, image or video $0.05. Free tier available. |
+| Price | $0.75 in / $4.5 out per Mtok; cached input $0.0375; Paid-tier text rates. Audio $3.00 in ($0.005/min), $12.00 out ($0.018/min); image or video in $1.00. Implicit cached audio $0.15, image or video $0.05. Free tier available. Google Search: 5,000 free queries a month shared across Gemini 3 and newer, then $14 per 1,000. |
 | Key benchmarks | none recorded |
-| Other benchmarks | AA Speech-to-Speech Index v2.1: 89.6 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (Artificial Analysis): 96.9 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (Artificial Analysis, English, 3 trials): 86.9 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full-Duplex-Bench subset (Artificial Analysis, v1 and v1.5 tasks): 96.2 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo (live rating): 1021.73 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (%): 95.8 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Sierra tau-Voice 3.0 as named by Google, overall pass@1 (%): 88.0 (high thinking, 6 languages, 900 tasks, 1 trial each, tau-bench Voice 2.0 (voice-v2) over Live Interactions; Google calls it tau-Voice 3.0, maker) [tau](https://github.com/sierra-research/tau2-bench/pull/903); LiveAV-Bench overall (maker's benchmark): 66.6 (medium thinking, proactive video on, LiveAV-Bench, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-1/); Hume Real-World VoiceEQ mean (1 to 5): 4.01 (high thinking, Hume Real-World VoiceEQ, speech-to-speech, mean of five human-rated scores, third-party-vendor) [hume](https://www.hume.ai/benchmark) |
+| Other benchmarks | AA Speech-to-Speech Index v2.1: 89.6 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Big Bench Audio (Artificial Analysis): 96.9 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); tau-Voice 2.0 (Artificial Analysis, English, 3 trials): 86.9 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Full-Duplex-Bench subset (Artificial Analysis, v1 and v1.5 tasks): 96.2 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena preference Elo (live rating): 1021.73 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Speech Agent Arena task success rate (%): 95.8 (high thinking, Artificial Analysis speech-to-speech suite, independent) [aa](https://artificialanalysis.ai/speech-to-speech); Sierra tau-Voice 3.0 as named by Google, overall pass@1 (%): 88.0 (high thinking, 6 languages, 900 tasks, 1 trial each, tau-bench Voice 2.0 (voice-v2) over Live Interactions; Google calls it tau-Voice 3.0, maker) [tau](https://github.com/sierra-research/tau2-bench/pull/903); LiveAV-Bench overall (maker's benchmark): 66.6 (medium thinking, proactive video on, LiveAV-Bench, maker) [ev](https://deepmind.google/models/evals-methodology/gemini-live-1/); Hume Real-World VoiceEQ mean (1 to 5): 4.01 (high thinking, run by Hume with human raters, Hume Real-World VoiceEQ, run by Hume; speech-to-speech, mean of five human-rated scores, third-party-vendor) [hume](https://www.hume.ai/benchmark) |
 | Prompting guides | [aistudio.google.com/docs/live-api/best-practices.md](https://aistudio.google.com/docs/live-api/best-practices.md); [aistudio.google.com/docs/live-api/capabilities.md](https://aistudio.google.com/docs/live-api/capabilities.md); [aistudio.google.com/docs/live-api/thinking.md](https://aistudio.google.com/docs/live-api/thinking.md); [aistudio.google.com/docs/live-api/tools.md](https://aistudio.google.com/docs/live-api/tools.md) |
 | System card | [deepmind.google/models/model-cards/gemini-live-1/](https://deepmind.google/models/model-cards/gemini-live-1/) |
 | Model page | [aistudio.google.com/docs/models/gemini-live-1.md](https://aistudio.google.com/docs/models/gemini-live-1.md) |
 | Card checked | 2026-12-22 |
-| Not found | SWE-Bench Pro (Scale, public V2): no row for this voice model in the leaderboard page read; it is a coding benchmark; Terminal-Bench 4.0: no row for this voice model in the pages read; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index; Artificial Analysis Coding Agent Index: no entry for this model in the pages read; METR 50% time horizon: no run for this model in the pages read |
+| Not found | SWE-Bench Pro (Scale, public V2): no row for this voice model in the leaderboard page read; it is a coding benchmark; Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark; Artificial Analysis Intelligence Index: no entry for this model in the pages read; the speech-to-speech index is a different index; Artificial Analysis Coding Agent Index: no entry for this model in the pages read; METR 50% time horizon: no run for this model in the pages read |
 <!-- card:end -->
 
 ## How to instruct it
 
-Family-wide rules and the older Live routes are in the [maker page](README.md). This section is maker guidance (L),
-read 2026-12-22.
+See the
+[maker page's Live API guide](README.md#live-api-guide), in its part on Live 1, Duplex 1, 4 Live and Live Translate.
+Its "Earlier Live interfaces" part was written for older models; where it differs, follow this page. This section is
+maker guidance (L), read 2026-12-22.
 
 ### Setting up the prompt
 
@@ -96,7 +101,8 @@ read 2026-12-22.
 - **Size.** Give examples of wanted and unwanted behaviour, and chain prompts instead of writing very long ones.
   Google rates the model strongest where a task needs one function call, and gives no effect size. [gbp]
 - **Opening the conversation.** The Live API waits for user input. To have the agent speak first, ask in the system
-  instruction for a greeting and give it what it needs to personalise it. [gbp]
+  instruction for a greeting and give it what it needs to personalise it [gbp], then send an opening user input (this
+  file's reading).
 - **Changing instructions mid-session.** Live 1 can replace the system instruction or the tool list without
   reconnecting: `send_context_update` on BidiGenerateContent, or `interaction.update` on Live Interactions with an API
   key (not with an ephemeral token). Only the fields you send change. Both sit in the preamble, and Google advises against changing them without need. [gs, gi]
@@ -129,7 +135,9 @@ phrases, without a figure. [blog]
 
 ### Output: format, length, tone
 
-The native audio models return audio only as the response modality. For text, turn on output transcription. [gcap]
+On BidiGenerateContent the only response modality is `AUDIO`; for text, turn on output transcription. [gcap] Live
+Interactions sends transcripts as `output.transcript.start`, `.delta` and `.stop` events, keyed by `transcript_id`,
+`source` (`user` or `model`), `transcription_type` (`interim` or `final`) and `text`. [gi]
 Set length and tone in the persona: Google's worked example asks for short answers that add detail only on request
 and do not repeat the caller's words back. [gbp] No page read documents a prefill, a length parameter for speech or a
 stop sequence for this model. Structured outputs are not supported. [gm]
@@ -144,10 +152,11 @@ grounding are not. [gm, gtl]
   line inside each description. [gbp]
 - **Asynchronous by default.** Calls run `NON_BLOCKING` by default on both APIs. Set `BLOCKING` to pause the dialogue
   until the result arrives; this works only at `minimal`. [gtl]
-- **Result scheduling.** At `minimal`, a function response can interrupt at once (`INTERRUPT`), wait until the model is
-  idle (`WHEN_IDLE`) or be absorbed without a reply (`SILENT`). [gtl]
-- **Manual handling.** There is no automatic tool response handling. The client returns each result with the call's id;
-  on Live Interactions it sends `function_result` with the matching `call_id` and name. [gtl, gi]
+- **Result scheduling (BidiGenerateContent).** At `minimal`, a `FunctionResponse` can set `scheduling` to
+  `INTERRUPT` (speak at once), `WHEN_IDLE` (wait until idle) or `SILENT` (no reply). [gtl] An equivalent on Live
+  Interactions is UNVERIFIED.
+- **Manual handling.** There is no automatic tool response handling. The client returns each result with the call's id.
+  On Live Interactions it sends a `function_result` event with `call_id`, `name`, `is_error` and `result`. [gtl, gi]
 - **Cancellation.** On BidiGenerateContent a `tool_call_cancellation` arrives only when an interruption hits a function
   explicitly declared `BLOCKING` in `minimal` mode. Never rely on it for other calls; gate stale results in the
   client. [gtl]
@@ -171,7 +180,9 @@ levels. [gth] No coding benchmark was found.
   turns, so keep vital facts in the system instruction or tool state (our inference). [gbp]
 - **Live Interactions.** Compaction is automatic on the server, with no 15 or 2 minute cut-off. [gi]
 - **Caching** is implicit only; explicit caching is not supported. [gm]
-- **Media** must be sent inline as base64. File API URIs do not work. [gm]
+- **Media.** File API URIs do not work, and the model page says to send media inline as base64. [gm] On Live
+  Interactions that fits WebSocket (`input.audio.append`, `input.video.append`); over WebRTC, audio travels on a media track, and video on a
+  track or as `input.video.append`. [gi]
 
 ### Structured output
 
@@ -182,7 +193,7 @@ Not supported. [gm] Get structured data through function arguments, which the cl
 Audio in is 16 kHz PCM. On BidiGenerateContent the server resamples other rates if the MIME type states the rate, and
 8 kHz telephony is supported; Google says Live 1 has voice detection tuned for noisy phone lines, short answers such as
 yes and no, and barge-in. The same advice page tells clients to resample wideband microphone input to 16 kHz
-themselves. [gcap, gbp] Video is single JPEG or PNG frames at no more than 1 frame a second on BidiGenerateContent;
+themselves. [gcap, gbp] Over WebRTC, audio and video travel on media tracks instead (see Media above). [gi] Video is single JPEG or PNG frames at no more than 1 frame a second on BidiGenerateContent;
 Live Interactions takes JPEG frames at up to 1 a second, and drops faster ones without an error. Google suggests
 640x360 for a camera and up to 1280 px on the long edge for a shared screen. [gcap, gi] `mediaResolution` sets the
 tokens per frame and does not change the audio rate. [gcap]
@@ -196,12 +207,20 @@ to about 100. [gcap]
 ### Voice: turn-taking, interruption and speech style
 
 **Routes.** BidiGenerateContent serves existing integrations; Live Interactions adds WebRTC. The model is stable,
-but the Live Interactions endpoints and SDK helpers are on `v1beta` and may change. [gl, gi]
+but the Live Interactions endpoints and SDK helpers are on `v1beta` and may change. Create a Live Interaction
+(`POST /v1beta/interactions`) with `"store": false`. [gl, gi]
 
 **Voice and accent.** Pick a preset voice (over 2,000; the client can list them through the voices endpoint) or, for
-Tier 3 projects, a replicated voice. Designed voices are not supported. Set the language with a BCP-47 code; regional
-English codes condition the accent. Without a code, preset voices default to US English conditioning, which can
-override an accent asked for in the prompt, so set the code as well as writing the request. [gcap, gm] Affective
+Tier 3 projects, a replicated voice. Designed voices are not supported. [gcap, gm]
+
+| Route | Voice | Locale |
+| --- | --- | --- |
+| BidiGenerateContent (Python names) | preset: `speech_config.voice_config.prebuilt_voice_config.voice_name`; or preset name, `voice_…` or `voicekey_…` ID: `speech_config.voice_config.voice` | `speech_config.language_code` |
+| Live Interactions | `generation_config.speech_config` `voice` (preset names documented; passing a replicated voice here is UNVERIFIED) | `language` in the same object (or one-element array) |
+
+Use BCP-47 codes; regional English codes condition the accent. On BidiGenerateContent, preset voices without a code
+get US English conditioning, which can override an accent asked for in the prompt, and a code without a voice selects
+Zephyr. [gcap, gi] Affective
 dialogue is not supported: leave `enable_affective_dialog` out. [gcap] There is no documented setting for pace or
 fillers; ask for them in the persona. Generated speech carries a SynthID watermark. [blog]
 
@@ -216,11 +235,14 @@ returns an error. Input audio is billed for as long as the session listens. [gca
   into fragments and quality drops; at 2,000 ms or more the reply feels late. A `prefix_padding_ms` of 0 can clip the
   first words. [gcap]
 - **Hybrid.** Keep server detection and send `audio_stream_end` when your own detector hears the end of speech, to
-  skip the server's wait. [gcap]
-- **Manual.** Disable automatic detection and send `activityStart` and `activityEnd` (on Live Interactions,
-  `vad_mode: "manual"`, WebSocket only). The server then adds no pre-roll or patience: include leading audio yourself
-  (at least 300 ms for push to talk) and wait at least 500 ms of silence before ending a turn. [gcap, gi]
-- On BidiGenerateContent, send `audioStreamEnd` when the microphone pauses for more than a second. [gcap]
+  skip the server's wait (BidiGenerateContent). [gcap]
+- **Manual.** The server then adds no pre-roll or patience: include leading audio yourself (at least 300 ms for push
+  to talk) and wait at least 500 ms of silence before ending a turn. [gcap, gi]
+
+| Route | Turn manual detection on | Mark a turn | Microphone pause |
+| --- | --- | --- | --- |
+| BidiGenerateContent | `realtimeInputConfig.automaticActivityDetection.disabled: true` | `activityStart`, `activityEnd` | Automatic or hybrid only: send `audioStreamEnd` after a pause of over a second. Not sent in manual mode |
+| Live Interactions, WebSocket only | `generation_config.audio_config.vad_mode: "manual"` | `input.audio.activity_start`, `input.audio.activity_end` | `input.audio.stop` pauses intake between turns without a reply |
 
 **Interruption.** Barge-in cancels generation, and only what was already sent stays in history. BidiGenerateContent
 marks the message `interrupted`; Live Interactions sends `output.interrupted`. Discard the client's audio buffer at
@@ -232,23 +254,32 @@ input. A turn can begin with a tiny all-zero chunk; drop it before resampling or
 
 **Connections.** On BidiGenerateContent the server closes a session after 120 seconds with no client activity, with
 code 1008 and no warning; WebSocket pings do not count. Close and reconnect, or stream silence, which is billed. A
-connection lasts about 60 minutes, with `GoAway` around minute 57; keep the latest resumption handle. Live 1 rejects
-transparent resumption, and its state is evicted after 1 hour without a client. On Live Interactions, handle
-`interaction.requires_reconnection` by reconnecting to the same interaction id; the SDK does not do it for you. One
-client can be attached at a time. [gs, gi, gm]
+connection lasts about 60 minutes, with `GoAway` around minute 57. To resume, set `sessionResumption` in the setup,
+keep the `newHandle` of the latest `sessionResumptionUpdate` marked `resumable`, and send it as
+`sessionResumption.handle` on the next connection. Live 1 rejects transparent resumption, and its state is evicted
+after 1 hour without a client. On Live Interactions, handle `interaction.requires_reconnection` by reconnecting to the
+same interaction id; the SDK does not do it for you. One client can be attached at a time. [gs, gi, gm]
 
-**Browser keys.** Never ship the API key. For BidiGenerateContent mint a token at `/v1beta/auth_tokens`: by default
-it allows 1 minute to start a session and 30 minutes of messages, and it can be locked to a configuration so the
-system instruction stays server side. For Live Interactions mint a token scoped to one interaction: 30 minutes by
-default, 20 hours at most, revocable. [get, gi]
+**Browser keys.** Never ship the API key. The two token types differ in route, scope and lifetime.
+
+| | BidiGenerateContent | Live Interactions |
+| --- | --- | --- |
+| Mint on your backend | `POST /v1beta/auth_tokens` | `POST /v1beta/interactions/{id}/auth_tokens` |
+| Connect | `…GenerativeService.BidiGenerateContentConstrained`, token in the `access_token` query parameter or an `Authorization: Token …` header | WebSocket `…/v1beta/interactions/live?auth_token=…`, or WebRTC `POST /v1beta/interactions/{id}:webrtc` with the token |
+| Lifetime | by default 1 minute to start a session, 30 minutes of messages | 30 minutes by default, 20 hours at most; reusable for reconnects; revocable |
+| Scope | can be locked to a configuration, so the system instruction stays server side | one interaction; `interaction.update` is rejected |
+
+[get, gapi, gi]
 
 ### Sampling and API parameters
 
 The Live pages give no sampling advice; Google's evaluations used defaults. [ev]
-Batch, Flex and Priority consumption are not supported. [gm] Paid rate limits run from 150 to 1,000 requests a minute
-and 250,000 to 5,000,000 tokens a minute by tier; the free tier has 5 requests a minute, 65,000 tokens a minute and 20
-requests a day. Concurrent sessions are 5 free and 100, 250 or 1,000 on paid tiers 1 to 3. [gr] Transcription adds
-text tokens billed at the text output rate. [gbp]
+Batch, Flex and Priority consumption are not supported. [gm] Rate limits (requests a minute / tokens a minute /
+requests a day): free 5 / 65,000 / 20; paid tier 1 150 / 250,000 / 5,000; tier 2 300 / 600,000 / 15,000; tier 3
+1,000 / 5,000,000 / 50,000. Concurrent sessions are 5 free and 100, 250 or 1,000 on paid tiers 1 to 3. [gr]
+Transcription adds text tokens billed at the text output rate. [gbp] Google Search grounding is billed per search
+query: 5,000 a month free, shared across Gemini 3 and newer, then $14 per 1,000, with a daily cap of 1,500 requests
+that the page links to its pricing page. [gm]
 
 ### Migrating from the previous generation
 
@@ -337,10 +368,14 @@ Reported by Google (maker):
   post. [tau]
 - LiveAV-Bench, Google's own benchmark, at medium thinking with proactive video on [liveav]: overall 66.6 (turn-taking
   60.2, visual and proactive 63.7, latency 88.7); 4 Live 62.3; Duplex 72.8. [ev, liveav]
-- Hume Real-World VoiceEQ mean: 4.01 on a 1 to 5 scale. This is a mean of five human-rated speech-to-speech scores;
-  Hume's own page shows the same figure, second to Duplex's 4.09. [hume, ev]
 
-None of this library's five standard benchmarks has a Live 1 result.
+Measured by Hume with human raters (third-party vendor), `high` thinking:
+
+- Real-World VoiceEQ, speech-to-speech overall mean: 4.01 on a 1 to 5 scale, five scores, second to Duplex's 4.09.
+  Google's evaluation sheet shows the same figure. [hume, ev]
+
+None of this library's five standard benchmarks has a Live 1 result; neither the tbench.ai 4.0 nor the 4.1 board has
+a row for it. [tbench40, tbench41]
 
 ## Open questions
 
@@ -377,3 +412,6 @@ None of this library's five standard benchmarks has a Live 1 result.
 - [gh3584] A · <https://github.com/googleapis/python-genai/issues/3584> (read 2026-12-22)
 - [hume] M · <https://www.hume.ai/benchmark> (read 2026-12-22)
 - [liveav] L · <https://storage.googleapis.com/gweb-uniblog-publish-prod/documents/liveav-bench__evaluating_real-time_audio-visual_full-duplex_assistants.pdf> (read 2026-12-22)
+- [gapi] L · <https://aistudio.google.com/api-reference/live.md> (read 2026-12-22)
+- [tbench40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
+- [tbench41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)

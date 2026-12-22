@@ -29,7 +29,7 @@ StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5
 | Class | StepAudio Realtime |
 | Generation | 2.5 |
 | Released | 2026-05-24 |
-| Status | ga |
+| Status | retiring (retires 2026-12-24) |
 | Weights | closed |
 | Access | StepFun Open Platform Realtime API (wss://api.stepfun.ai/v1/realtime) |
 | Context window | unknown |
@@ -52,7 +52,7 @@ StepAudio 2.5 Realtime is StepFun's end-to-end speech-to-speech model of the 2.5
 | System card | unknown |
 | Model page | [platform.stepfun.ai/docs/en/guides/models/stepaudio-2.5-realtime](https://platform.stepfun.ai/docs/en/guides/models/stepaudio-2.5-realtime) |
 | Card checked | 2026-10-03 |
-| Not found | released: a reference site gives 2026-05-24 and the technical report was submitted 2026-05-22; StepFun's pages show no release date [llmreference-step25] [step-paper-25]; context_window: not published; max_output: not published; voice.duplex: half is this library's reading; StepFun does not call this model full-duplex and describes VAD-based turns with interruption; voice.latency: no figure from StepFun, and no Artificial Analysis row for this model (read 2026-10-03) [aa-s2s]; voice.session_limit: no maximum session length is stated; benchmarks: no independent run found; the technical report's results were not recorded [step-paper-25]; system_card: none; the technical report is a paper [step-paper-25]; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no run found; Terminal-Bench 4.0: not applicable to a speech model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists voice models on its Speech to Speech page, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech model; no entry; METR 50% time horizon: not applicable to a speech model; no entry |
+| Not found | retires: StepFun says "expected to retire"; whether the id still answers after 2026-12-24 is not stated [step-migration-dec22]; released: a reference site gives 2026-05-24 and the technical report was submitted 2026-05-22; StepFun's pages show no release date [llmreference-step25] [step-paper-25]; context_window: not published; max_output: not published; voice.duplex: half is this library's reading; StepFun does not call this model full-duplex and describes VAD-based turns with interruption; voice.latency: no figure from StepFun, and no Artificial Analysis row for this model (read 2026-10-03) [aa-s2s]; voice.session_limit: no maximum session length is stated; benchmarks: no independent run found; the technical report's results were not recorded [step-paper-25]; system_card: none; the technical report is a paper [step-paper-25]; SWE-Bench Pro (Scale, public V2): not applicable to a speech model; no run found; Terminal-Bench 4.0: not applicable to a speech model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists voice models on its Speech to Speech page, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech model; no entry; METR 50% time horizon: not applicable to a speech model; no entry |
 <!-- card:end -->
 
 ## How to instruct it

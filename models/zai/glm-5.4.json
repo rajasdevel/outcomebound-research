@@ -45,7 +45,7 @@
     "input": 1.4,
     "output": 4.4,
     "cached_input": 0.26,
-    "notes": "Z.ai list price; cached-input storage free for a limited time. Bedrock global profile has the same input, output and cache-read price and a $1.75 cache write; the US profile is $1.54 in, $4.84 out. The Coding Plan bills credits, not dollars per token."
+    "notes": "Z.ai list price; cached-input storage free for a limited time. Bedrock Standard tier: global profile $1.40 in, $4.40 out, $0.26 cache read, $1.75 cache write (30 min); US profile $1.54 in, $4.84 out, $0.286 cache read, $1.925 cache write. The Coding Plan bills credits, not dollars per token."
   },
   "benchmarks": [
     {
@@ -69,7 +69,7 @@
     {
       "name": "Terminal-Bench 4.1",
       "score": 44.2,
-      "setting": "max effort; 330 trials, 95% interval +/-3.4; run dated 2026-12-02; submitter not stated",
+      "setting": "max effort; 330 trials, 95% interval +/-3.4; run dated 2026-12-02; the board does not name who ran the row; no row on the 4.0 board",
       "harness": "Claude Code",
       "measured_by": "independent",
       "source": "tb41",
@@ -375,6 +375,13 @@
       "url": "https://goremy.ai/blog/articles/glm-5-4-first-look-testing",
       "read": "2026-12-22",
       "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "tb40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
       "quote": null
     }
   ],

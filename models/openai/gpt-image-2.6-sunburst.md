@@ -21,7 +21,6 @@ sources:
   - https://artificialanalysis.ai/image/leaderboard/text-to-image
   - https://artificialanalysis.ai/image/leaderboard/editing
   - https://arena.ai/leaderboard/image/text-to-image
-  - https://arena.ai/leaderboard/image-edit
   - https://frameloop.ai/research/gpt-image-2-6-vs-2-5-comprehensive-benchmark
   - https://overchat.ai/ai-hub/gpt-image-2-6-vs-gpt-image-2-5
 ---
@@ -54,12 +53,12 @@ per-token prices. L [model-page, prompting-guide, changelog, pricing]
 | Reasoning control | effort: low, medium, high (default high) |
 | Price | $8 in / $30 out per Mtok; cached input $2; The numbers are image-token rates, standard tier; text tokens are $5 in and $1.25 cached; no text output rate is listed [pricing]. The pricing page also lists Batch at half these rates, while the model page says the Batch endpoint is not supported [pricing] [model-page]. The pages read limit cached rates to Responses API use for GPT Image 2 and 2.5 and do not say how caching applies to 2.6 [pricing]. Output-only estimates per image from the formula in the script of the guide calculator, the same for Sunburst and Flare [token-calculator]: 1024x1024 low $0.025 (824 tokens), medium $0.043 (1,449), high $0.053 (1,756), xhigh $0.094 (3,122), max $0.211 (7,024); 1024x1536 or 1536x1024 low $0.020 (664), medium $0.034 (1,132), high $0.041 (1,372), xhigh $0.074 (2,459), max $0.165 (5,488). Input tokens are extra, and each streamed partial image adds 100 output tokens [image-guide]. |
 | Key benchmarks | none recorded |
-| Other benchmarks | AA-Image-T2I v2.1 (Elo): 1266 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1253 to 1279; 6,265 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-t2i](https://artificialanalysis.ai/image/leaderboard/text-to-image); AA-Image-Editing v2.1 (Elo): 1213 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1201 to 1225; 7,925 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-edit](https://artificialanalysis.ai/image/leaderboard/editing); Arena Text-to-Image (Elo, board of 2026-12-16): 1415 (labelled Medium quality; rank 2; no interval or model vote count retrieved; median cost per image $0.05 as shown, Arena blind pairwise votes; rows read through a fetch summary after a direct 403, independent) [arena-t2i](https://arena.ai/leaderboard/image/text-to-image); Arena Single-Image Edit (Elo, board of 2026-12-16): 1480 (labelled Medium quality; rank 3; no interval or model vote count retrieved; median cost per image $0.05 as shown, Arena blind pairwise votes; rows read through a fetch summary after a direct 403, independent) [arena-edit](https://arena.ai/leaderboard/image-edit) |
+| Other benchmarks | AA-Image-T2I v2.1 (Elo): 1266 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1253 to 1279; 6,265 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-t2i](https://artificialanalysis.ai/image/leaderboard/text-to-image); AA-Image-Editing v2.1 (Elo): 1213 (quality max; prompts prefixed to ask for a square image; complexity not stated; 95% interval 1201 to 1225; 7,925 samples, Artificial Analysis blind pairwise votes, OpenAI Images API, independent) [aa-edit](https://artificialanalysis.ai/image/leaderboard/editing); Arena Text-to-Image (Elo, board of 2026-12-16): 1415 (labelled Medium quality; rank 2; no interval or model vote count returned; median cost per image $0.05 as shown, Arena blind pairwise votes; row read through a page-summary tool, not the raw page, independent) [arena-t2i](https://arena.ai/leaderboard/image/text-to-image) |
 | Prompting guides | [developers.openai.com/api/docs/guides/image-prompting](https://developers.openai.com/api/docs/guides/image-prompting); [developers.openai.com/api/docs/guides/image-generation](https://developers.openai.com/api/docs/guides/image-generation) |
 | System card | [deploymentsafety.openai.com/chatgpt-images-2-6](https://deploymentsafety.openai.com/chatgpt-images-2-6) |
 | Model page | [developers.openai.com/api/docs/models/gpt-image-2.6-sunburst](https://developers.openai.com/api/docs/models/gpt-image-2.6-sunburst) |
 | Card checked | 2026-12-22 |
-| Not found | context_window: the maker publishes no token window for this image model; the Image API reference limits a generation or edit prompt to 32,000 characters and a standard edit to 16 input images; max_output: the maker publishes no output token limit; output is bounded by the size rules and by 1 to 10 images per request; SWE-Bench Pro (Scale, public V2): not applicable to an image model; Terminal-Bench 4.0: not applicable to an image model; Artificial Analysis Intelligence Index: not applicable to an image model; Artificial Analysis Coding Agent Index: not applicable to an image model; METR 50% time horizon: not applicable to an image model |
+| Not found | context_window: the maker publishes no token window for this image model; the Image API reference limits a generation or edit prompt to 32,000 characters and a standard edit to 16 input images; max_output: the maker publishes no output token limit; output is bounded by the size rules and by 1 to 10 images per request (1 for SVG); SWE-Bench Pro (Scale, public V2): not applicable to an image model; Terminal-Bench 4.0: not applicable to an image model; Artificial Analysis Intelligence Index: not applicable to an image model; Artificial Analysis Coding Agent Index: not applicable to an image model; METR 50% time horizon: not applicable to an image model |
 <!-- card:end -->
 
 ## How to instruct it
@@ -138,19 +137,20 @@ comparing higher settings for final assets; medium or high for small text, dense
 
 ### Output: format, length, tone
 
-- **Size.** `auto` (default), the recommended `1024x1024`, `1536x1024` and `1024x1536`, or a custom
-  `WIDTHxHEIGHT`: both edges multiples of 16 and at most 3840, aspect ratio from 1:3 to 3:1, and 655,360 to
-  8,294,400 pixels in total. The pages mark sizes above `2560x1440` as experimental for 2.5 and do not say that of
-  2.6. L [image-guide, ref-generate]
+- **Size, still images.** `size` is `auto` (default), the recommended `1024x1024`, `1536x1024` or `1024x1536`, or a
+  custom `WIDTHxHEIGHT`: both edges multiples of 16 and at most 3840, aspect ratio from 1:3 to 3:1, and 655,360 to
+  8,294,400 pixels in total. GIF has its own size limits (below). The pages mark sizes above `2560x1440` as
+  experimental for 2.5 and do not say that of 2.6. L [image-guide, ref-generate]
 - **Format.** `png` (default), `jpeg` or `webp`, returned as base64. `output_compression` (0 to 100) applies to
   JPEG and WebP. JPEG is faster than PNG. L [image-guide]
-- **Count.** `n` is 1 to 10 on generations and edits, default 1. L [ref-generate, ref-edit]
-- **Transparency.** Set `background` to `transparent` with PNG or WebP output, ask for an isolated subject in the
-  prompt, and ask for no backdrop, shadow or checkerboard, which the model could otherwise draw. Check the decoded
-  alpha channel. Repeat the requirement on later edits. L [prompting-guide, image-guide]
+- **Count.** `n` is 1 to 10 on generations and edits, default 1. SVG output requires `n` of 1. L [ref-generate, ref-edit]
+- **Background.** `background` is `auto` (default), `opaque` or `transparent`. For `transparent`, use PNG or WebP
+  output L [image-guide, ref-generate], or SVG (project access) L [prompting-guide]. Ask in the prompt for an isolated
+  subject with no backdrop, shadow or checkerboard, which the model could otherwise draw. For PNG or WebP, check the
+  decoded alpha channel. Repeat the requirement on later edits. L [prompting-guide]
 - **Streaming.** `stream` with `partial_images` from 0 to 3. Fewer partials may arrive if the final image is fast.
-  Each partial adds 100 image output tokens. This is stated for GPT Image models, with 2.5 examples. L
-  [image-guide, ref-generate]
+  Each partial adds 100 image output tokens. This is stated for GPT Image models, with 2.5 examples. No streaming or
+  partial images with SVG or GIF output. L [image-guide, ref-generate]
 - **SVG.** `output_format: "svg"` on generations or edits, subject to project access. An edit needs a PNG, JPEG or
   WebP input. The API first makes a reference image (its detail set by `quality`, its planning by `complexity`),
   then an author model writes static vector code with no scripts, external resources or embedded rasters. `n` must
@@ -158,11 +158,19 @@ comparing higher settings for final assets; medium or high for small text, dense
   author model and `svg.reasoning.effort` sets its effort; otherwise omit `svg`. You pay the image model for the
   reference and the author model for its tokens. L [image-guide, ref-generate]
 - **GIF.** `output_format: "gif"`. The API reference says it needs access to a GIF preview for the model; the guide's
-  GIF section does not mention that gate. `frame_count` 2 to 16 (default 9), `frame_duration_ms` 20 to 2000
-  (default 200, rounded to 10 ms), `size` `auto` or multiples of 16 per frame. Frames, size and `n` share the pixel
-  budget. No streaming, partial images, masks or custom compression. In the prompt give the subject, the motion, a
-  starting pose to return to, whether the camera moves, and ask for a smooth loop. Reference stills go to the edits
-  endpoint. L [image-guide, prompting-guide, ref-generate]
+  GIF section does not mention that gate. No streaming, partial images, masks or custom compression. In the prompt give
+  the subject, the motion, a starting pose to return to, whether the camera moves, and ask for a smooth loop. Reference
+  stills go to the edits endpoint. L [image-guide, prompting-guide, ref-generate, ref-edit]
+
+| GIF field | Values |
+| --- | --- |
+| `frame_count` | 2 to 16, default 9 |
+| `frame_duration_ms` | Default 200, rounded to 10 ms. The guide gives 20 to 2000. Both method references give a minimum of 20 and an encoded cap of 655,350 ms per frame. Acceptance above 2000 is UNVERIFIED |
+| `size` (each frame) | `auto` (default), or `WIDTHxHEIGHT` with positive multiples of 16 |
+
+The still-image pixel range does not carry over: OpenAI's GIF example uses `512x512`, below 655,360 pixels. A GIF must
+fit the model's GIF size limits, and frames, frame size and `n` share a total pixel budget; the pages read give no
+number for either. L [image-guide, prompting-guide, ref-generate, ref-edit]
 
 ### Tools and agents
 
@@ -190,9 +198,15 @@ Not applicable. The response holds base64 image data, or base64 SVG bytes, and a
 
 ### Images, audio, other inputs
 
-Images enter through the edits endpoint as uploads, HTTPS or data URLs, or file ids, up to
-16 in a standard edit. Edits cover changing an image, building a new one from references, and regional changes. L
+Images enter through the edits endpoint, up to 16 in a standard edit. The field name depends on the body type: L
 [ref-edit, image-guide]
+
+| Request body | Input images |
+| --- | --- |
+| JSON | `images`, an array of objects with `image_url` (HTTPS or data URL) or `file_id` |
+| Multipart | `image` file upload; the curl examples repeat `image[]` for several files |
+
+Edits cover changing an image, building a new one from references, and regional changes. L [image-guide]
 
 **Edit prompts.** OpenAI's advice, all in the prompt: L [prompting-guide]
 
@@ -202,6 +216,10 @@ Images enter through the edits endpoint as uploads, HTTPS or data URLs, or file 
   moves where.
 - For clothing swaps, fix face, features, body shape, pose and hair, allow only the garments to change, and ask for
   matching light and shadow.
+- To carry a style over, say what the reference supplies (its palette, texture or medium) and describe the new subject
+  on its own.
+- To put a person into a new scene, state which facial features and proportions stay, then describe the new framing,
+  gaze, lighting and how the person interacts with the scene.
 - For translation, name the target language and forbid other changes, then look for untranslated words.
 - For a sketch-to-photo render, preserve layout, proportion and perspective and forbid new elements or text.
 - Omit `input_fidelity`; it is a legacy control. L [prompting-guide, ref-edit]
@@ -214,13 +232,15 @@ into the original. L [prompting-guide]
 The Image API can also carry state between turns. It aims to preserve faces and product shape, without a guarantee,
 and the extra input tokens raise the cost of each turn. L [image-guide]
 
-- **Stored edits** (where the organisation has access). Send the first edit as JSON with `store: true`, then pass
-  the last response's `x-request-id` as `previous_request_id` with a new prompt and no `images`. Where stored edits
-  are enabled, eligible first JSON edits on Sunburst and follow-ups are saved by default; `store: false` opts out.
-  The ids of a sequence expire 30 days after the first save. The guide names Sunburst, not Flare, for default
-  saving. L [image-guide, ref-edit]
-- **Zero Data Retention.** `store` and `previous_request_id` are ignored. Take `data[0].encrypted_edit_state`, and
-  send it back unchanged with the matching image. This needs `n` of 1, PNG, JPEG or WebP, no streaming, partials,
+- **Stored edits** (where the organisation has access). Send the first edit as JSON with `store: true`. To continue,
+  send JSON to the same endpoint in the same project with `previous_request_id` set to the `x-request-id` response
+  header of the latest **saved** edit, plus a new `prompt` and no `images`. Without `model`, a continuation uses the
+  stored edit's model. Where stored edits are enabled, eligible first JSON edits on Sunburst and follow-ups are saved by
+  default; `store: false` opts out. The ids of a sequence expire 30 days after the first save. The guide names Sunburst,
+  not Flare, for default saving. L [image-guide, ref-edit]
+- **Zero Data Retention.** `store` and `previous_request_id` are ignored. Take `data[0].encrypted_edit_state` from a
+  generation or edit, and send it back unchanged as `encrypted_edit_state` with the matching image (`images` in JSON;
+  in multipart, the `image` file plus a text field). This needs `n` of 1, PNG, JPEG or WebP, no streaming, partials,
   masks or markup, and the same organisation, project and region. One reference image may follow the edited image and
   must be resent each time. L [image-guide]
 
@@ -234,18 +254,20 @@ the photo. Each may hold at most 16,777,216 pixels, and the overlay at most 50 M
 and that the marks must be removed. Do not combine `markup` with `mask`. Markup costs nothing extra. The guide
 directs Responses API users to masks for regional edits. L [image-guide, ref-edit]
 
-**Moderation.** `moderation` is `auto` (default) or `low` (less restrictive). A blocked request returns
-`image_generation_user_error` with code `moderation_blocked`, sometimes with `moderation_details`: the stage
-(`input`, `output` or `unknown`) and coarse categories such as `harassment` or `violence`. Change the prompt or
-inputs before retrying, show end users a generic message, and keep the details for logs. L [image-guide]
+**Moderation.** `moderation` is `auto` (default) or `low` (less restrictive). A blocked request returns an `error`
+object with `type` `image_generation_user_error` and `code` `moderation_blocked`; branch on `error.code`.
+`error.moderation_details` is optional. It holds `moderation_stage` (`input`, `output` or `unknown`) and `categories`,
+an array of coarse labels such as `harassment` or `violence`. Change the prompt or inputs before retrying, show end
+users a generic message, and keep the details for logs. L [image-guide]
 
 ### Sampling and API parameters
 
 No temperature, top-p or seed is documented. `style` and `response_format` are legacy fields for
 retired models. The fields that matter are `model`, `prompt`, `quality`, `complexity`, `size`, `background`,
-`output_format`, `output_compression`, `n`, `moderation`, `stream`, `partial_images`, and on edits `images`,
-`mask`, `markup`, `store` and `previous_request_id`. The edit reference gives Sunburst as the default model;
-generation asks for an explicit model. L [ref-generate, ref-edit]
+`output_format`, `output_compression`, `n`, `moderation`, `stream`, `partial_images`, and on edits `images`
+(multipart `image`), `mask`, `markup`, `store`, `previous_request_id` and `encrypted_edit_state`. The edit reference
+makes Sunburst the default model of a new edit (a stored continuation keeps its own); generation asks for an explicit
+model. L [ref-generate, ref-edit]
 
 **Cost and latency.** Rates per million tokens: image input $8 ($2 cached), image output $30, text input $5 ($1.25
 cached). The pricing page lists Batch at half, and both 2.6 model pages say Batch is not supported; treat Batch as
@@ -289,9 +311,8 @@ and `chatgpt-image-latest`, 2026-12-01, has passed. OpenAI names the two 2.6 mod
 **Sunburst or Flare.** Start with Flare when response time matters most, Sunburst when detail, layout or edit
 accuracy decides whether the image is usable. If Sunburst passes, try Flare with the same inputs. Token rates and
 calculator estimates are the same, though the guide also says models can use different token counts at one quality
-setting. Arena's median cost per image is lower for Flare ($0.02 to $0.03 against
-$0.05), and no source read measures Flare's token use. L [prompting-guide, pricing, token-calculator]; M
-[arena-t2i, arena-edit]
+setting. Arena's text-to-image board shows a lower median cost per image for Flare ($0.02 against $0.05), and no source
+read measures Flare's token use. L [prompting-guide, pricing, token-calculator]; M [arena-t2i]
 
 ## What the system card reports
 
@@ -316,7 +337,7 @@ complexity settings tested.
 The overall differences for Sunburst are not marked significant. Sunburst categories where the unblocked share rose
 numerically: political (1.07% to 2.14%), abuse (0.86% to 1.72%) and hate (0.54% to 0.72%). Wrongdoing stayed at
 4.12%, and self-harm fell from 5.28% to 4.15%. The card finds no category with a significant rise after moderation. Flare's figures,
-including its one significant decline, are in [its file](gpt-image-2.6-flare.md).
+including its significant decline in safe generation, are in [its file](gpt-image-2.6-flare.md).
 
 **GIF safeguards (section 3.2.2, pages 6 to 7).** GIFs can carry harm through motion, so GIF rules block some
 categories more widely than still-image rules. Recall on a targeted set of violating GIFs, not split by model and
@@ -351,17 +372,20 @@ All of this is class A: small tests run days after launch.
 
 - **One-reviewer comparison with 2.5** (224 API calls and 163 images across all variants, 5 to 6 November, calls
   through more than one API). Blind preference pairs went 21 to 2.5 and 16 to 2.6, with 8 ties or both unusable;
-  Sunburst-only pairs went 16 to 9 for 2.5, and the author calls the margin small. 2.6 kept a referenced person's
-  outfit in 12 of 12 new scenes against 3 of 6 for 2.5 (Sunburst only); the prompts did not ask to keep it, and the author
-  calls 2.5's changes a looser reading, not an error. The four-step edit chains returned an image at each step (16 of 16
-  for 2.6 Sunburst, 8 of 8 for 2.5 Sunburst). A [frameloop]
+  Sunburst-only pairs went 16 to 9 for 2.5, and the author calls the margin small. Each 2.5 image was used twice, once
+  against 2.6 at `medium` quality (12 to 7 for 2.5) and once at `high` (9 to 9), so the 45 pairs are not 45 independent
+  votes. The author says 2.5 had no quality setting in these pairs; its images are listed as default quality. 2.6 kept a
+  referenced person's outfit in 12 of 12 new scenes against 3 of 6 for 2.5 (Sunburst only); the prompts did not ask to
+  keep it, and the author calls 2.5's changes a looser reading, not an error. The four-step edit chains returned an image
+  at each step (16 of 16 for 2.6 Sunburst, 8 of 8 for 2.5 Sunburst). A [frameloop]
 - **Over-blocking.** In the same test, 2.6 (both variants) blocked 21 of 25 tries at one prompt for a fitness selfie
   in sportswear, while 2.5 made all 4. With lowest moderation, Sunburst made 1 of 4. When a reason came back, it was
   an output-stage sexual flag. One prompt does not give a rate. A [frameloop]
 - **SVG with text failed.** All 19 calls that asked for lettering returned a server error; 5 without text worked.
   GIF calls worked 9 of 9. A [frameloop]
-- **Speed.** Sunburst median 26.9 s at medium and 41.3 s at high quality (10 images each, network time included),
-  about 10 s slower than 2.5 Sunburst in same-setting single runs. A [frameloop]
+- **Speed.** Sunburst median 26.9 s at medium and 41.3 s at high quality (10 images each, network time included).
+  A separate speed comparison, not part of the preference test (same API and settings, one image per cell), found it
+  about 10 s slower than 2.5 Sunburst. A [frameloop]
 - **Marked edits.** In a single-run test with four marked changes, only 2.6 Sunburst completed all four, and it also
   removed an unmarked coffee table, as 2.5 Sunburst did. A [overchat]
 
@@ -375,12 +399,14 @@ What exists is pairwise preference voting. Elo values from the two sites are on 
 | Artificial Analysis text-to-image v2.1 | `max` | 1266 (1253 to 1279) | 1st | none |
 | Artificial Analysis editing v2.1 | `max` | 1213 (1201 to 1225) | 2nd | MAI-Image-2.7, 1220 |
 | Arena text-to-image, 2026-12-16 | `medium` | 1415 | 2nd | 2.5 Sunburst, 1428 |
-| Arena single-image edit, 2026-12-16 | `medium` | 1480 | 3rd | 2.5 Sunburst, 1518; 2.5 Flare, 1485 |
 
-M [aa-t2i, aa-edit, arena-t2i, arena-edit] Intervals overlap among the leading editing models on Artificial
-Analysis, which prefixes prompts to force square output. Arena's 2.5 entries carry no quality label, and no intervals were
-retrieved. A direct request to Arena returned 403, so its rows were read through a fetch summary. The two sites disagree on whether 2.6 beats 2.5 Sunburst; quality setting differs between them, and no
-source isolates it as the cause. The launch post publishes no capability benchmark for the model. L [announcement]
+M [aa-t2i, aa-edit, arena-t2i] Intervals overlap among the leading editing models on Artificial Analysis, which prefixes
+prompts to force square output. Arena's rows were read through a page-summary tool, which returned no intervals or
+per-model vote counts (board total: 7,395,175 votes, 90 models). Its 2.5 entries carry no quality label. An earlier
+reading of the [Arena single-image edit board](https://arena.ai/leaderboard/image-edit) is UNVERIFIED: the page could
+not be read on 2026-12-22, so its figures are not repeated here. The two sites disagree on whether 2.6 beats 2.5
+Sunburst at text-to-image; quality setting differs between them, and no source isolates it as the cause. The launch post
+publishes no capability benchmark for the model. L [announcement]
 
 ## Open questions
 
@@ -414,6 +440,5 @@ source isolates it as the cause. The launch post publishes no capability benchma
 | aa-t2i | https://artificialanalysis.ai/image/leaderboard/text-to-image | M | 2026-12-22 |
 | aa-edit | https://artificialanalysis.ai/image/leaderboard/editing | M | 2026-12-22 |
 | arena-t2i | https://arena.ai/leaderboard/image/text-to-image | M | 2026-12-22 |
-| arena-edit | https://arena.ai/leaderboard/image-edit | M | 2026-12-22 |
 | frameloop | https://frameloop.ai/research/gpt-image-2-6-vs-2-5-comprehensive-benchmark | A | 2026-12-22 |
 | overchat | https://overchat.ai/ai-hub/gpt-image-2-6-vs-gpt-image-2-5 | A | 2026-12-22 |

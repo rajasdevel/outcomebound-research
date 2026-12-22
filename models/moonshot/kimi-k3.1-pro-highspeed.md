@@ -14,6 +14,7 @@ sources:
   - https://platform.kimi.ai/docs/guide/response_format (read 2026-12-22)
   - https://platform.kimi.ai/docs/guide/context-caching (read 2026-12-22)
   - https://platform.kimi.ai/docs/guide/prompt-best-practice (read 2026-12-22)
+  - https://platform.kimi.ai/docs/guide/use-partial-mode-feature-of-kimi-api (read 2026-12-22)
   - https://platform.kimi.ai/docs/api/chat (read 2026-12-22)
   - https://platform.kimi.ai/docs/api/messages (read 2026-12-22)
   - https://platform.kimi.ai/docs/api/responses (read 2026-12-22)
@@ -28,6 +29,7 @@ sources:
   - https://artificialanalysis.ai/models/kimi-k3-1-pro/providers (read 2026-12-22)
   - https://artificialanalysis.ai/agents/coding-agents (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
   - https://www.vals.ai/models/kimi_kimi-k3.1-pro (read 2026-12-22)
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
   - https://metr.org/time-horizons/ (read 2026-12-22)
@@ -68,7 +70,7 @@ speed, at twice the input and output price. Moonshot presents it for more respon
 | System card | unknown |
 | Model page | [platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) |
 | Card checked | 2026-12-22 |
-| Not found | weights: no separate Highspeed checkpoint found among Moonshot's newest Hugging Face repositories, and no Moonshot source says which weights the endpoint serves beyond calling it a variant of K3.1 Pro; an aggregator lists the route as mxfp4 [openrouter].; system_card: none found; the launch post's cybersecurity section names K3.1 Pro only.; SWE-Bench Pro (Scale, public V2): no Highspeed row found.; Terminal-Bench: no result for this endpoint found on tbench.ai, Vals or in Moonshot's tables; Pro scores are not copied.; Artificial Analysis Intelligence Index: no score for the Highspeed endpoint; the model-page score is Moonshot's standard endpoint.; Artificial Analysis Coding Agent Index: no Highspeed row.; METR 50% time horizon: no Highspeed result found. |
+| Not found | weights: no separate Highspeed checkpoint found among Moonshot's newest Hugging Face repositories, and no Moonshot source says which weights the endpoint serves beyond calling it a variant of K3.1 Pro; an aggregator lists the route as mxfp4 [openrouter].; system_card: none found; the launch post's cybersecurity section names K3.1 Pro only.; SWE-Bench Pro (Scale, public V2): no Highspeed row found.; Terminal-Bench: no row for this endpoint on the tbench.ai 4.0 or 4.1 board, and no result found on Vals or in Moonshot's tables; Pro scores are not copied.; Artificial Analysis Intelligence Index: no score for the Highspeed endpoint; the model-page score is Moonshot's standard endpoint.; Artificial Analysis Coding Agent Index: no Highspeed row.; METR 50% time horizon: no Highspeed result found. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -85,13 +87,16 @@ L [models].
 
 ### Reasoning and effort
 
-`low`, `high` and `max`, default `max`; thinking cannot be turned off. Return the whole assistant message on the
-next turn. Moonshot says lower levels reduce latency and token use. No source scores or times this endpoint by level.
+`low`, `high` and `max`, default `max`; thinking cannot be turned off. Return the model's whole turn on the next
+request; the field names differ by protocol (see Tools and agents). Moonshot says lower levels reduce latency and token
+use. No source scores or times this endpoint by level.
 L [parameters] [troubleshooting]. See [effort](kimi-k3.1-pro.md#reasoning-and-effort).
 
 ### Output: format, length, tone
 
-Same controls: `max_completion_tokens` (default 131,072, up to 1,048,576), stop strings and Partial Mode. Stream
+Same controls: `max_completion_tokens` (default 131,072, up to 1,048,576), stop strings and Partial Mode. The Partial
+Mode guide's examples use Pro and say to swap in this id as `model`; its behaviour on this endpoint is UNVERIFIED. L
+[partial]. Stream
 the reply: reasoning still arrives before the answer, and the measured wait for the first answer token at `max` is
 about 40 seconds. L [chat-api], M [aa-providers].
 
@@ -99,7 +104,9 @@ about 40 seconds. L [chat-api], M [aa-providers].
 
 The Chat Completions schema covers both K3.1 ids with one definition, and the Messages and Responses pages list both.
 Tool choice, strict functions, dynamic loading and repeated-call handling are as on
-[Pro](kimi-k3.1-pro.md#tools-and-agents). L [chat-api] [messages-api] [responses-api].
+[Pro](kimi-k3.1-pro.md#tools-and-agents). The replay format differs by protocol: Chat Completions, Responses and
+Messages use different fields for reasoning, tool results and call ids
+([table](kimi-k3.1-pro.md#history-and-tool-results-by-protocol)). L [chat-api] [messages-api] [responses-api].
 
 ### Coding
 
@@ -110,14 +117,19 @@ Kimi Code, among other places. L [models] [launch].
 
 ### Long context and retrieval
 
-The window is 1,048,576 tokens and caching works as on Pro, at different write prices: $4.00 per million tokens for
+The window is 1,048,576 tokens, shared by input and output. If input plus `max_completion_tokens` exceeds it, Chat
+Completions lowers the output limit for that request; the input alone must be below the window. L [chat-api]. Caching
+works as on Pro, at different write prices: $4.00 per million tokens for
 5 minutes and $8.00 for one hour. A cache hit costs $0.20, the same as on Pro. L [pricing] [models].
 See [long context](kimi-k3.1-pro.md#long-context-and-retrieval).
 
 ### Structured output
 
-Same `json_schema` and `json_object` interface and cautions as [Pro](kimi-k3.1-pro.md#structured-output). No source
-measures schema reliability for this endpoint. L [chat-api].
+The fields and cautions are those of [Pro](kimi-k3.1-pro.md#structured-output): `response_format` (Chat Completions),
+`text.format` (Responses) and `output_config.format` (Messages). With `json_object` the prompt must ask for JSON. No
+source measures schema reliability for this endpoint. Moonshot states that Partial Mode works with simple
+`json_schema` output for `kimi-k3.1-pro` and `kimi-k3`; the combination on this id is UNVERIFIED. L [chat-api]
+[format] [partial].
 
 ### Images, audio, other inputs
 
@@ -175,7 +187,8 @@ No practitioner report specific to this id was found.
 ## Benchmarks
 
 The endpoint measurements above are the independent results. There is no row for this id from SWE-Bench Pro,
-Terminal-Bench, the Artificial Analysis Intelligence or Coding Agent indices, or METR. M [aa] [aa-coding] [tbench]
+Terminal-Bench (neither the tbench.ai 4.0 nor the 4.1 board), the Artificial Analysis Intelligence or Coding Agent
+indices, or METR. M [aa] [aa-coding] [tbench] [tbench40]
 [vals] [swe] [metr]. Moonshot's benchmark tables report K3.1 Pro only. L [hf-card]. For those scores, with their
 harnesses, see [Pro benchmarks](kimi-k3.1-pro.md#benchmarks).
 
@@ -202,6 +215,7 @@ All read 2026-12-22. L is maker or vendor, M independent measurement, A practiti
 - [format] <https://platform.kimi.ai/docs/guide/response_format> (L).
 - [caching] <https://platform.kimi.ai/docs/guide/context-caching> (L).
 - [prompt-guide] <https://platform.kimi.ai/docs/guide/prompt-best-practice> (L).
+- [partial] <https://platform.kimi.ai/docs/guide/use-partial-mode-feature-of-kimi-api> (L).
 - [chat-api] <https://platform.kimi.ai/docs/api/chat> (L).
 - [messages-api] <https://platform.kimi.ai/docs/api/messages> (L).
 - [responses-api] <https://platform.kimi.ai/docs/api/responses> (L).
@@ -216,6 +230,7 @@ All read 2026-12-22. L is maker or vendor, M independent measurement, A practiti
 - [aa-providers] <https://artificialanalysis.ai/models/kimi-k3-1-pro/providers> (M).
 - [aa-coding] <https://artificialanalysis.ai/agents/coding-agents> (M).
 - [tbench] <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (M).
+- [tbench40] <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (M).
 - [vals] <https://www.vals.ai/models/kimi_kimi-k3.1-pro> (M).
 - [swe] <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (M).
 - [metr] <https://metr.org/time-horizons/> (M).

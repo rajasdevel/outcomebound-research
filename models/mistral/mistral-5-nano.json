@@ -16,7 +16,7 @@
     "Self-hosted preview weights"
   ],
   "context_window": 1000000,
-  "max_output": 256000,
+  "max_output": null,
   "modalities": {
     "input": [
       "text",
@@ -34,7 +34,7 @@
       "high",
       "max"
     ],
-    "default": "high"
+    "default": null
   },
   "pricing_usd_per_mtok": {
     "input": 0.105,
@@ -291,12 +291,21 @@
       "read": "2026-12-22",
       "kind": "L",
       "quote": null
+    },
+    {
+      "id": "tb41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
   "unknown": [
     "SWE-Bench Pro: Scale's public V2 leaderboard page showed no Mistral 5 row on 2026-12-22",
-    "Terminal-Bench 4.0: neither the Artificial Analysis nor the tbench.ai 4.0 page named a Mistral 5 model; the runs found use 4.1",
-    "METR: the time-horizons page named no Mistral 5 model on 2026-12-22"
+    "Terminal-Bench 4.0: no Mistral 5 row on the tbench.ai 4.0 or 4.1 board as rendered in a browser, or on Artificial Analysis's 4.0 page; the runs found use 4.1 in other harnesses",
+    "METR: the time-horizons page named no Mistral 5 model on 2026-12-22",
+    "max_output: Mistral's model page says 256K and gives no integer; OpenRouter's 262,144 is a router route",
+    "reasoning.default: the hosted default is UNVERIFIED. Self-hosted, the weights card and tokenizer file say high and the README of Mistral's vLLM fork says low when the field is omitted"
   ]
 }

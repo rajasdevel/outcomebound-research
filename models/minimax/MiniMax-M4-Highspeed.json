@@ -14,7 +14,7 @@
     "US hosting by partners (api-us.minimax.io, pay-as-you-go)"
   ],
   "context_window": 1000000,
-  "max_output": 256000,
+  "max_output": null,
   "modalities": {
     "input": [
       "text",
@@ -46,8 +46,7 @@
   "benchmarks": [],
   "prompting_guides": [
     "https://platform.minimax.io/docs/guides/text-generation.md",
-    "https://platform.minimax.io/docs/guides/text-models-matrix.md",
-    "https://platform.minimax.io/docs/m-plan/model-pairing-guide.md"
+    "https://platform.minimax.io/docs/guides/text-models-matrix.md"
   ],
   "system_card": null,
   "model_page": "https://platform.minimax.io/docs/guides/models-intro",
@@ -247,17 +246,24 @@
       "read": "2026-12-22",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "neurohive",
+      "url": "https://neurohive.io/en/news/minimax-m4-highspeed-api-speed-pricing/",
+      "read": "2026-12-22",
+      "kind": "A",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
   "unknown": [
     "weights: MiniMax announces open weights for M4; the pages read say nothing about weights or a licence for this Highspeed id",
-    "released: the December 3 release entry names M4 only; two outlets date a MiniMax launch announcement of Highspeed to 14 and 15 December, and no MiniMax page read states a date",
-    "system_card: MiniMax publishes no system card for M4 or for this id",
-    "max_output: MiniMax publishes 256K and no integer; 256000 is the decimal reading",
+    "released: no MiniMax page read states a date and the December 3 release entry names M4 only. Longbridge reports MiniMax's announcement and API opening on 14 December, Beijing time, and the id of the launch post [neurohive] encodes 23:07 that day (our decoding); KuCoin's 15 December dates a later report",
+    "system_card: no MiniMax system card or safety report for M4 or for this id was found",
+    "max_output: MiniMax publishes 'Max 256K' and no integer",
     "benchmarks: no maker or independent result was found under this id; MiniMax-M4 results are not copied here",
     "SWE-Bench Pro: no row for this id on Scale's public V2 leaderboard",
-    "Terminal-Bench 4.0: no row for this id on the tbench.ai 4.0 board as rendered in a browser (its static HTML carries the 4.1 data)",
+    "Terminal-Bench 4.0: no row for this id on the tbench.ai 4.0 or 4.1 board as rendered in a browser",
     "Artificial Analysis Intelligence Index: no result for this id; the MiniMax-M4 provider page lists no Highspeed endpoint",
     "Artificial Analysis Coding Agent Index: no row for this id on the coding-agent page",
     "METR 50% time horizon: no result for this id"

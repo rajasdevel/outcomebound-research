@@ -29,6 +29,10 @@ sources:
   - https://artificialanalysis.ai/evaluations/terminalbench-4-0
   - https://artificialanalysis.ai/methodology/intelligence-benchmarking
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://deepmind.google/models/model-cards/gemini-helium/
+  - https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf
+  - https://aistudio.google.com/docs/prompting-strategies.md
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
@@ -56,11 +60,11 @@ with no shutdown date announced. [card, guide, changelog, deprecations]
 | Access | Gemini API (free and paid tiers); Google AI Studio (all tiers) [launch]; Google Antigravity (paid Google AI Pro or Ultra) [launch]; Gemini app, Google Search and Gemini in Google Sheets [launch]; Gemini platform on Google Cloud, also called Agent Platform on its pages (GA; global, us and eu) [cloud]; Antigravity agent in Gemini Managed Agents (default model) [antigravity] |
 | Context window | 1,048,576 tokens |
 | Max output | 1,048,576 tokens |
-| Modalities | input text, image, video, audio, pdf; output text |
+| Modalities | input text, image, video, audio, document; output text |
 | Reasoning control | effort: low, medium, high, xhigh (default high) |
 | Price | $1.5 in / $7.5 out per Mtok; cached input $0.075; Gemini API standard paid rate; free tier also offered. Batch and Flex 0.75 / 3.75 / 0.0375. Priority 2.70 / 13.50 / 0.135. Output includes thinking. Implicit caching only; from 2027-01-12 cache writes cost 1.25x input. [pricing] [caching] |
 | Key benchmarks | Terminal-Bench 4.0: 53.5 (xhigh; 66 tasks, pass@1 averaged over three repeats, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Terminal-Bench 4.1: 55.1 (xhigh; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Terminal-Bench 4.0: 54.0 (high; 66 tasks, pass@1 averaged over three repeats, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-tb4](https://artificialanalysis.ai/evaluations/terminalbench-4-0); Terminal-Bench 4.1: 56.1 (high; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Terminal-Bench 4.0: 29.3 (medium; 66 tasks, pass@1 averaged over three repeats, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Terminal-Bench 4.1: 28.3 (medium; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Terminal-Bench 4.0: 6.6 (low; 66 tasks, pass@1 averaged over three repeats, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Terminal-Bench 4.1: 6.6 (low; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 60.1 (xhigh; three attempts per task, read from page data, Antigravity CLI 1.5.8, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 59.1 (high; three attempts per task, read from page data, Antigravity CLI 1.5.8, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Terminal-Bench 4.1: 56.4 (high; public board, 330 trials, 95% interval plus or minus 3.0 points; the board lists Google as agent and model organisation and does not say who ran the row; read from page data, Antigravity CLI, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 57.0 (high; 5 attempts, average reward, cheating-adjusted, mini-swe-agent with vision, maker) [eval](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf); Terminal-Bench-Science 0.1: 51.4 (xhigh; 5 attempts, average reward, mini-swe-agent with vision, maker) [eval](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf); Artificial Analysis Intelligence Index (v5.1): 49.9 (xhigh; page shows the integer, decimal read from page data, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Artificial Analysis Intelligence Index (v5.1): 46.8 (high; page shows the integer, decimal read from page data, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Artificial Analysis Intelligence Index (v5.1): 36.0 (medium; page shows the integer, decimal read from page data, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Artificial Analysis Intelligence Index (v5.1): 22.0 (low; page shows the integer, decimal read from page data, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-hydrogen); Artificial Analysis Coding Agent Index (v2.1): 52.3 (xhigh; three attempts per task, read from page data, Antigravity CLI 1.5.8, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Artificial Analysis Coding Agent Index (v2.1): 50.4 (high; three attempts per task, read from page data, Antigravity CLI 1.5.8, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
-| Other benchmarks | SWE-sweep: 13.5 (xhigh (the highest setting); subtask-weighted reward, safety filters on, Antigravity CLI 1.4.8, maker) [eval](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf); Agents' Last Exam v1.1: 71.6 (xhigh; averaged rubric score, safety filters on, Antigravity CLI 1.4.8, maker) [eval](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf); OSWorld 2.1 (82-task offline subset): 77.6 (xhigh; best of 3 runs, partial score, Gemini computer-use harness, maker) [eval](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf) |
+| Other benchmarks | SWE-sweep: 13.5 (xhigh (the highest setting); subtask-weighted reward, safety filters on, Antigravity CLI 1.4.8, maker) [eval](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf); Agents' Last Exam v1.1: 71.6 (xhigh; averaged rubric score over 122 tasks as released 2026-10-17 without the 2026-10-26 update; 5-hour window; safety filters on, flagged replies returned empty, Antigravity CLI 1.4.8, maker) [eval](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf); OSWorld 2.1 (82-task offline subset): 77.6 (xhigh; partial score; best of 3 runs with one attempt each; replies flagged by safety filters counted as empty, Gemini computer-use harness, maker) [eval](https://storage.googleapis.com/deepmind-media/gemini/gemini_4_hydrogen_model_evaluation.pdf) |
 | Prompting guides | [aistudio.google.com/docs/whats-new-gemini-4-hydrogen](https://aistudio.google.com/docs/whats-new-gemini-4-hydrogen) |
 | System card | [deepmind.google/models/model-cards/gemini-4-hydrogen/](https://deepmind.google/models/model-cards/gemini-4-hydrogen/) |
 | Model page | [aistudio.google.com/docs/models/gemini-4-hydrogen](https://aistudio.google.com/docs/models/gemini-4-hydrogen) |
@@ -201,9 +205,15 @@ API. [model]
 
 ### Sampling and API parameters
 
-Remove `temperature`, `top_p` and `top_k`. In-range values are ignored, and out-of-range values return a 400 validation
-error. The Google Cloud page says custom values are ignored, and that `thinking_budget` or `thinking_level` `MINIMAL`
-returns a 400 error there. [guide, cloud]
+Remove `temperature`, `top_p` and `top_k`. What happens if you send them depends on the source and route:
+
+| Source | What it says |
+| --- | --- |
+| Hydrogen migration checklist (Gemini API) | All three: in-range values ignored, out-of-range values HTTP 400 [guide] |
+| Prompting strategies guide (Gemini API) | The same, except `top_k` on the Interactions API, which returns HTTP 400 [prompting] |
+| Cloud model page (Gemini platform) | Custom values ignored; fixed at 1.0, 0.95 and 64, one candidate [cloud] |
+
+On Gemini platform, `thinking_budget` or `thinking_level` `MINIMAL` returns HTTP 400. [cloud]
 
 Hydrogen is on the free and paid tiers; the data-use difference between them is on the [maker page](README.md). [pricing]
 
@@ -333,6 +343,7 @@ table above. [aa-model, aa-tb4, aa-method]
   verifiers; all but `xhigh` from page data): 6.6 `low`, 28.3 `medium`, 56.1 `high`, 55.1 `xhigh`. [aa-model, aa-method]
 - Coding Agent Index v2.1, Antigravity CLI 1.5.8 (scores read from page data): 52.3 at `xhigh` and 50.4 at `high`.
   Terminal-Bench 4.1 part 60.1 and 59.1; FrontierCode-AA 2.0 36.6 and 37.6; SWE-Atlas-QnA-AA 60.2 and 54.6. [aa-coding]
+- tbench.ai 4.0 board, a separate list: no Hydrogen row. [tbench40]
 - Terminal-Bench 4.1 public board, Antigravity CLI at `high`: 56.4 percent, 95 percent interval plus or minus 3.0 points
   over 330 trials (read from page data); the board lists Google as both agent and model organisation and does not say
   who ran the row. [tbench]
@@ -344,8 +355,11 @@ Maker-reported, highest setting unless stated: [eval]
 - Terminal-Bench 4.1 57.0 percent (`high`, mini-swe-agent with vision, 5 attempts, cheating-adjusted). The launch post
   sets this against 18.2 for 3.8 Flash and says Hydrogen finishes tasks 2.5 times faster at `high`. [launch]
 - SWE-sweep 13.5 percent (Antigravity CLI 1.4.8, safety filters on).
-- Agents' Last Exam v1.1 71.6 percent (Antigravity CLI, safety filters on).
-- OSWorld 2.1 offline subset 77.6 percent (best of 3 runs).
+- Agents' Last Exam v1.1 71.6 percent (`xhigh`, Antigravity CLI 1.4.8, 122 tasks as released 2026-10-17 without the
+  2026-10-26 update, 5-hour window, safety filters on, flagged replies returned empty). Google's later Helium table gives
+  Hydrogen 67.3 percent at `high` on the ALE-Claw harness; do not mix the two. [helium-card, helium-eval]
+- OSWorld 2.1, 82-task offline subset: 77.6 percent, a partial score, best of 3 runs; replies flagged by safety filters
+  count as empty.
 - Terminal-Bench Science 0.1 51.4; MKA 53.4; Chartography 66.6 (no tools).
 - Quoted from Artificial Analysis: AutomationBench-AA 76.1, HLE-Diamond 58.8.
 
@@ -377,6 +391,10 @@ All read 2026-12-22.
 - antigravity (L) https://aistudio.google.com/docs/antigravity-agent
 - caching (L) https://aistudio.google.com/docs/caching
 - document (L) https://aistudio.google.com/docs/document-processing
+- prompting (L) https://aistudio.google.com/docs/prompting-strategies.md
+- tbench40 (M) https://www.tbench.ai/leaderboard/terminal-bench/4.0
+- helium-card (L) https://deepmind.google/models/model-cards/gemini-helium/
+- helium-eval (L) https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_model_evaluation.pdf
 - latest (L) https://aistudio.google.com/docs/latest-model
 - helium-guide (L) https://aistudio.google.com/docs/whats-new-gemini-helium
 - carbon-devguide (L) https://aistudio.google.com/learn/gemini-4-carbon-developer-guide

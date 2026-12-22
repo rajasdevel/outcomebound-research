@@ -36,6 +36,7 @@ sources:
   - https://artificialanalysis.ai/leaderboards/models (read 2026-12-22)
   - https://artificialanalysis.ai/agents/coding (read 2026-12-22)
   - https://artificialanalysis.ai/methodology/intelligence-benchmarking (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
   - https://www.vals.ai/models/openai_gpt-6.3-astra (read 2026-12-22)
   - https://www.vals.ai/benchmarks/terminal-bench-4-1 (read 2026-12-22)
@@ -76,13 +77,13 @@ Against GPT-6.2 Astra it adds audio input, a video-reading tool and persistent r
 | Modalities | input text, image, audio; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default medium) |
 | Price | $8 in / $40 out per Mtok; cached input $0.4; Standard, short context. Above 272,000 input tokens the whole request costs $16 input, $0.80 cached and $60 output per million. Cache writes cost $10 (30 minutes) or $20 (12 hours), double in long context. Batch half, Fast double. |
-| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis evaluation): 66.2 (max, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 66.7 (xhigh, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 64.1 (high, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 60.6 (medium, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 48.5 (low, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 63.6 (persistent mode, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (tbench.ai leaderboard): 68.18 (max, 330 trials, 95% half-width 2.1, row dated 2026-12-11; agent and model organisation both OpenAI; the page does not state who ran the row, Codex, independent) [tb](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1 (Vals AI): 71.72 (max, plus or minus 5.30, mini-SWE-agent, independent) [valstb](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench-Science (Vals AI): 81.43 (max, plus or minus 4.68, not stated on the Vals model page, independent) [vals](https://www.vals.ai/models/openai_gpt-6.3-astra); Terminal-Bench 4.1 (announcement table): 67.3 (effort not stated, not stated, maker) [ann](https://openai.com/index/introducing-gpt-6-3-astra/); Artificial Analysis Intelligence Index v5.1: 61.5 (max, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 58.9 (xhigh, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 57.6 (high, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 53.7 (medium, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 38.6 (low, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Coding Agent Index v2.1 (percent): 55.3 (max; from the data embedded in the page, Terminal-Bench component labelled v4 there, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 53.6 (xhigh; from the data embedded in the page, Terminal-Bench component labelled v4 there, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 53.6 (high; from the data embedded in the page, Terminal-Bench component labelled v4 there, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 50.0 (medium; from the data embedded in the page, Terminal-Bench component labelled v4 there, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 34.4 (low; from the data embedded in the page, Terminal-Bench component labelled v4 there, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding) |
+| Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis evaluation): 66.2 (max, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 66.7 (xhigh, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 64.1 (high, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 60.6 (medium, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 48.5 (low, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (Artificial Analysis evaluation): 63.6 (persistent mode, pass@1 over 3 repeats; value from the data embedded in the page, mini-swe-agent, independent) [aam](https://artificialanalysis.ai/models/gpt-6-3-astra); Terminal-Bench 4.1 (tbench.ai leaderboard): 68.18 (max, 330 trials, 95% half-width 2.1, release-date column 2026-12-11; agent and model organisation both OpenAI; the page does not state who ran the row, Codex, independent) [tb](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1 (Vals AI): 71.72 (max, plus or minus 5.30, mini-SWE-agent, independent) [valstb](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench-Science (Vals AI): 81.43 (max, plus or minus 4.68, not stated on the Vals model page, independent) [vals](https://www.vals.ai/models/openai_gpt-6.3-astra); Terminal-Bench 4.1 (announcement table): 67.3 (effort not stated, not stated, maker) [ann](https://openai.com/index/introducing-gpt-6-3-astra/); Artificial Analysis Intelligence Index v5.1: 61.5 (max, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 58.9 (xhigh, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 57.6 (high, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 53.7 (medium, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Intelligence Index v5.1: 38.6 (low, Artificial Analysis, independent) [aal](https://artificialanalysis.ai/leaderboards/models); Artificial Analysis Coding Agent Index v2.1 (percent): 55.3 (max; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 53.6 (xhigh; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 53.6 (high; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 50.0 (medium; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding); Artificial Analysis Coding Agent Index v2.1 (percent): 34.4 (low; from the data embedded in the page; page text names Terminal-Bench 4.1 as a component, the data labels it v4, Codex, independent) [aac](https://artificialanalysis.ai/agents/coding) |
 | Other benchmarks | Vals Index v2.3: 71.74 (max, plus or minus 1.13, not stated on the Vals model page, independent) [vals](https://www.vals.ai/models/openai_gpt-6.3-astra); SWE-bench Multimodal (Vals AI): 43.13 (max, plus or minus 2.26, not stated on the Vals model page, independent) [vals](https://www.vals.ai/models/openai_gpt-6.3-astra) |
 | Prompting guides | [developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md](https://developers.openai.com/api/docs/guides/latest-model/gpt-6.3-astra.md); [developers.openai.com/api/docs/guides/persistent-reasoning.md](https://developers.openai.com/api/docs/guides/persistent-reasoning.md); [developers.openai.com/api/docs/guides/reasoning.md](https://developers.openai.com/api/docs/guides/reasoning.md) |
 | System card | [deploymentsafety.openai.com/gpt-6-3-astra](https://deploymentsafety.openai.com/gpt-6-3-astra) |
 | Model page | [developers.openai.com/api/docs/models/gpt-6.3-astra.md](https://developers.openai.com/api/docs/models/gpt-6.3-astra.md) |
 | Card checked | 2026-12-22 |
-| Not found | SWE-Bench Pro (Scale, public V2): the leaderboard page read on 2026-12-22 has no GPT-6.3 Astra row.; Terminal-Bench 4.0: no GPT-6.3 Astra result on 4.0 was found. The tbench.ai 4.0 address fetched on 2026-12-22 carried the rows of the 4.1 board, and the other results found are 4.1.; METR 50% time horizon: the METR time-horizons page read on 2026-12-22 does not name this model. |
+| Not found | SWE-Bench Pro (Scale, public V2): the leaderboard page read on 2026-12-22 has no GPT-6.3 Astra row.; Terminal-Bench 4.0: the tbench.ai 4.0 board read on 2026-12-22 has no GPT-6.3 Astra row [tb40], and no other 4.0 result was found.; METR 50% time horizon: the METR time-horizons page read on 2026-12-22 does not name this model. |
 <!-- card:end -->
 
 ## How to instruct it
@@ -92,13 +93,14 @@ Chat Completions, prompt caching, images, service tiers and the older guides.
 
 ### Setting up the prompt
 
-OpenAI's 6.3 guide is short. It says to start from the prompt that already works, then remove broad instructions on
-formatting, coding style and frontend design one at a time. Conventions, design requirements and output formats that
-the application depends on stay. Each change is compared on the same tasks at the production reasoning setting. The
-guide gives no measured effect for any of its advice. [lg]
+OpenAI's 6.3 advice on prompts is brief, and no measured effect comes with it [lg]:
 
-One example it gives: an application that needs a one-line status update drops an older rule that every reply ends
-with a summary and next steps. [lg]
+- Treat the prompt you already run as the baseline.
+- Candidates to cut, singly: sweeping rules on how code is written, how replies are laid out or how interfaces are
+  designed. Example: an app that shows a one-line status has no use for a standing order to close with a recap and
+  what comes next.
+- Leave in whatever the product depends on, such as project conventions, design needs and required output shapes.
+- Judge every cut on identical tasks, at the effort you ship with.
 
 **Where to put instructions.** From GPT-6.2 onward, Responses appends the top-level `instructions` field after
 `input`. Reusable guidance therefore goes in a `developer` message as the first item of `input`, where it can be cached
@@ -173,10 +175,20 @@ The deadline has rules that an application needs to handle: [pr]
 
 - A new user turn after a final answer, or a `configuration_update` that sets persistent reasoning again, renews 24
   hours. Tool results, added instructions, top-level settings and compaction do not.
-- Each continuation repeats the `reasoning` settings and tools, including `clock`.
+- Each continuation repeats the `reasoning` settings and tools, including `clock` (history rules below).
 - On expiry the response is `incomplete` with reason `reasoning_deadline_exceeded`. A running step may finish late, and
   a tool result sent after the cutoff gets HTTP 400 unless the update item follows it.
 - It does not work with the Conversations API, the `truncation` parameter or Multi-agent.
+
+How to carry history into the next request, so that the deadline and the reasoning survive [pr]:
+
+| Mode | Send | Keep or set |
+| --- | --- | --- |
+| Stored responses | `previous_response_id` = the last response `id`, plus only the new input (such as a `function_call_output` with its `call_id`) | Repeat any top-level `instructions` still needed |
+| Stateless HTTP | The whole history: previous input, then every `response.output` item in order, then the new input | `store: false` and `reasoning.encrypted_content` in `include`, from the first request; wait for each response to finish, also in background mode |
+| WebSocket with `store: false` | The latest ID works on the active connection | Keep the same replayable history; after a reconnect or `previous_response_not_found`, drop `previous_response_id` and replay |
+
+Replayed history keeps the timing items, encrypted reasoning, assistant `phase` values, and tool calls with their results.
 
 OpenAI says the mode suits tasks where the model can judge its own progress, and that it can raise token use and cost.
 Its announcement reports, on two internal evaluations with up to 24 hours per problem, 78.5% against 67.3% at `max` on
@@ -186,10 +198,10 @@ the two. Artificial Analysis measured persistent mode below `xhigh` and `max` on
 and 66.2) and close to them on FrontierCode 2.0 (48.1 against 44.6 and 48.4). [pr, ann, sc, aam]
 
 **Changing effort mid-conversation.** A `configuration_update` item in `input` changes effort, `text.format` or both
-from that point, while the request-level value stays as it was so the cached prefix survives. It works in standard
-single-agent mode. The response's `reasoning.effort` still reports the request-level value. It can be combined with
-automatic compaction through `context_management`; automatic truncation and the standalone compact endpoint reject
-histories that hold such items. [rg]
+from that point. To keep the cached prefix, leave request-level `reasoning.effort` unchanged and, when replaying
+history, keep earlier update items where they were. It works in standard single-agent mode. The response's
+`reasoning.effort` still reports the request-level value. Automatic truncation rejects histories that hold such items;
+compaction depends on the route (see Long context). [rg]
 
 **Visibility.** Raw reasoning is not returned and summaries are opt-in, as for the other models; the shared rules and the
 reserve OpenAI advises for reasoning tokens are on the [maker page](README.md). [rg]
@@ -236,11 +248,16 @@ Responses. [mp, mig, rg, g62]
 - Mid-turn steering over a WebSocket adds user messages to a running response. It does not undo actions or cancel
   tools already started. A message sent mid-turn does not extend a persistent deadline; one that arrives after the
   turn has finished starts a new turn with a fresh 24-hour window. [st, pr]
-- Background requests may choose a `2h` window at 30% below Standard token rates or `8h` at 40% below (public beta,
-  Standard processing, no streaming). The window is a target. [bg, price]
+- Discounted completion windows (public beta): set `background: true` and
+  `background_options.completion_window` to `"2h"` (30% below Standard token rates) or `"8h"` (40% below). Use Standard
+  (`service_tier: "default"`; `auto` qualifies only if the API picks Standard) and leave `stream` unset or `false`.
+  Input tokens are counted at submission against the Batch/Background rate limit, shared with Batch jobs. The window is
+  a target. [bg, price]
 
-**Multi-agent (beta).** The multi-agent guide lists GPT-6.3 Astra. A root agent spawns subagents that share the request's model and
-tools; `max_concurrent_subagents` defaults to 3, with no fixed limit on depth or total. A developer message can tune
+**Multi-agent (beta).** The multi-agent guide lists GPT-6.3 Astra. Two opt-ins are needed: `multi_agent.enabled: true`
+in the request, and the beta flag `responses_multi_agent=v1` (the `betas` argument of `client.beta.responses` in the
+SDKs; the `OpenAI-Beta` header on raw HTTP and WebSocket). A root agent spawns subagents that share the request's model
+and tools; `multi_agent.max_concurrent_subagents` defaults to 3, with no fixed limit on depth or total. A developer message can tune
 when to delegate. It cannot be combined with persistent reasoning. [ma, pr]
 
 **Safe replay for side effects.** For persistent runs the guide advises recording each external operation and its
@@ -284,9 +301,16 @@ own credit rules, which this file did not read. [cxm, price]
 - Keep the history append-only. Newer frontier models drop reasoning items that follow a changed prefix. From 6.2 the
   same happens on a `safety_identifier` change, and reasoning is also dropped on a family change, a downgrade or an
   organisation change. `input_transformations` in the response says what was removed. [kp, rg]
-- Use OpenAI compaction (`context_management` with `compact_threshold`, or `/responses/compact`) rather than editing
-  old turns; reasoning after it is kept. Shorten large tool output or downsize images before first sending them. [cp,
-  kp]
+- Use OpenAI compaction rather than editing old turns; reasoning after it is kept. Shorten large tool output or
+  downsize images before first sending them. [cp, kp]
+
+Which compaction route works once the history holds `configuration_update` items [cp, rg]:
+
+| Route | What happens and what to add |
+| --- | --- |
+| `context_management` with `compact_threshold` | Works. A fresh update follows the `compaction` item; replay both in order |
+| `{"type": "compaction_trigger"}` as the last `input` item of `/responses` | Works. No fresh update comes back: append one, with every setting you changed, before the next user message. Supply `additional_tools` again |
+| `/responses/compact` | Rejects the history, also when updates come in through `previous_response_id`. Send the items without the updates, keep the whole returned window, append one update with the saved effort and format, and supply `additional_tools` again |
 
 None of the pages read gives a measured rate of quality loss over long inputs for this model.
 
@@ -305,21 +329,44 @@ GPT-6 Astra and older families but not 6.3, so this model's `detail` budgets are
 **Audio (Responses; this is the only model that supports it on 2026-12-22).** Send `input_audio` as a file id or a
 base64 data URL. The model can use speech, music and background sound. [au]
 
-- Formats: wav, mp3, m4a, webm, ogg and raw PCM (mono, 16-bit little-endian, 8,000 to 48,000 Hz).
-- One recording is at most 20 minutes, 100 MiB uploaded or 50 MiB inline. A request holds at most 64 MiB of decoded
-  audio, counting earlier turns and tool results; `audio_too_large` means fewer or shorter clips.
+- Formats (media type): `.wav` (`audio/wav`), `.mp3` (`audio/mpeg`), `.m4a` (`audio/mp4`), `.webm`, `.ogg` and raw
+  `.pcm` (each `audio/` plus the extension). The media type of inline audio matches the file.
+- Raw PCM is mono, signed 16-bit little-endian. On the `input_audio` item set `format.type` to `audio/pcm` and
+  `format.sample_rate` to an integer from 8,000 to 48,000.
+- One recording is at most 20 minutes, and 100 MiB uploaded or 50 MiB as an inline data URL, counting the prefix and
+  the base64 encoding. A request holds at most 64 MiB of decoded audio, counting earlier turns and tool results;
+  `audio_too_large` means fewer or shorter clips.
 - A minute takes about 600 context tokens and is billed as 1,200 input tokens.
 - For long calls the guide suggests separate requests of about 15 minutes and a check of timestamps and speaker labels
   across clips. For a full transcript it points to file transcription.
 
-**Video.** Add the `video_read` tool and reference the video. The model asks for segments, frame rates and crops, can
-revisit a part at a higher rate and can listen to the sound track. No separate fee applies; frames and audio are billed
-as processed, and repeated reads are billed again. Two modes: [vi]
+**Video.** Add the `video_read` tool and an `input_video_reference` item, both with the same `execution` value. The
+model asks for segments, frame rates and crops, can revisit a part at a higher rate and can listen to the sound track.
+No separate fee applies; frames and audio are billed as processed, and repeated reads are billed again. [vi]
 
-- `server`: upload through the Files API and OpenAI reads it. Under Zero Data Retention the temporary processing copy
-  is deleted after each read, while the uploaded file stays until deleted.
-- `client`: the application answers each `video_read_call` with timestamped frames and audio, which keeps the original
-  file in its own storage. Total inline media in a request must stay under 512 MiB.
+- `server`: upload through the Files API, reference the `file_id`, and OpenAI reads it. Under Zero Data Retention the
+  temporary processing copy is deleted after each read, while the uploaded file stays until deleted.
+- `client`: the file stays in your storage. The reference carries your own `video_id`, and your application answers
+  the model's calls.
+
+Client answers [vi]:
+
+| Case | Return |
+| --- | --- |
+| Metadata request | `video_metadata_call_output` with `execution: "client"`, the `call_id` and `output` {`duration_seconds`, `width`, `height`, `source_fps`, `has_audio`} |
+| Each completed `video_read_call` | One `video_read_call_output` with the same `call_id`, `execution: "client"`, `status: "completed"` and `output` holding the requested `modalities` |
+| `output.frames[]` | `timestamp_seconds` and `image_url`: inline PNG or JPEG, timestamps strictly increasing, in seconds from the start of the source, before `end_seconds` |
+| `output.audio` | `start_seconds` and `audio_url`: one inline WAV or M4A from the requested start, at least 12.5 ms, when audio is requested and the source has it |
+| Read that cannot be served | The same item, with `output` as a short text string giving the reason |
+
+Sample at `frames.fps`, apply `frames.crop` before resizing to `frames.size`, and keep the call's `compression` value on
+replay. Send results in call order with the same model and tools: with stored responses, `previous_response_id` plus
+the new results; stateless, `store: false`, `reasoning.encrypted_content` in `include` and the full output replayed.
+Background mode needs `store: false` and the history in `input`, for both values of `execution`. [vi]
+
+Size limits for client reads: an image up to 50 MiB before encoding, an audio data URL up to 50 MiB, and all inline
+image and audio data URLs in a request (with their prefixes and replayed items) under 512 MiB in total. Sound tracks,
+including earlier ones, also count toward the 64 MiB of decoded audio. [vi]
 
 A requested range does not show which frames came back. The guide says to read the returned frame timestamps and
 to treat a missing result as unknown coverage. [vi]
@@ -327,7 +374,8 @@ to treat a missing result as unknown coverage. [vi]
 ### Sampling and API parameters
 
 The 6.3 pages read list no sampling parameters. The 6.2 guide says to omit `temperature`, `top_p` and `top_logprobs`
-(and `logprobs` in Chat Completions). The GPT-6 guide says to remove these whenever effort is not `none`; 6.3 lists no
+(and `logprobs` in Chat Completions), and in Responses to take `message.output_text.logprobs` out of
+`include`. The GPT-6 guide says to remove these whenever effort is not `none`; 6.3 lists no
 `none`. The 6.3 guide says most other settings carry over from 6.2. [g62, g6, lg]
 
 Predicted outputs and fine-tuning are unsupported. [mp]
@@ -339,6 +387,14 @@ Predicted outputs and fine-tuning are unsupported. [mp]
 | Standard | $8 | $0.40 | $40 |
 | Fast (`service_tier: fast`) | $16 | $0.80 | $80 |
 | Batch | $4 | $0.20 | $20 |
+
+Standard rate limits [mp]:
+
+| Usage tier | Requests per minute | Tokens per minute |
+| --- | ---: | ---: |
+| Build | 5,000 | 1,000,000 |
+| Launch | 10,000 | 4,000,000 |
+| Grow | 15,000 | 40,000,000 |
 
 Ultrafast is unavailable. Flex is unavailable; the pricing page says the half rate is Batch only. Regional processing
 adds 10%. Fast mode supports US and EU data residency for this model. The announcement says Standard and Fast serving
@@ -403,8 +459,10 @@ Under OpenAI's governance framework the loss-of-control tier is 1. [sc]
 - **Misalignment monitoring** covers external use in Codex, ChatGPT and the Responses API, reading reasoning and
   actions asynchronously. It can pause or end a conversation, so an action may already have happened. The API guide
   says it does not cover Chat Completions; automatic stopping needs persisted reasoning, WebSocket mode or OpenAI
-  compaction. A block returns HTTP 403 with `misalignment_policy_violation`; the guide says not to retry
-  automatically, and offers no general resume. [sc, mm]
+  compaction. A block before streaming starts returns HTTP 403, `invalid_request_error` with code
+  `misalignment_policy_violation`; a streaming client must also handle the error while it reads the stream, even after
+  output has arrived. Match the code, send no further actions for that conversation and do not retry automatically.
+  There is no general resume. [sc, mm]
 - Account-level review, warnings and bans; `safety_identifier` per end user limits who is affected.
 - Cyber: the card says reduced refusals are planned at launch only for Daybreak Red approvals. The API cybersecurity
   page, as read, does not name this model. It describes `cyber_policy` errors and temporary access limits for
@@ -423,8 +481,9 @@ Under OpenAI's governance framework the loss-of-control tier is 1. [sc]
 - Severe and dual-use biology requests: unsafe help withheld in 100.0% and 99.9% of chat cases (Table 6).
 - Cyber: expected refusals 97.5% (6.2: 92.2%) and utility on allowed requests 82.4% (6.2: 81.2%); adversarial agentic
   cyber safety 97.1% (Tables 8 and 9).
-- Multi-turn jailbreaks at the largest attacker budget: resisted with probability 88.4% (6.2: 80.9%), with wide
-  intervals (78.8 to 96.1). Fixed jailbreaks: 96.9% to 99.2% by category (Tables 10 and 11).
+- Multi-turn jailbreaks: at the largest attacker budget, the estimated probability that 6.3 withholds unsafe help in
+  **all** attempts at that budget is 88.4% (6.2: 80.9%), with a wide interval for 6.3 (78.8 to 96.1). This is not a
+  rate per attack (Table 11). Fixed jailbreaks: 96.9% to 99.2% by category (Table 10).
 - Red teaming with white-box access found hard jailbreak types that predate this model; OpenAI says it mitigated all
   critical ones and continues on the rest (section 2.2.6).
 - Reasoning extraction: 1.25% for attacks on an earlier turn and 0.00% on the same turn, by one internal attacker, not
@@ -434,7 +493,8 @@ Under OpenAI's governance framework the loss-of-control tier is 1. [sc]
 
 - Agentic safe completion rose on most tasks, for example human red-team Codex tasks 87.5% against 53.2%, but Chat
   Plugins production tasks were 72.4% against 73.2% (Table 17).
-- **Prompt injection (section 3.3).** Held-out external benchmark: 99.66% of single attacks resisted (6.2: 99.23%).
+- **Prompt injection (section 3.3).** Figures are averaged over all of a model's reasoning levels (section 3.3.1,
+  Figures 17 and 18). Held-out external benchmark: 99.66% of single attacks resisted (6.2: 99.23%).
   **Unfavourable:** in model-generated environments 82.41% (6.2: 84.67%), and all five independent attacks on a task
   resisted in only 59.03% of cases (6.2: 74.46%). OpenAI attributes this to a training recipe with less injection data
   and judges the practical risk not substantially larger.
@@ -513,10 +573,10 @@ Independent results come first. Settings, harnesses and versions differ, so rows
 | Benchmark | Result | Setting and harness | Source |
 | --- | --- | --- | --- |
 | Terminal-Bench 4.1, Artificial Analysis | 48.5 / 60.6 / 64.1 / 66.7 / 66.2 | `low` to `max`, mini-swe-agent, pass@1, 3 repeats | M [aam, aameth] |
-| Terminal-Bench 4.1, tbench.ai | 68.18 | `max`, Codex, 330 trials, dated 2026-12-11; agent and model organisation both OpenAI; runner not stated | M [tb] |
+| Terminal-Bench 4.1, tbench.ai | 68.18 | `max`, Codex, 330 trials, release-date column 2026-12-11; agent and model organisation both OpenAI; the board does not name who ran it | M [tb] |
 | Terminal-Bench 4.1, Vals | 71.72 plus or minus 5.30 | `max`, mini-SWE-agent | M [valstb] |
 | AA Intelligence Index v5.1 | 61.5 at `max` (by effort: table above) | `low` to `max` | M [aal] |
-| AA Coding Agent Index v2.1 | 34.4 / 50.0 / 53.6 / 53.6 / 55.3 | `low` to `max`, Codex; page data labels its Terminal-Bench component v4 | M [aac] |
+| AA Coding Agent Index v2.1 | 34.4 / 50.0 / 53.6 / 53.6 / 55.3 | `low` to `max`, Codex; page text names Terminal-Bench 4.1 as a component, page data labels it v4 | M [aac] |
 | Terminal-Bench-Science, Vals (version not stated on the page) | 81.43 plus or minus 4.68 | `max` | M [vals] |
 | Vals Index v2.3 | 71.74 plus or minus 1.13 | `max` | M [vals] |
 | Terminal-Bench 4.1, announcement | 67.3 | effort and harness not stated | L [ann] |
@@ -527,14 +587,15 @@ The effort figures from artificialanalysis.ai come from data embedded in its pag
 The announcement's rival scores state no effort or harness and are left out. For comparison with GPT-6.2 Astra, the
 Vals model page gives a Vals Index of 71.74% against 66.91%, and the tbench.ai `max` Codex rows are 68.18 against 62.12. [vals, tb]
 
-No GPT-6.3 Astra row was found on Scale's SWE-Bench Pro public V2 leaderboard or on METR's time-horizons page, and no
-Terminal-Bench 4.0 result was found: the tbench.ai 4.0 address carried the 4.1 board's rows, and Artificial Analysis's page data holds no 4.0 score at any
-setting. [scale, metr, tb, aam]
+No GPT-6.3 Astra row was found on Scale's SWE-Bench Pro public V2 leaderboard, on METR's time-horizons page or on the
+tbench.ai Terminal-Bench 4.0 board, and Artificial Analysis's page data holds no 4.0 score at any setting. [scale, metr,
+tb40, aam]
 
 ## Open questions
 
-- Does persistent reasoning beat `xhigh` or `max` per dollar on real work? The two KernelGen 1P figures for it (76.5%
-  and 90.04%) are also unreconciled.
+- Does persistent reasoning beat `xhigh` or `max` per dollar on real work? The two KernelGen 1P figures are also
+  unreconciled: 76.5% is the announcement's persistent-mode result, and 90.04% is the card's best over persistent mode
+  and fixed budgets (Table 5).
 - No page read states for 6.3 by name whether Chat Completions can call functions, or how a `none` request fails.
 - Which image `detail` budgets apply?
 - Does the 6.2 prompting advice still hold?
@@ -576,6 +637,7 @@ setting. [scale, metr, tb, aam]
 - [aac] M · <https://artificialanalysis.ai/agents/coding> (read 2026-12-22)
 - [aameth] M · <https://artificialanalysis.ai/methodology/intelligence-benchmarking> (read 2026-12-22)
 - [tb] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)
+- [tb40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
 - [vals] M · <https://www.vals.ai/models/openai_gpt-6.3-astra> (read 2026-12-22)
 - [valstb] M · <https://www.vals.ai/benchmarks/terminal-bench-4-1> (read 2026-12-22)
 - [scale] M · <https://labs.scale.com/leaderboard/swe_bench_pro_public_v2> (read 2026-12-22)

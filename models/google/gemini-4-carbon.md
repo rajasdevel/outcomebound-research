@@ -29,6 +29,8 @@ sources:
   - https://artificialanalysis.ai/evaluations/terminalbench-4-0
   - https://artificialanalysis.ai/methodology/intelligence-benchmarking
   - https://artificialanalysis.ai/agents/coding-agents
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0
+  - https://aistudio.google.com/docs/long-decode.md?generate-content=true
   - https://www.tbench.ai/leaderboard/terminal-bench/4.1
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2
   - https://metr.org/time-horizons/
@@ -56,7 +58,7 @@ since 2026-12-15 an existing project that calls Argon is served by Carbon. [laun
 | Access | Gemini API (paid tier only); Google AI Studio (paid API tier, or Google AI Ultra) [devguide]; Google Antigravity (Google AI Ultra) [devguide]; Gemini app and Google AI Mode [card]; Gemini platform on Google Cloud, also called Agent Platform on its pages (GA; global, us and eu; verified enterprise customers in select regions) [cloud]; Antigravity agent in Gemini Managed Agents (selectable model); Fairwind Program: cyber-permissive variant on Agent Platform (allowlist; global and us) [cloud] |
 | Context window | 1,048,576 tokens |
 | Max output | 1,048,576 tokens |
-| Modalities | input text, image, video, audio, pdf; output text |
+| Modalities | input text, image, video, audio, document; output text |
 | Reasoning control | effort: low, medium, high (default medium) |
 | Price | $4 in / $20 out per Mtok; cached input $0.2; Gemini API standard paid rate since 2026-12-01 (introductory rate was 2 / 10 / 0.10). Batch and Flex 2 / 10 / 0.10. Priority 7.20 / 36 / 0.36. Invitation-only Contributor tier 2 / 10 / 0.10, with data used to improve products. Output includes thinking. Implicit caching only; from 2027-01-12 cache writes cost 1.25x input. [pricing] [caching] |
 | Key benchmarks | Terminal-Bench 4.0: 65.2 (high; 66 tasks, pass@1 averaged over three repeats, mini-swe-agent (Artificial Analysis), independent) [aa-tb4](https://artificialanalysis.ai/evaluations/terminalbench-4-0); Terminal-Bench 4.1: 66.2 (high; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Terminal-Bench 4.0: 60.6 (medium; 66 tasks, pass@1 averaged over three repeats, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Terminal-Bench 4.1: 61.6 (medium; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Terminal-Bench 4.0: 62.6 (low; 66 tasks, pass@1 averaged over three repeats, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Terminal-Bench 4.1: 62.1 (low; 66 tasks, pass@1 averaged over three repeats; Intelligence Index component, the Terminal-Bench 4.0 runs rescored with 4.1 verifiers, read from page data, mini-swe-agent (Artificial Analysis), independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Terminal-Bench 4.1 (Artificial Analysis coding-agent component): 64.65 (high; three attempts per task, read from page data, Antigravity CLI 1.4.3, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents); Terminal-Bench 4.1: 64.5 (high; public board, 330 trials, 95% interval plus or minus 3.2 points; the board lists Google as agent and model organisation and does not say who ran the row; read from page data, Antigravity CLI, independent) [tbench](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Artificial Analysis Intelligence Index (v5.1): 55.1 (high; page shows the integer, decimal read from page data, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Artificial Analysis Intelligence Index (v5.1): 53.4 (medium; page shows the integer, decimal read from page data, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Artificial Analysis Intelligence Index (v5.1): 50.2 (low; page shows the integer, decimal read from page data, Artificial Analysis, independent) [aa-model](https://artificialanalysis.ai/models/gemini-4-carbon); Artificial Analysis Coding Agent Index (v2.1): 55.5 (high; three attempts per task, read from page data, Antigravity CLI 1.4.3, independent) [aa-coding](https://artificialanalysis.ai/agents/coding-agents) |
@@ -135,10 +137,23 @@ The knowledge cutoff is March 2026, and the model card says some domains are les
   after another and adds a `model_output` step for each, so join the text of all of them. A background call with no
   `max_output_tokens` stops at 65,536. The developer guide, unlike the long-decode guide, says client-side continuation
   is so far only on the legacy GenerateContent API. [guide, devguide, long-decode]
-- **Per-call limit.** A single foreground segment is 65,536 tokens when streaming and 32,768 when not streaming. The latter
-  is Carbon's own limit; Neon, Helium and Hydrogen have 65,536. A status of `requires_continuation` means budget is left;
-  `incomplete` with empty text means thinking used it all, so raise the cap or lower the level. Automatic continuation of
-  foreground calls needs a recent SDK (Python 2.34.0 or JavaScript 2.32.0 at least). [long-decode, thinking]
+- **Per-call cap depends on the route.** On non-streaming calls Carbon is lower than Neon, Helium and Hydrogen, which
+  take 65,536 on every call. [long-decode, long-decode-gc, cloud]
+
+  | Route | Streaming | Non-streaming |
+  | --- | --- | --- |
+  | Interactions, one continuation hop | 65,536 | 32,768 |
+  | GenerateContent through the Google GenAI SDK | 65,536 | 65,536 |
+  | GenerateContent, direct REST | 65,536 | 32,768 |
+
+  The Cloud model page states 65,536 streaming and 32,768 non-streaming for a foreground segment. With
+  `max_output_tokens` unset on Interactions, the long-decode guide and the Carbon developer guide give 65,536 for either.
+  [cloud, long-decode, devguide]
+- **Asking for more.** Direct non-streaming `generateContent` without a `continuationToken` returns HTTP 400 for a cap
+  above 32,768: stream, use a current SDK, or loop with the token. On Interactions, `incomplete` with empty text means
+  thinking used the cap; `requires_continuation` means budget is left, so send `continuation_token` for the next hop.
+  Automatic continuation of foreground Interactions needs Python 2.34.0 or JavaScript 2.32.0 at least.
+  [long-decode, long-decode-gc, thinking]
 - **No length targets.** The model does not follow a requested token or word count. A high cap gives room to think; it
   does not ask for a longer answer. [long-decode]
 - **Billing.** Every hop is billed, including hops that hold only thinking, and so is the work done before a cancelled or
@@ -346,6 +361,7 @@ At `high` only:
 - Artificial Analysis Coding Agent Index v2.1, Antigravity CLI 1.4.3, three attempts per task: 55.5. Its parts are
   Terminal-Bench 4.1 at 64.65, FrontierCode-AA 2.0 at 38.0 and SWE-Atlas-QnA-AA at 63.7. These scores were read from
   page data. [aa-coding]
+- tbench.ai 4.0 board, a separate list: no Carbon row. [tbench40]
 - Terminal-Bench 4.1 public board, Antigravity CLI: 64.5 percent, 95 percent interval plus or minus 3.2 points over 330
   trials (read from page data); the board lists Google as both agent and model organisation and does not say who ran the
   row. [tbench]
@@ -394,6 +410,8 @@ All read 2026-12-22.
 - choosing (L) https://aistudio.google.com/docs/choosing-a-model
 - caching (L) https://aistudio.google.com/docs/caching
 - document (L) https://aistudio.google.com/docs/document-processing
+- long-decode-gc (L) https://aistudio.google.com/docs/long-decode.md?generate-content=true
+- tbench40 (M) https://www.tbench.ai/leaderboard/terminal-bench/4.0
 - helium-guide (L) https://aistudio.google.com/docs/whats-new-gemini-helium
 - pricing (L) https://aistudio.google.com/docs/pricing
 - changelog (L) https://aistudio.google.com/docs/changelog

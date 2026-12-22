@@ -34,8 +34,8 @@
     ],
     "turn_detection": "Automatic server VAD by default; hybrid (client sends audio_stream_end) or manual activity signals",
     "interruption": "No generated speech to interrupt",
-    "latency": "0.33 s to final transcript and 0.22 s to first partial, both after end of speech [aa]",
-    "session_limit": "10 minutes per continuous stream"
+    "latency": "0.33 s to final transcript and 0.22 s to first partial, both after end of speech, network delay included [aa] [aa-method]",
+    "session_limit": "Gemini API: up to 10 minutes per continuous stream, then reconnect to a new session. Google Cloud: 10 minutes per connection, continuous with session_resumption"
   },
   "reasoning": {
     "control": "none",
@@ -61,7 +61,7 @@
     {
       "name": "AA-WER Streaming, first partial after speech end (percent, lower is better)",
       "score": 3.28,
-      "setting": "Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data",
+      "setting": "Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data; scored on earlier finals plus the first post-endpoint partial",
       "harness": "Artificial Analysis streaming transcription",
       "measured_by": "independent",
       "source": "aa",
@@ -70,8 +70,8 @@
     {
       "name": "Time to final transcript after speech end (seconds, lower is better)",
       "score": 0.33,
-      "setting": "Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data",
-      "harness": "Artificial Analysis streaming transcription, Silero VAD end of speech",
+      "setting": "Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data; forced-endpoint or natural-final path for this model UNVERIFIED",
+      "harness": "Artificial Analysis streaming transcription, Silero VAD end of speech; network delay included",
       "measured_by": "independent",
       "source": "aa",
       "read": "2026-12-22"
@@ -79,8 +79,8 @@
     {
       "name": "Time to first partial transcript after speech end (seconds, lower is better)",
       "score": 0.22,
-      "setting": "Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data",
-      "harness": "Artificial Analysis streaming transcription, Silero VAD end of speech",
+      "setting": "Streaming; AA-AgentTalk 50%, VoxPopuli 25%, Earnings22 25%; read from page data; forced-endpoint or natural-final path for this model UNVERIFIED",
+      "harness": "Artificial Analysis streaming transcription, Silero VAD end of speech; network delay included",
       "measured_by": "independent",
       "source": "aa",
       "read": "2026-12-22"
@@ -210,6 +210,20 @@
       "read": "2026-12-22",
       "kind": "A",
       "quote": null
+    },
+    {
+      "id": "tbench40",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench41",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-22",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-12-22",
@@ -217,7 +231,7 @@
     "pricing_usd_per_mtok: no cached input price, because the model page lists context caching as not supported",
     "reasoning: the model page lists thinking as not supported, so there are no levels or default",
     "SWE-Bench Pro: a coding benchmark; no result for this speech model in the sources read",
-    "Terminal-Bench: a coding-agent benchmark; no result for this speech model in the sources read",
+    "Terminal-Bench 4.0: no row for this model on the rendered tbench.ai 4.0 board or the 4.1 board, read 2026-12-22; it is a terminal coding benchmark",
     "Artificial Analysis Intelligence Index: no entry for this speech model in the pages read",
     "Artificial Analysis Coding Agent Index: no entry for this speech model in the pages read",
     "METR 50% time horizon: no measurement for this speech model in the sources read"

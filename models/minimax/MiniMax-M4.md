@@ -38,6 +38,8 @@ sources:
   - https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 (read 2026-12-22)
   - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
   - https://metr.org/time-horizons/ (read 2026-12-22)
+  - https://www.vals.ai/benchmarks/terminal-bench-4 (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.1 (read 2026-12-22)
 ---
 
 # MiniMax M4
@@ -65,14 +67,14 @@ legacy model. It announced open weights, which had not been released on 2026-12-
 | Max output | 262,144 tokens |
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default max) |
-| Price | $0.8 in / $3.1 out per Mtok; cached input $0.05; Pay-as-you-go, default endpoint. US partner hosting: $1.20 input, $4.65 output, $0.075 cached. MiniMax-M4-Highspeed is a separate model id at twice these prices. The server-side web_search tool costs $0.01 per request. |
-| Key benchmarks | Terminal-Bench 4.1: 56.1 (max effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 44.9 (xhigh effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 41.9 (high effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 48.5 (medium effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 49.5 (low effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 44.95 (percent, mean of three runs; effort not stated on the benchmark page, mini-swe-agent (Vals AI), independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.1: 56.6 (max effort, percent, not stated for the M4 row in the report's appendix, maker) [tr](https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf); Terminal-Bench-Science 0.1: 43.3 (max effort, from the page's data, mini-swe-agent (Artificial Analysis), 3 repeats on each of 70 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Artificial Analysis Intelligence Index (v5.1): 42.7 (max effort (page displays 43), Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Artificial Analysis Intelligence Index (v5.1): 36.9 (low effort, from the page's data, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/minimax-m4) |
+| Price | $0.8 in / $3.1 out per Mtok; cached input $0.05; Pay-as-you-go, default endpoint. US partner hosting: $1.20 input, $4.65 output, $0.075 cached. MiniMax-M4-Highspeed is a separate model id at twice the price on the same route: $1.60 input, $6.20 output, $0.10 cached by default; $2.40, $9.30, $0.15 on US partner hosting. The server-side web_search tool costs $0.01 per request. |
+| Key benchmarks | Terminal-Bench 4.1: 56.1 (max effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 44.9 (xhigh effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 41.9 (high effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 48.5 (medium effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 49.5 (low effort; percent, from the page's data, mini-swe-agent (Artificial Analysis), mean of three runs over 66 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Terminal-Bench 4.1: 44.95 (percent, mean of three runs; effort not stated on the benchmark page; regrade of the Vals 4.0 runs with 4.1 verifiers, mini-swe-agent (Vals AI), independent) [vals-tb41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.0: 44.95 (percent, mean of three runs; effort not stated on the benchmark page; archived 4.0 page; the same runs as the Vals 4.1 row, mini-swe-agent (Vals AI), independent) [vals-tb40](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench 4.1: 56.6 (max effort, percent, not stated for the M4 row in the report's appendix, maker) [tr](https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf); Terminal-Bench-Science 0.1: 43.3 (max effort, from the page's data, mini-swe-agent (Artificial Analysis), 3 repeats on each of 70 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Artificial Analysis Intelligence Index (v5.1): 42.7 (max effort (page displays 43), Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Artificial Analysis Intelligence Index (v5.1): 36.9 (low effort, from the page's data, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/minimax-m4) |
 | Other benchmarks | FrontierCode-AA 2.0: 32.9 (max effort, from the page's data, Stirrup (Artificial Analysis), 3 attempts on each of 132 tasks, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); AA-Omniscience v1.1 hallucination rate (lower is better): 41.6 (max effort, from the page's data, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); AA-Omniscience v1.1 hallucination rate (lower is better): 66.9 (low effort, from the page's data, Artificial Analysis, independent) [aa](https://artificialanalysis.ai/models/minimax-m4); Vals Index: 61.9 (max effort (model page default; the page says some benchmarks use other parameters), temperature 1, top_p 0.95, 262,144 max output tokens; index version not stated on the page, Vals AI benchmark harnesses, independent) [vals](https://www.vals.ai/models/minimax_MiniMax-M4); CyberBench v1.1: 71.96 (max effort (model page default; the page says some benchmarks use other parameters), public API, Vals AI, independent) [vals](https://www.vals.ai/models/minimax_MiniMax-M4); Vibe Code Bench v1.1.1: 76.43 (max effort (model page default; the page says some benchmarks use other parameters), Vals AI, independent) [vals](https://www.vals.ai/models/minimax_MiniMax-M4); SWE-bench Multimodal: 58.54 (max effort (model page default; the page says some benchmarks use other parameters); Vals saw the model copy official fixes from later package releases in this benchmark, Vals AI, independent) [vals](https://www.vals.ai/models/minimax_MiniMax-M4); ProgramBench: 1.5 (Fully Resolved (every hidden test passes) [vals-pb], 200 tasks, offline sandbox; max effort (model page default; the page says some benchmarks use other parameters), mini-SWE-agent (Vals AI), independent) [vals](https://www.vals.ai/models/minimax_MiniMax-M4); ProgramBench: 40.0 (max effort, internal run; metric not named (its Fable 5.2 and Opus 5.5 entries match Vals Almost Resolved, at least 95% of hidden tests [vals-pb]), OpenCode v2.2.7, maker) [tr](https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf); OSWorld v2.1: 80.0 (max effort, Full Set, internal run, Claude Code with MiniMax's Computer-Use MCP, maker) [tr](https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf) |
 | Prompting guides | [platform.minimax.io/docs/guides/text-generation.md](https://platform.minimax.io/docs/guides/text-generation.md); [platform.minimax.io/docs/guides/text-models-matrix.md](https://platform.minimax.io/docs/guides/text-models-matrix.md); [platform.minimax.io/docs/m-plan/model-pairing-guide.md](https://platform.minimax.io/docs/m-plan/model-pairing-guide.md) |
 | System card | unknown |
 | Model page | [www.minimax.io/blog/m4](https://www.minimax.io/blog/m4) |
 | Card checked | 2026-12-22 |
-| Not found | weights: announced but not released. The GitHub repository says they will come soon and the maker's Hugging Face listing shows no M4 repository, so no licence exists to read.; system_card: MiniMax publishes no system card or safety report for M4. Its technical report has no safety evaluation section.; max_output: MiniMax publishes 256K without an integer; 262,144 is the value Vals AI lists and ran with; SWE-Bench Pro: no M4 row on Scale's public V2 leaderboard, and none in MiniMax's report; Terminal-Bench 4.0: no M4 row on the tbench.ai 4.0 leaderboard; the rows here are for version 4.1; Artificial Analysis Coding Agent Index: no M4 row on the coding agents page; METR: no M4 entry on the time horizons page |
+| Not found | weights: announced but not released. The GitHub repository says they will come soon and the maker's Hugging Face listing shows no M4 repository, so no licence exists to read.; system_card: MiniMax publishes no system card or safety report for M4. Its technical report has no safety evaluation section.; max_output: MiniMax publishes 256K without an integer; 262,144 is the value Vals AI lists and ran with; SWE-Bench Pro: no M4 row on Scale's public V2 leaderboard, and none in MiniMax's report; Terminal-Bench 4.0: no M4 row on the tbench.ai 4.0 or 4.1 board as rendered in a browser; the 4.0 result here is Vals AI's; Artificial Analysis Coding Agent Index: no M4 row on the coding agents page; METR: no M4 entry on the time horizons page |
 <!-- card:end -->
 
 ## How to instruct it
@@ -140,12 +142,21 @@ publishes is an invocation page, API references, coding-tool setup pages and a g
   `reasoning_content` and `tool_calls` (Chat Completions), or every `response.output` item (Responses), then the tool
   result (`tool_result`, a `tool` message, or `function_call_output`). MiniMax says this keeps the reasoning chain
   intact. It publishes no M4 figure for the cost of dropping it. [textgen, api-anth]
+- **Return each result by its call id.** [textgen]
+
+  | Protocol | The call | Append for the result |
+  | --- | --- | --- |
+  | Messages | `tool_use` block in `response.content` | `user` message with a `type: "tool_result"` block and its `tool_use_id` |
+  | Chat Completions | `message.tool_calls` | `role: "tool"` message with `tool_call_id` |
+  | Responses | `type: "function_call"` item in `response.output` | `type: "function_call_output"` item with `call_id` and `output` |
+
 - **Tool choice.** Messages and Responses support only `auto`, so a tool cannot be forced there; the Chat Completions
   reference read lists no `tool_choice`. Say in the prompt when a tool applies.
   [api-anth, api-resp]
 - **Responses limits.** `parallel_tool_calls` is ignored and always reported as true. `previous_response_id`, `store`
   and `truncation` are ignored, so send the history yourself. [api-resp]
-- **Server tool.** `web_search` (beta) runs on MiniMax's side on the Messages and Responses endpoints at $0.01 a request.
+- **Server tool.** `web_search` (beta) runs on MiniMax's side at $0.01 a request. Declare it in `tools` as
+  `{"type": "web_search_20250305", "name": "web_search"}` on Messages and `{"type": "web_search"}` on Responses.
   At the search limit a Messages reply ends with `pause_turn` and no answer: append the content unchanged and send again.
   The Messages endpoint ignores MCP servers in the request (`mcp_servers`) and `context_management`. [server, pricing,
   api-anth]
@@ -179,8 +190,9 @@ publishes is an invocation page, API references, coding-tool setup pages and a g
 - The window is 1,000,000 tokens. One price applies at any length in the pricing table. [models, pricing]
 - **Caching** is automatic prefix matching, built in the order system prompt, tool list, user messages. MiniMax advises
   static content first and changing content last, and watching `usage.cache_read_input_tokens` or
-  `prompt_tokens_details.cached_tokens`. Messages also accepts `cache_control` blocks. Cache reads cost $0.05 per million
-  against $0.80; the table lists no write price. [cache, ref-anth, pricing]
+  `prompt_tokens_details.cached_tokens` (on Responses, `usage.input_tokens_details.cached_tokens` [api-resp]). Messages
+  also accepts `cache_control` blocks. Cache reads cost $0.05 per million against $0.80; the table lists no write price.
+  [cache, ref-anth, pricing]
 - MiniMax reports training for retrieval, aggregation and reasoning over long inputs (report p. 27). No
   degradation curve by context length was found. [tr]
 
@@ -206,10 +218,13 @@ MiniMax's references for M4 document no `response_format`, JSON mode or strict t
 - Messages ignores `top_k`, `stop_sequences`, `mcp_servers`, `context_management` and `container`. Chat Completions
   ignores `presence_penalty`, `frequency_penalty` and `logit_bias`, requires `n` of 1 and does not support `function_call`.
   [api-anth, api-oai]
-- Base URLs: `https://api.minimax.io/anthropic` (recommended), `https://api.minimax.io/v1`, and `api-us.minimax.io` for
-  US hosting by partners (pay-as-you-go key, zero data retention by default). [textgen, models]
+- Base URLs: `https://api.minimax.io/anthropic` (Messages, recommended) and `https://api.minimax.io/v1` (Chat
+  Completions, Responses). US hosting by partners: `https://api-us.minimax.io/anthropic` and
+  `https://api-us.minimax.io/v1` (pay-as-you-go key, zero data retention by default). [textgen, matrix]
 - `MiniMax-M4-Highspeed` is a second id with its own [model file](MiniMax-M4-Highspeed.md): MiniMax says same performance,
-  about 2 to 3 times the output speed, twice the price. [models, pricing]
+  about 2 to 3 times the output speed, twice the price on the same route. Per million input, output and cached input
+  tokens: $1.60, $6.20 and $0.10 at the default endpoint; $2.40, $9.30 and $0.15 on US partner hosting. It is
+  pay-as-you-go only. [models, pricing]
 - Rate limits: 200 requests and 10,000,000 tokens a minute, shown in one cell that spans M4 and other text models. [limits]
 
 ### Migrating from the previous generation
@@ -313,13 +328,14 @@ the default its model page lists; the page says some benchmarks use other parame
 | --- | --- | --- | --- |
 | AA Intelligence Index v5.1 | 42.7 (shown 43); 36.9 | `max`; `low` | M [aa] |
 | Terminal-Bench 4.1, Artificial Analysis | 56.1 | `max`, mini-swe-agent, three runs of 66 tasks | M [aa, aa-meth] |
-| Terminal-Bench 4.1, Vals AI | 44.95 (rank 22) | mini-swe-agent; page states no effort | M [vals-tb41] |
+| Terminal-Bench 4.1, Vals AI | 44.95 (rank 22) | regrade of the 4.0 runs below; mini-swe-agent; page states no effort | M [vals-tb41] |
+| Terminal-Bench 4.0, Vals AI (archived) | 44.95 (rank 21) | mini-swe-agent; page states no effort | M [vals-tb40] |
 | Vals Index | 61.90 (15 of 39) | `max` (page default); version not stated | M [vals] |
 | FrontierCode-AA 2.0 | 32.9 | `max` | M [aa] |
 | CyberBench v1.1 | 71.96 | Vals AI | M [vals] |
 | SWE-bench Multimodal | 58.54 | Vals AI; affected by copied fixes | M [vals, vals-safety] |
 | ProgramBench, Fully Resolved | 1.50 | Vals AI, mini-SWE-agent; a task counts only if every hidden test passes | M [vals, vals-pb] |
-| SWE-Bench Pro (Scale), Terminal-Bench 4.0, Coding Agent Index, METR | no row | | M [scale, tbench, aa-coding, metr] |
+| SWE-Bench Pro (Scale), tbench.ai 4.0 and 4.1 boards, Coding Agent Index, METR | no row | | M [scale, tbench, tbench41, aa-coding, metr] |
 | Terminal-Bench 4.1 | 56.6 | maker; harness for the M4 row not stated | L [tr] |
 | ProgramBench, metric not named | 40.0 | maker, internal, OpenCode v2.2.7 | L [tr] |
 | OSWorld v2.1 (Full Set) | 80.0 | maker, internal, Claude Code with its Computer-Use MCP | L [tr] |
@@ -329,6 +345,10 @@ claims the top open-weight score on 27 of its 30 rows. The comparison mixes inte
 results (Appendix B), and M4's Code Arena figure was machine-scored while rivals' came from human votes. In the same
 table M4 trails the best listed proprietary models widely on several coding rows, for example SWE-Marathon (44.0 against
 73.3). [tr]
+
+The two Vals Terminal-Bench rows are one set of runs, not two measurements. Vals says each migrated 4.1 score regrades
+the model's three 4.0 runs with the 4.1 verifiers. M4's cost, tokens and duration are the same on both pages ($3.65,
+52.95M, 1h36m), so we read its rows as such a pair. [vals-tb40, vals-tb41]
 
 The two ProgramBench figures do not measure the same thing. Vals also reports Almost Resolved (at least 95% of hidden
 tests pass) over its 200 tasks, and its counts for Fable 5.2 and Opus 5.5 (127 and 130) equal the 63.5 and 65.0 in the
@@ -380,10 +400,12 @@ All read on 2026-12-22. Kinds: L is the maker's own page, M an independent measu
 | aa-coding | https://artificialanalysis.ai/agents/coding | M |
 | vals | https://www.vals.ai/models/minimax_MiniMax-M4 | M |
 | vals-tb41 | https://www.vals.ai/benchmarks/terminal-bench-4-1 | M |
+| vals-tb40 | https://www.vals.ai/benchmarks/terminal-bench-4 | M |
 | vals-pb | https://www.vals.ai/benchmarks/programbench | M |
 | vals-safety | https://www.vals.ai/blogs/minimax-m4-safety-and-alignment | M |
 | plotly | https://plotly.com/blog/minimax-m4-plotly-data-analytics-bench/ | M |
 | openrouter | https://openrouter.ai/api/v1/models | A |
 | scale | https://labs.scale.com/leaderboard/swe_bench_pro_public_v2 | M |
 | tbench | https://www.tbench.ai/leaderboard/terminal-bench/4.0 | M |
+| tbench41 | https://www.tbench.ai/leaderboard/terminal-bench/4.1 | M |
 | metr | https://metr.org/time-horizons/ | M |

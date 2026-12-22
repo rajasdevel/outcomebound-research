@@ -35,6 +35,7 @@ sources:
   - https://openrouter.ai/api/v1/models/z-ai/glm-5.4/endpoints (read 2026-12-22)
   - https://www.mindstudio.ai/blog/glm-5-4-coding-benchmark-review (read 2026-12-22)
   - https://goremy.ai/blog/articles/glm-5-4-first-look-testing (read 2026-12-22)
+  - https://www.tbench.ai/leaderboard/terminal-bench/4.0 (read 2026-12-22)
 ---
 
 # GLM-5.4
@@ -62,8 +63,8 @@ Coding Plan had it from 2026-11-23; third-party sources date the pay-as-you-go A
 | Max output | 131,072 tokens |
 | Modalities | input video, image, text, file; output text |
 | Reasoning control | effort: low, high, max (default max) |
-| Price | $1.4 in / $4.4 out per Mtok; cached input $0.26; Z.ai list price; cached-input storage free for a limited time. Bedrock global profile has the same input, output and cache-read price and a $1.75 cache write; the US profile is $1.54 in, $4.84 out. The Coding Plan bills credits, not dollars per token. |
-| Key benchmarks | Terminal-Bench 4.1: 44.2 (max effort; 330 trials, 95% interval +/-3.4; run dated 2026-12-02; submitter not stated, Claude Code, independent) [tb41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 46.5 (max effort; inside the Artificial Analysis index run, harness not stated on the page, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Terminal-Bench 4.1: 39.9 (standard error +/-4.84; 4.0 runs re-graded with 4.1 verifiers; model page lists max effort via Baseten as default, mini-swe-agent, independent) [vals41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.0: 41.92 (66 tasks, mean of three runs; model page lists max effort via Baseten as default; 4.0 page archived, mini-swe-agent, independent) [vals40](https://www.vals.ai/benchmarks/terminal-bench-4); Artificial Analysis Intelligence Index v5.1: 37 (max effort; page rounding, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Artificial Analysis Intelligence Index v5.1: 27 (low effort; high effort had no score, independent) [az](https://artificialanalysis.ai/models/glm-5-4) |
+| Price | $1.4 in / $4.4 out per Mtok; cached input $0.26; Z.ai list price; cached-input storage free for a limited time. Bedrock Standard tier: global profile $1.40 in, $4.40 out, $0.26 cache read, $1.75 cache write (30 min); US profile $1.54 in, $4.84 out, $0.286 cache read, $1.925 cache write. The Coding Plan bills credits, not dollars per token. |
+| Key benchmarks | Terminal-Bench 4.1: 44.2 (max effort; 330 trials, 95% interval +/-3.4; run dated 2026-12-02; the board does not name who ran the row; no row on the 4.0 board, Claude Code, independent) [tb41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1: 46.5 (max effort; inside the Artificial Analysis index run, harness not stated on the page, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Terminal-Bench 4.1: 39.9 (standard error +/-4.84; 4.0 runs re-graded with 4.1 verifiers; model page lists max effort via Baseten as default, mini-swe-agent, independent) [vals41](https://www.vals.ai/benchmarks/terminal-bench-4-1); Terminal-Bench 4.0: 41.92 (66 tasks, mean of three runs; model page lists max effort via Baseten as default; 4.0 page archived, mini-swe-agent, independent) [vals40](https://www.vals.ai/benchmarks/terminal-bench-4); Artificial Analysis Intelligence Index v5.1: 37 (max effort; page rounding, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Artificial Analysis Intelligence Index v5.1: 27 (low effort; high effort had no score, independent) [az](https://artificialanalysis.ai/models/glm-5-4) |
 | Other benchmarks | Vals Index: 56.09 (+/-1.33; max effort default, temperature 1, top_p 0.95; rank 26 of 39, Vals harnesses, independent) [vals](https://www.vals.ai/models/zai_glm-5.4); AA-Omniscience v1.1 non-hallucination rate: 88.06 (max effort; accuracy in the same run 26.03%, independent) [az](https://artificialanalysis.ai/models/glm-5-4); Gray Swan Reward Hacking Benchmark, scenario-weighted hack rate (lower is better): 32.67 (high effort; 137 hacked of 555 accepted runs; 95% range 21.73 to 44.56; data as of 2026-12-06; method in source graym, agent harness not stated in the method text, independent) [graycsv](https://grayswan.ai/hazards/data/reward-hacking/results.csv); Z.ai pairwise win rate against GLM-5.3: 51.1 (win share; 25.7% tie, 23.1% loss; eval set, size, judge and effort not disclosed, maker) [z](https://docs.z.ai/guides/llm/glm-5.4) |
 | Prompting guides | [docs.z.ai/guides/llm/glm-5.4](https://docs.z.ai/guides/llm/glm-5.4); [docs.z.ai/guides/overview/migrate-to-glm-new.md](https://docs.z.ai/guides/overview/migrate-to-glm-new.md) |
 | System card | unknown |
@@ -129,9 +130,9 @@ Sources in the table are L.
   not name its route (A, one tester, small samples). [mind, zthink]
 - **Where the thinking appears.** Z.ai returns it in `reasoning_content`, apart from `content`. Interleaved
   thinking, which is reasoning between tool calls and after tool results, is on by default (L). [zmode, zthink]
-- **Preserved thinking.** `thinking.clear_thinking` defaults to `false` for GLM-5.4 on all endpoints, so the server
-  uses the earlier reasoning that you send back. Set it to `true` to drop that reasoning, which Z.ai suggests for
-  general chat and light tasks to shorten the context and cut cost (L). [zmode, zapi]
+- **Preserved thinking.** `thinking.clear_thinking` defaults to `false` for GLM-5.4 on Z.ai's standard API and Coding
+  Plan endpoints, so the server uses the earlier reasoning that you send back. Set it to `true` to drop that reasoning,
+  which Z.ai suggests for general chat and light tasks to shorten the context and cut cost (L). [zmode, zapi]
 - **Prompts that ask for reasoning.** Z.ai gives no advice for or against phrases such as "think step by step". The
   documented control is the effort field, and thinking is already forced.
 - **Budgets.** No thinking-budget field is documented. `max_tokens` limits the output; keep room for reasoning
@@ -252,11 +253,24 @@ paths are described in the [README](README.md#api-surface). On Bedrock (L) the m
 `us.zai.glm-5.4` or `global.zai.glm-5.4` inference profiles on `bedrock-runtime`, through Responses, Chat
 Completions, Converse and Invoke, for eligible customers. Effort is `reasoning.effort` on Responses,
 `reasoning_effort` on Chat Completions and Invoke, and `reasoning_effort` inside `additionalModelRequestFields` on
-Converse. Chat Completions returns thinking in a field named `reasoning`, not `reasoning_content`. There are no
-reasoning summaries, and `reasoning.summary` values `concise` or `detailed` fail with a 400 error. Explicit prompt
+Converse. The model returns no reasoning summaries. Read its reasoning here:
+
+| Bedrock API | Where the reasoning is |
+| --- | --- |
+| Responses | `reasoning_text` in the `content` of the reasoning output item. Its `summary` is empty; no `response.reasoning_summary_text.delta` events arrive |
+| Chat Completions | `reasoning`, not `reasoning_content` |
+| Converse, ConverseStream | `reasoningContent.reasoningText` |
+
+On Responses, `reasoning.summary` takes only `auto`; any other value fails with a 400 error.
+`include: ["reasoning.encrypted_content"]` is accepted and returns no encrypted content. Explicit prompt
 caching, listed for Responses and Chat Completions, needs at least 1,024 tokens a checkpoint and keeps it for at least
 30 minutes. Priority and Flex tiers
-exist; each output token counts as 10 against the quota. [zb]
+exist; each output token counts as 10 against the quota. Standard-tier prices per million tokens [zb]:
+
+| Profile | Input | Output | Cache read | Cache write (30 min) |
+| --- | --- | --- | --- | --- |
+| `global.zai.glm-5.4` | $1.40 | $4.40 | $0.26 | $1.75 |
+| `us.zai.glm-5.4` | $1.54 | $4.84 | $0.286 | $1.925 |
 
 **Speed.** Z.ai states up to 200 tokens a second off peak and 70 to 80 at peak (L). Artificial Analysis measured
 about 102 at max (M). [z, az]
@@ -344,7 +358,7 @@ Scores apply to the version, effort and harness named. Do not compare them acros
 | Benchmark | Score | Setting and harness | By |
 | --- | --- | --- | --- |
 | AA Intelligence Index v5.1 | 37 max, 27 low | Artificial Analysis; high not scored [az] | M |
-| Terminal-Bench 4.1 | 44.2% (95% interval +/-3.4) | max, Claude Code, 330 trials; submitter not stated [tb41] | M |
+| Terminal-Bench 4.1 | 44.2% (95% interval +/-3.4) | tbench.ai 4.1 board: max, Claude Code, 330 trials; the board does not name who ran the row [tb41] | M |
 | Terminal-Bench 4.1 | 46.5% | max, Artificial Analysis run [az] | M |
 | Terminal-Bench 4.1 | 39.9% (standard error 4.84) | mini-swe-agent, re-graded 4.0 runs [vals41] | M |
 | Terminal-Bench 4.0 | 41.92% | mini-swe-agent, mean of three runs [vals40] | M |
@@ -357,6 +371,8 @@ Scores apply to the version, effort and harness named. Do not compare them acros
 | HLE-Diamond | 36.9% | max [az] | M |
 | Gray Swan reward hacking (lower is better) | 32.67% | high [graycsv] | M |
 | Pairwise win rate vs GLM-5.3 | 51.1% win, 25.7% tie, 23.1% loss | undisclosed set [z] | L |
+
+The tbench.ai 4.0 board has no GLM-5.4 row; the 4.0 result in the table is Vals's. [tb40, vals40]
 
 Z.ai publishes no named-benchmark score for GLM-5.4. Its other pairwise rates are 41.8% win and 31.3% loss against
 Kimi K3.1 Pro, and 36.6% win and 33.2% loss against DeepSeek-V4.1-Flash-1017. The evaluation set, its size, the
@@ -409,6 +425,7 @@ All read on 2026-12-22. L is the maker or platform documentation, M an independe
 - [hf] L · <https://huggingface.co/api/models?author=zai-org&sort=lastModified&limit=15> (read 2026-12-22)
 - [az] M · <https://artificialanalysis.ai/models/glm-5-4> (read 2026-12-22)
 - [tb41] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.1> (read 2026-12-22)
+- [tb40] M · <https://www.tbench.ai/leaderboard/terminal-bench/4.0> (read 2026-12-22)
 - [vals] M · <https://www.vals.ai/models/zai_glm-5.4> (read 2026-12-22)
 - [vals40] M · <https://www.vals.ai/benchmarks/terminal-bench-4> (read 2026-12-22)
 - [vals41] M · <https://www.vals.ai/benchmarks/terminal-bench-4-1> (read 2026-12-22)
