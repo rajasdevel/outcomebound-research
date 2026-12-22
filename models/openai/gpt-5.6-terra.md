@@ -40,8 +40,9 @@ sources:
 
 GPT-5.6 Terra (`gpt-5.6-terra`) is the middle model of OpenAI's GPT-5.6 family, released on 2026-07-09 with
 Sol and Luna. OpenAI describes it as strong performance at a lower price and as comparable to the mini-class
-models of earlier GPT-5 generations; it is the replacement OpenAI names for the GPT-5 mini snapshot shutting
-down on 2026-12-11. Its price, $2 in and $12 out per million tokens, followed a 20% cut on 2026-07-30. OpenAI released [GPT-6.1 Terra](gpt-6.1-terra.md) on 2026-10-26 as the next Terra generation [as-of 2026-10-27] L [terra-oct27]. The family guidance (prompting guides, effort migration, programmatic tool calling and the GPT-5.6 system-card findings) is in the
+models of earlier GPT-5 generations; OpenAI shut down `gpt-5-mini` and `gpt-5-mini-2025-08-07` on
+2026-12-11 and now names GPT-6.1 Terra, not this model, as their replacement
+([deprecations](https://developers.openai.com/api/docs/deprecations.md), read 2026-12-22) [as-of 2026-12-22]. Its price, $2 in and $12 out per million tokens, followed a 20% cut on 2026-07-30. OpenAI released [GPT-6.1 Terra](gpt-6.1-terra.md) on 2026-10-26 as the next Terra generation [as-of 2026-10-27] L [terra-oct27]. The family guidance (prompting guides, effort migration, programmatic tool calling and the GPT-5.6 system-card findings) is in the
 [OpenAI README](README.md); this file records what differs for Terra.
 
 ## At a glance

@@ -181,7 +181,7 @@
       "score": 1545,
       "setting": "Elo; taken from the Artificial Analysis leaderboard per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-8-flash-card",
       "read": "2026-10-03"
     },
@@ -190,7 +190,7 @@
       "score": 61.4,
       "setting": "taken from Vals AI per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-8-flash-card",
       "read": "2026-10-03"
     },
@@ -199,7 +199,7 @@
       "score": 10.0,
       "setting": "taken from Vals AI per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-8-flash-card",
       "read": "2026-10-03"
     },

@@ -28,7 +28,8 @@ sources:
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md
   - https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys.md
   - https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.md
-  - https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.md
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.md (read 2026-12-22)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md (read 2026-12-22)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.md
   - https://docs.aws.amazon.com/bedrock/latest/userguide/service-tiers-inference.md
   - https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.md
@@ -87,6 +88,14 @@ AWS's overview page says Bedrock supports more than 100 foundation models. The t
   are no reasoning summaries. AWS says the GLM 5.3 licence applies until a GLM 5.4
   licence is published. L. Account eligibility and runtime behavior are UNVERIFIED.
 - **Listed without a file here.** DeepSeek V3.2, V3.1 and R1; MiniMax M2.5, M2.1 and M2; Z.ai GLM 5, 4.7 and 4.7 Flash; NVIDIA Nemotron 3 Super and Nano; Meta Llama 3 and 4; Cohere Command R and R+, Embed and Rerank; Amazon Nova 2 Lite, Nova Premier, Pro, Lite, Micro, Canvas, Reel and Sonic; AI21 Jamba 1.5; Writer Palmyra; image, video and embedding models.
+- **AWS model index [as-of 2026-12-22].** The [index of model cards](https://docs.aws.amazon.com/bedrock/latest/userguide/model-cards.md) (read 2026-12-22)
+  now also lists these models, which the October lines above do not name. Anthropic: Claude Opus 5.6,
+  Sonnet 5.6, Fable 5.2, Mythos 5.2 and Haiku 5.5. OpenAI: GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, and
+  "Daybreak" entries for GPT-6.2 Cyber, GPT-6 Cyber, GPT-6 Sol and GPT-6 Luna. Moonshot AI:
+  [Kimi K3.1 Pro Highspeed](../models/moonshot/kimi-k3.1-pro-highspeed.md). Z.ai:
+  [GLM 5.3](../models/zai/glm-5.3.md). Amazon: Nova 2.5 Sonic. The index lists no MiniMax model newer than
+  M2.5, no Mistral Large 4 and no DeepSeek V4. A listing does not show the Regions, the endpoint or the
+  access terms. L.
 - **Not on the October 3 catalogue page:** Gemini models, DeepSeek V4, MiniMax M3, Kimi K2.7 Code, GLM 5.2 and later, and Meta's Muse models.
 
 Claude Platform on AWS is a different route. Anthropic operates it on AWS infrastructure and bills through AWS Marketplace, and it exposes the Claude API unchanged. On Bedrock, AWS operates the inference. Workspaces on Claude Platform on AWS created before 2026-09-18 may run outside AWS (Anthropic's page, L).
@@ -134,7 +143,7 @@ Against each maker's own API. The Claude items come from Anthropic's features ov
   for the tool are US East (N. Virginia), US East (Ohio) and US West (Oregon). AWS lists a
   separate model subset for GovCloud. L, [AWS Web Search guide](https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.md),
   read 2026-12-02. For Claude [as-of 2026-12-02], Anthropic lists these as unavailable through the Bedrock Messages integration: code execution, web search, web fetch, the advisor tool, Agent Skills, the MCP connector, programmatic tool calling, the Files API and URL sources, Message Batches, the Models, Admin, Compliance and Usage and Cost APIs, and server-side fallback. Anthropic lists the `computer_toolset_20260801` and `browser_toolset_20260801` client toolsets as stable on Bedrock and unavailable in Claude Managed Agents. Runtime behavior is UNVERIFIED. L [refresh-dec2-16, refresh-dec2-17, refresh-dec2-18].
-- **Structured output.** AWS supports JSON-schema output on `Converse` (`outputConfig.textFormat`) and on `InvokeModel` (`output_config.format` for Claude, `response_format` for open-weight models), plus strict tool use (`strict: true`). It accepts a subset of JSON Schema 2020-12: no recursion, no `minimum` or `maximum`, no string-length limits, `additionalProperties` only `false`, `minItems` only 0 or 1. A new schema is compiled first, which AWS says can take up to a few minutes, and compiled grammars are cached for 24 hours. The Grok 4.6 card lists structured outputs as unsupported on `bedrock-runtime` and supported on Mantle. The GPT-6 Astra card documents JSON schema on `bedrock-runtime` and says the Converse call also needs `additionalModelRequestFields.text.format.strict` set to true.
+- **Structured output.** AWS supports JSON-schema output on `Converse` (`outputConfig.textFormat`) and on `InvokeModel` (`output_config.format` for Claude, `response_format` for open-weight models), plus strict tool use (`strict: true`). It accepts a subset of JSON Schema 2020-12: no recursion, no `minimum` or `maximum`, no string-length limits, `additionalProperties` only `false`, `minItems` only 0 or 1. A new schema is compiled first, which AWS says can take up to about 90 seconds; AWS advises a client read timeout of at least 120 seconds for that first request. Compiled grammars are cached for 24 hours ([guide](https://docs.aws.amazon.com/bedrock/latest/userguide/structured-output.md), read 2026-12-22) [as-of 2026-12-22]. The Grok 4.6 card lists structured outputs as unsupported on `bedrock-runtime` and supported on Mantle. The GPT-6 Astra card documents JSON schema on `bedrock-runtime` and says the Converse call also needs `additionalModelRequestFields.text.format.strict` set to true.
 - **Claude structured output [as-of 2026-12-02].** Anthropic now lists structured
   outputs for the Bedrock Messages integration. Its feature page lists Bedrock
   as stable and includes Claude Opus 5.5 in its supported models. Anthropic says

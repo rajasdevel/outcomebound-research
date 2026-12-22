@@ -121,7 +121,7 @@ the model only through the Chat Completions-compatible protocol for now. Officia
 | Field | What the reference says |
 | --- | --- |
 | `thinking.type` | `enabled` or `disabled`. GLM-5.4, GLM-5.3 and Flash accept only `enabled`; GLM-5.2 and earlier accept both. [as-of 2026-12-22] ([guide](https://docs.z.ai/guides/capabilities/thinking), read 2026-12-22) |
-| `thinking.clear_thinking` | From GLM-5.4: default false on all endpoints. Earlier models: default true on the standard API (earlier reasoning is dropped), false on the Coding Plan endpoint. False keeps it (preserved thinking), which requires sending the earlier `reasoning_content` back whole, unedited and in order. [as-of 2026-12-22] ([guide](https://docs.z.ai/guides/capabilities/thinking-mode), read 2026-12-22) |
+| `thinking.clear_thinking` | From GLM-5.4: default false on all of Z.ai's own endpoints; another host sets its own default. Earlier models: default true on the standard API (earlier reasoning is dropped), false on the Coding Plan endpoint. False keeps it (preserved thinking), which requires sending the earlier `reasoning_content` back whole, unedited and in order. [as-of 2026-12-22] ([guide](https://docs.z.ai/guides/capabilities/thinking-mode), read 2026-12-22) |
 | `reasoning_effort` | `max` (default), `high`, `low`. See the route table below. |
 | `temperature` | 0.0 to 1.0; default 1.0 for the GLM-5.x series. A value above 1 is out of range. |
 | `top_p` | 0.01 to 1.0; default 0.95. The migration guide advises tuning one of temperature and top_p, not both. |

@@ -49,6 +49,24 @@
   },
   "benchmarks": [
     {
+      "name": "SWE-Bench Pro (Scale, public V2, HARD view)",
+      "score": 84.31,
+      "setting": "xhigh; the view the page opens on; rank 9; 18 rows; no interval shown",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 96.57,
+      "setting": "xhigh; rank 6; interval +/-1.16; 18 rows",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Artificial Analysis Intelligence Index (v5.0)",
       "score": 29,
       "setting": "effort not stated by Artificial Analysis; 160M output tokens to run the index; $0.49 per index task",
@@ -298,7 +316,6 @@
   "unknown": [
     "max_output: 524,288 is OpenRouter's maximum completion tokens for its route; MiniMax's API references read on 2026-10-31 no longer state a recommended or maximum value for this model (in October the preview's reference gave a 524,288 maximum)",
     "context_window: MiniMax's pages give 1,000,000 tokens; OpenRouter lists 1,048,576",
-    "SWE-Bench Pro (Scale, public V2): no MiniMax row on Scale's leaderboard (page data read 2026-10-31)",
     "Artificial Analysis Coding Agent Index: no MiniMax entry on the coding-agent page (page data read 2026-10-31)",
     "METR 50% time horizon: no MiniMax model on METR's time-horizons page (last updated 2026-09-08)",
     "Terminal-Bench 4.0: the tbench.ai 4.0 board data read on 2026-10-31 has no MiniMax row; the figures on this card are Artificial Analysis's run and MiniMax's own",

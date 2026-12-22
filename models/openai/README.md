@@ -194,7 +194,7 @@ OpenAI's class names changed meaning between generations, so read a class togeth
 | GPT-6.1 Terra | `gpt-6.1-terra` | 2026-10-26 | none to max | $1 / $5 | visual reasoning, computer use and writing [openai-terra-oct27] |
 | GPT-6 Sol | `gpt-6-sol` | 2026-09-22 | none to max | $2 / $10 | historical Sol generation. Its API page points to GPT-6.1 Sol as successor |
 | GPT-6 Luna | `gpt-6-luna` | 2026-09-22 | none to max | $0.10 / $0.50 | fastest and most cost-effective |
-| GPT-5.6 Sol | `gpt-5.6-sol` | 2026-07-09 | none to max | $5 / $30 [as-of 2026-12-22] [pricing-dec22] | flagship of GPT-5.6; the `gpt-5.6` alias routes to it |
+| GPT-5.6 Sol | `gpt-5.6-sol` | 2026-07-09 | none to max | $5 / $30 Standard, short context [as-of 2026-12-22] [pricing-dec22] | flagship of GPT-5.6; the `gpt-5.6` alias routes to it |
 | GPT-5.6 Terra | `gpt-5.6-terra` | 2026-07-09 | none to max | $2 / $12 | strong performance at a lower price |
 | GPT-5.6 Luna | `gpt-5.6-luna` | 2026-07-09 | none to max | $0.20 / $1.20 | efficient high-volume work |
 | gpt-oss-120b, gpt-oss-20b | the same names | 2025-08-05 | low, medium, high (set in the system prompt) | no maker price | open weights, run anywhere |
@@ -207,17 +207,21 @@ differ in more than the number: 6.1 Sol has no `none` effort, no tool calling in
 cached-input rate (GPT-6.1 Terra also uses 5% [openai-terra-oct27]) and multi-agent delegation in beta [openai-model-gpt-6.1-sol]
 [openai-prompt-caching] [openai-multi-agent]. A cut of 20% on input and 33% on output on 2026-08-21 put GPT-5.6
 Sol at a promotional $4 and $20, which OpenAI said would hold at least through 2026-11-21
-[openai-changelog] [openai-pricing]. The pricing page now lists $5 and $30 [as-of 2026-12-22] [pricing-dec22].
+[openai-changelog] [openai-pricing]. The pricing page now lists $5 and $30 at Standard for requests up to 272,000 input tokens, cached input included,
+and $10 and $45 on the whole request above that [as-of 2026-12-22] [pricing-dec22].
 
 OpenAI released both GPT-6.2 models on 2026-11-17 in its API, ChatGPT Work and Codex.
 The two model pages list Google Cloud in private preview [as-of 2026-11-24].
 [gpt62-launch, gpt62-changelog, gpt62-astra-api, gpt62-sol-api]
 
-What OpenAI says replaced what, from its deprecation page [openai-deprecations]:
+What OpenAI says replaced what, from its deprecation page as read on 2026-12-22 [openai-deprecations]
+[as-of 2026-12-22]:
 
-- The GPT-5 and o3 snapshots that shut down on 2026-12-11 point to `gpt-5.6-sol` (GPT-5, o3, and the Pro
-  snapshots with `reasoning.mode: pro`), `gpt-5.6-terra` (GPT-5 mini) and `gpt-5.6-luna` (GPT-5 nano).
-- GPT-5.3-Codex and GPT-5.1 (shutdown 2027-04-01) point to `gpt-6-sol`, and GPT-5.4 nano to `gpt-6-luna`.
+- The GPT-5 and o3 models that shut down on 2026-12-11 point to `gpt-6.2-sol` (GPT-5, o3, and the Pro
+  models with `reasoning.mode: pro` in the Responses API), `gpt-6.1-terra` (GPT-5 mini) and `gpt-6-luna`
+  (GPT-5 nano). In October the page named GPT-5.6 models for these.
+- GPT-5.3-Codex and GPT-5.1 (shutdown 2027-04-01) point to `gpt-6.2-sol`, and GPT-5.4 nano to
+  `gpt-6-luna`.
 - GPT-5.5 stays in the API. The Codex documentation says it retires from ChatGPT, ChatGPT Work and Codex on
   2026-10-14 and names GPT-6 Sol and GPT-6 Luna as the replacements there [codex-models].
 - **GPT-4 series [as-of 2026-10-31].** On 2026-10-14 OpenAI told developers that GPT-4o
@@ -280,9 +284,10 @@ The Daybreak access tiers are not separate general-purpose model generations. Tw
 classifiers, gpt-oss-safeguard-120b and gpt-oss-safeguard-20b (Hugging Face, 2025-09-18), also have no
 file here [openai-models-list] [hf-openai-org].
 
-**Codex picker [as-of 2026-12-22].** On 2026-12-02 Codex removed GPT-5.6 Sol and GPT-5.6 Terra from the model picker for most
-users. From 2026-12-23 it switches an affected thread at the next message; GPT-5.6 Terra threads move to GPT-6.1 Terra,
-and the page names the replacement for Sol and the exceptions. This is a Codex change, not an API shutdown date. L [codex-dec22].
+**Codex picker [as-of 2026-12-22].** Since 2026-12-02 most Codex users can no longer pick GPT-5.6 Sol or
+GPT-5.6 Terra. From 2026-12-23 a thread that still uses one of them changes model at its next message: Sol threads move
+to GPT-6.2 Sol and Terra threads to GPT-6.1 Terra. The page points to exceptions for Daybreak Blue and for workspaces
+with UAE inference residency. This is a Codex change, not an API shutdown date. L [codex-dec22].
 
 ### Image models [as-of 2026-12-22]
 
@@ -290,9 +295,10 @@ OpenAI released [GPT-Image-2.6 Sunburst](gpt-image-2.6-sunburst.md) (`gpt-image-
 [GPT-Image-2.6 Flare](gpt-image-2.6-flare.md) (`gpt-image-2.6-flare`) on 2026-11-04 for image generation and editing.
 They follow GPT-Image-2.5 Sunburst and Flare (2026-09-08), which have no file here. L [changelog-dec22].
 
-On the deprecation page, `gpt-image-2` shuts down on 2027-02-10, and `gpt-image-1.5`, `gpt-image-1-mini` and
-`chatgpt-image-latest` are listed under past deprecations with a 2026-12-01 shutdown date. The page names the two 2.6
-models as replacements for all four. L [deprecations-dec22].
+On the deprecation page, `gpt-image-2` and its snapshot `gpt-image-2-2026-04-21` shut down on 2027-02-10.
+`gpt-image-1.5`, its snapshot `gpt-image-1.5-2025-12-16`, `gpt-image-1-mini` and `chatgpt-image-latest` are listed
+under past deprecations with a 2026-12-01 shutdown date. The page names the two 2.6 models as replacements for all
+of them. L [deprecations-dec22].
 
 ### Voice models
 
@@ -423,8 +429,10 @@ tokens. It supports US and EU data residency and global processing, with a separ
 L [openai-ultrafast-oct09] [openai-pricing-oct09] [openai-changelog-oct09].
 Regional processing adds 10% for models released on or after 2026-03-05.
 GPT-6.3 Astra has no Ultrafast tier and no `pro` reasoning mode [as-of 2026-12-22] [guide63-dec22].
-Discounted background completion windows (`2h` at 30% and `8h` at 40% below Standard, public beta) include GPT-6.3
-Astra [as-of 2026-12-22] [background-dec22].
+Discounted background completion windows (`2h` at 30% and `8h` at 40% below Standard, public beta) cover GPT-6.3
+Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra and GPT-6 Luna. On each model the request must use the Responses
+API with `background: true`, no streaming and Standard processing; with `service_tier: auto` the discount applies
+only if the API selects Standard [as-of 2026-12-22] [background-dec22].
 
 **Caching [as-of 2026-10-27]; read rates [as-of 2026-12-22]** [openai-cache-oct27] [openai-pricing-oct27]. For supported Responses models, 30-minute writes cost 1.25 times input and 12-hour writes cost 2.5 times input, as total write rates. Cache reads cost 0.1 times input on most GPT-5.6 and later models, GPT-6 Astra and GPT-6 Luna included, and 0.05 times on GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.1 Sol and GPT-6.1 Terra, among others [cache-dec22, pricing-dec22]. Implicit mode places a
 breakpoint at the end of the latest eligible message; explicit mode lets the developer choose the breakpoints,
@@ -445,7 +453,7 @@ and sandboxes; it enables programmatic tool calling by default [openai-changelog
 
 **Responses MCP [as-of 2026-11-03].** OpenAI says `connector_id` is deprecated for models released after 2026-09-01, while existing models retain support. Responses requests can use `server_url` for a remote MCP server or `tunnel_id` for a private server through Secure MCP Tunnel. L [openai-mcp-nov03].
 
-**Availability elsewhere.** Amazon Bedrock lists model cards for Astra, GPT-6 Sol, GPT-6 Luna, GPT-6.1 Sol and the GPT-5.6 models [aws-card-gpt-6-astra]; AWS announced GPT-6.1 Terra on Bedrock on 2026-10-26 [as-of 2026-10-27] [aws-terra-oct27]. Google's GPT-6.1 Terra page gives launch stage GA, with the Responses API and no Chat Completions or Batch, on the global endpoint and a US multi-region; Google's overview says OpenAI partner models are in limited GA, where access needs an application [as-of 2026-12-22] [gcterra-dec22, gcoai-dec22]. Microsoft Foundry lists GPT-6.1 Terra in addition to its GPT-6 and GPT-5.6 models; quota and regional requirements depend on the deployment [as-of 2026-10-27] [azure-terra-oct27]. Microsoft also lists gpt-oss-120b and gpt-oss-20b as previews [ms-foundry-models]. The gpt-oss weights are on Hugging Face and need the harmony format (see the gpt-oss
+**Availability elsewhere.** Amazon Bedrock lists model cards for Astra, GPT-6 Sol, GPT-6 Luna, GPT-6.1 Sol and the GPT-5.6 models [aws-card-gpt-6-astra]; AWS announced GPT-6.1 Terra on Bedrock on 2026-10-26 [as-of 2026-10-27] [aws-terra-oct27]. Google's GPT-6.1 Terra page gives launch stage GA, with the Responses API and no Chat Completions or Batch, on the global endpoint and a US multi-region; Google's overview says OpenAI partner models are in limited GA, where access needs an application, except GPT-6 Astra and GPT-6.1 Sol, which stay in private preview [as-of 2026-12-22] [gcterra-dec22, gcoai-dec22]. Microsoft Foundry lists GPT-6.1 Terra in addition to its GPT-6 and GPT-5.6 models; quota and regional requirements depend on the deployment [as-of 2026-10-27] [azure-terra-oct27]. Microsoft also lists gpt-oss-120b and gpt-oss-20b as previews [ms-foundry-models]. The gpt-oss weights are on Hugging Face and need the harmony format (see the gpt-oss
 files) [hf-gpt-oss-120b] [openai-harmony].
 
 ### Decisions API [as-of 2026-10-27]

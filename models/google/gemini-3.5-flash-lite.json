@@ -89,7 +89,7 @@
       "score": 1140,
       "setting": "Elo; taken from the Artificial Analysis leaderboard per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-5-flash-lite-card",
       "read": "2026-10-03"
     },

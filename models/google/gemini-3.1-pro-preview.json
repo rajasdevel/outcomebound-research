@@ -135,7 +135,7 @@
       "score": 77.1,
       "setting": "thinking (high); ARC Prize verified, semi-private set",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-1-pro-card",
       "read": "2026-10-03"
     },
@@ -171,7 +171,7 @@
       "score": 69.2,
       "setting": "thinking (high); public set, figure from Turing per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-1-pro-card",
       "read": "2026-10-03"
     },

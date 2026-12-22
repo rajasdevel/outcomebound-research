@@ -64,7 +64,7 @@ legacy model. It announced open weights, which had not been released on 2026-12-
 | Weights | unknown |
 | Access | MiniMax API (Anthropic Messages, OpenAI Chat Completions, OpenAI Responses); US hosting by partners (api-us.minimax.io, pay-as-you-go); M Plan; MiniMax Code; OpenRouter |
 | Context window | 1M tokens |
-| Max output | 262,144 tokens |
+| Max output | unknown |
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default max) |
 | Price | $0.8 in / $3.1 out per Mtok; cached input $0.05; Pay-as-you-go, default endpoint. US partner hosting: $1.20 input, $4.65 output, $0.075 cached. MiniMax-M4-Highspeed is a separate model id at twice the price on the same route: $1.60 input, $6.20 output, $0.10 cached by default; $2.40, $9.30, $0.15 on US partner hosting. The server-side web_search tool costs $0.01 per request. |
@@ -74,7 +74,7 @@ legacy model. It announced open weights, which had not been released on 2026-12-
 | System card | unknown |
 | Model page | [www.minimax.io/blog/m4](https://www.minimax.io/blog/m4) |
 | Card checked | 2026-12-22 |
-| Not found | weights: announced but not released. The GitHub repository says they will come soon and the maker's Hugging Face listing shows no M4 repository, so no licence exists to read.; system_card: MiniMax publishes no system card or safety report for M4. Its technical report has no safety evaluation section.; max_output: MiniMax publishes 256K without an integer; 262,144 is the value Vals AI lists and ran with; SWE-Bench Pro: no M4 row on Scale's public V2 leaderboard, and none in MiniMax's report; Terminal-Bench 4.0: no M4 row on the tbench.ai 4.0 or 4.1 board as rendered in a browser; the 4.0 result here is Vals AI's; Artificial Analysis Coding Agent Index: no M4 row on the coding agents page; METR: no M4 entry on the time horizons page |
+| Not found | weights: announced but not released. The GitHub repository says they will come soon and the maker's Hugging Face listing shows no M4 repository, so no licence exists to read.; system_card: MiniMax publishes no system card or safety report for M4. Its technical report has no safety evaluation section.; max_output: MiniMax publishes 'Max 256K' and no integer; Vals AI lists and ran with 262,144; SWE-Bench Pro: no M4 row on Scale's public V2 leaderboard, and none in MiniMax's report; Terminal-Bench 4.0: no M4 row on the tbench.ai 4.0 or 4.1 board as rendered in a browser; the 4.0 result here is Vals AI's; Artificial Analysis Coding Agent Index: no M4 row on the coding agents page; METR: no M4 entry on the time horizons page |
 <!-- card:end -->
 
 ## How to instruct it

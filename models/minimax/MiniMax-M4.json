@@ -17,7 +17,7 @@
     "OpenRouter"
   ],
   "context_window": 1000000,
-  "max_output": 262144,
+  "max_output": null,
   "modalities": {
     "input": [
       "text",
@@ -425,7 +425,7 @@
   "unknown": [
     "weights: announced but not released. The GitHub repository says they will come soon and the maker's Hugging Face listing shows no M4 repository, so no licence exists to read.",
     "system_card: MiniMax publishes no system card or safety report for M4. Its technical report has no safety evaluation section.",
-    "max_output: MiniMax publishes 256K without an integer; 262,144 is the value Vals AI lists and ran with",
+    "max_output: MiniMax publishes 'Max 256K' and no integer; Vals AI lists and ran with 262,144",
     "SWE-Bench Pro: no M4 row on Scale's public V2 leaderboard, and none in MiniMax's report",
     "Terminal-Bench 4.0: no M4 row on the tbench.ai 4.0 or 4.1 board as rendered in a browser; the 4.0 result here is Vals AI's",
     "Artificial Analysis Coding Agent Index: no M4 row on the coding agents page",

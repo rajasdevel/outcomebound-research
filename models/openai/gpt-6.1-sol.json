@@ -47,6 +47,15 @@
   },
   "benchmarks": [
     {
+      "name": "SWE-Bench Pro (Scale, public V2, Full view)",
+      "score": 96.11,
+      "setting": "xhigh; rank 6; interval +/-1.24; 18 rows",
+      "harness": "mini-swe-agent",
+      "measured_by": "independent",
+      "source": "scale-swe-pro-v2",
+      "read": "2026-12-22"
+    },
+    {
       "name": "Artificial Analysis Intelligence Index",
       "score": 52,
       "setting": "max (index v4.3.2)",
@@ -416,7 +425,7 @@
   ],
   "checked": "2026-10-03",
   "unknown": [
-    "SWE-Bench Pro (Scale, public V2): not on Scale's V2 table on 2026-10-03",
+    "SWE-Bench Pro (Scale, public V2, HARD view): no row for this model on 2026-12-22",
     "METR 50% time horizon: METR's time-horizon page lists no GPT-5.5 or later entry on 2026-10-03",
     "maker rows (DeepSWE, OSWorld): OpenAI's launch page returns HTTP 403 to this reader; the numbers are relayed by Vellum and are not independent",
     "image sizing: OpenAI's image guide names neither GPT-6.1 Sol nor GPT-6 Sol in its sizing table, so the model's patch budgets are not documented there"

@@ -89,7 +89,7 @@
       "score": 56,
       "setting": "effort not stated; an earlier index version than v4.3.2, as printed on Google's model card",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-7-flash-card",
       "read": "2026-10-03"
     },
@@ -143,7 +143,7 @@
       "score": 43.6,
       "setting": "production code quality score; taken from the official leaderboard per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-7-flash-card",
       "read": "2026-10-03"
     },
@@ -152,7 +152,7 @@
       "score": 1525,
       "setting": "Elo; taken from the Artificial Analysis leaderboard per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-7-flash-card",
       "read": "2026-10-03"
     },
@@ -161,7 +161,7 @@
       "score": 30.4,
       "setting": "private set; taken from the official leaderboard per Google's methodology",
       "harness": null,
-      "measured_by": "maker",
+      "measured_by": "third-party-vendor",
       "source": "gemini-3-7-flash-card",
       "read": "2026-10-03"
     },
