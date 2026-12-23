@@ -535,9 +535,8 @@ read 2026-12-22).
 The release removes three opt-in experiments: `env_secrets`, `idle_compaction` and `wait`. The
 upgrade deletes the values that a user stored with `env_secrets`, so a value that exists nowhere
 else is lost (inference). In Code Mode, the structured output of a finished foreground `tools.shell`
-call now has a default limit of 1 MiB and no line limit. A call that timed out keeps the earlier
-limits. A larger `tool_output.max_bytes` raises it. The
-pull request gives the earlier defaults as 50 KiB and 2,000 lines. The output that the model sees
+call now has a default limit of 1 MiB and no line limit. A larger `tool_output.max_bytes` raises it.
+The pull request gives the earlier defaults as 50 KiB and 2,000 lines. The output that the model sees
 keeps those limits. Runtime behavior is UNVERIFIED. L [refresh-dec23-19, refresh-dec23-20].
 
 ## Cline

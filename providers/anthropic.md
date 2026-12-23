@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://platform.claude.com/docs/en/build-with-claude/resumption-refusals (read 2026-12-23)
   - https://platform.claude.com/docs/en/release-notes/overview (read 2026-12-23)
   - https://platform.claude.com/docs/en/build-with-claude/resumption (read 2026-12-23)
   - https://platform.claude.com/docs/en/build-with-claude/resumption-requests (read 2026-12-23)
@@ -151,8 +152,9 @@ is from the deprecations page. [as-of 2026-12-22] (L) [dep56]
 - **Resumable Messages [as-of 2026-12-23].** This beta, open since 2026-12-22 with
   `resumption-2026-10-08`, lets one long turn span several requests. If output runs into `max_tokens`
   or the server timeout, or a server tool pauses it (`pause_turn`), the reply can hold a token. On an
-  ordinary request, the client repeats the request with the complete blocks and that token. On a
-  message thread, the client sends the token with empty `messages`.
+  ordinary request, the client repeats the request with the complete blocks and that token. The guide
+  has other rules for [message threads, containers and tools](https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases)
+  and for [refusals and fallback](https://platform.claude.com/docs/en/build-with-claude/resumption-refusals).
   Runtime behavior is UNVERIFIED. L [refresh-dec23-7]
   - *Models.* On the Claude API, Opus 4.8 and the Claude 5 and later models support it. The list is
     shorter on some cloud platforms. On Bedrock, the `bedrock-mantle` list has no Opus 5.6, Sonnet 5.6
@@ -161,11 +163,10 @@ is from the deprecations page. [as-of 2026-12-22] (L) [dep56]
   - *Token.* A standard token expires after 24 hours, and only the organization and workspace that
     received it can use it. On Bedrock the AWS account takes their place, and on Google-managed
     Google Cloud the project does. After a refusal, a token for another model
-    (`available_on_other_model`) expires after 5 minutes and also works only on the same platform. Outside the special
-    rules for message threads, refusals and fallback, a resuming request can change only a short list of
-    fields, such as `max_tokens`, `stream` and `service_tier`. If a response returned a `container`,
-    each resuming request needs the latest container ID. A different key order in `tools` can cause a
-    `resumption_request_changed` error. [refresh-dec23-8]
+    (`available_on_other_model`) expires after 5 minutes and also works only on the
+    same platform. Outside the cases that the two linked pages cover, a resuming request can change
+    only a short list of fields, such as `max_tokens`, `stream` and `service_tier`. A different key
+    order in `tools` can cause a `resumption_request_changed` error. [refresh-dec23-8]
   - *Fewer pause points.* A request with a strict tool or an output format can pause only directly after
     a server tool call or result. A short response can also have no token. [refresh-dec23-9]
   - *Batches.* A batch request that turns the feature on runs without it. A batch request that sends a

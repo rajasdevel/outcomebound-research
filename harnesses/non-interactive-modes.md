@@ -209,10 +209,10 @@ Source: the [permissions page](https://opencode.ai/docs/permissions).
 - Silent on this page: what `ask` does in a non-interactive run beyond `--auto`, and whether the
   keys cover MCP tools.
 - **A run that did not end [as-of 2026-12-23].** Before 2.6.7, `opencode run` could wait forever after
-  it printed the answer, if a queued item never started the session again. From 2.6.7, it first waits for the jobs that the
-  run started, except persistent shells. When none of them runs, items are queued and no tracked
-  session is active, it waits up to 2 seconds for an execution to start or end.
-  If one does, the normal wait continues. If none does, the run exits. This comes from
+  it printed the answer, if a queued item never started the session again. From 2.6.7, it
+  first waits for the jobs that the run started, except persistent shells. When none of them runs, a
+  tracked session has queued items and no tracked session is active, it waits up to 2 seconds for an
+  execution to start or end. If one does, the normal wait continues. If none does, the run exits. This comes from
   the release note, the pull request and the tagged source (L); runtime behavior is UNVERIFIED.
   [refresh-dec23-17]
 

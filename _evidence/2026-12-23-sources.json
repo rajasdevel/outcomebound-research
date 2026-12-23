@@ -119,7 +119,10 @@
         "https://learn.chatgpt.com/docs/non-interactive-mode.md",
         "https://github.com/openai/codex/pull/68944",
         "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/connectors.rs",
-        "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/cli/src/run/noninteractive.ts"
+        "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/cli/src/run/noninteractive.ts",
+        "https://platform.claude.com/docs/en/build-with-claude/resumption-refusals",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/artifacts/endpoints.py",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/mcp_server/artifact_tools.py"
       ],
       "read_scope": "Checked the twenty ledger claims against these sources."
     },

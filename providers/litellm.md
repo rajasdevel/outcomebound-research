@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/artifacts/endpoints.py (read 2026-12-23)
   - https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/responses/main.py (read 2026-12-23)
   - https://github.com/BerriAI/litellm/blob/v1.108.34/litellm/proxy/auth/auth_checks.py (read 2026-12-23)
   - https://github.com/BerriAI/litellm/pull/51897 (read 2026-12-23)
@@ -98,11 +99,9 @@ The software is free (MIT licence). An Enterprise licence is required for some f
     top-level one. [refresh-dec23-13]
   - *Artifacts stay off.* The release notes list a change that turns gateway artifacts on by
     default. A later change in the same release turns them off again. In the tagged source,
-    artifacts
-    are on only if the configuration sets `general_settings.artifacts_enabled: true`, or if the
-    configuration leaves it unset and an administrator turns them on in the dashboard of a gateway
-    with a database. Before that, MCP clients
-    can see the artifact tools that their permissions allow. [refresh-dec23-14]
+    artifacts need a gateway with a connected database. There, they are on only if the configuration
+    sets `general_settings.artifacts_enabled: true`, or if it leaves the setting unset and an
+    administrator turns them on in the dashboard. [refresh-dec23-14]
 - **Audit log access [as-of 2026-12-23].** The audit log endpoints checked only authentication, so a
   caller with access to the route and no administrator role could read audit entries of other
   tenants. They now return 403 unless the caller is a proxy administrator or an administrator
