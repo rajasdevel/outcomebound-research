@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Codex CLI releases weekly; loader, hooks, sandbox and app-server change between them)
 sources:
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/connectors.rs (read 2026-12-23)
   - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/config/src/config_toml.rs (read 2026-12-23)
   - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/managed_config_tests.rs (read 2026-12-23)
   - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/conversation_options.rs (read 2026-12-23)
@@ -350,10 +351,10 @@ reader cannot settle; a lexical scan reports those as `UNVERIFIED`.
   effort, 2026-10-01, one probe each way).
 - **Automatic approval review.** `approvals_reviewer = "auto_review"` sends eligible approval
   requests to a reviewer agent instead of the person. From 0.180.0 it can be the default
-  ([§17](#17-default-approval-reviewer-and-exec-flags-in-codex-cli-01800-as-of-2026-12-23)) [as-of
-  2026-12-23]. How it decides, its circuit breaker and how often it approves are in
-  [agent-authorization.md
-  §3](../practices/agent-authorization.md#3-codexs-automatic-approval-review-volatile-a3).
+  [as-of 2026-12-23], as
+  [§17](#17-default-approval-reviewer-and-exec-flags-in-codex-cli-01800-as-of-2026-12-23) says.
+  How it decides, its circuit breaker and how often it approves are in
+  [agent-authorization.md §3](../practices/agent-authorization.md#3-codexs-automatic-approval-review-volatile-a3).
 - **Connected-app approvals in 0.172.0 [as-of 2026-11-30].** A connected app tool can set its own
   `approvals_reviewer` in the configuration. If managed requirements mandate auto-review for the
   current model, Codex uses auto-review first. Otherwise, it selects the first configured reviewer
@@ -361,8 +362,8 @@ reader cannot settle; a lexical scan reports those as `UNVERIFIED`.
   requirements reject that selection, Codex tries the thread default and then uses the reviewer
   set by the requirements. L [refresh-nov30-3].
 - **As a read-only reviewer.** `codex exec -s read-only` against an isolated worktree reviews
-  without writing; set the model with `-m` and the effort with `-c model_reasoning_effort=<level>`
-  (from 0.180.0 with `--effort <level>`, see §17 [as-of 2026-12-23]),
+  without writing; `-m` sets the model and `-c model_reasoning_effort=<level>` sets the effort (from
+  0.180.0, `--effort <level>` does, see §17 [as-of 2026-12-23]),
   since `-p` is `--profile`, a named configuration profile (CLI reference, read 2026-10-01). In that
   mode a review cannot run tests or create fixtures (no writable temporary directory, no package
   cache), so its acceptance re-runs read `UNVERIFIED` and its findings rest on reading the source
@@ -513,8 +514,11 @@ These claims come from the release notes, the pull requests and the source at th
 - **Managed requirements come after the proposal.** If they do not allow the proposed reviewer, Codex
   uses the reviewer that they require. A test at the tag gets automatic review for a read-only profile
   in this way. [refresh-dec23-2]
-- **A setting can keep a person as the reviewer.** The release keeps an explicit choice, such as
-  `approvals_reviewer = "user"`, if managed requirements allow it. [refresh-dec23-1]
+- **A setting can keep a person as the thread reviewer.** The release keeps an explicit choice, such
+  as `approvals_reviewer = "user"`, if managed requirements allow it. A connected app or tool that has
+  a permitted reviewer of its own still uses that one, as §9 describes for 0.172.0. The
+  [source at the 0.180.0 tag](https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/connectors.rs)
+  has the same order. [refresh-dec23-1]
 - **The documentation disagrees.** The [Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference),
   read on 2026-12-23, says that the CLI uses `user` unless configuration or policy overrides it. It
   gives automatic review as the default for the desktop app only. The page names no version.

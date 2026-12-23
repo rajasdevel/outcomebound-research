@@ -117,7 +117,9 @@
         "https://github.com/BerriAI/litellm/blob/v1.108.34/litellm/proxy/auth/auth_checks.py",
         "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/tool/plugin/shell.ts",
         "https://learn.chatgpt.com/docs/non-interactive-mode.md",
-        "https://github.com/openai/codex/pull/68944"
+        "https://github.com/openai/codex/pull/68944",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/connectors.rs",
+        "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/cli/src/run/noninteractive.ts"
       ],
       "read_scope": "Checked the twenty ledger claims against these sources."
     },

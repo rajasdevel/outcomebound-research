@@ -89,7 +89,7 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 
 - **Changes in v1.115.0 [as-of 2026-12-23].** These claims come from the release notes, the pull
   requests and the tagged source (L). Runtime behavior is UNVERIFIED.
-  - *Refused reasoning fields.* On `/v1/responses`, Perplexity, xAI, Fireworks and GitHub Copilot
+  - *Refused reasoning fields.* On `POST /v1/responses`, Perplexity, xAI, Fireworks and GitHub Copilot
     ignored some `reasoning.mode` and `reasoning.context` values and the proxy returned 200. The proxy
     now returns 400 if such a value is still in the request after filtering. `drop_params` removes the
     values, and `additional_drop_params` can name the two fields. A deployment on one of these
@@ -98,15 +98,18 @@ The software is free (MIT licence). An Enterprise licence is required for some f
     top-level one. [refresh-dec23-13]
   - *Artifacts stay off.* The release notes list a change that turns gateway artifacts on by
     default. A later change in the same release turns them off again. In the tagged source,
-    artifacts are on only if the configuration sets `artifacts_enabled: true`, or if the
+    artifacts
+    are on only if the configuration sets `general_settings.artifacts_enabled: true`, or if the
     configuration leaves it unset and an administrator turns them on in the dashboard of a gateway
-    with a database. MCP clients can see the artifact tools before that. [refresh-dec23-14]
+    with a database. Before that, MCP clients
+    can see the artifact tools that their permissions allow. [refresh-dec23-14]
 - **Audit log access [as-of 2026-12-23].** The audit log endpoints checked only authentication, so a
   caller with access to the route and no administrator role could read audit entries of other
   tenants. They now return 403 unless the caller is a proxy administrator or an administrator
   viewer. The notes of v1.108.32 LTS, v1.112.8, v1.113.6, v1.114.0 and v1.115.0 list the fix.
   Runtime behavior is UNVERIFIED. L [refresh-dec23-15]
-- **First sign-in in v1.108.34 LTS [as-of 2026-12-23].** A new SSO or JWT identity now links to an
+- **First sign-in in v1.108.34 LTS [as-of 2026-12-23].** When the proxy finds
+  no user by id for an SSO or JWT identity, it falls back to the email. That fallback now links to an
   existing user only if the email matches in full (letter case does not count), the identity
   provider did not mark it as unverified and the user has no other sign-in id. Before, it could link
   to a user that already had another identity. `LITELLM_EMAIL_FALLBACK_LINKS_ANY_USER=true` removes

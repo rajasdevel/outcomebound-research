@@ -271,8 +271,9 @@ Read 2026-10-01 from Codex's approvals and auto-review pages and OpenAI's post.
 
 - **It can be on without a setting [as-of 2026-12-23].** From Codex CLI 0.180.0, a `workspace-write`
   session with no configured reviewer defaults to automatic review if the provider, the feature flag
-  and the approval policy also qualify. `approvals_reviewer = "user"` keeps the requests with the
-  person, if managed requirements allow it. Managed requirements can also force either reviewer. The
+  and the approval policy also qualify. `approvals_reviewer = "user"` keeps the
+  requests that use the thread reviewer with the person, if managed requirements allow it. A
+  connected app or tool can have its own reviewer. Managed requirements can also force either reviewer. The
   conditions, and a documentation page that still gives `user` as the CLI default, are in [codex.md
   §17](../harnesses/codex.md#17-default-approval-reviewer-and-exec-flags-in-codex-cli-01800-as-of-2026-12-23).
   L [refresh-dec23-1, refresh-dec23-2, refresh-dec23-3].

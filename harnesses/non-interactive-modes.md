@@ -2,6 +2,8 @@
 last_checked: 2026-10-19
 volatility: VOLATILE (flags, output fields and exit codes change between releases; Gemini CLI availability changed on 2026-06-18)
 sources:
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/connectors.rs (read 2026-12-23)
+  - https://github.com/anomalyco/opencode/blob/v2.6.7/packages/cli/src/run/noninteractive.ts (read 2026-12-23)
   - https://learn.chatgpt.com/docs/non-interactive-mode.md (read 2026-12-23)
   - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/config/src/config_toml.rs (read 2026-12-23)
   - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs (read 2026-12-23)
@@ -138,16 +140,18 @@ conditions are in [codex.md §17](codex.md#17-default-approval-reviewer-and-exec
 L [refresh-dec23-1, refresh-dec23-2].
 
 - **The effective permissions decide.** The [guide](https://learn.chatgpt.com/docs/non-interactive-mode)
-  says that `codex exec` runs in a read-only sandbox by default. In the tagged source, a project with a
-  saved trust decision gets `workspace-write` when no sandbox is set, and a trusted project gets the
-  `on-request` policy when no policy is set. A run whose effective permissions are read-only does not
-  meet the conditions. [refresh-dec23-2]
+  says that `codex exec` runs in a read-only sandbox by default. In the tagged source, the starting
+  values are different for a trusted project: `workspace-write` when neither a sandbox nor a
+  permission profile is set, and `on-request` when no approval policy is set. The platform or managed
+  requirements can then change them. A run whose effective permissions are read-only does not meet
+  the conditions. [refresh-dec23-2]
 - **A plain run can change (inference).** The tagged exec source sets no reviewer of its own and sends the
   resolved reviewer to the new thread. A new run in a trusted project can thus get automatic
-  review with no `--sandbox` flag, and so can a run with `--sandbox workspace-write`. With the user as
-  the reviewer, exec immediately rejects each approval request that it receives. With automatic
-  review, a model can approve it. A script that relied on the rejection can set the reviewer to
-  `user`, if managed requirements allow it.
+  review with no `--sandbox` flag, and so can a run with `--sandbox workspace-write`. When a
+  request goes to the user, exec rejects it immediately. When it goes to automatic review, a model
+  can approve it. A script that relied on the rejection can set the thread reviewer to `user`, if
+  managed requirements allow it. That setting does not cover a connected app or tool that has its own
+  reviewer ([codex.md §17](codex.md#17-default-approval-reviewer-and-exec-flags-in-codex-cli-01800-as-of-2026-12-23)).
 - **A flag for the reviewer.** `--approvals-reviewer` takes `user` or `auto-review` (also
   `auto_review`) on a local prompt, resume or fork. A resume saves the value for the thread. Cloud
   runs, remote sessions and `codex exec review` refuse the flag, and it cannot be combined with
@@ -205,10 +209,12 @@ Source: the [permissions page](https://opencode.ai/docs/permissions).
 - Silent on this page: what `ask` does in a non-interactive run beyond `--auto`, and whether the
   keys cover MCP tools.
 - **A run that did not end [as-of 2026-12-23].** Before 2.6.7, `opencode run` could wait forever after
-  it printed the answer, if a queued item never started the session again. From 2.6.7, when items are
-  queued and no tracked session is active, it waits up to 2 seconds for an execution to start or end.
-  If one does, the normal wait continues. If none does, the run exits. The release note and the pull
-  request say this (L); runtime behavior is UNVERIFIED. [refresh-dec23-17]
+  it printed the answer, if a queued item never started the session again. From 2.6.7, it first waits for the jobs that the
+  run started, except persistent shells. When none of them runs, items are queued and no tracked
+  session is active, it waits up to 2 seconds for an execution to start or end.
+  If one does, the normal wait continues. If none does, the run exits. This comes from
+  the release note, the pull request and the tagged source (L); runtime behavior is UNVERIFIED.
+  [refresh-dec23-17]
 
 ## Limits
 
