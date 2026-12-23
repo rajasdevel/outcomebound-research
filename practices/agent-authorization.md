@@ -2,6 +2,8 @@
 last_checked: 2026-10-01
 volatility: MONITOR (standards, measured studies, authorization patterns and engines) / VOLATILE (§2 and §3, Claude Code's and Codex's permission layers; §9, GitHub's review rules and terms)
 sources:
+  - https://github.com/openai/codex/releases/tag/rust-v0.180.0 (read 2026-12-23)
+  - https://github.com/openai/codex/pull/68884 (read 2026-12-23)
   - https://model-spec.openai.com/2026-10-29.html (read 2026-10-31)
   - https://github.com/openai/model_spec/blob/main/CHANGELOG.md (read 2026-10-31)
   - https://code.claude.com/docs/en/plugins/mods/admin (read 2026-10-28)
@@ -267,6 +269,14 @@ That guard concerns tool decisions. The mod's own filesystem and process calls r
 
 Read 2026-10-01 from Codex's approvals and auto-review pages and OpenAI's post.
 
+- **It can be on without a setting [as-of 2026-12-23].** From Codex CLI 0.180.0, a `workspace-write`
+  session with no configured reviewer defaults to automatic review if the provider, the feature flag
+  and the approval policy also qualify. `approvals_reviewer = "user"` keeps the
+  requests that use the thread reviewer with the person, if managed requirements allow it. A
+  connected app or tool can have its own reviewer. Managed requirements can also force either reviewer. The
+  conditions, and a documentation page that still gives `user` as the CLI default, are in [codex.md
+  §17](../harnesses/codex.md#17-default-approval-reviewer-and-exec-flags-in-codex-cli-01800-as-of-2026-12-23).
+  L [refresh-dec23-1, refresh-dec23-2, refresh-dec23-3].
 - **What it reviews.** With `approvals_reviewer = "auto_review"`, eligible approval requests go to
   a reviewer agent instead of the person. It sees only actions that already need approval (sandbox
   escalations, blocked network requests, permission requests, side-effecting app and tool calls),

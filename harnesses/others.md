@@ -2,6 +2,10 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/tool/plugin/shell.ts (read 2026-12-23)
+  - https://github.com/anomalyco/opencode/releases/tag/v2.6.7 (read 2026-12-23)
+  - https://github.com/anomalyco/opencode/pull/74135 (read 2026-12-23)
+  - https://github.com/anomalyco/opencode/pull/74292 (read 2026-12-23)
   - https://docs.cline.bot/customization/skills (read 2026-12-22)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.30.8 (read 2026-12-20)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0 (read 2026-12-22)
@@ -525,6 +529,15 @@ cuts it off. OpenCode does not send that call again. The release removes the
 as missing, like a missing command. L [refresh-dec5-3]
 ([client source](https://github.com/anomalyco/opencode/blob/v2.4.5/packages/core/src/mcp/client.ts),
 read 2026-12-22).
+
+### OpenCode 2.6.7 [as-of 2026-12-23]
+
+The release removes three opt-in experiments: `env_secrets`, `idle_compaction` and `wait`. The
+upgrade deletes the values that a user stored with `env_secrets`, so a value that exists nowhere
+else is lost (inference). In Code Mode, the structured output of a finished foreground `tools.shell`
+call now has a default limit of 1 MiB and no line limit. A larger `tool_output.max_bytes` raises it.
+The pull request gives the earlier defaults as 50 KiB and 2,000 lines. The output that the model sees
+keeps those limits. Runtime behavior is UNVERIFIED. L [refresh-dec23-19, refresh-dec23-20].
 
 ## Cline
 

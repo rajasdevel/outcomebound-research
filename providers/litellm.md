@@ -3,6 +3,18 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/artifacts/endpoints.py (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/responses/main.py (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/blob/v1.108.34/litellm/proxy/auth/auth_checks.py (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/pull/51897 (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.115.0 (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.34 (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/pull/56415 (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/pull/58235 (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/pull/57202 (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/pull/60606 (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/artifacts/service.py (read 2026-12-23)
+  - https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/responses/utils.py (read 2026-12-23)
   - https://github.com/BerriAI/litellm/releases/tag/v1.114.2 (read 2026-12-20)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.26 (read 2026-12-06)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.25 (read 2026-12-06)
@@ -75,6 +87,35 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 - **Releases.** On 2026-10-03 the repository's newest stable tag was v1.103.2 (published 2026-10-01), with v1.104.0-rc.2 and v1.105.0-dev.2 (2026-10-02) also out; patch releases of older lines (v1.101.4, v1.102.2) appear the same days. The notes say the project is moving to Rust, and v1.95.0 lists a Rust `/v1/messages`. [releases, notes]
 
 ## Notes for agents and harnesses
+
+- **Changes in v1.115.0 [as-of 2026-12-23].** These claims come from the release notes, the pull
+  requests and the tagged source (L). Runtime behavior is UNVERIFIED.
+  - *Refused reasoning fields.* On `POST /v1/responses`, Perplexity, xAI, Fireworks and GitHub Copilot
+    ignored some `reasoning.mode` and `reasoning.context` values and the proxy returned 200. The proxy
+    now returns 400 if such a value is still in the request after filtering. `drop_params` removes the
+    values, and `additional_drop_params` can name the two fields. A deployment on one of these
+    providers whose default reasoning asks for `pro` mode can thus fail even when the client sends no
+    reasoning. If the request has `extra_body.reasoning`, the proxy checks that object in place of the
+    top-level one. [refresh-dec23-13]
+  - *Artifacts stay off.* The release notes list a change that turns gateway artifacts on by
+    default. A later change in the same release turns them off again. In the tagged source,
+    artifacts need a gateway with a connected database. There, they are on only if the configuration
+    sets `general_settings.artifacts_enabled: true`, or if it leaves the setting unset and an
+    administrator turns them on in the dashboard. [refresh-dec23-14]
+- **Audit log access [as-of 2026-12-23].** The audit log endpoints checked only authentication, so a
+  caller with access to the route and no administrator role could read audit entries of other
+  tenants. They now return 403 unless the caller is a proxy administrator or an administrator
+  viewer. The notes of v1.108.32 LTS, v1.112.8, v1.113.6, v1.114.0 and v1.115.0 list the fix.
+  Runtime behavior is UNVERIFIED. L [refresh-dec23-15]
+- **First sign-in in v1.108.34 LTS [as-of 2026-12-23].** When the proxy finds
+  no user by id for an SSO or JWT identity, it falls back to the email. That fallback now links to an
+  existing user only if the email matches in full (letter case does not count), the identity
+  provider did not mark it as unverified and the user has no other sign-in id. Before, it could link
+  to a user that already had another identity. `LITELLM_EMAIL_FALLBACK_LINKS_ANY_USER=true` removes
+  the checks for an unverified email and for another sign-in id. The match on the full email stays.
+  The notes tell operators to set it if their provider marks emails as unverified and first sign-ins
+  must link to users created in advance. v1.111.0 already had the change. Runtime behavior is
+  UNVERIFIED. L [refresh-dec23-16]
 
 - **Bedrock Invoke service tier [as-of 2026-12-06].** The v1.108.26 LTS notes report
   a fix for Invoke requests that ignored the requested service tier and for cost

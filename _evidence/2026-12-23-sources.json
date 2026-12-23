@@ -1,0 +1,146 @@
+{
+  "scope": {
+    "read_date": "2026-12-23",
+    "repository_commit": "c190999",
+    "read_scope": "Releases since the December 22 sweep, with priority to changes that alter how an operator runs a harness, a gateway or an API. Only the twenty ledger claims received detailed checks.",
+    "coverage_limit": "Release screening used excerpts. Full release coverage, whole documents, model cards, runtime behavior and account access remain UNVERIFIED. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids. Its December entries were read by hand. No new model card was written."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://docs.x.ai/docs/release-notes.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.mistral.ai/getting-started/changelog",
+        "https://docs.z.ai/release-notes/new-released.md",
+        "https://platform.minimax.io/docs/release-notes/models.md",
+        "https://elevenlabs.io/docs/changelog.md",
+        "https://docs.cohere.com/changelog"
+      ],
+      "read_scope": "Model and API release headings and excerpts."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://inference-docs.cerebras.ai/support/change-log.md",
+        "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+        "https://console.groq.com/docs/changelog.md",
+        "https://openrouter.ai/announcements",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=12",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=12",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=12",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=12",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=12",
+        "https://api.github.com/repos/Portkey-AI/gateway/releases?per_page=12",
+        "https://api.github.com/repos/livekit/agents/releases?per_page=12",
+        "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=12",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=60"
+      ],
+      "read_scope": "Cloud, gateway, voice and runtime release lists and excerpts."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=12",
+        "https://api.github.com/repos/openai/codex/releases?per_page=12",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=12",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=12",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=12",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=12",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=12",
+        "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=12",
+        "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=12",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=12",
+        "https://api.github.com/repos/cline/cline/releases?per_page=12",
+        "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=12",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=5",
+        "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=5",
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://cursor.com/changelog",
+        "https://kiro.dev/changelog/cli/",
+        "https://ampcode.com/news",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.factory.ai/changelog.md",
+        "https://github.blog/changelog/label/copilot/feed/"
+      ],
+      "read_scope": "Harness release lists and excerpts, including previews. Claude Code 2.1.355 to 2.1.357 give only a general line about bug fixes."
+    },
+    {
+      "urls": [
+        "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+        "https://github.com/openai/codex/pull/68884",
+        "https://learn.chatgpt.com/docs/config-file/config-reference.md",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/utils/cli/src/conversation_flag.rs",
+        "https://github.com/openai/codex/pull/68935",
+        "https://platform.claude.com/docs/en/release-notes/overview",
+        "https://platform.claude.com/docs/en/build-with-claude/resumption-requests",
+        "https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases",
+        "https://platform.claude.com/docs/en/build-with-claude/resumption-pricing",
+        "https://github.com/BerriAI/litellm/pull/56415",
+        "https://github.com/BerriAI/litellm/pull/58235",
+        "https://github.com/BerriAI/litellm/pull/57202",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.34",
+        "https://github.com/anomalyco/opencode/releases/tag/v2.6.7",
+        "https://docs.together.ai/docs/changelog",
+        "https://github.com/anomalyco/opencode/pull/74135",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/guardian-reviewer/src/routing.rs",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/features/src/lib.rs",
+        "https://github.com/openai/codex/pull/68914",
+        "https://github.com/openai/codex/pull/68947",
+        "https://platform.claude.com/docs/en/build-with-claude/resumption",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/responses/utils.py",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/artifacts/service.py",
+        "https://github.com/BerriAI/litellm/pull/57870",
+        "https://github.com/BerriAI/litellm/pull/60606",
+        "https://github.com/BerriAI/litellm/pull/51897",
+        "https://github.com/anomalyco/opencode/pull/74358",
+        "https://docs.together.ai/reference/org-billing-usage",
+        "https://github.com/anomalyco/opencode/pull/74292",
+        "https://learn.chatgpt.com/docs/agent-approvals-security.md",
+        "https://learn.chatgpt.com/docs/sandboxing/auto-review.md",
+        "https://learn.chatgpt.com/docs/permission-modes.md",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/lib.rs",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/launch_flags.rs",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/approval_warning.rs",
+        "https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/config/mod.rs",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/managed_config_tests.rs",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/config/src/config_toml.rs",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/conversation_options.rs",
+        "https://github.com/openai/codex/pull/68370",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/responses/main.py",
+        "https://github.com/BerriAI/litellm/blob/v1.108.34/litellm/proxy/auth/auth_checks.py",
+        "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/tool/plugin/shell.ts",
+        "https://learn.chatgpt.com/docs/non-interactive-mode.md",
+        "https://github.com/openai/codex/pull/68944",
+        "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/connectors.rs",
+        "https://github.com/anomalyco/opencode/blob/v2.6.7/packages/cli/src/run/noninteractive.ts",
+        "https://platform.claude.com/docs/en/build-with-claude/resumption-refusals",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/artifacts/endpoints.py",
+        "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/mcp_server/artifact_tools.py"
+      ],
+      "read_scope": "Checked the twenty ledger claims against these sources."
+    },
+    {
+      "urls": [
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.130-4",
+        "https://github.com/livekit/agents/releases/tag/livekit-agents@1.9.7",
+        "https://openrouter.ai/announcements",
+        "https://github.com/BerriAI/litellm/pull/59547"
+      ],
+      "read_scope": "Leads that this sweep did not write up: Copilot CLI 1.0.130 previews, LiveKit Agents 1.9.7, the OpenRouter encrypted inference and Verified ZDR posts (index text only), and the LiteLLM change to the input of custom guardrails."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://learn.chatgpt.com/docs/changelog.md",
+      "reason": "HTTP 404.",
+      "read_instead": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+    }
+  ]
+}
