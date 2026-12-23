@@ -2,6 +2,13 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (Codex CLI releases weekly; loader, hooks, sandbox and app-server change between them)
 sources:
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/config/src/config_toml.rs (read 2026-12-23)
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/managed_config_tests.rs (read 2026-12-23)
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/conversation_options.rs (read 2026-12-23)
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/launch_flags.rs (read 2026-12-23)
+  - https://github.com/openai/codex/blob/rust-v0.179.0/codex-rs/core/src/config/mod.rs (read 2026-12-23)
+  - https://github.com/openai/codex/pull/68370 (read 2026-12-23)
+  - https://github.com/openai/codex/pull/68944 (read 2026-12-23)
   - https://github.com/openai/codex/releases/tag/rust-v0.180.0 (read 2026-12-23)
   - https://github.com/openai/codex/pull/68884 (read 2026-12-23)
   - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/config/mod.rs (read 2026-12-23)
@@ -343,8 +350,10 @@ reader cannot settle; a lexical scan reports those as `UNVERIFIED`.
   effort, 2026-10-01, one probe each way).
 - **Automatic approval review.** `approvals_reviewer = "auto_review"` sends eligible approval
   requests to a reviewer agent instead of the person. From 0.180.0 it can be the default
-  ([§17](#17-default-approval-reviewer-and-exec-flags-in-codex-cli-01800-as-of-2026-12-23)) [as-of 2026-12-23]. How it decides, its circuit breaker and how
-  often it approves are in [agent-authorization.md §3](../practices/agent-authorization.md#3-codexs-automatic-approval-review-volatile-a3).
+  ([§17](#17-default-approval-reviewer-and-exec-flags-in-codex-cli-01800-as-of-2026-12-23)) [as-of
+  2026-12-23]. How it decides, its circuit breaker and how often it approves are in
+  [agent-authorization.md
+  §3](../practices/agent-authorization.md#3-codexs-automatic-approval-review-volatile-a3).
 - **Connected-app approvals in 0.172.0 [as-of 2026-11-30].** A connected app tool can set its own
   `approvals_reviewer` in the configuration. If managed requirements mandate auto-review for the
   current model, Codex uses auto-review first. Otherwise, it selects the first configured reviewer
@@ -491,30 +500,36 @@ sandbox restrictions. L [refresh-dec20-10].
 These claims come from the release notes, the pull requests and the source at the tag
 `rust-v0.180.0` (L). No client was run, so runtime behavior is UNVERIFIED.
 
-- **Automatic review can be the default.** When no reviewer is configured, 0.180.0 selects
+- **Automatic review can be the default.** When no reviewer is configured, 0.180.0 proposes
   automatic review if all of these conditions are true: [refresh-dec23-1, refresh-dec23-2]
   - The model provider is the built-in OpenAI provider, with its default endpoint or a recognized
     OpenAI API URL.
   - The `guardian_approval` feature is on. It is on by default.
-  - The approval policy is `on-request` or granular.
+  - The effective approval policy is `on-request` or granular.
   - The effective permissions resolve to `workspace-write`.
 
-  In all other cases the default reviewer is the user. In the source at `rust-v0.179.0`, the
-  default was the user in every case.
-- **A setting keeps a person as the reviewer.** The release keeps an explicit choice, such as
-  `approvals_reviewer = "user"`, and obeys managed requirements. [refresh-dec23-1]
+  In all other cases it proposes the user. The source at `rust-v0.179.0` proposed the user in every
+  case.
+- **Managed requirements come after the proposal.** If they do not allow the proposed reviewer, Codex
+  uses the reviewer that they require. A test at the tag gets automatic review for a read-only profile
+  in this way. [refresh-dec23-2]
+- **A setting can keep a person as the reviewer.** The release keeps an explicit choice, such as
+  `approvals_reviewer = "user"`, if managed requirements allow it. [refresh-dec23-1]
 - **The documentation disagrees.** The [Configuration Reference](https://learn.chatgpt.com/docs/config-file/config-reference),
   read on 2026-12-23, says that the CLI uses `user` unless configuration or policy overrides it. It
   gives automatic review as the default for the desktop app only. The page names no version.
   [refresh-dec23-3]
-- **Flags for one run.** `codex exec` and `codex review` accept `--effort`. In local runs they also
-  accept `--verbosity` and `--reasoning-summary`. Local `codex exec` also accepts
-  `--approvals-reviewer`, `--web-search`, `--service-tier` and `--read-memories` or
-  `--no-read-memories`. `--service-tier` does not work with `resume`. [refresh-dec23-4]
-- **Old overrides give a warning.** Where a headless command has the new flag, an override with
-  `-c` for the same key still works, but it prints a deprecation warning on stderr. The keys
-  include `model_reasoning_effort`, `approvals_reviewer`, `service_tier` and `web_search`.
-  [refresh-dec23-5]
+- **Flags for one run.** `codex exec` and `codex review` accept `--effort`. The other new flags work
+  only in local runs, and each has its own scope: [refresh-dec23-4]
+  - `--verbosity` and `--reasoning-summary`: exec and review. A fork needs a prompt for `--verbosity`.
+  - `--service-tier`: a new prompt, a fork or a review, but not a resume.
+  - `--web-search`: a prompt, a resume, or a fork that has a prompt, but not a review.
+  - `--approvals-reviewer`: a prompt, a resume or a fork, but not a review.
+  - `--read-memories` and `--no-read-memories`: a new prompt or a review.
+- **Old overrides can give a warning.** Where a headless command handles one of these keys, it prints a
+  deprecation warning on stderr if the caller sets the key with `-c`. The effect of the old override
+  differs by command. Cloud exec rejects `-c model_reasoning_effort`, and a local resume keeps the saved
+  reasoning summary unless the caller passes `--reasoning-summary`. [refresh-dec23-5]
 
 ## Sources
 

@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/tool/plugin/shell.ts (read 2026-12-23)
   - https://github.com/anomalyco/opencode/releases/tag/v2.6.7 (read 2026-12-23)
   - https://github.com/anomalyco/opencode/pull/74135 (read 2026-12-23)
   - https://github.com/anomalyco/opencode/pull/74292 (read 2026-12-23)
@@ -531,11 +532,12 @@ read 2026-12-22).
 
 ### OpenCode 2.6.7 [as-of 2026-12-23]
 
-The release removes three opt-in experiments: `env_secrets`, `idle_compaction` and `wait`. The upgrade
-deletes the values that a user stored with `env_secrets`, so a value that exists nowhere else is lost
-(inference). The output limit of `tools.shell` in Code Mode
-rises to 1 MiB and has no line limit. The pull request gives the earlier limits as 50 KiB and 2,000
-lines. Runtime behavior is UNVERIFIED. L [refresh-dec23-19, refresh-dec23-20].
+The release removes three opt-in experiments: `env_secrets`, `idle_compaction` and `wait`. The
+upgrade deletes the values that a user stored with `env_secrets`, so a value that exists nowhere
+else is lost (inference). In Code Mode, the structured output that `tools.shell` returns to a script
+now has a default limit of 1 MiB and no line limit. A larger `tool_output.max_bytes` raises it. The
+pull request gives the earlier defaults as 50 KiB and 2,000 lines. The output that the model sees
+keeps those limits. Runtime behavior is UNVERIFIED. L [refresh-dec23-19, refresh-dec23-20].
 
 ## Cline
 

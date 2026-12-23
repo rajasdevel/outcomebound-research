@@ -121,11 +121,11 @@ UNVERIFIED. L [refresh-dec4-11].
 ### Billing usage by project [as-of 2026-12-23]
 
 From 2026-12-21, `GET /v1/billing/usage` returns only the usage of the project that owns the API
-key. It leaves out charges that have no project, such as reservations, provisioned throughput and model storage. A
-cost report that used this endpoint for the whole organization now shows too little (inference).
-For organization totals, Together AI says to call `GET /v1/org/billing/usage` with an organization API
-key or the CLI session of an organization administrator. A project key gets a 403 there. Live account
-behavior is UNVERIFIED. L [refresh-dec23-18].
+key. It leaves out charges that have no project, such as reservations, provisioned throughput and
+model storage. A cost report that used this endpoint for the whole organization can now show too
+little (inference). For organization totals, Together AI says to call `GET /v1/org/billing/usage`
+with an organization API key or the CLI session of an organization administrator. A project key gets
+a 403 there. Live account behavior is UNVERIFIED. L [refresh-dec23-18].
 
 ## Notes for agents and harnesses
 

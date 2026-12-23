@@ -153,19 +153,23 @@ is from the deprecations page. [as-of 2026-12-22] (L) [dep56]
   The client sends the complete blocks back with the token, and Claude continues the same turn.
   Runtime behavior is UNVERIFIED. L [refresh-dec23-7]
   - *Models.* On the Claude API, Opus 4.8 and the Claude 5 and later models support it. The list is
-    shorter on some cloud platforms: the Bedrock Messages list has no Opus 5.6, Sonnet 5.6 or
-    Fable 5.2.
-  - *Token.* A token expires after 24 hours, and only the organization and workspace that received it can
-    use it. A resuming request can change only a short list of fields, such as `max_tokens`, `stream`
-    and `service_tier`. A different key order in `tools` can cause a `resumption_request_changed`
-    error. [refresh-dec23-8]
+    shorter on some cloud platforms. On Bedrock, the `bedrock-mantle` list has no Opus 5.6, Sonnet 5.6
+    or Fable 5.2. The `bedrock-runtime` list has Fable 5.2 but no Opus 5.6 or Sonnet 5.6, and it works
+    through InvokeModel only, not Converse.
+  - *Token.* A standard token expires after 24 hours, and only the organization and workspace that
+    received it can use it. On Bedrock the AWS account takes their place, and on Google-managed
+    Google Cloud the project does. After a refusal, a token for another model
+    (`available_on_other_model`) expires after 5 minutes and also works only on the same platform. A
+    resuming request can change only a short list of fields, such as `max_tokens`, `stream` and
+    `service_tier`. A different key order in `tools` can cause a `resumption_request_changed` error.
+    [refresh-dec23-8]
   - *Fewer pause points.* A request with a strict tool or an output format can pause only directly after
     a server tool call or result. A short response can also have no token. [refresh-dec23-9]
   - *Batches.* A batch request that turns the feature on runs without it. A batch request that sends a
     token fails. [refresh-dec23-10]
-  - *Cost.* Each request is billed, retries included, and earlier output that the model sees again is
-    billed as input. A turn can pause many times, so the guide tells the client to set its own limit
-    for the turn. [refresh-dec23-11]
+  - *Cost.* Each request that the API serves is billed, retries included, and earlier output that
+    the model sees again is billed as input. A turn can pause many times, so the guide tells the
+    client to set its own limit for the turn. [refresh-dec23-11]
 - **Usage and cost reporting [as-of 2026-10-31].** The Usage and Cost Analytics API (`/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`) went into beta on 2026-10-29 with the `analytics-usage-cost-2026-08-24` header. It can filter and group by model, workspace, API key and the user or service account behind a request. The older Usage and Cost API is now legacy but still supported. L [relnotes-oct31]
   **[as-of 2026-12-23]** For Claude Enterprise, the cost and usage reports of this API and of the
   Claude Enterprise Analytics API can now have `null` in `model`, `product` and `context_window`, for data from
