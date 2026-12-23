@@ -3,6 +3,11 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://platform.claude.com/docs/en/release-notes/overview (read 2026-12-23)
+  - https://platform.claude.com/docs/en/build-with-claude/resumption (read 2026-12-23)
+  - https://platform.claude.com/docs/en/build-with-claude/resumption-requests (read 2026-12-23)
+  - https://platform.claude.com/docs/en/build-with-claude/resumption-special-cases (read 2026-12-23)
+  - https://platform.claude.com/docs/en/build-with-claude/resumption-pricing (read 2026-12-23)
   - https://platform.claude.com/docs/en/models/overview (read 2026-12-22)
   - https://platform.claude.com/docs/en/release-notes/overview (read 2026-12-22)
   - https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-22)
@@ -143,7 +148,30 @@ is from the deprecations page. [as-of 2026-12-22] (L) [dep56]
 - **Protocol.** Its own: `POST /v1/messages`, with content blocks, a separate top-level `system`, and tool use as `tool_use` and `tool_result` blocks. Other endpoints are Message Batches, Token Counting, Models, Files and Skills; Agents, Sessions and Environments (for Claude Managed Agents) are in beta. [ov] **Request size [as-of 2026-10-31].** On the first-party API, the limit for Messages and Token Counting rose from 32 MB to 128 MB on 2026-10-28. Batches stay at 256 MB, Files at 500 MB, and Sessions, Agents and Environments at 32 MB. A larger request gets a 413 `request_too_large` error. On 2026-10-31 the reported limit was 32 MB for Messages and Token Counting on Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry. The current limit on those routes is UNVERIFIED. Google-managed Google Cloud lists a 30 MB request limit, and Bedrock lists 20 MB for the legacy integration. [as-of 2026-11-03] (L) [vtx-nov3, bed-legacy-nov3] L [ov-oct31, relnotes-oct31]
 - **Auth.** `Authorization: Bearer <token>` or the legacy `x-api-key` header, plus `anthropic-version` and `content-type`. **[as-of 2026-10-31]** The page's example version is now `2026-10-21`, released on 2026-10-21. The new major SDK versions (Python 2.0.0, TypeScript 1.0.0, C# 13.0.0, Go 2.0.0, Java 3.0.0, PHP 1.0.0, Ruby 2.0.0) and `ant` CLI 2.0.0 send it by default, and earlier versions send `2023-06-01`. In `2026-10-21`, `temperature`, `top_p` and `top_k` return a 400 even at their default values, a `document` block placed directly in an assistant message returns a 400, and a user text block with a non-empty `citations` array returns a 400. The same rules apply to token counting and to each request in a Message Batch. On Bedrock the new version works only for Claude 4.7 and later models. The new SDKs also send the key as `Authorization: Bearer` in place of `x-api-key` (the Foundry clients still send `x-api-key`), and they are licensed under Apache 2.0 in place of MIT. L [ov-oct31, relnotes-oct31, mig-oct21] A key can be tied to one workspace; a multi-workspace key also sends `anthropic-workspace-id`. Workload Identity Federation exchanges a short-lived token through `POST /v1/oauth/token`. Beta features are switched on with an `anthropic-beta` header that carries a dated name. [ov]
 - **Message threads [as-of 2026-11-03].** In beta since 2026-11-02 with `message-threads-2026-08-12`, the API keeps conversation state so later requests can send only new messages. The thread expires 5 minutes after its last request and is deleted within 1 hour after last use. It is available on the Claude API, Claude Platform on AWS, Anthropic-managed Google Cloud and Foundry. It is not eligible for ZDR or HIPAA readiness; its contents are held encrypted in memory and are not written to durable storage. L [threads-nov3, relnotes-nov3, ret-nov3]
+- **Resumable Messages [as-of 2026-12-23].** In beta since 2026-12-22 with `resumption-2026-10-08`. A
+  response that stops at `max_tokens`, at the server timeout or with `pause_turn` can return a token.
+  The client sends the complete blocks back with the token, and Claude continues the same turn.
+  Runtime behavior is UNVERIFIED. L [refresh-dec23-7]
+  - *Models.* On the Claude API, Opus 4.8 and the Claude 5 and later models support it. The list is
+    shorter on some cloud platforms: the Bedrock Messages list has no Opus 5.6, Sonnet 5.6 or
+    Fable 5.2.
+  - *Token.* A token expires after 24 hours, and only the organization and workspace that received it can
+    use it. A resuming request can change only a short list of fields, such as `max_tokens`, `stream`
+    and `service_tier`. A different key order in `tools` can cause a `resumption_request_changed`
+    error. [refresh-dec23-8]
+  - *Fewer pause points.* A request with a strict tool or an output format can pause only directly after
+    a server tool call or result. A short response can also have no token. [refresh-dec23-9]
+  - *Batches.* A batch request that turns the feature on runs without it. A batch request that sends a
+    token fails. [refresh-dec23-10]
+  - *Cost.* Each request is billed, retries included, and earlier output that the model sees again is
+    billed as input. A turn can pause many times, so the guide tells the client to set its own limit
+    for the turn. [refresh-dec23-11]
 - **Usage and cost reporting [as-of 2026-10-31].** The Usage and Cost Analytics API (`/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`) went into beta on 2026-10-29 with the `analytics-usage-cost-2026-08-24` header. It can filter and group by model, workspace, API key and the user or service account behind a request. The older Usage and Cost API is now legacy but still supported. L [relnotes-oct31]
+  **[as-of 2026-12-23]** For Claude Enterprise, the cost and usage reports of this API and of the
+  Claude Enterprise Analytics API can now have `null` in `model`, `product` and `context_window`, for data from
+  2026-11-01 (UTC). Some costs now appear during the month, so saved totals for November and December
+  2026 can be too low. Anthropic says to request both months again and replace the saved rows.
+  L [refresh-dec23-12]
 - **SDKs.** Official clients for Python, TypeScript, C#, Go, Java, PHP and Ruby, and an `ant` command-line tool. Cloud support uses a platform-specific package or client class; on Foundry, for example, Python has an `AnthropicFoundry` class in the main package, TypeScript a separate `@anthropic-ai/foundry-sdk` package, and the Ruby SDK has no Foundry support yet. [as-of 2026-11-03] (L) [sdk-nov3, fdy-nov3, ruby-nov3]
 - **OpenAI-compatible endpoint [as-of 2026-11-03].** `https://api.anthropic.com/v1/` accepts OpenAI SDK chat-completions calls. Anthropic describes it as a route for testing and evaluating Claude. It ignores `reasoning_effort`, `strict` on function tools, `logprobs`, `seed` and the penalties; prompt caching is not supported. It accepts `response_format` only for `json_schema` with `strict: true`; other values return 400. It joins system and developer messages into one top-level system string; `n` must be 1. Audio and file input parts return 400. Thinking can be enabled through an extra body field, but thinking content is not returned; `thinking: {type: "adaptive"}` returns 400 on this route. L [oai-nov3]
 - **Model ids on other routes.** On Claude Platform on AWS and Anthropic-managed Google Cloud, use the Claude API model ID; on Foundry send the deployment name, whose default is the model ID. On Google-managed Google Cloud, 4.6 and later IDs match the Claude API, while older models replace the hyphen before the snapshot date with `@` (for example `claude-haiku-4-5@20251001`). Bedrock base model IDs have an `anthropic.` prefix; inference profile IDs can add a `global.` or regional prefix, and older models also use a version suffix. [bed-legacy-nov3] [as-of 2026-11-03] (L) [ids-nov3, fdy-nov3, vtx-nov3, google-managed-nov3]

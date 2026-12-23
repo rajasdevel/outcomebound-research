@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (catalogue, prices, limits and feature support change often)
 kind: inference host
 sources:
+  - https://docs.together.ai/docs/changelog (read 2026-12-23)
+  - https://docs.together.ai/reference/billing-usage (read 2026-12-23)
+  - https://docs.together.ai/reference/org-billing-usage (read 2026-12-23)
   - https://docs.together.ai/docs/changelog (read 2026-12-20)
   - https://docs.together.ai/docs/deprecations (read 2026-12-20)
   - https://docs.together.ai/docs/billing-spend-alerts (read 2026-12-04)
@@ -114,6 +117,15 @@ Charges that Together AI cannot attribute to a project count only toward the
 organization alert. Usage continues after an alert. The guide directs users to the
 balance cut-offs in spend controls to stop API access. Live account behavior is
 UNVERIFIED. L [refresh-dec4-11].
+
+### Billing usage by project [as-of 2026-12-23]
+
+From 2026-12-21, `GET /v1/billing/usage` returns only the usage of the project that owns the API
+key. It leaves out charges that have no project, such as reservations, provisioned throughput and model storage. A
+cost report that used this endpoint for the whole organization now shows too little (inference).
+For organization totals, Together AI says to call `GET /v1/org/billing/usage` with an organization API
+key or the CLI session of an organization administrator. A project key gets a 403 there. Live account
+behavior is UNVERIFIED. L [refresh-dec23-18].
 
 ## Notes for agents and harnesses
 

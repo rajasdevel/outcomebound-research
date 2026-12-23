@@ -2,6 +2,13 @@
 last_checked: 2026-10-19
 volatility: VOLATILE (flags, output fields and exit codes change between releases; Gemini CLI availability changed on 2026-06-18)
 sources:
+  - https://github.com/openai/codex/releases/tag/rust-v0.180.0 (read 2026-12-23)
+  - https://github.com/openai/codex/pull/68884 (read 2026-12-23)
+  - https://github.com/openai/codex/pull/68935 (read 2026-12-23)
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/lib.rs (read 2026-12-23)
+  - https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/exec/src/approval_warning.rs (read 2026-12-23)
+  - https://github.com/anomalyco/opencode/releases/tag/v2.6.7 (read 2026-12-23)
+  - https://github.com/anomalyco/opencode/pull/74358 (read 2026-12-23)
   - https://github.com/openai/codex/releases/tag/rust-v0.179.0 (read 2026-12-20)
   - https://raw.githubusercontent.com/openai/codex/rust-v0.174.0/codex-rs/exec/src/approval_warning.rs (read 2026-12-04)
   - https://github.com/openai/codex/releases/tag/rust-v0.174.0 (read 2026-12-04)
@@ -121,6 +128,26 @@ tagged implementation warns when the policy can require human approval and the
 reviewer is the user. The warning says exec immediately rejects the approval requests
 it receives in that case. Runtime behavior is UNVERIFIED. L [refresh-dec4-1].
 
+### Default reviewer in Codex 0.180.0 [as-of 2026-12-23]
+
+With no configured reviewer, 0.180.0 can select automatic review for a `workspace-write` session. The
+conditions are in [codex.md §17](codex.md#17-default-approval-reviewer-and-exec-flags-in-codex-cli-01800-as-of-2026-12-23).
+L [refresh-dec23-1, refresh-dec23-2].
+
+- **Read-only runs do not change.** `codex exec` uses a read-only sandbox by default, so the new
+  default does not apply to it.
+- **Writable runs can change (inference).** The tagged exec source sets no reviewer of its own. A new
+  `codex exec --sandbox workspace-write` run that meets the conditions thus gets automatic review.
+  With the user as the reviewer, exec rejects each approval request immediately. With automatic
+  review, a model can approve it. A script that relied on the rejection can set the reviewer to
+  `user`.
+- **A flag for the reviewer.** `--approvals-reviewer` takes `user` or `auto-review` on a local prompt,
+  resume or fork. A resume saves the value for the thread. Cloud runs, remote sessions and
+  `codex exec review` refuse the flag, and it cannot be combined with `--approve-for-me`.
+  [refresh-dec23-6]
+
+Runtime behavior is UNVERIFIED.
+
 ## 4. Cursor CLI
 
 Source: the [headless page](https://cursor.com/docs/cli/headless).
@@ -170,6 +197,10 @@ Source: the [permissions page](https://opencode.ai/docs/permissions).
 - `--auto` approves what would otherwise ask; explicit denies still apply.
 - Silent on this page: what `ask` does in a non-interactive run beyond `--auto`, and whether the
   keys cover MCP tools.
+- **A run that did not end [as-of 2026-12-23].** Before 2.6.7, `opencode run` could wait forever after
+  it printed the answer, if a queued item never started the session again. From 2.6.7 it waits up to
+  2 seconds for such an item and then exits. The release note and the pull request say this (L);
+  runtime behavior is UNVERIFIED. [refresh-dec23-17]
 
 ## Limits
 
