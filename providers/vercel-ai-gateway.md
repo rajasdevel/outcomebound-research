@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: router or gateway
 sources:
+  - https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway (read 2026-12-24)
+  - https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing (read 2026-12-24)
   - https://vercel.com/docs/ai-gateway/token-pass/models-and-routing (read 2026-12-07)
   - https://vercel.com/changelog/amazon-ergo-1-0-is-now-available-in-token-pass (read 2026-12-07)
   - https://vercel.com/ai-gateway/models/amazon/ergo-1.0 (read 2026-12-07)
@@ -66,7 +68,17 @@ Which features pass depends on the request format, and the pages say to check pe
 - **Reasoning and effort.** The catalogue's `reasoning_options` field lists, per model, an effort list, a token-budget range or a toggle; a missing entry means unspecified, not unsupported. Each format has its own field: AI SDK 7 `reasoning` (which does not accept `max`), Chat Completions `reasoning_effort` or a nested `reasoning` object (the nested one wins when both are sent), Messages `thinking` plus `output_config.effort`, Responses `reasoning.effort`. The gateway translates across makers. For OpenAI reasoning models the shared translation maps `max` to `xhigh`. For Claude 4.7 and later it sets adaptive thinking, mapping `minimal` to `low` and `max` to `xhigh`; for Claude 4.6 `minimal` becomes `low` and `xhigh` and `max` become `max`; for Claude 4.5 and earlier (budget-based) the effort becomes a share of maximum output tokens (about 10 percent for `minimal`, 20 for `low`, 50 for `medium` and 80 for both `high` and `xhigh`), clamped to 1,024 to 64,000 tokens; for Gemini 3 and later `low` stays `low` and every other level becomes `high`; for Gemini 2.5 fixed budgets apply (0 for `none`, the model's minimum for `minimal`, 1,024 for `low`, 8,192 for `medium`, 24,576 for `high`, `xhigh` and `max`). A token-budget request to an OpenAI reasoning model is turned into a named effort, so no exact cap is enforced, and Claude 4.7 and later do not accept token budgets. Setting `output_config.effort` or `providerOptions.anthropic.effort` bypasses the shared translation and keeps native `max`. Provider-specific options override a top-level `reasoning` value and are never merged with it. The page says a successful request does not prove the effort level was honoured, and that a positive reasoning-token count shows only that reasoning happened. [reason]
 - **Tools, structured output, vision.** Tool calling, structured output (`output` in the AI SDK, `response_format`, `output_config.format` or `text.format`, by format) and image input are available on each format, with different payload shapes that must not be copied between formats. Whether a given model supports them is in the catalogue. [sdk]
 - **Prompt caching.** With `caching: 'auto'` the gateway adds `cache_control` markers for explicit-cache providers (Anthropic direct, via Vertex and via Bedrock; MiniMax; Alibaba): on the last message and on the message before the last user message, plus an optional anchor (`cache_anchor_items`, Responses format). Without it, requests pass unmodified, so Anthropic needs `caching: 'auto'` or manual markers. OpenAI, Google and DeepSeek cache implicitly. Anthropic's default lifetime is five minutes; `cache_ttl: '1h'` on the Responses format selects one hour, at 2 times the base input price to write against 1.25 times for five minutes. An `x-session-affinity` header, forwarded on all compatibility formats, asks providers to keep cache locality; it does not change routing or guarantee a hit. [cache]
-- **Batch.** No batch API appears in the pages read; whether one exists is `UNVERIFIED`.
+- **Batch [as-of 2026-12-24].** Vercel announced batch processing in beta on 2026-12-22. It accepts
+  the AI SDK, the OpenAI Batch API (OpenAI models only) and the Anthropic Message Batches API. A batch
+  holds at most 1,000 requests for one model and has a 24-hour window. If AI Gateway bills the batch,
+  Anthropic, Google and OpenAI batches cost 50 percent of the standard token price, and batches of
+  SpaceXAI (Grok) models cost 80 percent. With BYOK, the model provider bills the team directly at its
+  own batch rates, and the keys must be set at team level. The job runs on the batch API of the model
+  provider, so the gateway does not route it to Amazon Bedrock or Google Vertex AI.
+  L [refresh-dec24-12]
+  - *No zero data retention.* The provider stores the inputs and results of a batch. The gateway
+    rejects a batch at submission if the request sets `zeroDataRetention: true`, or if the team
+    enforces ZDR or Audited ZDR. Such work needs synchronous requests. L [refresh-dec24-13]
 - **Long context and streaming.** Context windows are per model in the catalogue. Streaming (server-sent events) is available on all compatible endpoints. [sdk, models]
 - **Web search.** The gateway lists a web-search option under models and providers; its behaviour was not read. [models]
 

@@ -2,6 +2,7 @@
 last_checked: 2026-09-25
 volatility: MONITOR (the practices change at a model generation) / VOLATILE (the harness caps and listing limits in S7, S10 and §7.4) / STABLE (the audit method §7–§8 and the measurement arithmetic §9)
 sources:
+  - https://arxiv.org/html/2612.33355v1 (read 2026-12-24)
   - https://arxiv.org/abs/2602.11988
   - https://arxiv.org/abs/2602.12670
   - https://arxiv.org/abs/2505.13360
@@ -865,6 +866,19 @@ judged.
   - One big file "rots instantly", which is why OpenAI lints for freshness [openai-20,
     agent-files-24] (A).
   - Stale installed skills do "more harm than good" [other-labs-9] (L).
+  - [as-of 2026-12-24] A preprint put the same stale sentence in `AGENTS.md` or in a code comment. It
+    used 24 bug-fix tasks, three Claude models and one minimal harness that puts `AGENTS.md` in the
+    system prompt. The planned secondary outcome counts a run if the stale value is in the patch, or
+    if the checker finds that the agent looked up the stale name or location. On it, `AGENTS.md` was
+    33 points above the comment on Haiku 5.5 and 38 on Sonnet 5.5. After a scoring fix and a
+    correction for many tests, only the Sonnet result was significant (adjusted p = 0.015; Haiku
+    0.059). The planned main test, on the final patch with Haiku, was not (12.5 points, p = 0.25)
+    [refresh-dec24-15] (M).
+  - [as-of 2026-12-24] In exploratory results of the same study, a stale symbol or file name
+    that was absent from the base revision never reached a patch. A stale convention that still runs,
+    such as the wrong exception type, did so in five of ten tasks. An added sentence that told the
+    agent to trust the code gave no visible reduction, in a small arm [refresh-dec24-16] (M). An audit can thus
+    start with the conventions that still run when they are stale (inference).
   - Retired settings cost Opus 5 accuracy [capability-tier-readers-10] (M).
 - **The maintainers' record (O).** A review of their own model-facing text found about a
   dozen sentences that disagreed with the code, a command's help or a

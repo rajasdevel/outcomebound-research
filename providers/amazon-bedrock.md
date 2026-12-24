@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often; the retention rules and the endpoint split are new in 2026 and still moving)
 kind: cloud platform
 sources:
+  - https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/ (read 2026-12-24)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.md (read 2026-12-24)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.md (read 2026-12-24)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html (read 2026-12-20)
   - https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/ (read 2026-12-20)
   - https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/ (read 2026-12-07)
@@ -205,6 +208,14 @@ L [refresh-dec20-19].
 
 - **Quotas.** `bedrock-runtime` has fixed per-model RPM and TPM with increases on request; the GPT-6 Astra card says each output token counts ten times against the TPM quota. `bedrock-mantle` has separate input and output tokens-per-minute quotas per model and Region, no RPM limit, and published defaults only for Claude Opus 4.7 (20 million input, 4 million output); other models are throttled by internal capacity. A Mantle request is admitted against the input quota using the prompt size plus `max_tokens` (or the model maximum when unset), and the unused part is returned afterwards. Mantle increases go through an AWS Support case, not Service Quotas. For Claude the default is 2 million input tokens per minute, with up to 5 million input and 500,000 output available without extra Anthropic approval.
 - **Regions.** Claude on Bedrock lists 27 Regions, all with the global endpoint, some with US, EU, JP or AU profiles and some with in-region-only routing; Fable 5.1 regional endpoints exist in `us-east-1` only. GPT-6 Astra on Mantle is in `us-east-1` and `us-west-2`, and on `bedrock-runtime` it is reached through US geographic and global profiles. Grok 4.6 on Mantle is in `us-west-2` and GovCloud East. Kimi K3 is reached through a US geographic profile and a global profile that covers most commercial Regions.
+- **Fable 5.2 and Mythos 5.2 in Europe [as-of 2026-12-24].** On 2026-12-23, AWS announced a
+  geographic inference profile for the EU for both models. The ids are `eu.anthropic.claude-fable-5-2`
+  and `eu.anthropic.claude-mythos-5-2`. The model cards list eight source Regions and no In-Region
+  option. Every source Region can send a request to Frankfurt, Stockholm, Milan, Spain, Ireland or
+  Paris. The cards add London as a destination for requests from London, and Zurich for requests from
+  Zurich. The announcement says that requests go only to EU Regions. In these tables the profile thus
+  covers two Regions outside the EU member states, for those two sources only (inference).
+  L [refresh-dec24-14]
 - **Operator access and storage.** AWS states a zero-operator-access design and a default of not storing inputs or outputs. Model makers cannot read Bedrock logs or customer prompts, because the model software runs in AWS-owned deployment accounts. For abuse detection AWS may retain data for some models. AWS may also scan image inputs for child sexual abuse material and reject a request with HTTP 400.
 - **OpenAI retention [as-of 2026-11-26].** AWS keeps classifier-flagged traffic for up to
   30 days for automated offline abuse detection. The rule covers all OpenAI models except
