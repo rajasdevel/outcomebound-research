@@ -3,6 +3,12 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.35 (read 2026-12-24)
+  - https://github.com/BerriAI/litellm/blob/v1.108.35/litellm/llms/anthropic/common_utils.py (read 2026-12-24)
+  - https://github.com/BerriAI/litellm/pull/60966 (read 2026-12-24)
+  - https://github.com/BerriAI/litellm/pull/60979 (read 2026-12-24)
+  - https://github.com/BerriAI/litellm/pull/60865 (read 2026-12-24)
+  - https://github.com/BerriAI/litellm/pull/61137 (read 2026-12-24)
   - https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/artifacts/endpoints.py (read 2026-12-23)
   - https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/responses/main.py (read 2026-12-23)
   - https://github.com/BerriAI/litellm/blob/v1.108.34/litellm/proxy/auth/auth_checks.py (read 2026-12-23)
@@ -116,6 +122,30 @@ The software is free (MIT licence). An Enterprise licence is required for some f
   The notes tell operators to set it if their provider marks emails as unverified and first sign-ins
   must link to users created in advance. v1.111.0 already had the change. Runtime behavior is
   UNVERIFIED. L [refresh-dec23-16]
+- **Fixes in v1.108.35 LTS [as-of 2026-12-24].** This release of 2026-12-23 repairs two faults
+  that came with v1.108.34 and changes the bundled PgBouncer. Runtime behavior is UNVERIFIED. L
+  - *Guardrails and Claude Code.* In v1.108.34, a guardrail on `/v1/messages` could scan the billing
+    header line that Claude Code puts at the start of the system prompt. A blocking rule that matched
+    the line returned 400. v1.108.35 accepts more forms of this header, but it leaves the header out of
+    the scan only if all of it qualifies. The header must be the first line of a system string, or the
+    full text of the first system block, which must have `type: text`. The header must have
+    `cc_version` and `cc_entrypoint` and no repeated key, and each field must pass a format check.
+    Counters can have up to 8 digits. If the
+    [parser](https://github.com/BerriAI/litellm/blob/v1.108.35/litellm/llms/anthropic/common_utils.py)
+    has no format for a field, the name must start with `cc_`, and the name and the value must each be
+    one tag: an ASCII letter, then at most 63 ASCII letters, ASCII digits, `_`, `.` or `-`. In a header
+    that qualifies, a guardrail does not see a blocked word in such a value. [refresh-dec24-1]
+  - *Missing spend rows.* With `store_prompts_in_spend_logs: true`, v1.108.34 wrote no spend row for a
+    pass-through request whose `error_information` had a value of the wrong type, such as a string or
+    a list. An object, `null` or no value caused no fault. The caller still got an answer, but the
+    spend of the key did not increase. The release notes name no repair for rows that were not
+    written. [refresh-dec24-2]
+  - *PgBouncer.* The images move from PgBouncer 1.26.0 to 1.26.2, which refuses a login with an
+    empty password. This stops the spend-log collector sidecar if the pooler and the collector are
+    both on and `DATABASE_URL` has no password. On Kubernetes the pod is then not ready. Both parts
+    are off by default. The notes tell these operators to set a password on the database and in the
+    URL. With 1.26.0, one malformed login could stop the pooler for all clients.
+    [refresh-dec24-3]
 
 - **Bedrock Invoke service tier [as-of 2026-12-06].** The v1.108.26 LTS notes report
   a fix for Invoke requests that ignored the requested service tier and for cost

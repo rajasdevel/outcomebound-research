@@ -2,6 +2,7 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (API compatibility, feature access, prices and benchmark pages can change)
 sources:
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.md (read 2026-12-24)
   - https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2
   - https://platform.claude.com/docs/en/models/fable-5-2/whats-new-fable-5-2
   - https://platform.claude.com/docs/en/models/fable-5-2/migration-guide
@@ -263,8 +264,9 @@ Text and images in, text out; no audio. Chart and drawing reading without tools 
 - **Data.** A Covered Model: 30-day retention is required, and legacy zero data retention is unavailable unless
   Anthropic authorizes it. The announcement adds that eligible enterprise customers can keep using it with zero data
   retention ahead of adopting Enterprise Frontier Safeguards (private beta at launch). [new, migration, announcement]
-- **Ids.** `claude-fable-5-2`; on Bedrock `global.anthropic.claude-fable-5-2` or `us.anthropic.claude-fable-5-2`,
-  `bedrock-runtime` only. Its rate limit is separate from Fable 5.1's. On Anthropic-operated platforms it will not
+- **Ids.** `claude-fable-5-2`; on Bedrock `global.anthropic.claude-fable-5-2`, `us.anthropic.claude-fable-5-2` or
+  `eu.anthropic.claude-fable-5-2` ([as-of 2026-12-24] L [bedrock-card]), `bedrock-runtime` only.
+  Its rate limit is separate from Fable 5.1's. On Anthropic-operated platforms it will not
   retire before 2027-11-09, a floor and not a date; Bedrock and Google-managed Google Cloud set their own. [migration,
   lifecycle]
 
@@ -618,4 +620,5 @@ The coding index page names Terminal-Bench 4.1 as a component, while its row dat
 | models-overview | https://platform.claude.com/docs/en/models/overview | L | 2026-12-22 |
 | prefix-checks | https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks | L | 2026-12-22 |
 | bedrock-runtime | https://platform.claude.com/docs/en/build-with-claude/claude-on-amazon-bedrock-legacy | L | 2026-12-22 |
+| bedrock-card | https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.md | L | 2026-12-24 |
 | mid-conversation | https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages | L | 2026-12-22 |

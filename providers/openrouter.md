@@ -3,6 +3,10 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: router or gateway
 sources:
+  - https://openrouter.ai/blog/announcements/verified-zdr/ (read 2026-12-24)
+  - https://openrouter.ai/blog/announcements/tee-encrypted-inference/ (read 2026-12-24)
+  - https://openrouter.ai/openapi.json (read 2026-12-24)
+  - https://openrouter.ai/docs/guides/features/zdr.md (read 2026-12-24)
   - https://openrouter.ai/docs/changelog (read 2026-11-30)
   - https://openrouter.ai/docs/api/api-reference/responses/create-a-response (read 2026-11-30)
   - https://openrouter.ai/docs/api/api-reference/responses/create-a-response (read 2026-11-29)
@@ -97,6 +101,31 @@ OpenRouter states that it passes through each provider's price with no markup on
 - **Rate limits [as-of 2026-11-03].** Free variants: 20 requests a minute and 50 a day, rising to 1,000 a day after buying $10 in credits; the higher cap starts at $9 to account for fees, and failed attempts count. [free-nov03] For paid models the limit is the account's credit balance, an optional per-key cap and an in-flight hold on the estimated cost of running requests; a negative balance blocks everything, including free models. A 402 credit error can carry a reason: `in_flight_budget_exhausted` (retry after `Retry-After`), `weight_exceeds_budget` (the single request's estimated cost exceeds the whole budget; the page suggests a lower `max_tokens` or more credits). The limits page gives HTTP 403 for an exhausted key, workspace or guardrail budget, with `openrouter_key_limit` identifying a key limit. [limits-nov03] A 429 can come from OpenRouter, in which case it carries `X-RateLimit-*` headers, or from the upstream provider. `GET /api/v1/key` reports remaining credit and the free-model day counter. [limits]
 - **Retention and training.** OpenRouter shows each provider's retention and training policy and lets an account or a request filter by them; it does not itself apply the policy by default, and says provider policies do not bind what OpenRouter does with prompts. Account settings control routing to providers that may train on data, separately for paid and free models. `data_collection: "deny"` restricts a request to providers that do not store or train. [privacy, routing]
 - **Zero data retention [as-of 2026-11-03].** `zdr: true` in the request's provider preferences can also permit Safety Retention endpoints unless account privacy settings or a guardrail require ZDR only. Safety Retention endpoints can retain prompts and responses to prevent abuse, but do not train on them. The policy applies to model inference endpoints; a list of ZDR endpoints is at `/api/v1/endpoints/zdr`. [routing-nov03] It covers inference routing only, not plugins or tools such as web search. Batch inputs and results are retained for 30 days or until deleted. [batch-nov03] In-memory prompt caching does not disqualify an endpoint. [zdr]
+- **Verified ZDR [as-of 2026-12-24].** On 2026-12-21, OpenRouter added a tier above the ZDR that rests
+  on a provider's agreement. A provider qualifies in one of two ways. It passes an independent audit
+  each quarter, or it passes the vendor security assessment of Stripe. OpenRouter names Modal as the
+  first audited provider, and Google Vertex, Amazon Bedrock and OpenAI as examples of the second way.
+  It says that the second group generally does not open its serving code to outside audits. The badge
+  of an endpoint shows why it qualifies. L [refresh-dec24-9]
+  - The control is "Verified ZDR only" in the privacy settings, or `enforce_verified_zdr` in a
+    guardrail. By the API schema, it does not exclude Safety Retention endpoints by itself. These
+    follow three separate choices: `allow_safety_retention_google`, `allow_safety_retention_openai` and
+    `allow_safety_retention_other`. The OpenAI choice applies only while ZDR for OpenAI models is on
+    for the account or the guardrail. If it does not apply or is not set, the `other` choice applies.
+    A guardrail cannot allow what the account excludes. L [refresh-dec24-10]
+  - The sources disagree on the default. The ZDR guide says that enterprise accounts with no choice
+    exclude Safety Retention and other accounts allow it. The launch post says that OpenRouter uses
+    these endpoints only if the user explicitly allows them. The guide, read on 2026-12-24, does not
+    describe the new tier, so the default under Verified ZDR is UNVERIFIED. L [refresh-dec24-10]
+  - The ZDR guide names an exception to ZDR: content flagged as possible child sexual abuse material
+    can be kept for review and reports. L [refresh-dec24-10]
+- **Encrypted inference with `:tee` [as-of 2026-12-24].** The suffix `:tee` on a model slug, or
+  `tee: true` in the provider preferences, sends a request only to endpoints that run in a trusted
+  execution environment. OpenRouter encrypts the request for the attested enclave, and only the
+  enclave decrypts it. If no attested endpoint is available, the request fails and does not fall
+  back. OpenRouter still sees the request in plain text before it encrypts it, so this is not
+  encryption from the client to the model. The post lists 16 models at four providers and expects a somewhat higher time to first token.
+  Runtime behavior is UNVERIFIED. L [refresh-dec24-11]
 - **Regions.** Business and Enterprise plans can use `eu.openrouter.ai` or `us.openrouter.ai`, which the documentation says keep prompts and completions inside the region; model availability varies by region. [privacy]
 
 ## Notes for agents and harnesses

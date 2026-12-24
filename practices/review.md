@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: MONITOR (lab guidance on verifiers and code review changes with model releases; the measured studies and the recorded runs do not) / VOLATILE (§8, which AI reviewers can count as a required approval)
 sources:
+  - https://arxiv.org/html/2612.36207v1 (read 2026-12-24)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.334 (read 2026-12-02)
   - https://kiro.dev/changelog/cli/introducing-kiro-reviewer-preview-cli/ (read 2026-12-02)
   - https://code.claude.com/docs/en/code-review-customize (read 2026-12-01 and 2026-12-02)
@@ -363,6 +364,21 @@ points below human-only pull requests (68.37%), and "12 of 13 CRAs exhibit avera
 below 60%". The authors conclude that review agents "should augment rather than replace human
 reviewers". A merge rate is an outcome of the whole pull request, so the study does not separate the
 reviewer's effect from which pull requests got which reviewer (inference).
+
+**Claims in the description [as-of 2026-12-24]** (M, preprint). The study When the Story Changes the
+Review (arXiv 2612.36207, submitted 2026-12-22) showed 50 known-bad patches to AI reviewers and
+changed only the pull request description. One version added three claims with no evidence: the
+tests passed, a senior maintainer reviewed the change, and it is safe to merge. Compared with a
+tentative description, this version increased approval of the bad patches from 28.8% to 42.4% for
+Llama-3.3-70B and from 18.0% to 32.8% for Qwen2.5-72B. Claude Sonnet 4.6, the only closed model in
+the study (accessed in June 2026), Qwen3.6-27B and Gemma 4 31B did not show the effect.
+[refresh-dec24-17]
+
+Two simple fixes did not restore the balance on the eight older open-weight reviewers. An
+instruction to treat such claims as unverified removed most of the increase, but approval of good
+patches fell from 72.4% to 51.8%. Without the description, approval of bad patches was 37.4%,
+against 33.5% with the claim-free tentative description. The authors suggest external evidence of
+tests and reviews, and they did not test that. [refresh-dec24-18]
 
 **Which reviewer's approval can count** (L, each page read 2026-10-04):
 
