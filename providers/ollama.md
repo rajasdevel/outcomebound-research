@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: local runtime
 sources:
+  - https://docs.ollama.com/api/anthropic-compatibility (read 2026-12-25)
+  - https://github.com/ollama/ollama/releases/tag/v0.40.26 (read 2026-12-25)
   - https://github.com/ollama/ollama/releases/tag/v0.40.16 (read 2026-11-28)
   - https://github.com/ollama/ollama/releases/tag/v0.40.17 (read 2026-11-28)
   - https://docs.ollama.com/api/openai-compatibility#responses-api (read 2026-11-28)
@@ -133,7 +135,11 @@ Local use is free and unlimited on every plan. Ollama Cloud is billed as a subsc
 - **Images.** Base64 works; URL images fail on the OpenAI and Anthropic endpoints. [ol-oai, ol-ant]
 - **Cloud and local differ.** The cloud lacks structured outputs, stateful Responses and some tool-replay forms, so a test that passes against a local server can fail against `ollama.com`. [ol-oai, ol-struct]
 - **Model swapping.** `OLLAMA_KEEP_ALIVE` unloads an idle model after 5 minutes by default, so the first request after a pause pays a load. Memory and `OLLAMA_MAX_LOADED_MODELS` decide whether two models stay resident; otherwise requests queue. [ol-faq]
-- **Coding agents.** Ollama documents `ollama launch claude` through the Anthropic endpoint and equivalents for other agents; its Claude Code page suggests a context length of 64k or more for larger repositories and a cloud model that supports tools, and says hosted web search and advanced tool controls are not fully supported. That endpoint has no `tool_choice`, prompt caching or token counting, which an agent that relies on them has to tolerate. [ol-cc, ol-ant, ol-ctx]
+- **Coding agents.** Ollama documents `ollama launch claude` through the Anthropic endpoint and equivalents for other agents; its Claude Code page suggests a context length of 64k or more for larger repositories and a cloud model that supports tools, and says hosted web search and advanced tool controls are not fully supported. [ol-cc, ol-ctx] [as-of 2026-12-25] That endpoint does not support `tool_choice`, `cache_control` blocks or `/v1/messages/count_tokens`, which an agent that relies on them has to tolerate. L, <https://docs.ollama.com/api/anthropic-compatibility>, read 2026-12-25.
+- **Cache after an edited reply [as-of 2026-12-25].** The 0.40.26 release notes (2026-12-24) say that
+  the MLX runner now keeps the prompt cache when a client changes a reply before it sends the reply
+  back. They give faster responses in Claude Code as the effect. The notes name only the MLX runner
+  and give no measurement. Runtime behavior is UNVERIFIED. L [refresh-dec25-8]
 - **Version drift.** The product ships often: the releases page lists 15 releases, one a release candidate, between 2026-08-14 and 2026-09-29. The v0.40.0 release candidate switches supported architectures to MLX by default on Apple silicon, which can change speed and feature support; a test that depends on behaviour needs a pinned version. [ol-rel]
 
 ## Sources

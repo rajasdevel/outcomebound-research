@@ -3,6 +3,11 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.115.1 (read 2026-12-25)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.114.3 (read 2026-12-25)
+  - https://github.com/BerriAI/litellm/pull/60994 (read 2026-12-25)
+  - https://github.com/BerriAI/litellm/pull/61320 (read 2026-12-25)
+  - https://github.com/BerriAI/litellm/pull/60755 (read 2026-12-25)
   - https://github.com/BerriAI/litellm/releases/tag/v1.108.35 (read 2026-12-24)
   - https://github.com/BerriAI/litellm/blob/v1.108.35/litellm/llms/anthropic/common_utils.py (read 2026-12-24)
   - https://github.com/BerriAI/litellm/pull/60966 (read 2026-12-24)
@@ -94,6 +99,25 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 
 ## Notes for agents and harnesses
 
+- **Fixes in v1.115.1 and v1.114.3 [as-of 2026-12-25].** Both releases have the date 2026-12-25.
+  Runtime behavior is UNVERIFIED. L
+  - *Invalid thinking signature.* In one turn, Claude can think, write text, think again and then call
+    a tool. The release notes say that this could cause a 400 error,
+    `Invalid signature in thinking block`. They list a fix for Anthropic and one for Amazon Bedrock
+    Converse. A third fix is for multi-step tool calls on `/v1/responses` with Claude 5.6 models. The
+    notes of v1.115.0 and v1.108.35 LTS do not list these fixes. [refresh-dec25-1]
+  - *Clients that rebuild messages.* With the Anthropic fix, LiteLLM can return a `text_offset` field
+    on a thinking block that comes after text. Some Chat Completions clients put a turn together from
+    the streamed chunks. By the pull request, such a client must include every `text_offset` that it
+    received when it returns the assistant turn and the tool result. Without the field, the next request
+    can fail with HTTP 400. LiteLLM returns no `text_offset` if the text is replaced by a JSON answer.
+    The pull requests describe the main branch. This sweep found the field in the source of both
+    releases, but did not test the behavior. [refresh-dec25-2]
+  - *Admin UI after a pip install.* The pip packages of v1.114.0, v1.114.1, v1.114.2 and v1.115.0 have
+    no Admin UI files, so `/ui` returns 404. The notes list the fix in the two new releases.
+    [refresh-dec25-3]
+  - *PgBouncer.* Both releases also move to PgBouncer 1.26.2. The condition and the necessary action
+    are the same as for v1.108.35 below. [refresh-dec25-7]
 - **Changes in v1.115.0 [as-of 2026-12-23].** These claims come from the release notes, the pull
   requests and the tagged source (L). Runtime behavior is UNVERIFIED.
   - *Refused reasoning fields.* On `POST /v1/responses`, Perplexity, xAI, Fireworks and GitHub Copilot

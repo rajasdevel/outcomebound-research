@@ -3,6 +3,10 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: router or gateway
 sources:
+  - https://vercel.com/docs/ai-gateway/security-and-compliance/zdr (read 2026-12-25)
+  - https://vercel.com/docs/ai-gateway/token-pass (read 2026-12-25)
+  - https://vercel.com/docs/ai-gateway/token-pass/models-and-routing (read 2026-12-25)
+  - https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass (read 2026-12-25)
   - https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway (read 2026-12-24)
   - https://vercel.com/docs/ai-gateway/models-and-providers/batch-processing (read 2026-12-24)
   - https://vercel.com/docs/ai-gateway/token-pass/models-and-routing (read 2026-12-07)
@@ -44,14 +48,35 @@ while Token Pass credit remains. Vercel says Wafer currently serves this route.
 With a standard API key or OIDC token, an `order` or `only` setting that omits
 `token-pass` routes to the named providers and bills AI Gateway credits. The
 standard credential can also fall back to the normal provider chain. A Token Pass
-key uses only the Token Pass provider and fails if the settings omit it. Early Access for eligible Pro
-teams costs $30 per team per month and supplies $150 in monthly credit for featured
-models at their list rates. Default provider order without Token Pass, account access,
+key uses only the Token Pass provider and fails if the settings omit it.
+Default provider order without Token Pass, account access,
 and realized billing are UNVERIFIED. L [refresh-dec7-4].
 [as-of 2026-12-22] The Token Pass announcement lists Ergo 1.0 with Zero Data Retention. L
 [refresh-dec5-10]
 ([announcement](https://vercel.com/changelog/amazon-ergo-1-0-is-now-available-in-token-pass), read
 2026-12-22).
+
+**Token Pass plans [as-of 2026-12-25].** Hobby and Pro teams can buy one of two monthly plans.
+Enterprise teams cannot subscribe. Token Pass costs $5 per team and covers up to $100 of usage at
+list prices. Token Pass Plus costs $20 and covers up to $200. Vercel scales the first charge and
+the first allowance by the number of days before the renewal. All featured models share one
+allowance, and its value depends on the model. If a team uses the full monthly allowance of the $5
+plan on one model, it covers $100 of GLM 5.3, $75 of GLM 5.4 or $25 of Kimi K3. The $5 plan also
+has a fixed five-hour window, which can use at most 20 percent of the monthly allowance. The window
+starts on the first request for a featured model when no window is active. Token Pass Plus has no
+such window. A team loses any balance that is left when the billing period ends. L
+[refresh-dec25-4]
+
+- *GLM 5.4.* On 2026-12-24, Vercel announced this model for the two plans, with the id `zai/glm-5.4`.
+  L [refresh-dec25-5]
+- *Fallback.* With a standard credential, a request goes to other providers and uses AI Gateway
+  credits if the allowance or the window is used up, or if the Token Pass provider returns an error.
+  This works only if the team has enough AI Gateway credits and another provider can serve the
+  request.
+  Vercel does not guarantee zero data retention at the other providers by default. A team can enforce
+  it with the team-wide ZDR setting. A Token Pass key does not fall back. It returns 429 at the window
+  limit, 403 when the monthly allowance is used up, and the provider error if the Token Pass provider
+  fails. L [refresh-dec25-6]
 
 ## API surface
 
@@ -84,12 +109,36 @@ Which features pass depends on the request format, and the pages say to check pe
 
 ## Pricing
 
-The gateway states no markup and no platform fee on tokens, including for BYOK: the customer pays the provider's list price from prepaid AI Gateway Credits, with auto top-up available. The payment processor's fees are the customer's; enterprise teams can be invoiced. Some models are priced below list for all teams, and custom volume discounts exist. Every team gets a monthly free credit that applies to a subset of models, with lower per-model rate limits; buying credits moves the team to the paid tier and ends the free credit. BYOK needs the paid tier, and a failed BYOK request that falls back to Vercel's credentials is billed to credits. Add-on charges apply when a capability is enabled: custom reporting ($0.075 per 1,000 tag, user or quota-entity writes and $5 per 1,000 queries), a team-wide provider allowlist ($0.10 per 1,000 successful requests, Pro and Enterprise), team-wide zero data retention ($0.10 per 1,000 requests, charged only on successful responses that return usage; per-request ZDR costs nothing extra; both Pro and Enterprise only), and trace drains ($0.05 per 1,000 traces and $0.50 per GB of egress, Pro and Enterprise, billed as Drains usage on the plan rather than from credits). Budgets can cap spend per team, project, key or member; a hit budget returns 402 with `quota_for_entity_exceeded`. Budgets cover spend on Vercel's own credentials only (BYOK spend is metered separately), and the overview calls them soft caps. Prices per model are on the catalogue and a model page shows differences between providers. [price, rate, home]
+The gateway states no markup and no platform fee on tokens, including for BYOK: the customer pays the provider's list price from prepaid AI Gateway Credits, with auto top-up available. The payment processor's fees are the customer's; enterprise teams can be invoiced. Some models are priced below list for all teams, and custom volume discounts exist. Every team gets a monthly free credit that applies to a subset of models, with lower per-model rate limits; buying credits moves the team to the paid tier and ends the free credit. BYOK needs the paid tier, and a failed BYOK request that falls back to Vercel's credentials is billed to credits. Add-on charges apply when a capability is enabled: custom reporting ($0.075 per 1,000 tag, user or quota-entity writes and $5 per 1,000 queries), a team-wide provider allowlist ($0.10 per 1,000 successful requests, Pro and Enterprise), team-wide zero data retention (the current fee and the teams that can use ZDR are under Limits and data), and trace drains ($0.05 per 1,000 traces and $0.50 per GB of egress, Pro and Enterprise, billed as Drains usage on the plan rather than from credits). Budgets can cap spend per team, project, key or member; a hit budget returns 402 with `quota_for_entity_exceeded`. Budgets cover spend on Vercel's own credentials only (BYOK spend is metered separately), and the overview calls them soft caps. Prices per model are on the catalogue and a model page shows differences between providers. [price, rate, home]
 
 ## Limits and data
 
 - **Rate limits.** The free tier has a lower, per-model limit; the paid tier has none from the gateway, so only the upstream provider's limits apply, also with BYOK. A 429 may come from either side and may carry the provider's own body; some carry `retry-after`. The page gives no numbers and says limits change, and custom limits are available on request. A BYOK request that fails can fall back to the gateway's own credentials, which are rate-limited and billed to credits. [rate]
-- **Retention and training.** The gateway says it keeps no prompts or outputs and deletes data once a request completes. By default it does not route on a provider's retention policy. ZDR is available on Pro and Enterprise only. With `zeroDataRetention: true` per request or a team-wide toggle (either one enforces it, and it also applies to fallbacks), requests go only to providers with which Vercel has zero-retention agreements, and an unknown provider counts as non-compliant; a request with no eligible provider fails with `no_providers_available` (HTTP 400). ZDR is a superset of disallowing prompt training. BYOK keys are skipped under ZDR unless marked compliant by you, who then takes responsibility for the contract. Per the page, one Claude model (`claude-fable-5`) has no ZDR option on any provider because Anthropic keeps prompts and completions for 30 days for misuse detection, and does not train on them. Provider caching is ZDR-compliant only as far as the provider is, and where a provider's ZDR policy excludes certain models or tools, the gateway does not fail those requests. The ZDR list read on 2026-10-03 names, among others, Anthropic, Azure, Baseten, Bedrock, DeepInfra, Fireworks, Google Vertex AI, Groq, Mistral, Nebius, OpenAI, Together AI and xAI. [zdr]
+- **Retention and training.** The gateway says it keeps no prompts or outputs and deletes data once a request completes. By default it does not route on a provider's retention policy. The ZDR list read on 2026-10-03 names, among others, Anthropic, Azure, Baseten, Bedrock, DeepInfra, Fireworks, Google Vertex AI, Groq, Mistral, Nebius, OpenAI, Together AI and xAI. [zdr]
+- **Zero data retention (ZDR) [as-of 2026-12-25].** A team can set `zeroDataRetention: true` on a
+  request or turn on the team-wide setting. Either one enforces ZDR, also for fallback providers.
+  L [refresh-dec25-16]
+  - *Teams.* ZDR is available to paid Pro and Enterprise teams. Hobby teams and Pro trial teams can use
+    it if they have purchased AI Gateway credits or an active Token Pass. Free credits do not count.
+    [refresh-dec25-14]
+  - *Fee.* The per-request setting has no fee. The team-wide setting costs $0.10 per 1,000 requests
+    that AI Gateway bills. This includes a billed request that does not complete normally, for example
+    because the provider blocks the response for safety reasons. While Token Pass credit remains, the
+    fee does not apply to requests that the Token Pass provider serves. It does apply to requests that
+    fall back to regular AI Gateway billing. [refresh-dec25-15]
+  - *Requests with the provider keys of Vercel.* The gateway skips a provider that has no ZDR agreement
+    for the model, or whose policy is unknown. If no provider remains, the request fails with HTTP 400
+    and the type `no_zdr_providers_available`. Requests to Claude Fable models fail, because these
+    models have no ZDR on any provider. A request with a tool that the gateway runs fails with 400 if
+    the vendor of the tool has no ZDR commitment. [refresh-dec25-16] A tool that the provider runs,
+    such as its own web search, does not block the request, and a separate service can keep the data.
+    The gateway does not count the short-lived prompt cache of a provider as retention.
+    [refresh-dec25-17]
+  - *BYOK keys.* The gateway skips these keys under ZDR by default. A team that has its own ZDR
+    agreement with a provider can mark the key as ZDR-compliant. The coverage of each model and
+    tool then depends on that agreement, which Vercel does not check. [refresh-dec25-17]
+  - *Prompt training.* ZDR and the setting against prompt training are separate. A team that needs both
+    must turn on both. [refresh-dec25-17]
 - **Regions.** The docs index mentions regional inference under security and compliance; the page was not read, so region options are `UNVERIFIED`. [home]
 
 ## Notes for agents and harnesses
@@ -97,7 +146,7 @@ The gateway states no markup and no platform fee on tokens, including for BYOK: 
 - **Format follows the client.** The SDKs page points Claude Code and Anthropic SDK users to the Messages format for native feature support, and OpenAI SDK users to Chat Completions or Responses. The reasoning, cache and structured-output fields differ between formats, and the page says payloads are not to be copied between them. [sdk]
 - **Effort translation is lossy.** The shared translation collapses Gemini 3 efforts to `low` or `high` and maps `max` to `xhigh` for OpenAI models and Claude 4.7 and later. The reasoning page names the native option (`output_config.effort` or `providerOptions.anthropic.effort`) as the way to keep an exact level, and a provider-options entry per provider for requests that can fall back to another provider. [reason]
 - **Claude caching is off unless asked for.** Without `caching: 'auto'` or manual markers, Anthropic prompts are not cached through the gateway. The automatic markers sit at the tail, so a client that rewrites the middle of the prompt (summarising or pruning) loses cache reads unless it sets an anchor, and the caching page says a strictly one-shot workload pays the write premium with no read to recover it. [cache]
-- **Routing is visible in the response.** The overview describes setting a provider order and reading the response metadata to see which provider served a request; under ZDR the `planningReasoning` field also shows how providers were filtered. [home, zdr]
+- **Routing is visible in the response.** The overview describes setting a provider order and reading the response metadata to see which provider served a request; [as-of 2026-12-25] in a successful response under ZDR, the `routing.skippedProviderAttempts` list in the gateway metadata shows each provider that ZDR removed and the reason. L [home] [refresh-dec25-16]
 - **Usage shows that reasoning happened, not how much was asked for.** Anthropic counts thinking tokens as output tokens with no separate breakdown. [reason]
 - **Budgets are soft caps.** The overview links to soft-cap budget semantics for cases that need zero overshoot, and BYOK spend does not count toward budgets. [home]
 - **Gateway changes through Vercel MCP [as-of 2026-11-28].** Vercel says clients with
