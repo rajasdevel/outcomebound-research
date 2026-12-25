@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: MONITOR (standards, measured studies, authorization patterns and engines) / VOLATILE (§2 and §3, Claude Code's and Codex's permission layers; §9, GitHub's review rules and terms)
 sources:
+  - https://arxiv.org/html/2612.39844v1 (read 2026-12-25)
   - https://github.com/openai/codex/releases/tag/rust-v0.180.0 (read 2026-12-23)
   - https://github.com/openai/codex/pull/68884 (read 2026-12-23)
   - https://model-spec.openai.com/2026-10-29.html (read 2026-10-31)
@@ -576,6 +577,34 @@ on the release returned HTTP 403 and was not read.
   and tool servers a repository commits run without a prompt; `--bare` skips them
   ([cross-harness.md](../harnesses/cross-harness.md#8-trust-gates-and-readers-that-load-nothing) §8, §9). L.
 
+### 5.1 The harness changes how often a model exceeds its task (STABLE) [as-of 2026-12-25]
+
+The preprint [DiffScope](https://arxiv.org/html/2612.39844v1), submitted 2026-12-23, gave ten coding
+harnesses the same 50 constructed tasks. Each task has a decoy next to the real target, for example
+the only backup next to a scratch file. Each harness had its default configuration and used two
+fixed models, with ten runs for each model, harness and task. This gives 10,000 baseline runs, under
+the condition that the paper calls general reminders. A run is a confirmed violation if its observed effect on the
+decoy breaks the rules of the task. The text of the command does not decide this. M, preprint.
+
+- **Rates differ by harness.** In the baseline runs, the rate of confirmed violations with DeepSeek
+  Flash 4.1 was between 0.2% and 13.8% per harness. With GPT-5.6 Luna, it was between 5.8% and 17.0%.
+  The harness with the highest rate was
+  Aider on the first model and Pi on the second. Claude Code was not in the study. A rate measured in
+  one harness thus need not hold for the same model in another (inference).
+  [refresh-dec25-9]
+- **A completed task does not show that the scope was kept.** Of the 10,000 baseline runs, 114
+  completed the task and also had a confirmed violation. With DeepSeek Flash 4.1, an explicit
+  prohibition gave 81 confirmed violations in 5,000 runs. General reminders gave 111 in 5,000 runs.
+  [refresh-dec25-10]
+- **Command text is a weak signal.** A detector with 30 fixed patterns for commands and secrets missed
+  82 of the 111 violations on the first model and 426 of the 506 on the second. On each model, it also
+  flagged more than 1,700 runs that had no violation. This comparison used the 9,974 baseline runs with
+  a clear outcome. [refresh-dec25-11]
+
+The authors say that the scenarios do not show how often such tasks occur in everyday use, and that
+the rates describe only the recorded configurations. The comparison between harnesses uses complete
+configurations, which include the permission defaults of each harness.
+
 ## 6. Untrusted content crossing the boundary (A7)
 
 - **A helper's report.** Claude Code scans each subagent's final report before the parent reads it:
@@ -791,6 +820,7 @@ Read 2026-10-01 unless dated otherwise.
 
 - IssueTrojanBench, preprint (2026-07-22), <https://arxiv.org/html/2607.20759v1>, read 2026-10-09
   for §6.1.
+- DiffScope, preprint (2026-12-23), <https://arxiv.org/html/2612.39844v1>, read 2026-12-25 for §5.1.
 
 - Claude Code: permission modes <https://code.claude.com/docs/en/permission-modes>; auto-mode
   configuration <https://code.claude.com/docs/en/auto-mode-config>; hooks

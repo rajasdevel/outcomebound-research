@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: MONITOR (lab guidance on verifiers and code review changes with model releases; the measured studies and the recorded runs do not) / VOLATILE (§8, which AI reviewers can count as a required approval)
 sources:
+  - https://arxiv.org/html/2612.37939v1 (read 2026-12-25)
   - https://arxiv.org/html/2612.36207v1 (read 2026-12-24)
   - https://github.com/anthropics/claude-code/releases/tag/v2.1.334 (read 2026-12-02)
   - https://kiro.dev/changelog/cli/introducing-kiro-reviewer-preview-cli/ (read 2026-12-02)
@@ -338,6 +339,24 @@ and re-runs the reviewer's own reproduction against the fixed tree.
   with 64–72% higher merge odds across 80,000 pull requests (arXiv 2602.14611, correlational) (M).
 - **The reviewer gets the before text and the ground truth.** A rewrite is read against what it
   replaced; a review of figures is given the source the figures come from (inference).
+- **One session or several, for code against a specification [as-of 2026-12-25].** A preprint (arXiv
+  2612.37939, submitted 2026-12-22) tested six workflows of one review agent on SWE-bench instances
+  from six Python projects. Each instance has a known issue. The agent got the code, a generated
+  specification and the name of the module, but no diff. A model selected 87 of 225 instances, because
+  their specifications covered the known issue. The results thus do not apply to all
+  specifications. The specifications come from later versions of the code, so they can contain
+  knowledge of the issue. Separate sessions for groups of requirements found the issue in 26 of the 87
+  instances. One session for all requirements found it in 18. The authors call this difference
+  suggestive, not established (p = 0.096, with no correction for many comparisons). The separate
+  sessions used about 962 million reviewer tokens, against about 631 million. [refresh-dec25-12] (M, one model,
+  Nemotron 3.5 Super VL 120B A12B)
+  - A critic checked the findings again and removed or merged 11% to 21% of them. With the critic,
+    the agent found the issue in four fewer instances in each of two comparisons, which is not
+    significant. The study does not show if the removed findings were false. For comparison, one
+    workflow ran twice and found the issue in 20 and in 24 instances. A count after all runs shows
+    that at least one of the six workflows found the issue in 34 instances. [refresh-dec25-13] (M)
+  - The judge that decided if the issue was found used the same model as the agent, and it was not
+    compared with human labels. The study did not measure false findings. [refresh-dec25-12]
 - **Effort is not a dial for quality.** On one vendor's code-review benchmark for Claude Opus 5.5,
   turning effort up "did not consistently produce a better review" [claude-f23] (M, vendor, one
   model).
