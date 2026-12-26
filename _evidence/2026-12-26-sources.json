@@ -1,0 +1,185 @@
+{
+  "scope": {
+    "read_date": "2026-12-26",
+    "repository_commit": "8e0966a",
+    "read_scope": "Releases since the December 25 sweep, with priority to new models that a person can select and to changes that alter how an operator runs a local runtime. Only the fifteen ledger claims and the new Kimi K3.2 Flash card received a complete check.",
+    "coverage_limit": "Release screening used headings, dates and excerpts. Full release coverage, runtime behavior and account access remain UNVERIFIED; no model, gateway or runtime was run. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids. Its December entries were read by hand, and the latest is of December 21. Terminal-Bench 4.0 needs a rendered page and was not read. No arXiv list for December 26 was available."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://developers.openai.com/api/docs/deprecations.md",
+        "https://openai.com/news/rss.xml",
+        "https://www.anthropic.com/news",
+        "https://www.anthropic.com/engineering",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://docs.grok.com/developers/release-notes.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.z.ai/release-notes/new-released.md",
+        "https://platform.minimax.io/docs/release-notes/models.md",
+        "https://elevenlabs.io/docs/changelog.md",
+        "https://docs.cohere.com/v2/changelog",
+        "https://platform.kimi.ai/docs/platform-changelog.md",
+        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+        "https://openrouter.ai/api/v1/models",
+        "https://platform.kimi.ai/docs/hosted-agents/changelog.md",
+        "https://ai-gateway.vercel.sh/v1/models"
+      ],
+      "read_scope": "Model and API release headings and excerpts. The newest dated entry of each page was compared with the December 25 sweep. The Kimi platform changelog gives months only, and its latest is November 2026."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://inference-docs.cerebras.ai/support/change-log.md",
+        "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+        "https://developers.cloudflare.com/changelog/rss/index.xml",
+        "https://console.groq.com/docs/changelog.md",
+        "https://openrouter.ai/blog/",
+        "https://vercel.com/atom",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=15",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=15",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=15",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=15",
+        "https://api.github.com/repos/livekit/agents/releases?per_page=15",
+        "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=15",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=15"
+      ],
+      "read_scope": "Cloud, gateway, voice and runtime release lists and excerpts."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=15",
+        "https://api.github.com/repos/openai/codex/releases?per_page=15",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=15",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=15",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=15",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=15",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=15",
+        "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-typescript/releases?per_page=15",
+        "https://api.github.com/repos/cline/cline/releases?per_page=15",
+        "https://api.github.com/repos/Kilo-Org/kilocode/releases?per_page=15",
+        "https://api.github.com/repos/RooCodeInc/Roo-Code/releases?per_page=15",
+        "https://api.github.com/repos/Aider-AI/aider/releases?per_page=15",
+        "https://api.github.com/repos/charmbracelet/crush/releases?per_page=15",
+        "https://api.github.com/repos/zed-industries/zed/releases?per_page=15",
+        "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=15",
+        "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=15",
+        "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=15",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=15",
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://blog.modelcontextprotocol.io/index.xml",
+        "https://cursor.com/changelog",
+        "https://kiro.dev/changelog/cli/",
+        "https://ampcode.com/chronicle",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.devin.ai/desktop/changelog",
+        "https://docs.factory.com/changelog/release-notes.md",
+        "https://antigravity.google/changelog",
+        "https://github.blog/changelog/feed/",
+        "https://learn.chatgpt.com/docs/changelog"
+      ],
+      "read_scope": "Harness and SDK release lists and excerpts, including previews. For the pages without a release list, the newest date was compared with the December 25 sweep."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CR/recent",
+        "https://arxiv.org/list/cs.CL/recent"
+      ],
+      "read_scope": "Titles of papers listed on December 24 and 25, 2026, selected by keywords for agents, review, context and tools."
+    },
+    {
+      "urls": [
+        "https://www.kimi.ai/blog/kimi-k3-2-flash",
+        "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md",
+        "https://platform.kimi.ai/docs/api/models-overview.md",
+        "https://platform.kimi.ai/docs/pricing/chat",
+        "https://platform.kimi.ai/docs/pricing/batch",
+        "https://platform.kimi.ai/docs/models.md",
+        "https://platform.kimi.ai/docs/guide/context-caching.md",
+        "https://platform.kimi.ai/docs/guide/use-reasoning-effort.md",
+        "https://platform.kimi.ai/docs/guide/response_format.md",
+        "https://platform.kimi.ai/docs/guide/use-kimi-vision-model.md",
+        "https://platform.kimi.ai/docs/guide/use-tool-choice.md",
+        "https://huggingface.co/api/models?author=moonshotai&sort=lastModified&limit=10",
+        "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+        "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+        "https://artificialanalysis.ai/agents/coding-agents",
+        "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+        "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+        "https://metr.org/time-horizons/",
+        "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+        "https://vercel.com/ai-gateway/models/kimi-k3.2-flash",
+        "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints",
+        "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+        "https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/envs.py",
+        "https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/launchers/frontend_selection.py",
+        "https://github.com/vllm-project/vllm/blob/v0.36.0/docs/models/supported_models.md",
+        "https://github.com/vllm-project/vllm/blob/v0.35.0/docs/models/supported_models.md",
+        "https://github.com/vllm-project/vllm/blob/v0.36.0/docs/getting_started/installation/gpu.cuda.inc.md",
+        "https://github.com/vllm-project/vllm/pull/71019",
+        "https://github.com/vllm-project/vllm/pull/72769",
+        "https://github.com/vllm-project/vllm/pull/73517",
+        "https://github.com/vllm-project/vllm/issues/77942",
+        "https://pypi.org/pypi/vllm/0.36.0/json",
+        "https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B.md"
+      ],
+      "read_scope": "Checked the fifteen ledger claims and the Kimi K3.2 Flash card against these sources."
+    },
+    {
+      "urls": [
+        "https://github.com/earendil-works/pi/releases/tag/v1.12.0",
+        "https://github.com/charmbracelet/crush/releases/tag/v1.2.1",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.130-10",
+        "https://docs.devin.ai/desktop/changelog",
+        "https://docs.factory.com/changelog/release-notes.md",
+        "https://antigravity.google/changelog",
+        "https://api-docs.deepseek.com/updates",
+        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://github.com/vllm-project/vllm/issues/77749",
+        "https://github.com/vllm-project/vllm/pull/63916",
+        "https://openrouter.ai/tencent/hy4.1-flash",
+        "https://openrouter.ai/subquadratic/subq-savant-1.5",
+        "https://openrouter.ai/prime-intellect/intellect-4",
+        "https://arxiv.org/abs/2612.40969",
+        "https://arxiv.org/abs/2612.39207",
+        "https://arxiv.org/abs/2612.40693",
+        "https://arxiv.org/abs/2612.40097",
+        "https://arxiv.org/abs/2612.41320",
+        "https://arxiv.org/abs/2612.37838"
+      ],
+      "read_scope": "Leads that this sweep did not write up: Pi 1.12.0, Crush 1.2.1, the Copilot CLI 1.0.130 previews, Devin Desktop 3.18.13, Factory CLI 1.42.0, Antigravity 2.43.1, DeepSeek image search, two Macaron 1.1 models on Alibaba Cloud Model Studio, the Fireworks Nexus plans, a report of wrong image answers from Qwen4 on vLLM 0.36.0 pre-release builds, the new HTTP status of vLLM 0.36.0 for media that cannot be reached (the release notes speak of retries, and the pull request says that the Rust frontend makes none), three models of the OpenRouter listing that have no file here, and six papers of which only the abstract was read. The three OpenRouter models were read in the list at https://openrouter.ai/api/v1/models, not on their own pages."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://platform.kimi.ai/docs/pricing/chat.md",
+      "reason": "The Markdown export has empty price tables.",
+      "read_instead": "https://platform.kimi.ai/docs/pricing/chat"
+    },
+    {
+      "url": "https://www.vals.ai/models/kimi_kimi-k3.2-flash",
+      "reason": "The address returned an HTTP error, and the model is not on the Vals index page.",
+      "read_instead": "https://www.vals.ai/benchmarks/vals_index"
+    },
+    {
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.0",
+      "reason": "The 4.0 board appears only in a rendered page.",
+      "read_instead": "https://www.tbench.ai/leaderboard/terminal-bench/4.1"
+    }
+  ]
+}

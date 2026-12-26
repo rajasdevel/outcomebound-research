@@ -54,7 +54,11 @@ sources:
   - https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md (read 2026-12-22)
   - https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=12 (read 2026-12-22)
   - https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges (read 2026-12-22)
-  - https://www.kimi.ai/blog/kimi-k3-2-flash (read 2026-12-22)
+  - https://www.kimi.ai/blog/kimi-k3-2-flash (read 2026-12-26)
+  - https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart (read 2026-12-26)
+  - https://platform.kimi.ai/docs/api/models-overview.md (read 2026-12-26)
+  - https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway (read 2026-12-26)
+  - https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints (read 2026-12-26)
 ---
 
 # Moonshot Kimi models
@@ -76,14 +80,15 @@ What Moonshot's changelog, model list, blog and model cards record ([kimi-change
 | 2026-07-16 | K3 | 2.8T total parameters, 104B active, 1M-token context, native vision; weights published 2026-07-27. On Amazon Bedrock from 2026-09-18. |
 | 2026-10-23 | K3.1 Pro and Highspeed | Post-trained K3 successor, 1M context; API available; [weights and licence](kimi-k3.1-pro.md) public [as-of 2026-12-22] (Hugging Face repository created 2026-11-02). [k1222-hflist, k1222-lic] Vercel dates availability to October 23. L [kimi-k31-launch] [kimi-k31-release], read 2026-10-28. |
 
-[as-of 2026-12-22] The pricing page also lists `kimi-k3.2-flash` (US$0.30 input, $1.20 output, $0.006 cached per million
-tokens) and says it is not yet available on the API platform without contacting sales. Moonshot's K3.2 Flash post says the
-model is available in Kimi Work, Kimi Code, Kimi.ai and the Kimi app, with API access and open weights to come in the
-following weeks; there is no file for it here. [k1222-pricing, k1222-flash]
+[as-of 2026-12-26] [Kimi K3.2 Flash](kimi-k3.2-flash.md), announced on 2026-12-22, opens a flash line and has a
+file here. Moonshot's own API does not serve it yet: the documentation sends customers to the sales team. Vercel AI Gateway
+has offered it since December 25, and OpenRouter lists it too. Moonshot says that open weights will
+follow. L [k1226-flash, k1226-quick], A [k1226-vercel, k1226-or]
 
 How the models are classed here [as-of 2026-10-28]:
 
 - **Kimi K, generations 3.1 and 3.** K3.1 Pro is current; K3 is the previous general generation. K2.6 is outside the two-generation file scope. L [kimi-k31-models].
+- **Kimi K Flash, generation 3.2 [as-of 2026-12-26].** K3.2 Flash is the first model of this class. Moonshot places it beside K3.1 Pro, for frequent and routine work. [k1226-quick]
 - **Kimi K Code, generation 2.7.** K2.7 Code has no successor: Moonshot has not released a K3 coding variant, and its pages describe K3 itself as the model for long-horizon coding.
 - **Architecture.** K2.6 and K2.7 Code are one-trillion-parameter models with 384 experts, 8 chosen per token, and multi-head latent attention. K3 changes the attention (Kimi Delta Attention, a linear-attention layer, in 69 of 93 layers with gated latent attention in the rest) and uses 896 experts with 16 chosen per token. K3's weights are trained for 4-bit weights with 8-bit activations (MXFP4/MXFP8); K2.7 Code uses 4-bit integer weights [kimi-k3-hf] [kimi-k27-code-hf].
 - **Licences.** K2.7 Code (and K2.6) use a modified MIT licence that adds one condition: a product with more than 100 million monthly users or more than $20 million a month in revenue must show the model's name in its interface. The K3 licence is custom: it allows use, copying, modification and resale, keeps the same name-display condition, and adds a rule for "Model as a Service" businesses (offering third parties meaningful control over inference or fine-tuning) with more than $20 million in revenue over twelve months, which must sign a separate agreement; internal use and use through Moonshot's own products or certified inference partners is exempt. This is a summary, not legal advice [kimi-k3-license]. [as-of 2026-12-22] K3.1 Pro has its own Kimi K3.1-Pro
@@ -154,6 +159,8 @@ For a release Moonshot publishes a blog post, a Hugging Face model card with a b
 - **K3.1 Pro [as-of 2026-12-22].** No system card was found. The launch post has a cybersecurity section, and the
   Hugging Face card a benchmark table with footnotes. See the [K3.1 Pro file](kimi-k3.1-pro.md#what-the-system-card-reports).
   [k1222-blog, k1222-card]
+- **K3.2 Flash [as-of 2026-12-26].** A launch post and a quickstart; no system card was found.
+  [k1226-flash, k1226-quick]
 - **K2.7 Code.** The Hugging Face card only: a six-row table against GPT-5.5 and Claude Opus 4.8 and the run settings. No report, no safety content [kimi-k27-code-hf].
 - **K2.6.** The Hugging Face card and the tech blog only: a benchmark table against GPT-5.4, Claude Opus 4.6 and Gemini 3.1 Pro, the run settings, and deployment notes. No system card, no safety content [kimi-k26-hf].
 
@@ -165,7 +172,7 @@ Moonshot's own tables disclose some run caveats that are useful to read: for K3'
 
 **Fixed parameters.** `temperature` is fixed at 1.0 (K2.6 uses 0.6 without thinking), `top_p` at 0.95, `n` at 1 and both penalties at 0; sending any other value returns an error, so Moonshot says to leave them out. For self-hosted K3 the report recommends top-p 0.95 for reasoning and knowledge work and 1.0 for coding and agents, which the hosted API cannot do [kimi-model-params] [kimi-k3-report].
 
-**Effort [as-of 2026-10-28].** K3 and both K3.1 variants have `reasoning_effort` (low, high, max; default max). Changing it in the middle of a conversation invalidates the prefix cache [kimi-model-params] [kimi-k31-parameters].
+**Effort [as-of 2026-10-28].** K3 and both K3.1 variants have `reasoning_effort` (low, high, max; default max). Changing it in the middle of a conversation invalidates the prefix cache [kimi-model-params] [kimi-k31-parameters]. [as-of 2026-12-26] K3.2 Flash has five levels: it adds `medium` and `xhigh`, and its default is also `max` [k1226-params].
 
 **Tool choice [as-of 2026-10-28].** On Chat Completions (see API surface for the other endpoints [as-of 2026-12-22]),
 `required` works on K3 and both K3.1 variants and returns an error on K2.7 Code and K2.6. Forcing one named function is incompatible with thinking and returns 400, so it is unavailable for K3 and K2.7 Code [kimi-tool-choice]. The K3.1 parameter table confirms `auto`, `none` and `required` [kimi-k31-parameters].
@@ -256,5 +263,12 @@ Sources added for the passages dated 2026-12-22:
 - [k1222-card] <https://huggingface.co/moonshotai/Kimi-K3.1-Pro/raw/main/README.md> (L), read 2026-12-22.
 - [k1222-hflist] <https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=12> (L), read 2026-12-22.
 - [k1222-blog] <https://www.kimi.ai/blog/kimi-k3-1-pro> (L), read 2026-12-22.
-- [k1222-flash] <https://www.kimi.ai/blog/kimi-k3-2-flash> (L), read 2026-12-22.
 - [k1222-aisi] <https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges> (M), read 2026-12-22.
+
+Sources added for the passages dated 2026-12-26:
+
+- [k1226-flash] <https://www.kimi.ai/blog/kimi-k3-2-flash> (L), read 2026-12-26.
+- [k1226-quick] <https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart> (L), read 2026-12-26.
+- [k1226-params] <https://platform.kimi.ai/docs/api/models-overview.md> (L), read 2026-12-26.
+- [k1226-vercel] <https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway> (A), read 2026-12-26.
+- [k1226-or] <https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints> (A), read 2026-12-26.

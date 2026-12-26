@@ -9,7 +9,8 @@ sources:
   - https://platform.kimi.ai/docs/api/models-overview (read 2026-10-28)
   - https://platform.kimi.ai/docs/guide/kimi-k3-quickstart
   - https://platform.kimi.ai/docs/pricing/limits
-  - https://platform.kimi.ai/docs/pricing/chat (read 2026-12-22)
+  - https://platform.kimi.ai/docs/pricing/chat (read 2026-12-26)
+  - https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart (read 2026-12-26)
   - https://platform.kimi.ai/docs/guide/zero-data-retention
   - https://platform.kimi.ai/docs/agreement/modeluse
   - https://www.kimi.com/help/kimi-api/api-data-security
@@ -35,6 +36,7 @@ Moonshot AI trains the Kimi models and sells them through the Kimi Open Platform
 | --- | --- | --- |
 | [Kimi K3.1 Pro](../models/moonshot/kimi-k3.1-pro.md) | `kimi-k3.1-pro` | Current general generation |
 | [Kimi K3.1 Pro Highspeed](../models/moonshot/kimi-k3.1-pro-highspeed.md) | `kimi-k3.1-pro-highspeed` | Faster serving variant; maker equivalence claim |
+| [Kimi K3.2 Flash](../models/moonshot/kimi-k3.2-flash.md) | `kimi-k3.2-flash` | [as-of 2026-12-26] Documented, but this API does not serve it yet; Moonshot sends customers to the sales team [flash-1226] |
 | [Kimi K3](../models/moonshot/kimi-k3.md) | `kimi-k3` | 1M context; thinking always on |
 | [Kimi K2.7 Code](../models/moonshot/kimi-k2.7-code.md) | `kimi-k2.7-code` | 256K context; deprecated [as-of 2026-12-22] |
 
@@ -72,6 +74,9 @@ First-party. Details from the K3 page unless noted. [k3]
 
 [as-of 2026-12-22] Per million tokens, K3.1 Pro is $2 input, $10 output, $0.20 cached, with cache writes at $2 (5
 minutes) and $4 (1 hour); Highspeed is $4, $20, $0.20, $4 and $8. [pricing-1222]
+
+[as-of 2026-12-26] The price table also has K3.2 Flash: $0.30 input, $1.20 output, $0.006 cached, with cache writes at $0.30 (5
+minutes) and $0.60 (1 hour). The model is not on self-service access yet. [pricing-1226]
 
 Per token, with a rate for output and a rate for each portion of input: regular input (cache miss), cache hit and, on the K3 series [as-of 2026-12-22] [pricing-1222], cache write (5-minute or 1-hour). [cache-1222] The pricing page read on 2026-10-03 names no long-context surcharge, free-credit tier or tool price, and says file extraction and storage are temporarily free while extracted content still counts as tokens. Access starts with a $1 minimum top-up, and a $5 cumulative recharge brings a $5 voucher. Per-model prices are in the model files. [pricing, limits, k3]
 
@@ -117,3 +122,5 @@ Both K3.1 variants use K3's fixed sampling and `low`/`high`/`max` effort rules. 
 - [chat-1222] <https://platform.kimi.ai/docs/api/chat.md> (L), read 2026-12-22.
 - [responses-1222] <https://platform.kimi.ai/docs/api/responses.md> (L), read 2026-12-22.
 - [messages-1222] <https://platform.kimi.ai/docs/api/messages.md> (L), read 2026-12-22.
+- [flash-1226] <https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart> (L), read 2026-12-26.
+- [pricing-1226] <https://platform.kimi.ai/docs/pricing/chat> (L), read 2026-12-26.

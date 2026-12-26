@@ -30,6 +30,7 @@ sources:
   - https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/LICENSE (read 2026-12-22)
   - https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B (read 2026-12-22)
   - https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B (read 2026-12-22)
+  - https://github.com/vllm-project/vllm/releases/tag/v0.36.0 (read 2026-12-26)
   - https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B (read 2026-12-22)
   - https://unsloth.ai/docs/models/qwen4 (read 2026-12-22)
   - https://www.qwencloud.com/models/qwen4-35b-a3b (read 2026-12-22)
@@ -162,7 +163,7 @@ The recipes use the model's own parsers, and the SGLang cookbook says the Qwen3 
 
 | Server | Flags in the recipe |
 | --- | --- |
-| vLLM (0.36.0 or later, nightly, per the recipe page) | `--trust-remote-code --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4` |
+| vLLM 0.36.0 or later (released on 2026-12-25 [as-of 2026-12-26] [vllm-036]) | `--trust-remote-code --enable-auto-tool-choice --tool-call-parser qwen4 --reasoning-parser qwen4` |
 | SGLang | `--trust-remote-code --tool-call-parser auto --reasoning-parser auto` |
 
 - With the Jinja template, `tool_calls[].function.arguments` must be an object. A string such as `"{}"` raises an error; a
@@ -365,6 +366,7 @@ Unsloth calls it the strongest model under 50B parameters; that is a third party
 - [hf-license] https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/LICENSE (kind L, read 2026-12-22)
 - [hf-api] https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B (kind L, read 2026-12-22)
 - [vllm] https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B (kind L, read 2026-12-22)
+- [vllm-036] https://github.com/vllm-project/vllm/releases/tag/v0.36.0 (kind L, read 2026-12-26)
 - [sglang] https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B (kind L, read 2026-12-22)
 - [unsloth] https://unsloth.ai/docs/models/qwen4 (kind A, read 2026-12-22)
 - [qc-page] https://www.qwencloud.com/models/qwen4-35b-a3b (kind L, read 2026-12-22)

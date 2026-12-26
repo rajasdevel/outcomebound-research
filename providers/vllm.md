@@ -5,8 +5,19 @@ kind: local runtime
 sources:
   - https://recipes.vllm.ai/tencent/Hy4.md (read 2026-12-22)
   - https://recipes.vllm.ai/tencent/Hy4-flash.md (read 2026-12-22)
-  - https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B (read 2026-12-22)
+  - https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B.md (read 2026-12-26)
   - https://dev.meta.ai/docs/muse-glimmer/deploy (read 2026-12-22)
+  - https://github.com/vllm-project/vllm/releases/tag/v0.36.0 (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/envs.py (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/launchers/frontend_selection.py (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/blob/v0.36.0/docs/models/supported_models.md (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/blob/v0.35.0/docs/models/supported_models.md (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/blob/v0.36.0/docs/getting_started/installation/gpu.cuda.inc.md (read 2026-12-26)
+  - https://pypi.org/pypi/vllm/0.36.0/json (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/pull/71019 (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/pull/72769 (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/pull/73517 (read 2026-12-26)
+  - https://github.com/vllm-project/vllm/issues/77942 (read 2026-12-26)
   - https://github.com/vllm-project/vllm/releases/tag/v0.34.0 (read 2026-11-26)
   - https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/config/cache.py (read 2026-11-26)
   - https://docs.vllm.ai/
@@ -38,7 +49,7 @@ sources:
 
 local runtime
 
-vLLM is an Apache-2.0 Python library and server for running open-weight models at high throughput on GPUs and other accelerators. It began in UC Berkeley's Sky Computing Lab and is now maintained by a community that its documentation puts at more than 2,000 contributors. It is aimed at serving many concurrent requests from one deployment, from a single GPU to multi-node clusters, rather than at a desktop chat window: it batches requests continuously, manages the attention cache in pages, and caches shared prompt prefixes. `vllm serve <model>` starts an HTTP server with OpenAI-compatible and Anthropic-compatible endpoints. On 2026-10-03 the latest release is v0.30.0 (2026-09-22), and minor releases have arrived about every two weeks (v0.25.0 on 2026-07-11 to v0.30.0 on 2026-09-22). [vl-readme, vl-rel, vl-repo]
+vLLM is an Apache-2.0 Python library and server for running open-weight models at high throughput on GPUs and other accelerators. It began in UC Berkeley's Sky Computing Lab and is now maintained by a community that its documentation puts at more than 2,000 contributors. It is aimed at serving many concurrent requests from one deployment, from a single GPU to multi-node clusters, rather than at a desktop chat window: it batches requests continuously, manages the attention cache in pages, and caches shared prompt prefixes. `vllm serve <model>` starts an HTTP server with OpenAI-compatible and Anthropic-compatible endpoints. On 2026-10-03 the latest release is v0.30.0 (2026-09-22), and minor releases have arrived about every two weeks (v0.25.0 on 2026-07-11 to v0.30.0 on 2026-09-22). [vl-readme, vl-rel, vl-repo] [as-of 2026-12-26] The latest release is v0.36.0 (2026-12-25) [vl-rel-036].
 
 ## Models offered
 
@@ -59,11 +70,11 @@ Models in this library that vLLM's pages or release notes name:
 | [Qwen3.8 27B](../models/alibaba/qwen3.8-27b.md) | its file lists vLLM as an access route; the supported-models page names Qwen3.5 classes, not Qwen3.8 |
 | [Qwen3.8-Flash-Next](../models/alibaba/qwen3.8-flash-next.md) | v0.29.0 added it (BF16, FP8, NVFP4, MTP); v0.30.0 lists performance work |
 | [Hy4-Preview](../models/other/hy4-preview.md) | v0.29.0 added it; `HYV4ForCausalLM` is in the supported list |
-| [Hy4](../models/other/hy4.md), [Hy4 flash](../models/other/hy4-flash.md) | [as-of 2026-12-22] Each has a vLLM recipe and its own image (`vllm/vllm-openai:hy4`, `hy4-flash`); the recipes name 0.35.0 as the first release with Hy4 and no release with Hy4 flash; parsers `hy_v4` for tools and reasoning [vl-r-hy4] [vl-r-hy4f] |
-| [Qwen4 35B-A3B](../models/alibaba/qwen4-35b-a3b.md) | [as-of 2026-12-22] The recipe asks for 0.36.0 or later (nightly) and `--trust-remote-code`; parsers `qwen4` for tools and reasoning [vl-r-qwen4] |
+| [Hy4](../models/other/hy4.md), [Hy4 flash](../models/other/hy4-flash.md) | [as-of 2026-12-22] Each has a vLLM recipe and its own image (`vllm/vllm-openai:hy4`, `hy4-flash`); the recipes name 0.35.0 as the first release with Hy4 and no release with Hy4 flash; parsers `hy_v4` for tools and reasoning [vl-r-hy4] [vl-r-hy4f]. [as-of 2026-12-26] The supported-models page of v0.35.0 already lists Hy4 flash [vl-models-035] |
+| [Qwen4 35B-A3B](../models/alibaba/qwen4-35b-a3b.md) | [as-of 2026-12-26] v0.36.0 is the first release that lists Qwen4: `Qwen4MoeForConditionalGeneration` is on the supported-models page of that tag and not on the page of v0.35.0. The recipe needs 0.36.0 or later but on this date still called it unreleased and installed a nightly wheel. It sets `--trust-remote-code`, the parsers `qwen4` for tools and reasoning and, in its default configuration, `VLLM_USE_RUST_FRONTEND=1` [vl-rel-036, vl-models-036, vl-models-035, vl-r-qwen4] |
 | [K2-Horizon](../models/other/k2-horizon-375b-a23b.md) | v0.30.0 added support |
 | [Muse Glimmer 30B](../models/meta/muse-glimmer-30b.md) | `MuseGlimmerForCausalLM` and `MuseGlimmerForConditionalGeneration` are in the supported list (text, image and video input) |
-| [Muse Glimmer 1.5 30B](../models/meta/muse-glimmer-1.5-30b.md) | [as-of 2026-12-22] Meta asks for 0.35.0 or later, with the parsers `muse`, not `muse_glimmer`; text works, image input and the NVFP4 checkpoint need a patch, and video is not supported [vl-m-glimmer] |
+| [Muse Glimmer 1.5 30B](../models/meta/muse-glimmer-1.5-30b.md) | [as-of 2026-12-22] Meta asks for 0.35.0 or later, with the parsers `muse`, not `muse_glimmer`; text works, image input and the NVFP4 checkpoint need a patch, and video is not supported [vl-m-glimmer]. [as-of 2026-12-26] One open issue, with no answer yet, reports that the 0.36.0 package also fails to load the NVFP4 checkpoint, on one Arm machine. A [vl-i-77942] |
 
 [vl-rel, vl-models, vl-reason, vl-tools]
 
@@ -106,7 +117,8 @@ Free, open-source software; no charge, no plans and no cloud. The cost is hardwa
 - **Rate limits.** None from the software. Capacity is set by `--max-num-seqs`, `--max-num-batched-tokens` and available KV memory; requests beyond that wait in the scheduler, and priority scheduling can reorder them. [vl-args, vl-oai]
 - **Regions.** Wherever the machine runs. [vl-readme]
 - **Retention and training.** Prompts stay in the operator's deployment. vLLM does collect anonymous usage statistics by default; the page's example record, dated "as of v0.4.0", holds a random id, cloud provider, CPU and GPU type and counts, memory, model architecture name, vLLM version and configuration such as dtype and parallelism, and no prompt text, and the page says the data holds nothing sensitive and points to the source file for the current list. A subset is published in aggregate, and `~/.config/vllm/usage_stats.json` shows what was collected. Opt out with `VLLM_NO_USAGE_STATS=1`, `DO_NOT_TRACK=1`, or a file at `~/.config/vllm/do_not_track`. [vl-stats]
-- **Hardware.** Linux only (Windows through WSL or community forks); Python 3.10 to 3.13. NVIDIA GPUs of compute capability 7.5 or higher (the install page says the default binaries use CUDA 12.9, with 12.8 and 13.0 builds also offered, while the v0.30.0 release notes list the PyPI wheel as CUDA 13.0), AMD ROCm, Intel XPU, x86, Arm, PowerPC and IBM Z CPUs, and Apple silicon through a separate vllm-metal plugin. Hardware plugins add TPUs, Gaudi, Ascend and others. Parallelism covers tensor, pipeline, data, expert and context parallel modes. [vl-install, vl-gpu, vl-cuda, vl-readme]
+- **Hardware.** Linux only (Windows through WSL or community forks); Python 3.11 to 3.14 for v0.36.0 [as-of 2026-12-26] [vl-pypi-036]. NVIDIA GPUs from compute capability 7.5, AMD ROCm, Intel XPU, x86, Arm, PowerPC and IBM Z CPUs, and Apple silicon through a separate vllm-metal plugin. Hardware plugins add TPUs, Gaudi, Ascend and others. Parallelism covers tensor, pipeline, data, expert and context parallel modes. [vl-install, vl-gpu, vl-cuda, vl-readme]
+- **CUDA 12 has ended [as-of 2026-12-26].** The project stopped building for CUDA 12 after v0.32.0, so a normal install of a newer version needs a driver with CUDA 13 support, R580 or newer. The Docker image has a compatibility mode for the older R535 and R570 drivers (`VLLM_ENABLE_CUDA_COMPATIBILITY=1`), on some professional and datacenter GPUs only. The v0.36.0 notes list the PyPI wheel as CUDA 13.2. [vl-cuda-036, vl-rel-036]
 - **Formats and quantisation.** Hugging Face checkpoints, and GGUF appears in the quantisation support table (its own page was not read). Quantisation formats listed: FP8, MXFP8, MXFP4, NVFP4, INT8, INT4, GPTQ, AWQ, bitsandbytes (moved to an out-of-tree plugin in v0.28.0), compressed-tensors, NVIDIA Model Optimizer, TorchAO, AMD Quark and others, a quantised KV cache, online quantisation, and LLM Compressor for making checkpoints. [vl-quant, vl-readme, vl-rel]
 
 ## Notes for agents and harnesses
@@ -129,6 +141,21 @@ Free, open-source software; no charge, no plans and no cloud. The cost is hardwa
   The default `--block-size` increases from 16 to 64, with 16 still used for ROCm paged
   attention. [as-of 2026-11-26] L [vl-rel-034].
 
+### Changes in v0.36.0 [as-of 2026-12-26]
+
+- **The Rust frontend is a choice.** With `VLLM_USE_RUST_FRONTEND` unset, `vllm serve` in this release starts the
+  Python frontend. The value `1` forces the Rust frontend, and `auto` takes it where the set-up allows it. This
+  matters for reading the notes: their Rust items, such as the Anthropic `/v1/messages` route in that frontend, do not
+  reach a server that leaves the variable unset. The main branch changed the default to `auto` on December 15, but the
+  v0.36.0 tag does not have that change. L [vl-env-036, vl-front-036, vl-rel-036, vl-pr-72769].
+- **Control tokens in DeepSeek-V4 prompts.** In the Rust frontend, a client can no longer fake a new DeepSeek-V4
+  conversation turn by writing its delimiters into the text that it sends. Grounding tokens in assistant text that the
+  client replays keep their special meaning. L [vl-rel-036, vl-pr-71019].
+- **EPLB with LoRA.** A server that combines expert load balancing (EPLB) with LoRA adapters now stops at startup. L
+  [vl-rel-036].
+- **Removed kernel.** `--linear-backend` no longer takes `exllama`. The Humming kernels replace it. L [vl-rel-036,
+  vl-pr-73517].
+
 ## Sources
 
 | Id | URL | Kind | Read |
@@ -136,10 +163,21 @@ Free, open-source software; no charge, no plans and no cloud. The cost is hardwa
 | vl-docs | https://docs.vllm.ai/ | L | 2026-10-03 |
 | vl-r-hy4 | https://recipes.vllm.ai/tencent/Hy4.md | L | 2026-12-22 |
 | vl-r-hy4f | https://recipes.vllm.ai/tencent/Hy4-flash.md | L | 2026-12-22 |
-| vl-r-qwen4 | https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B | L | 2026-12-22 |
+| vl-r-qwen4 | https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B.md | L | 2026-12-26 |
 | vl-m-glimmer | https://dev.meta.ai/docs/muse-glimmer/deploy | L | 2026-12-22 |
 | vl-repo | https://github.com/vllm-project/vllm | L | 2026-10-03 |
 | vl-rel | https://github.com/vllm-project/vllm/releases | L | 2026-10-03 |
+| vl-rel-036 | https://github.com/vllm-project/vllm/releases/tag/v0.36.0 | L | 2026-12-26 |
+| vl-env-036 | https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/envs.py | L | 2026-12-26 |
+| vl-front-036 | https://github.com/vllm-project/vllm/blob/v0.36.0/vllm/entrypoints/launchers/frontend_selection.py | L | 2026-12-26 |
+| vl-models-036 | https://github.com/vllm-project/vllm/blob/v0.36.0/docs/models/supported_models.md | L | 2026-12-26 |
+| vl-models-035 | https://github.com/vllm-project/vllm/blob/v0.35.0/docs/models/supported_models.md | L | 2026-12-26 |
+| vl-cuda-036 | https://github.com/vllm-project/vllm/blob/v0.36.0/docs/getting_started/installation/gpu.cuda.inc.md | L | 2026-12-26 |
+| vl-pypi-036 | https://pypi.org/pypi/vllm/0.36.0/json | L | 2026-12-26 |
+| vl-pr-71019 | https://github.com/vllm-project/vllm/pull/71019 | L | 2026-12-26 |
+| vl-pr-72769 | https://github.com/vllm-project/vllm/pull/72769 | L | 2026-12-26 |
+| vl-pr-73517 | https://github.com/vllm-project/vllm/pull/73517 | L | 2026-12-26 |
+| vl-i-77942 | https://github.com/vllm-project/vllm/issues/77942 | A | 2026-12-26 |
 | vl-rel-034 | https://github.com/vllm-project/vllm/releases/tag/v0.34.0 | L | 2026-11-26 |
 | vl-cache-034 | https://github.com/vllm-project/vllm/blob/v0.34.0/vllm/config/cache.py | L | 2026-11-26 |
 | vl-readme | https://github.com/vllm-project/vllm/blob/main/docs/README.md | L | 2026-10-03 |
