@@ -134,6 +134,7 @@ These models use the spec tier by default. No placement was recorded.
 - Mistral 5 Flash (`mistral-5-flash`)
 - Mistral 5 Nano (`mistral-5-nano`)
 - Mistral Large 4 (`mistral-large-4`)
+- Kimi K3.2 Flash (`kimi-k3.2-flash`)
 - Kimi K3.1 Pro (`kimi-k3.1-pro`)
 - Kimi K3.1 Pro Highspeed (`kimi-k3.1-pro-highspeed`)
 - NVIDIA Nemotron 3.5 Bolt E4B 4GB (`nemotron-3.5-bolt-e4b-4gb`)

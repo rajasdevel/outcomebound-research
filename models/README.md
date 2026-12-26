@@ -355,6 +355,7 @@ and run `make render`.
 | Mistral Small 4 | Mistral | Mistral Small | 4 | ga | 2026-03-16 | - | [mistral/mistral-small-2603.md](mistral/mistral-small-2603.md) |
 | Mistral Large 3 | Mistral | Mistral Large | 3 | deprecated (retires 2027-04-30) | 2025-12-02 | - | [mistral/mistral-large-3.md](mistral/mistral-large-3.md) |
 | Kimi K2.7 Code | Moonshot (Kimi) | Kimi K Code | 2.7 | deprecated | unknown | - | [moonshot/kimi-k2.7-code.md](moonshot/kimi-k2.7-code.md) |
+| Kimi K3.2 Flash | Moonshot (Kimi) | Kimi K Flash | 3.2 | ga | 2026-12-22 | - | [moonshot/kimi-k3.2-flash.md](moonshot/kimi-k3.2-flash.md) |
 | Kimi K3.1 Pro | Moonshot (Kimi) | Kimi K | 3.1 | ga | 2026-10-23 | - | [moonshot/kimi-k3.1-pro.md](moonshot/kimi-k3.1-pro.md) |
 | Kimi K3.1 Pro Highspeed | Moonshot (Kimi) | Kimi K | 3.1 | ga | 2026-10-23 | - | [moonshot/kimi-k3.1-pro-highspeed.md](moonshot/kimi-k3.1-pro-highspeed.md) |
 | Kimi K3 | Moonshot (Kimi) | Kimi K | 3 | ga | 2026-07-16 | - | [moonshot/kimi-k3.md](moonshot/kimi-k3.md) |

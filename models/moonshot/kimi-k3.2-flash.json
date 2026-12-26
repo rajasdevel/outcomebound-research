@@ -1,0 +1,341 @@
+{
+  "id": "kimi-k3.2-flash",
+  "name": "Kimi K3.2 Flash",
+  "maker": "Moonshot (Kimi)",
+  "family": "Kimi K3.2",
+  "class": "Kimi K Flash",
+  "generation": "3.2",
+  "released": "2026-12-22",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "Kimi.ai, the Kimi app, Kimi Work and Kimi Code",
+    "Moonshot API: not available on the platform on 2026-12-26; Moonshot directs access enquiries to its sales team",
+    "Vercel AI Gateway, moonshotai/kimi-k3.2-flash (account access not tested)",
+    "OpenRouter, moonshotai/kimi-k3.2-flash (account access not tested)"
+  ],
+  "context_window": 1048576,
+  "max_output": 1048576,
+  "modalities": {
+    "input": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output": [
+      "text"
+    ]
+  },
+  "voice": null,
+  "reasoning": {
+    "control": "effort",
+    "levels": [
+      "low",
+      "medium",
+      "high",
+      "xhigh",
+      "max"
+    ],
+    "default": "max"
+  },
+  "pricing_usd_per_mtok": {
+    "input": 0.3,
+    "output": 1.2,
+    "cached_input": 0.006,
+    "notes": "Moonshot list price, the same at every context length; cache write 0.30 (5 min) or 0.60 (1 h) [pricing]; taxes excluded. Vercel and OpenRouter list the same input, output and cached-input prices [gateway] [openrouter]."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Intelligence Index (v5.1.1)",
+      "score": 44,
+      "setting": "max effort; the page data hold 43.65; not comparable with other index versions",
+      "harness": null,
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Artificial Analysis component)",
+      "score": 58.6,
+      "setting": "max effort; from the page data; 66 tasks, 3 repeats, pass@1 [aa-method]",
+      "harness": "mini-swe-agent 3.1.0",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "FrontierCode-AA 2.0",
+      "score": 30.3,
+      "setting": "max effort; from the page data; 132 tasks, 3 repeats [aa-method]",
+      "harness": "Stirrup",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "AA-Briefcase v1.1 (Elo)",
+      "score": 1747,
+      "setting": "max effort; from the page data; 95% interval 1734 to 1761; harness from [aa-method]",
+      "harness": "Stirrup",
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "AA-Omniscience v1.1 hallucination rate (percent, lower is better)",
+      "score": 30.8,
+      "setting": "max effort; from the page data; accuracy 35.8% on the same run; GPT-5.6 Luna (medium) matches the answers [aa-method]",
+      "harness": null,
+      "measured_by": "independent",
+      "source": "aa",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "Terminal-Bench 4.1 (Moonshot)",
+      "score": 60.6,
+      "setting": "Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95",
+      "harness": "Claude Code",
+      "measured_by": "maker",
+      "source": "bench-image",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "FrontierSWE v2",
+      "score": 46.2,
+      "setting": "Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95",
+      "harness": "Claude Code",
+      "measured_by": "maker",
+      "source": "bench-image",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "SWE-Marathon v1.2",
+      "score": 48.3,
+      "setting": "Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95",
+      "harness": "Claude Code",
+      "measured_by": "maker",
+      "source": "bench-image",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "ProgramBench",
+      "score": 54.5,
+      "setting": "Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95",
+      "harness": "Claude Code",
+      "measured_by": "maker",
+      "source": "bench-image",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "SWE-sweep",
+      "score": 13.8,
+      "setting": "Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95; three rival scores come from another maker's post and may use a different harness",
+      "harness": "Claude Code",
+      "measured_by": "maker",
+      "source": "bench-image",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "APEX-Agents",
+      "score": 76.2,
+      "setting": "Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95; harness not stated",
+      "harness": null,
+      "measured_by": "maker",
+      "source": "bench-image",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "OSWorld v2.1",
+      "score": 82.1,
+      "setting": "Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95; harness not stated",
+      "harness": null,
+      "measured_by": "maker",
+      "source": "bench-image",
+      "read": "2026-12-26"
+    },
+    {
+      "name": "GPQA-Diamond",
+      "score": 93.2,
+      "setting": "Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95; harness not stated",
+      "harness": null,
+      "measured_by": "maker",
+      "source": "bench-image",
+      "read": "2026-12-26"
+    }
+  ],
+  "prompting_guides": [
+    "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+    "https://platform.kimi.ai/docs/api/models-overview"
+  ],
+  "system_card": null,
+  "model_page": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+  "sources": [
+    {
+      "id": "launch",
+      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "quickstart",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "bench-image",
+      "url": "https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "parameters",
+      "url": "https://platform.kimi.ai/docs/api/models-overview",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "pricing",
+      "url": "https://platform.kimi.ai/docs/pricing/chat",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "caching",
+      "url": "https://platform.kimi.ai/docs/guide/context-caching",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "format",
+      "url": "https://platform.kimi.ai/docs/guide/response_format",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "effort",
+      "url": "https://platform.kimi.ai/docs/guide/use-reasoning-effort",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "vision",
+      "url": "https://platform.kimi.ai/docs/guide/use-kimi-vision-model",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "tool-choice",
+      "url": "https://platform.kimi.ai/docs/guide/use-tool-choice",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "batch",
+      "url": "https://platform.kimi.ai/docs/pricing/batch",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "hf-list",
+      "url": "https://huggingface.co/api/models?author=moonshotai&sort=lastModified&limit=10",
+      "read": "2026-12-26",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "aa",
+      "url": "https://artificialanalysis.ai/models/kimi-k3-2-flash",
+      "read": "2026-12-26",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-method",
+      "url": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+      "read": "2026-12-26",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-coding",
+      "url": "https://artificialanalysis.ai/agents/coding-agents",
+      "read": "2026-12-26",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tbench",
+      "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
+      "read": "2026-12-26",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "swe",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "read": "2026-12-26",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "metr",
+      "url": "https://metr.org/time-horizons/",
+      "read": "2026-12-26",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "gateway-release",
+      "url": "https://vercel.com/changelog/kimi-k3-2-flash-now-available-on-ai-gateway",
+      "read": "2026-12-26",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "gateway",
+      "url": "https://vercel.com/ai-gateway/models/kimi-k3.2-flash",
+      "read": "2026-12-26",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "gateway-list",
+      "url": "https://ai-gateway.vercel.sh/v1/models",
+      "read": "2026-12-26",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "openrouter",
+      "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints",
+      "read": "2026-12-26",
+      "kind": "A",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-26",
+  "unknown": [
+    "system_card: the launch post and the quickstart link none.",
+    "weights: Moonshot says it will publish them in the weeks after the launch; no K3.2 repository was in its Hugging Face list. Vercel's catalogue tags the model as open-weights and Artificial Analysis calls it proprietary [gateway-list] [aa].",
+    "released: December 22 is the date of the launch post. Artificial Analysis gives December 21, and Vercel offered the model from December 25 [aa] [gateway-release].",
+    "max_output: 1,048,576 is the documented ceiling of max_completion_tokens; OpenRouter lists 943,718 for the Moonshot route [openrouter].",
+    "modalities: Moonshot and OpenRouter list video input; Vercel's catalogue and Artificial Analysis list text and image only.",
+    "SWE-Bench Pro (Scale, public V2): no K3.2 Flash row in the page data, and Moonshot gives no figure.",
+    "METR 50% time horizon: no K3.2 Flash result on the METR page.",
+    "Artificial Analysis Coding Agent Index: no K3.2 Flash row on the coding-agents page.",
+    "Terminal-Bench (official leaderboard): no K3.2 Flash row in the page data of the 4.1 board; the 4.0 board needs a rendered page and was not read."
+  ]
+}
