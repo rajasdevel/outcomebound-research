@@ -1,0 +1,159 @@
+{
+  "scope": {
+    "read_date": "2026-12-27",
+    "repository_commit": "cfdb9f6",
+    "read_scope": "Releases since the December 26 sweep, with priority to changes that alter what an unattended coding agent may do or which model answers a request. Only the sixteen ledger claims received a complete check.",
+    "coverage_limit": "Release screening used headings, dates and excerpts. Full release coverage, runtime behavior and account access remain UNVERIFIED; no model, gateway or harness was run. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids. Its December entries were read by hand, and the latest is of December 21. The newest arXiv listing was of December 25. The date December 27 on the Anthropic news page is the date of the page; the newest post is of December 21. No benchmark board was read."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://developers.openai.com/api/docs/deprecations.md",
+        "https://openai.com/news/rss.xml",
+        "https://www.anthropic.com/news",
+        "https://www.anthropic.com/engineering",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://docs.grok.com/developers/release-notes.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.z.ai/release-notes/new-released.md",
+        "https://platform.minimax.io/docs/release-notes/models.md",
+        "https://elevenlabs.io/docs/changelog.md",
+        "https://docs.cohere.com/v2/changelog",
+        "https://platform.kimi.ai/docs/platform-changelog.md",
+        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+        "https://openrouter.ai/api/v1/models",
+        "https://platform.kimi.ai/docs/hosted-agents/changelog.md",
+        "https://ai-gateway.vercel.sh/v1/models"
+      ],
+      "read_scope": "Model and API release headings and excerpts. Where a page had a usable date, its newest entry was compared with the December 26 sweep. No new model of the makers in this library was found."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://inference-docs.cerebras.ai/support/change-log.md",
+        "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+        "https://developers.cloudflare.com/changelog/rss/index.xml",
+        "https://console.groq.com/docs/changelog.md",
+        "https://openrouter.ai/blog/",
+        "https://vercel.com/atom",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=15",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=15",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=15",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=15",
+        "https://api.github.com/repos/livekit/agents/releases?per_page=15",
+        "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=15",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=15"
+      ],
+      "read_scope": "Cloud, gateway, voice and runtime release lists and excerpts."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=15",
+        "https://api.github.com/repos/openai/codex/releases?per_page=15",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=15",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=15",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=15",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=15",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=15",
+        "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-typescript/releases?per_page=15",
+        "https://api.github.com/repos/cline/cline/releases?per_page=15",
+        "https://api.github.com/repos/Kilo-Org/kilocode/releases?per_page=15",
+        "https://api.github.com/repos/RooCodeInc/Roo-Code/releases?per_page=15",
+        "https://api.github.com/repos/Aider-AI/aider/releases?per_page=15",
+        "https://api.github.com/repos/charmbracelet/crush/releases?per_page=15",
+        "https://api.github.com/repos/zed-industries/zed/releases?per_page=15",
+        "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=15",
+        "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=15",
+        "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=15",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=15",
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://blog.modelcontextprotocol.io/index.xml",
+        "https://cursor.com/changelog",
+        "https://kiro.dev/changelog/cli/",
+        "https://ampcode.com/chronicle",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.devin.ai/desktop/changelog",
+        "https://docs.factory.com/changelog/release-notes.md",
+        "https://antigravity.google/changelog",
+        "https://github.blog/changelog/feed/",
+        "https://learn.chatgpt.com/docs/changelog"
+      ],
+      "read_scope": "Harness and SDK release lists and excerpts, including previews. For the pages without a release list, the newest usable date was compared with the December 26 sweep."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CR/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent"
+      ],
+      "read_scope": "Titles of papers listed on December 25, 2026, selected by keywords for agents, review, context and tools."
+    },
+    {
+      "urls": [
+        "https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing",
+        "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+        "https://vercel.com/docs/ai-gateway/models-and-providers/session-affinity",
+        "https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching",
+        "https://vercel.com/docs/ai-gateway/pricing",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance/zdr",
+        "https://vercel.com/docs/ai-gateway/security-and-compliance/disallow-prompt-training",
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0",
+        "https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/headless.md",
+        "https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/hooks.md",
+        "https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/approval-mode.md",
+        "https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/auto-mode.md",
+        "https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/skills.md",
+        "https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/sub-agents.md",
+        "https://github.com/QwenLM/qwen-code/pull/14360",
+        "https://github.com/QwenLM/qwen-code/pull/22109",
+        "https://github.com/QwenLM/qwen-code/pull/22280",
+        "https://github.com/QwenLM/qwen-code/pull/22297",
+        "https://github.com/QwenLM/qwen-code/pull/22323",
+        "https://github.com/QwenLM/qwen-code/pull/22373",
+        "https://github.com/QwenLM/qwen-code/pull/22374",
+        "https://github.com/QwenLM/qwen-code/pull/22394"
+      ],
+      "read_scope": "Checked the sixteen ledger claims against these sources."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/html/2612.40097v1",
+        "https://arxiv.org/abs/2612.40969",
+        "https://arxiv.org/abs/2612.41217",
+        "https://arxiv.org/abs/2612.41450",
+        "https://arxiv.org/abs/2612.40515",
+        "https://arxiv.org/abs/2612.40629",
+        "https://github.com/earendil-works/pi/releases/tag/v1.12.0",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.130-11",
+        "https://github.com/anomalyco/opencode/releases/tag/cli-rs-v0.1.0-preview.10",
+        "https://github.com/QwenLM/qwen-code/pull/22350",
+        "https://github.com/QwenLM/qwen-code/pull/22457",
+        "https://github.blog/changelog/feed/",
+        "https://openrouter.ai/api/v1/models"
+      ],
+      "read_scope": "Leads that this sweep did not write up: a study of handoffs between agents (2612.40097, main text read; LLM judges that no independent human labels validate, and the main model configurations chosen after the results), five papers of which only the abstract was read, Pi 1.12.0, the Copilot CLI 1.0.130 previews, the preview of a Rust client for OpenCode, two Qwen Code 0.32.0 fixes for approvals in subagents of stream-json and ACP clients, new GitHub secret scanning detectors, and gateway listings with no file here: langchain/raven-1, nace-ai/drex-max-v2.5, juice/juice-1, google/lyria-4, nex-agi/nex-ic, scaledown/toolcall-fast and openai/gpt-6.2-cyber."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://vercel.com/ai-gateway/models/decision",
+      "reason": "The address returned HTTP 404, so the price of vercel/decision was not found.",
+      "read_instead": "https://ai-gateway.vercel.sh/v1/models"
+    }
+  ]
+}
