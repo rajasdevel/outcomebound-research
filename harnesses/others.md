@@ -2,6 +2,18 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0 (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/headless.md (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/hooks.md (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/approval-mode.md (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/pull/22109 (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/pull/22280 (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/pull/22297 (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/pull/22323 (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/pull/22373 (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/pull/22374 (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/pull/22394 (read 2026-12-27)
+  - https://github.com/QwenLM/qwen-code/pull/14360 (read 2026-12-27)
   - https://github.com/anomalyco/opencode/blob/v2.6.7/packages/core/src/tool/plugin/shell.ts (read 2026-12-23)
   - https://github.com/anomalyco/opencode/releases/tag/v2.6.7 (read 2026-12-23)
   - https://github.com/anomalyco/opencode/pull/74135 (read 2026-12-23)
@@ -399,6 +411,64 @@ that earlier versions approved such a read there with no prompt, for example of 
 that an explicit allow rule or a built-in read folder covers still runs with no prompt. The change does
 not cover reads through shell commands. Runtime behavior is UNVERIFIED. L [refresh-dec22-12]
 ([release notes](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) and [tagged source](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts), read 2026-12-22).
+
+### Qwen Code 0.32.0 approvals in runs with no person [as-of 2026-12-27]
+
+A one-shot run is `qwen -p` without `--input-format stream-json`. Nobody can answer a question there.
+If a call needs approval, the run declines it, unless a rule (also from `--allowed-tools`), the
+approval mode or a `PermissionRequest` hook permits it. The
+[tagged guide](https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/headless.md) of
+this release of 2026-12-26 gives new rules for such runs. In the first three points below, Auto mode
+lets the classifier decide about a call that needs approval, and YOLO approves the call. The earlier
+behavior comes from the pull requests. Runtime behavior is UNVERIFIED. L
+
+- *Subagents.* A subagent can start with no rule. It gets the approval mode of the run, and a mode in
+  its own definition has no effect. A definition can start other programs through an external
+  `executor`, `mcpServers` or `hooks`. Such a definition still needs approval, for example through the
+  rule `Agent(name)`. A launch in a new or a different Git worktree also needs approval. Codex and
+  other external programs decide about their own tool calls. Before, Ask Permissions mode let no
+  subagent start without a rule. With that rule, a definition could name `yolo` and allow its subagent
+  more than the run ([22297](https://github.com/QwenLM/qwen-code/pull/22297)). [refresh-dec27-9]
+- *Auto-Edit.* In a one-shot run this mode now approves only file edits. A web fetch or search, a read
+  outside the workspace, a scheduled task or a message to another agent still needs approval. Before,
+  a web fetch ran with no rule, and so did an agent with its own MCP server
+  ([22297](https://github.com/QwenLM/qwen-code/pull/22297)). A script that uses Auto-Edit can thus
+  need new rules. [refresh-dec27-10]
+- *Skills.* A skill with no `allowedTools` and no `hooks` loads without a rule when the model calls
+  it. All other skills need approval, for example through the rule `Skill(name)`. The same is true when
+  the model calls a custom command or an MCP prompt. [refresh-dec27-11]
+- *Hooks that approve.* A
+  [`PermissionRequest` hook](https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/hooks.md) can now approve
+  a call in a one-shot run. Nothing asks the hook in Auto mode. It also does not see a call that Plan
+  mode or a deny rule stops, a tool that is absent from the run (for example Shell with no allow
+  rule), or the work of an external program. A hook in the user settings that approves everything had
+  no effect in these runs before. Now it lets more calls run
+  ([22109](https://github.com/QwenLM/qwen-code/pull/22109)). [refresh-dec27-12]
+- *Programs on `stream-json` input.* A program has to open with an `initialize` control request, ahead
+  of its first message, to receive requests for approval. Without it, hooks still decide first.
+  If a call needs approval and no hook permits it, Qwen Code declines the call. Before, a run that
+  began with a user message waited at the first of these calls and did not end
+  ([22374](https://github.com/QwenLM/qwen-code/pull/22374)). [refresh-dec27-13]
+- *Changed input.* A program on `stream-json` input can allow a call and return other input for it.
+  Qwen Code now uses that input. It must be the complete input and must pass validation and the
+  permission checks. If not, Qwen Code runs neither the original nor the new input. An empty object
+  keeps the original input. Before, the original call ran in the main conversation, and no message reported
+  this ([22373](https://github.com/QwenLM/qwen-code/pull/22373)). [refresh-dec27-14]
+- *Shell commands that only read.* Some rules of this check are now stricter, in interactive sessions
+  too. Quotes or backslashes that conceal an option or the name of a program take a command out of the
+  read-only group. So do `printenv` and other ways to show environment variables, and so does
+  `git remote show` ([22280](https://github.com/QwenLM/qwen-code/pull/22280),
+  [14360](https://github.com/QwenLM/qwen-code/pull/14360)). If a command contains a shell wrapper, the
+  check now reads all of the command. One form keeps the old rule, which looks only at the script:
+  `bash -c` or `sh -c` with a plain script and nothing else in the command. Before,
+  `bash -c 'ls'; touch new.txt` ran with no question in Ask Permissions mode
+  ([22394](https://github.com/QwenLM/qwen-code/pull/22394)). The tagged guides read for this section
+  do not describe the change. [refresh-dec27-15]
+- *`qwen serve`.* The [release notes](https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0) name
+  one breaking change. The server runs a skill from its installed path and does not copy it for each
+  turn. A prompt request that still has `pinSkills` gets HTTP 400. If a script of the skill changes
+  during a turn, the new version can run ([22323](https://github.com/QwenLM/qwen-code/pull/22323)).
+  [refresh-dec27-16]
 
 ## Kimi Code (Moonshot)
 

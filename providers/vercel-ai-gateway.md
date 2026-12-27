@@ -3,6 +3,11 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: router or gateway
 sources:
+  - https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing (read 2026-12-27)
+  - https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway (read 2026-12-27)
+  - https://ai-gateway.vercel.sh/v1/models (read 2026-12-27)
+  - https://vercel.com/docs/ai-gateway/models-and-providers/session-affinity (read 2026-12-27)
+  - https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching (read 2026-12-27)
   - https://vercel.com/docs/ai-gateway/security-and-compliance/zdr (read 2026-12-25)
   - https://vercel.com/docs/ai-gateway/token-pass (read 2026-12-25)
   - https://vercel.com/docs/ai-gateway/token-pass/models-and-routing (read 2026-12-25)
@@ -78,6 +83,40 @@ such window. A team loses any balance that is left when the billing period ends.
   limit, 403 when the monthly allowance is used up, and the provider error if the Token Pass provider
   fails. L [refresh-dec25-6]
 
+**Auto Routing [as-of 2026-12-27].** On 2026-12-26 Vercel announced a public beta of the model id
+`vercel/auto`. A decision model estimates how hard a request is, on four levels. The gateway then puts
+the suitable target models in order, by capability and price, and tries them in that order. Vercel
+chooses the targets. A team can only narrow them, with its allowlists for models and providers. On
+2026-12-27 the public model list named three targets: `google/gemini-4-neon`, `openai/gpt-6.2-sol` and
+`google/gemini-helium`. Vercel changes the targets when new models come out, and it advises a direct
+model id for work that needs one fixed model, such as evaluations. Runtime behavior is UNVERIFIED. L
+[refresh-dec27-1]
+
+- *Conversations.* By default the gateway keeps a conversation on one model and one provider for a
+  limited time, so that the prompt cache stays useful. While this choice holds, the rating of a later
+  user message can only change the target to a stronger one. A tool result then causes no decision
+  call and leaves the model as it is. After the choice expires, all targets are possible again, also
+  cheaper ones. L [refresh-dec27-2]
+- *Model changes through the message text.* The gateway also looks for a wish to change models in the
+  user message. It can go one target up or down, or to the strongest target, but not to a model that
+  the user names. A wish for more reasoning effort can also change the model, and the effort setting
+  stays the same. If session affinity is on and the request has a session ID, the choice holds for
+  later turns, until the user asks for the automatic choice again. A `prompt_cache_key` alone does not
+  count as a session ID here. In a product that sends the text of its users to `vercel/auto`, a user
+  can thus change the model and the cost (inference). L [refresh-dec27-3]
+- *Cost.* There is no fee for the routing itself, but one request can cause two charges: the target
+  model and the decision model, `vercel/decision`. A decision call that takes longer than 1.5 seconds
+  is not used, but it is still billed. The logs show the cost of a late call, and the response
+  metadata does not. The public model list has no entry for `vercel/decision`, and this sweep found no
+  price for it. L [refresh-dec27-4]
+- *Data.* The gateway sends the decision call only to providers with zero data retention that do not
+  train on prompts. For the call to the target model, neither is required by default. To require both
+  there, a team that can use ZDR sets `zeroDataRetention: true` and `disallowPromptTraining: true` on
+  the request, or turns on the two team-wide settings. L [refresh-dec27-5]
+- *Limits.* The id accepts only language-model requests over HTTP. It does not work in batch jobs,
+  over WebSocket or with BYOK keys. A client on the AI SDK needs version 6 or later. L
+  [refresh-dec27-6]
+
 ## API surface
 
 - **Protocols.** Several formats share one key, one set of model ids and one routing layer: the AI SDK (`@ai-sdk/gateway`, and Vercel's Python AI SDK in public beta), OpenAI Chat Completions (`https://ai-gateway.vercel.sh/v1/chat/completions`), the OpenAI Responses API and the provider-neutral OpenResponses format (both at `/v1/responses`), Anthropic Messages (`/v1/messages`, base URL `https://ai-gateway.vercel.sh`), and a Cohere-compatible Rerank API. Embeddings use `/v1/embeddings`. [sdk]
@@ -92,7 +131,31 @@ Which features pass depends on the request format, and the pages say to check pe
 
 - **Reasoning and effort.** The catalogue's `reasoning_options` field lists, per model, an effort list, a token-budget range or a toggle; a missing entry means unspecified, not unsupported. Each format has its own field: AI SDK 7 `reasoning` (which does not accept `max`), Chat Completions `reasoning_effort` or a nested `reasoning` object (the nested one wins when both are sent), Messages `thinking` plus `output_config.effort`, Responses `reasoning.effort`. The gateway translates across makers. For OpenAI reasoning models the shared translation maps `max` to `xhigh`. For Claude 4.7 and later it sets adaptive thinking, mapping `minimal` to `low` and `max` to `xhigh`; for Claude 4.6 `minimal` becomes `low` and `xhigh` and `max` become `max`; for Claude 4.5 and earlier (budget-based) the effort becomes a share of maximum output tokens (about 10 percent for `minimal`, 20 for `low`, 50 for `medium` and 80 for both `high` and `xhigh`), clamped to 1,024 to 64,000 tokens; for Gemini 3 and later `low` stays `low` and every other level becomes `high`; for Gemini 2.5 fixed budgets apply (0 for `none`, the model's minimum for `minimal`, 1,024 for `low`, 8,192 for `medium`, 24,576 for `high`, `xhigh` and `max`). A token-budget request to an OpenAI reasoning model is turned into a named effort, so no exact cap is enforced, and Claude 4.7 and later do not accept token budgets. Setting `output_config.effort` or `providerOptions.anthropic.effort` bypasses the shared translation and keeps native `max`. Provider-specific options override a top-level `reasoning` value and are never merged with it. The page says a successful request does not prove the effort level was honoured, and that a positive reasoning-token count shows only that reasoning happened. [reason]
 - **Tools, structured output, vision.** Tool calling, structured output (`output` in the AI SDK, `response_format`, `output_config.format` or `text.format`, by format) and image input are available on each format, with different payload shapes that must not be copied between formats. Whether a given model supports them is in the catalogue. [sdk]
-- **Prompt caching.** With `caching: 'auto'` the gateway adds `cache_control` markers for explicit-cache providers (Anthropic direct, via Vertex and via Bedrock; MiniMax; Alibaba): on the last message and on the message before the last user message, plus an optional anchor (`cache_anchor_items`, Responses format). Without it, requests pass unmodified, so Anthropic needs `caching: 'auto'` or manual markers. OpenAI, Google and DeepSeek cache implicitly. Anthropic's default lifetime is five minutes; `cache_ttl: '1h'` on the Responses format selects one hour, at 2 times the base input price to write against 1.25 times for five minutes. An `x-session-affinity` header, forwarded on all compatibility formats, asks providers to keep cache locality; it does not change routing or guarantee a hit. [cache]
+- **Prompt caching [as-of 2026-12-27].** With `caching: 'auto'` the gateway marks the prompt for
+  models that accept cache markers. Without it, the gateway adds no markers, so Anthropic models need
+  `caching: 'auto'` or manual markers. The id `vercel/auto` turns the setting on by itself, and a
+  virtual model can contain it. OpenAI, Google and DeepSeek models also cache prompts that have no
+  markers. L [refresh-dec27-7]
+  - *Positions.* Batch jobs have other rules than the ones given here. For Anthropic (direct, on
+    Vertex AI and on Bedrock), MiniMax and Alibaba, the gateway sets two `cache_control` markers. One
+    is on the last message. The other is on the message just ahead of the newest user message, or on
+    the system message if there is none. Other models get one breakpoint, at the second of these
+    positions: GPT-5.6 and later (on OpenAI, Azure and Bedrock), and, on Bedrock, Ergo 1.0, Kimi K3,
+    Kimi K3.1 Pro Highspeed, GLM 5.3 and GLM 5.4. If the request has its own breakpoint for these
+    models, the gateway adds none. `cache_anchor_items` (Responses format) can add one more marker.
+    [refresh-dec27-7]
+  - *Lifetime.* An Anthropic entry lasts five minutes by default. `cache_ttl: '1h'` (Responses format)
+    selects one hour. The write then costs more, and the read costs the same. [refresh-dec27-7]
+  - *Session affinity.* This is on by default. For each model in a session, the gateway stores the
+    provider that accepted a request, for a limited time. It tries that provider first for the next
+    request to the same model, before the providers in `order` or the result of `sort`. It does not
+    add a provider that `only` or a compliance setting excludes, and it does not put a key of Vercel
+    before the BYOK keys, or the reverse. The client can send a session ID, for example in the
+    `x-session-id` or `x-session-affinity` header. Both headers also go on to the provider, which can
+    use them to find its cache. If there is no ID, the gateway can make one from the first messages
+    and the tools, for models with prompt caching and for prompts that are long enough to cache. To
+    keep a strict `order`, set `sessionAffinity: false` in `providerOptions.gateway`. A cache hit is
+    not guaranteed. L [refresh-dec27-8]
 - **Batch [as-of 2026-12-24].** Vercel announced batch processing in beta on 2026-12-22. It accepts
   the AI SDK, the OpenAI Batch API (OpenAI models only) and the Anthropic Message Batches API. A batch
   holds at most 1,000 requests for one model and has a 24-hour window. If AI Gateway bills the batch,
@@ -114,7 +177,7 @@ The gateway states no markup and no platform fee on tokens, including for BYOK: 
 ## Limits and data
 
 - **Rate limits.** The free tier has a lower, per-model limit; the paid tier has none from the gateway, so only the upstream provider's limits apply, also with BYOK. A 429 may come from either side and may carry the provider's own body; some carry `retry-after`. The page gives no numbers and says limits change, and custom limits are available on request. A BYOK request that fails can fall back to the gateway's own credentials, which are rate-limited and billed to credits. [rate]
-- **Retention and training.** The gateway says it keeps no prompts or outputs and deletes data once a request completes. By default it does not route on a provider's retention policy. The ZDR list read on 2026-10-03 names, among others, Anthropic, Azure, Baseten, Bedrock, DeepInfra, Fireworks, Google Vertex AI, Groq, Mistral, Nebius, OpenAI, Together AI and xAI. [zdr]
+- **Retention and training.** The gateway says it keeps no prompts or outputs and deletes data once a request completes. By default it does not route on a provider's retention policy; the decision call of `vercel/auto` is an exception [as-of 2026-12-27] [refresh-dec27-5]. The ZDR list read on 2026-10-03 names, among others, Anthropic, Azure, Baseten, Bedrock, DeepInfra, Fireworks, Google Vertex AI, Groq, Mistral, Nebius, OpenAI, Together AI and xAI. [zdr]
 - **Zero data retention (ZDR) [as-of 2026-12-25].** A team can set `zeroDataRetention: true` on a
   request or turn on the team-wide setting. Either one enforces ZDR, also for fallback providers.
   L [refresh-dec25-16]
@@ -145,7 +208,7 @@ The gateway states no markup and no platform fee on tokens, including for BYOK: 
 
 - **Format follows the client.** The SDKs page points Claude Code and Anthropic SDK users to the Messages format for native feature support, and OpenAI SDK users to Chat Completions or Responses. The reasoning, cache and structured-output fields differ between formats, and the page says payloads are not to be copied between them. [sdk]
 - **Effort translation is lossy.** The shared translation collapses Gemini 3 efforts to `low` or `high` and maps `max` to `xhigh` for OpenAI models and Claude 4.7 and later. The reasoning page names the native option (`output_config.effort` or `providerOptions.anthropic.effort`) as the way to keep an exact level, and a provider-options entry per provider for requests that can fall back to another provider. [reason]
-- **Claude caching is off unless asked for.** Without `caching: 'auto'` or manual markers, Anthropic prompts are not cached through the gateway. The automatic markers sit at the tail, so a client that rewrites the middle of the prompt (summarising or pruning) loses cache reads unless it sets an anchor, and the caching page says a strictly one-shot workload pays the write premium with no read to recover it. [cache]
+- **Claude caching is off unless asked for.** Without `caching: 'auto'` or manual markers, Anthropic prompts are not cached through the gateway. `vercel/auto` or a virtual model can turn the setting on for the client [as-of 2026-12-27] [refresh-dec27-7]. The automatic markers sit at the tail, so a client that rewrites the middle of the prompt (summarising or pruning) loses cache reads unless it sets an anchor, and the caching page says a strictly one-shot workload pays the write premium with no read to recover it. [cache]
 - **Routing is visible in the response.** The overview describes setting a provider order and reading the response metadata to see which provider served a request; [as-of 2026-12-25] in a successful response under ZDR, the `routing.skippedProviderAttempts` list in the gateway metadata shows each provider that ZDR removed and the reason. L [home] [refresh-dec25-16]
 - **Usage shows that reasoning happened, not how much was asked for.** Anthropic counts thinking tokens as output tokens with no separate breakdown. [reason]
 - **Budgets are soft caps.** The overview links to soft-cap budget semantics for cases that need zero overshoot, and BYOK spend does not count toward budgets. [home]
@@ -176,3 +239,11 @@ Partial check, read 2026-11-03 (L):
 
 - [terra-nov03] <https://vercel.com/ai-gateway/models/gpt-6.1-terra>.
 - [terra-fast-nov03] <https://vercel.com/ai-gateway/models/gpt-6.1-terra-fast>.
+
+Partial check, read 2026-12-27 (L), for the Auto Routing and Prompt caching blocks:
+
+- <https://vercel.com/docs/ai-gateway/models-and-providers/auto-routing> and the
+  [announcement](https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway).
+- <https://vercel.com/docs/ai-gateway/models-and-providers/session-affinity>.
+- <https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching>.
+- The public model list, <https://ai-gateway.vercel.sh/v1/models>.
