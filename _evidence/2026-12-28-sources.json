@@ -1,0 +1,168 @@
+{
+  "scope": {
+    "read_date": "2026-12-28",
+    "repository_commit": "3f52b78",
+    "read_scope": "Releases since the December 27 sweep, then hosted-model lifecycles on provider pages that are past their window, with priority to dates that stop or change a model within weeks. Only the ten ledger claims received a complete check.",
+    "coverage_limit": "Release screening used headings, dates and excerpts. Full release coverage, runtime behavior and account access remain UNVERIFIED; no model, gateway or harness was run and no request was sent to a listed model. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids. The newest arXiv listing was still of December 25, so no new papers were screened. No benchmark board was read. The Cloudflare, Together and OpenAI pages here were not checked in full, so their last_checked dates did not move."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://developers.openai.com/api/docs/deprecations.md",
+        "https://openai.com/news/rss.xml",
+        "https://www.anthropic.com/news",
+        "https://www.anthropic.com/engineering",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://docs.grok.com/developers/release-notes.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.z.ai/release-notes/new-released.md",
+        "https://platform.minimax.io/docs/release-notes/models.md",
+        "https://elevenlabs.io/docs/changelog.md",
+        "https://docs.cohere.com/v2/changelog",
+        "https://platform.kimi.ai/docs/platform-changelog.md",
+        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+        "https://openrouter.ai/api/v1/models",
+        "https://platform.kimi.ai/docs/hosted-agents/changelog.md",
+        "https://ai-gateway.vercel.sh/v1/models"
+      ],
+      "read_scope": "Model and API release headings and excerpts, searched for dates from December 25. The newest dated entries are of December 25, such as the DeepSeek image search, which the December 26 sweep listed as a lead. No new model of the makers in this library was found."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://inference-docs.cerebras.ai/support/change-log.md",
+        "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+        "https://developers.cloudflare.com/changelog/rss/index.xml",
+        "https://console.groq.com/docs/changelog.md",
+        "https://openrouter.ai/blog/",
+        "https://vercel.com/atom",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=15",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=15",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=15",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=15",
+        "https://api.github.com/repos/livekit/agents/releases?per_page=15",
+        "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=15",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=15"
+      ],
+      "read_scope": "Cloud, gateway, voice and runtime release lists and excerpts."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=15",
+        "https://api.github.com/repos/openai/codex/releases?per_page=15",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=15",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=15",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=15",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=15",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=15",
+        "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-typescript/releases?per_page=15",
+        "https://api.github.com/repos/cline/cline/releases?per_page=15",
+        "https://api.github.com/repos/Kilo-Org/kilocode/releases?per_page=15",
+        "https://api.github.com/repos/RooCodeInc/Roo-Code/releases?per_page=15",
+        "https://api.github.com/repos/Aider-AI/aider/releases?per_page=15",
+        "https://api.github.com/repos/charmbracelet/crush/releases?per_page=15",
+        "https://api.github.com/repos/zed-industries/zed/releases?per_page=15",
+        "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=15",
+        "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=15",
+        "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=15",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=15",
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://blog.modelcontextprotocol.io/index.xml",
+        "https://cursor.com/changelog",
+        "https://kiro.dev/changelog/cli/",
+        "https://ampcode.com/chronicle",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.devin.ai/desktop/changelog",
+        "https://docs.factory.com/changelog/release-notes.md",
+        "https://antigravity.google/changelog",
+        "https://github.blog/changelog/feed/",
+        "https://learn.chatgpt.com/docs/changelog",
+        "https://api.github.com/repos/can1357/oh-my-pi/releases?per_page=20",
+        "https://api.github.com/repos/openai/openai-agents-js/releases?per_page=20",
+        "https://api.github.com/repos/huggingface/transformers/releases?per_page=20"
+      ],
+      "read_scope": "Harness and SDK release lists and excerpts, including previews. For pages without a release list, a search for dates from December 25."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CR/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent"
+      ],
+      "read_scope": "Titles of papers listed on December 25, 2026, the newest list. The December 27 sweep had selected from the same list."
+    },
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+        "https://aistudio.google.com/docs/deprecations.md",
+        "https://developers.openai.com/api/docs/deprecations.md",
+        "https://console.groq.com/docs/deprecations.md",
+        "https://inference-docs.cerebras.ai/support/deprecation.md",
+        "https://docs.together.ai/docs/deprecations.md"
+      ],
+      "read_scope": "Searched for end dates from December 25, 2026 to February 2027 and compared them with the pages here. The dates of Anthropic, Google and OpenAI models that have a file here were already recorded."
+    },
+    {
+      "urls": [
+        "https://developers.cloudflare.com/ai-gateway/configuration/manage-gateway/",
+        "https://developers.cloudflare.com/ai-gateway/features/routing/model-aliases/",
+        "https://developers.cloudflare.com/ai-gateway/features/routing/multi-provider-routing/",
+        "https://developers.cloudflare.com/changelog/post/2026-10-19-deepseek-v4.1-flash-workers-ai/",
+        "https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/",
+        "https://developers.cloudflare.com/changelog/post/2026-11-12-inkling-2-small-workers-ai/",
+        "https://developers.cloudflare.com/changelog/post/2026-12-02-multi-provider-routing/",
+        "https://developers.cloudflare.com/changelog/post/2026-12-14-deepseek-v4.1-flash-1214-workers-ai/",
+        "https://developers.cloudflare.com/workers-ai/models/",
+        "https://developers.cloudflare.com/workers-ai/platform/data-usage/",
+        "https://developers.cloudflare.com/workers-ai/platform/errors/",
+        "https://developers.cloudflare.com/workers-ai/platform/limits/",
+        "https://developers.cloudflare.com/workers-ai/platform/pricing/",
+        "https://developers.openai.com/api/docs/deprecations",
+        "https://docs.together.ai/docs/deprecations",
+        "https://docs.together.ai/docs/serverless/models"
+      ],
+      "read_scope": "Checked the ten ledger claims against these sources."
+    },
+    {
+      "urls": [
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+        "https://github.com/MoonshotAI/kimi-code/releases/tag/%40moonshot-ai/kimi-code%402.11.1",
+        "https://github.com/can1357/oh-my-pi/releases/tag/v19.8.15",
+        "https://api-docs.deepseek.com/updates",
+        "https://developers.cloudflare.com/changelog/post/2026-12-18-gateway-scoped-tokens/",
+        "https://developers.cloudflare.com/changelog/post/2026-12-04-policies/",
+        "https://developers.cloudflare.com/changelog/post/2026-11-03-required-authentication/",
+        "https://developers.cloudflare.com/changelog/post/2026-12-11-clef-2-workers-ai/",
+        "https://developers.cloudflare.com/changelog/post/2026-10-21-createai/",
+        "https://developers.cloudflare.com/ai/models/"
+      ],
+      "read_scope": "Leads that this sweep did not write up: Qwen Code 0.33.1, Kimi Code 2.11.1 (its notes only say that prompts were optimized), Oh My Pi 19.8.15 with an option for untrusted projects, image search in the DeepSeek Search API, AI Gateway tokens for selected gateways, AI Gateway policies, required authentication for new gateways, the Clef 2 model, the createAI function that replaces two Cloudflare packages, and the third-party model list of the unified Cloudflare catalogue."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://docs.mistral.ai/getting-started/models/models_overview.md",
+      "reason": "The address returned HTTP 404.",
+      "read_instead": "https://docs.mistral.ai/resources/release-notes"
+    },
+    {
+      "url": "https://developers.cloudflare.com/workers-ai/models/kimi-k2.7-code/",
+      "reason": "The Markdown address of the page returned HTTP 404 on December 28.",
+      "read_instead": "https://developers.cloudflare.com/changelog/post/2026-11-05-planned-model-deprecations/"
+    }
+  ]
+}
