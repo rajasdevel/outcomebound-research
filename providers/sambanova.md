@@ -1,76 +1,134 @@
 ---
-last_checked: 2026-10-03
+last_checked: 2026-12-29
 volatility: VOLATILE (catalogue, preview status, limits and prices change often)
 kind: inference host
 sources:
-  - https://docs.sambanova.ai/cloud/docs/get-started/overview
-  - https://docs.sambanova.ai/cloud/docs/get-started/supported-models
+  - https://docs.sambanova.ai/docs/en/get-started/overview
+  - https://docs.sambanova.ai/docs/en/get-started/api-keys-urls
+  - https://docs.sambanova.ai/docs/en/models/sambacloud-models
+  - https://docs.sambanova.ai/docs/en/models/deprecations
   - https://docs.sambanova.ai/docs/en/models/rate-limits
-  - https://docs.sambanova.ai/docs/en/features/function-calling
-  - https://sambanova.ai/blog/sambacloud-now-supports-the-anthropic-messages-api
-  - https://sambanova.ai/blog/prompt-caching-on-sambacloud-faster-cheaper-inference
-  - https://community.sambanova.ai/t/privacy-data-use-in-developer-tier/899
+  - https://api.sambanova.ai/v1/models
   - https://cloud.sambanova.ai/plans/pricing
-  - https://docs.sambanova.ai/docs/en/build/reasoning.md
-  - https://docs.sambanova.ai/docs/_llms/v2-2-3.md
+  - https://docs.sambanova.ai/docs/en/features/function-calling
+  - https://docs.sambanova.ai/docs/en/features/openai-compatibility
+  - https://docs.sambanova.ai/docs/en/features/responses
+  - https://docs.sambanova.ai/docs/en/features/anthropic-compatibility
+  - https://docs.sambanova.ai/docs/en/features/messages
+  - https://docs.sambanova.ai/docs/en/features/prompt-caching
+  - https://docs.sambanova.ai/docs/en/features/text-generation
+  - https://docs.sambanova.ai/docs/en/features/video
+  - https://docs.sambanova.ai/docs/en/api-reference/using-the-api/api-error-codes
+  - https://docs.sambanova.ai/docs/api-reference/chat-completions/create-chat-based-completion
+  - https://docs.sambanova.ai/docs/api-reference/messages/create-a-message
+  - https://docs.sambanova.ai/docs/en/integrations/overview
+  - https://docs.sambanova.ai/docs/en/integrations/claude-code
+  - https://docs.sambanova.ai/docs/en/release-notes/sambacloud
+  - https://docs.sambanova.ai/docs/en/build/reasoning
+  - https://sambanova.ai/cloud-end-user-license-agreement
+  - https://community.sambanova.ai/t/privacy-data-use-in-developer-tier/899
 ---
 
 # SambaNova
 
 inference host
 
-SambaNova sells access to open-weight models served on its own chips. SambaCloud is the hosted API (`api.sambanova.ai/v1`); SambaStack is a second product that the overview says is built with the same technologies, with some feature differences. The hosted catalogue is short and divides models into production and preview. [overview, models]
+SambaNova sells access to open-weight models served on its own chips. SambaCloud is the hosted API (`api.sambanova.ai/v1`). SambaStack is a second product, which a customer runs; the overview says that both use the same technologies, with some feature differences. This file covers SambaCloud. The hosted catalogue has four models, and SambaNova marks all of them as Preview: for evaluation and experiments, not for production. L [overview, models, refresh-dec29-2]
 
 ## Models offered
 
-Production models on the page read: [MiniMax-M2.7](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/minimax/MiniMax-M2.7.md) (192k-token context), [gpt-oss-120b](../models/openai/gpt-oss-120b.md) (128k), Meta-Llama-3.3-70B-Instruct (128k) and DeepSeek-V3.1 (128k). Preview models, which the page says are for evaluation and experimentation only and not for production: [MiniMax-M3](../models/minimax/MiniMax-M3.md) (1M tokens, text only; image and video input not accepted), DeepSeek-V3.2 (32k, text only) and [gemma-4-31B-it](../models/google/gemma-4-31b-it.md) (128k; text, image and video input, no audio). The function-calling page also lists Qwen3-235B-A22B-Instruct-2507, which is not in the models table read, so it is probably not currently served on SambaCloud. Llama 3.3 and the DeepSeek V3 line are not in the model files of this library. [models, fc]
+The models page and the public model list agree on these four models. L [models, list]
+
+| Model id | Context | Input | Model file |
+| --- | --- | --- | --- |
+| `GLM-5.3` | 1M tokens | text | [GLM 5.3](../models/zai/glm-5.3.md) |
+| `MiniMax-M3.1-Flash` | 1M tokens | text, image, video | [MiniMax M3.1 Flash](../models/minimax/MiniMax-M3.1-Flash.md) |
+| `gemma-4-31B-it` | 128k tokens | text, image | [Gemma 4 31B](../models/google/gemma-4-31b-it.md) |
+| `gpt-oss-120b` | 128k tokens | text | [gpt-oss-120b](../models/openai/gpt-oss-120b.md) |
+
+**Removed from SambaCloud in October and November 2026.** This page listed these five models on October 3. SambaNova now offers them only on SambaStack and SambaManaged. The error table gives HTTP 410 with the code `model_deprecated` for a model that was removed. No request was sent. L [deprec, errors, refresh-dec29-1]
+
+| Model id | Removal date | Replacement that SambaNova names |
+| --- | --- | --- |
+| `MiniMax-M2.7` | 2026-10-01 | `MiniMax-M3`, which has since been removed too |
+| `MiniMax-M3` | 2026-10-23 | `MiniMax-M3.1-Flash` |
+| `DeepSeek-V3.1`, `DeepSeek-V3.2` | 2026-11-03 | `GLM-5.3` |
+| `Meta-Llama-3.3-70B-Instruct` | 2026-11-17 | `MiniMax-M3.1-Flash` |
+
+`Qwen3-235B-A22B-Instruct-2507` left SambaCloud earlier, on 2026-04-06. L [deprec]
 
 ## API surface
 
-- **Protocols.** OpenAI-compatible Chat Completions at `https://api.sambanova.ai/v1` (the OpenAI client is the documented way in). An Anthropic Messages implementation, announced on 2026-07-01, is reached by setting `ANTHROPIC_BASE_URL` to `https://api.sambanova.ai` with a SambaNova key and model id. [overview, anth]
-- **Auth.** An API key from the SambaNova platform; the Anthropic setup uses three environment variables (base URL, key, model id). [anth]
-- **SDKs.** The OpenAI and Anthropic SDKs; the documentation index has integration guides for LiteLLM and Instructor. No native SDK was named on the pages read. [overview, anth, index]
-- **Model ids.** The model's own name without a namespace, such as `MiniMax-M2.7` or `gpt-oss-120b`, with the capitalisation shown. [models]
+- **Protocols.** The base is `https://api.sambanova.ai/v1`. It has OpenAI-style Chat Completions and Responses (`/responses`), and an Anthropic-style Messages route (`/messages`, with `/messages/count_tokens`). The Messages page says that it takes every SambaCloud language model. The Responses page lists `gpt-oss-120b`, `gemma-4-31B-it` and `MiniMax-M3.1-Flash`, and not `GLM-5.3`. L [compat, resp, msgs, anth]
+- **Two pages disagree on the Anthropic base URL.** For Claude Code, the integration page sets `ANTHROPIC_BASE_URL` to `https://api.sambanova.ai`, and it says that a base with `/v1` causes a 404. The Anthropic compatibility page gives a base with `/v1`, both for the Python client and for the same variable. No request was sent. L [cc, anth, refresh-dec29-7]
+- **Unknown parameters fail.** On Chat Completions, Messages and five other routes, a top-level parameter that is not in the API reference returns HTTP 400. Responses ignores such a parameter. L [errors, refresh-dec29-6]
+- **Auth.** The SambaCloud portal issues API keys, up to 25 for each user. A call also needs credit (see Limits and data). L [keys]
+- **SDKs.** The OpenAI and Anthropic SDKs, and SambaNova's own SDKs for Python and TypeScript. The integrations index has guides for Claude Code, Cline, Continue, OpenCode, LiteLLM and Instructor, among others. L [fc, anth, integ, relnotes]
+- **Model ids.** The model's own name without a namespace, with the capitalisation shown above. L [models]
 
 ## Feature parity
 
-- **Reasoning and effort.** The function-calling page says to set `reasoning_effort` to `high` for better tool-calling quality with gpt-oss-120b; no page read lists effort values for the other models, so that list is `UNVERIFIED`. The reasoning guide is written for DeepSeek-R1, which is not in the current catalogue: it advises minimal system prompts, no added chain-of-thought instructions, zero-shot or single-instruction prompts, and temperature 0.6 with top-p 0.95 for general reasoning (0.7 and 1.0 for maths). Through the Anthropic Messages API, reasoning-capable models return a thinking block with no extra parameter. [fc, reasonpg, anth]
-- **Tools.** `tool_choice` accepts `auto` (default), `required`, `none` or a named function. Models listed as supporting function calling: Llama 3.3 70B, Qwen3-235B-A22B-Instruct-2507, gpt-oss-120b, DeepSeek-V3.1 and V3.2, MiniMax-M2.7 and M3, and gemma-4-31B-it. Parallel calls are not addressed on the page. The reasoning guide notes that DeepSeek-R1's function calling was unstable (looped calls or empty responses). On the Anthropic endpoint, tool use works, but server-side tools (web search, code execution) do not. [fc, anth]
-- **Structured output.** `response_format` with a JSON schema; the `strict` field is accepted, but only `false` (best-effort matching) is enforced, per the page read. A JSON mode (`response_format: json_object`) gives valid JSON with no schema. [fc]
-- **Prompt caching.** Announced 2026-07-16, automatic, for MiniMax-M2.7 only (the post says other models return `cached_tokens: 0`), once the stable prefix reaches 4,096 tokens, up to a 192,000-token prefix; cached tokens cost 90 percent less ($0.06 against $0.60 per million for M2.7). Entry life depends on traffic. Usage returns `cached_tokens` and `cache_creation_tokens` in `prompt_tokens_details`. The pricing page read on 2026-10-03 shows a $0.06 cached-input price for MiniMax-M3 instead and has no M2.7 row, so which model caches today is not settled. [cache, price]
+- **Reasoning and effort.** `GLM-5.3` takes `reasoning_effort` `low`, `high` or `max`, and `max` is the default. The API also takes `medium` and `xhigh`, but the model then runs at `max`. L [models, refresh-dec29-8] For `gpt-oss-120b`, the function-calling page advises `high` for better tool calls. L [fc] Gemma 4 31B has thinking off by default, and `chat_template_kwargs: {"enable_thinking": true}` turns it on; the page ties this to named deployments and does not say if SambaCloud uses one of them. L [text] No effort setting for `MiniMax-M3.1-Flash` was found in the pages read. On Messages, reasoning comes back as a `thinking` block without an extra parameter. L [msgs]
+- **Tools.** All four models support function calling. `tool_choice` accepts `auto` (default), `required`, `none` or a named function. Chat Completions has a `parallel_tool_calls` field. A request with tools cannot also ask for more than one completion (`n`). Server-side tools do not work on Responses or Messages; Messages returns a 400 for them. L [fc, chatref, compat, resp, msgs]
+- **Tool settings that Messages drops.** The API reference says that Messages silently drops `strict` on a tool and `disable_parallel_tool_use`. The release note of July 7, 2026 says that `disable_parallel_tool_use` is enforced. The two pages disagree. L [msgref, relnotes]
+- **Structured output.** `response_format` on Chat Completions, or `text.format` on Responses, with a JSON schema. On Chat Completions, the API accepts `strict: true`, but it has no added effect: the model matches the schema as well as it can. JSON mode (`json_object`) returns valid JSON or an error. L [fc, resp]
+- **Prompt caching.** Automatic for `GLM-5.3` and `MiniMax-M3.1-Flash` only. The shared prefix must have at least 4,096 tokens, and up to 192,000 tokens can be cached. A cache write has no charge. Each node has its own cache, the least recently used entries go first, and SambaNova guarantees no lifetime. `prompt_tokens_details` reports `cached_tokens` and `cache_creation_tokens`; for the other two models, `usage` has no cached-token field. L [cache, refresh-dec29-4]
 - **Batch.** Not found in the pages read; `UNVERIFIED`.
-- **Vision, long context, streaming.** Vision is model-specific (gemma-4-31B-it takes images and video). On the Anthropic endpoint, images must be base64, not URLs, and PDF document blocks are unsupported. The Messages implementation has typed server-sent events and a `count_tokens` endpoint. Context windows are in the model table. [models, anth]
+- **Vision and video.** Gemma 4 31B and MiniMax M3.1 Flash take images. On Messages, an image must be base64, and a `document` block (PDF) returns a 400. Only MiniMax M3.1 Flash takes video on SambaCloud: base64 only, at most 60 seconds and 100 MB, at 2 frames a second. L [models, msgs, video]
+- **Other parameters.** `presence_penalty` and `frequency_penalty` must be 0; another value returns a 400. `logit_bias` works on `gpt-oss-120b`. It does not work on multimodal models, thus not on Gemma 4 31B or MiniMax M3.1 Flash. The page does not name `GLM-5.3`, and it says that support depends on the deployment. L [compat]
 
 ## Pricing
 
-Per token by model, with a cached-input price for one MiniMax model (see Prompt caching). The pricing page read on 2026-10-03 gives, per million input and output tokens, MiniMax-M3 at $0.60 and $2.40 (cached input $0.06), DeepSeek-V3.1 and V3.2 at $3.00 and $4.50, gemma-4-31B-it at $0.38 and $1.15, gpt-oss-120b at $0.22 and $0.59 and Llama 3.3 70B at $0.60 and $1.20. The rate-limit page describes a free tier, a Developer tier with higher limits and an Enterprise tier with custom limits through sales. [price, rate]
+Per token by model, in US dollars per million tokens. The pricing page and the model list agree. L [price, list, refresh-dec29-5]
+
+| Model id | Input | Cached input | Output |
+| --- | --- | --- | --- |
+| `GLM-5.3` | 2.80 | 0.14 | 8.80 |
+| `MiniMax-M3.1-Flash` | 0.30 | 0.03 | 1.20 |
+| `gemma-4-31B-it` | 0.38 | none | 1.15 |
+| `gpt-oss-120b` | 0.22 | none | 0.59 |
 
 ## Limits and data
 
-- **Rate limits.** Free tier: 20 requests a minute, 20 a day and 200,000 tokens a day per model for DeepSeek-V3.1, Llama 3.3 70B and gpt-oss-120b. Developer tier: 240 requests a minute and 48,000 a day for Llama 3.3 70B, 60 and 12,000 for MiniMax-M2.7, DeepSeek-V3.1 and gpt-oss-120b, and 20 million tokens a day across all models. Preview models DeepSeek-V3.2 and gemma-4-31B-it have the same free-tier figures and 60 and 12,000 on Developer. Enterprise limits are custom. Past a limit the API returns an error; responses carry `x-ratelimit-limit-requests`, `x-ratelimit-remaining-requests` and `x-ratelimit-reset-requests`, and day-level equivalents ending `-day`. [rate]
-- **Retention and training.** A staff answer in the developer community (February 2025; last post April 2025) quotes the terms of service: SambaNova processes customer content only as needed to provide the service, may collect usage logs but not customer content, and staff access is limited by confidentiality agreements. In the same thread the question was passed to the legal team, no new privacy-policy wording had appeared by the last post, and no way to mark prompts as confidential was identified. No retention period or zero-retention option for prompts was found on a SambaNova documentation page. [priv]
-- **Regions.** The reasoning guide's FAQ says SambaNova hosts models (it answers this for DeepSeek-R1) mainly in US data centres, with some in Japan; no region choice for SambaCloud was found. [reasonpg]
+- **No free tier now.** SambaNova applies its Developer tier to every account. An account needs prepaid credits and a payment method on file. Without one of them, a request returns HTTP 402 with the code `PAYMENT_METHOD_REQUIRED`. The free tier that this page described on October 3 is no longer on the rate-limit page. L [rate, keys, refresh-dec29-3]
+- **Rate limits.** 20 million tokens a day for one account, across all models. `gpt-oss-120b` and `gemma-4-31B-it` each have 60 requests a minute and 12,000 a day. The table has no row for `GLM-5.3` or `MiniMax-M3.1-Flash`, so their request limits are `UNVERIFIED`. Higher limits go through sales. Responses carry `x-ratelimit-limit-requests`, `x-ratelimit-remaining-requests` and `x-ratelimit-reset-requests`, and the same names with `-day` for the daily limit. L [rate]
+- **Retention and training.** The SambaCloud terms let SambaNova access, store and process customer content only as far as the service or the law needs it. Customer content includes the model's output. SambaNova may use query logs and other usage data to improve its products, but the terms exclude customer content from that data. The terms read give no retention period and no zero-retention option. L [terms, refresh-dec29-9] In a community thread of February to April 2025, a reply for SambaNova passed a question about stored prompts to its legal team. The thread shows no later answer from SambaNova. A [priv]
+- **Regions.** The FAQ of the reasoning guide says that SambaNova hosts DeepSeek-R1 mainly in US data centres, with some in Japan. That model is no longer on SambaCloud, and no region choice was found. L [reasonpg, deprec]
 
 ## Notes for agents and harnesses
 
-- **Caching is narrow.** One model caches at a time (the blog and the pricing page disagree on which), so cost models that assume cached rates elsewhere do not hold. [cache, price]
-- **Strict schemas are not enforced.** The function-calling page says `strict: false` is the only value enforced today, so `strict: true` gives best-effort matching, not guaranteed conformity. [fc]
-- **Two wire formats, one host.** The OpenAI client uses `https://api.sambanova.ai/v1`; the Anthropic setup sets `ANTHROPIC_BASE_URL` to `https://api.sambanova.ai` and lets the SDK add the path. [overview, anth]
-- **Preview models are for evaluation.** The models page says preview models are not for production. [models]
-- **Effort affects tool calls on gpt-oss-120b.** The function-calling page ties higher reasoning effort to better tool-call quality on that model. [fc]
-- **The free tier is small.** 20 requests and 200,000 tokens a day per model limit how far an agent loop can run on it. [rate]
+- **Do not pin a model for long.** All models are Preview, and five were removed within seven weeks. The public list `GET /v1/models` shows the current ids and prices. L [models, deprec, list]
+- **Set the small model too.** In Claude Code, background tasks call a small model. The integration page says to set `ANTHROPIC_DEFAULT_HAIKU_MODEL` to a SambaNova model as well as `ANTHROPIC_MODEL`; if not, those tasks fail or get worse with no message. L [cc]
+- **A new client field can break a call.** Because unknown top-level parameters return a 400, a client that adds its own field needs a test on this host (inference). L [errors]
+- **A schema needs a check in the client.** `strict: true` does not make the output conform. L [fc]
+- **`GLM-5.3` runs at `max` unless told otherwise.** Send `low` or `high` for less reasoning; `medium` does not reduce it. L [models]
+- **Caching covers two of four models.** A cost estimate with cached rates applies only to those two. L [cache]
 
 ## Sources
 
 | Id | URL | Kind | Read |
 | --- | --- | --- | --- |
-| overview | https://docs.sambanova.ai/cloud/docs/get-started/overview | L | 2026-10-03 |
-| models | https://docs.sambanova.ai/cloud/docs/get-started/supported-models | L | 2026-10-03 |
-| rate | https://docs.sambanova.ai/docs/en/models/rate-limits | L | 2026-10-03 |
-| fc | https://docs.sambanova.ai/docs/en/features/function-calling | L | 2026-10-03 |
-| anth | https://sambanova.ai/blog/sambacloud-now-supports-the-anthropic-messages-api | L | 2026-10-03 |
-| cache | https://sambanova.ai/blog/prompt-caching-on-sambacloud-faster-cheaper-inference | L | 2026-10-03 |
-| priv | https://community.sambanova.ai/t/privacy-data-use-in-developer-tier/899 | A | 2026-10-03 |
-| price | https://cloud.sambanova.ai/plans/pricing | L | 2026-10-03 |
-| reasonpg | https://docs.sambanova.ai/docs/en/build/reasoning.md | L | 2026-10-03 |
-| index | https://docs.sambanova.ai/docs/_llms/v2-2-3.md | L | 2026-10-03 |
+| overview | https://docs.sambanova.ai/docs/en/get-started/overview | L | 2026-12-29 |
+| keys | https://docs.sambanova.ai/docs/en/get-started/api-keys-urls | L | 2026-12-29 |
+| models | https://docs.sambanova.ai/docs/en/models/sambacloud-models | L | 2026-12-29 |
+| deprec | https://docs.sambanova.ai/docs/en/models/deprecations | L | 2026-12-29 |
+| rate | https://docs.sambanova.ai/docs/en/models/rate-limits | L | 2026-12-29 |
+| list | https://api.sambanova.ai/v1/models | L | 2026-12-29 |
+| price | https://cloud.sambanova.ai/plans/pricing | L | 2026-12-29 |
+| fc | https://docs.sambanova.ai/docs/en/features/function-calling | L | 2026-12-29 |
+| compat | https://docs.sambanova.ai/docs/en/features/openai-compatibility | L | 2026-12-29 |
+| resp | https://docs.sambanova.ai/docs/en/features/responses | L | 2026-12-29 |
+| anth | https://docs.sambanova.ai/docs/en/features/anthropic-compatibility | L | 2026-12-29 |
+| msgs | https://docs.sambanova.ai/docs/en/features/messages | L | 2026-12-29 |
+| chatref | https://docs.sambanova.ai/docs/api-reference/chat-completions/create-chat-based-completion | L | 2026-12-29 |
+| msgref | https://docs.sambanova.ai/docs/api-reference/messages/create-a-message | L | 2026-12-29 |
+| cache | https://docs.sambanova.ai/docs/en/features/prompt-caching | L | 2026-12-29 |
+| text | https://docs.sambanova.ai/docs/en/features/text-generation | L | 2026-12-29 |
+| video | https://docs.sambanova.ai/docs/en/features/video | L | 2026-12-29 |
+| errors | https://docs.sambanova.ai/docs/en/api-reference/using-the-api/api-error-codes | L | 2026-12-29 |
+| integ | https://docs.sambanova.ai/docs/en/integrations/overview | L | 2026-12-29 |
+| cc | https://docs.sambanova.ai/docs/en/integrations/claude-code | L | 2026-12-29 |
+| relnotes | https://docs.sambanova.ai/docs/en/release-notes/sambacloud | L | 2026-12-29 |
+| reasonpg | https://docs.sambanova.ai/docs/en/build/reasoning | L | 2026-12-29 |
+| terms | https://sambanova.ai/cloud-end-user-license-agreement | L | 2026-12-29 |
+| priv | https://community.sambanova.ai/t/privacy-data-use-in-developer-tier/899 | A | 2026-12-29 |

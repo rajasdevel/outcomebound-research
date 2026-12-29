@@ -36,10 +36,10 @@
     "default": "medium"
   },
   "pricing_usd_per_mtok": {
-    "input": 0.075,
-    "output": 0.3,
-    "cached_input": 0.037,
-    "notes": "no maker price (open weights); Groq's list price; Artificial Analysis's providers page lists the lowest blended price across hosts at 0.04 per million tokens (CoreWeave and DeepInfra), then Novita 0.05"
+    "input": 0.17,
+    "output": 0.36,
+    "cached_input": 0.09,
+    "notes": "no maker price (open weights); Groq's list price [as-of 2026-12-29] [groq-gpt-oss-20b]; it was $0.075 in, $0.037 cached input and $0.30 out on 2026-10-03. On that day, Artificial Analysis's providers page listed the lowest blended price across hosts at 0.04 per million tokens (CoreWeave and DeepInfra), then Novita 0.05"
   },
   "benchmarks": [
     {
@@ -233,7 +233,7 @@
     {
       "id": "groq-gpt-oss-20b",
       "url": "https://console.groq.com/docs/model/openai/gpt-oss-20b",
-      "read": "2026-10-03",
+      "read": "2026-12-29",
       "kind": "L",
       "quote": null
     },

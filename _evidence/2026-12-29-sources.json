@@ -1,0 +1,217 @@
+{
+  "scope": {
+    "read_date": "2026-12-29",
+    "repository_commit": "f2155e7",
+    "read_scope": "Releases since the December 28 sweep, then hosted-model catalogues, prices, limits and end dates on provider pages that had no source read since October. Two pages, SambaNova and Groq, were checked in full. Only the twenty ledger claims and those two pages received a complete check.",
+    "coverage_limit": "Release screening used headings, dates and excerpts. Full release coverage, runtime behavior and account access remain UNVERIFIED; no model, gateway or harness was run and no request was sent to a listed model. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids. No benchmark board was read, and no new papers were listed. The Cohere, DeepInfra, IBM, LM Studio, MLX-LM, Nebius, Oracle, Portkey, Replicate, Requesty and Snowflake pages still have no full check since October."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://developers.openai.com/api/docs/deprecations.md",
+        "https://openai.com/news/rss.xml",
+        "https://www.anthropic.com/news",
+        "https://www.anthropic.com/engineering",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://docs.grok.com/developers/release-notes.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.z.ai/release-notes/new-released.md",
+        "https://platform.minimax.io/docs/release-notes/models.md",
+        "https://elevenlabs.io/docs/changelog.md",
+        "https://docs.cohere.com/v2/changelog",
+        "https://platform.kimi.ai/docs/platform-changelog.md",
+        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+        "https://openrouter.ai/api/v1/models",
+        "https://platform.kimi.ai/docs/hosted-agents/changelog.md",
+        "https://ai-gateway.vercel.sh/v1/models"
+      ],
+      "read_scope": "Model and API release headings and excerpts, searched for dates from December 26. No new model of the makers in this library was found."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://inference-docs.cerebras.ai/support/change-log.md",
+        "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+        "https://developers.cloudflare.com/changelog/rss/index.xml",
+        "https://console.groq.com/docs/changelog.md",
+        "https://openrouter.ai/blog/",
+        "https://vercel.com/atom",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=15",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=15",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=15",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=15",
+        "https://api.github.com/repos/livekit/agents/releases?per_page=15",
+        "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=15",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=15"
+      ],
+      "read_scope": "Cloud, gateway, voice and runtime release lists and excerpts, searched for dates from December 26."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=15",
+        "https://api.github.com/repos/openai/codex/releases?per_page=15",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=15",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=15",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=15",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=15",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=15",
+        "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-typescript/releases?per_page=15",
+        "https://api.github.com/repos/cline/cline/releases?per_page=15",
+        "https://api.github.com/repos/Kilo-Org/kilocode/releases?per_page=15",
+        "https://api.github.com/repos/RooCodeInc/Roo-Code/releases?per_page=15",
+        "https://api.github.com/repos/Aider-AI/aider/releases?per_page=15",
+        "https://api.github.com/repos/charmbracelet/crush/releases?per_page=15",
+        "https://api.github.com/repos/zed-industries/zed/releases?per_page=15",
+        "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=15",
+        "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=15",
+        "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=15",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=15",
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://blog.modelcontextprotocol.io/index.xml",
+        "https://cursor.com/changelog",
+        "https://kiro.dev/changelog/cli/",
+        "https://ampcode.com/chronicle",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.devin.ai/desktop/changelog",
+        "https://docs.factory.com/changelog/release-notes.md",
+        "https://antigravity.google/changelog",
+        "https://github.blog/changelog/feed/",
+        "https://learn.chatgpt.com/docs/changelog",
+        "https://api.github.com/repos/can1357/oh-my-pi/releases?per_page=20",
+        "https://api.github.com/repos/openai/openai-agents-js/releases?per_page=20",
+        "https://api.github.com/repos/huggingface/transformers/releases?per_page=20"
+      ],
+      "read_scope": "Harness and SDK release lists and excerpts, including previews. For pages without a release list, a search for dates from December 26."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CR/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent"
+      ],
+      "read_scope": "Listing dates only. The newest list was still of December 25, which earlier sweeps had screened."
+    },
+    {
+      "urls": [
+        "https://docs.sambanova.ai/docs/en/get-started/overview",
+        "https://docs.sambanova.ai/docs/en/get-started/api-keys-urls",
+        "https://docs.sambanova.ai/docs/en/models/sambacloud-models",
+        "https://docs.sambanova.ai/docs/en/models/deprecations",
+        "https://docs.sambanova.ai/docs/en/models/rate-limits",
+        "https://api.sambanova.ai/v1/models",
+        "https://cloud.sambanova.ai/plans/pricing",
+        "https://docs.sambanova.ai/docs/en/features/function-calling",
+        "https://docs.sambanova.ai/docs/en/features/openai-compatibility",
+        "https://docs.sambanova.ai/docs/en/features/responses",
+        "https://docs.sambanova.ai/docs/en/features/anthropic-compatibility",
+        "https://docs.sambanova.ai/docs/en/features/messages",
+        "https://docs.sambanova.ai/docs/en/features/prompt-caching",
+        "https://docs.sambanova.ai/docs/en/features/text-generation",
+        "https://docs.sambanova.ai/docs/en/features/video",
+        "https://docs.sambanova.ai/docs/en/api-reference/using-the-api/api-error-codes",
+        "https://docs.sambanova.ai/docs/api-reference/messages/create-a-message",
+        "https://docs.sambanova.ai/docs/en/integrations/overview",
+        "https://docs.sambanova.ai/docs/en/integrations/claude-code",
+        "https://docs.sambanova.ai/docs/en/release-notes/sambacloud",
+        "https://docs.sambanova.ai/docs/en/build/reasoning",
+        "https://sambanova.ai/cloud-end-user-license-agreement",
+        "https://community.sambanova.ai/t/privacy-data-use-in-developer-tier/899",
+        "https://docs.sambanova.ai/docs/api-reference/chat-completions/create-chat-based-completion"
+      ],
+      "read_scope": "Every source of the SambaNova page. The whole page was checked again, so its last_checked date moved."
+    },
+    {
+      "urls": [
+        "https://console.groq.com/docs/overview",
+        "https://console.groq.com/docs/openai",
+        "https://console.groq.com/docs/models",
+        "https://console.groq.com/docs/model/openai/gpt-oss-120b",
+        "https://console.groq.com/docs/model/openai/gpt-oss-20b",
+        "https://console.groq.com/docs/deprecations",
+        "https://console.groq.com/docs/changelog",
+        "https://console.groq.com/docs/rate-limits",
+        "https://console.groq.com/docs/service-tiers",
+        "https://console.groq.com/docs/flex-processing",
+        "https://console.groq.com/docs/tool-use",
+        "https://console.groq.com/docs/vision",
+        "https://console.groq.com/docs/responses-api",
+        "https://console.groq.com/docs/reasoning",
+        "https://console.groq.com/docs/structured-outputs",
+        "https://console.groq.com/docs/prompt-caching",
+        "https://console.groq.com/docs/batch",
+        "https://console.groq.com/docs/your-data",
+        "https://console.groq.com/docs/production-readiness/optimizing-latency",
+        "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale",
+        "https://console.groq.com/docs/model/openai/gpt-oss-safeguard-20b"
+      ],
+      "read_scope": "Every source of the Groq page. The whole page was checked again, so its last_checked date moved."
+    },
+    {
+      "urls": [
+        "https://docs.baseten.co/inference/model-apis/overview.md",
+        "https://docs.baseten.co/inference/model-apis/pricing-and-limits.md",
+        "https://docs.baseten.co/inference/model-apis/reasoning.md",
+        "https://docs.baseten.co/inference/structured-outputs.md",
+        "https://docs.baseten.co/inference/function-calling.md",
+        "https://docs.baseten.co/inference/async.md",
+        "https://docs.baseten.co/observability/security.md",
+        "https://docs.baseten.co/deployment/regional-deployments.md",
+        "https://docs.baseten.co/inference/model-apis/deprecation.md",
+        "https://docs.baseten.co/inference/model-apis/web-search.md",
+        "https://www.baseten.co/pricing/"
+      ],
+      "read_scope": "The catalogue, deprecations, prices, reasoning, API formats, retention and regions of the Baseten page. Its other sections were not checked in full, so its last_checked date did not move."
+    },
+    {
+      "urls": [
+        "https://integrate.api.nvidia.com/v1/models",
+        "https://docs.databricks.com/aws/en/machine-learning/retired-models-policy"
+      ],
+      "read_scope": "One claim each. The NVIDIA and Databricks pages were not checked in full."
+    },
+    {
+      "urls": [
+        "https://docs.cohere.com/docs/deprecations",
+        "https://api.deepinfra.com/models/list",
+        "https://docs.fireworks.ai/updates/changelog",
+        "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+        "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+        "https://github.com/can1357/oh-my-pi/releases/tag/v19.8.16",
+        "https://github.com/github/copilot-cli/releases/tag/v1.0.130-13",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes"
+      ],
+      "read_scope": "Leads that this sweep did not write up: Cohere Parse 5.0, which Cohere deprecates on February 15, 2027; end dates in the DeepInfra model list; Spot pricing for GLM 5.4 on Fireworks (December 28); Qwen Code 0.34.0, whose notes give a default cap of 1,000 tool calls in a turn and a result with an exit code for each one-shot run; Oh My Pi 19.8.16; Copilot CLI 1.0.130 previews; and the request-id header on the Google agent platform (December 26). The Vercel item was already recorded on December 27."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://docs.sambanova.ai/docs/en/get-started/release-notes.md",
+      "reason": "The address returned HTTP 404.",
+      "read_instead": "https://docs.sambanova.ai/docs/en/release-notes/sambacloud"
+    },
+    {
+      "url": "https://docs.tokenfactory.nebius.com/deprecations.md",
+      "reason": "The address returned HTTP 404, and no other current end-date page was looked for.",
+      "read_instead": "https://docs.tokenfactory.nebius.com/ai-models-inference/overview.md"
+    },
+    {
+      "url": "https://dataplatform.cloud.ibm.com/docs/content/wsj/analyze-data/fm-model-lifecycle.html?context=wx",
+      "reason": "The page was fetched but not read in this sweep.",
+      "read_instead": null
+    }
+  ]
+}
