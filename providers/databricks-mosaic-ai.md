@@ -11,7 +11,7 @@ sources:
   - https://docs.databricks.com/aws/machine-learning/foundation-model-apis/compliance
   - https://docs.databricks.com/aws/en/machine-learning/model-serving/query-chat-models
   - https://docs.databricks.com/aws/en/machine-learning/model-serving/query-reason-models
-  - https://docs.databricks.com/aws/en/machine-learning/retired-models-policy
+  - https://docs.databricks.com/aws/en/machine-learning/retired-models-policy (read 2026-12-29)
   - https://www.databricks.com/product/pricing/foundation-model-serving
 ---
 
@@ -33,6 +33,22 @@ Databricks' supported-models page (updated 2026-10-02) lists these pay-per-token
 - **Others.** Alibaba Qwen3.5 122B A10B and Qwen3-Next 80B A3B Instruct (both preview) with a Qwen3 embedding model, an OpenJev judge model built on Qwen3.5 4B, Meta Llama 4 Maverick, Llama 3.3 70B and Llama 3.1 8B, GTE and BGE embedding models, and [Inkling](../models/other/inkling.md) (public preview; Databricks says its endpoint retires on 2026-10-30).
 - **Provisioned throughput** serves any model of a supported architecture, including fine-tuned or custom-weight variants registered in Unity Catalog.
 - **External models** are providers Databricks does not host (OpenAI, Anthropic and others), reached through the same governed endpoints.
+
+**Retirement dates [as-of 2026-12-29].** The retired-models page (updated December 28) gives these dates for models in the October list above. A date is for pay-per-token use unless the row says otherwise. L [refresh-dec29-20]
+
+| Model | Retirement date | Replacement that Databricks names |
+| --- | --- | --- |
+| Claude Sonnet 4 | 2026-10-09 | Claude Sonnet 4.6 |
+| DeepSeek V4 Pro (0813), Inkling | 2026-10-30 | DeepSeek V4.1 Flash (1017); GLM 5.3 or Kimi K3 |
+| DeepSeek V4 Flash (0731) | 2026-11-05 | DeepSeek V4.1 Flash (1017) |
+| DeepSeek V4.1 Flash, undated id; also provisioned throughput | 2026-11-19 | DeepSeek V4.1 Flash (1017), which retires on 2027-02-19 (also provisioned throughput) |
+| Gemini 3.6 Flash | 2026-11-19 | Gemini 3.8 Flash; Databricks redirects the calls |
+| GPT-5, GPT-5 mini | 2026-12-11 | GPT-6.1 Sol; GPT-6.1 Terra |
+| GPT-5 nano; also provisioned throughput | 2026-12-11 | GPT-6 Luna; Databricks does not redirect the calls |
+| Gemini 3.7 Flash | 2027-01-14 | Gemini 4 Hydrogen |
+| Llama 3.3 70B, Europe and Asia Pacific only; also provisioned throughput, and batch inference in Asia Pacific | 2027-01-31 | gpt-oss-120b or gpt-oss-20b |
+| GLM 5.2; also provisioned throughput | 2027-02-04 | GLM 5.3 |
+| Claude Sonnet 4.5 | 2027-03-15 | Claude Sonnet 5.5 |
 
 ## API surface
 
@@ -82,6 +98,6 @@ Databricks' supported-models page (updated 2026-10-02) lists these pay-per-token
 Read 2026-10-03 (class L, Databricks documentation; URLs in the frontmatter):
 
 - Model Serving overview; Foundation Model APIs overview (updated 2026-10-02); supported models; limits and quotas; REST API reference; compliance
-- Query a chat model (2026-09-11) and query reasoning models (2026-09-29); retired-models policy
+- Query a chat model (2026-09-11) and query reasoning models (2026-09-29); retired-models policy (read again on 2026-12-29)
 - Foundation Model Serving price page <https://www.databricks.com/product/pricing/foundation-model-serving>; read as plain HTML, it lists DBU rates for Databricks-hosted models only; its structure, the regional uplift note and the trial terms are used, not the rates
 - The training, abuse-storage and partner-retention statements come from the Model Serving overview <https://docs.databricks.com/aws/en/machine-learning/model-serving/> (updated 2026-09-11)

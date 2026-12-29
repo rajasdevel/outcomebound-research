@@ -13,6 +13,7 @@ sources:
   - https://docs.nvidia.com/nim/large-language-models/2.0.12/about-nim-llm/overview.html
   - https://docs.nvidia.com/nim/large-language-models/2.0.12/ai-assistant-integrations/claude-code.html
   - https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf
+  - https://integrate.api.nvidia.com/v1/models (read 2026-12-29)
 ---
 
 # NVIDIA NIM
@@ -24,6 +25,8 @@ NVIDIA NIM is a family of prebuilt inference containers ("microservices"), part 
 ## Models offered
 
 The API catalog's front page on 2026-10-03 listed Moonshot's `kimi-k3`, DeepSeek's `deepseek-v4-pro-0813` and NVIDIA's Nemotron series (a `nemotron-3.5-lightning-30b-a3b` and a `nemotron-3-ultra-550b-a55b`). The LLM API reference lists models from more than 20 providers, including Meta Llama 2 and 3.x, Mistral models, NVIDIA's own Nemotron and NemoGuard safety models, Google Gemma, DeepSeek V4 and Qwen, with reasoning variants of some (for example `moonshotai/kimi-k2-thinking` and a Qwen3 Next thinking model); the exact count was not stated in a form that could be confirmed. Model files in scope: [Kimi K3](../models/moonshot/kimi-k3.md), [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md) and [Nemotron 3 Ultra](../models/other/nemotron-3-ultra.md). Select models are also downloadable as container images with NVIDIA AI Enterprise support; release 2.0.12 added kimi-k2.6, mistral-small-4-119b-2603, a Nemotron 3 Nano Omni reasoning model and two Qwen3.5 models to the self-hosted support matrix, and a container variant for deepseek-v4-pro-0813. The catalogue changes without notice and was not enumerated here. [catalog, llm, notes]
+
+**Hosted list [as-of 2026-12-29].** The public list at `https://integrate.api.nvidia.com/v1/models` had 33 ids. Kimi K3 and DeepSeek V4 Pro, which this page named on October 3, were not among them, and no DeepSeek id was. The list had `moonshotai/kimi-k3.1-pro`, `nvidia/nemotron-3-ultra-550b-a55b`, `minimaxai/minimax-m3.1-flash`, `z-ai/glm-5.3-flash`, `qwen/qwen4-35b-a3b` and `thinkingmachines/inkling-2-small`, among others. A list without an id does not show when, or if, the endpoint stopped; no request was sent to a model. L [live, refresh-dec29-19]
 
 ## API surface
 
@@ -77,3 +80,4 @@ Hosted catalogue: free access for NVIDIA Developer Program members, for prototyp
 | ovw | https://docs.nvidia.com/nim/large-language-models/2.0.12/about-nim-llm/overview.html | L | 2026-10-03 |
 | cc | https://docs.nvidia.com/nim/large-language-models/2.0.12/ai-assistant-integrations/claude-code.html | L | 2026-10-03 |
 | trial | https://assets.ngc.nvidia.com/products/api-catalog/legal/NVIDIA%20API%20Trial%20Terms%20of%20Service.pdf | L | 2026-10-03 |
+| live | https://integrate.api.nvidia.com/v1/models | L | 2026-12-29 |

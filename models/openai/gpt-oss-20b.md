@@ -12,7 +12,7 @@ sources:
   - https://artificialanalysis.ai/models/gpt-oss-20b/providers
   - https://arxiv.org/html/2606.21811v2
   - https://metr.org/time-horizons/
-  - https://console.groq.com/docs/model/openai/gpt-oss-20b
+  - https://console.groq.com/docs/model/openai/gpt-oss-20b (read 2026-12-29)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-openai.html
   - https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure
   - https://artificialanalysis.ai/models/gpt-oss-20b-low
@@ -49,7 +49,7 @@ maker.
 | Max output | 131,072 tokens |
 | Modalities | input text; output text |
 | Reasoning control | effort: low, medium, high (default medium) |
-| Price | $0.075 in / $0.3 out per Mtok; cached input $0.037; no maker price (open weights); Groq's list price; Artificial Analysis's providers page lists the lowest blended price across hosts at 0.04 per million tokens (CoreWeave and DeepInfra), then Novita 0.05 |
+| Price | $0.17 in / $0.36 out per Mtok; cached input $0.09; no maker price (open weights); Groq's list price [as-of 2026-12-29] [groq-gpt-oss-20b]; it was $0.075 in, $0.037 cached input and $0.30 out on 2026-10-03. On that day, Artificial Analysis's providers page listed the lowest blended price across hosts at 0.04 per million tokens (CoreWeave and DeepInfra), then Novita 0.05 |
 | Key benchmarks | Terminal-Bench 4.0 (Artificial Analysis Intelligence Index run): 0 (high, independent) [aa-model-gpt-oss-20b](https://artificialanalysis.ai/models/gpt-oss-20b); Artificial Analysis Intelligence Index: 9 (high (index v4.3.2), independent) [aa-model-gpt-oss-20b](https://artificialanalysis.ai/models/gpt-oss-20b); Artificial Analysis Intelligence Index: 10 (low (index v4.3.2), independent) [aa-model-gpt-oss-20b-low](https://artificialanalysis.ai/models/gpt-oss-20b-low) |
 | Other benchmarks | AA-Omniscience hallucination rate (percent, lower is better): 94.1 (high, independent) [aa-model-gpt-oss-20b](https://artificialanalysis.ai/models/gpt-oss-20b); AA-LCR v1.1 (long-context reasoning, percent): 34.7 (high, independent) [aa-model-gpt-oss-20b](https://artificialanalysis.ai/models/gpt-oss-20b); SWE-bench Verified (mini-SWE-agent, 150 steps, CMU critic study): 3.0 (medium (the study uses medium effort for both gpt-oss models); no critic, mini-SWE-agent, independent) [cmu-steer-dont-solve](https://arxiv.org/html/2606.21811v2); SWE-bench Verified (mini-SWE-agent, 150 steps, CMU critic study): 14.8 (medium (the study uses medium effort for both gpt-oss models); with a small trained critic, mini-SWE-agent, independent) [cmu-steer-dont-solve](https://arxiv.org/html/2606.21811v2); SWE-bench Verified: 60.7 (high, maker) [arxiv-gpt-oss](https://arxiv.org/html/2508.10925); SWE-bench Verified: 53.2 (medium, maker) [arxiv-gpt-oss](https://arxiv.org/html/2508.10925); SWE-bench Verified: 37.4 (low, maker) [arxiv-gpt-oss](https://arxiv.org/html/2508.10925); AIME 2025 (no tools): 91.7 (high, maker) [arxiv-gpt-oss](https://arxiv.org/html/2508.10925); GPQA Diamond (no tools): 71.5 (high, maker) [arxiv-gpt-oss](https://arxiv.org/html/2508.10925); Tau-Bench Retail: 54.8 (high, maker) [arxiv-gpt-oss](https://arxiv.org/html/2508.10925) |
 | Prompting guides | [developers.openai.com/cookbook/articles/openai-harmony](https://developers.openai.com/cookbook/articles/openai-harmony); [developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot](https://developers.openai.com/cookbook/articles/gpt-oss/handle-raw-cot) |
@@ -170,8 +170,8 @@ below High capability in all three tracked categories; the 20b numbers below are
   [aa-model-gpt-oss-20b] [aa-providers-gpt-oss-20b].
 - **Agent study (M).** Carnegie Mellon's study found it the weakest agent tested, gaining from critic guidance
   but starting from 3.0% [cmu-steer-dont-solve].
-- **Hosting (L).** Groq lists $0.075 in, $0.037 cached input and $0.30 out per million tokens
-  [groq-gpt-oss-20b].
+- **Hosting (L).** Groq lists $0.17 in, $0.09 cached input and $0.36 out per million tokens [as-of 2026-12-29];
+  on 2026-10-03 it listed $0.075, $0.037 and $0.30 [groq-gpt-oss-20b].
 - **Practitioner reports (A).** None first-hand were gathered.
 
 ## Benchmarks
@@ -207,7 +207,7 @@ Read 2026-10-03. Kinds: L lab or vendor, M independent measurement.
 - [aa-providers-gpt-oss-20b] <https://artificialanalysis.ai/models/gpt-oss-20b/providers> (M)
 - [cmu-steer-dont-solve] <https://arxiv.org/html/2606.21811v2> (M)
 - [metr-time-horizons] <https://metr.org/time-horizons/> (M)
-- [groq-gpt-oss-20b] <https://console.groq.com/docs/model/openai/gpt-oss-20b> (L)
+- [groq-gpt-oss-20b] <https://console.groq.com/docs/model/openai/gpt-oss-20b> (L, read 2026-12-29)
 - [aws-gpt-oss-params] <https://docs.aws.amazon.com/bedrock/latest/userguide/model-parameters-openai.html> (L)
 - [ms-foundry-models] <https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure> (L)
 - [oss-dec20] <https://developers.openai.com/api/docs/models/gpt-oss-20b.md> (L, read 2026-12-20).
