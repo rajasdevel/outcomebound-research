@@ -3,6 +3,21 @@ last_checked: 2026-10-03
 volatility: VOLATILE (the project ships several releases a week; what it forwards, drops or rewrites changes per release)
 kind: router or gateway
 sources:
+  - https://github.com/BerriAI/litellm/releases/tag/v1.116.0 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/releases/tag/v1.108.36 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/59332 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/59349 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/blob/v1.116.0/litellm/__init__.py (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/58604 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/59068 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/59198 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/59824 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/60872 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/61409 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/62161 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/blob/v1.116.0/litellm/responses/litellm_completion_transformation/transformation.py (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/58361 (read 2026-12-30)
+  - https://github.com/BerriAI/litellm/pull/58719 (read 2026-12-30)
   - https://github.com/BerriAI/litellm/releases/tag/v1.115.1 (read 2026-12-25)
   - https://github.com/BerriAI/litellm/releases/tag/v1.114.3 (read 2026-12-25)
   - https://github.com/BerriAI/litellm/pull/60994 (read 2026-12-25)
@@ -99,6 +114,32 @@ The software is free (MIT licence). An Enterprise licence is required for some f
 
 ## Notes for agents and harnesses
 
+- **Changes in v1.116.0 and v1.108.36 LTS [as-of 2026-12-30].** The releases have the dates 2026-12-29
+  and 2026-12-30. The claims come from the release notes and the pull requests (L). Runtime behavior is
+  UNVERIFIED. The first five points are for v1.116.0 only.
+  - *Cost source.* When the provider reports its own total cost, LiteLLM now records that cost and not the custom
+    price of the deployment. The pull request names OpenRouter, xAI and an upstream LiteLLM proxy among
+    others. A price in the request still comes first. For image and video routes, the deployment price
+    still comes first. `litellm_settings.custom_pricing_overrides_provider_returned_cost: true` brings back
+    the old order. The first pull request used a shorter name for this setting, without `returned`. The
+    release does not read that name and gives no warning. Budgets and reports that use a custom price can change (inference). [refresh-dec30-5]
+  - *Spend records.* If `general_settings.use_spend_logs_ledger` is not set, usual requests of the Python
+    proxy go back to the spend queues in memory or Redis. `true` keeps all of them on the ledger. A
+    change to apply charges that a stopped v1.112.0 pod left pending was reverted in the same
+    release. The revert advises `true` until those charges are applied. [refresh-dec30-6]
+  - *Thinking from a different conversation.* On `/v1/messages`, the client now gets the HTTP 400 that
+    says that a thinking block belongs to a different conversation. Before, LiteLLM removed the thinking and
+    sent the request again. It still does this for other rejected thinking, such as a bad signature.
+    [refresh-dec30-7]
+  - *Removed routes.* `/assistants` and `/threads` now return 404, and the SDK and Router functions for them
+    are gone. There is no setting to bring them back. Azure AI Foundry Agents did not change.
+    [refresh-dec30-9]
+  - *MCP hub.* `public_mcp_hub_strict_whitelist` has no effect now, and LiteLLM gives no warning. The
+    public hub shows only the servers in `public_mcp_servers`. Access to tools did not change.
+    [refresh-dec30-9]
+  - *Claude 5.6 tool calls on `/v1/responses` (both releases).* When a turn has only the client's
+    own function calls and plain text, LiteLLM now returns each thinking block to Opus 5.6 or Sonnet 5.6. The fix does not cover
+    all other turns, for example those with hosted web search. [refresh-dec30-8]
 - **Fixes in v1.115.1 and v1.114.3 [as-of 2026-12-25].** Both releases have the date 2026-12-25.
   Runtime behavior is UNVERIFIED. L
   - *Invalid thinking signature.* In one turn, Claude can think, write text, think again and then call

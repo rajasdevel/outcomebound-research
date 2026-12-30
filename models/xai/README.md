@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://docs.grok.com/developers/advanced-api-usage/watermarking.md (read 2026-12-30)
   - https://media.x.ai/v1/website/4p7card-5eccc980.pdf
   - https://docs.x.ai/developers/models
   - https://docs.x.ai/developers/pricing
@@ -134,6 +135,7 @@ Grok 4.6 and 4.7 each have a dated PDF model card at `media.x.ai` (the 4.6 card 
 - **Function calling.** Arguments always conform to the tool schema (the `strict` flag is on implicitly), the root schema must be an object (or a union of objects), calls may be parallel by default, a streamed function call arrives whole in one chunk, and `tool_choice` takes `auto`, `required`, `none` or a named function [xai-docs-fc].
 - **Structured outputs** accept a practical subset of JSON Schema with guaranteed conformance inside stated limits (see each model file) [xai-docs-so].
 - **Images** as input: JPEG or PNG, up to 20 MiB, no stated image-count limit, as a URL or a base64 data URL. The docs advise against storing request history on the server when sending images, because the request may fail [xai-docs-img].
+- **Watermarks [as-of 2026-12-30].** Text watermarks are off by default, and a team admin can turn them on for each model. The list goes from Grok 4.3 to 4.7 and includes the 4.20 models. The mark also covers structured outputs and tool-call arguments. Audio from the voice APIs has a watermark by default. An admin can turn it off for a voice model, but audio for a user in California, the EU or the EEA keeps it. The response header `x-watermark` shows if an output has the mark. L [refresh-dec30-25], <https://docs.grok.com/developers/advanced-api-usage/watermarking.md>, read 2026-12-30.
 - **Verbosity of thinking has risen.** Artificial Analysis measured output tokens per Intelligence Index task: about 14k for Grok 4.5 (July 2026 article), 36k (high) and 38k (xhigh) for 4.6, 81k (xhigh) for 4.7 (September article); the index version changed between the articles (M) [grok-f19] [aa-grok-47].
 - **Factuality.** Artificial Analysis's AA-Omniscience hallucination rate was 25% for Grok 4.3 and 54% for 4.5 (July 2026 article), 34% for 4.6 (high) and 29% for 4.7 (xhigh) (September article) (M) [grok-f19] [aa-grok-47].
 - **Coding data.** The 4.6 and 4.7 cards say each model had supplemental training on anonymised Cursor workflow data, and Cursor says Grok 4.5 had continued training on Cursor data. The cards' coding results come from a mix of Grok Build and evaluator harnesses (see System-card practice) [xai-47-card] [xai-46-card] [cursor-grok-45].

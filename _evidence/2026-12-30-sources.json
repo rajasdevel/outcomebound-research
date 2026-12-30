@@ -1,0 +1,285 @@
+{
+  "scope": {
+    "read_date": "2026-12-30",
+    "repository_commit": "241f9c2",
+    "read_scope": "Releases since the December 29 sweep, new papers of the last week, and two provider pages that had no full check since October. Two pages, DeepInfra and Nebius Token Factory, were checked in full. Only the 25 ledger claims and those two pages received a complete check.",
+    "coverage_limit": "Release screening used headings, dates and excerpts. Full release coverage, runtime behavior and account access remain UNVERIFIED; no model, gateway or harness was run and no request was sent to a listed model. The discovery command could not parse the OpenAI changelog and compared no OpenAI model ids; the changelog was read by hand and had nothing newer than December 23. No benchmark board was read. The Cohere, IBM, LM Studio, MLX-LM, Oracle, Portkey, Replicate, Requesty and Snowflake pages still have no full check since October."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://developers.openai.com/api/docs/deprecations.md",
+        "https://openai.com/news/rss.xml",
+        "https://www.anthropic.com/news",
+        "https://www.anthropic.com/engineering",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://docs.grok.com/developers/release-notes.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.z.ai/release-notes/new-released.md",
+        "https://platform.minimax.io/docs/release-notes/models.md",
+        "https://elevenlabs.io/docs/changelog.md",
+        "https://docs.cohere.com/v2/changelog",
+        "https://platform.kimi.ai/docs/platform-changelog.md",
+        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+        "https://openrouter.ai/api/v1/models",
+        "https://platform.kimi.ai/docs/hosted-agents/changelog.md",
+        "https://ai-gateway.vercel.sh/v1/models"
+      ],
+      "read_scope": "Model and API release headings and excerpts, searched for dates from December 27. No new model of the makers in this library was found."
+    },
+    {
+      "urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://inference-docs.cerebras.ai/support/change-log.md",
+        "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+        "https://developers.cloudflare.com/changelog/rss/index.xml",
+        "https://console.groq.com/docs/changelog.md",
+        "https://openrouter.ai/blog/",
+        "https://vercel.com/atom",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=15",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=15",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=15",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=15",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=15",
+        "https://api.github.com/repos/livekit/agents/releases?per_page=15",
+        "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=15",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=15"
+      ],
+      "read_scope": "Cloud, gateway, voice and runtime release lists and excerpts, searched for dates from December 27."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=15",
+        "https://api.github.com/repos/openai/codex/releases?per_page=15",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=15",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=15",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=15",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=15",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=15",
+        "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=15",
+        "https://api.github.com/repos/openai/openai-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=15",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-typescript/releases?per_page=15",
+        "https://api.github.com/repos/cline/cline/releases?per_page=15",
+        "https://api.github.com/repos/Kilo-Org/kilocode/releases?per_page=15",
+        "https://api.github.com/repos/RooCodeInc/Roo-Code/releases?per_page=15",
+        "https://api.github.com/repos/Aider-AI/aider/releases?per_page=15",
+        "https://api.github.com/repos/charmbracelet/crush/releases?per_page=15",
+        "https://api.github.com/repos/zed-industries/zed/releases?per_page=15",
+        "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=15",
+        "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=15",
+        "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=15",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=15",
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://blog.modelcontextprotocol.io/index.xml",
+        "https://cursor.com/changelog",
+        "https://kiro.dev/changelog/cli/",
+        "https://ampcode.com/chronicle",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.devin.ai/desktop/changelog",
+        "https://docs.factory.com/changelog/release-notes.md",
+        "https://antigravity.google/changelog",
+        "https://github.blog/changelog/feed/",
+        "https://learn.chatgpt.com/docs/changelog",
+        "https://api.github.com/repos/can1357/oh-my-pi/releases?per_page=20",
+        "https://api.github.com/repos/openai/openai-agents-js/releases?per_page=20",
+        "https://api.github.com/repos/huggingface/transformers/releases?per_page=20"
+      ],
+      "read_scope": "Harness and SDK release lists and excerpts, including previews, searched for dates from December 27."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/recent",
+        "https://arxiv.org/list/cs.CR/recent",
+        "https://arxiv.org/list/cs.CL/recent",
+        "https://arxiv.org/list/cs.AI/recent",
+        "https://arxiv.org/list/cs.AI/pastweek?skip=0&show=500",
+        "https://arxiv.org/list/cs.CL/pastweek?skip=0&show=500",
+        "https://arxiv.org/list/cs.CR/pastweek?skip=0&show=500",
+        "https://arxiv.org/list/cs.MA/pastweek?skip=0&show=500",
+        "https://arxiv.org/list/cs.SE/pastweek?skip=0&show=500"
+      ],
+      "read_scope": "Titles in the lists of the last week (968 titles), then the abstracts of 22 papers. Three papers were read in full."
+    },
+    {
+      "urls": [
+        "https://docs.deepinfra.com/",
+        "https://docs.deepinfra.com/llms.txt",
+        "https://docs.deepinfra.com/models.md",
+        "https://api.deepinfra.com/models/list",
+        "https://api.deepinfra.com/anthropic/v1/models?limit=1000",
+        "https://deepinfra.com/pricing",
+        "https://docs.deepinfra.com/account/data-privacy.md",
+        "https://docs.deepinfra.com/account/rate-limits.md",
+        "https://docs.deepinfra.com/chat/overview.md",
+        "https://docs.deepinfra.com/apis/responses.md",
+        "https://docs.deepinfra.com/chat/reasoning.md",
+        "https://docs.deepinfra.com/chat/structured-outputs.md",
+        "https://docs.deepinfra.com/chat/tool-calling.md",
+        "https://docs.deepinfra.com/chat/prompt-caching.md",
+        "https://docs.deepinfra.com/chat/prompt-cache-retention.md",
+        "https://docs.deepinfra.com/batch/introduction.md",
+        "https://docs.deepinfra.com/integrations/anthropic.md"
+      ],
+      "read_scope": "Every source of the DeepInfra page. The whole page was checked again, so its last_checked date moved."
+    },
+    {
+      "urls": [
+        "https://nebius.com/newsroom/nebius-launches-nebius-token-factory-to-deliver-production-ai-inference-at-scale",
+        "https://docs.tokenfactory.nebius.com/",
+        "https://docs.tokenfactory.nebius.com/llms.txt",
+        "https://docs.tokenfactory.nebius.com/switch.md",
+        "https://docs.tokenfactory.nebius.com/ai-models-inference/overview.md",
+        "https://docs.tokenfactory.nebius.com/ai-models-inference/rate-limits.md",
+        "https://docs.tokenfactory.nebius.com/ai-models-inference/json.md",
+        "https://docs.tokenfactory.nebius.com/ai-models-inference/function-calling.md",
+        "https://docs.tokenfactory.nebius.com/ai-models-inference/text-watermarking.md",
+        "https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/overview.md",
+        "https://docs.tokenfactory.nebius.com/ai-models-inference/dedicated-endpoints/billing-policy.md",
+        "https://docs.tokenfactory.nebius.com/cached-tokens.md",
+        "https://docs.tokenfactory.nebius.com/other-capabilities/billing-new.md",
+        "https://docs.tokenfactory.nebius.com/api-reference/examples/list-of-models.md",
+        "https://docs.tokenfactory.nebius.com/api-reference/inference/create-chat-completion.md",
+        "https://docs.tokenfactory.nebius.com/legal/legal-quick-guide.md",
+        "https://docs.tokenfactory.nebius.com/public-serverless.md",
+        "https://docs.tokenfactory.nebius.com/june-2026-deprecation-notice.md",
+        "https://docs.tokenfactory.nebius.com/august-2026-deprecation-notice.md",
+        "https://docs.tokenfactory.nebius.com/november-2026-deprecation-notice.md",
+        "https://docs.tokenfactory.nebius.com/model-deprecations-december-2026.md"
+      ],
+      "read_scope": "Every source of the Nebius Token Factory page. The whole page was checked again, so its last_checked date moved. The current model list and prices could not be read."
+    },
+    {
+      "urls": [
+        "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+        "https://github.com/anomalyco/opencode/pull/75741",
+        "https://github.com/anomalyco/opencode/pull/75726",
+        "https://github.com/anomalyco/opencode/pull/75744",
+        "https://github.com/anomalyco/opencode/pull/77063",
+        "https://github.com/anomalyco/opencode/pull/76081",
+        "https://github.com/anomalyco/opencode/pull/76688",
+        "https://github.com/anomalyco/opencode/pull/77067",
+        "https://github.com/anomalyco/opencode/pull/75588",
+        "https://github.com/anomalyco/opencode/blob/v2.7.0/packages/schema/src/agent.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/plugin/agent.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/plugin/plan.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/permission.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/codemode/api.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/codemode/fetch.ts",
+        "https://github.com/anomalyco/opencode/blob/v2.7.0/services/site/src/docs/content/permissions.mdx",
+        "https://github.com/anomalyco/opencode/blob/v2.7.0/services/site/src/docs/content/tools.mdx"
+      ],
+      "read_scope": "The OpenCode 2.7.0 release notes, the pull requests that the claims name, and the source files and documentation pages at the tag that the claims use."
+    },
+    {
+      "urls": [
+        "https://github.com/BerriAI/litellm/releases/tag/v1.116.0",
+        "https://github.com/BerriAI/litellm/releases/tag/v1.108.36",
+        "https://github.com/BerriAI/litellm/pull/59332",
+        "https://github.com/BerriAI/litellm/pull/59349",
+        "https://github.com/BerriAI/litellm/blob/v1.116.0/litellm/__init__.py",
+        "https://github.com/BerriAI/litellm/pull/58604",
+        "https://github.com/BerriAI/litellm/pull/59068",
+        "https://github.com/BerriAI/litellm/pull/59198",
+        "https://github.com/BerriAI/litellm/pull/59824",
+        "https://github.com/BerriAI/litellm/pull/60872",
+        "https://github.com/BerriAI/litellm/pull/61409",
+        "https://github.com/BerriAI/litellm/pull/62161",
+        "https://github.com/BerriAI/litellm/blob/v1.116.0/litellm/responses/litellm_completion_transformation/transformation.py",
+        "https://github.com/BerriAI/litellm/pull/58361",
+        "https://github.com/BerriAI/litellm/pull/58719"
+      ],
+      "read_scope": "The release notes of LiteLLM v1.116.0 and v1.108.36 LTS and the pull requests that the claims name."
+    },
+    {
+      "urls": [
+        "https://docs.grok.com/developers/advanced-api-usage/watermarking.md",
+        "https://platform.claude.com/docs/en/build-with-claude/text-watermark.md"
+      ],
+      "read_scope": "The xAI and Anthropic watermark pages. The Anthropic page is a lead: it says that a non-default temperature, top_p or top_k can remove the watermark on some older Claude models."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/pdf/2612.44732v1",
+        "https://arxiv.org/pdf/2612.45641v1",
+        "https://arxiv.org/html/2612.42635v1"
+      ],
+      "read_scope": "The three papers that this batch reports, read in full. Two have no HTML version and were read as PDF text."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/abs/2612.41615",
+        "https://arxiv.org/abs/2612.41683",
+        "https://arxiv.org/abs/2612.41689",
+        "https://arxiv.org/abs/2612.41716",
+        "https://arxiv.org/abs/2612.41889",
+        "https://arxiv.org/abs/2612.42292",
+        "https://arxiv.org/abs/2612.42393",
+        "https://arxiv.org/abs/2612.42603",
+        "https://arxiv.org/abs/2612.42782",
+        "https://arxiv.org/abs/2612.43023",
+        "https://arxiv.org/abs/2612.43858",
+        "https://arxiv.org/abs/2612.44186",
+        "https://arxiv.org/abs/2612.44815",
+        "https://arxiv.org/abs/2612.44870",
+        "https://arxiv.org/abs/2612.45092",
+        "https://arxiv.org/abs/2612.45715",
+        "https://arxiv.org/abs/2612.46079",
+        "https://arxiv.org/abs/2612.46686",
+        "https://arxiv.org/abs/2612.46964"
+      ],
+      "read_scope": "Leads. Abstracts only, except 2612.44870 and 2612.45715, whose HTML was read but which this sweep did not write up."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=15",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=15",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://openrouter.ai/api/v1/models"
+      ],
+      "read_scope": "Leads that this sweep did not write up: Qwen Code 0.35.0 (December 30); Oh My Pi 19.9.0; Copilot CLI 1.0.130 previews; Codex 0.181.0 alphas; deletion of unused fine-tuning files after 90 days at Together (December 28); a Fireworks preview of Muse Spark Open and Spot use of GLM 5.4; and OpenRouter end dates, such as codestral-2508 and phi-4 on December 31."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://nebius.com/token-factory/prices",
+      "reason": "The address returned HTTP 403, so no Nebius price was read.",
+      "read_instead": "https://docs.tokenfactory.nebius.com/cached-tokens.md"
+    },
+    {
+      "url": "https://tokenfactory.nebius.com/models/catalog",
+      "reason": "The address returned HTTP 403, so the current Nebius model list was not read.",
+      "read_instead": "https://docs.tokenfactory.nebius.com/model-deprecations-december-2026.md"
+    },
+    {
+      "url": "https://api.tokenfactory.nebius.com/v1/models",
+      "reason": "The address returned HTTP 401 without an API key.",
+      "read_instead": "https://docs.tokenfactory.nebius.com/api-reference/examples/list-of-models.md"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.44732v1",
+      "reason": "The paper has no HTML version.",
+      "read_instead": "https://arxiv.org/pdf/2612.44732v1"
+    },
+    {
+      "url": "https://arxiv.org/html/2612.45641v1",
+      "reason": "The paper has no HTML version.",
+      "read_instead": "https://arxiv.org/pdf/2612.45641v1"
+    },
+    {
+      "url": "https://portkey.ai/changelog",
+      "reason": "The host name did not resolve.",
+      "read_instead": null
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (bias, validity and consistency findings are structural) / MONITOR (§4 reasoning effort for judges is active research; vendor rules on sampling parameters change with releases)
 sources:
+  - https://arxiv.org/html/2612.42635v1 (read 2026-12-30)
   - https://arxiv.org/html/2612.05399v1 (read 2026-12-04)
   - https://arxiv.org/html/2612.04322v1 (read 2026-12-03)
   - https://arxiv.org/html/2610.11050v1 (read 2026-10-09)
@@ -139,6 +140,15 @@ generators, a rule based on generator identity (inference).
   0.011 (M, arXiv 2606.19544). The size depends on the rubric and the judge, so a rubric line such
   as "do not reward length; judge information density against the request" is cheap insurance
   (inference).
+- **Length of the other answers in the call [as-of 2026-12-30].** When one judge call scores several answers, an
+  answer can lose points because the others are longer. In seven tests with DeepSeek-V3 and V4 as judges
+  (1,806 items), the same answer scored 1.38 to 2.24 points lower on a 10-point scale when the other answers said the
+  same things at greater length. All eight judges of 2B parameters or more showed the effect. The three smaller ones did not. On
+  RewardBench Chat, the judge first put 268 pairs in the correct order. Of these, 38 changed their order when the
+  better answer was in a group of long answers and the worse one in a group of short answers. A line that says to
+  ignore length cut the effect by 65% on V3 and 95% on V4. On the six smaller judges that showed it, the cut was
+  from 0% to 71%. One answer in each call removes the cause. The tests used open-ended chat answers, and in three
+  of the seven the longer answers also scored higher on their own. M [refresh-dec30-23], [arXiv 2612.42635](https://arxiv.org/html/2612.42635v1), read 2026-12-30.
 - **Mitigations.**
   - A panel of judges from several families: 2508.06709 recommends one drawn from multiple
     families (GPT, Claude, Llama), and a panel of smaller models from disjoint families showed less
@@ -332,6 +342,8 @@ Read 2026-10-01 unless dated otherwise.
 
 - AgentHorizon, preprint (2026-10-08), <https://arxiv.org/html/2610.11050v1>, read 2026-10-09 for §1.1.
 
+- Jiang and Li, "Longer Company, Lower Scores", arXiv 2612.42635 (2026-12-26),
+  <https://arxiv.org/html/2612.42635v1>, read 2026-12-30.
 - Norman, Rivera and Hughes, "Reliability without Validity", arXiv 2606.19544 (2026-06-17),
   <https://arxiv.org/abs/2606.19544>.
 - Yagubyan, "The Coin Flip Judge?", arXiv 2606.13685, <https://arxiv.org/abs/2606.13685>

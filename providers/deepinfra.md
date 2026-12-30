@@ -1,17 +1,23 @@
 ---
-last_checked: 2026-10-03
+last_checked: 2026-12-30
 volatility: VOLATILE (catalogue, prices, limits and feature support change often)
 kind: inference host
 sources:
   - https://docs.deepinfra.com/
   - https://docs.deepinfra.com/llms.txt
+  - https://docs.deepinfra.com/models.md
+  - https://api.deepinfra.com/models/list
+  - https://api.deepinfra.com/anthropic/v1/models?limit=1000
   - https://deepinfra.com/pricing
   - https://docs.deepinfra.com/account/data-privacy.md
   - https://docs.deepinfra.com/account/rate-limits.md
+  - https://docs.deepinfra.com/chat/overview.md
+  - https://docs.deepinfra.com/apis/responses.md
   - https://docs.deepinfra.com/chat/reasoning.md
   - https://docs.deepinfra.com/chat/structured-outputs.md
   - https://docs.deepinfra.com/chat/tool-calling.md
   - https://docs.deepinfra.com/chat/prompt-caching.md
+  - https://docs.deepinfra.com/chat/prompt-cache-retention.md
   - https://docs.deepinfra.com/batch/introduction.md
   - https://docs.deepinfra.com/integrations/anthropic.md
 ---
@@ -20,62 +26,81 @@ sources:
 
 inference host
 
-DeepInfra hosts hundreds of open-weight models (its documentation says more than 100 language models) for API use, covering language, vision, embeddings, reranking, image and video generation, and speech, and rents GPUs for private deployments. Language models are billed per token, most other models by inference time. It offers an OpenAI-compatible API and an Anthropic-compatible one. [docs, price]
+DeepInfra hosts open-weight models for API use and resells some closed models, such as Claude. The catalogue covers language, vision, embeddings, reranking, image and video generation, and speech. DeepInfra also rents GPUs for private deployments. Most language models are billed per token and most other models by run time. The API has OpenAI-compatible and Anthropic-compatible routes. [docs, price, anth]
 
 ## Models offered
 
-Open-weight models from many makers. The reasoning page lists five reasoning models: DeepSeek-V4-Flash-0731, DeepSeek-V4-Pro-0813, GLM-5.2, Kimi-K3 and Ling-3.0-flash; the tool-calling page highlights DeepSeek-V4-Flash and Kimi-K3. Model files in scope: [DeepSeek Flash](../models/deepseek/deepseek-flash.md), [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md), [Kimi K3](../models/moonshot/kimi-k3.md) and [GLM 5.2](https://github.com/rajasdevel/outcomebound-research/blob/6ebf4b829a0740d2ddec3e2248df950949a7cd4e/models/zai/glm-5.2.md); other makers' files may also be available, and the live list is in the catalogue at deepinfra.com/models, which was not read here. Private deployments run on A100, H100, H200, B200 and B300 GPUs with autoscaling. [docs, reason, tools]
+- **Catalogue.** The documentation says that there are more than 200 models. On December 30 the public model list had 426 entries, and 198 of them had an end date in the past. Of the other 228, 94 were text-generation models. [models, list]
+- **Claude models.** Ids under `anthropic/` are Claude models that DeepInfra resells. On December 30 the list had nine: Opus 5.5, 5, 4.8 and 4.7, Sonnet 5.5, 5 and 4.6, Fable 5 and Haiku 4.5. It had no Opus 5.6 or Sonnet 5.6. [anth, anthlist] L [refresh-dec30-10]
+- **Files in this library** for models that had no end date in the list on December 30: [DeepSeek Flash](../models/deepseek/deepseek-flash.md), [DeepSeek V4 Pro](../models/deepseek/deepseek-v4-pro.md), [Kimi K3](../models/moonshot/kimi-k3.md), [GLM 5.3](../models/zai/glm-5.3.md) and [GLM 5.4](../models/zai/glm-5.4.md). Other files can also apply. [list]
+- **End dates.** DeepInfra gives at least one week of notice. After the end date it sends requests for the old id to a replacement model, so a call does not fail. The list gives the date and the replacement in `deprecated` and `replaced_by`. [models, list] L [refresh-dec30-11]
+- **Private deployments** run on A100, H100, H200, B200 and B300 GPUs with automatic scaling. [docs]
 
 ## API surface
 
-- **Protocols.** OpenAI-compatible at `https://api.deepinfra.com/v1/openai`; an Anthropic-compatible endpoint at `https://api.deepinfra.com/anthropic` (Messages at `/anthropic/v1/messages`, plus `count_tokens`). [docs, anth]
-- **Auth.** An API key from the dashboard as a bearer token (`DEEPINFRA_API_KEY`); the Anthropic route also accepts `x-api-key`. [docs, anth]
-- **SDKs.** The OpenAI SDK with a changed base URL; the Anthropic SDK and Claude Code via the Anthropic route. [docs, anth]
-- **Model ids.** `org/model-name` as on Hugging Face, with dated suffixes on some, such as `deepseek-ai/DeepSeek-V4-Flash-0731`, `zai-org/GLM-5.2` and `moonshotai/Kimi-K3`. [docs, anth]
+- **OpenAI-compatible.** The base URL is `https://api.deepinfra.com/v1/openai`, with Chat Completions, text completions and embeddings. [docs, batch]
+- **Responses.** `https://api.deepinfra.com/v1/responses` and `/v1/openai/responses` serve every chat model, and the page names the OpenAI Agents SDK and Codex CLI as clients. The route is stateless: `previous_response_id`, `conversation` and `background` get a 400. Only `function` tools work. Hosted tools such as `file_search`, `code_interpreter`, `mcp` and `computer_use` get a 400, but `web_search` is ignored when the model cannot serve it. [resp] L [refresh-dec30-15]
+- **Anthropic-compatible.** The base URL is `https://api.deepinfra.com/anthropic`, with Messages, `count_tokens` and two model-list routes. The page says that some Anthropic features may not work. [anth]
+- **Auth.** Send an API key as a bearer token. The Anthropic route also accepts `x-api-key`, and its model-list routes need no key. [docs, anth]
+- **Model ids.** Ids have the form `org/model-name`, some with a date suffix, such as `deepseek-ai/DeepSeek-V4-Pro-0813`. For two DeepSeek models the page says to use the id with the date, because the id without it is an earlier checkpoint. [anth]
 
 ## Feature parity
 
-- **Reasoning and effort.** `reasoning_effort` takes `none`, `low`, `medium` or `high`; or a `reasoning` object with `effort` and a boolean `enabled` (`false` turns reasoning off, making the model act like a standard chat model). Reasoning models produce a trace by default; the page says higher effort means more output tokens and latency, and that `none` makes responses faster and cheaper. The page does not say which response field carries the trace. [reason]
-- **Tools.** OpenAI-style `tools`. The page's support table lists `tool_choice` `auto` and `none`, so forcing a named function or `required` is not documented. Parallel calls are marked as supported with quality that "may vary", and nested calls as unsupported. The page advises avoiding system messages with tool calling and using temperatures below 1.0. [tools]
-- **Structured output.** `json_object` (valid JSON, no schema) and `json_schema` with `strict: true`, which the page recommends for production. The docs warn that forced JSON can make some models invent values rather than say they do not know, most visibly for real-time data such as weather, and advise temperatures below 0.7 for consistent structure. Support is per model. [struct]
-- **Prompt caching.** KV-cache reuse, automatic by default (a one-character difference in the prefix misses), or tagged with a `prompt_cache_key` (the page suggests a per-session key) to raise hit rates when prompts differ slightly. Cached input tokens are billed at a reduced rate. A retention option (`prompt_cache_options`) keeps a prefix for 5 minutes or 1 hour, billed at a cache-write premium up front. `prompt_tokens_details.cached_tokens` reports hits. [cache]
-- **Batch.** 20 percent below real-time prices, results within 24 hours, JSONL of up to 50,000 requests and 200 MB per file, 100 concurrent batches per user, for `/v1/chat/completions`, `/v1/completions` and `/v1/embeddings` (not `/v1/responses`); all lines must use one model, and batch use does not count against real-time rate limits. [batch]
-- **Anthropic route.** The page says message creation, streaming and token counting work, that not all Anthropic-specific features may be supported, and that the models are open models served through Anthropic's protocol, not Claude. `anthropic-version` and `anthropic-beta` headers can be passed. [anth]
-- **Service tiers.** Standard (1 times the base price), Priority (1.5 times, faster at peak demand) and Flex (0.8 times, slower, for non-production work) are priced on the pricing page; how each is selected in a request was not found. [price]
-- **Vision, long context, streaming.** Vision and OCR models are served; context windows are per model; streaming is supported. [docs, anth]
+- **Reasoning and effort.** `reasoning_effort` takes `none`, `low`, `medium` or `high`, and the page gives `high` as the default for reasoning models. A `reasoning` object with `effort` and `enabled` does the same. `none` turns reasoning off. On a model that does not reason, these fields have no effect. The page does not name the Chat Completions field that holds the trace. On the Responses route the trace is a `reasoning` item. [reason, resp]
+- **Tools.** The support table lists `tool_choice` values `auto` and `none`. It does not list `required` or a named function. Parallel calls work, with the note that quality may vary, and nested calls do not. The page advises no system message with tools, and a temperature below 1.0. [tools]
+- **Structured output.** `json_object` gives valid JSON with no schema. `json_schema` enforces one, and the page prefers it with `strict: true` for production. A reply that stops at the token limit can be incomplete JSON. The page warns that forced JSON can make some models invent values, and advises a temperature below 0.7. [struct]
+- **Automatic prompt caching.** It needs no setting, and one changed character in the prefix causes a miss. `prompt_cache_key` raises hit rates, and the page suggests one key per session. Caches belong to one model and one account. `prompt_tokens_details.cached_tokens` reports hits. [cache]
+- **Paid cache retention.** `prompt_cache_options` with a `ttl` of `5m` or `1h`, together with `prompt_cache_key`, keeps a prefix for that time. The write costs 1.25 times the input price for 5 minutes and 2 times for 1 hour. Each later request that sends a `ttl` extends the time and pays for the write again, so leave it out on reuse. A model without support ignores the option and bills standard input. [retain] L [refresh-dec30-13]
+- **Retention support.** The page's table has only Nemotron-3-Ultra and Kimi-K2.7-Code, and the second passed its end date on September 29. The model list also has a cache-write price for DeepSeek-V4-Flash, Kimi-K3 and GLM-5.2. Retention on those three is UNVERIFIED. [retain, list]
+- **Batch.** Batch costs 20 percent less than real-time use, with results within 24 hours. It covers chat completions, text completions and embeddings, not Responses. A file can have 50,000 requests and 200 MB, all for one model. A user can run 100 batches at the same time. Batch use does not count against real-time limits. [batch]
+- **Service tiers.** `service_tier: "priority"` costs 50 percent more and starts sooner. `"flex"` costs 20 percent less, but a request can wait up to 10 minutes or get a 429. A model without the requested tier serves the request at the standard tier and price with no error. The `service_tier` field in the response shows the tier used. [chat, price] L [refresh-dec30-12]
+- **Fail fast.** `fail_fast: true` gives an immediate 429 with code `engine_overloaded` in place of a wait in the queue, and nothing is billed. It takes precedence over `priority`. [chat] L [refresh-dec30-12]
+- **Output length.** Most models have a hard limit of 16,384 output tokens in one response. A client can continue a cut response with a new request that includes the partial text. [chat]
 
 ## Pricing
 
-Per token for language models with separate input, cached-input and output rates (the pricing page lists DeepSeek-V4-Flash at $0.09 per million input tokens, $0.018 cached and $0.18 output), and inference-time billing for most other models. Service tiers scale the base price (Priority 1.5 times, Flex 0.8 times). Custom LLMs on dedicated GPUs cost from $0.89 per GPU-hour (A100 80GB) to $4.89 (B300). Embeddings are priced per input token ($0.005 to $0.01 per million). Accounts need prepayment or card verification; spending limits and monthly invoicing are available. Per-model rates are on the pricing page and are not repeated here. [price]
+Most language models have separate input and output rates. Cached input often costs less. DeepSeek-V4-Flash-0731, for example, costs $0.06 per million input tokens, $0.015 cached and $0.18 output. Per-model rates are on the pricing page and are not repeated here. [price]
+
+Dedicated GPUs are billed by the minute: A100 $1.49 per GPU-hour, H100 $2.90, H200 $3.49, B200 $4.89 and B300 $5.89. On October 3 the range was $0.89 to $4.89. [price] L [refresh-dec30-14]
+
+Text embeddings cost $0.005 to $0.035 per million input tokens. An account needs a card or a prepaid balance and can set a spending limit. Enterprise accounts can get monthly invoices. [price]
 
 ## Limits and data
 
-- **Rate limits.** A concurrency limit, not a per-minute one: 200 concurrent requests per model by default, so two models allow 400. Throughput therefore depends on request length (about 12,000 requests a minute at one second each, 1,200 at ten seconds, 200 at 60 seconds). Excess requests get 429 with a `Rate limited` message; occasional 429s can also appear while a busy model auto-scales. Increases are requested in the dashboard. No tier table exists. [rate]
-- **Retention.** During normal inference, inputs are not written to disk and live only in memory while the request runs, and outputs are deleted once returned. Bulk inference may keep encrypted data on disk for a short period after completion, and image-generation outputs are held briefly. DeepInfra logs metadata (request id, cost, sampling parameters) and not content. [privacy]
-- **Training and sharing.** DeepInfra states it does not train on or share submitted data, except that requests to Google and Anthropic models are passed to those companies, whose own storage and training policies apply; Google logs prompts and responses for a limited period to detect violations of its use policy. [privacy]
-- **Regions.** The data-privacy page has no region information. [privacy]
+- **Rate limits.** The default is 200 requests at the same time for each public model, with no per-minute limit. Two models thus allow 400. An excess request gets 429 with `Rate limited`. A busy public model can also return 429 below the limit. You can ask for more in the dashboard. [rate]
+- **Private endpoints** have no rate limit unless DeepInfra set one for that model on the account. When their GPUs are full, they return 429 with `Model busy`. [rate]
+- **Retention.** Inputs and outputs of normal inference stay in memory only and are deleted after the request. Bulk inference can keep encrypted data on disk for a short time. Image outputs are also kept for a short time. DeepInfra logs metadata, not content. The pricing page says that the models that DeepInfra hosts have zero data retention. [privacy, price]
+- **Google and Anthropic models.** DeepInfra sends these requests to the other company, whose storage and training terms apply. For all other models, DeepInfra says that it does not train on the data or share it. [privacy]
+- **Compliance.** The pricing page lists SOC 2, ISO 27001, and HIPAA with a business associate agreement on annual contracts. These are vendor statements. [price]
+- **Regions.** The data-privacy page gives no region. [privacy]
 
 ## Notes for agents and harnesses
 
-- **Reasoning is on unless turned off.** Reasoning models produce a trace by default; `reasoning_effort: "none"` turns it off, which the page says is faster and cheaper. [reason]
-- **Forced tool choice is not documented.** The support table lists only `auto` and `none`, so a request that must produce a tool call has no documented way to force it. [tools]
-- **Tool-calling cautions.** The page advises no system message with tool calling and temperatures below 1.0, and marks nested calls unsupported. [tools]
-- **Cache keys for sessions.** A per-session `prompt_cache_key` raises hit rates for growing conversations, and paid retention covers pauses of up to an hour. [cache]
-- **Concurrency is the budget.** A client that runs many parallel calls to one model meets the 200-request cap; a sequential client does not. [rate]
-- **The Anthropic route is for open models.** Claude-only features such as server tools are not among those the page says work. [anth]
+- **Map every Claude Code model slot.** A slot with no mapping sends Anthropic's own id. DeepInfra then serves and bills the resold Claude model, or returns 404 if it does not resell that model. [anth] L [refresh-dec30-10]
+- **Set the context window.** Claude Code assumes 200K tokens for DeepInfra names. Add `[1m]` to the name of a 1M model, or set `CLAUDE_CODE_MAX_CONTEXT_TOKENS` for another size. [anth]
+- **Check the guide's small model.** The guide still maps the `haiku` slot to `inclusionAI/Ling-3.0-flash`. That model ended on December 15, and its replacement, Ling-3.2-flash, ends on January 4 in favor of Ling-3.3-flash. The list price of both newer models is five times higher: $0.30 input and $0.90 output, against $0.06 and $0.18. The pages do not say which price a forwarded request pays. Set the id that you want. [anth, list] L [refresh-dec30-11]
+- **Read the model list for end dates.** A forwarded request does not fail, so a change of model can pass unseen (inference). [models, list]
+- **Do not depend on a forced tool call.** Only `auto` and `none` are in the support table. [tools]
+- **Token counts for Claude are estimates,** because DeepInfra does not have the tokenizer of these models. [anth]
 
 ## Sources
 
 | Id | URL | Kind | Read |
 | --- | --- | --- | --- |
-| docs | https://docs.deepinfra.com/ | L | 2026-10-03 |
-| index | https://docs.deepinfra.com/llms.txt | L | 2026-10-03 |
-| price | https://deepinfra.com/pricing | L | 2026-10-03 |
-| privacy | https://docs.deepinfra.com/account/data-privacy.md | L | 2026-10-03 |
-| rate | https://docs.deepinfra.com/account/rate-limits.md | L | 2026-10-03 |
-| reason | https://docs.deepinfra.com/chat/reasoning.md | L | 2026-10-03 |
-| struct | https://docs.deepinfra.com/chat/structured-outputs.md | L | 2026-10-03 |
-| tools | https://docs.deepinfra.com/chat/tool-calling.md | L | 2026-10-03 |
-| cache | https://docs.deepinfra.com/chat/prompt-caching.md | L | 2026-10-03 |
-| batch | https://docs.deepinfra.com/batch/introduction.md | L | 2026-10-03 |
-| anth | https://docs.deepinfra.com/integrations/anthropic.md | L | 2026-10-03 |
+| docs | https://docs.deepinfra.com/ | L | 2026-12-30 |
+| index | https://docs.deepinfra.com/llms.txt | L | 2026-12-30 |
+| models | https://docs.deepinfra.com/models.md | L | 2026-12-30 |
+| list | https://api.deepinfra.com/models/list | L | 2026-12-30 |
+| anthlist | https://api.deepinfra.com/anthropic/v1/models?limit=1000 | L | 2026-12-30 |
+| price | https://deepinfra.com/pricing | L | 2026-12-30 |
+| privacy | https://docs.deepinfra.com/account/data-privacy.md | L | 2026-12-30 |
+| rate | https://docs.deepinfra.com/account/rate-limits.md | L | 2026-12-30 |
+| chat | https://docs.deepinfra.com/chat/overview.md | L | 2026-12-30 |
+| resp | https://docs.deepinfra.com/apis/responses.md | L | 2026-12-30 |
+| reason | https://docs.deepinfra.com/chat/reasoning.md | L | 2026-12-30 |
+| struct | https://docs.deepinfra.com/chat/structured-outputs.md | L | 2026-12-30 |
+| tools | https://docs.deepinfra.com/chat/tool-calling.md | L | 2026-12-30 |
+| cache | https://docs.deepinfra.com/chat/prompt-caching.md | L | 2026-12-30 |
+| retain | https://docs.deepinfra.com/chat/prompt-cache-retention.md | L | 2026-12-30 |
+| batch | https://docs.deepinfra.com/batch/introduction.md | L | 2026-12-30 |
+| anth | https://docs.deepinfra.com/integrations/anthropic.md | L | 2026-12-30 |

@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: MONITOR (model ids, tag lists, limits, consent rules and benchmark standings change at each release) / STABLE (the SSML standard and the evaluation methods)
 sources:
+  - https://docs.grok.com/developers/advanced-api-usage/watermarking.md (read 2026-12-30)
   - https://www.hume.ai/blog/octave-2-launch (read 2026-12-20)
   - https://elevenlabs.io/docs/changelog#2026-11-23-100000-characters-per-eleven-v4-request (read 2026-11-27)
   - https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
@@ -554,8 +555,14 @@ L.
   its older AI speech classifier on unmodified ElevenLabs audio. It gives no figure for the watermark check
   [vd-el-detector]. L.
 - **Gaps.** The statement on SynthID was found on the Google launch post and not on the three Google
-  documentation pages [vd-g-tts, vd-g-design, vd-g-repl, vd-g-blog]. The xAI and MiniMax pages
-  read, and the Mistral pages read before 2026-12-22, give no watermark statement [vd-xai-tts, vd-mistral, vd-mm-t2a]. L.
+  documentation pages [vd-g-tts, vd-g-design, vd-g-repl, vd-g-blog]. The MiniMax pages
+  read, the xAI pages read before 2026-12-30 and the Mistral pages read before 2026-12-22 give no watermark
+  statement [vd-xai-tts, vd-mistral, vd-mm-t2a]. L.
+- **xAI voice APIs [as-of 2026-12-30].** Text to Speech and Speech to Speech, with custom voices, add an inaudible
+  watermark by default. A team admin can turn it off for a voice model. Audio keeps the watermark if the request
+  comes from an IP address in California, the EU or the EEA, or if the request sends `x-watermark: true`. Detection
+  covers audio from December 17, 2026, and access is by application
+  (<https://docs.grok.com/developers/advanced-api-usage/watermarking.md>, read 2026-12-30). L [refresh-dec30-25].
 - **Mistral speech generation [as-of 2026-12-22].** A `watermarking` request field adds an inaudible watermark, and Content
   Credentials in WAV, MP3 and FLAC files. It is off by default. The guide is shared between Voxtral versions (<https://docs.mistral.ai/studio/audio/text-to-speech/generate-speech>, read 2026-12-22). L.
 - **European Union.** Article 50 of the AI Act says that people must be told when they interact with an AI
