@@ -2,6 +2,23 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/anomalyco/opencode/releases/tag/v2.7.0 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/pull/75741 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/pull/75726 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/pull/75744 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/pull/77063 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/pull/76081 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/pull/76688 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/pull/77067 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/pull/75588 (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/blob/v2.7.0/packages/schema/src/agent.ts (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/plugin/agent.ts (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/plugin/plan.ts (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/permission.ts (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/codemode/api.ts (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/blob/v2.7.0/packages/core/src/codemode/fetch.ts (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/blob/v2.7.0/services/site/src/docs/content/permissions.mdx (read 2026-12-30)
+  - https://github.com/anomalyco/opencode/blob/v2.7.0/services/site/src/docs/content/tools.mdx (read 2026-12-30)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.32.0 (read 2026-12-27)
   - https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/headless.md (read 2026-12-27)
   - https://github.com/QwenLM/qwen-code/blob/v0.32.0/docs/users/features/hooks.md (read 2026-12-27)
@@ -608,6 +625,33 @@ else is lost (inference). In Code Mode, the structured output of a finished fore
 call now has a default limit of 1 MiB and no line limit. A larger `tool_output.max_bytes` raises it.
 The pull request gives the earlier defaults as 50 KiB and 2,000 lines. The output that the model sees
 keeps those limits. Runtime behavior is UNVERIFIED. L [refresh-dec23-19, refresh-dec23-20].
+
+### OpenCode 2.7.0 [as-of 2026-12-30]
+
+The release has the date 2026-12-29. These points come from the release notes, the pull requests and
+the tagged source. Runtime behavior is UNVERIFIED. The documentation at the tag still describes the
+old `webfetch` tool and does not list the new permission.
+
+- **Web fetching moved into Code Mode.** The separate `webfetch` tool is gone. An agent now calls
+  `fetch()` in the `execute` tool, and the `webfetch` permission still controls the first URL. For a
+  redirect, only a `deny` rule has an effect: an `ask` rule does not cause a question. A custom agent that denies `execute` can no longer fetch a URL directly until you allow
+  `execute`. The built-in `explore` agent now allows it. A fetch stops after 30 seconds unless the
+  code passes its own `signal`. L [refresh-dec30-1].
+- **A new permission, `opencode_api`.** Code Mode can call a list of OpenCode's own API routes, for
+  example to create, prompt or delete sessions, or to change automations, worktrees and MCP connections.
+  Rules for `shell` or `webfetch` do not control these calls. In the tagged source, the base policy of
+  each agent allows them. The built-in `plan`, `explore`, `title` and `summary` agents deny them.
+  `build`, `general` and custom agents do not, unless a rule says so. Thus a custom agent with a strict
+  `shell` rule also needs a rule for `opencode_api`, and `deny` turns the calls off (inference).
+  The source refuses a change of session permissions through this path. L [refresh-dec30-2].
+- **Five flags are now always on:** `subagent_join`, `codemode_shell_timeout`, `opencode_api`,
+  `compaction_jobs` and `litellm_gateways`. A `false` value that stays in the configuration has no effect.
+  A subagent now waits for its background work before it reports. For a server that must continue, the
+  call sets `persistent: true`. A shell call in Code Mode stops after 10 minutes by default. `0` removes the
+  limit, and the earlier maximum of 2 hours is gone. L [refresh-dec30-3].
+- **Permission fixes.** Rules with an absolute path now match files in the project. Before, such a rule
+  did not match them, so a `deny` with an absolute path had no effect there (inference). The session and
+  worktree tools now check permissions, such as `edit` for `worktree_create`. L [refresh-dec30-4].
 
 ## Cline
 

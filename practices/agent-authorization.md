@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: MONITOR (standards, measured studies, authorization patterns and engines) / VOLATILE (§2 and §3, Claude Code's and Codex's permission layers; §9, GitHub's review rules and terms)
 sources:
+  - https://arxiv.org/pdf/2612.44732v1 (read 2026-12-30)
   - https://arxiv.org/html/2612.39844v1 (read 2026-12-25)
   - https://github.com/openai/codex/releases/tag/rust-v0.180.0 (read 2026-12-23)
   - https://github.com/openai/codex/pull/68884 (read 2026-12-23)
@@ -340,6 +341,20 @@ or a hook note cannot replace. The mod guard and host-code limits in §2.1 quali
   (p95 1.41 ms). M, 2026-08-03, [arXiv 2608.01710](https://arxiv.org/abs/2608.01710)
   (abstract and body read 2026-10-01). For a recorded grant: name the act and how many times it may
   be used, and record each use where the next use is checked.
+- **Expect the same approval to arrive twice [as-of 2026-12-30].** A client can lose the reply to an approval and
+  send the approval again. A study sent such duplicates to 12 agent frameworks in their default setup, in
+  6,984 runs. It used four open-weight models, and the external systems were simulated. Nine of the 12 failed. Seven did
+  the approved action again: Vercel AI SDK, Pydantic AI, Google ADK, Strands Agents, Agno, Claude Agent SDK
+  and LlamaIndex. Three did an action that nobody approved: LangGraph, CrewAI and LlamaIndex. The approvals
+  of these three carry no call ID. OpenAI Agents SDK, Mastra and Microsoft's framework did no wrong action. For
+  OpenAI Agents SDK, CrewAI and Claude Agent SDK, the author wrote the approval route. M [refresh-dec30-21].
+  - *Repair.* The study binds each approval to its call ID and writes a shared record before the action
+    starts. Neither failure occurred in the 4,181 duplicate runs with this repair. An
+    idempotency key at the external system stops only a repeated action. It does not stop an approval that
+    lands on a different call.
+  - *Limits.* A test client set the arrival times, so the counts do not show how often this occurs in use.
+    Each server ran as one process, and the versions are fixed (for example LangGraph 1.3.3 and Claude Agent
+    SDK 0.2.195). ([arXiv 2612.44732](https://arxiv.org/pdf/2612.44732v1), read 2026-12-30)
 - **Bind an approval to the exact action.** OWASP's AI Agent Security Cheat Sheet: separate
   deciding from executing, so a policy service validates scope, privilege and approval state before
   execution; bind each approval to "the actor, tool name, target resource, normalized parameters,
@@ -835,7 +850,7 @@ Read 2026-10-01 unless dated otherwise.
   auto-review <https://learn.chatgpt.com/docs/sandboxing/auto-review>; hooks
   <https://learn.chatgpt.com/docs/hooks>; OpenAI Alignment, Auto-review
   <https://alignment.openai.com/auto-review/> (2026-04-30).
-- Papers: arXiv 2608.01710 (CapLease, 2026-08-03), 2606.28679 (capability gates, ScopeGate,
+- Papers: arXiv 2612.44732 (duplicate approvals, December 2026; read 2026-12-30), 2608.01710 (CapLease, 2026-08-03), 2606.28679 (capability gates, ScopeGate,
   2026-06-27), 2605.27766 (privacy in multi-agent systems, 2026-05-26), 2608.27443, 2605.14859,
   2403.04651 (Cedar, 2024-03); MIS Quarterly 42(2), 2018 (abstract).
 - Standards and guidance: OWASP AI Agent Security Cheat Sheet

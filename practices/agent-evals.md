@@ -2,6 +2,9 @@
 last_checked: 2026-10-01
 volatility: STABLE (suite method, statistics, error analysis, SQL correctness) / VOLATILE (§8 what evaluation tools ship)
 sources:
+  - https://arxiv.org/pdf/2612.45641v1 (read 2026-12-30)
+  - https://docs.tokenfactory.nebius.com/ai-models-inference/text-watermarking.md (read 2026-12-30)
+  - https://docs.grok.com/developers/advanced-api-usage/watermarking.md (read 2026-12-30)
   - https://arxiv.org/html/2612.06816v1 (read 2026-12-07)
   - https://arxiv.org/html/2612.05657v1 (read 2026-12-06)
   - https://arxiv.org/html/2611.41883v1 (read 2026-12-02)
@@ -500,6 +503,36 @@ describe these benchmark runs. M [refresh-dec19-10]
 Inference: an evaluation of repository navigation can report estimated API cost and task performance
 together for each model and harness.
 
+### 10.13 One run before and after a change [as-of 2026-12-30]
+
+A study ran the 114 retail tasks of τ-bench 2.0 many times, with agents on gpt-4.1-mini and Qwen-3-32B at
+temperature 0. It used 28,500 graded conversations with a simulated customer. The gpt-4.1-mini agent, with no
+change, scored from 58.8% to 70.2% over 20 runs. M [refresh-dec30-22].
+
+- **One pair of runs gives many false results.** Some changes in the study had no effect that it could
+  detect. For these, a run before the change and a run after it showed a gain or a loss of 2 points or more in 52-73% of the
+  pairs. With a threshold of 5 points, this fell to 18-44%. But on gpt-4.1-mini, the 5-point rule missed two
+  real gains of about 3.5 points in 58% of the pairs.
+- **A total can hide a loss in one task type.** This part is a simulation. A test on the total alone
+  found a loss in one type about 5% of the time when the total stayed the same, even with 10 runs. A
+  check of the total and of all seven task types after each run found drops of 17-19 points in two of the larger
+  types 96-100% of the time, in at most 10 runs. On gpt-4.1-mini, it found a drop of 20 points in a type with
+  8 tasks 72% of the time, and drops of about 10 points only 19-50% of the time.
+- **Tasks for each type mattered more than runs.** The author advises 20-30 tasks or more for each type.
+- **A change can help one model and hurt another.** The removal of one policy rule gave +3.5 points on
+  gpt-4.1-mini and -5.4 on Qwen-3-32B.
+
+Limits: one domain, two older or small models, and a simulated user. No real change in the study caused a
+hidden loss. The author works at eBay. ([preprint](https://arxiv.org/pdf/2612.45641v1), 2026-12-28, read
+2026-12-30)
+
+**Watermarks can change the variation that you measure.** Nebius Token Factory says that its text watermark,
+on since December 2026 with no request setting, tends to make repeated answers more alike
+([page](https://docs.tokenfactory.nebius.com/ai-models-inference/text-watermarking.md)). xAI's text watermark is
+off by default ([page](https://docs.grok.com/developers/advanced-api-usage/watermarking.md)). Both were read
+on 2026-12-30. L [refresh-dec30-24, refresh-dec30-25]. Record the host and its watermark state with repeated
+runs, because a change of host can change the spread of the scores (inference).
+
 ## What the evidence supports (inference)
 
 These points are this reference's reading of the findings above. They are not orders.
@@ -533,6 +566,9 @@ Read 2026-10-01 unless a later date is stated.
 - Periodic Labs founders Liam Fedus and Ekin Doğuş Çubuk, Latent Space interview
   (2026-10-08), <https://www.latent.space/p/periodic>, transcript at 55:19–58:13,
   read 2026-10-09 (A), for the audit hypothesis in §3.
+
+Read 2026-12-30 for §10.13: Kansal, "Did My Change Break the Agent?", arXiv 2612.45641 (2026-12-28),
+<https://arxiv.org/pdf/2612.45641v1>.
 
 Read 2026-10-09 for §10:
 
