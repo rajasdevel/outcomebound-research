@@ -1,0 +1,199 @@
+{
+  "id": "qwen-audio-4-tts",
+  "name": "Qwen-Audio-4-TTS",
+  "maker": "Alibaba (Qwen)",
+  "family": "Qwen Audio",
+  "class": "Qwen Audio TTS",
+  "generation": "4",
+  "released": "2026-12-30",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "QwenCloud speech synthesis API: WebSocket and HTTP under one model name; Singapore and China North 2 (Beijing) [q4t-overview] [q4t-ws]",
+    "Alibaba Cloud Model Studio: HTTP on the workspace-specific host [q4t-http]"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text"
+    ],
+    "output": [
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "none",
+    "input_audio": "None for synthesis: text, with optional tags, <strong> emphasis and SSML. A cloning clip is WAV (16-bit), MP3 or M4A, 10 to 20 seconds advised, at most 60 seconds and 10 MB, at 16 kHz or more [q4t-events] [q4t-clone]",
+    "output_audio": "pcm, wav, mp3 or opus; 8000, 16000, 22050, 24000, 44100 or 48000 Hz; bit_rate 6 to 510 kbps for mp3 and opus (default 32); volume 0 to 100 (default 50); rate and pitch 0.5 to 2.0 (default 1.0) [q4t-events]",
+    "voices": "33 built-in voice IDs that end in _v4 (counted), plus cloned voices [q4t-voices]",
+    "languages": [
+      "Mandarin Chinese and English, 24 Chinese dialects and 7 accents, set with language_hints, for built-in and cloned voices [q4t-voices]",
+      "145 more language codes (counted), among them Spanish, French, German, Japanese, Korean, Hindi, Arabic and Swahili [q4t-voices]"
+    ],
+    "turn_detection": "Not applicable; a synthesis model does not listen",
+    "interruption": "Not a conversation model; finish-task with directive cancel ends the running synthesis, and the connection stays usable [q4t-events]",
+    "latency": null,
+    "session_limit": "20,000 characters for each continue-task message and 200,000 for each task; at most 23 seconds between messages; a target duration of at most 60 seconds [q4t-events]"
+  },
+  "reasoning": {
+    "control": "none",
+    "levels": [],
+    "default": null
+  },
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "Per input character; output is not charged. International deployment: US$0.20 per 10,000 characters, with 10,000 characters free. China North 2 (Beijing): US$0.197866 per 10,000 [q4t-prices]."
+  },
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech Arena Elo (provider voice leaderboard)",
+      "score": 1370,
+      "setting": "blind listener votes on each provider's own voices, default view of the English board; rank 1 (range 1 to 2), 95% interval 1352 to 1388, 1,684 samples, 8 voices; the board's accent and category views give other values",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "q4t-aa",
+      "read": "2026-12-31"
+    },
+    {
+      "name": "Artificial Analysis Speech Arena Elo (controlled voice leaderboard)",
+      "score": 1274,
+      "setting": "blind listener votes with the same 8 cloned voices for each model (4 US, 4 UK), English; rank 1 (range 1), 95% interval 1255 to 1293, 1,041 samples",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "q4t-aa-cv",
+      "read": "2026-12-31"
+    }
+  ],
+  "prompting_guides": [
+    "https://docs.qwencloud.com/developer-guides/speech/realtime-streaming",
+    "https://docs.qwencloud.com/developer-guides/speech/tts-models"
+  ],
+  "system_card": null,
+  "model_page": "https://docs.qwencloud.com/models/qwen-audio-4-tts",
+  "sources": [
+    {
+      "id": "q4t-guide",
+      "url": "https://docs.qwencloud.com/developer-guides/speech/realtime-streaming",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-overview",
+      "url": "https://docs.qwencloud.com/developer-guides/speech/tts-models",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-events",
+      "url": "https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/client-events",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-ws",
+      "url": "https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/websocket-api",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-aoq",
+      "url": "https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/aoq-access",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-voices",
+      "url": "https://docs.qwencloud.com/developer-guides/speech/voice-list/qwen-audio-tts",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-clone",
+      "url": "https://docs.qwencloud.com/developer-guides/speech/voice-cloning",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-model",
+      "url": "https://docs.qwencloud.com/models/qwen-audio-4-tts",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-page",
+      "url": "https://www.qwencloud.com/models/qwen-audio-4-tts",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-changelog",
+      "url": "https://docs.qwencloud.com/changelog/models",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-prices",
+      "url": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-limits",
+      "url": "https://docs.qwencloud.com/developer-guides/administration/rate-limits",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-http",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/non-realtime-tts-user-guide",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4t-aa",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+      "read": "2026-12-31",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "q4t-aa-cv",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+      "read": "2026-12-31",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-31",
+  "unknown": [
+    "released: QwenCloud's changelog gives 2026-12-30 [q4t-changelog]; the leaderboard data gives 2026-12-29 [q4t-aa]",
+    "status: no page read calls the model a preview; ga follows the changelog and the price list",
+    "context_window: not recorded; the product page shows a 1M context, 991K input and 128K output, which are also the figures on the page of the image model Qwen-Image-3.5, and the API limits a task to 200,000 characters [q4t-page] [q4t-events]",
+    "max_output: see context_window; no limit on the length of the audio was found",
+    "voice.latency: no figure published; the events page says only that LLM text normalization, on by default, delays the first audio [q4t-events]",
+    "system_card: none published",
+    "pricing_usd_per_mtok: the unit differs; the price is per 10,000 input characters",
+    "SWE-Bench Pro (Scale, public V2): a coding benchmark; not applicable to a speech synthesis model, and no run was found",
+    "Terminal-Bench 4.0: a terminal coding benchmark; not applicable to a speech synthesis model, and no run was found",
+    "Artificial Analysis Intelligence Index: not applicable to a speech synthesis model; no entry was found",
+    "Artificial Analysis Coding Agent Index: not applicable to a speech synthesis model; no entry was found",
+    "METR 50% time horizon: not applicable to a speech synthesis model; no entry was found"
+  ]
+}

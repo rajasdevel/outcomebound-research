@@ -1,0 +1,185 @@
+{
+  "id": "qwen-audio-4-live",
+  "name": "Qwen-Audio-4-Live",
+  "maker": "Alibaba (Qwen)",
+  "family": "Qwen Audio",
+  "class": "Qwen Audio Live",
+  "generation": "4",
+  "released": "2026-12-30",
+  "status": "ga",
+  "retires": null,
+  "weights": "closed",
+  "access": [
+    "QwenCloud Live API (WebSocket, with WebRTC or AOQ media), Singapore and China North 2 (Beijing)",
+    "Alibaba Cloud Model Studio (workspace-specific host only)"
+  ],
+  "context_window": null,
+  "max_output": null,
+  "modalities": {
+    "input": [
+      "text",
+      "audio"
+    ],
+    "output": [
+      "text",
+      "audio"
+    ]
+  },
+  "voice": {
+    "duplex": "full",
+    "input_audio": "PCM 16-bit mono at 16 kHz over WebSocket (session.input_audio.append); media tracks over WebRTC or the AOQ SDK [q4-guide] [q4-client]",
+    "output_audio": "PCM 16-bit mono at 24 kHz over WebSocket (session.output_audio.delta) [q4-guide] [q4-server]",
+    "voices": "12 built-in voices, all available only with session.model beta; plus cloned voices made for this service [q4-client] [q4-clone]",
+    "languages": [],
+    "turn_detection": "turn_detection can be left out: with session.model beta the model decides from the conversation when to reply and when to yield. The only threshold documented is for waking from standby (wake_policy.vad_threshold, 0 to 1, default 0.5) [q4-client]",
+    "interruption": "Both sides can cut in, says Alibaba. The event pages list no response-cancel, truncate or speech-started event. A spoken request to stop a backend task arrives as session.delegation.cancel [q4-page] [q4-server]",
+    "latency": null,
+    "session_limit": null
+  },
+  "reasoning": null,
+  "pricing_usd_per_mtok": {
+    "input": null,
+    "output": null,
+    "cached_input": null,
+    "notes": "Per second of session, at two rates. Singapore: US$0.000650 active and US$0.000325 on standby. China North 2 (Beijing): US$0.000424 and US$0.000212. Standby counts from session.paused to session.resumed or to the end; a muted microphone or silence alone does not start it. In Responses mode the tokens of the backend model come on top. Free quota in the Singapore table: 36,000 seconds for 90 days [q4-prices]."
+  },
+  "benchmarks": [],
+  "prompting_guides": [
+    "https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live",
+    "https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events"
+  ],
+  "system_card": null,
+  "model_page": "https://docs.qwencloud.com/models/qwen-audio-4-live",
+  "sources": [
+    {
+      "id": "q4-guide",
+      "url": "https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-client",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-server",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-overview",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/overview",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-ws",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/websocket-access",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-webrtc",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/webrtc-access",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-aoq",
+      "url": "https://docs.qwencloud.com/api-reference/qwen-audio-live/aoq-access",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-model",
+      "url": "https://docs.qwencloud.com/models/qwen-audio-4-live",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-page",
+      "url": "https://www.qwencloud.com/models/qwen-audio-4-live",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-changelog",
+      "url": "https://docs.qwencloud.com/changelog/models",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-prices",
+      "url": "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-limits",
+      "url": "https://docs.qwencloud.com/developer-guides/administration/rate-limits",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-clone",
+      "url": "https://docs.qwencloud.com/developer-guides/speech/voice-cloning",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-clone-api",
+      "url": "https://docs.qwencloud.com/api-reference/speech-synthesis/voice-cloning/http-api",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-ms",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live",
+      "read": "2026-12-31",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "q4-aa",
+      "url": "https://artificialanalysis.ai/speech-to-speech",
+      "read": "2026-12-31",
+      "kind": "M",
+      "quote": null
+    }
+  ],
+  "checked": "2026-12-31",
+  "unknown": [
+    "context_window: not published; the model page gives 64K maximum input and leaves the context length empty [q4-model]",
+    "max_output: not published; the model page leaves it empty [q4-model]",
+    "status: no page read calls the service a preview, so ga follows the changelog and the price list; the speaking model inside it has the names beta (default) and alpha, and no page read says what stage they are [q4-client]",
+    "pricing_usd_per_mtok: the unit differs, billing is per second of session time",
+    "reasoning: no reasoning control is documented for the speaking model; depth comes from the backend model",
+    "voice.languages: no list is published; the guide names dialects without a list",
+    "voice.latency: the maker claims a lower response time than before and gives no figure",
+    "voice.session_limit: not stated for this service; the guide's statement of no maximum duration names only qwen-audio-3.1-live, and session.closed can give the reason expired [q4-guide] [q4-server]",
+    "system_card: none found",
+    "benchmarks: no maker score on the pages read, and no row in the page data of the Artificial Analysis speech-to-speech board [q4-aa]",
+    "SWE-Bench Pro (Scale, public V2): a coding benchmark; not applicable to this voice service, and no run was found",
+    "Terminal-Bench 4.0: a terminal coding benchmark; not applicable to this voice service, and no run was found",
+    "Artificial Analysis Intelligence Index: not applicable to this voice service; no entry was found",
+    "Artificial Analysis Coding Agent Index: not applicable to this voice service; no entry was found",
+    "METR 50% time horizon: not applicable to this voice service; no entry was found"
+  ]
+}

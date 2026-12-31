@@ -2,6 +2,7 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (the fork changes tools, integrations and defaults in frequent releases)
 sources:
+  - https://github.com/can1357/oh-my-pi/releases/tag/v19.9.0 (read 2026-12-31)
   - https://github.com/can1357/oh-my-pi/releases/tag/v19.8.9 (read 2026-12-22)
   - https://raw.githubusercontent.com/can1357/oh-my-pi/v19.8.9/README.md (read 2026-12-22)
   - https://github.com/can1357/oh-my-pi/blob/v19.8.9/docs/agent-hub.md (read 2026-12-22)
@@ -47,6 +48,15 @@ All claims are lab guidance (L) from the
 - Stream rules abort a response that matches a pattern, inject the rule and retry.
 - `/fresh` resets the provider's stream state and keeps the local transcript
   ([session operations](https://github.com/can1357/oh-my-pi/blob/v19.8.9/docs/session-operations-export-share-fork-resume.md), read 2026-12-22).
+
+## Media calls in 19.9.0 [as-of 2026-12-31]
+
+[Version 19.9.0](https://github.com/can1357/oh-my-pi/releases/tag/v19.9.0) (2026-12-29) removes the
+`generate_image` and `tts` tools. The agent now makes images and speech from code in an eval cell, with
+`media.image.gen`, `media.image.edit` and `media.speech.speak`. Change approval rules for the old tools to
+`media`. One setting, `media.enabled`, replaces `generate_image.enabled` and `speechgen.enabled`, with
+`true` as the default. If one of the old settings was `false`,
+set the new one to `false` (inference). L [refresh-dec31-20]
 
 ## Limits and open questions
 

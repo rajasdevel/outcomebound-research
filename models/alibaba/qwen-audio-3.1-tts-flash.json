@@ -48,7 +48,17 @@
     "cached_input": null,
     "notes": "QwenCloud price list, international deployment: US$0.23 input and US$1.87 output per million tokens; this is the one Qwen-Audio TTS model billed by tokens, the others bill input characters. Mainland China: US$0.212 and US$1.696. Free quota 1,000,000 tokens. Model page rate limit 180 requests per minute [qwencloud-prices] [qwencloud-page-tts31flash]"
   },
-  "benchmarks": [],
+  "benchmarks": [
+    {
+      "name": "Artificial Analysis Speech Arena Elo (controlled voice leaderboard)",
+      "score": 1221,
+      "setting": "blind listener votes with the same 8 cloned voices for each model, English; rank 4, 95% interval 1204 to 1238, 1,768 samples",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa-cv-1231",
+      "read": "2026-12-31"
+    }
+  ],
   "prompting_guides": [
     "https://docs.qwencloud.com/developer-guides/speech/realtime-streaming",
     "https://docs.qwencloud.com/developer-guides/speech/tts-models"
@@ -125,6 +135,13 @@
       "read": "2026-10-31",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "aa-cv-1231",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+      "read": "2026-12-31",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-31",
@@ -136,7 +153,7 @@
     "max_output: not published; no output-length cap was found in the pages read",
     "voice.latency: Alibaba publishes no latency figure in the pages read",
     "system_card: none published",
-    "benchmarks: no independent result found; Artificial Analysis's text-to-speech leaderboard data read on 2026-10-31 lists 3.1 TTS Plus and 3.0 TTS Plus but not this model [aa-tts-board]",
+    "benchmarks: no maker score; the provider voice board of Artificial Analysis had no row for this model on 2026-10-31 or 2026-12-31 [aa-tts-board]; the controlled voice board has one [aa-cv-1231]",
     "pricing_usd_per_mtok.cached_input: no cached price; billing is by input and output tokens",
     "voice.voices: the count is of distinct voice IDs in the list read; the page does not state a total",
     "SWE-Bench Pro (Scale, public V2): not applicable to a speech synthesis model; no run found",

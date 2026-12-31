@@ -168,7 +168,7 @@ because its pages were not read in depth or because no rule settles it yet. The 
 
 | Folder | Holds |
 | --- | --- |
-| [alibaba/](alibaba/README.md) | The Qwen models of Alibaba, with the Qwen Omni and Qwen-Audio realtime voice models, the hosted Qwen-Audio 3.1 TTS voice actor models [as-of 2026-10-31] and the open Qwen3-TTS and CosyVoice voice actor models |
+| [alibaba/](alibaba/README.md) | The Qwen models of Alibaba, with the Qwen Omni and Qwen-Audio realtime voice models, the hosted Qwen-Audio TTS voice actor models (3.1 [as-of 2026-10-31], 4 [as-of 2026-12-31]) and the open Qwen3-TTS and CosyVoice voice actor models |
 | [amazon/](amazon/README.md) | Amazon Ergo, Nova 2 Lite and the Nova Sonic voice models |
 | [anthropic/](anthropic/README.md) | The Claude models of Anthropic |
 | [boson/](boson/README.md) | The Higgs Realtime voice model and the Higgs TTS 3 voice actor model of Boson AI |
@@ -208,6 +208,8 @@ and run `make render`.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CosyVoice2-0.5B | Alibaba (FunAudioLLM) | CosyVoice | 2 | ga | unknown | voice, no duplex | [alibaba/cosyvoice2-0.5b.md](alibaba/cosyvoice2-0.5b.md) |
 | Fun-CosyVoice3-0.5B-2512 | Alibaba (FunAudioLLM) | CosyVoice | 3 | ga | 2025-12-11 | voice, no duplex | [alibaba/fun-cosyvoice3-0.5b-2512.md](alibaba/fun-cosyvoice3-0.5b-2512.md) |
+| Qwen-Audio-4-Live | Alibaba (Qwen) | Qwen Audio Live | 4 | ga | 2026-12-30 | full-duplex voice | [alibaba/qwen-audio-4-live.md](alibaba/qwen-audio-4-live.md) |
+| Qwen-Audio-4-TTS | Alibaba (Qwen) | Qwen Audio TTS | 4 | ga | 2026-12-30 | voice, no duplex | [alibaba/qwen-audio-4-tts.md](alibaba/qwen-audio-4-tts.md) |
 | Qwen4-35B-A3B | Alibaba (Qwen) | Qwen open weights | 4 | ga | 2026-12-04 | - | [alibaba/qwen4-35b-a3b.md](alibaba/qwen4-35b-a3b.md) |
 | Qwen-Audio-3.1-Live | Alibaba (Qwen) | Qwen Audio Live | 3.1 | preview | 2026-11-23 | full-duplex voice | [alibaba/qwen-audio-3.1-live.md](alibaba/qwen-audio-3.1-live.md) |
 | Qwen4-Max | Alibaba (Qwen) | Qwen Max | 4 | ga | 2026-11-16 | - | [alibaba/qwen4-max.md](alibaba/qwen4-max.md) |

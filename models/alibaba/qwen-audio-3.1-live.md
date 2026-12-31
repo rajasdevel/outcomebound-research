@@ -26,6 +26,8 @@ sources:
 
 Qwen-Audio-3.1-Live is Alibaba's full-duplex voice service that talks while a backend works. `qwen-audio-3.1-live` is the service id in the URL. The model that speaks is chosen in `session.model`: `qwen-audio-4.0-realtime-preview` for duplex conversation, or [`qwen-audio-3.1-realtime-flash`](qwen-audio-3.1-realtime-flash.md). QwenCloud's changelog dates the service 2026-11-23; press reports date the announcement 2026-11-30. It is the first of the Qwen Audio Live class and sits beside the [Qwen-Audio Realtime models](qwen-audio-3.1-realtime-plus.md), which call tools and answer in one model. Family-wide facts are in the [Alibaba README](README.md) [ql-guide] [ql-changelog] [dataconomy].
 
+[as-of 2026-12-31] [Qwen-Audio-4-Live](qwen-audio-4-live.md) is the next generation, released on 2026-12-30. It costs less per second and uses other delegation events. This service is still sold.
+
 ## At a glance
 
 <!-- card:begin -->

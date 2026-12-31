@@ -2,6 +2,7 @@
 last_checked: 2026-10-01
 volatility: STABLE (suite method, statistics, error analysis, SQL correctness) / VOLATILE (§8 what evaluation tools ship)
 sources:
+  - https://arxiv.org/html/2612.47484v1 (read 2026-12-31)
   - https://arxiv.org/pdf/2612.45641v1 (read 2026-12-30)
   - https://docs.tokenfactory.nebius.com/ai-models-inference/text-watermarking.md (read 2026-12-30)
   - https://docs.grok.com/developers/advanced-api-usage/watermarking.md (read 2026-12-30)
@@ -533,6 +534,36 @@ off by default ([page](https://docs.grok.com/developers/advanced-api-usage/water
 on 2026-12-30. L [refresh-dec30-24, refresh-dec30-25]. Record the host and its watermark state with repeated
 runs, because a change of host can change the spread of the scores (inference).
 
+### 10.14 What more runs of one agent add [as-of 2026-12-31]
+
+A study used public results with five runs for each agent and task: two sets from SWE-rebench (48 model and
+harness configurations, about 40 different ones) and the leaderboard of Terminal-Bench 2.0 (67
+configurations). It ran no new agents. M [refresh-dec31-21, refresh-dec31-22, refresh-dec31-23].
+
+- **One run says little about one task.** In 28-36% of the agent and task pairs, some of the five runs
+  passed and some failed. The share of tasks with at least one pass in five was 13-18 points above the mean
+  pass rate of one run.
+- **Small differences need many runs.** On about 100 tasks, a test with 80% power needs 12-15 runs of each
+  harness variant to find a difference of 3 points. Five runs find about 5 points.
+- **A fixed plan of restarts did not help.** At the same total budget, no plan that restarts without a sign
+  of trouble did better than one run that continues to its end. One new try after a visible timeout on
+  Terminal-Bench raised the pass rate from 65.0% to 66.1%, for 1.3 times the cost.
+- **To choose the right patch is the hard part.** With five patches and no tests, simple rules and trained
+  selectors recovered 16% or less of the distance between a random and a perfect choice. LLM judges from
+  2026 recovered 39-49%. The tasks were from 2026, so a judge can know a fix already; Claude Opus 4.5, an earlier model that is older than the tasks, recovered 26%, and the
+  paper cannot say if less ability or no exposure is the reason. When the order of the patches was reversed, Claude Sonnet 5.5 kept
+  its choice in only 52-55% of the groups, and GPT-6.2 in 69-75%.
+- **A better configuration can cost less than five runs.** On the Python set, 20 configurations had a
+  reported cost. For 16 of them, a single run of a different configuration did at least as well as five runs plus
+  a judge, for the same money or less.
+
+For a project, first compare one run of a stronger configuration with repeated runs of the present one. Use
+repeated runs where tests can choose the result (inference).
+
+Limits: one author, a preprint, and a replay of old runs, so the results are not from a controlled
+experiment. Monitors that learn when to stop a run were not tested.
+([preprint](https://arxiv.org/html/2612.47484v1), 2026-12-27, read 2026-12-31)
+
 ## What the evidence supports (inference)
 
 These points are this reference's reading of the findings above. They are not orders.
@@ -566,6 +597,9 @@ Read 2026-10-01 unless a later date is stated.
 - Periodic Labs founders Liam Fedus and Ekin Doğuş Çubuk, Latent Space interview
   (2026-10-08), <https://www.latent.space/p/periodic>, transcript at 55:19–58:13,
   read 2026-10-09 (A), for the audit hypothesis in §3.
+
+Read 2026-12-31 for §10.14: Shabani, arXiv 2612.47484 (2026-12-27),
+<https://arxiv.org/html/2612.47484v1>.
 
 Read 2026-12-30 for §10.13: Kansal, "Did My Change Break the Agent?", arXiv 2612.45641 (2026-12-28),
 <https://arxiv.org/pdf/2612.45641v1>.
