@@ -50,12 +50,21 @@
   "benchmarks": [
     {
       "name": "Artificial Analysis Speech Arena Elo (provider voice leaderboard)",
-      "score": 1305,
-      "setting": "blind listener votes on each provider's own voices; accent and category set to All; rank 3 (range 3 to 4), 95% interval 1290 to 1320, 2,281 samples, 8 voices; the page data gives 1305.4; the page's per-accent and per-category boards give other values",
+      "score": 1365,
+      "setting": "blind listener votes on each provider's own voices, default view of the English board; rank 2 (range 1 to 2), 95% interval 1348 to 1382, 1,784 samples; the read of 2026-10-31 gave 1305, rank 3, from 2,281 samples",
       "harness": "Artificial Analysis Speech Arena",
       "measured_by": "independent",
-      "source": "aa-tts-board",
-      "read": "2026-10-31"
+      "source": "aa-pv-1231",
+      "read": "2026-12-31"
+    },
+    {
+      "name": "Artificial Analysis Speech Arena Elo (controlled voice leaderboard)",
+      "score": 1214,
+      "setting": "blind listener votes with the same 8 cloned voices for each model, English; rank 5, 95% interval 1200 to 1228, 2,491 samples",
+      "harness": "Artificial Analysis Speech Arena",
+      "measured_by": "independent",
+      "source": "aa-cv-1231",
+      "read": "2026-12-31"
     }
   ],
   "prompting_guides": [
@@ -134,6 +143,20 @@
       "read": "2026-10-31",
       "kind": "M",
       "quote": null
+    },
+    {
+      "id": "aa-pv-1231",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+      "read": "2026-12-31",
+      "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "aa-cv-1231",
+      "url": "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+      "read": "2026-12-31",
+      "kind": "M",
+      "quote": null
     }
   ],
   "checked": "2026-10-31",
@@ -145,7 +168,7 @@
     "max_output: not published; no output-length cap was found in the pages read",
     "voice.latency: Alibaba publishes no latency figure in the pages read",
     "system_card: none published",
-    "benchmarks: no maker score; the one independent result recorded is the main board of the Artificial Analysis leaderboard page [aa-tts-board]",
+    "benchmarks: no maker score; the independent results are the two boards of Artificial Analysis read on 2026-12-31 [aa-pv-1231] [aa-cv-1231]",
     "pricing_usd_per_mtok: the unit differs; the price is per 10,000 input characters, not per token",
     "SWE-Bench Pro (Scale, public V2): not applicable to a speech synthesis model; no run found",
     "Terminal-Bench 4.0: not applicable to a speech synthesis model; no run found",

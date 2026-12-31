@@ -2,6 +2,24 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1 (read 2026-12-31)
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0 (read 2026-12-31)
+  - https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/approval-mode.md (read 2026-12-31)
+  - https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/headless.md (read 2026-12-31)
+  - https://github.com/QwenLM/qwen-code/pull/23210 (read 2026-12-31)
+  - https://github.com/QwenLM/qwen-code/pull/23178 (read 2026-12-31)
+  - https://github.com/QwenLM/qwen-code/pull/23198 (read 2026-12-31)
+  - https://github.com/QwenLM/qwen-code/pull/22339 (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/releases/tag/@moonshot-ai/kimi-code@2.12.0 (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/blob/@moonshot-ai/kimi-code@2.12.0/docs/en/reference/tools.md (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/blob/@moonshot-ai/kimi-code@2.12.0/docs/en/configuration/config-files.md (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/blob/@moonshot-ai/kimi-code@2.12.0/docs/en/guides/interaction.md (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/pull/6769 (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/pull/7008 (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/pull/6405 (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/pull/7056 (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/pull/6925 (read 2026-12-31)
+  - https://github.com/MoonshotAI/kimi-code/pull/7335 (read 2026-12-31)
   - https://github.com/anomalyco/opencode/releases/tag/v2.7.0 (read 2026-12-30)
   - https://github.com/anomalyco/opencode/pull/75741 (read 2026-12-30)
   - https://github.com/anomalyco/opencode/pull/75726 (read 2026-12-30)
@@ -419,6 +437,9 @@ L [refresh-dec7-8].
 
 ### Qwen Code 0.31.0 reads outside the workspace [as-of 2026-12-22]
 
+[as-of 2026-12-31] This rule is history. Version 0.35.1 lets Auto mode read outside the workspace with no
+prompt again; see the section for 0.35.0 and 0.35.1 below. [refresh-dec31-9]
+
 In Auto approval mode, the file read, image zoom, content search, glob and directory list tools now
 need manual approval for a path outside the workspace. An ordinary text run with no person declines
 the call. The [tagged scheduler](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/core/coreToolScheduler.ts) makes two exceptions: a host that uses `stream-json` input,
@@ -487,6 +508,44 @@ behavior comes from the pull requests. Runtime behavior is UNVERIFIED. L
   during a turn, the new version can run ([22323](https://github.com/QwenLM/qwen-code/pull/22323)).
   [refresh-dec27-16]
 
+### Qwen Code 0.35.0 and 0.35.1 approvals and background commands [as-of 2026-12-31]
+
+[0.35.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0) is from 2026-12-30 and
+[0.35.1](https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1) from 2026-12-31. Both release notes
+list no breaking change, but the points below change what runs with no question. Runtime behavior is
+UNVERIFIED. L
+
+- *Auto mode reads more with no check (0.35.1).* Ordinary local file reads, searches, directory lists
+  and image crops run outside the workspace with no prompt and no classifier call. The same is true for
+  edits in temporary and scratch folders, and for shell commands that it classifies as read-only. An
+  ordinary write outside the workspace goes to the classifier. The author warns that more local content
+  can enter the conversation. The author also says that network paths, places known to hold credentials,
+  and protected writes still have checks. An `ask` or `deny` rule still applies, so add one for a folder
+  that the agent must not read ([tagged
+  guide](https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/approval-mode.md),
+  [23210](https://github.com/QwenLM/qwen-code/pull/23210)). [refresh-dec31-9]
+- *The TypeScript and Python SDKs ask by default (0.35.1).* With a CLI that supports it, a session with
+  no explicit mode now starts in Ask Permissions, not in Auto. If the program has no permission
+  callback, the SDK refuses each call that would need a person. In the author's test, these calls ran
+  before and were denied after: `node -p`, a new file, a skill, a subagent, an MCP tool and a web fetch.
+  `tools.approvalMode`, an SDK option or a CLI flag still sets the mode. SDK clients of earlier
+  versions, programs that speak `stream-json` themselves, and the Java SDK in a trusted folder stay in
+  Auto ([23178](https://github.com/QwenLM/qwen-code/pull/23178)). [refresh-dec31-10]
+- *A one-shot run waits for background shell commands (0.35.1).* Before, `qwen -p` ended after the
+  answer, killed them and reported success. Now it stays open until its commands exit, and waits
+  10 minutes at most for each one. The clock runs only when the run itself has no other work, and at the
+  limit a busy command is stopped too. The run then writes the name of the command to stderr and keeps
+  the same exit code. A server that the agent leaves on can thus hold a CI job for 10 minutes. `--max-wall-time` limits the
+  whole run ([tagged
+  guide](https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/headless.md),
+  [23198](https://github.com/QwenLM/qwen-code/pull/23198)). [refresh-dec31-11]
+- *Auto-Edit asks before a definition starts programs (0.35.0).* This is for sessions that are not
+  one-shot runs. The mode now asks first in three cases: a subagent definition names an `executor`,
+  `mcpServers` or `hooks`; a subagent gets its own or a different Git worktree; or a skill brings active
+  `hooks` or `allowedTools`. Skills that come with Qwen Code are exempt. A subagent in the background
+  has nobody to ask, and its call is denied. Before, a model could write such a definition and start a
+  program with no prompt ([22339](https://github.com/QwenLM/qwen-code/pull/22339)). [refresh-dec31-12]
+
 ## Kimi Code (Moonshot)
 
 Source (`context.ts`, main) read 2026-09-25 [open-weight-harness, open-weight-f3, open-weight-f4].
@@ -518,6 +577,50 @@ Source (`context.ts`, main) read 2026-09-25 [open-weight-harness, open-weight-f3
     characters or about 25,000 tokens, whichever comes first, in place of 500,000 characters;
     `max_chars` under `[read]` in `config.toml` raises both limits. Built-in tool and subagent
     prompts, and the repeated goal and plan-mode reminders, are shorter.
+
+### Kimi Code 2.12.0 [as-of 2026-12-31]
+
+The [release](https://github.com/MoonshotAI/kimi-code/releases/tag/@moonshot-ai/kimi-code@2.12.0) is
+from 2026-12-30. Two changes can make an existing permission rule miss or match more, and one
+removes a question. Runtime behavior
+is UNVERIFIED. L
+
+- *Images and video go through `Read`.* New sessions have no `ReadMediaFile` tool. If a permission rule
+  or a hook matcher names it, change the name to `Read`. A resumed older session keeps the tool, so keep
+  the old rule too while you still resume such sessions (inference) ([tools
+  page](https://github.com/MoonshotAI/kimi-code/blob/@moonshot-ai/kimi-code@2.12.0/docs/en/reference/tools.md),
+  [6769](https://github.com/MoonshotAI/kimi-code/pull/6769)). [refresh-dec31-13]
+- *`deny` and `ask` rules match more files.* Their wildcards now include dot files, and the rules also
+  check the file that a symbolic link leads to. `deny Write(**)` thus blocks `.github/workflows/`, and a
+  narrower `allow` rule does not reopen it, because `deny` has priority. A file under a `Read` deny rule
+  also disappears from `Grep` and `Glob` results. Other ways to the file stay open: `Bash`, hooks,
+  custom tools and MCP tools ([configuration
+  page](https://github.com/MoonshotAI/kimi-code/blob/@moonshot-ai/kimi-code@2.12.0/docs/en/configuration/config-files.md),
+  [7008](https://github.com/MoonshotAI/kimi-code/pull/7008)). [refresh-dec31-14]
+- *The question before secret files is now off by default.* In earlier versions, Always Ask and Ask When
+  Needed asked before a direct file tool opened a file such as `.env`. Version 2.12.0 puts this behind a
+  new switch, `sensitive_file_guard` under `[permission]`, with the default `false`. A separate hard
+  block still stops `Read`, `Write` and `Edit` on secret files. With `true`, the question comes back,
+  and Ask When Needed also asks before a shell command that names a secret file, for example `cat .env`.
+  It does not find a path that the command builds from a variable (inference). The setting
+  `dangerous_command_guard = false` turns this question off too, and an `allow` rule has priority. The
+  release notes describe only the new shell check ([6405](https://github.com/MoonshotAI/kimi-code/pull/6405), [permission
+  modes](https://github.com/MoonshotAI/kimi-code/blob/@moonshot-ai/kimi-code@2.12.0/docs/en/guides/interaction.md)).
+  [refresh-dec31-15]
+- *A shell command that reaches its time limit moves to the background.* The setting
+  `bash_auto_background_on_timeout` and the parameter `disable_timeout` are gone, so the old choice to
+  kill the command is gone too. `bash_task_timeout_s` sets a limit for background commands.
+  [refresh-dec31-16]
+- *`AgentSwarm` starts slowly.* It starts one subagent, and the second when the first one streams output
+  or stops with an early error. The longest wait is 10 seconds. Then one starts each 700 ms. Before,
+  five started at once. The reason is reuse of the prompt cache, and there is no switch
+  ([7056](https://github.com/MoonshotAI/kimi-code/pull/7056)). [refresh-dec31-17]
+- *`kimi acp` checks the directory.* It does not open an earlier session if the editor gives a directory
+  that is not the session's own. Before, it accepted the request and worked in the old directory
+  ([6925](https://github.com/MoonshotAI/kimi-code/pull/6925)). [refresh-dec31-18]
+- *Fewer device details leave the machine.* Kimi Code no longer sends the device id and host name by
+  itself to a Kimi-compatible endpoint of another provider
+  ([7335](https://github.com/MoonshotAI/kimi-code/pull/7335)). [refresh-dec31-19]
 
 ## DeepSeek Harness (`dsh`, developer preview, MIT)
 

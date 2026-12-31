@@ -2,6 +2,9 @@
 last_checked: 2026-10-31
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://docs.qwencloud.com/developer-guides/speech/realtime-streaming (read 2026-12-31)
+  - https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/client-events (read 2026-12-31)
+  - https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice (read 2026-12-31)
   - https://www.qwencloud.com/models/qwen-audio-3.1-tts-flash (read 2026-10-31)
   - https://docs.qwencloud.com/changelog (read 2026-10-31)
   - https://docs.qwencloud.com/developer-guides/speech/tts-models (read 2026-10-31)
@@ -47,13 +50,15 @@ Qwen-Audio-3.1-TTS-Flash is the Flash tier of generation 3.1 of Alibaba's hosted
 | Reasoning control | none |
 | Price | $0.23 in / $1.87 out per Mtok; QwenCloud price list, international deployment: US$0.23 input and US$1.87 output per million tokens; this is the one Qwen-Audio TTS model billed by tokens, the others bill input characters. Mainland China: US$0.212 and US$1.696. Free quota 1,000,000 tokens. Model page rate limit 180 requests per minute [qwencloud-prices] [qwencloud-page-tts31flash] |
 | Key benchmarks | none recorded |
-| Other benchmarks | none recorded |
+| Other benchmarks | Artificial Analysis Speech Arena Elo (controlled voice leaderboard): 1221 (blind listener votes with the same 8 cloned voices for each model, English; rank 4, 95% interval 1204 to 1238, 1,768 samples, Artificial Analysis Speech Arena, independent) [aa-cv-1231](https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice) |
 | Prompting guides | [docs.qwencloud.com/developer-guides/speech/realtime-streaming](https://docs.qwencloud.com/developer-guides/speech/realtime-streaming); [docs.qwencloud.com/developer-guides/speech/tts-models](https://docs.qwencloud.com/developer-guides/speech/tts-models) |
 | System card | unknown |
 | Model page | [www.qwencloud.com/models/qwen-audio-3.1-tts-flash](https://www.qwencloud.com/models/qwen-audio-3.1-tts-flash) |
 | Card checked | 2026-10-31 |
-| Not found | released: QwenCloud's changelog dates the model 2026-10-12 [qwencloud-changelog]; status: no page read calls the model a preview; ga follows the changelog and the model page; weights: closed; the pages read name no open-weight release of the hosted Qwen-Audio TTS models; context_window: not applicable to a synthesis model; the input limit is in characters (see voice.session_limit); max_output: not published; no output-length cap was found in the pages read; voice.latency: Alibaba publishes no latency figure in the pages read; system_card: none published; benchmarks: no independent result found; Artificial Analysis's text-to-speech leaderboard data read on 2026-10-31 lists 3.1 TTS Plus and 3.0 TTS Plus but not this model [aa-tts-board]; pricing_usd_per_mtok.cached_input: no cached price; billing is by input and output tokens; voice.voices: the count is of distinct voice IDs in the list read; the page does not state a total; SWE-Bench Pro (Scale, public V2): not applicable to a speech synthesis model; no run found; Terminal-Bench 4.0: not applicable to a speech synthesis model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists speech synthesis models on its text-to-speech leaderboard, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech synthesis model; no entry; METR 50% time horizon: not applicable to a speech synthesis model; no entry |
+| Not found | released: QwenCloud's changelog dates the model 2026-10-12 [qwencloud-changelog]; status: no page read calls the model a preview; ga follows the changelog and the model page; weights: closed; the pages read name no open-weight release of the hosted Qwen-Audio TTS models; context_window: not applicable to a synthesis model; the input limit is in characters (see voice.session_limit); max_output: not published; no output-length cap was found in the pages read; voice.latency: Alibaba publishes no latency figure in the pages read; system_card: none published; benchmarks: no maker score; the provider voice board of Artificial Analysis had no row for this model on 2026-10-31 or 2026-12-31 [aa-tts-board]; the controlled voice board has one [aa-cv-1231]; pricing_usd_per_mtok.cached_input: no cached price; billing is by input and output tokens; voice.voices: the count is of distinct voice IDs in the list read; the page does not state a total; SWE-Bench Pro (Scale, public V2): not applicable to a speech synthesis model; no run found; Terminal-Bench 4.0: not applicable to a speech synthesis model; no run found; Artificial Analysis Intelligence Index: not applicable; Artificial Analysis lists speech synthesis models on its text-to-speech leaderboard, not in this index; Artificial Analysis Coding Agent Index: not applicable to a speech synthesis model; no entry; METR 50% time horizon: not applicable to a speech synthesis model; no entry |
 <!-- card:end -->
+
+[as-of 2026-12-31] [Qwen-Audio-4-TTS](qwen-audio-4-tts.md) is the next generation. This model is still sold.
 
 ## How to instruct it
 
@@ -67,13 +72,15 @@ There is no system prompt. A synthesis task has three parts that shape the resul
 
 Alibaba recommends that `instruction` names the synthesis language and the effect you want. The language of the instruction must match the language of the text. The guide's example asks, in Chinese, for Dutch speech with every word said slowly [qwencloud-tts-guide].
 
+[as-of 2026-12-31] The guide now gives a limit of 100 characters for `instruction`. The service cuts off the rest, and one Chinese character counts as two. The read of 2026-10-31 did not record this limit [tts-guide-1231].
+
 ### Reasoning and effort
 
 None. The model has no reasoning control.
 
 ### Output: format, length, tone
 
-`format` is `pcm`, `wav`, `mp3` (default) or `opus`. `sample_rate` is 8000, 16000, 22050 (default), 24000, 44100 or 48000 Hz. `bit_rate` (6 to 510 kbps) applies to mp3 and opus. `volume` runs from 0 to 100 (default 50), and `rate` and `pitch` from 0.5 to 2.0 (default 1.0). `seed` (0 to 65535) gives the same result for the same model version, text, voice and settings. `word_timestamp_enabled` returns word timings in streaming mode, for cloned voices and some system voices [qwencloud-tts-events].
+`format` is `pcm`, `wav`, `mp3` (default) or `opus`. `sample_rate` is 8000, 16000, 22050 (default), 24000, 44100 or 48000 Hz. `bit_rate` (6 to 510 kbps) applies to mp3 and opus. `volume` runs from 0 to 100 (default 50), and `rate` and `pitch` from 0.5 to 2.0 (default 1.0). `seed` (0 to 65535, default 0) makes results similar when nothing else in the request and no model version changes; [as-of 2026-12-31] the reference says that it does not guarantee the same audio, and that the length can differ [tts-events-1231]. `word_timestamp_enabled` returns word timings in streaming mode, for cloned voices and some system voices [qwencloud-tts-events].
 
 `enable_aigc_tag` embeds an AIGC watermark in wav, mp3 or opus output. It is off by default, and two fields set the propagator and the propagation id [qwencloud-tts-events].
 
@@ -128,7 +135,9 @@ Alibaba has published no system card or model card. The pages read describe the 
 
 ## Behaviour observed in practice
 
-No independent measurement was found. Artificial Analysis's text-to-speech leaderboard data (read 2026-10-31) lists the Plus tiers of 3.1 and 3.0 but not this model [aa-tts-board]. No practitioner report was found.
+[as-of 2026-12-31] The controlled-voice board of Artificial Analysis now has this model: Elo 1221 (95% interval 1204 to 1238) from 1,768 samples, rank 4. Blind listeners compare models that speak English with the same 8 cloned voices. The Plus tier has 1214 (1200 to 1228), so the board shows no clear difference between the tiers. [Qwen-Audio-4-TTS](qwen-audio-4-tts.md) leads with 1274 (1255 to 1293) (M) [aa-cv-1231].
+
+On 2026-10-31, no independent measurement was found. Artificial Analysis's text-to-speech leaderboard data (read 2026-10-31) lists the Plus tiers of 3.1 and 3.0 but not this model [aa-tts-board]. No practitioner report was found.
 
 ## Benchmarks
 
@@ -153,3 +162,6 @@ None. Alibaba's pages give no scores.
 - [qwencloud-voice-cloning] https://docs.qwencloud.com/developer-guides/speech/voice-cloning (kind L, read 2026-10-31)
 - [qwencloud-prices] https://docs.qwencloud.com/developer-guides/getting-started/model-prices (kind L, read 2026-10-31)
 - [aa-tts-board] https://artificialanalysis.ai/text-to-speech/leaderboard (kind M, read 2026-10-31)
+- [tts-guide-1231] https://docs.qwencloud.com/developer-guides/speech/realtime-streaming (kind L, read 2026-12-31)
+- [tts-events-1231] https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/client-events (kind L, read 2026-12-31)
+- [aa-cv-1231] https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice (kind M, read 2026-12-31)

@@ -1,0 +1,239 @@
+{
+  "scope": {
+    "read_date": "2026-12-31",
+    "repository_commit": "e543e3f",
+    "read_scope": "Releases since the December 30 sweep, new papers, two new Alibaba voice models, and Alibaba's retirement notices. Only the 25 ledger claims and the two new model files received a complete check. No older page was read in full, so no older review date moved.",
+    "coverage_limit": "Release screening used headings, dates and excerpts. Full release coverage, runtime behavior and account access remain UNVERIFIED; no model or harness was run and no audio was made. The discovery command could not parse the OpenAI changelog; it was read by hand, and no entry of December 29 to 31 was found. The Cohere, IBM, LM Studio, MLX-LM, Oracle, Portkey, Replicate, Requesty and Snowflake pages still have no full check since October."
+  },
+  "coverage_sources": [
+    {
+      "urls": [
+        "https://platform.claude.com/docs/en/release-notes/overview.md",
+        "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+        "https://developers.openai.com/api/docs/changelog.md",
+        "https://developers.openai.com/api/docs/deprecations.md",
+        "https://openai.com/news/rss.xml",
+        "https://www.anthropic.com/news",
+        "https://www.anthropic.com/engineering",
+        "https://aistudio.google.com/docs/changelog.md",
+        "https://docs.grok.com/developers/release-notes.md",
+        "https://api-docs.deepseek.com/updates",
+        "https://docs.mistral.ai/resources/release-notes",
+        "https://docs.z.ai/release-notes/new-released.md",
+        "https://platform.minimax.io/docs/release-notes/models.md",
+        "https://elevenlabs.io/docs/changelog.md",
+        "https://docs.cohere.com/v2/changelog",
+        "https://platform.kimi.ai/docs/platform-changelog.md",
+        "https://platform.kimi.ai/docs/hosted-agents/changelog.md",
+        "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+        "https://openrouter.ai/api/v1/models",
+        "https://ai-gateway.vercel.sh/v1/models",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+        "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+        "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+        "https://docs.together.ai/docs/changelog.md",
+        "https://docs.fireworks.ai/updates/changelog.md",
+        "https://inference-docs.cerebras.ai/support/change-log.md",
+        "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+        "https://developers.cloudflare.com/changelog/rss/index.xml",
+        "https://console.groq.com/docs/changelog.md",
+        "https://openrouter.ai/blog/",
+        "https://vercel.com/atom",
+        "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+        "https://blog.modelcontextprotocol.io/index.xml",
+        "https://cursor.com/changelog",
+        "https://kiro.dev/changelog/cli/",
+        "https://ampcode.com/chronicle",
+        "https://docs.devin.ai/release-notes/2026.md",
+        "https://docs.factory.com/changelog/release-notes.md",
+        "https://antigravity.google/changelog",
+        "https://github.blog/changelog/feed/",
+        "https://learn.chatgpt.com/docs/changelog"
+      ],
+      "read_scope": "Model, provider, gateway and harness changelogs: headings and excerpts, searched for dates from December 29. The new models with a file here come from Alibaba only. Leads with no text here: Fireworks' preview of Muse Spark Open in an ultra-fast tier (2026-12-29), Vercel's audited zero data retention for Kimi K3.2 Flash (2026-12-30), Antigravity CLI 1.6.5 and 1.6.6, and Devin's notes of December 30."
+    },
+    {
+      "urls": [
+        "https://api.github.com/repos/anthropics/claude-code/releases?per_page=12",
+        "https://api.github.com/repos/openai/codex/releases?per_page=12",
+        "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=12",
+        "https://api.github.com/repos/github/copilot-cli/releases?per_page=12",
+        "https://api.github.com/repos/anomalyco/opencode/releases?per_page=12",
+        "https://api.github.com/repos/earendil-works/pi/releases?per_page=12",
+        "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=12",
+        "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=12",
+        "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=12",
+        "https://api.github.com/repos/openai/openai-agents-js/releases?per_page=12",
+        "https://api.github.com/repos/openai/openai-python/releases?per_page=12",
+        "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=12",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=12",
+        "https://api.github.com/repos/anthropics/claude-agent-sdk-typescript/releases?per_page=12",
+        "https://api.github.com/repos/cline/cline/releases?per_page=12",
+        "https://api.github.com/repos/Kilo-Org/kilocode/releases?per_page=12",
+        "https://api.github.com/repos/RooCodeInc/Roo-Code/releases?per_page=12",
+        "https://api.github.com/repos/Aider-AI/aider/releases?per_page=12",
+        "https://api.github.com/repos/charmbracelet/crush/releases?per_page=12",
+        "https://api.github.com/repos/zed-industries/zed/releases?per_page=12",
+        "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=12",
+        "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=12",
+        "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=12",
+        "https://api.github.com/repos/aaif-goose/goose/releases?per_page=12",
+        "https://api.github.com/repos/can1357/oh-my-pi/releases?per_page=12",
+        "https://api.github.com/repos/huggingface/transformers/releases?per_page=12",
+        "https://api.github.com/repos/sgl-project/sglang/releases?per_page=12",
+        "https://api.github.com/repos/vllm-project/vllm/releases?per_page=12",
+        "https://api.github.com/repos/ollama/ollama/releases?per_page=12",
+        "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=12",
+        "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=12",
+        "https://api.github.com/repos/livekit/agents/releases?per_page=12",
+        "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=12",
+        "https://api.github.com/repos/BerriAI/litellm/releases?per_page=12",
+        "https://api.github.com/repos/openai/plugins/releases?per_page=12",
+        "https://api.github.com/repos/google/adk-python/releases?per_page=12",
+        "https://api.github.com/repos/microsoft/agent-framework/releases?per_page=12"
+      ],
+      "read_scope": "Harness, SDK, runtime and gateway release lists, including previews, searched for dates from December 29. Leads with no text here: openai-python 3.77.0, Copilot CLI previews 1.0.130-17 to -20, OpenCode cli-rs-v0.1.0-preview.11 and LiteLLM 1.117.0-rc.1."
+    },
+    {
+      "urls": [
+        "https://openrouter.ai/api/v1/models"
+      ],
+      "read_scope": "End dates in the model list. Leads with no text here: codestral-2508 and phi-4 (2026-12-31), claude-opus-4.1 (2027-01-08), gpt-4.1-mini (2027-01-14), qwen3.8-2.4t-a95b (2027-01-19), kimi-k2.5 (2027-01-26), gemini-3.7-flash and gemini-3.6-flash (2027-01-28), gpt-5 and gpt-5-nano (2027-02-09)."
+    },
+    {
+      "urls": [
+        "https://docs.qwencloud.com/changelog",
+        "https://docs.qwencloud.com/changelog/models",
+        "https://docs.qwencloud.com/llms.txt",
+        "https://www.qwencloud.com/models/qwen-audio-4-live",
+        "https://www.qwencloud.com/models/qwen-audio-4-tts",
+        "https://www.qwencloud.com/models/qwen-audio-4-asr",
+        "https://www.qwencloud.com/models/qwen-audio-4-asr-streaming",
+        "https://www.qwencloud.com/models/qwen-image-3.5",
+        "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+        "https://www.alibabacloud.com/help/en/model-studio/models",
+        "https://www.alibabacloud.com/help/en/model-studio/model-depreciation",
+        "https://www.alibabacloud.com/help/en/model-studio/realtime",
+        "https://www.alibabacloud.com/help/en/model-studio/qwen-tts",
+        "https://www.alibabacloud.com/help/en/model-studio/qwen-speech-recognition",
+        "https://docs.qwencloud.com/models/qwen-audio-4-live",
+        "https://docs.qwencloud.com/models/qwen-audio-4-tts",
+        "https://docs.qwencloud.com/models/qwen-audio-4-asr",
+        "https://docs.qwencloud.com/models/qwen-audio-4-asr-streaming",
+        "https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live",
+        "https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events",
+        "https://docs.qwencloud.com/api-reference/qwen-audio-live/server-events",
+        "https://docs.qwencloud.com/api-reference/qwen-audio-live/overview",
+        "https://docs.qwencloud.com/api-reference/qwen-audio-live/websocket-access",
+        "https://docs.qwencloud.com/api-reference/qwen-audio-live/webrtc-access",
+        "https://docs.qwencloud.com/api-reference/qwen-audio-live/aoq-access",
+        "https://docs.qwencloud.com/developer-guides/getting-started/model-prices",
+        "https://docs.qwencloud.com/developer-guides/speech/tts-models",
+        "https://docs.qwencloud.com/developer-guides/speech/realtime-streaming",
+        "https://docs.qwencloud.com/developer-guides/speech/audio-generation",
+        "https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/client-events",
+        "https://docs.qwencloud.com/developer-guides/speech/voice-list/qwen-audio-tts",
+        "https://docs.qwencloud.com/developer-guides/speech/voice-cloning",
+        "https://docs.qwencloud.com/developer-guides/speech/voice-design",
+        "https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live",
+        "https://docs.qwencloud.com/changelog/model-deprecations/2345",
+        "https://docs.qwencloud.com/changelog/model-deprecations/2353",
+        "https://docs.qwencloud.com/changelog/model-deprecations/qwen3.5-legacy-models",
+        "https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/websocket-api",
+        "https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/aoq-access",
+        "https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/server-events",
+        "https://docs.qwencloud.com/api-reference/speech-synthesis/voice-cloning/http-api",
+        "https://docs.qwencloud.com/developer-guides/administration/rate-limits",
+        "https://docs.qwencloud.com/changelog/model-deprecation",
+        "https://docs.qwencloud.com/changelog/model-deprecations/old-models",
+        "https://www.alibabacloud.com/help/en/model-studio/non-realtime-tts-user-guide"
+      ],
+      "read_scope": "Alibaba's pages for the new voice models, their price list, limits, model list and retirement notices. The image model qwen-image-3.5 and the macaron-v1.1 models in the changelog have no text here."
+    },
+    {
+      "urls": [
+        "https://artificialanalysis.ai/text-to-speech/leaderboard/provider-voice",
+        "https://artificialanalysis.ai/text-to-speech/leaderboard/controlled-voice",
+        "https://artificialanalysis.ai/speech-to-speech"
+      ],
+      "read_scope": "The two text-to-speech boards were read in a browser, in the default English view. For speech-to-speech, only the page data was read; it has no row for Qwen-Audio-4-Live."
+    },
+    {
+      "urls": [
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.35.1/docs/users/features/approval-mode.md",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.35.1/docs/users/features/headless.md",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.35.1/packages/core/src/permissions/autoMode.ts",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.35.1/packages/sdk-typescript/README.md",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.35.1/packages/sdk-python/README.md",
+        "https://raw.githubusercontent.com/QwenLM/qwen-code/v0.35.1/docs/users/features/skills.md",
+        "https://raw.githubusercontent.com/MoonshotAI/kimi-code/%40moonshot-ai/kimi-code%402.12.0/apps/kimi-code/CHANGELOG.md",
+        "https://raw.githubusercontent.com/MoonshotAI/kimi-code/%40moonshot-ai/kimi-code%402.12.0/docs/en/reference/tools.md",
+        "https://raw.githubusercontent.com/MoonshotAI/kimi-code/%40moonshot-ai/kimi-code%402.12.0/docs/en/reference/kimi-acp.md",
+        "https://raw.githubusercontent.com/MoonshotAI/kimi-code/%40moonshot-ai/kimi-code%402.12.0/docs/en/customization/hooks.md",
+        "https://raw.githubusercontent.com/MoonshotAI/kimi-code/%40moonshot-ai/kimi-code%402.12.0/docs/en/configuration/config-files.md",
+        "https://raw.githubusercontent.com/MoonshotAI/kimi-code/%40moonshot-ai/kimi-code%402.12.0/docs/en/guides/interaction.md"
+      ],
+      "read_scope": "Tagged guides and source files of Qwen Code 0.35.1 and Kimi Code 2.12.0, read for the changes in the ledger. No file was executed."
+    },
+    {
+      "urls": [
+        "https://github.com/QwenLM/qwen-code/pull/23178",
+        "https://github.com/QwenLM/qwen-code/pull/23210",
+        "https://github.com/QwenLM/qwen-code/pull/23198",
+        "https://github.com/QwenLM/qwen-code/pull/22339",
+        "https://github.com/QwenLM/qwen-code/pull/22863",
+        "https://github.com/QwenLM/qwen-code/pull/23019",
+        "https://github.com/QwenLM/qwen-code/pull/22829",
+        "https://github.com/MoonshotAI/kimi-code/pull/6769",
+        "https://github.com/MoonshotAI/kimi-code/pull/6908",
+        "https://github.com/MoonshotAI/kimi-code/pull/7056",
+        "https://github.com/MoonshotAI/kimi-code/pull/6925",
+        "https://github.com/MoonshotAI/kimi-code/pull/7504",
+        "https://github.com/MoonshotAI/kimi-code/pull/6921",
+        "https://github.com/MoonshotAI/kimi-code/pull/6774",
+        "https://github.com/MoonshotAI/kimi-code/pull/7008",
+        "https://github.com/MoonshotAI/kimi-code/pull/6405",
+        "https://github.com/MoonshotAI/kimi-code/pull/7335"
+      ],
+      "read_scope": "Pull requests of the two releases. The release lists were also searched for later changes that undo them; none was found."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/list/cs.SE/new",
+        "https://arxiv.org/list/cs.CL/new",
+        "https://arxiv.org/list/cs.AI/new",
+        "https://arxiv.org/list/cs.CR/new",
+        "https://arxiv.org/list/cs.MA/new"
+      ],
+      "read_scope": "Titles in the lists of December 31 (347 new titles). One paper was read in full. Leads with no text here: 2612.47866, 2612.47898, 2612.48064, 2612.48807, 2612.48915 and 2612.49041."
+    },
+    {
+      "urls": [
+        "https://arxiv.org/html/2612.47484v1"
+      ],
+      "read_scope": "The full paper, for section 10.14 of the page on agent evaluation."
+    }
+  ],
+  "unread": [
+    {
+      "url": "https://docs.qwencloud.com/api-reference/speech-synthesis/qwen-audio-tts/model-access",
+      "reason": "The page gives 404. Our 3.1 files cite it, read on 2026-10-31.",
+      "read_instead": "The websocket-api and aoq-access pages in the same folder"
+    },
+    {
+      "url": "https://docs.qwencloud.com/developer-guides/speech/non-realtime-speech-synthesis",
+      "reason": "The page gives 404.",
+      "read_instead": "The Model Studio guide for non-realtime speech synthesis"
+    },
+    {
+      "url": "https://docs.qwencloud.com/developer-guides/speech/speech-synthesis-best-practices",
+      "reason": "The page gives 404.",
+      "read_instead": null
+    },
+    {
+      "url": "https://www.alibabacloud.com/en/notice/detail?id=2345",
+      "reason": "The notice shows no text without scripts.",
+      "read_instead": "The QwenCloud copy of notice 2345 and the Model Studio lifecycle page"
+    }
+  ]
+}

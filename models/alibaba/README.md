@@ -2,6 +2,15 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-31)
+  - https://docs.qwencloud.com/changelog/model-deprecations/2345 (read 2026-12-31)
+  - https://docs.qwencloud.com/changelog/model-deprecations/qwen3.5-legacy-models (read 2026-12-31)
+  - https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live (read 2026-12-31)
+  - https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events (read 2026-12-31)
+  - https://docs.qwencloud.com/developer-guides/speech/tts-models (read 2026-12-31)
+  - https://docs.qwencloud.com/developer-guides/getting-started/model-prices (read 2026-12-31)
+  - https://docs.qwencloud.com/models/qwen-audio-4-asr (read 2026-12-31)
+  - https://docs.qwencloud.com/models/qwen-audio-4-asr-streaming (read 2026-12-31)
   - https://docs.qwencloud.com/changelog (read 2026-12-20)
   - https://www.qwencloud.com/models/qwen4-max (read 2026-12-20)
   - https://huggingface.co/Qwen/Qwen4-35B-A3B/raw/main/README.md (read 2026-12-20)
@@ -137,9 +146,9 @@ sources:
 Qwen is Alibaba's model line. Some models are served only through Alibaba's API (the Max, Plus, hosted Flash
 and Omni models) and some are published as open weights (the open 2.4T, 27B and 35B-A3B models, Flash-Next
 and Coder-Next). Alibaba runs the hosted service as QwenCloud, the international edition of Alibaba
-Cloud Model Studio. This file holds what is true across the Qwen models in this library ([as-of 2026-12-22] 26 model files with the
+Cloud Model Studio. This file holds what is true across the Qwen models in this library ([as-of 2026-12-31] 28 model files with the
 CosyVoice models); each model file says only what differs for its model. Everything here was read on 2026-10-03, except
-the text tagged [as-of 2026-10-31] or [as-of 2026-12-22].
+the text tagged [as-of 2026-10-31], [as-of 2026-12-22] or [as-of 2026-12-31].
 
 ## Models and lineage
 
@@ -157,11 +166,13 @@ the text tagged [as-of 2026-10-31] or [as-of 2026-12-22].
 | Qwen Omni | 3.5 | [Qwen3.5-Omni-Flash](qwen3.5-omni-flash.md) | closed, hosted; text, image, audio and video in, text and speech out; no thinking mode [qwencloud-page-35omni-flash] |
 | Qwen Omni Realtime | 3.8 | [Qwen3.8-Omni-Flash-Realtime](qwen3.8-omni-flash-realtime.md) | closed, hosted; realtime audio and video in, speech and text out over WebSocket, WebRTC and AOQ; Alibaba calls it full-duplex [qwencloud-page-38rt] |
 | Qwen Omni Realtime | 3.5 | [Qwen3.5-Omni-Plus-Realtime](qwen3.5-omni-plus-realtime.md) | closed, hosted; the Plus tier; the Flash tier's realtime endpoint is covered in the Qwen3.5-Omni-Flash file [qwencloud-page-35plus-rt] |
+| Qwen Audio Live | 4 | [Qwen-Audio-4-Live](qwen-audio-4-live.md) | [as-of 2026-12-31] `qwen-audio-4-live`, closed, hosted; full duplex by default; the user's tasks go to your application, to a Responses API model, or nowhere; standby at half price; cloned voices; 2026-12-30 [qc-changelog-1231] [qc-live-1231] |
 | Qwen Audio Live | 3.1 | [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) | [as-of 2026-12-22] `qwen-audio-3.1-live`, hosted voice that hands work to a backend (the application, or a Responses API model); full duplex needs `qwen-audio-4.0-realtime-preview` as the speaking model with `turn_detection.type` set to `duplex` [qc-live-events-1222]; a press report calls it a preview, and the QwenCloud guide read gives no such label; 2026-11-23 [qc-changelog-1222] [qc-live-1222] [dataconomy-live] |
 | Qwen Audio Realtime | 3.1 | [Qwen-Audio-3.1-Realtime-Plus](qwen-audio-3.1-realtime-plus.md) | closed, hosted; audio and text in, speech and text out; full-duplex per Alibaba; 2026-09-20 [qwencloud-page-audio31] |
 | Qwen Audio Realtime | 3.0 | [Qwen-Audio-3.0-Realtime-Plus](qwen-audio-3.0-realtime-plus.md) | closed, hosted; 2026-08-10 [qwencloud-page-audio30plus] |
 | Qwen Audio Realtime Flash | 3.1 | [Qwen-Audio-3.1-Realtime-Flash](qwen-audio-3.1-realtime-flash.md) | [as-of 2026-10-31] closed, hosted; the lower-cost tier, 2026-10-27; 262K context; the one Qwen-Audio realtime model on which tools and web search run together [qwencloud-changelog-1031] [qwencloud-page-audio31flash] |
 | Qwen Audio Realtime Flash | 3.0 | [Qwen-Audio-3.0-Realtime-Flash](qwen-audio-3.0-realtime-flash.md) | closed, hosted; the lower-cost tier, same date [qwencloud-page-audio30flash] |
+| Qwen Audio TTS | 4 | [Qwen-Audio-4-TTS](qwen-audio-4-tts.md) | [as-of 2026-12-31] closed, hosted speech synthesis in one tier, 2026-12-30; the direction controls of 3.1 plus a target duration, word emphasis and `language_hints` for dialect and accent; a voice actor model [qc-changelog-1231] [qc-tts-models-1231] |
 | Qwen Audio TTS Plus | 3.1 | [Qwen-Audio-3.1-TTS-Plus](qwen-audio-3.1-tts-plus.md) | [as-of 2026-10-31] closed, hosted speech synthesis, 2026-10-21; free-text `instruction` and inline emotion and nonverbal tags; a voice actor model [qwencloud-changelog-1031] [qwencloud-tts-guide-1031] |
 | Qwen Audio TTS Flash | 3.1 | [Qwen-Audio-3.1-TTS-Flash](qwen-audio-3.1-tts-flash.md) | [as-of 2026-10-31] closed, hosted speech synthesis, 2026-10-12; the low-latency tier, with the same direction controls; a voice actor model [qwencloud-changelog-1031] [qwencloud-tts-guide-1031] |
 | Qwen Coder | 3 | [Qwen3-Coder-Next](qwen3-coder-next.md) | open weights; QwenCloud announced 2026-10-10 for hosted retirement [qwencloud-page-coder] |
@@ -181,7 +192,9 @@ the replacement for retiring omni models [qwencloud-omni-models] [qwencloud-old-
 of 2026-10-10 retire Qwen3.6-Max-Preview, older Qwen3-Max, Qwen3-VL, Qwen3-Omni-Flash and Qwen3-Coder-Plus models and others;
 none of the previous-generation models above is on them [qwencloud-mainline-notice] [qwencloud-snapshot-notice] [qwencloud-old-models-notice].
 
-**Open-weight speech synthesis.** Alibaba's Qwen team released the Qwen3-TTS series on 2026-01-22. Only two of its five models take an instruction: the 1.7B VoiceDesign model and the 1.7B CustomVoice model. The 0.6B CustomVoice model and the two Base (cloning) models take none, so they have no file [qwen3tts-gh]. [as-of 2026-10-31] The hosted Qwen-Audio TTS line takes a free-text `instruction` and inline emotion and nonverbal tags on its 3.1 and 3.0 models, so it meets the voice actor definition. Its current generation, 3.1 (Plus and Flash), has files. The 3.0 Plus and Flash models, the previous generation, are still sold and have no file yet; they were not read in depth. Qwen-Audio-3.1-TTS-Next (`qwen-audio-3.1-tts-next`, 2026-10-22) is an audio-generation model: one prompt makes speech, sound effects, ambient sound and music together, in Chinese and English, with up to three reference clips. Its prompt can direct delivery (whisper, surprise, pauses), but it is a different kind of model from the TTS line and has no file; a candidate [qwencloud-tts-models-1031] [qwencloud-tts-guide-1031] [qwencloud-audiogen-1031] [qwencloud-page-tts31next]. The hosted Qwen3-TTS-Instruct-Flash, -VD and -VC models are closed, hosted speech models. They were read only for the API facts below, so they have no file. CosyVoice 1.0 (2024) is older than two generations and has no file [ali-doc-tts].
+[as-of 2026-12-31] **The old bare names end on 2027-03-01.** Requests to `qwen-max`, `qwen-plus`, `qwen-flash` and `qwen-long` fail from that date, and so do requests to `qwen3-coder-flash`, `qwen3-omni-flash`, `qwen3.5-flash`, `qwen3.5-27b` and `qwen3.5-35b-a3b`. `qwen3.5-plus` and `qwen3.5-397b-a17b` end earlier, on 2027-01-19. No model with a file here is on these two lists. The [provider page](../../providers/alibaba-model-studio.md) gives the replacements that Alibaba names [qc-retire-1231] [qc-retire35-1231].
+
+**Open-weight speech synthesis.** Alibaba's Qwen team released the Qwen3-TTS series on 2026-01-22. Only two of its five models take an instruction: the 1.7B VoiceDesign model and the 1.7B CustomVoice model. The 0.6B CustomVoice model and the two Base (cloning) models take none, so they have no file [qwen3tts-gh]. [as-of 2026-10-31] The hosted Qwen-Audio TTS line takes a free-text `instruction` and inline emotion and nonverbal tags on its 3.1 and 3.0 models, so it meets the voice actor definition. Generation 3.1 (Plus and Flash) has files, and so does [as-of 2026-12-31] its successor, [Qwen-Audio-4-TTS](qwen-audio-4-tts.md) [qc-changelog-1231]. The 3.0 Plus and Flash models, the previous generation, are still sold and have no file yet; they were not read in depth. Qwen-Audio-3.1-TTS-Next (`qwen-audio-3.1-tts-next`, 2026-10-22) is an audio-generation model: one prompt makes speech, sound effects, ambient sound and music together, in Chinese and English, with up to three reference clips. Its prompt can direct delivery (whisper, surprise, pauses), but it is a different kind of model from the TTS line and has no file; a candidate [qwencloud-tts-models-1031] [qwencloud-tts-guide-1031] [qwencloud-audiogen-1031] [qwencloud-page-tts31next]. The hosted Qwen3-TTS-Instruct-Flash, -VD and -VC models are closed, hosted speech models. They were read only for the API facts below, so they have no file. CosyVoice 1.0 (2024) is older than two generations and has no file [ali-doc-tts].
 
 **How the line got here** (dates are those on the sources named):
 
@@ -240,7 +253,7 @@ affiliates pass US$50 million in revenue in any twelve months [hf-max-license]. 
 for any Model as a Service or AI Work Assistant business with no revenue threshold in the text read
 [hf-flash-next-license]. Internal use is carved out in both.
 
-**The realtime and voice line.** Alibaba sells speech-to-speech models as two families of single models, both read on 2026-10-03 from QwenCloud's pages, [as-of 2026-12-22] and as the [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) service, which puts a speaking model in front of a backend [qc-live-1222]. The Omni realtime models (`qwen3.5-omni-plus-realtime` and `qwen3.5-omni-flash-realtime`, 2026-03; `qwen3.8-omni-flash-realtime`, 2026-09-21) take audio, images and video. The Qwen-Audio realtime models (`qwen-audio-3.0-realtime-plus` and `-flash`, 2026-08-10; `qwen-audio-3.1-realtime-plus`, 2026-09-20; [as-of 2026-10-31] `qwen-audio-3.1-realtime-flash`, 2026-10-27 [qwencloud-changelog-1031]) take audio and text, and Alibaba names them for voice assistants and customer service. The older `qwen3-omni-flash-realtime` and Alibaba's live-translation models (`qwen3.8-livetranslate-flash-realtime` and earlier) have no file: the first is older than two generations, and the translation models are built for interpretation, not conversation. Qwen-Audio ASR models, the hosted CosyVoice models and Fun-ASR synthesise or transcribe speech and have no file either [qwencloud-changelog] [qwencloud-s2s-models]. [as-of 2026-10-31] The hosted Qwen-Audio TTS models are the exception described above.
+**The realtime and voice line.** Alibaba sells speech-to-speech models as two families of single models, both read on 2026-10-03 from QwenCloud's pages, [as-of 2026-12-22] and as the [Qwen-Audio-3.1-Live](qwen-audio-3.1-live.md) service, which puts a speaking model in front of a backend [qc-live-1222]. [as-of 2026-12-31] [Qwen-Audio-4-Live](qwen-audio-4-live.md) is the next generation of that service, and it can also run with no backend [qc-live-1231]. The Omni realtime models (`qwen3.5-omni-plus-realtime` and `qwen3.5-omni-flash-realtime`, 2026-03; `qwen3.8-omni-flash-realtime`, 2026-09-21) take audio, images and video. The Qwen-Audio realtime models (`qwen-audio-3.0-realtime-plus` and `-flash`, 2026-08-10; `qwen-audio-3.1-realtime-plus`, 2026-09-20; [as-of 2026-10-31] `qwen-audio-3.1-realtime-flash`, 2026-10-27 [qwencloud-changelog-1031]) take audio and text, and Alibaba names them for voice assistants and customer service. The older `qwen3-omni-flash-realtime` and Alibaba's live-translation models (`qwen3.8-livetranslate-flash-realtime` and earlier) have no file: the first is older than two generations, and the translation models are built for interpretation, not conversation. Qwen-Audio ASR models, the hosted CosyVoice models and Fun-ASR synthesise or transcribe speech and have no file either [qwencloud-changelog] [qwencloud-s2s-models]. [as-of 2026-10-31] The hosted Qwen-Audio TTS models are the exception described above. [as-of 2026-12-31] Two speech recognition models arrived with the new voice models on 2026-12-30: `qwen-audio-4-asr` for recordings (US$0.00003 per second in Singapore) and `qwen-audio-4-asr-streaming` for live audio (US$0.00005). Both can label speakers; for the streaming model, the docs page marks this as by invitation. They have no file, because they do not speak [qc-changelog-1231] [qc-prices-1231] [qc-asr-1231] [qc-asrs-1231].
 
 ## API surface
 
@@ -388,7 +401,7 @@ give the location: the region is where requests are received and data is stored,
 
 **Realtime API.** The Omni and Qwen-Audio realtime models share one WebSocket endpoint, `wss://maas.qwencloudapi.com/api-ws/v1/realtime?model=<id>`, with a bearer key and OpenAI-style events (`session.update`, `input_audio_buffer.append`, `response.audio.delta`). The Omni and Qwen-Audio realtime models also run over WebRTC and AOQ, a QUIC-based transport whose client platforms are Android, iOS and HarmonyOS. The guide says WebRTC access is by allowlist only. Audio is PCM, 16 kHz in and 24 kHz out. Turn detection is `server_vad`, `semantic_vad` (Omni) or `smart_turn` (Qwen-Audio), or manual. A Qwen-Audio realtime call needs a Singapore-region key. Billing for these models is per token with separate audio, text and image rates; each page lists its own [qwencloud-rt-overview] [qwencloud-rt-guide] [qwencloud-audio-guide].
 
-[as-of 2026-12-22] Qwen-Audio-Live is different. It uses the path `/api-ws/v1/live`, with `session.input_audio.append` and `session.output_audio.delta`, and is billed per second of session; the old `/api-ws/v1/realtime` path still works for it but is no longer maintained. QwenCloud offers it in Singapore and Beijing [qc-live-1222] [qc-prices-1222].
+[as-of 2026-12-22] Qwen-Audio-Live is different. It uses the path `/api-ws/v1/live`, with `session.input_audio.append` and `session.output_audio.delta`, and is billed per second of session; the old `/api-ws/v1/realtime` path still works for it but is no longer maintained. QwenCloud offers it in Singapore and Beijing [qc-live-1222] [qc-prices-1222]. [as-of 2026-12-31] `qwen-audio-4-live` uses the same path and unit of price. Its delegation events are different, so a 3.1 client needs changes [qc-live-events-1231].
 
 **Open-weight speech synthesis.** Qwen3-TTS runs from the `qwen-tts` Python package or from vLLM-Omni, with weights on Hugging Face and ModelScope. CosyVoice runs from the FunAudioLLM/CosyVoice repository (Python, vLLM, TensorRT-LLM, FastAPI and gRPC). Alibaba Cloud Model Studio also hosts speech models of both names: `qwen3-tts-instruct-flash`, `qwen3-tts-vd-2026-01-26`, `qwen3-tts-vc-2026-01-22` and `qwen3-tts-flash` in the Singapore and Beijing regions, and `cosyvoice-v3-plus`, `cosyvoice-v3-flash`, `cosyvoice-v3.5-plus` and `cosyvoice-v3.5-flash` in Beijing. The pages read do not say that a hosted model is the open weights [qwen3tts-gh] [ali-doc-tts] [ali-doc-vd] [cosy-gh].
 
@@ -724,3 +737,15 @@ Sources added for the text tagged [as-of 2026-12-22] (read 2026-12-22; L unless 
 - [hf-api-qwen4-35b] https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B
 - [vllm-qwen4-35b] https://recipes.vllm.ai/Qwen/Qwen4-35B-A3B
 - [sglang-qwen4-35b] https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B
+
+Sources added for the text tagged [as-of 2026-12-31] (read 2026-12-31; all L):
+
+- [qc-changelog-1231] https://docs.qwencloud.com/changelog/models
+- [qc-retire-1231] https://docs.qwencloud.com/changelog/model-deprecations/2345
+- [qc-retire35-1231] https://docs.qwencloud.com/changelog/model-deprecations/qwen3.5-legacy-models
+- [qc-live-1231] https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live
+- [qc-live-events-1231] https://docs.qwencloud.com/api-reference/qwen-audio-live/client-events
+- [qc-tts-models-1231] https://docs.qwencloud.com/developer-guides/speech/tts-models
+- [qc-prices-1231] https://docs.qwencloud.com/developer-guides/getting-started/model-prices
+- [qc-asr-1231] https://docs.qwencloud.com/models/qwen-audio-4-asr
+- [qc-asrs-1231] https://docs.qwencloud.com/models/qwen-audio-4-asr-streaming

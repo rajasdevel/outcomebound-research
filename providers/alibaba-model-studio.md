@@ -3,6 +3,16 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://docs.qwencloud.com/changelog/models (read 2026-12-31)
+  - https://docs.qwencloud.com/changelog/model-deprecation (read 2026-12-31)
+  - https://docs.qwencloud.com/changelog/model-deprecations/2345 (read 2026-12-31)
+  - https://docs.qwencloud.com/changelog/model-deprecations/2353 (read 2026-12-31)
+  - https://docs.qwencloud.com/changelog/model-deprecations/qwen3.5-legacy-models (read 2026-12-31)
+  - https://www.alibabacloud.com/help/en/model-studio/model-depreciation (read 2026-12-31)
+  - https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live (read 2026-12-31)
+  - https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live (read 2026-12-31)
+  - https://docs.qwencloud.com/developer-guides/speech/tts-models (read 2026-12-31)
+  - https://docs.qwencloud.com/developer-guides/getting-started/model-prices (read 2026-12-31)
   - https://www.alibabacloud.com/help/en/model-studio/models
   - https://www.alibabacloud.com/help/en/model-studio/regions
   - https://www.alibabacloud.com/help/en/model-studio/rate-limit
@@ -44,6 +54,8 @@ Alibaba trains the Qwen models and sells them through Model Studio, its model-se
 | --- | --- |
 | [Qwen4-Max](../models/alibaba/qwen4-max.md) | `qwen4-max`; [as-of 2026-12-22] per-token, priced by deployment scope; released 2026-11-16 [changelog-1222, ms-max-1222] |
 | [Qwen4-35B-A3B](../models/alibaba/qwen4-35b-a3b.md) | `qwen4-35b-a3b`, hosted under the same id as the open weights; [as-of 2026-12-22] per-token, priced by deployment scope; 2026-12-04 [changelog-1222, ms-35b-1222] |
+| [Qwen-Audio-4-Live](../models/alibaba/qwen-audio-4-live.md) | `qwen-audio-4-live` on `/api-ws/v1/live`, Singapore and Beijing; [as-of 2026-12-31] billed per second, with a lower rate in standby; 2026-12-30 [changelog-1231, live-1231, ms-live-1231, prices-1231] |
+| [Qwen-Audio-4-TTS](../models/alibaba/qwen-audio-4-tts.md) | `qwen-audio-4-tts` over WebSocket and HTTP, Singapore and Beijing; [as-of 2026-12-31] billed per input character; 2026-12-30 [changelog-1231, tts-1231, prices-1231] |
 | [Qwen-Audio-3.1-Live](../models/alibaba/qwen-audio-3.1-live.md) | `qwen-audio-3.1-live` on `/api-ws/v1/live`, Singapore and Beijing; [as-of 2026-12-22] billed per second of session; Model Studio says only the workspace-specific host works [ms-live-1222, live-1222, prices-1222] |
 | [Qwen3.8-Max](../models/alibaba/qwen3.8-max.md) | `qwen3.8-max`; dated snapshot `qwen3.8-max-0902` on QwenCloud |
 | [Qwen3.7-Plus](../models/alibaba/qwen3.7-plus.md) | `qwen3.7-plus` |
@@ -61,6 +73,23 @@ Alibaba trains the Qwen models and sells them through Model Studio, its model-se
 The maker README records that a bare id is an alias and a dated id a snapshot, and that the bare `qwen3.8-max` moved to the 0902 snapshot on 2026-09-05; the Model Studio page as updated 2026-09-28 showed only the bare name and said nothing about aliases. The lineage is in the [maker README](../models/alibaba/README.md). [models]
 
 [as-of 2026-10-31] QwenCloud's changelog adds deployment scopes to served models: `qwen3.8-flash` in US (Virginia) on 2026-10-03 and in the EU scope in Germany (Frankfurt) and the Hong Kong (China) scope on 2026-10-27; `qwen3.8-max` and `qwen3.7-flash` in US (Virginia) on 2026-10-08; and `glm-5.3` in US (Virginia) on 2026-10-26. The 2026-10-12 to 2026-10-27 entries also add the Qwen-Audio 3.1 TTS models, the audio-generation model `qwen-audio-3.1-tts-next` and the realtime model above [changelog-1031]. Speech synthesis bills differently by model: `qwen-audio-3.1-tts-flash` by input and output tokens, the other Qwen-Audio TTS models by input characters [prices-1031].
+
+[as-of 2026-12-31] **Two end dates for old names.** From its date, a request to one of these names fails. QwenCloud says that the real time can differ from the notice.
+
+| End | Names | Replacement that Alibaba names |
+| --- | --- | --- |
+| 2027-01-19 | `qwen3.5-plus` with its two dated snapshots, `qwen3.5-397b-a17b` | `qwen3.8-flash` |
+| 2027-03-01 | `qwen-max`, `qwen-long` | `qwen4-max` |
+| 2027-03-01 | `qwen-plus`, `qwen-plus-latest` | `qwen3.7-plus` |
+| 2027-03-01 | `qwen-flash`, `qwen3-coder-flash`, `qwen3.5-flash`, `qwen3.5-122b-a10b`, `qwen3-vl-plus` | `qwen3.8-flash` |
+| 2027-03-01 | `qwen3.5-27b` | `qwen3.8-27b` |
+| 2027-03-01 | `qwen3.5-35b-a3b` | `qwen4-35b-a3b` |
+| 2027-03-01 | `qwen3-omni-flash` | `qwen3.8-omni-flash` |
+| 2027-03-01 | `qwen3-tts-flash`, `cosyvoice-v3-plus` | `qwen-audio-3.1-tts-flash` |
+| 2027-03-01 | `glm-5` | `glm-5.4` |
+| 2027-03-01 | `kimi-k2.5`, `MiniMax-M2.5` | `kimi-k3.1-pro` |
+
+The table leaves out other models of the March notice, among them more dated snapshots, Llama 4, and older speech, image and video models. `qwen3.6-flash` ends on the same day, but only in the US deployment scope. The March notice includes Coding Plan and Token Plan, and new purchases for its models ended on 2026-12-30. A third notice ends reserved throughput, dedicated deployment and fine-tuning for a list of models on 2027-06-01. Search your configuration for the bare names `qwen-max`, `qwen-plus` and `qwen-flash`: the replacement has another name, so the old name does not move to it (inference). [retire-list-1231, retire-2345-1231, retire-35-1231, retire-2353-1231, ms-retire-1231]
 
 ## API surface
 
@@ -86,7 +115,7 @@ First-party; the points below are what the sites document, with the long list in
 
 ## Pricing
 
-Per million tokens with input and output priced separately, and tiered pricing that bills every token in a request at the tier its size matches, not incrementally. Image models bill per image, video per second, speech per character, second or token by model, and embeddings per million input tokens. Batch File is 50 percent off, context caching discounts reused prompts by a model-specific amount, and the two discounts cannot be combined on one request. Failed calls are not charged and do not use free quota. New users get a free quota; the pricing guide read does not give its size or duration. Top-ups do not raise rate limits. Per-model prices are in the model files. [pricing, rate] [as-of 2026-12-22] `qwen4-max` and `qwen4-35b-a3b` have no input-length tiers in the pages read, and their price depends on the deployment scope (International, Global or Beijing; `qwen4-max` also US) [pricing-1222, ms-35b-1222]. `qwen-audio-3.1-live` is billed per second of session, and a backend model that QwenCloud calls is billed per token on top [prices-1222].
+Per million tokens with input and output priced separately, and tiered pricing that bills every token in a request at the tier its size matches, not incrementally. Image models bill per image, video per second, speech per character, second or token by model, and embeddings per million input tokens. Batch File is 50 percent off, context caching discounts reused prompts by a model-specific amount, and the two discounts cannot be combined on one request. Failed calls are not charged and do not use free quota. New users get a free quota; the pricing guide read does not give its size or duration. Top-ups do not raise rate limits. Per-model prices are in the model files. [pricing, rate] [as-of 2026-12-22] `qwen4-max` and `qwen4-35b-a3b` have no input-length tiers in the pages read, and their price depends on the deployment scope (International, Global or Beijing; `qwen4-max` also US) [pricing-1222, ms-35b-1222]. `qwen-audio-3.1-live` is billed per second of session, and a backend model that QwenCloud calls is billed per token on top [prices-1222]. [as-of 2026-12-31] `qwen-audio-4-live` has the same two parts, and its standby seconds cost half of the active rate [prices-1231].
 
 ## Limits and data
 
@@ -135,3 +164,13 @@ Per million tokens with input and output priced separately, and tiered pricing t
 | so-1222 | https://docs.qwencloud.com/developer-guides/text-generation/structured-output | L | 2026-12-22 |
 | explicit4-1222 | https://docs.qwencloud.com/developer-guides/run-and-scale/explicit-cache-qwen4 | L | 2026-12-22 |
 | models-qc-1222 | https://docs.qwencloud.com/developer-guides/getting-started/text-generation-models | L | 2026-12-22 |
+| changelog-1231 | https://docs.qwencloud.com/changelog/models | L | 2026-12-31 |
+| retire-list-1231 | https://docs.qwencloud.com/changelog/model-deprecation | L | 2026-12-31 |
+| retire-2345-1231 | https://docs.qwencloud.com/changelog/model-deprecations/2345 | L | 2026-12-31 |
+| retire-2353-1231 | https://docs.qwencloud.com/changelog/model-deprecations/2353 | L | 2026-12-31 |
+| retire-35-1231 | https://docs.qwencloud.com/changelog/model-deprecations/qwen3.5-legacy-models | L | 2026-12-31 |
+| ms-retire-1231 | https://www.alibabacloud.com/help/en/model-studio/model-depreciation | L | 2026-12-31 |
+| live-1231 | https://docs.qwencloud.com/developer-guides/speech/qwen-audio-live | L | 2026-12-31 |
+| ms-live-1231 | https://www.alibabacloud.com/help/en/model-studio/qwen-audio-live | L | 2026-12-31 |
+| tts-1231 | https://docs.qwencloud.com/developer-guides/speech/tts-models | L | 2026-12-31 |
+| prices-1231 | https://docs.qwencloud.com/developer-guides/getting-started/model-prices | L | 2026-12-31 |
