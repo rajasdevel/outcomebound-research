@@ -1,0 +1,226 @@
+{
+ "scope": {
+  "read_date": "2027-01-01",
+  "repository_commit": "2d5e970",
+  "read_scope": "Releases since the December 31 sweep, and claims in this library with an end date or a price change around 2027-01-01. Only the 24 ledger claims and the passages that cite them were checked. No older page was read in full, so no review date moved.",
+  "coverage_limit": "Release screening used headings, dates and excerpts. Full release coverage, runtime behavior and account access remain UNVERIFIED; no model, harness or server was run. The discovery command could not parse the OpenAI changelog; it was searched by hand, and no entry of December 30 to January 1 was found. arXiv had no list newer than December 31, so no paper was added. The IBM, LM Studio, MLX-LM, Oracle, Portkey, Replicate, Requesty and Snowflake pages still have no check since October. The Cohere page was checked only in part: models, changelog and deprecations."
+ },
+ "coverage_sources": [
+  {
+   "urls": [
+    "https://platform.claude.com/docs/en/release-notes/overview.md",
+    "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+    "https://developers.openai.com/api/docs/changelog.md",
+    "https://developers.openai.com/api/docs/deprecations.md",
+    "https://openai.com/news/rss.xml",
+    "https://www.anthropic.com/news",
+    "https://www.anthropic.com/engineering",
+    "https://aistudio.google.com/docs/changelog.md",
+    "https://docs.grok.com/developers/release-notes.md",
+    "https://api-docs.deepseek.com/updates",
+    "https://docs.mistral.ai/resources/release-notes",
+    "https://docs.z.ai/release-notes/new-released.md",
+    "https://platform.minimax.io/docs/release-notes/models.md",
+    "https://elevenlabs.io/docs/changelog.md",
+    "https://docs.cohere.com/v2/changelog",
+    "https://platform.kimi.ai/docs/platform-changelog.md",
+    "https://platform.kimi.ai/docs/hosted-agents/changelog.md",
+    "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+    "https://openrouter.ai/api/v1/models",
+    "https://ai-gateway.vercel.sh/v1/models",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+    "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "https://docs.together.ai/docs/changelog.md",
+    "https://docs.fireworks.ai/updates/changelog.md",
+    "https://inference-docs.cerebras.ai/support/change-log.md",
+    "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+    "https://developers.cloudflare.com/changelog/rss/index.xml",
+    "https://console.groq.com/docs/changelog.md",
+    "https://openrouter.ai/blog/",
+    "https://vercel.com/atom",
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+    "https://blog.modelcontextprotocol.io/index.xml",
+    "https://cursor.com/changelog",
+    "https://kiro.dev/changelog/cli/",
+    "https://ampcode.com/chronicle",
+    "https://docs.devin.ai/release-notes/2026.md",
+    "https://docs.factory.com/changelog/release-notes.md",
+    "https://antigravity.google/changelog",
+    "https://github.blog/changelog/feed/",
+    "https://learn.chatgpt.com/docs/changelog"
+   ],
+   "read_scope": "Model, provider, gateway and harness changelogs, searched for dates from December 30. Leads with no text here: Antigravity CLI 1.6.7 (2026-12-31), Devin's notes of December 30, Fireworks Spot for GLM 5.4 (2026-12-28) and the qwen3.7-text-embedding scopes of December 31."
+  },
+  {
+   "urls": [
+    "https://api.github.com/repos/anthropics/claude-code/releases?per_page=12",
+    "https://api.github.com/repos/openai/codex/releases?per_page=12",
+    "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=12",
+    "https://api.github.com/repos/github/copilot-cli/releases?per_page=12",
+    "https://api.github.com/repos/anomalyco/opencode/releases?per_page=12",
+    "https://api.github.com/repos/earendil-works/pi/releases?per_page=12",
+    "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=12",
+    "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=12",
+    "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=12",
+    "https://api.github.com/repos/openai/openai-agents-js/releases?per_page=12",
+    "https://api.github.com/repos/openai/openai-python/releases?per_page=12",
+    "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=12",
+    "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=12",
+    "https://api.github.com/repos/anthropics/claude-agent-sdk-typescript/releases?per_page=12",
+    "https://api.github.com/repos/cline/cline/releases?per_page=12",
+    "https://api.github.com/repos/Kilo-Org/kilocode/releases?per_page=12",
+    "https://api.github.com/repos/RooCodeInc/Roo-Code/releases?per_page=12",
+    "https://api.github.com/repos/Aider-AI/aider/releases?per_page=12",
+    "https://api.github.com/repos/charmbracelet/crush/releases?per_page=12",
+    "https://api.github.com/repos/zed-industries/zed/releases?per_page=12",
+    "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=12",
+    "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=12",
+    "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=12",
+    "https://api.github.com/repos/aaif-goose/goose/releases?per_page=12",
+    "https://api.github.com/repos/can1357/oh-my-pi/releases?per_page=12",
+    "https://api.github.com/repos/huggingface/transformers/releases?per_page=12",
+    "https://api.github.com/repos/sgl-project/sglang/releases?per_page=12",
+    "https://api.github.com/repos/vllm-project/vllm/releases?per_page=12",
+    "https://api.github.com/repos/ollama/ollama/releases?per_page=12",
+    "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=12",
+    "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=12",
+    "https://api.github.com/repos/livekit/agents/releases?per_page=12",
+    "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=12",
+    "https://api.github.com/repos/BerriAI/litellm/releases?per_page=12",
+    "https://api.github.com/repos/openai/plugins/releases?per_page=12",
+    "https://api.github.com/repos/google/adk-python/releases?per_page=12",
+    "https://api.github.com/repos/microsoft/agent-framework/releases?per_page=12",
+    "https://api.github.com/repos/openai/openai-node/releases?per_page=15"
+   ],
+   "read_scope": "Release lists, searched for dates from December 30. Leads with no text here: openai-python 3.77.0 and openai-node 7.83.0 (new admin, session and cost fields), OpenHands 1.60.1 (fixes), Copilot CLI previews 1.0.130-19 to -23 (the last one asks for review of more shell commands), and the Gemini CLI, Kimi Code, Qwen Code and Crush nightly builds."
+  },
+  {
+   "urls": [
+    "https://openrouter.ai/api/v1/models",
+    "https://openrouter.ai/api/v1/models/google/gemini-3.8-flash/endpoints",
+    "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints",
+    "https://ai-gateway.vercel.sh/v1/models"
+   ],
+   "read_scope": "New models (none since December 29), prices of the Gemini Flash models and of Kimi K3.2 Flash, and end dates. Leads with no text here: ling-3.2-flash (2027-01-04), claude-opus-4.1 (2027-01-08) and ember-1 (2027-01-19)."
+  },
+  {
+   "urls": [
+    "https://aistudio.google.com/docs/pricing.md",
+    "https://aistudio.google.com/docs/deprecations.md",
+    "https://cloud.google.com/model-garden/pricing"
+   ],
+   "read_scope": "Each price that changes on 2027-01-01. The two Gemini Robotics ER 2 models also double; they have no file here. Google's base_environment field for managed agents ends on 2027-01-15, which is a lead."
+  },
+  {
+   "urls": [
+    "https://platform.kimi.ai/docs/platform-changelog.md",
+    "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md",
+    "https://platform.kimi.ai/docs/models.md",
+    "https://platform.kimi.ai/docs/pricing/chat.md",
+    "https://platform.kimi.ai/docs/api/models-overview.md",
+    "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&limit=10",
+    "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.md"
+   ],
+   "read_scope": "Access to Kimi K3.2 Flash and the planned end of the K2 series."
+  },
+  {
+   "urls": [
+    "https://docs.fireworks.ai/updates/changelog.md",
+    "https://docs.fireworks.ai/serverless/serverless-modes.md",
+    "https://docs.fireworks.ai/guides/spot-serverless.md",
+    "https://docs.fireworks.ai/serverless/pricing.md"
+   ],
+   "read_scope": "The December 31 entries and the six serverless modes."
+  },
+  {
+   "urls": [
+    "https://github.com/livekit/agents/releases/tag/livekit-agents@1.9.8",
+    "https://github.com/livekit/agents/pull/9381",
+    "https://github.com/livekit/agents/pull/9417",
+    "https://github.com/livekit/agents/pull/9446",
+    "https://github.com/livekit/agents/pull/9652",
+    "https://github.com/livekit/agents/pull/9663",
+    "https://github.com/livekit/agents/pull/9685",
+    "https://github.com/livekit/agents/pull/9709",
+    "https://github.com/livekit/agents/pull/9728",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.8/livekit-plugins/livekit-plugins-openai/livekit/plugins/openai/llm.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.8/livekit-plugins/livekit-plugins-openai/livekit/plugins/openai/responses/llm.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.8/livekit-plugins/livekit-plugins-openai/livekit/plugins/openai/tts.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.8/livekit-plugins/livekit-plugins-aws/livekit/plugins/aws/experimental/realtime/realtime_model.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.8/livekit-plugins/livekit-plugins-elevenlabs/livekit/plugins/elevenlabs/tts.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-openai/livekit/plugins/openai/llm.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-openai/livekit/plugins/openai/responses/llm.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-openai/livekit/plugins/openai/tts.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-aws/livekit/plugins/aws/experimental/realtime/realtime_model.py",
+    "https://raw.githubusercontent.com/livekit/agents/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-elevenlabs/livekit/plugins/elevenlabs/tts.py",
+    "https://developers.openai.com/api/docs/deprecations.md"
+   ],
+   "read_scope": "Release notes, pull requests and the defaults in the tagged source of both versions. No file was executed."
+  },
+  {
+   "urls": [
+    "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+    "https://github.com/ggml-org/llama.cpp/blob/v1.3.0/tools/server/README.md",
+    "https://github.com/ggml-org/llama.cpp/blob/v1.2.0/tools/server/README.md",
+    "https://github.com/ggml-org/llama.cpp/pull/30159",
+    "https://github.com/ggml-org/llama.cpp/pull/32303",
+    "https://github.com/ggml-org/llama.cpp/pull/33394",
+    "https://github.com/ggml-org/llama.cpp/pull/33562",
+    "https://github.com/ggml-org/llama.cpp/pull/34276",
+    "https://github.com/ggml-org/llama.cpp/pull/34350",
+    "https://github.com/ggml-org/llama.cpp/pull/35700"
+   ],
+   "read_scope": "Server changes only. The MoE cache, new model architectures and backend changes of v1.3.0 are leads with no text here."
+  },
+  {
+   "urls": [
+    "https://github.com/can1357/oh-my-pi/releases/tag/v19.9.1",
+    "https://github.com/can1357/oh-my-pi/issues/25012",
+    "https://raw.githubusercontent.com/can1357/oh-my-pi/v19.9.1/packages/coding-agent/src/extensibility/tool-event-input.ts",
+    "https://raw.githubusercontent.com/can1357/oh-my-pi/v19.9.0/packages/coding-agent/src/extensibility/tool-event-input.ts"
+   ],
+   "read_scope": "The edit hook fix. The other fixes of 19.9.1 were read in the release notes only and have no text here."
+  },
+  {
+   "urls": [
+    "https://docs.fish.audio/developer-guide/models-pricing/deprecations.md",
+    "https://docs.fish.audio/developer-guide/models-pricing/migrate-from-s1.md",
+    "https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1.md",
+    "https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices.md",
+    "https://jules.google/docs/changelog/"
+   ],
+   "read_scope": "Services and voices with an end date of 2026-12-31. No page confirms the end after that day, and no request was sent."
+  },
+  {
+   "urls": [
+    "https://api-docs.deepseek.com/updates",
+    "https://api-docs.deepseek.com/quick_start/pricing",
+    "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&limit=12",
+    "https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/"
+   ],
+   "read_scope": "Evidence for two forecasts with a horizon of 2026-12-31. A web search found no representative survey of the end of 2026 about commits written by hand."
+  },
+  {
+   "urls": [
+    "https://docs.cohere.com/v2/changelog",
+    "https://docs.cohere.com/docs/models.md",
+    "https://docs.cohere.com/docs/deprecations.md"
+   ],
+   "read_scope": "Changes since October 3."
+  }
+ ],
+ "unread": [
+  {
+   "url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/model-lifecycle",
+   "reason": "HTTP 404; the lifecycle page for Snowflake Cortex models was not found.",
+   "read_instead": null
+  },
+  {
+   "url": "https://docs.qwencloud.com/models/qwen3.7-text-embedding",
+   "reason": "HTTP 404; only the changelog row was read.",
+   "read_instead": "The QwenCloud changelog"
+  }
+ ]
+}

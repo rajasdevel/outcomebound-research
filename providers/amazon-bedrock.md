@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often; the retention rules and the endpoint split are new in 2026 and still moving)
 kind: cloud platform
 sources:
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.md (read 2027-01-01)
   - https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/ (read 2026-12-24)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.md (read 2026-12-24)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-mythos-5-2.md (read 2026-12-24)
@@ -77,6 +78,11 @@ AWS's overview page says Bedrock supports more than 100 foundation models. The t
 - **GPT-6.1 Terra [as-of 2026-10-27].** AWS announced general availability on Bedrock on 2026-10-26. Exact prices, supported regions and account access were not established in this pass. L [terra-oct27].
 - **xAI.** [Grok 4.7](../models/xai/grok-4.7.md), [Grok 4.6](../models/xai/grok-4.6.md) and Grok 4.3.
 - **Moonshot AI.** [Kimi K3](../models/moonshot/kimi-k3.md) (launched on Bedrock 2026-09-18), with K2.5 and K2 Thinking.
+- **Kimi K3.2 Flash [as-of 2027-01-01].** [The model](../models/moonshot/kimi-k3.2-flash.md) launched on 2026-12-30 on
+  `bedrock-runtime`. It needs the `us.moonshotai.kimi-k3.2-flash` or `global.moonshotai.kimi-k3.2-flash` profile; there is no
+  In-Region option. The Global Standard rate is 20% above Moonshot's own list price (our calculation). Video input is
+  marked as not supported. AWS recommends Chat Completions. Converse does not check the effort value and has no explicit
+  caching for this model. The Priority and Flex tiers work on all four APIs of the card. L [refresh-jan1-5].
 - **Mistral.** [Mistral Large 3](../models/mistral/mistral-large-3.md), plus Devstral 2, Magistral Small, Ministral and Pixtral.
 - **Google.** Gemma 4 [31B](../models/google/gemma-4-31b-it.md), [26B-A4B](../models/google/gemma-4-26b-a4b-it.md) and [E2B](../models/google/gemma-4-e2b-it.md).
 - **Alibaba.** [Qwen3-Coder-Next](../models/alibaba/qwen3-coder-next.md) and several earlier Qwen3 models.

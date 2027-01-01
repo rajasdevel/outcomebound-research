@@ -2,6 +2,7 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (prices, limits and guidance change with releases; the sample-repository guides can change without notice)
 sources:
+  - https://github.com/livekit/agents/pull/9381 (read 2027-01-01)
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-5-sonic.html
   - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-sonic.html
   - https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-nova-2.5-Sonic/
@@ -176,7 +177,7 @@ AWS's steps [migration-2-5]:
 
 1. Change the model id. It has no `-v1:0` suffix.
 2. Review the prompt for brevity, refusal, tool and persona rules. Words such as never and always now bite harder, and counter-instructions written for Nova 2 Sonic can cause curt answers or refusals of harmless requests.
-3. Update libraries: for LiveKit, `livekit-plugins-aws[realtime]>=1.8.5` with Python 3.12 or later and `livekit-agents>=1.8`; the base package without `[realtime]` has no Sonic speech-to-speech support (choose 2.5 with `with_nova_sonic_2_5()`; the default stays Nova 2 Sonic); `pipecat-ai` 1.13.0 or later makes 2.5 the default, and older versions accept the id in `model`; `strands-agents` 1.59.0 or later, with Python 3.12 or later (the guide installs the `bidi`, `bidi-io` and `bidi-pyaudio` extras).
+3. Update libraries: for LiveKit, `livekit-plugins-aws[realtime]>=1.8.5` with Python 3.12 or later and `livekit-agents>=1.8`; the base package without `[realtime]` has no Sonic speech-to-speech support (choose 2.5 with `with_nova_sonic_2_5()`; the default was Nova 2 Sonic when AWS wrote the guide, and is 2.5 from LiveKit Agents 1.9.8 [as-of 2027-01-01] [refresh-jan1-11]); `pipecat-ai` 1.13.0 or later makes 2.5 the default, and older versions accept the id in `model`; `strands-agents` 1.59.0 or later, with Python 3.12 or later (the guide installs the `bidi`, `bidi-io` and `bidi-pyaudio` extras).
 4. Re-run your tool, multi-turn, latency, cost and safety tests.
 
 Also apply the guide's changes of method: silent tool-call turns, client-side fillers, no thinking tags, positive wording. A prompt that lists phrases to avoid conflicts with the positive-wording rule. [prompting-2-5]

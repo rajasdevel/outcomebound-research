@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often; the product was renamed in 2026 and the documentation paths are still moving)
 kind: cloud platform
 sources:
+  - https://cloud.google.com/model-garden/pricing (read 2027-01-01)
   - https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps (read 2026-10-09)
   - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models
   - https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude
@@ -111,7 +112,7 @@ For Gemini the comparison is with the Gemini API; for partner models, with the m
 - **Consumption options** (Google's list of five): Provisioned Throughput (fixed term of 1 week, 1 month, 3 months or 1 year), Standard PayGo (per token, the default), Priority PayGo (per token at a premium, for steadier performance), Flex PayGo (per token at a discount, preview) and batch inference (discounted). Prices sit on Google's pricing page, which separates global from non-global endpoints and standard from priority and flex or batch rates; they are not repeated here.
 - **Flex.** A 50 percent discount on Standard PayGo, for Gemini models on the global endpoint only, with a request timeout up to 30 minutes and a 20 MB inline payload limit. Priority works on global, US and EU endpoints for most Gemini models.
 - **Claude and other partners.** Pay as you go or Provisioned Throughput. Claude's global endpoint carries no premium and regional or multi-region endpoints cost 10 percent more (Anthropic's page, L).
-- **Introductory pricing.** Google's pricing page gives Gemini 3.8, 3.7 and 3.6 Flash an introductory per-token price through 2026-12-31; from 2027-01-01 a standard price twice as high applies (the figures are on the model cards and the pricing page).
+- **End of introductory pricing [as-of 2027-01-01].** The 50 percent discount on Gemini 3.8, 3.7 and 3.6 Flash and on the two 3.8 TTS models ended on 2026-12-31. The rates to pay are now twice as high. Requests outside the global endpoint cost 10 percent more for the three text models. Google's pricing page and the model cards here hold the figures; 3.6 Flash has no card. L [refresh-jan1-3].
 - **Spend-based tiers.** Standard PayGo throughput tiers depend on the organization's eligible spend over 30 days (see Limits and data).
 
 ## Limits and data

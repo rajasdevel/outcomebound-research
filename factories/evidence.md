@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: STABLE (§2 to §4, measured studies) / MONITOR (§5 to §9, positions, incidents and cost reports, which change monthly) / F (§10, forecasts; score each at its horizon)
 sources:
+  - https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/ (read 2027-01-01)
   - https://arxiv.org/html/2611.29162v2 (read 2026-11-27)
   - https://arxiv.org/html/2611.34875v1 (read 2026-11-26)
   - https://metr.org/blog/2025-08-12-research-update-towards-reconciling-slowdown-with-time-horizons/ (read 2026-10-23)
@@ -60,7 +61,7 @@ sources:
 Re-check when a study compares a pipeline with no human review against a reviewed one on the same
 work; when METR or another evaluator publishes mergeability or horizon results for unattended runs;
 when a new AIDev-style dataset covers 2026 agents; when an operator publishes audited defect or cost
-results; and at each forecast's horizon in §10 (the first is 2026-12-31).
+results; and at each forecast's horizon in §10 (the next is about mid-2027).
 
 What the evidence says about software factories, in the sense of [README.md](README.md): measured
 studies that bear on taking people out of writing, starting or reading code; the positions of
@@ -74,8 +75,8 @@ the method and the main limit.
 
 **Citations.** Every URL in this document was read on 2026-10-23, unless the text gives another
 date. Claims re-cited from another document in this library say so and keep that document's read
-date. Each claim names its source by a link. This document has no ledger records in
-[`_evidence/`](../_evidence/); its sources have not had the independent fact-check that the
+date. Each claim names its source by a link. Only the passage that cites [refresh-jan1-21] has a ledger
+record in [`_evidence/`](../_evidence/); the other sources have not had the independent fact-check that the
 [conventions](../CONVENTIONS.md) describe. A second reader re-read the key findings EV1 to EV9, every quotation
 and 65 body claims at their sources on 2026-10-23, from raw page text: 5 key findings and 18 body
 claims were corrected, and every quotation was exact. Several pages were read through a fetch tool that passes
@@ -129,9 +130,9 @@ agents triggered by issues, comments or pull request titles. (A, M) — §8.
 
 **EV9. The best-known forecast of AI-written code has passed its horizon and did not hold as
 stated.** Amodei's 90% within three to six months (March 2025) was not met industry-wide; Anthropic
-later reported more than 80% for its own merged code as of May 2026. The forecasts that human code
-review ends (Yegge, by 2027) and that most engineers stop hand-writing commits (Huntley, by the end of
-2026) are open. (F) — §10.
+later reported more than 80% for its own merged code as of May 2026. The forecast that most engineers
+stop hand-writing commits (Huntley, by the end of 2026) has passed its horizon and is unscored
+[as-of 2027-01-01]. The forecast that human code review ends (Yegge, by 2027) is open. (F) — §10.
 
 ## 1. What would settle the question, and what exists
 
@@ -462,7 +463,7 @@ triggered by issues, comments or pull requests is exposed to the second path by 
 | Forecast | Made | Horizon | Falsifier | Status on 2026-10-23 |
 | --- | --- | --- | --- | --- |
 | AI writes 90% of code in three to six months, and possibly essentially all in twelve (Dario Amodei, [CFR](https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic)) | 2025-03-10 | 2025-09-10 and 2026-03-10 | An independent measure of the AI-written share of merged code at the horizon | Passed; not met as stated. Redwood Research judged in October 2025 that Anthropic as a whole was closer to 50% ([Greenblatt](https://blog.redwoodresearch.org/p/is-90-of-code-at-anthropic-being)); Anthropic reported more than 80% of its own merged code in May 2026 ([operators.md](operators.md) §5). No industry-wide measure near 90% was found |
-| Most engineers stop making hand-written commits by the end of 2026 (Geoffrey Huntley, quoted by [Willison](https://simonwillison.net/b/8479)) | 2025-02-06 | 2026-12-31 | A representative survey or telemetry at the end of 2026 showing that most engineers still write most commits by hand | Open |
+| Most engineers stop making hand-written commits by the end of 2026 (Geoffrey Huntley, quoted by [Willison](https://simonwillison.net/b/8479)) | 2025-02-06 | 2026-12-31 | A representative survey or telemetry at the end of 2026 showing that most engineers still write most commits by hand | [as-of 2027-01-01] Passed; unscored (`UNVERIFIED`). No survey or telemetry for the end of 2026 was found. The nearest is the [JetBrains survey](https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/) of May to July 2026, with more than 15,000 professional developers. They said that agents wrote about 47% of their work code and that about 27% had no AI help. About 23% of them still wrote most of their code by hand. It counts code and not commits, and the answers are self-reported (M) [refresh-jan1-21] |
 | Human code review is "completely done and gone" by next year (Steve Yegge, [essay](https://yegge.ai/essays/the-shape-of-things-to-come/)) | 2026-08 | 2027-12-31 | Human review still required for most production changes at firms that use agents at the end of 2027 | Open; SLSA and Scorecard still do not count an AI reviewer as the second person (§7) |
 | Anthropic's code becomes strictly better than human code within about a year, and people stop writing code ([operators.md](operators.md) §5) | mid-2026 | about mid-2027 | No Anthropic report of better-than-human code quality by mid-2027 | Open |
 | Every significant software project has a factory-like engine within about a year (Warp's CEO, [operators.md](operators.md) §5) | 2026-07-01 | about mid-2027 | Most major projects still run without continuous agent-driven change by mid-2027 | Open |
@@ -560,4 +561,5 @@ METR, 2026-08-26 <https://metr.org/blog/2026-08-26-openai-hugging-face-incident-
 **Forecasts.** Council on Foreign Relations, 2025-03-10
 <https://www.cfr.org/event/ceo-speaker-series-dario-amodei-anthropic>; Ryan Greenblatt, 2025-10-22
 <https://blog.redwoodresearch.org/p/is-90-of-code-at-anthropic-being>; Simon Willison quoting
-Geoffrey Huntley, 2025-02-06 <https://simonwillison.net/b/8479>.
+Geoffrey Huntley, 2025-02-06 <https://simonwillison.net/b/8479>; JetBrains Research, 2026-08
+<https://blog.jetbrains.com/research/2026/08/how-much-code-do-developers-really-let-agents-write/>.

@@ -3,6 +3,7 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://elevenlabs.io/docs/help-center/product/voices/my-voices/what-are-default-voices.md (read 2027-01-01)
   - https://elevenlabs.io/docs/changelog#2026-11-09-scribe-v3 (read 2026-11-27)
   - https://elevenlabs.io/docs/changelog#2026-11-16-elevenagents (read 2026-11-27)
   - https://elevenlabs.io/docs/changelog#2026-11-23-100000-characters-per-eleven-v4-request (read 2026-11-27)
@@ -196,7 +197,7 @@ ElevenLabs bills per unit of media, not per token, and the card of each model ho
 - **Tool arguments.** Spoken forms of emails and numbers enter the context. The agent guide gives the exact format in each tool parameter description [el-agents-prompting].
 - **Latency figures.** [as-of 2026-10-31] The ~100 ms (Flash v2.5, v4 Turbo), ~135 ms (Flash v2) and ~165 ms (v3 Conversational) figures are median server-side latency, updated on 2026-10-29; on 2026-10-03 the models page gave ~75 ms for Flash. They leave out network and application time [el-latency-method]. The `x-region` header names the serving cluster, and `api.us.elevenlabs.io` keeps traffic in the USA [el-latency-opt] [el-latency-concept].
 - **Docs disagree.** See the README for normalisation, language and voice counts, and the Text to Dialogue WebSocket reference. A claim is only as good as its page and date [el-api-ttd-ws] [el-ws-ttd].
-- **Voice ids expire.** Default voices end on 2026-12-31. Voice Library voices do not work through the API on the free plan. Voices with live moderation cannot run in agents [el-voices] [el-agents-voice].
+- **Voice ids expire.** [as-of 2027-01-01] The planned last day of the Default voices was 2026-12-31. ElevenLabs names Infinity voices from the Voice Library as the replacement. No request with an old id was sent, so the expiry is UNVERIFIED [refresh-jan1-12]. Voice Library voices do not work through the API on the free plan. Voices with live moderation cannot run in agents [el-voices] [el-agents-voice].
 - **Language model ids.** Agent configuration uses its own ids for language models, such as `gpt-6-sol`, `glm-52`, `deepseek-v41-flash`, `claude-opus-5` and `claude-opus-5-5` [el-changelog-v4].
 - **Custom language models.** The endpoint must copy OpenAI's Chat Completions or Responses format and stream server-sent events. Reasoning must come in separate fields [el-agents-custom-llm].
 - **Backup chain.** If the chosen language model fails, the platform tries a default list. The page lists Gemini 2.5 Flash, GPT-4o, Gemini 2.5 Flash Lite and Claude Sonnet 4.5, and says the list changes without notice. A strict-privacy mode filters it [el-agents-cascade].

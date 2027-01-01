@@ -2,6 +2,9 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (the fork changes tools, integrations and defaults in frequent releases)
 sources:
+  - https://github.com/can1357/oh-my-pi/releases/tag/v19.9.1 (read 2027-01-01)
+  - https://github.com/can1357/oh-my-pi/issues/25012 (read 2027-01-01)
+  - https://github.com/can1357/oh-my-pi/blob/v19.9.1/packages/coding-agent/src/extensibility/tool-event-input.ts (read 2027-01-01)
   - https://github.com/can1357/oh-my-pi/releases/tag/v19.9.0 (read 2026-12-31)
   - https://github.com/can1357/oh-my-pi/releases/tag/v19.8.9 (read 2026-12-22)
   - https://raw.githubusercontent.com/can1357/oh-my-pi/v19.8.9/README.md (read 2026-12-22)
@@ -57,6 +60,17 @@ All claims are lab guidance (L) from the
 `media`. One setting, `media.enabled`, replaces `generate_image.enabled` and `speechgen.enabled`, with
 `true` as the default. If one of the old settings was `false`,
 set the new one to `false` (inference). L [refresh-dec31-20]
+
+## File paths in edit hooks [as-of 2027-01-01]
+
+A hook that allows or blocks edits by path needs [version 19.9.1](https://github.com/can1357/oh-my-pi/releases/tag/v19.9.1)
+(2026-12-30) or later. Before it, `tool_call` and `tool_result` hooks got no `path` for an `edit` call in the default
+`sloppy` format. Sometimes they got a line of the file text in its place. The person who
+[reported it](https://github.com/can1357/oh-my-pi/issues/25012) had a path list that missed real files and refused
+other edits. The release notes say that 19.9.1 corrects this. A hook does not always get both `path` and `paths`: that
+depends on the edit format and the number of files, and the
+[source](https://github.com/can1357/oh-my-pi/blob/v19.9.1/packages/coding-agent/src/extensibility/tool-event-input.ts)
+has the rule. The destination of a hashline move is not in the list. L, A for the report [refresh-jan1-19]. Nothing was run.
 
 ## Limits and open questions
 

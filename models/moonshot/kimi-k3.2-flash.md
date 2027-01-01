@@ -2,6 +2,11 @@
 last_checked: 2026-12-26
 volatility: VOLATILE (a model of a few days; API access, weights, prices and results can change)
 sources:
+  - https://platform.kimi.ai/docs/platform-changelog.md (read 2027-01-01)
+  - https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md (read 2027-01-01)
+  - https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.md (read 2027-01-01)
+  - https://docs.fireworks.ai/updates/changelog.md (read 2027-01-01)
+  - https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints (read 2027-01-01)
   - https://www.kimi.ai/blog/kimi-k3-2-flash (read 2026-12-26)
   - https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart (read 2026-12-26)
   - https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320 (read 2026-12-26)
@@ -46,12 +51,12 @@ and Moonshot lists images and video as input beside text. L [launch] [quickstart
 | Released | 2026-12-22 |
 | Status | ga |
 | Weights | closed |
-| Access | Kimi.ai, the Kimi app, Kimi Work and Kimi Code; Moonshot API: not available on the platform on 2026-12-26; Moonshot directs access enquiries to its sales team; Vercel AI Gateway, moonshotai/kimi-k3.2-flash (account access not tested); OpenRouter, moonshotai/kimi-k3.2-flash (account access not tested) |
+| Access | Kimi.ai, the Kimi app, Kimi Work and Kimi Code; Moonshot API, kimi-k3.2-flash, for accounts with a balance [changelog-jan1] [quickstart-jan1] (account access not tested); Vercel AI Gateway, moonshotai/kimi-k3.2-flash (account access not tested); OpenRouter, moonshotai/kimi-k3.2-flash (account access not tested); Amazon Bedrock since 2026-12-30, moonshotai.kimi-k3.2-flash through the US and Global profiles (account access not tested) [bedrock-jan1]; Fireworks Serverless, accounts/fireworks/models/kimi-k3p2-flash (account access not tested) [fireworks-jan1] |
 | Context window | 1,048,576 tokens |
 | Max output | 1,048,576 tokens |
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: low, medium, high, xhigh, max (default max) |
-| Price | $0.3 in / $1.2 out per Mtok; cached input $0.006; Moonshot list price, the same at every context length; cache write 0.30 (5 min) or 0.60 (1 h) [pricing]; taxes excluded. Vercel and OpenRouter list the same input, output and cached-input prices [gateway] [openrouter]. |
+| Price | $0.3 in / $1.2 out per Mtok; cached input $0.006; Moonshot list price, the same at every context length; cache write 0.30 (5 min) or 0.60 (1 h) [pricing]; taxes excluded. Vercel and OpenRouter list the same input, output and cached-input prices [gateway] [openrouter]. [as-of 2027-01-01] Bedrock charges 20% more on its Global profile: 0.36 input, 1.44 output, 0.0072 cache read [bedrock-jan1]. Fireworks charges the Moonshot list price on Standard [fireworks-jan1]. |
 | Key benchmarks | Terminal-Bench 4.1 (Artificial Analysis component): 58.6 (max effort; from the page data; 66 tasks, 3 repeats, pass@1 [aa-method], mini-swe-agent 3.1.0, independent) [aa](https://artificialanalysis.ai/models/kimi-k3-2-flash); Terminal-Bench 4.1 (Moonshot): 60.6 (Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95, Claude Code, maker) [bench-image](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320); Artificial Analysis Intelligence Index (v5.1.1): 44 (max effort; the page data hold 43.65; not comparable with other index versions, independent) [aa](https://artificialanalysis.ai/models/kimi-k3-2-flash) |
 | Other benchmarks | FrontierCode-AA 2.0: 30.3 (max effort; from the page data; 132 tasks, 3 repeats [aa-method], Stirrup, independent) [aa](https://artificialanalysis.ai/models/kimi-k3-2-flash); AA-Briefcase v1.1 (Elo): 1747 (max effort; from the page data; 95% interval 1734 to 1761; harness from [aa-method], Stirrup, independent) [aa](https://artificialanalysis.ai/models/kimi-k3-2-flash); AA-Omniscience v1.1 hallucination rate (percent, lower is better): 30.8 (max effort; from the page data; accuracy 35.8% on the same run; GPT-5.6 Luna (medium) matches the answers [aa-method], independent) [aa](https://artificialanalysis.ai/models/kimi-k3-2-flash); FrontierSWE v2: 46.2 (Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95, Claude Code, maker) [bench-image](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320); SWE-Marathon v1.2: 48.3 (Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95, Claude Code, maker) [bench-image](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320); ProgramBench: 54.5 (Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95, Claude Code, maker) [bench-image](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320); SWE-sweep: 13.8 (Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95; three rival scores come from another maker's post and may use a different harness, Claude Code, maker) [bench-image](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320); APEX-Agents: 76.2 (Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95; harness not stated, maker) [bench-image](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320); OSWorld v2.1: 82.1 (Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95; harness not stated, maker) [bench-image](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320); GPQA-Diamond: 93.2 (Moonshot's own table (an image on the page); max effort, temperature 1.0, top_p 0.95; harness not stated, maker) [bench-image](https://mintcdn.com/moonshotai/mECbxzB_YWt8_G-r/assets/pics/k3-2-flash/benchmark-results.webp?fit=max&auto=format&n=mECbxzB_YWt8_G-r&q=85&s=178b63d61ae789d188413b6e5fa1f320) |
 | Prompting guides | [platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart); [platform.kimi.ai/docs/api/models-overview](https://platform.kimi.ai/docs/api/models-overview) |
@@ -61,15 +66,20 @@ and Moonshot lists images and video as input beside text. L [launch] [quickstart
 | Not found | system_card: the launch post and the quickstart link none.; weights: Moonshot says it will publish them in the weeks after the launch; no K3.2 repository was in its Hugging Face list. Vercel's catalogue tags the model as open-weights and Artificial Analysis calls it proprietary [gateway-list] [aa].; released: December 22 is the date of the launch post. Artificial Analysis gives December 21, and Vercel offered the model from December 25 [aa] [gateway-release].; max_output: 1,048,576 is the documented ceiling of max_completion_tokens; OpenRouter lists 943,718 for the Moonshot route [openrouter].; modalities: Moonshot and OpenRouter list video input; Vercel's catalogue and Artificial Analysis list text and image only.; SWE-Bench Pro (Scale, public V2): no K3.2 Flash row in the page data, and Moonshot gives no figure.; METR 50% time horizon: no K3.2 Flash result on the METR page.; Artificial Analysis Coding Agent Index: no K3.2 Flash row on the coding-agents page.; Terminal-Bench (official leaderboard): no K3.2 Flash row in the page data of the 4.1 board; the 4.0 board needs a rendered page and was not read. |
 <!-- card:end -->
 
-**Where it can be used on 2026-12-26.** The status `ga` above describes Moonshot's own products.
+**Where it can be used [as-of 2027-01-01].** No account access was tested.
 
 - **Products.** Kimi.ai, the Kimi app, Kimi Work and Kimi Code have had it since the launch. L [launch].
-- **Moonshot's API.** The documentation gives the id `kimi-k3.2-flash`, its parameters and its prices. The same pages
-  say that the platform does not serve it yet and send customers to the sales team. L [quickstart] [pricing].
-- **Gateways.** Vercel (from December 25) and OpenRouter list `moonshotai/kimi-k3.2-flash`, each with Moonshot as the
-  only provider. This library sent no request. A [gateway-release] [gateway] [openrouter].
+- **Moonshot's API.** The platform serves `kimi-k3.2-flash` now; on 2026-12-26 it did not. The account needs a balance,
+  which starts with a payment of at least US$1. L [changelog-jan1] [quickstart-jan1].
+- **Amazon Bedrock.** Available since 2026-12-30 through the US and Global profiles, with no In-Region option. The Global
+  rate is 20% above Moonshot's list price. The card lists text and image input and marks video as not supported.
+  On Converse, a wrong effort value passes without an error, and explicit caching is not available. L [bedrock-jan1].
+- **Fireworks.** Standard has Moonshot's list price, and Flex and Spot cost half. On Flex, cached input is free through
+  2027-01-31. The [provider page](../../providers/fireworks-ai.md#pricing) gives the limits of both modes. L [fireworks-jan1].
+- **Gateways.** Vercel (from December 25) and OpenRouter list `moonshotai/kimi-k3.2-flash`. OpenRouter now lists
+  Moonshot, Fireworks, DigitalOcean and Modal as providers. A [gateway-release] [gateway] [openrouter-jan1].
 - **Weights.** Moonshot plans to publish them within weeks of the launch. Its Hugging Face list had no K3.2
-  repository. Vercel's catalogue already tags the model as open-weights, while Artificial Analysis calls it
+  repository on 2026-12-26 or 2027-01-01. Vercel's catalogue already tags the model as open-weights, while Artificial Analysis calls it
   proprietary. No licence text was found. L [launch] [hf-list], A [gateway-list], M [aa].
 
 ## How to instruct it
@@ -154,8 +164,8 @@ catalogue and Artificial Analysis list text and image only. No audio input is do
 
 ### Sampling and API parameters
 
-`temperature` 1.0, `top_p` 0.95, `n` 1 and both penalties 0 are fixed, and another value returns an error. When the id
-opens on Moonshot's platform, the first use will need a top-up of at least $1. The gateways list `temperature` among
+`temperature` 1.0, `top_p` 0.95, `n` 1 and both penalties 0 are fixed, and another value returns an error. On
+Moonshot's platform, an account needs a balance first, and the smallest top-up is $1 [as-of 2027-01-01] [refresh-jan1-4]. The gateways list `temperature` among
 the parameters that they accept; what they do with it was not tested. L [parameters] [quickstart], A [gateway-list]
 [openrouter].
 
@@ -215,14 +225,14 @@ METR time horizons or the Artificial Analysis coding-agent page. The Terminal-Be
 
 ## Open questions
 
-- When Moonshot's own platform will serve the id, and under which licence the weights will appear.
+- When the weights will appear, and under which licence.
 - How the quality changes between the effort levels.
 - How often the model leaves its assigned scope, and whether an instruction alone prevents it.
 - Whether the split between K3.1 Pro and Flash subagents holds on software tasks, with quality measured.
 
 ## Sources
 
-All read 2026-12-26. L is the maker, M an independent measurement, A a reseller.
+All read 2026-12-26, unless a line gives another date. L is the maker, M an independent measurement, A a reseller.
 
 - [launch] <https://www.kimi.ai/blog/kimi-k3-2-flash> (L).
 - [quickstart] <https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart> (L).
@@ -246,3 +256,8 @@ All read 2026-12-26. L is the maker, M an independent measurement, A a reseller.
 - [gateway] <https://vercel.com/ai-gateway/models/kimi-k3.2-flash> (A).
 - [gateway-list] <https://ai-gateway.vercel.sh/v1/models> (A).
 - [openrouter] <https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints> (A).
+- [changelog-jan1] <https://platform.kimi.ai/docs/platform-changelog.md> (L), read 2027-01-01.
+- [quickstart-jan1] <https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md> (L), read 2027-01-01.
+- [bedrock-jan1] <https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.md> (L), read 2027-01-01.
+- [fireworks-jan1] <https://docs.fireworks.ai/updates/changelog.md> (L), read 2027-01-01.
+- [openrouter-jan1] <https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints> (A), read 2027-01-01.

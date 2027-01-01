@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (catalogue, prices, limits and feature support change often)
 kind: inference host
 sources:
+  - https://docs.fireworks.ai/updates/changelog.md (read 2027-01-01)
+  - https://docs.fireworks.ai/serverless/serverless-modes.md (read 2027-01-01)
+  - https://docs.fireworks.ai/guides/spot-serverless.md (read 2027-01-01)
   - https://docs.fireworks.ai/updates/changelog (read 2026-12-21)
   - https://docs.fireworks.ai/getting-started/introduction
   - https://docs.fireworks.ai/guides/quotas_usage/rate-limits
@@ -33,6 +36,10 @@ GLM 5.3 from shared Serverless Training. Its release notes still list inference
 and dedicated LoRA shapes through the Training API for GLM 5.3. Models promoted
 before the change continue to work. Fireworks suggests GLM 5.3 Flash or
 DeepSeek V4.1 Flash 1017 for shared training. L [refresh-dec21-4].
+[as-of 2027-01-01] DeepSeek V4.1 Flash 1017 also leaves shared training, on January 13, 2027. Fireworks
+names the 1214 version as the replacement and says that 1017 checkpoints must be promoted before that day to be kept.
+Inference and dedicated training shapes
+for 1017 stay. L [refresh-jan1-8].
 
 ## API surface
 
@@ -55,6 +62,20 @@ DeepSeek V4.1 Flash 1017 for shared training. L [refresh-dec21-4].
 ## Pricing
 
 Serverless is per token with rates by model size class, a cached-input discount, optional auto-reload and monthly spending limits. On-demand deployments are billed per GPU-second with no start-up charge: the page quotes $0.134 a minute ($8 an hour) for an H100 or H200, $0.217 ($13) for a B200 and $0.250 to $0.334 ($15 to $20) for B300 and GB300, and a 1.5 times premium for region-restricted deployments. Fine-tuning is per million tokens by model size and method (supervised LoRA from $0.50 below 16B parameters to $10 above 300B), and a serverless training API bills prefill, sampling and training tokens separately. Batch is half the serverless rate. Enterprise deals add higher limits. Per-model prices are on the model library and are not repeated here. [price, batch]
+
+**Serverless modes [as-of 2027-01-01].** Each mode covers selected models only. L [refresh-jan1-7, refresh-jan1-6].
+
+| Mode | How to select it | Price against Standard | Condition |
+| --- | --- | --- | --- |
+| Standard | the default | 100% | none |
+| Priority | `service_tier: "priority"` | higher | less likely to get a 503 under load |
+| Fast, Ultra-fast | a separate model id | higher | some Ultra-fast ids are previews with their own rate limits |
+| Flex | a separate model id that ends in `-flex` | 50%, with other rates for DeepSeek V4.1 Flash 1214 | slower |
+| Spot | `service_tier: "spot"` or a Spot model id | 50% | spending tier 3 or higher, or Enterprise; other accounts get a 403 |
+
+Spot has no availability promise, and its throughput can fall to zero under load. Fireworks does not send the request
+to Standard by itself, so the client must do that. The Flex mode of Kimi K3.2 Flash has free cached input from 2026-12-31
+through 2027-01-31.
 
 ## Limits and data
 

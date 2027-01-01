@@ -2,6 +2,12 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (limits, defaults, prices, model names and benchmark scores change at each release) / STABLE (the architecture choice, the turn-taking mechanics and the published evaluation methods)
 sources:
+  - https://github.com/livekit/agents/releases/tag/livekit-agents@1.9.8 (read 2027-01-01)
+  - https://github.com/livekit/agents/pull/9728 (read 2027-01-01)
+  - https://github.com/livekit/agents/pull/9652 (read 2027-01-01)
+  - https://github.com/livekit/agents/pull/9381 (read 2027-01-01)
+  - https://github.com/livekit/agents/pull/9446 (read 2027-01-01)
+  - https://github.com/livekit/agents/pull/9685 (read 2027-01-01)
   - https://developers.openai.com/api/docs/deprecations.md (read 2026-12-20)
   - https://aclanthology.org/2026.findings-emnlp.1437.pdf (read 2026-11-03)
   - https://aclanthology.org/2026.emnlp-main.2349.pdf (read 2026-11-03)
@@ -172,6 +178,26 @@ person talks to an AI system [chk-oai-data, chk-el-retention, chk-g-terms, chk-f
 
   L. Chained pipelines bill each stage in its own unit. No maker page compares a chain with a native
   model for the same call.
+
+### Changed defaults in LiveKit Agents 1.9.8 [as-of 2027-01-01] (VOLATILE)
+
+[Version 1.9.8](https://github.com/livekit/agents/releases/tag/livekit-agents@1.9.8) (2026-12-31) changes what an agent uses
+when its code names no model or voice. An upgrade can therefore change the sound, the wording and the cost of an
+agent with no change in its code (inference). Code that names its model and voice keeps them, except for
+the OpenAI speech models that the plugin now rejects (below). L.
+
+| Plugin call with no model or voice | 1.9.7 | 1.9.8 | Note |
+| --- | --- | --- | --- |
+| `openai.LLM()` and `openai.responses.LLM()` | `gpt-4.1` | `gpt-5.4`, reasoning off | OpenAI ends `gpt-4.1` on 2027-01-14 [refresh-jan1-9] |
+| `openai.TTS()` on OpenAI's own endpoint | `gpt-4o-mini-tts` | `gpt-realtime-2.1-mini` | The new model can change the words, and the transcription node gets no sentence timestamps [refresh-jan1-10] |
+| AWS `RealtimeModel()` | Nova 2 Sonic | Nova 2.5 Sonic | `with_nova_sonic_2()` keeps the old model [refresh-jan1-11] |
+| `elevenlabs.TTS()` | the voice Bella | the voice Warren | LiveKit got HTTP 402 for Warren on the ElevenLabs Free plan [refresh-jan1-12] |
+
+- **Text that must be spoken exactly.** On OpenAI's endpoint the plugin now rejects `tts-1`, `tts-1-hd` and the
+  `gpt-4o-mini-tts` ids with a `ValueError`. The new default is thus a risk for legal notices, prices or codes that must
+  be read word for word (inference). The default for Azure and for your own endpoint is still the old one. [refresh-jan1-10]
+- **Logs of other calls.** Before 1.9.8, a worker that runs jobs in threads uploaded the early logs of all concurrent
+  jobs under the room of each job. Those logs can thus hold data from a different call (inference). [refresh-jan1-13]
 
 ## 2. Latency and where the time goes (VOLATILE)
 

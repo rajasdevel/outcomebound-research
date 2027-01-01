@@ -2,6 +2,7 @@
 last_checked: 2026-10-23
 volatility: VOLATILE (most features are in preview or beta, limits and prices change at each release, and products were renamed or sold in October 2026)
 sources:
+  - https://jules.google/docs/changelog/ (read 2027-01-01)
   - https://docs.devin.ai/release-notes/2026.md (read 2026-12-20)
   - https://docs.devin.ai/release-notes/2026 (read 2026-12-07)
   - https://docs.factory.com/changelog/release-notes (read 2026-12-06)
@@ -161,7 +162,7 @@ request. (L) — §3.
 | Claude Code scheduled tasks | Schedules, API calls, GitHub events | One cloud session per run | Not described; runs push to `claude/` branches | Branch protection | Research preview |
 | Claude Code Projects | A long conversation | Parallel cloud threads, each with its own pull request | The person, by an instruction to the thread | The instruction only; branch protection is the enforceable gate (inference) | Public beta |
 | Claude Code GitHub Action | `@claude` mentions, workflow events | One run | A person; the action pushes a branch and links the page to open a pull request | Claude's system prompt | Generally available |
-| Jules | Formerly scheduled tasks and task suggestions | Formerly parallel cloud tasks | Not established | Not established | Google announced read-only access after November 11 and wind-down on 2026-12-31 [as-of 2026-11-24], [Jules changelog](https://jules.google/docs/changelog/) |
+| Jules | Formerly scheduled tasks and task suggestions | Formerly parallel cloud tasks | Not established | Not established | Google announced read-only access after November 11 and wind-down on 2026-12-31; that day has passed [as-of 2027-01-01], [Jules changelog](https://jules.google/docs/changelog/) |
 | OpenHands Cloud | An issue label or a mention | One conversation | Not described | Not described | Stage not stated |
 | Gas Town | Work split by a "Mayor" agent | Workers in git worktrees, state in the Beads tracker | A merge queue that merges green batches | The queue's verification gates | Repository active; its author stopped using it (§4) |
 
@@ -314,8 +315,9 @@ L [refresh-dec3-16].
   [agents](https://code.claude.com/docs/en/agents)) (L). Agent teams, experimental and off by default,
   let a lead session start teammates that share a task list; hooks can block a task's completion as a
   quality gate ([agent teams](https://code.claude.com/docs/en/agent-teams)) (L).
-- **Jules wind-down [as-of 2026-11-24].** Google says users had through November 11 to finish
-  sessions. It announced read-only access after that date and a wind-down on 2026-12-31.
+- **Jules wind-down [as-of 2027-01-01].** Google says users had through November 11 to finish
+  sessions. It announced read-only access after that date and a wind-down on 2026-12-31. That day has
+  passed. Whether the service and its API are off is UNVERIFIED [refresh-jan1-18].
   Earlier features included scheduled tasks, task suggestions, a CI fixer for Jules's own
   pull requests, parallel CLI tasks, and an alpha REST API. L,
   [Jules changelog](https://jules.google/docs/changelog/).
