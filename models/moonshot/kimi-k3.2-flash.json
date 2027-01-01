@@ -11,9 +11,11 @@
   "weights": "closed",
   "access": [
     "Kimi.ai, the Kimi app, Kimi Work and Kimi Code",
-    "Moonshot API: not available on the platform on 2026-12-26; Moonshot directs access enquiries to its sales team",
+    "Moonshot API, kimi-k3.2-flash, for accounts with a balance [changelog-jan1] [quickstart-jan1] (account access not tested)",
     "Vercel AI Gateway, moonshotai/kimi-k3.2-flash (account access not tested)",
-    "OpenRouter, moonshotai/kimi-k3.2-flash (account access not tested)"
+    "OpenRouter, moonshotai/kimi-k3.2-flash (account access not tested)",
+    "Amazon Bedrock since 2026-12-30, moonshotai.kimi-k3.2-flash through the US and Global profiles (account access not tested) [bedrock-jan1]",
+    "Fireworks Serverless, accounts/fireworks/models/kimi-k3p2-flash (account access not tested) [fireworks-jan1]"
   ],
   "context_window": 1048576,
   "max_output": 1048576,
@@ -43,7 +45,7 @@
     "input": 0.3,
     "output": 1.2,
     "cached_input": 0.006,
-    "notes": "Moonshot list price, the same at every context length; cache write 0.30 (5 min) or 0.60 (1 h) [pricing]; taxes excluded. Vercel and OpenRouter list the same input, output and cached-input prices [gateway] [openrouter]."
+    "notes": "Moonshot list price, the same at every context length; cache write 0.30 (5 min) or 0.60 (1 h) [pricing]; taxes excluded. Vercel and OpenRouter list the same input, output and cached-input prices [gateway] [openrouter]. [as-of 2027-01-01] Bedrock charges 20% more on its Global profile: 0.36 input, 1.44 output, 0.0072 cache read [bedrock-jan1]. Fireworks charges the Moonshot list price on Standard [fireworks-jan1]."
   },
   "benchmarks": [
     {
@@ -322,6 +324,41 @@
       "id": "openrouter",
       "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints",
       "read": "2026-12-26",
+      "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "changelog-jan1",
+      "url": "https://platform.kimi.ai/docs/platform-changelog.md",
+      "read": "2027-01-01",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "quickstart-jan1",
+      "url": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart.md",
+      "read": "2027-01-01",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "bedrock-jan1",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.md",
+      "read": "2027-01-01",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "fireworks-jan1",
+      "url": "https://docs.fireworks.ai/updates/changelog.md",
+      "read": "2027-01-01",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "openrouter-jan1",
+      "url": "https://openrouter.ai/api/v1/models/moonshotai/kimi-k3.2-flash/endpoints",
+      "read": "2027-01-01",
       "kind": "A",
       "quote": null
     }

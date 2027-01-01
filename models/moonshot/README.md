@@ -2,6 +2,8 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://platform.kimi.ai/docs/platform-changelog.md (read 2027-01-01)
+  - https://platform.kimi.ai/docs/models.md (read 2027-01-01)
   - https://platform.kimi.ai/docs/models
   - https://www.kimi.ai/blog/kimi-k3-1-pro (read 2026-12-22)
   - https://platform.kimi.ai/docs/api/models-overview (read 2026-10-28)
@@ -81,8 +83,8 @@ What Moonshot's changelog, model list, blog and model cards record ([kimi-change
 | 2026-10-23 | K3.1 Pro and Highspeed | Post-trained K3 successor, 1M context; API available; [weights and licence](kimi-k3.1-pro.md) public [as-of 2026-12-22] (Hugging Face repository created 2026-11-02). [k1222-hflist, k1222-lic] Vercel dates availability to October 23. L [kimi-k31-launch] [kimi-k31-release], read 2026-10-28. |
 
 [as-of 2026-12-26] [Kimi K3.2 Flash](kimi-k3.2-flash.md), announced on 2026-12-22, opens a flash line and has a
-file here. Moonshot's own API does not serve it yet: the documentation sends customers to the sales team. Vercel AI Gateway
-has offered it since December 25, and OpenRouter lists it too. Moonshot says that open weights will
+file here. [as-of 2027-01-01] Moonshot's own API serves it now, and so do Amazon Bedrock and Fireworks
+[refresh-jan1-4, refresh-jan1-5, refresh-jan1-6]. Vercel AI Gateway has offered it since December 25, and OpenRouter lists it too. Moonshot says that open weights will
 follow. L [k1226-flash, k1226-quick], A [k1226-vercel, k1226-or]
 
 How the models are classed here [as-of 2026-10-28]:
@@ -198,7 +200,9 @@ Moonshot applies K3's parameter constraints to both K3.1 variants. The [new mode
 The model list labels `kimi-k2.7-code`, its Highspeed id and `kimi-k2.6` deprecated, and keeps access for accounts
 registered before November 1. The pricing page starts the block on new accounts on October 31, 2026; it says existing
 accounts are not affected by that step. The exact cutoff day is therefore UNVERIFIED. The pricing page plans to end
-service for the K2 series late in December 2026 and names no day [k1222-models, k1222-pricing]. L [kimi-k31-models] [kimi-k31-parameters] [kimi-k31-launch].
+service for the K2 series late in December 2026 and names no day [k1222-models, k1222-pricing]. [as-of 2027-01-01] That
+period has passed. The model list still shows the plan, and no page read confirms that the service ended, so access is
+UNVERIFIED [refresh-jan1-24]. L [kimi-k31-models] [kimi-k31-parameters] [kimi-k31-launch].
 
 ## Open questions
 

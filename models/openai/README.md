@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://github.com/livekit/agents/pull/9652 (read 2027-01-01)
   - https://developers.openai.com/api/docs/deprecations.md (read 2026-12-20)
   - https://developers.openai.com/api/docs/models/gpt-6.3-astra.md (read 2026-12-20)
   - https://developers.openai.com/api/docs/models/gpt-live-1.2.md (read 2026-12-20)
@@ -951,7 +952,7 @@ ChatGPT versions) that apply to Sol, Terra and Luna are kept on this page. Numbe
 - Why Microsoft Foundry lists 32,000 input and 4,096 output tokens for the Realtime models, translation and transcription while OpenAI's model pages list 128,000 and 32,000 for GPT-Realtime-2 and 2.1 [ms-foundry-models] [openai-models-list].
 - Whether OpenAI's own figures for GPT-Live-1 (a 0.798 s turn-taking latency, 83.6% on Tau3) can be reproduced: Artificial Analysis measured different numbers with a different harness, and OpenAI's launch post could not be opened on 2026-10-03 (HTTP 403), so the figures here come from its Developer Community thread [community-live-1].
 - No independent measurement of GPT-Realtime-Translate quality or latency exists in the sources read.
-- How to move a `gpt-4o-mini-tts` call to GPT-Realtime-2.1 Mini before 2027-01-06. The deprecations page names the model and gives no steps. The Realtime guide shows a response with an empty input that says exact text.
+- How to move a `gpt-4o-mini-tts` call to GPT-Realtime-2.1 Mini before 2027-01-06. The deprecations page names the model and gives no steps. The Realtime guide shows a response with an empty input that says exact text. [as-of 2027-01-01] LiveKit's plugin uses this model for synthesis and warns that the words can change; no measurement of how often was found (L) [refresh-jan1-10].
 - Whether `speed` or a pace written in `instructions` wins on `gpt-4o-mini-tts` when both are set.
 - Which snapshot of `gpt-4o-mini-tts` a third-party paper tested.
 

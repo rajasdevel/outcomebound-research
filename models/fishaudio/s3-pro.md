@@ -2,6 +2,7 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (a model released this month; its default status, prices, limits and leaderboard places change often)
 sources:
+  - https://docs.fish.audio/developer-guide/models-pricing/deprecations.md (read 2027-01-01)
   - https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro
   - https://docs.fish.audio/developer-guide/models-pricing/models-overview
   - https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
@@ -184,7 +185,7 @@ From [S2.1 Pro](s2.1-pro.md), Fish Audio says the change is one line, the `model
 - **Languages.** The list shrank by 15; a language in the 83 may be missing or only in the lowest tier [s3-page].
 - **Regional readings.** S3 Pro normalises a regional tag such as `es-MX` with its base language's rules. S2.1 Pro has separate Mexican Spanish rules [tts-guide]. The pages do not show whether S3 Pro still reads Mexican conventions.
 - **Keep S2.1 Pro** by sending `model: s2.1-pro`; it is still served as a legacy model [changelog] [overview].
-- **From S1**, rewrite `(parenthesis)` tags as `[bracket]` cues. S1 retires on 2026-12-31 and its requests then go to S3 Pro without conversion [emotions].
+- **From S1**, rewrite `(parenthesis)` tags as `[bracket]` cues. The planned last day of S1 was 2026-12-31. By the plan, S3 Pro answers later S1 requests and does not convert the tags (UNVERIFIED, not tested) [emotions] [as-of 2027-01-01] [refresh-jan1-17].
 
 ## What the system card reports
 

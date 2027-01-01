@@ -2,6 +2,7 @@
 last_checked: 2026-10-03
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://platform.kimi.ai/docs/models.md (read 2027-01-01)
   - https://artificialanalysis.ai/models/comparisons/kimi-k2-7-code-vs-minimax-m3
   - https://huggingface.co/moonshotai/Kimi-K2.7-Code
   - https://huggingface.co/moonshotai/Kimi-K2.7-Code/raw/main/README.md
@@ -45,7 +46,8 @@ Kimi K2.7 Code is a coding-focused model that Moonshot AI built on its general K
 `kimi-k2.7-code-highspeed` under deprecated models (L, read 2026-12-22). New accounts cannot use them. The model
 list keeps access for accounts registered before November 1; the [pricing page](https://platform.kimi.ai/docs/pricing/chat) (L, read 2026-12-22)
 starts the block on October 31, 2026, so the exact cutoff day is UNVERIFIED. The pricing page plans to end K2-series
-service late in December 2026 and names no day. The API references list both ids for [Chat
+service late in December 2026 and names no day. [as-of 2027-01-01] That period has passed, and the model list still shows
+the plan; whether requests work is UNVERIFIED [refresh-jan1-24]. The API references list both ids for [Chat
 Completions](https://platform.kimi.ai/docs/api/chat.md) only, not for
 [Responses](https://platform.kimi.ai/docs/api/responses.md) or [Messages](https://platform.kimi.ai/docs/api/messages.md) (all three L, read 2026-12-22).
 Treat access through those two protocols, and through Claude Code, as a 2026-10-03 record that is UNVERIFIED now.

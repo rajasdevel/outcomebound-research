@@ -44,10 +44,10 @@
     "default": null
   },
   "pricing_usd_per_mtok": {
-    "input": 0.5,
-    "output": 6.0,
+    "input": 1.0,
+    "output": 12.0,
     "cached_input": null,
-    "notes": "Per token, Gemini API Standard tier, paid plan [g-pricing]. The input field is the text rate and the output field is the audio rate. Both rates are promotional until 2026-12-31 and double on 2027-01-01: text in US$0.50 then US$1.00, audio out US$6.00 then US$12.00 per Mtok. Audio counts 25 tokens a second, so the audio rate is about US$0.0015 per 10 seconds of speech until the change. Standard rates checked on 2026-12-20 [rates-dec20]. Context caching is unsupported [tts-dec20]. Batch and Flex cost half of Standard. Priority costs US$0.90 text input and US$10.80 audio output per million tokens through 2026-12-31, then US$1.80 and US$21.60 [rates-dec20]. The free tier costs nothing and Google can use its data to improve products; the paid tier is not used for that. Artificial Analysis converts the price to US$11.0 per 1M characters [aa-pv]."
+    "notes": "Per token, Gemini API Standard tier, paid plan, since 2027-01-01 [price-jan1]. The input field is the text rate and the output field is the audio rate. The promotional rates, which ended on 2026-12-31, were half of these. Audio counts 25 tokens a second, so the audio rate is about US$0.003 per 10 seconds of speech. Context caching is unsupported [tts-dec20]. Batch and Flex cost half of Standard. Priority costs US$1.80 for text input and US$21.60 for audio output [price-jan1]. The free tier costs nothing and Google can use its data to improve products; the paid tier is not used for that [g-pricing]. At the promotional rate, Artificial Analysis converted the price to US$11.0 per 1M characters [aa-pv]."
   },
   "benchmarks": [
     {
@@ -209,6 +209,13 @@
       "id": "cloud-price-dec20",
       "url": "https://cloud.google.com/text-to-speech/pricing",
       "read": "2026-12-20",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "price-jan1",
+      "url": "https://aistudio.google.com/docs/pricing.md",
+      "read": "2027-01-01",
       "kind": "L",
       "quote": null
     }

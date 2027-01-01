@@ -3,6 +3,8 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://platform.kimi.ai/docs/platform-changelog.md (read 2027-01-01)
+  - https://platform.kimi.ai/docs/models.md (read 2027-01-01)
   - https://platform.kimi.ai/docs/overview
   - https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart (read 2026-10-28)
   - https://platform.kimi.ai/docs/models (read 2026-10-28)
@@ -36,14 +38,15 @@ Moonshot AI trains the Kimi models and sells them through the Kimi Open Platform
 | --- | --- | --- |
 | [Kimi K3.1 Pro](../models/moonshot/kimi-k3.1-pro.md) | `kimi-k3.1-pro` | Current general generation |
 | [Kimi K3.1 Pro Highspeed](../models/moonshot/kimi-k3.1-pro-highspeed.md) | `kimi-k3.1-pro-highspeed` | Faster serving variant; maker equivalence claim |
-| [Kimi K3.2 Flash](../models/moonshot/kimi-k3.2-flash.md) | `kimi-k3.2-flash` | [as-of 2026-12-26] Documented, but this API does not serve it yet; Moonshot sends customers to the sales team [flash-1226] |
+| [Kimi K3.2 Flash](../models/moonshot/kimi-k3.2-flash.md) | `kimi-k3.2-flash` | [as-of 2027-01-01] Served by this API; the account needs a balance [refresh-jan1-4] |
 | [Kimi K3](../models/moonshot/kimi-k3.md) | `kimi-k3` | 1M context; thinking always on |
 | [Kimi K2.7 Code](../models/moonshot/kimi-k2.7-code.md) | `kimi-k2.7-code` | 256K context; deprecated [as-of 2026-12-22] |
 
 [as-of 2026-12-22] The model list labels `kimi-k2.7-code`, `kimi-k2.7-code-highspeed` and `kimi-k2.6` deprecated. It keeps
 access for accounts registered before November 1. The pricing page starts the block on new accounts on October 31, 2026, so
 the exact cutoff day is UNVERIFIED. The pricing page plans to end K2-series service late in December 2026 and names no
-day. [models-1222, pricing-1222]
+day. [models-1222, pricing-1222] [as-of 2027-01-01] The period has passed and the pages still show the plan. Whether
+requests to these ids work is UNVERIFIED. Moonshot points these users to K3.1 Pro. L [refresh-jan1-24]
 
 Kimi K2.6 has no standalone file under the two-generation policy. The maker README lists a `kimi-k2.7-code-highspeed` id as the same model served faster, and records retirements: the `kimi-k2` series on 2026-05-25 and `kimi-k2.5` and `moonshot-v1` on 2026-08-31, now returning 404. The lineage is in the [maker README](../models/moonshot/README.md). [overview]
 
@@ -76,7 +79,8 @@ First-party. Details from the K3 page unless noted. [k3]
 minutes) and $4 (1 hour); Highspeed is $4, $20, $0.20, $4 and $8. [pricing-1222]
 
 [as-of 2026-12-26] The price table also has K3.2 Flash: $0.30 input, $1.20 output, $0.006 cached, with cache writes at $0.30 (5
-minutes) and $0.60 (1 hour). The model is not on self-service access yet. [pricing-1226]
+minutes) and $0.60 (1 hour). [pricing-1226] [as-of 2027-01-01] Self-service
+access is open to an account with a balance. [refresh-jan1-4]
 
 Per token, with a rate for output and a rate for each portion of input: regular input (cache miss), cache hit and, on the K3 series [as-of 2026-12-22] [pricing-1222], cache write (5-minute or 1-hour). [cache-1222] The pricing page read on 2026-10-03 names no long-context surcharge, free-credit tier or tool price, and says file extraction and storage are temporarily free while extracted content still counts as tokens. Access starts with a $1 minimum top-up, and a $5 cumulative recharge brings a $5 voucher. Per-model prices are in the model files. [pricing, limits, k3]
 

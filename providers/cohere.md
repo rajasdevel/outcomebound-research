@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://docs.cohere.com/v2/changelog (read 2027-01-01)
+  - https://docs.cohere.com/docs/models.md (read 2027-01-01)
+  - https://docs.cohere.com/docs/deprecations.md (read 2027-01-01)
   - https://docs.cohere.com/docs/models
   - https://docs.cohere.com/v2/docs/chat-api
   - https://docs.cohere.com/docs/compatibility-api
@@ -24,6 +27,24 @@ Cohere trains the Command language models, the Embed and Rerank retrieval models
 ## Models offered
 
 On 2026-10-03 the models page lists, by family: Command (`command-a-plus-05-2026`, 128k context and 64k output, described as Cohere's first mixture-of-experts model; `command-a-03-2025`, 256k and 8k; `command-r7b-12-2024`, `command-r-08-2024` and `command-r-plus-08-2024`, 128k and 4k), the specialised `command-a-translate-08-2025` (8k and 8k, 23 languages), `command-a-reasoning-08-2025` (256k context, 32k output) and `command-a-vision-07-2025` (128k, 8k), Embed (`embed-v5.0-pro` and `embed-v5.0-fast`, `embed-v4.0`, with older v3 models as legacy), Rerank (`rerank-v4.0-pro` and `rerank-v4.0-fast`, `rerank-v3.5`) and Aya (`c4ai-aya-expanse-32b`, 128k; `c4ai-aya-vision-32b`, 16k; and four 3.35B Tiny Aya models, `tiny-aya-global`, `-earth`, `-fire` and `-water`, 8k; the 8B Aya models were retired on 2026-04-04). Older Command models, including `command-r-03-2024`, `command-r-plus-04-2024`, `command-light` and `command`, were deprecated on 2025-09-15. The page puts the Command models on the Chat endpoint and gives Embed, Rerank, Parse and the audio models their own endpoints. [models]
+
+**Catalogue additions [as-of 2027-01-01].** L [refresh-jan1-22, refresh-jan1-23].
+
+- **Rerank.** `rerank-v5.0-pro` and `rerank-v5.0-fast` (2026-10-21) are the current models, with a 32k window. The v4.0
+  pair is the previous generation, and Cohere advises v5.0 for new projects. Context Focus, off by default, also
+  returns the best passages of each document. A change of model needs no new index.
+- **Parse.** `parse-v5.1` (2026-12-16) costs US$1.00 for 1,000 pages, against US$1.50 for `parse-v5.0`. On Cohere's
+  API and Microsoft Foundry, version 5.0 is deprecated on 2027-02-15. Other platforms differ: Model Vault no
+  longer has 5.0 containers, SageMaker takes no new subscribers, and private 5.0 containers get no security fixes after
+  2026-12-16.
+- **Speech to text.** `cohere-transcribe-2.0` and `cohere-transcribe-2.0-nano` (2026-12-07) have open weights under
+  Apache 2.0 and cover 14 languages. On Cohere's API they are free and rate-limited, for experiments only.
+- **North.** The [models page](https://docs.cohere.com/docs/models.md) (read 2027-01-01) lists `north-mini-code-1.0`
+  for agentic coding (256k window, 64k output) and `north-small-translate-1.0` for translation (16k and 16k). The
+  changelog dates them 2026-06-09 and 2026-09-09. The API offers both for evaluation; Mini Code can also run in
+  production on Model Vault.
+- **Model Vault.** Since 2026-11-03 this dedicated service also runs open models of other makers, among them DeepSeek,
+  GLM, Qwen and GPT-OSS. Cohere bills it for each GPU by the hour.
 
 No model file in this library covers a Cohere model, so the table that other provider files carry is left out. [models]
 
@@ -57,7 +78,7 @@ Per token for generative models with input and output priced separately, per sea
 ## Limits and data
 
 - **Rate limits.** Trial keys: 20 requests a minute on chat models, 1,000 API calls a month in total, and lower limits on some endpoints (5 a minute for audio, 10 for rerank). Production keys: 500 requests a minute on the standard chat models (Command A, R+, R, R7B), no monthly cap; text Embed 2,000 inputs a minute on both key types; Rerank 1,000 requests a minute on production. For Command A+, A Reasoning, A Translate and A Vision, production keys work like trial keys until sales grants access. Higher limits go through support. [rates]
-- **Regions.** The commitments page gives no data-residency or regional-hosting terms; they are left to the customer agreement. [commitments]
+- **Regions.** The commitments page gives no data-residency or regional-hosting terms; they are left to the customer agreement. [commitments] [as-of 2027-01-01] Model Vault is an exception: its regions are the US, the EU and Canada, and it keeps no prompts or responses by default. Its encrypted version runs only in the US [refresh-jan1-23].
 - **Retention and training.** On the SaaS platform, logged prompts and generations are deleted after 30 days unless law, contract or a suspected violation requires longer. By default prompts and generations may be used to train Cohere models; the page says a user can opt out at any time with the Data Controls toggle in the dashboard settings. Zero data retention (no logging of prompts or generations) can be requested by enterprise customers and needs additional usage commitments and Cohere's approval. Cohere offers a DPA for SaaS customers and states ISO 27001 and SOC 2 Type II certification. In private deployments (VPC or on-premises) and on third-party clouds, Cohere states it receives no prompts or generations. [commitments]
 
 ## Notes for agents and harnesses

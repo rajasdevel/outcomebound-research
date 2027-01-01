@@ -3,6 +3,9 @@ last_checked: 2026-10-03
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: local runtime
 sources:
+  - https://github.com/ggml-org/llama.cpp/blob/v1.3.0/tools/server/README.md (read 2027-01-01)
+  - https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0 (read 2027-01-01)
+  - https://github.com/ggml-org/llama.cpp/pull/30159 (read 2027-01-01)
   - https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1 (read 2026-12-07)
   - https://github.com/ggml-org/llama.cpp/blob/v1.1.0/include/llama.h (read 2026-11-27)
   - https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0 (read 2026-11-27)
@@ -18,7 +21,7 @@ sources:
 
 local runtime
 
-llama.cpp is an MIT-licensed C and C++ inference engine, built on the ggml tensor library, that runs quantised language and vision-language models on CPUs and many kinds of GPU. It reads and writes the GGUF file format, which Ollama and LM Studio also load, and it ships a command-line chat tool, an HTTP server (`llama-server`) that offers OpenAI-compatible and Anthropic-compatible endpoints with a web interface, and a quantisation tool. The README's quick start now uses the commands `llama cli` and `llama serve`; the server and quantisation pages still use the binary names `llama-server` and `llama-quantize`. The repository publishes builds tagged `b<N>` (b11378 on 2026-10-03) and a separate series of versioned releases. That series reached v1.1.0 on 2026-11-26 [as-of 2026-11-27] (L) [lc-v1-1-0]. This file focuses on the server. [lc-readme, lc-rel, lc-server]
+llama.cpp is an MIT-licensed C and C++ inference engine, built on the ggml tensor library, that runs quantised language and vision-language models on CPUs and many kinds of GPU. It reads and writes the GGUF file format, which Ollama and LM Studio also load, and it ships a command-line chat tool, an HTTP server (`llama-server`) that offers OpenAI-compatible and Anthropic-compatible endpoints with a web interface, and a quantisation tool. The README's quick start now uses the commands `llama cli` and `llama serve`; the server and quantisation pages still use the binary names `llama-server` and `llama-quantize`. The repository publishes builds tagged `b<N>` (b11378 on 2026-10-03) and a separate series of versioned releases. That series reached v1.1.0 on 2026-11-26 [as-of 2026-11-27] (L) [lc-v1-1-0] and v1.3.0 on 2026-12-31 [as-of 2027-01-01] (L) [lc-v1-3-0]. This file focuses on the server. [lc-readme, lc-rel, lc-server]
 
 ## Models offered
 
@@ -51,10 +54,22 @@ llama.cpp has no hosted service and sells nothing; every model comes from the us
   old encode and decode functions, it points to `llama_process`. L [lc-v1-1-0, lc-header-v1-1-0].
   Server behavior and migration compatibility are UNVERIFIED at runtime.
 
+- **v1.3.0 [as-of 2027-01-01].** L [refresh-jan1-15, refresh-jan1-16]. Nothing was run.
+  - `llama serve` with a model starts a background router, or uses the one that runs. Models from several terminals
+    share one address, and each request must name its model. The router stays after the terminal closes;
+    `llama service stop` ends it. `llama-server` works without this service.
+  - If the unified KV cache has no space left, the server puts the newest request on hold and computes it again later. This
+    is on by default (`--kv-unified-preempt`) and needs the unified cache.
+  - In router mode, `context_length` in the model list is the window that one request can use. Before, it was the
+    trained maximum. Before a model loads, the value is an estimate and can be too high.
+  - `--prompt-hints` is on by default: the server can add a hint about the tool choice to the last user message. Plain
+    `auto` and `required` do not change the prompt. While it is on, a comparison with an older build can differ for that reason
+    (inference).
+
 - **Native routes.** `/completion`, `/tokenize`, `/detokenize`, `/apply-template`, `/embedding`, `/reranking`, `/infill`, `/props`, `/slots` (with save, restore and erase of per-slot prompt caches), `/metrics` (Prometheus, off unless `--metrics`), `/lora-adapters` and `/health`. [lc-server]
 - **OpenAI-compatible routes.** `/v1/models`, `/v1/completions`, `/v1/chat/completions`, `/v1/responses`, `/v1/embeddings` and token counting at `/v1/responses/input_tokens` and `/v1/chat/completions/input_tokens`. The README says it makes no strong claim of full compatibility. A control route, `/v1/chat/completions/control`, can end a running reasoning block early. [lc-server]
 - **Anthropic-compatible routes.** `POST /v1/messages` (with `max_tokens` defaulting to 4096) and `/v1/messages/count_tokens`; tool use there needs `--jinja`. A `/v1/systemone` route answers typed questions with a decision model, compatible with TypeSafe's System One API. [lc-server]
-- **Auth.** None by default. `--api-key` (a comma-separated list, or `--api-key-file`) turns on key checking; errors use OpenAI's format, and the README's example is a 401 `authentication_error`. The server listens on 127.0.0.1:8080 by default (`--host`, `--port`). By default CORS reflects any origin with credentials allowed; with `--tools` or `--agent` (or MCP servers configured) the CORS origin defaults to localhost because those expose file access. [lc-server]
+- **Auth.** None by default. `--api-key` (a comma-separated list, or `--api-key-file`) turns on key checking; errors use OpenAI's format, and the README's example is a 401 `authentication_error`. The server listens on 127.0.0.1 and port 9931 by default (`--host`, `--port`). The port was 8080 until a change merged on 2026-10-09, so a client with a fixed port 8080 fails on a newer build (inference). In the project's Docker images the container port stays 8080 [as-of 2027-01-01] [refresh-jan1-15]. By default CORS reflects any origin with credentials allowed; with `--tools` or `--agent` (or MCP servers configured) the CORS origin defaults to localhost because those expose file access. [lc-server]
 - **Model ids.** A single-model server ignores the `model` field's value (the README's examples send `gpt-3.5-turbo`). A router mode, started by running `llama-server` with no model, serves several models from the Hugging Face cache, a directory (`--models-dir`) or an INI preset file, and routes by the request's `model`; at most 4 stay loaded by default (`--models-max`). [lc-server]
 - **SDKs.** None official. Clients use the OpenAI or Anthropic SDKs against the server, or HTTP directly. [lc-server]
 
@@ -68,7 +83,7 @@ Parity is against the makers' APIs and the OpenAI and Anthropic APIs the server 
 | Tools | OpenAI-style function calling, with `--jinja` (the parameter table lists it as on by default; the endpoint text still says the flag is needed). Native parsers per template family and a generic fallback, which the function-calling page says can use more tokens. `parallel_tool_calls` works on some models only and is off unless the request sets it to true. On the Anthropic route `tool_choice` takes `auto`, `any` or a named tool. |
 | Structured output | `response_format` of `json_object` or a JSON schema, a `--json-schema` server flag, and GBNF-style grammars (`--grammar`, `--grammar-file`). |
 | Vision, audio, video | through the multimodal library (`libmtmd`) on `/v1/chat/completions`, with a projector file; the multimodal page lists image, audio and video input. The server page calls multimodal support experimental. |
-| Prompt caching | automatic reuse of the prompt shared with an earlier request in a slot, on by default (`--cache-prompt`); a RAM cache for idle slots (`--cache-ram`, 8,192 MiB by default); `usage.prompt_tokens_details.cached_tokens` and a `timings.cache_n` field report reuse. No explicit cache markers. |
+| Prompt caching | automatic reuse of the prompt shared with an earlier request in a slot, on by default (`--cache-prompt`); a RAM cache for idle slots (`--cache-ram`, 8,192 MiB by default); an experimental disk cache since v1.3.0 (`--cache-disk`, off by default; it needs the RAM cache and a directory that exists) [as-of 2027-01-01] [refresh-jan1-14]; `usage.prompt_tokens_details.cached_tokens` and a `timings.cache_n` field report reuse. No explicit cache markers. |
 | Batch | no batch API; continuous batching across parallel slots (`--parallel`, auto by default). |
 | Long context | `-c`/`--ctx-size` (0 means the model's trained value) with a `--fit` step that shrinks unset values to fit memory; K and V cache types can be quantised (`q8_0`, `q4_0` and others). Context shift is off by default. |
 | Streaming | server-sent events on all chat routes. |
@@ -84,7 +99,7 @@ Free, open-source software with no vendor charge for use, including commercial u
 
 - **Rate limits.** None imposed by software. Concurrency is the slot count (`--parallel`); further requests wait. The default socket timeout is 3,600 seconds (`--timeout`). [lc-server]
 - **Regions.** Wherever the server runs. [lc-server]
-- **Retention and training.** The pages read describe a local server and state nothing either way about telemetry or data collection; the source was not audited for network calls. Prompt state lives in memory and, if the operator sets `--slot-save-path`, in slot-save files. Network use that the pages do document is downloading models from Hugging Face when `-hf` is used, and the optional web interface's MCP CORS proxy, which the server page labels experimental and says not to enable in untrusted environments. An optional idle sleep (`--sleep-idle-seconds`) unloads the model and its KV cache from memory until the next request. [lc-server]
+- **Retention and training.** The pages read describe a local server and state nothing either way about telemetry or data collection; the source was not audited for network calls. Prompt state lives in memory and, if the operator sets `--slot-save-path`, in slot-save files. [as-of 2027-01-01] With `--cache-disk` it also goes to files that stay after a restart. These files contain the prompt tokens without encryption. A new file is private to the account of the server on Linux and macOS; on Windows the directory sets the access. They have no size limit unless `--cache-disk-max-size` sets one, and a write can go over that limit by one file for a time [refresh-jan1-14]. Network use that the pages do document is downloading models from Hugging Face when `-hf` is used, and the optional web interface's MCP CORS proxy, which the server page labels experimental and says not to enable in untrusted environments. An optional idle sleep (`--sleep-idle-seconds`) unloads the model and its KV cache from memory until the next request. [lc-server]
 - **Security of optional agent features.** `--tools` (file read, write, glob and grep search, shell execution, edit and an info tool) and `--agent` expose file access and command execution to whoever can reach the API; the server page marks the tools experimental and not for untrusted environments, and `--tools-runtime` can run them in a Docker or Podman container or on a remote host over SSH. MCP servers declared in a JSON file run as child processes with the server's privileges. [lc-server]
 - **Hardware.** CPU (AVX, AVX2, AVX512 and AMX on x86, NEON on Arm, RISC-V vector extensions, BLAS and BLIS, ZenDNN for AMD CPUs); NVIDIA through CUDA, AMD through HIP, Moore Threads through MUSA, Apple silicon through Metal, plus Vulkan, SYCL (Intel GPUs), OpenCL (Adreno), Ascend CANN, Snapdragon Hexagon, IBM zDNN, VirtGPU, WebGPU and an OpenVINO backend marked in progress. CPU and GPU hybrid inference is supported for models larger than VRAM, and the backend table also lists an RPC backend. [lc-readme]
 - **Formats and quantisation.** GGUF with 1.5-bit to 8-bit integer quantisation, plus high-precision files (the quantisation page names F32 and BF16 as typical inputs). `llama-quantize` converts a high-precision GGUF to a quantised one (for example `Q4_K_M`) and takes an importance-matrix file; the tool's page says quantisation may lose accuracy, usually measured in perplexity or KL divergence, and that an importance matrix can reduce the loss. Requantising an already quantised file can reduce quality severely. A multimodal model needs a second GGUF for its projector, which the quantisation page says is usually kept at BF16 or Q8 because a smaller projector saves little and can cost quality. [lc-quant, lc-mm]
@@ -106,6 +121,7 @@ Free, open-source software with no vendor charge for use, including commercial u
 | --- | --- | --- | --- |
 | lc-v1-1-0 | https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0 | L | 2026-11-27 |
 | lc-header-v1-1-0 | https://github.com/ggml-org/llama.cpp/blob/v1.1.0/include/llama.h | L | 2026-11-27 |
+| lc-v1-3-0 | https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0 | L | 2027-01-01 |
 | lc-readme | https://github.com/ggml-org/llama.cpp | L | 2026-10-03 |
 | lc-rel | https://github.com/ggml-org/llama.cpp/releases | L | 2026-10-03 |
 | lc-server | https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md | L | 2026-10-03 |

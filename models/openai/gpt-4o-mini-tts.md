@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (a model's prices, limits, defaults and guidance change at each release)
 sources:
+  - https://github.com/livekit/agents/pull/9652 (read 2027-01-01)
   - https://developers.openai.com/api/docs/guides/text-to-speech
   - https://developers.openai.com/api/reference/resources/audio/subresources/speech/methods/create
   - https://developers.openai.com/api/docs/models/gpt-4o-mini-tts
@@ -150,7 +151,7 @@ The model is not a conversation model. It has no turn detection and no barge-in.
 
 **Non-verbal sounds.** No tag syntax. The guide lists whispering and impressions as controllable. It does not say whether laughs or breaths can be requested [o-guide-tts].
 
-**The named replacement.** OpenAI's deprecations page says to migrate to `gpt-realtime-2.1-mini` before 2027-01-06 and points to the Realtime guide. That model is a speech-to-speech model. It is not a drop-in synthesis endpoint. The Realtime guide shows one way to get fixed speech: send a response with an empty `input` array and an instruction to say exact text. Its audio output costs US$20 per Mtok, against US$12 here. See the [GPT-Realtime-2.1 Mini file](gpt-realtime-2.1-mini.md) for the model [o-depr] [o-realtime-conv] [o-pricing].
+**The named replacement.** OpenAI's deprecations page says to migrate to `gpt-realtime-2.1-mini` before 2027-01-06 and points to the Realtime guide. That model is a speech-to-speech model. It is not a drop-in synthesis endpoint. The Realtime guide shows one way to get fixed speech: send a response with an empty `input` array and an instruction to say exact text. Its audio output costs US$20 per Mtok, against US$12 here. See the [GPT-Realtime-2.1 Mini file](gpt-realtime-2.1-mini.md) for the model [o-depr] [o-realtime-conv] [o-pricing]. [as-of 2027-01-01] LiveKit made this move in its plugin and warns that the new model can change the words of the input (L) [refresh-jan1-10].
 
 ### Sampling and API parameters
 

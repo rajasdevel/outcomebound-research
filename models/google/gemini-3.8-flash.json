@@ -44,10 +44,10 @@
     "default": "medium"
   },
   "pricing_usd_per_mtok": {
-    "input": 0.75,
-    "output": 3.75,
-    "cached_input": 0.075,
-    "notes": "introductory rate through 2026-12-31; from 2027-01-01 input 1.50, output 7.50, cached 0.15. Batch is half price."
+    "input": 1.5,
+    "output": 7.5,
+    "cached_input": 0.15,
+    "notes": "Gemini API Standard rate since 2027-01-01 [price-jan1]. The introductory rate, which ended on 2026-12-31, was half of it. Batch and Flex cost half of Standard; Priority costs 1.8 times Standard [price-jan1]."
   },
   "benchmarks": [
     {
@@ -468,6 +468,13 @@
       "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "price-jan1",
+      "url": "https://aistudio.google.com/docs/pricing.md",
+      "read": "2027-01-01",
+      "kind": "L",
       "quote": null
     }
   ],

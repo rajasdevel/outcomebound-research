@@ -2,6 +2,8 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (the free tier, prices and model lineup change often)
 sources:
+  - https://docs.fish.audio/developer-guide/models-pricing/deprecations.md (read 2027-01-01)
+  - https://docs.fish.audio/developer-guide/models-pricing/migrate-from-transcribe-1.md (read 2027-01-01)
   - https://docs.fish.audio/developer-guide/models-pricing/models-overview
   - https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
   - https://docs.fish.audio/developer-guide/core-features/emotions
@@ -28,7 +30,7 @@ sources:
 
 # Fish Audio
 
-Fish Audio sells a text-to-speech API, speech-to-text APIs, a full-duplex speech API, a speech-to-speech voice agent API, voice cloning, voice design and a voice-agent platform. [as-of 2026-12-22] It recommends `transcribe-2-pro` for recordings and `transcribe-stream-2` for live audio; `transcribe-1-pro` and `transcribe-stream-1` are legacy, and `transcribe-1` retires on 2026-12-31 and its requests then go to `transcribe-2-pro` [fish-models-1222] [fish-deprecations]. This folder holds its speech synthesis, full-duplex and speech-to-speech models [as-of 2026-12-22]. A user directs the text-to-speech models with natural-language cues in square brackets. The facts were read on 2026-10-04, except passages that carry a later date [as-of 2026-12-22].
+Fish Audio sells a text-to-speech API, speech-to-text APIs, a full-duplex speech API, a speech-to-speech voice agent API, voice cloning, voice design and a voice-agent platform. [as-of 2026-12-22] It recommends `transcribe-2-pro` for recordings and `transcribe-stream-2` for live audio; `transcribe-1-pro` and `transcribe-stream-1` are legacy, and the planned last day of `transcribe-1` was 2026-12-31 [fish-models-1222] [fish-deprecations]. [as-of 2027-01-01] Fish Audio's plan gives its later requests to `transcribe-2-pro`, also those that send no `model` header. That model's text can contain speaker markers and cues such as `[laughter]`, which code that reads the transcript may not expect (inference). The change itself is UNVERIFIED: the page still called it a future one, and no request was sent [refresh-jan1-17]. This folder holds its speech synthesis, full-duplex and speech-to-speech models [as-of 2026-12-22]. A user directs the text-to-speech models with natural-language cues in square brackets. The facts were read on 2026-10-04, except passages that carry a later date [as-of 2026-12-22].
 
 ## Models and lineage
 
@@ -44,7 +46,7 @@ Fish Audio sells a text-to-speech API, speech-to-text APIs, a full-duplex speech
 | Fish Audio S Pro | [S2 Pro](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/fishaudio/s2-pro.md) (`s2-pro`) | 2026-03-09 | listed as legacy, still served; open weights under a research licence. Its file was removed from this library (two generations of each class); the link is the last revision [fish-models-1222] [fish-hf-s2] [as-of 2026-12-22] |
 
 - `s3-pro-free` is the free tier of S3 Pro, without TTFA, DPA or zero-data-retention guarantees. It replaces `s2.1-pro-free`. Requests for `s2.1-pro-free` are still served by the legacy S2.1 free model and are not rerouted [fish-s3] [fish-deprecations]. [as-of 2026-12-22]
-- S1 (`s1`) uses parenthesis cues, a fixed list of 64+ expressions and no multi-speaker mode [fish-models]. It is deprecated and retires on 2026-12-31; after that, `s1` requests are served and billed as `s3-pro` [fish-deprecations] [fish-changelog]. [as-of 2026-12-22] It has no file here.
+- S1 (`s1`) uses parenthesis cues, a fixed list of 64+ expressions and no multi-speaker mode [fish-models]. Its planned last day was 2026-12-31; by the plan, later `s1` requests are served and billed as `s3-pro` (UNVERIFIED, not tested) [as-of 2027-01-01] [fish-deprecations] [fish-changelog] [refresh-jan1-17]. [as-of 2026-12-22] It has no file here.
 - **Drama 3 [as-of 2026-10-31].** `drama-3` has its [own file](drama-3.md) [as-of 2026-12-22]. It takes plain-language directions in square brackets, paired word tags such as `<whisper>` and `<emphasis>`, phoneme tags and speaker tags. It costs US$50 per million UTF-8 bytes [fish-drama3-docs]. The US$10 launch price ended on 2026-12-14 (2026-12-15 08:00 UTC) [as-of 2026-12-22] [fish-pricing-1222]. Its weights are on Hugging Face as `fishaudio/drama-3`: a mixture of experts with 35B parameters and 3B active per token, and speaker tags for up to 16 characters in one text. Hugging Face shows the repository created on 2026-10-01; its commit history starts on 2026-10-13, and the weights were uploaded again on 2026-10-29. The card metadata names the `fish-audio-research-license`, but the LICENSE file is the Fish Audio Community License 1.0 (2026-10-13). That licence allows research and non-commercial use, allows commercial use while the revenue of the licensee and its affiliates over the prior 12 months is below US$500,000, and requires a separate licence, at any revenue, to let third parties generate speech or other audio from input that they supply (API, model hosting, or a product mainly for voice generation); the [Drama 3 file](drama-3.md) gives the client-deployment condition and the exclusions [hf-drama3] [hf-drama3-commits] [hf-drama3-license].
 
 ## API surface

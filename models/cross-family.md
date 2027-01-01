@@ -2,6 +2,11 @@
 last_checked: 2026-09-25
 volatility: MONITOR (trends and method change at a model generation; divergences, release watch and forecasts are VOLATILE)
 sources:
+  - https://api-docs.deepseek.com/updates (read 2027-01-01)
+  - https://api-docs.deepseek.com/quick_start/pricing (read 2027-01-01)
+  - https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&limit=12 (read 2027-01-01)
+  - https://aistudio.google.com/docs/pricing.md (read 2027-01-01)
+  - https://cloud.google.com/model-garden/pricing (read 2027-01-01)
   - https://platform.claude.com/docs/en/release-notes/overview (read 2026-12-22)
   - https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6 (read 2026-12-22)
   - https://platform.claude.com/docs/en/build-with-claude/effort (read 2026-12-22)
@@ -630,8 +635,8 @@ GLM-5.1→5.2 and the Qwen Max line; this is not universal.** 4 groups.
   Luna produce shorter deliverables that omit required elements [openai-f19].
 - **Prices, observed separately, are mixed.** Anthropic cut Opus 5.5 by 20% [chk-anthropic-55] and
   kept Sonnet 5.5 at Sonnet 5's $2/$10 [chk-sonnet-55].
-  Google has scheduled Gemini 3.6–3.8 Flash standard pricing, double the introductory rate, from
-  2027-01-01 [gemini-next]. OpenAI cut GPT-5.6 Terra by 20% and Luna by 80% on 2026-07-30 and Sol to
+  Google doubled the price of Gemini 3.6–3.8 Flash on 2027-01-01, when the introductory rate ended
+  [as-of 2027-01-01] [refresh-jan1-1, refresh-jan1-3]. OpenAI cut GPT-5.6 Terra by 20% and Luna by 80% on 2026-07-30 and Sol to
   a promotional $4/$20 on 2026-08-21, held "at least through November 21, 2026"; the November
   increase an earlier note reported [openai-next] is not on OpenAI's pricing page or changelog as
   of 2026-10-01 [chk-openai-pricing]. GPT-6.1 Sol (2026-09-29) costs $2/$10, a fifth of Astra's
@@ -891,6 +896,14 @@ row is scored from it; the table wording is unchanged. All sources are class L, 
   was not judged, and no other lab was checked.
 - **C10 is open.** Neither 5.6 guide asks projects to put autonomy or effort patches in `AGENTS.md`;
   both give wording for API applications' prompts [chk-o56-guide, chk-s56-guide].
+
+**Forecast review [as-of 2027-01-01].** Four rows had a horizon of 2026-12-31 or 2027-01-01. Q4, Gm2 and O3 were
+scored before and held. The table wording is unchanged.
+
+- **D1 falsified (inference).** DeepSeek's [updates](https://api-docs.deepseek.com/updates), [price page](https://api-docs.deepseek.com/quick_start/pricing) and
+  [Hugging Face list](https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&limit=12) show no V4.1-Pro. Its newest models
+  are versions of V4.1-Flash. These pages cannot exclude a release that they do not list. L, read 2027-01-01
+  [refresh-jan1-20].
 
 **From the family research.**
 

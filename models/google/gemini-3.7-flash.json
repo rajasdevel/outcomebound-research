@@ -42,10 +42,10 @@
     "default": "medium"
   },
   "pricing_usd_per_mtok": {
-    "input": 0.75,
-    "output": 3.75,
-    "cached_input": 0.075,
-    "notes": "introductory rate through 2026-12-31; from 2027-01-01 input 1.50, output 7.50, cached 0.15 (same as 3.8 Flash). [as-of 2026-10-31] The Gemini API pricing page no longer lists 3.7 Flash; the API routes the id to 3.8 Flash."
+    "input": 1.5,
+    "output": 7.5,
+    "cached_input": 0.15,
+    "notes": "Google Cloud's global Standard rate since 2027-01-01, the same as for 3.8 Flash [cloud-price-jan1]. The introductory rate, which ended on 2026-12-31, was half of it. The Gemini API price page does not list 3.7 Flash [price-jan1]; that API routes the id to 3.8 Flash [gemini-deprecations-3-7]."
   },
   "benchmarks": [
     {
@@ -430,6 +430,20 @@
       "url": "https://www.tbench.ai/leaderboard/terminal-bench/4.1",
       "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "cloud-price-jan1",
+      "url": "https://cloud.google.com/model-garden/pricing",
+      "read": "2027-01-01",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "price-jan1",
+      "url": "https://aistudio.google.com/docs/pricing.md",
+      "read": "2027-01-01",
+      "kind": "L",
       "quote": null
     }
   ],
