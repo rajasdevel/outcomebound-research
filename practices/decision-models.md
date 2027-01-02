@@ -2,6 +2,8 @@
 last_checked: 2026-10-04
 volatility: VOLATILE (products, prices, limits, versions and vendor benchmarks change weekly in a category weeks old) / STABLE (calibration, the division of work between model and code, and the evaluation method)
 sources:
+  - https://docs.typesafe.ai/models (read 2027-01-02)
+  - https://benchmarkheaven.com/jev-models (read 2027-01-02)
   - https://docs.typesafe.ai/concepts/system-one
   - https://docs.typesafe.ai/primitives
   - https://docs.typesafe.ai/confidence
@@ -428,8 +430,8 @@ measured across builds.
   [chk-pplx-quickstart] [chk-pplx-changelog]. Flash bills the state once for each question, so its
   lower token price does not give a lower price per decision when a request asks several questions
   (§4) [chk-pplx-quickstart]. **[as-of 2026-12-22]** Jev 1.16 has the same $0.042 standard
-  rate and costs $0.021 through 2026-12-31 UTC; TypeSafe's US-only endpoint costs 1.1 times the rate
-  [chk-ts-models-dec22]. Clef's Workers AI price is unchanged at $0.24
+  rate; TypeSafe's US-only endpoint costs 1.1 times the rate [chk-ts-models-dec22]. Its half-price
+  offer ended on 2026-12-31 UTC [as-of 2027-01-02] [refresh-jan2-9]. Clef's Workers AI price is unchanged at $0.24
   [chk-cloudflare-model-oct27]. OpenAI's is in §6. L.
 - **Independent and practitioner measurements [as-of 2026-10-27].** Across seven annotation tasks, Jev
   1.13 took 0.09 to 0.27 s a decision, GPT-6 Luna 0.75 to 1.04 s and Qwen3.8-27B 0.39 to 0.87 s; the
@@ -457,7 +459,7 @@ Vendor claims are L; every benchmark below is run by the vendor named unless mar
 
 | Offer | Maker | Weights | Released | Notes |
 | --- | --- | --- | --- | --- |
-| Jev 1.16 [as-of 2026-12-22] | TypeSafe AI | closed | 2026-12-16 | Behind `jev-preview`; long-term support to at least 2028-12-16; $0.042 per M input ($0.021 through 2026-12-31 UTC), free output; text, with Choice, Score and Noul; images and the Box type only behind an opt-in header (`TypeSafe-Danger-Zone-Images: true`), and not called ready for production [chk-ts-images-dec22]; also on Netlify AI Gateway and OpenRouter; [file](../models/typesafe/jev-1.16.0.md) [chk-ts-models-dec22] [chk-ts-changelog] [chk-netlify-jev116] [chk-openrouter-jev116] |
+| Jev 1.16 [as-of 2026-12-22] | TypeSafe AI | closed | 2026-12-16 | Behind `jev-preview`; long-term support to at least 2028-12-16; $0.042 per M input, free output; text, with Choice, Score and Noul; images and the Box type only behind an opt-in header (`TypeSafe-Danger-Zone-Images: true`), and not called ready for production [chk-ts-images-dec22]; also on Netlify AI Gateway and OpenRouter; [file](../models/typesafe/jev-1.16.0.md) [chk-ts-models-dec22] [chk-ts-changelog] [chk-netlify-jev116] [chk-openrouter-jev116] |
 | Jev 1.14 [as-of 2026-10-27] | TypeSafe AI | closed | 2026-10-14 | Released as `jev-preview`, with `jev-latest` announced to follow a week later; both pointed to it on 2026-10-27; $0.042 per M input, free output; 64k tokens per request and 32k per question, 262k with an opt-in header; image input and the Box type as previews behind an opt-in header; also on Netlify AI Gateway; TypeSafe's own charts give it 60.0 against 58.9 for 1.13 on an internal intelligence measure and a calibration error of 1.6 against 1.8 [chk-ts-jev114-charts]; [as-of 2026-12-22] `jev-latest` still points to it; `jev-preview` moved to 1.16; [file](../models/typesafe/jev-1.14.0.md) [chk-ts-models-oct27] [chk-ts-jev114] [chk-netlify-jev114] [chk-ts-models-dec22] |
 | Jev 1.13 | TypeSafe AI | closed | 2026-09-15, early access | Still listed on 2026-10-27, no longer behind an alias [as-of 2026-10-27]; text, and images behind an opt-in header [as-of 2026-10-27]; served by TypeSafe, OpenRouter, Vercel AI Gateway, Pydantic AI Gateway; [archived copy](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md) of the removed file [chk-ts-models] [chk-ts-models-oct27] [chk-ts-images] |
 | Decisions API | OpenAI | closed | 2026-10-22, generally available [as-of 2026-10-27] | `gpt-6-luna`; text, images and JSON; predicate, choice and score; $0.10 per M uncached input, standard Luna cache read and write rates, no output charge; long-context and regional multipliers apply [chk-openai-decisions-oct27] [chk-openai-changelog-oct27] |
@@ -475,6 +477,12 @@ benchmarks it ran, with Jev ahead on When2Call and BRIGHT, and Clef ahead on 3 o
 workflows [chk-cloudflare-clef] (L, every column run by Cloudflare). JevBench, an independent
 benchmark, puts Jev first on its capability score (80.0) among systems within 2x of Jev's cost and
 latency, and third on its official four-axis ranking; Clef-Flash scores 70.3 [chk-jevbench] (M).
+**[as-of 2027-01-02]** That order is history. JevBench v1.8.205 uses another scale and lists hundreds of
+systems. Jev 1.16.0 scores 89.4 on capability and Jev 1.13.0 scores 77.1. The official ranking covers only
+systems with at most twice the cost and latency of Jev. Of these, 16 share rank 1: eight above Jev 1.16.0,
+Jev 1.16.0 itself and seven below it. The reason is that the board treats differences of up to 3.5 points as a
+tie when a score was converted from another question set. Some slower or more expensive systems score higher
+still [refresh-jan2-10] (M).
 **[as-of 2026-10-28]** The charts in TypeSafe's 1.14 post, marked with a warning not to trust
 benchmarks, score its internal intelligence measure as 60.0 for Jev 1.14, 58.9 for Jev 1.13, 46.7 for
 Kev-27B, 46.0 for `pplx-decider-v1.1-27b`, 44.3 for Clef and 38.8 for Clef-flash, and its calibration
@@ -490,12 +498,12 @@ had one since 2026-11-11 [chk-goog-changelog-dec22]; Anthropic was not searched 
 the Vercel AI SDK listed native
 decisions for TypeSafe, OpenAI and Perplexity, and emulated them for Anthropic and Google with
 structured output: there the yes/no probability was an estimate the model is prompted to give, and
-Choice and Score answers carried no distribution [chk-aisdk-decisions]. L. The JevBench page could not
-be read on 2026-10-27 (it exceeded the fetch size limit), so its figures above are those of
-2026-10-04; a later preprint cites JevBench v1.7 [chk-arxiv-inner-jev].
+Choice and Score answers carried no distribution [chk-aisdk-decisions]. L. The JevBench page was
+too large to read on 2026-10-27, so its figures above with no date of their own are those of 2026-10-04.
+The page was read again on 2027-01-02. A later preprint cites JevBench v1.7 [chk-arxiv-inner-jev].
 
-**Artificial Analysis Decision Index [as-of 2026-12-22].** The comparison of vendor pages and the
-JevBench figures above date from October and do not cover Jev 1.16. A later independent index (v2.1) gives Jev 1.16
+**Artificial Analysis Decision Index [as-of 2026-12-22].** The comparison of vendor pages
+above dates from October and does not cover Jev 1.16. A later independent index (v2.1) gives Jev 1.16
 73.3, rank 12 of 37 on the model page, and Jev 1.14 66.2 [chk-aa-jev116] [chk-aa-decision-index] (M).
 This page did not read the other entries or the method.
 
@@ -624,13 +632,24 @@ Jev 1.16, not for `jev-1.13.0`, the version the falsification test names, and it
 deprecation notice for 1.13 within a month of 2026-12-16 [chk-ts-models-dec22] [chk-ts-blog116].
 One bears on forecast 1: Google now offers a typed Decisions API, which its API reference calls beta
 and Google Cloud marks Preview, so it is not yet a third generally available one
-[chk-goog-changelog-dec22] [chk-goog-cloud-dec22]. The table below keeps the readings of late October.
+[chk-goog-changelog-dec22] [chk-goog-cloud-dec22]. The table below keeps the readings of late October,
+except for forecast 3.
+
+**[as-of 2027-01-02]** Forecast 3 reached its horizon on 2026-12-31 and is scored **held**. On JevBench
+v1.8.205, Jev 1.13.0 has a capability score of 77.1, and two open-weight models under 10B parameters score
+higher. [Torchcast Decision 4B v1.3](https://huggingface.co/torchcast-ai/torchcast-decision-4b) has 77.5,
+measured on 2026-10-23. [H2O-Lightning-4B v2.0](https://huggingface.co/h2oai/h2o-lightning-4b) has 80.8,
+measured on 2026-12-17. Hugging Face counts 5.2 and 4.7 billion parameters for them, and both have the
+Apache 2.0 licence. Three limits apply. The first lead is small, but the forecast asks only for a score at most
+1.0 below Jev's. The second score comes from a newer set of questions, and the board converted it to the older
+scale. And the board was read two days after the horizon, on a scale that has changed since October, when
+Jev 1.13 had 80.0 [refresh-jan2-10] (M).
 
 | Forecast | Reading | Why |
 | --- | --- | --- |
 | 1. Three large providers | At risk | Of the five named, OpenAI offers a generally available typed decision API, and Microsoft offers Microsoft-Decision-1 in Foundry, which its catalogue lists with no preview mark [as-of 2026-10-28] [chk-msft-foundry-catalog]; none was found from Anthropic or Google, and AWS's decider is an open model with no hosted API documented [chk-openai-changelog-oct27] [chk-aisdk-decisions] [chk-strands-oct27] |
 | 2. Versions faster than quarterly | Cadence holding; support open | Jev 1.14 shipped a month after 1.13, and Perplexity shipped three versions in October and routes old ids to the newest [chk-ts-jev114] [chk-pplx-changelog]. TypeSafe's 60 and 30 days are intended warning before deprecation, not a support lifetime, so the six-month support part stays open until its policy is published |
-| 3. Open model under 10B matches Jev | No reading | JevBench could not be read; the sub-10B figures found are vendor-run on other task sets [chk-strands-oct27] |
+| 3. Open model under 10B matches Jev | Held [as-of 2027-01-02] | Two open-weight models with about 5B parameters score above Jev 1.13.0 on JevBench v1.8.205 [refresh-jan2-10] |
 | 4. Generative model within 2x of Jev's latency | No reading | The one independent latency comparison (DM8, §5) found GPT-6 Luna with token probabilities still slower than Jev; OpenAI Decisions' median in §5 is one practitioner's beta test |
 | 5. No out-of-the-box calibration across users' data | Holding | Jev's ECE on one benchmark differed by dataset by a factor of about six (DM3, §2) |
 
@@ -671,8 +690,7 @@ and Google Cloud marks Preview, so it is not yet a third generally available one
 - Whether TypeSafe's image input, now a preview behind a header, leaves preview.
 - Re-check after the next Jev version or a deprecation notice for 1.13 or 1.14, when OpenAI changes the
   Decisions interface, when Google's Decisions API leaves preview [as-of 2026-12-22], when Anthropic
-  ships a decision API, when Microsoft-Decision-1 changes version or base model [as-of 2026-10-28],
-  or when JevBench can be read again.
+  ships a decision API, or when Microsoft-Decision-1 changes version or base model [as-of 2026-10-28].
 
 ## Sources
 

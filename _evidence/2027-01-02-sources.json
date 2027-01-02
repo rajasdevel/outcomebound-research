@@ -1,0 +1,261 @@
+{
+ "scope": {
+  "read_date": "2027-01-02",
+  "repository_commit": "45ce1f9",
+  "read_scope": "Releases since the January 1 sweep, claims in this library whose date passed on 2026-12-31, and three provider pages with no check since October. providers/requesty.md and providers/portkey.md were written again from the sources that they list, so their review dates moved. All other changes are single passages with their own date.",
+  "coverage_limit": "Release screening used headings, dates and excerpts. Runtime behavior and account access remain UNVERIFIED; no model, gateway or harness was run. The discovery command could not parse the OpenAI changelog; it was searched by hand, and no entry after December 30 was found. arXiv was not searched. The IBM, LM Studio, MLX-LM, Oracle and Snowflake pages still have no check since October. The Replicate page was checked only in part, because the SEC filing that it cites could not be read again. Hy4.1 flash has no model card here yet. Three practice pages give 2027-01-01 as the latest day for their next review and are still due: agent-memory, long-context-and-compaction and prompt-caching."
+ },
+ "coverage_sources": [
+  {
+   "urls": [
+    "https://platform.claude.com/docs/en/release-notes/overview.md",
+    "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+    "https://developers.openai.com/api/docs/changelog.md",
+    "https://developers.openai.com/api/docs/deprecations.md",
+    "https://openai.com/news/rss.xml",
+    "https://www.anthropic.com/news",
+    "https://www.anthropic.com/engineering",
+    "https://aistudio.google.com/docs/changelog.md",
+    "https://docs.grok.com/developers/release-notes.md",
+    "https://api-docs.deepseek.com/updates",
+    "https://docs.mistral.ai/resources/release-notes",
+    "https://docs.z.ai/release-notes/new-released.md",
+    "https://platform.minimax.io/docs/release-notes/models.md",
+    "https://elevenlabs.io/docs/changelog.md",
+    "https://docs.cohere.com/v2/changelog",
+    "https://platform.kimi.ai/docs/platform-changelog.md",
+    "https://platform.kimi.ai/docs/hosted-agents/changelog.md",
+    "https://www.alibabacloud.com/help/en/model-studio/newly-released-models",
+    "https://openrouter.ai/api/v1/models",
+    "https://ai-gateway.vercel.sh/v1/models",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/release-notes",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/bedrock-ug-doc-history.html",
+    "https://aws.amazon.com/about-aws/whats-new/recent/feed/",
+    "https://docs.together.ai/docs/changelog.md",
+    "https://docs.fireworks.ai/updates/changelog.md",
+    "https://inference-docs.cerebras.ai/support/change-log.md",
+    "https://developers.cloudflare.com/workers-ai/changelog/index.md",
+    "https://developers.cloudflare.com/changelog/rss/index.xml",
+    "https://console.groq.com/docs/changelog.md",
+    "https://openrouter.ai/blog/",
+    "https://vercel.com/atom",
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+    "https://blog.modelcontextprotocol.io/index.xml",
+    "https://cursor.com/changelog",
+    "https://kiro.dev/changelog/cli/",
+    "https://ampcode.com/chronicle",
+    "https://docs.devin.ai/release-notes/2026.md",
+    "https://docs.factory.com/changelog/release-notes.md",
+    "https://antigravity.google/changelog",
+    "https://github.blog/changelog/feed/",
+    "https://learn.chatgpt.com/docs/changelog",
+    "https://docs.qwencloud.com/changelog/models",
+    "https://docs.qwencloud.com/changelog/model-deprecation"
+   ],
+   "read_scope": "Model, provider, gateway and harness changelogs, searched for dates from December 30. Leads with no text here: River-1-Base on Vercel AI Gateway (2027-01-01) and on OpenRouter, a pretrained base model and not a chat model; Basin SQL functions at Cloudflare (2026-12-31)."
+  },
+  {
+   "urls": [
+    "https://api.github.com/repos/anthropics/claude-code/releases?per_page=12",
+    "https://api.github.com/repos/openai/codex/releases?per_page=12",
+    "https://api.github.com/repos/google-gemini/gemini-cli/releases?per_page=12",
+    "https://api.github.com/repos/github/copilot-cli/releases?per_page=12",
+    "https://api.github.com/repos/anomalyco/opencode/releases?per_page=12",
+    "https://api.github.com/repos/earendil-works/pi/releases?per_page=12",
+    "https://api.github.com/repos/QwenLM/qwen-code/releases?per_page=12",
+    "https://api.github.com/repos/All-Hands-AI/OpenHands/releases?per_page=12",
+    "https://api.github.com/repos/openai/openai-agents-python/releases?per_page=12",
+    "https://api.github.com/repos/openai/openai-agents-js/releases?per_page=12",
+    "https://api.github.com/repos/openai/openai-python/releases?per_page=12",
+    "https://api.github.com/repos/anthropics/anthropic-sdk-python/releases?per_page=12",
+    "https://api.github.com/repos/anthropics/claude-agent-sdk-python/releases?per_page=12",
+    "https://api.github.com/repos/anthropics/claude-agent-sdk-typescript/releases?per_page=12",
+    "https://api.github.com/repos/cline/cline/releases?per_page=12",
+    "https://api.github.com/repos/Kilo-Org/kilocode/releases?per_page=12",
+    "https://api.github.com/repos/RooCodeInc/Roo-Code/releases?per_page=12",
+    "https://api.github.com/repos/Aider-AI/aider/releases?per_page=12",
+    "https://api.github.com/repos/charmbracelet/crush/releases?per_page=12",
+    "https://api.github.com/repos/zed-industries/zed/releases?per_page=12",
+    "https://api.github.com/repos/MoonshotAI/kimi-code/releases?per_page=12",
+    "https://api.github.com/repos/modelcontextprotocol/modelcontextprotocol/releases?per_page=12",
+    "https://api.github.com/repos/langchain-ai/langgraph/releases?per_page=12",
+    "https://api.github.com/repos/aaif-goose/goose/releases?per_page=12",
+    "https://api.github.com/repos/can1357/oh-my-pi/releases?per_page=12",
+    "https://api.github.com/repos/huggingface/transformers/releases?per_page=12",
+    "https://api.github.com/repos/sgl-project/sglang/releases?per_page=12",
+    "https://api.github.com/repos/vllm-project/vllm/releases?per_page=12",
+    "https://api.github.com/repos/ollama/ollama/releases?per_page=12",
+    "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=12",
+    "https://api.github.com/repos/ml-explore/mlx-lm/releases?per_page=12",
+    "https://api.github.com/repos/livekit/agents/releases?per_page=12",
+    "https://api.github.com/repos/pipecat-ai/pipecat/releases?per_page=12",
+    "https://api.github.com/repos/BerriAI/litellm/releases?per_page=12",
+    "https://api.github.com/repos/openai/plugins/releases?per_page=12",
+    "https://api.github.com/repos/google/adk-python/releases?per_page=12",
+    "https://api.github.com/repos/microsoft/agent-framework/releases?per_page=12",
+    "https://api.github.com/repos/openai/openai-node/releases?per_page=15"
+   ],
+   "read_scope": "Release lists, searched for dates from December 31. Leads with no text here: Oh My Pi 19.9.2 (memory use, compaction and RPC commands), Kilo Code 7.11.5 (the shell policy of an organization now covers sh, dash and ksh), OpenHands 1.60.1, the OpenCode Rust CLI preview 12, Copilot CLI previews 1.0.130-24 to -26, and the nightly builds of Gemini CLI, Crush and Kimi Code."
+  },
+  {
+   "urls": [
+    "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+    "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.1",
+    "https://github.com/QwenLM/qwen-code/pull/23486",
+    "https://github.com/QwenLM/qwen-code/pull/23499",
+    "https://github.com/QwenLM/qwen-code/pull/23195",
+    "https://github.com/QwenLM/qwen-code/pull/23281",
+    "https://github.com/QwenLM/qwen-code/pull/23425",
+    "https://github.com/QwenLM/qwen-code/pull/23485",
+    "https://github.com/QwenLM/qwen-code/pull/23560",
+    "https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/headless.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/approval-mode.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/hooks.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/mcp.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/headless.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/approval-mode.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/hooks.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/mcp.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.36.1/docs/users/features/headless.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.36.1/docs/users/features/approval-mode.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.36.1/docs/users/features/hooks.md",
+    "https://github.com/QwenLM/qwen-code/blob/v0.36.1/docs/users/features/mcp.md"
+   ],
+   "read_scope": "Release notes, pull requests and the change of the guides between the tags. No source file was read and nothing was run. Leads with no text here: background shells on external workers by default, and the removal of the opt-in Linux Bubblewrap policy."
+  },
+  {
+   "urls": [
+    "https://docs.requesty.ai/quickstart",
+    "https://docs.requesty.ai/features/reasoning",
+    "https://docs.requesty.ai/features/auto-caching",
+    "https://docs.requesty.ai/features/api-limits",
+    "https://docs.requesty.ai/features/in-flight-rate-limits",
+    "https://docs.requesty.ai/features/fallback-policies",
+    "https://docs.requesty.ai/features/managed-policies",
+    "https://docs.requesty.ai/features/auto-routing",
+    "https://docs.requesty.ai/features/eu-routing",
+    "https://docs.requesty.ai/features/free-models",
+    "https://docs.requesty.ai/features/billing",
+    "https://docs.requesty.ai/features/bring-your-own-keys",
+    "https://docs.requesty.ai/features/data-privacy",
+    "https://docs.requesty.ai/features/structured-outputs",
+    "https://docs.requesty.ai/features/image-understanding",
+    "https://docs.requesty.ai/features/pdf-support",
+    "https://docs.requesty.ai/features/streaming",
+    "https://docs.requesty.ai/features/batch",
+    "https://docs.requesty.ai/changelog/inference-api",
+    "https://router.requesty.ai/v1/models",
+    "https://router.requesty.ai/v1/models/managed",
+    "https://www.requesty.ai/pricing",
+    "https://www.requesty.ai/security",
+    "https://www.requesty.ai/model/openai/gpt-6.1-terra",
+    "https://docs.requesty.ai/llms.txt",
+    "https://docs.requesty.ai/features/supported-models",
+    "https://docs.requesty.ai/features/error-codes",
+    "https://docs.requesty.ai/features/request-metadata",
+    "https://docs.requesty.ai/integrations/claude-code"
+   ],
+   "read_scope": "The whole provider page. The old address of the documentation home now gives the quickstart."
+  },
+  {
+   "urls": [
+    "https://portkey.ai/",
+    "https://portkey.ai/docs/introduction/what-is-portkey",
+    "https://portkey.ai/docs/product/product-feature-comparison",
+    "https://portkey.ai/docs/product/ai-gateway",
+    "https://portkey.ai/docs/api-reference/inference-api/introduction",
+    "https://portkey.ai/docs/api-reference/inference-api/authentication",
+    "https://portkey.ai/docs/product/ai-gateway/universal-api",
+    "https://portkey.ai/docs/product/ai-gateway/virtual-keys",
+    "https://portkey.ai/docs/product/ai-gateway/caching",
+    "https://portkey.ai/docs/product/ai-gateway/cache-simple-and-semantic",
+    "https://portkey.ai/docs/product/ai-gateway/batches",
+    "https://portkey.ai/docs/product/ai-gateway/multimodal-capabilities/thinking-mode",
+    "https://portkey.ai/docs/product/ai-gateway/multimodal-capabilities/function-calling",
+    "https://portkey.ai/docs/product/ai-gateway/multimodal-capabilities/vision",
+    "https://portkey.ai/docs/product/ai-gateway/grpc",
+    "https://portkey.ai/docs/integrations/libraries/claude-code-gateway-compatibility",
+    "https://portkey.ai/docs/product/enterprise-offering/security-portkey",
+    "https://docs.portkey.ai/docs/aigw/api-reference/inference-api/introduction",
+    "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-completes-acquisition-of-portkey-to-secure-ai-agents",
+    "https://www.paloaltonetworks.com/blog/2026/07/announcing-general-availability-of-prisma-airs-ai-gateway/",
+    "https://github.com/Portkey-AI/gateway",
+    "https://portkey.ai/terms",
+    "https://portkey.ai/privacy-policy",
+    "https://portkey.ai/dpa",
+    "https://docs.portkey.ai/docs/changelog/2026/september",
+    "https://docs.portkey.ai/docs/changelog/enterprise",
+    "https://docs.portkey.ai/docs/self-hosting/major-performance-improvements"
+   ],
+   "read_scope": "The whole provider page. The enterprise changelog was only searched for effort and thinking."
+  },
+  {
+   "urls": [
+    "https://replicate.com/docs",
+    "https://replicate.com/docs/reference/http",
+    "https://replicate.com/pricing",
+    "https://replicate.com/docs/topics/predictions/rate-limits",
+    "https://replicate.com/docs/topics/predictions/data-retention",
+    "https://replicate.com/docs/topics/billing/prepaid-credit",
+    "https://replicate.com/docs/topics/models/official-models",
+    "https://replicate.com/collections/language-models",
+    "https://replicate.com/collections/official",
+    "https://replicate.com/changelog",
+    "https://replicate.com/blog/replicate-cloudflare"
+   ],
+   "read_scope": "Models, prices, limits and retention."
+  },
+  {
+   "urls": [
+    "https://docs.typesafe.ai/models",
+    "https://docs.typesafe.ai/changelog",
+    "https://openrouter.ai/api/v1/models/typesafe/jev-1.16/endpoints",
+    "https://benchmarkheaven.com/jev-models",
+    "https://benchmarkheaven.com/jev-models/methodology",
+    "https://huggingface.co/api/models/torchcast-ai/torchcast-decision-4b",
+    "https://huggingface.co/api/models/h2oai/h2o-lightning-4b"
+   ],
+   "read_scope": "The end of the launch price of Jev 1.16, and the evidence for forecast 3 about decision models."
+  },
+  {
+   "urls": [
+    "https://www.tencentcloud.com/document/product/1300/78937",
+    "https://www.tencentcloud.com/document/product/1300/78934",
+    "https://www.tencentcloud.com/document/product/1300/80199",
+    "https://www.tencentcloud.com/announce/detail/101657",
+    "https://openrouter.ai/api/v1/models/tencent/hy4/endpoints",
+    "https://openrouter.ai/api/v1/models/tencent/hy4-flash/endpoints",
+    "https://openrouter.ai/api/v1/models/tencent/hy4.1-flash/endpoints",
+    "https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md"
+   ],
+   "read_scope": "The Hy4 discount and the model behind hy4-flash. The Hy4.1 flash card also announces an update of Hy4 that reduces overthinking; no id or date was found for it, so it is a lead."
+  },
+  {
+   "urls": [
+    "https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release",
+    "https://platform.stepfun.ai/docs/en/guides/model-migration",
+    "https://platform.stepfun.ai/docs/en/guides/pricing/details",
+    "https://platform.stepfun.ai/docs/en/guides/models/overview",
+    "https://platform.stepfun.ai/docs/en/guides/models/audio"
+   ],
+   "read_scope": "Ids with a planned last day in December 2026."
+  }
+ ],
+ "unread": [
+  {
+   "url": "https://portkey.ai/pricing",
+   "reason": "HTTP 404.",
+   "read_instead": "https://portkey.ai/docs/product/product-feature-comparison"
+  },
+  {
+   "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm",
+   "reason": "HTTP 403 to direct requests, and a reader service returned only parts that do not name Replicate.",
+   "read_instead": null
+  },
+  {
+   "url": "https://docs.devin.ai/release-notes/2027.md",
+   "reason": "HTTP 404; the notes of 2026 end on December 30.",
+   "read_instead": "https://docs.devin.ai/release-notes/2026.md"
+  }
+ ]
+}

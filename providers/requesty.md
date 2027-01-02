@@ -1,15 +1,29 @@
 ---
-last_checked: 2026-10-03
+last_checked: 2027-01-02
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: router or gateway
 sources:
-  - https://docs.requesty.ai/
   - https://docs.requesty.ai/quickstart
   - https://docs.requesty.ai/features/reasoning
   - https://docs.requesty.ai/features/auto-caching
   - https://docs.requesty.ai/features/api-limits
+  - https://docs.requesty.ai/features/in-flight-rate-limits
   - https://docs.requesty.ai/features/fallback-policies
+  - https://docs.requesty.ai/features/managed-policies
+  - https://docs.requesty.ai/features/auto-routing
   - https://docs.requesty.ai/features/eu-routing
+  - https://docs.requesty.ai/features/free-models
+  - https://docs.requesty.ai/features/billing
+  - https://docs.requesty.ai/features/bring-your-own-keys
+  - https://docs.requesty.ai/features/data-privacy
+  - https://docs.requesty.ai/features/structured-outputs
+  - https://docs.requesty.ai/features/image-understanding
+  - https://docs.requesty.ai/features/pdf-support
+  - https://docs.requesty.ai/features/streaming
+  - https://docs.requesty.ai/features/batch
+  - https://docs.requesty.ai/changelog/inference-api
+  - https://router.requesty.ai/v1/models
+  - https://router.requesty.ai/v1/models/managed
   - https://www.requesty.ai/pricing
   - https://www.requesty.ai/security
   - https://www.requesty.ai/model/openai/gpt-6.1-terra
@@ -19,61 +33,95 @@ sources:
 
 router or gateway
 
-Requesty is a hosted gateway with a single endpoint in front of several hundred models from many providers. It adds routing policies (fallback, load balancing, latency-based), provider prompt-caching help, spend limits, analytics and an EU-hosted endpoint. Applications call it with an OpenAI-compatible or Anthropic-compatible client. Its documentation is shorter than [openrouter.md](openrouter.md)'s, and its data-privacy and routing-policy overview pages could not be read (see Sources). [docs, quick]
+Requesty is a hosted gateway: one endpoint in front of several hundred models from many providers. It adds routing policies, help with prompt caching, spend limits, analytics, guardrails and regional endpoints. Applications call it with an OpenAI-compatible or Anthropic-compatible client. All of this page was read on 2027-01-02 from Requesty's own pages (class L). No request was sent, so runtime behavior is `UNVERIFIED`.
 
 ## Models offered
 
-The documentation says 300 or more models; the pricing page says 600 or more from more than 20 providers, and the figures are not reconciled. Models come from providers such as OpenAI, Anthropic, Google (including through Vertex) and DeepSeek, per the examples in the reasoning and caching pages. At the 2026-10-03 check no live catalogue was read, so availability of model files in [../models/](../models/README.md) was `UNVERIFIED`. The later partial check below covers Terra only. [docs, price, reason]
+Requesty advertises more than 600 models from more than 35 providers. Its public model list needs no key. On 2027-01-02 it had 843 chat entries, and the same model has one entry for each provider and region. [quick, models]
 
-**GPT-6.1 Terra [as-of 2026-10-27].** Requesty lists OpenAI and Microsoft Azure AI routes. Its displayed upstream prices include an OpenAI route at $1 input and $5 output per million tokens and Azure routes at $1.20 and $6. The model page says pay-as-you-go adds 5% and using one's own provider keys adds no markup. The listing does not prove access, residency or a realized bill. L [terra-oct27].
+- **Recent models in that list:** [Claude Opus 5.6](../models/anthropic/claude-opus-5-6.md), [Claude Sonnet 5.6](../models/anthropic/claude-sonnet-5-6.md), [Claude Fable 5.2](../models/anthropic/claude-fable-5-2.md), [GPT-6.3 Astra](../models/openai/gpt-6.3-astra.md), [Gemini 4 Neon](../models/google/gemini-4-neon.md), [Gemini 4 Carbon](../models/google/gemini-4-carbon.md) and [Kimi K3.2 Flash](../models/moonshot/kimi-k3.2-flash.md). [models]
+- **The id styles differ.** Opus 5.6 is `anthropic/claude-opus-5-6`, but Fable 5.2 is `anthropic/claude-fable-5.2`. Copy an id from the list and do not build it from a pattern. [models]
+- **Free models.** Four open-weight models cost nothing: one Gemma 4 and three Nemotron models. Requesty says that the set changes, and that a removed model returns 404. Some providers keep prompts of free models or train on them. [free, models]
+- **Decision models.** TypeSafe's Jev models run through a separate endpoint, `/v1/systemone` or `/v1/decisions`. [changes]
 
 ## API surface
 
-- **Protocols.** OpenAI-compatible Chat Completions at `https://router.requesty.ai/v1`, a Responses endpoint (the caching page names `/v1/responses`), and Anthropic Messages at `https://router.requesty.ai/anthropic/v1/messages`. Every SDK that speaks OpenAI is said to work, and the quickstart names LangChain, the Vercel AI SDK, LlamaIndex, Haystack and Pydantic AI. [quick, cache]
-- **Auth.** A bearer API key created in the dashboard (`REQUESTY_API_KEY` in the docs). Optional `HTTP-Referer` and `X-Title` headers feed analytics. Response headers (`x-requesty-provider`, `x-requesty-cache`, `x-requesty-latency-ms`, `x-requesty-request-id`) report the serving provider, cache status, latency and request id. [quick, docs]
-- **Model ids.** `provider/model`, for example `openai/gpt-4o`; EU-hosted variants carry a region suffix (for example `@eu-central-1` on Bedrock or `@eu` on Vertex). A routing policy is addressed as `policy/<name>` (the docs' example is `policy/sonnet-with-fallback`), so routing changes in the dashboard without a code change. [docs, quick, fb, eu]
-- **Usage.** Non-streaming responses carry usage and cost by default; streaming needs `stream_options: {"include_usage": true}` to get usage. [quick]
+- **Protocols.** Chat Completions and Responses at `https://router.requesty.ai/v1`. For the Anthropic SDK, the base URL is `https://router.requesty.ai`, with no path, because the SDK adds `/v1/messages`. [quick]
+- **Regional endpoints.** The EU, the US and Asia-Pacific have their own hosts: `router.eu.requesty.ai`, `router.us.requesty.ai` and `router.ap.requesty.ai`. They take the same key. [eu]
+- **Auth.** A bearer key. Inference keys are for model calls. A management key works on `https://api-v2.requesty.ai/v1/manage`, which rejects inference keys with 403. [quick]
+- **Model names.** There are three forms. `provider/model` pins one provider. A bare name such as `claude-sonnet-5-5` is a managed policy, for which Requesty selects the provider and the failover. `policy/<name>` is a policy that the customer made. If both kinds have one name, the customer's policy wins. [quick, managed]
+- **Which model answered.** Since 2026-10-22 the `model` field of a response holds the `provider/model` that served it. [changes]
+- **Usage.** A response that does not stream carries usage and its cost in US dollars. A stream needs `stream_options: {"include_usage": true}`. [quick]
+- **Size.** The limit for a request body is 50 MB for chat, messages, responses, embeddings, image generation and speech. It is 32 MB for transcriptions, 20 MB for image edits and 20 MiB for videos. If a prompt is clearly too long for the model, Requesty itself refuses it with 400. [changes]
 
 ## Feature parity
 
-- **Reasoning and effort.** A `reasoning_effort` field takes `low`, `medium`, `high`, `xhigh`, `max`, `min` or `none`. The page's mapping: for OpenAI models `max` becomes `high` (not `xhigh`), `none` and `min` become `low`, and `xhigh` passes through where the model supports it; for Anthropic, efforts become token budgets (1,024 for `min`, `none` and `low`, 8,192 for `medium`, 16,384 for `high`, and for `max` the model's maximum less one, for example 63,999 for Sonnet 3.7); for Vertex and Gemini, `min` or `none` gives 0 (Flash) or 128 (Pro) tokens, `low` 1,024, `medium` 8,192, `high` 24,576 and `max` the maximum output; Google AI Studio follows OpenAI's approach. The examples on that page are older models (`openai/o3-mini`, `anthropic/claude-sonnet-4-0`, `vertex/google/gemini-2.5-pro`), so whether current Claude models, which use adaptive thinking on Anthropic's API, receive an effort field or a budget is `UNVERIFIED`. OpenAI does not return reasoning text; Anthropic and DeepSeek return it as `reasoning_content`. [reason]
-- **Prompt caching.** `"requesty": {"auto_cache": true}` in the body, on Chat Completions and Responses. Providers that cache implicitly (OpenAI, DeepSeek, Google Gemini) need nothing; for Anthropic, Requesty adds breakpoints to the largest content blocks of the request. Minimum prefix lengths of the provider apply (the page's examples are 1,024 tokens for Anthropic and 2,048 for Claude 3.5 Haiku). The page says savings of up to 90 percent; the overview says up to 80 percent; both are vendor claims. The console shows cache hit rates. [cache, docs]
-- **Tools, structured output, vision, batch.** Not described on the pages read; the docs imply standard OpenAI parity, which is not a statement of support. `UNVERIFIED`. [quick]
-- **Routing.** Fallback policies try the next model in a chain on a timeout, rate limit or error, with 0 to 10 retries per model and exponential backoff (500 ms, 1 s, 2 s, 4 s, with jitter); non-retryable errors such as an invalid request fail over at once, and the page says failed attempts are not billed. Load-balancing policies split traffic by custom weights, and latency-based routing is a third policy type. [fb, quick, rate]
-- **Guardrails and access.** Guardrails and role-based access are listed, with SSO, full role-based access and audit logs on the Enterprise plan. [docs, price]
+- **Effort on OpenAI models.** Requesty forwards each level that the model supports, so GPT-6 models get `max` unchanged. A level that the model lacks moves up to the nearest supported one, or down if nothing higher exists. Only for models with no list of levels does `max` become `high`. [reason]
+- **Effort on `/v1/messages`.** An OpenAI model called through this endpoint cannot get `xhigh` or `max`. There, `thinking.budget_tokens` sets the effort, up to `high`. [reason]
+- **Effort on Claude.** The reasoning page still has a table that turns an effort into a token budget: 1,024 for `none`, `min` and `low`, 8,192 for `medium`, 16,384 for `high` and the output limit less one for `max`. By that table, `none` does not switch thinking off (inference). The table has no row for `xhigh`, and its examples are old models. The model list gives `low` to `max` for Opus 5.6. Which of the two a current Claude model gets on Chat Completions is `UNVERIFIED`. The effort that Claude Code sends for each message is forwarded. [reason, models, changes]
+- **Effort on Gemini.** On Vertex, an effort becomes a budget: for `none` and `min`, 0 on Flash and Flash Lite models and 128 on Pro models; 1,024 for `low`, 8,192 for `medium`, 24,576 for `high` and the output limit for `max`. Google AI Studio follows the OpenAI rules. [reason]
+- **Reasoning in a tool loop.** Chat Completions puts a `reasoning_signature` in each assistant message. Send it back unchanged. If it is missing, earlier reasoning can be lost, and Gemini reports no error. [reason]
+- **Reasoning text.** For Claude and DeepSeek it comes back in `reasoning_content`. OpenAI does not share its reasoning tokens. Since March 2026 Chat Completions also passes on the reasoning that OpenAI's Responses API returns, such as summaries. [reason, changes]
+- **Prompt caching.** `"requesty": {"auto_cache": true}` adds breakpoints for providers that need them, such as Anthropic. With no flag, the result depends on the client: Cline, Roo Code, Forge, Open WebUI, Hermes and Pi get caching. Providers that cache on their own do so with or without the flag. The caller can also set `cache_control`. [cache]
+- **Structured output.** Do not assume `json_object` everywhere. One page says both that all models take it and that most do. The model list sets `supports_output_json_object` to false for 108 of its 843 entries. Some of these are decision or image models, but `together/step-5` and `fireworks/qwen4-max` are there too. For a schema, look at `supports_output_json_schema`. The page prints both field names without `output_`. [struct, models]
+- **Images, PDFs and streaming.** Chat Completions takes images, as a URL or as data, for models with vision. PDFs work there and on Messages. Answers can stream. [image, pdf, stream]
+- **Long context.** The model list gives the window of each entry, up to 2 million tokens. The pages read name no extra limit in tokens for the gateway. [models]
+- **Batch.** Requesty has no batch API and no batch discount. Calls to the batch paths of OpenAI and Anthropic return 404. Models with the suffix `:flex` are cheaper and slower. [batch]
+- **Tools.** Since 2026-12-25 Chat Completions also takes tool search and deferred tools. Requesty drops them for Gemini and for upstreams that use Chat Completions. [changes]
+- **Routing.** A policy can use a fallback chain, weights, latency or an automatic choice. The automatic choice is in beta. It sends the first user message to a decision model and keeps the chosen model for the session. [fb, rate, auto]
+- **Fallback retries.** The limits are 5 retries for one model and 35 for the whole policy, and each model needs at least 1. An invalid request or a failed login goes to the next model at once. Failed attempts cost nothing. [fb]
 
 ## Pricing
 
-The sources disagree. The overview page says there is no token markup and users pay provider rates, with bring-your-own-key keeping any provider discounts. The pricing page says pay-as-you-go carries a 5 percent markup (a $10 per million tokens model costs $10.50), a free plan offers 200 daily requests on free models, and Enterprise is custom, with BYOK on pay-as-you-go and Enterprise, EU data residency on every plan, and no per-seat price or minimum. The pricing page is the more specific of the two; which one reflects current billing is not settled by the pages read. Monthly spend caps can be set per API key and per service account. [docs, price, rate]
+The customer pays the provider's list price plus 5%. Requesty adds the fee when credit is bought, so US$100 of credit costs US$105. Credit does not expire. At zero balance, a paid model returns 402. [billing]
+
+Customers can use their own provider keys on pay-as-you-go and on Enterprise, but not on the Free plan. This works for eight providers: OpenAI, Anthropic, Amazon Bedrock, Azure AI Foundry, Google AI, Vertex AI, Mistral AI and xAI. The provider then sends its own bill, and Requesty charges a fee in percent of that cost. The page for GPT-6.1 Terra says that the 5% covers this case too. [byok, price, terra]
+
+Free models have a limit for each organization: 200 requests a day and 20 a minute, or 1,000 and 60 after a payment. The Enterprise plan has a custom price. Single sign-on, audit logs and full role-based access need it. [free, price]
 
 ## Limits and data
 
-- **Rate limits.** Requesty does not limit requests per minute; it limits how many requests are in flight at once. Upstream 429 errors are handled by a routing policy that retries elsewhere. No numbers are given. [rate]
-- **Retention.** By default prompts and outputs are logged and kept for up to 30 days, encrypted, in the EU; this can be turned off per API key, after which only metadata (time, user, model, tokens, cost) is kept. An organisation-wide zero-retention mode, available on written request, stores no content and turns off Requesty's own caching, leaving audit metadata. Encryption is TLS 1.2 or higher in transit and AES-256 at rest. The security page states no policy on training use by Requesty and does not address what model providers keep. [sec]
-- **Regions.** An EU endpoint, `https://router.eu.requesty.ai/v1`, hosted in Frankfurt (AWS eu-central-1), keeps routing, logging, caching and analytics in the EU. The EU-routing page says inference stays in the EU only if an EU-region model is also chosen (Bedrock, Vertex and Azure models with region suffixes, or Mistral). [sec, eu]
-- **Compliance.** The security page says a SOC 2 Type II programme is in progress, with status at trust.requesty.ai, and that a GDPR Article 28 data processing agreement is signed on request. [sec]
+- **Rate limits.** Requesty limits the requests that are open at the same time, and not the requests per minute. Without an enterprise or invoice contract, the limit is the balance in dollars, rounded up, times 5, 10 or 15. The factor grows with the total that the customer has spent. Above the limit, Requesty returns 429 and does not queue or retry. [flight]
+- **Spend caps.** Each key and each service account can have a monthly limit. [rate]
+- **Retention.** Prompt and output logs are off by default for new organizations and new keys, and can be turned on for each key. They then stay for up to 30 days, encrypted, in the EU. Metadata is always kept. [sec, privacy]
+- **Zero retention.** An administrator can block logs for the whole organization. This does not limit what the model provider keeps. A second setting rejects models that do not meet a retention rule. [privacy]
+- **Training.** Requesty says that it does not train on requests or responses. Each provider has its own rule, which the model list shows. [quick, privacy]
+- **Regions.** The EU host keeps Requesty's processing and storage in Frankfurt. The model can still run elsewhere. For EU inference, use an EU model too, for example a name that ends in `@eu`. An administrator can restrict the organization to one region. [eu]
+- **Compliance and encryption.** Requesty holds SOC 2 Type I, and its Type II audit is in progress. On request it signs a data processing agreement under the GDPR. It states TLS 1.2 or higher for traffic and AES-256 for stored data. [sec]
 
 ## Notes for agents and harnesses
 
-- **Policy ids hide the model.** A request sent to `policy/<name>` can be answered by any model in the policy; the `x-requesty-provider` header and the response body record which one served it. [fb, docs]
-- **The same effort word is not the same amount of thinking.** `max` becomes `high` for OpenAI, and Anthropic and Gemini efforts become fixed budgets, so one effort value gives different reasoning across routes; the reasoning-token count in usage is the evidence of what ran. [reason]
-- **Claude caching needs the flag.** Claude prompts are cached through Requesty only when `auto_cache` is set or breakpoints are added by hand. [cache]
-- **Streaming usage is off by default.** It needs `stream_options.include_usage`. [quick]
-- **Concurrency, not rate.** A client that fans out many parallel calls meets the in-flight limit rather than a per-minute one; with a fallback policy, upstream 429s are retried elsewhere and do not reach the client. [rate, fb]
-- **Markup is stated two ways.** The documentation overview and the pricing page differ on whether a markup applies, so the bill is the only settled evidence. [docs, price]
+- **Old effort advice is out of date.** On 2026-10-03 the reasoning page sent `max` to OpenAI models as `high`. It now forwards `max` where the model supports it, so the same request can use more reasoning and cost more (inference). [reason]
+- **Budget for the fee.** Add 5% to list prices when you compare routes. Own keys do not remove it. [billing, terra]
+- **A low balance is a low limit.** US$5 of credit allows 25 open requests. A harness that starts many agents can get 429 from Requesty itself, and a fallback to another provider does not raise that limit (inference). [flight]
+- **Bare names can move.** A managed policy can send the same name to different providers. Use `provider/model` when a test needs one fixed route, and log the `model` field. [managed, changes]
+- **Claude caching.** Set `auto_cache` or `cache_control` explicitly. The default depends on the client that Requesty detects. [cache]
 
 ## Sources
 
 | Id | URL | Kind | Read |
 | --- | --- | --- | --- |
-| docs | https://docs.requesty.ai/ | L | 2026-10-03 |
-| quick | https://docs.requesty.ai/quickstart | L | 2026-10-03 |
-| reason | https://docs.requesty.ai/features/reasoning | L | 2026-10-03 |
-| cache | https://docs.requesty.ai/features/auto-caching | L | 2026-10-03 |
-| rate | https://docs.requesty.ai/features/api-limits | L | 2026-10-03 |
-| fb | https://docs.requesty.ai/features/fallback-policies | L | 2026-10-03 |
-| eu | https://docs.requesty.ai/features/eu-routing | L | 2026-10-03 |
-| price | https://www.requesty.ai/pricing | L | 2026-10-03 |
-| sec | https://www.requesty.ai/security | L | 2026-10-03 |
-
-- [terra-oct27] <https://www.requesty.ai/model/openai/gpt-6.1-terra> (L, read 2026-10-27).
+| quick | https://docs.requesty.ai/quickstart | L | 2027-01-02 |
+| reason | https://docs.requesty.ai/features/reasoning | L | 2027-01-02 |
+| cache | https://docs.requesty.ai/features/auto-caching | L | 2027-01-02 |
+| rate | https://docs.requesty.ai/features/api-limits | L | 2027-01-02 |
+| flight | https://docs.requesty.ai/features/in-flight-rate-limits | L | 2027-01-02 |
+| fb | https://docs.requesty.ai/features/fallback-policies | L | 2027-01-02 |
+| managed | https://docs.requesty.ai/features/managed-policies | L | 2027-01-02 |
+| auto | https://docs.requesty.ai/features/auto-routing | L | 2027-01-02 |
+| eu | https://docs.requesty.ai/features/eu-routing | L | 2027-01-02 |
+| free | https://docs.requesty.ai/features/free-models | L | 2027-01-02 |
+| billing | https://docs.requesty.ai/features/billing | L | 2027-01-02 |
+| byok | https://docs.requesty.ai/features/bring-your-own-keys | L | 2027-01-02 |
+| privacy | https://docs.requesty.ai/features/data-privacy | L | 2027-01-02 |
+| struct | https://docs.requesty.ai/features/structured-outputs | L | 2027-01-02 |
+| image | https://docs.requesty.ai/features/image-understanding | L | 2027-01-02 |
+| pdf | https://docs.requesty.ai/features/pdf-support | L | 2027-01-02 |
+| stream | https://docs.requesty.ai/features/streaming | L | 2027-01-02 |
+| batch | https://docs.requesty.ai/features/batch | L | 2027-01-02 |
+| changes | https://docs.requesty.ai/changelog/inference-api | L | 2027-01-02 |
+| models | https://router.requesty.ai/v1/models | L | 2027-01-02 |
+| models-managed | https://router.requesty.ai/v1/models/managed | L | 2027-01-02 |
+| price | https://www.requesty.ai/pricing | L | 2027-01-02 |
+| sec | https://www.requesty.ai/security | L | 2027-01-02 |
+| terra | https://www.requesty.ai/model/openai/gpt-6.1-terra | L | 2027-01-02 |

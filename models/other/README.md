@@ -2,6 +2,8 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://www.tencentcloud.com/document/product/1300/78937 (read 2027-01-02)
+  - https://www.tencentcloud.com/announce/detail/101657 (read 2027-01-02)
   - https://thinkingmachines.ai/model-card/inkling-2-mini/ (read 2026-11-29)
   - https://thinkingmachines.ai/news/inkling-2-small/ (read 2026-11-29)
   - https://huggingface.co/tencent/Hy4-preview
@@ -205,7 +207,7 @@ Xiaomi's MiMo-V2.5-Pro and MiMo-V2.5, the previous generation, which Xiaomi's AP
 
 There is no shared protocol; each maker serves differently.
 
-- **Tencent.** [as-of 2026-12-22] Tencent Cloud's TokenHub serves `hy4` and `hy4-flash`, over an OpenAI-compatible endpoint (`https://tokenhub.tencentmaas.com/v1`, or `https://tokenhub-intl.tencentmaas.com/v1`); TokenPlan is a second route [openclaw-tencent] [tc-models]. OpenRouter and Vercel AI Gateway list `tencent/hy4` and `tencent/hy4-flash` [or-models] [vercel-models]; see the [Hy4](hy4.md) and [Hy4 flash](hy4-flash.md) files for the other hosts. TokenHub takes a top-level `reasoning_effort` of `high` (default) or `no_think` for both; self-hosted weights take the same two values inside `chat_template_kwargs`; aggregators use other names, and other Tencent pages give other lists (see the Hy4 file) [tc-reasoning] [hf-hy4-full]. Tencent's list prices per million tokens (input, output, cached input) are US$0.834, 2.501 and 0.042 for Hy4, billed at 50% until 2026-12-31 23:59:59 Beijing time, and US$0.07, 0.281 and 0.003 for flash [tc-pricing]. Self-hosting: vLLM parsers `hy_v4`; SGLang `auto`, which resolves to `hunyuan` for Hy4 [vllm-hy4] [sglang-hy4].
+- **Tencent.** [as-of 2026-12-22] Tencent Cloud's TokenHub serves `hy4` and `hy4-flash`, over an OpenAI-compatible endpoint (`https://tokenhub.tencentmaas.com/v1`, or `https://tokenhub-intl.tencentmaas.com/v1`); TokenPlan is a second route [openclaw-tencent] [tc-models]. OpenRouter and Vercel AI Gateway list `tencent/hy4` and `tencent/hy4-flash` [or-models] [vercel-models]; see the [Hy4](hy4.md) and [Hy4 flash](hy4-flash.md) files for the other hosts. TokenHub takes a top-level `reasoning_effort` of `high` (default) or `no_think` for both; self-hosted weights take the same two values inside `chat_template_kwargs`; aggregators use other names, and other Tencent pages give other lists (see the Hy4 file) [tc-reasoning] [hf-hy4-full]. Tencent's list prices per million tokens (input, output, cached input) are US$0.834, 2.501 and 0.042 for Hy4, and US$0.07, 0.281 and 0.003 for flash [tc-pricing]. [as-of 2027-01-02] Tencent bills Hy4 at 50% of list through 2027-03-31, Beijing time [tc-pricing-jan2]. Since 2026-12-24 its id `hy4-flash` answers with Hy4.1 flash, a newer model [tc-upgrade-jan2]. Self-hosting: vLLM parsers `hy_v4`; SGLang `auto`, which resolves to `hunyuan` for Hy4 [vllm-hy4] [sglang-hy4].
   Hy4 preview is still listed, marked to be discontinued [tc-models]. At the 2026-10-03 reading it was also served by the CodeBuddy and WorkBuddy products and by aggregators (OpenRouter, Aihubmix, Vercel AI Gateway), with `reasoning_effort` `high` (default) or `no_think` in `chat_template_kwargs` on the weights and `none` or `high` on TokenHub [hf-hy4] [tencent-hy4-news] [cloudprice-hy4] [tc-reasoning]. TechNode relays 0.834 in and 2.501 out per million tokens for the preview, and OrcaRouter relays Tencent's yuan list as 6 in, 18 out and 0.3 on cache hits; an aggregator lists 0.042 for cached input [tencent-hy4-news] [orcarouter-hy4] [cloudprice-hy4].
 - **Thinking Machines Lab.** The lab's own route is the Tinker API, a fine-tuning and sampling service documented at tinker-docs.thinkingmachines.ai, with the `tml-renderers` package turning OpenAI-style or typed messages into model tokens; the weights are also on Hugging Face and hosted by
   Together AI, Fireworks, Modal, Databricks and Baseten (per a launch write-up) [av-inkling]. [as-of 2026-12-22] Tinker [retired the first-generation Inkling](https://tinker-docs.thinkingmachines.ai/tinker/model-deprecations/) on 2026-12-14 and names no replacement (read 2026-12-22). Until then Tinker sold it at
@@ -408,3 +410,5 @@ reward-hacking audit; Tencent restated some Hy3 numbers after harness and anti-h
 - [aa-tts] https://artificialanalysis.ai/text-to-speech (kind M, read 2026-12-22)
 - [or-models] https://openrouter.ai/api/v1/models (kind A, read 2026-12-22)
 - [vercel-models] https://ai-gateway.vercel.sh/v1/models (kind A, read 2026-12-22)
+- [tc-pricing-jan2] https://www.tencentcloud.com/document/product/1300/78937 (kind L, read 2027-01-02)
+- [tc-upgrade-jan2] https://www.tencentcloud.com/announce/detail/101657 (kind L, read 2027-01-02)

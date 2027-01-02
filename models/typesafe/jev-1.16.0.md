@@ -2,6 +2,7 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (aliases, the introductory price, limits and preview features change within weeks)
 sources:
+  - https://docs.typesafe.ai/models (read 2027-01-02)
   - https://docs.typesafe.ai/models (read 2026-12-22)
   - https://docs.typesafe.ai/changelog (read 2026-12-22)
   - https://typesafe.ai/blog/jev-1-16 (read 2026-12-22)
@@ -52,7 +53,7 @@ Jev 1.16 (`jev-1.16.0`) is TypeSafe AI's System One decision model, launched on 
 | Max output | unknown |
 | Modalities | input text, image; output decision |
 | Reasoning control | none |
-| Price | $0.042 in / $0 out per Mtok; Standard rate. Introductory 50% off (US$0.021) through 2026-12-31 UTC; the standard rate applies from 2027-01-01 00:00 UTC. The US-only endpoint costs 1.1 times the rate [ts-models] [ts-regions] |
+| Price | $0.042 in / $0 out per Mtok; Standard rate, in force since 2027-01-01 00:00 UTC [ts-price-jan2]. The introductory rate, which ended on 2026-12-31, was half of it. The US-only endpoint costs 1.1 times the rate [ts-models] [ts-regions] |
 | Key benchmarks | none recorded |
 | Other benchmarks | Artificial Analysis Decision Index v2.1: 73.3 (rank 12 of 37 on the model page on the read date; 58.8 on the accuracy index in the page data; Jev 1.14 scores 66.2 on the index page, Artificial Analysis Decision Index v2.1, provider TypeSafe, independent) [aa-jev116](https://artificialanalysis.ai/decision-models/jev-1-16); Artificial Analysis Decision Index v2.1, Brier score (lower is better): 0.174 (index-weighted value in the model page data; the page also gives 83 ms time per task, Artificial Analysis Decision Index v2.1, provider TypeSafe, independent) [aa-jev116](https://artificialanalysis.ai/decision-models/jev-1-16); Pydantic AI Decision Combined (mean of ten decision benchmarks): 87.7 (rank 8 on the model page; scores updated 2026-12-17; the jev-1.14 page, updated 2026-12-07, gives 81.9 (rank 21), Pydantic AI's own benchmarks; Pydantic sells the framework that calls the model, third-party-vendor) [pydantic-jev116](https://pydantic.dev/models/list/jev-1.16/) |
 | Prompting guides | [docs.typesafe.ai/concepts/how-to-build-with-system-one](https://docs.typesafe.ai/concepts/how-to-build-with-system-one); [docs.typesafe.ai/primitives](https://docs.typesafe.ai/primitives); [docs.typesafe.ai/confidence](https://docs.typesafe.ai/confidence); [docs.typesafe.ai/images](https://docs.typesafe.ai/images); [docs.typesafe.ai/model-jaggedness](https://docs.typesafe.ai/model-jaggedness) |
@@ -183,8 +184,9 @@ Smaller, also not by the maker: Pydantic's own decision benchmarks, where the co
 
 ## Sources
 
-All read 2026-12-22.
+All read 2026-12-22, except the first.
 
+- [ts-price-jan2] https://docs.typesafe.ai/models (kind L, read 2027-01-02)
 - [ts-models] https://docs.typesafe.ai/models (kind L, read 2026-12-22)
 - [ts-changelog] https://docs.typesafe.ai/changelog (kind L, read 2026-12-22)
 - [ts-blog116] https://typesafe.ai/blog/jev-1-16 (kind L, read 2026-12-22)

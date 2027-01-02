@@ -50,7 +50,7 @@
     "input": 0.834,
     "output": 2.501,
     "cached_input": 0.042,
-    "notes": "Tencent's list price on its international TokenHub pricing page [tc-pricing]. Until 2026-12-31 23:59:59 Beijing time Tencent bills Hy4 model inference at 50% of list [tc-pricing]; the Tencent route on OpenRouter showed 0.417 in, 1.2505 out, 0.021 cached on 2026-12-22."
+    "notes": "Tencent's list price on its international TokenHub pricing page [tc-pricing-jan2]. Through 2027-03-31 23:59:59 Beijing time Tencent bills Hy4 model calls at 50% of list; it extended the offer, which first ended on 2026-12-31 [tc-pricing] [tc-pricing-jan2]. The Tencent route on OpenRouter showed 0.417 in, 1.2505 out, 0.021 cached on 2027-01-02 [or-endpoints-jan2]."
   },
   "benchmarks": [
     {
@@ -489,6 +489,20 @@
       "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
       "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tc-pricing-jan2",
+      "url": "https://www.tencentcloud.com/document/product/1300/78937",
+      "read": "2027-01-02",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "or-endpoints-jan2",
+      "url": "https://openrouter.ai/api/v1/models/tencent/hy4/endpoints",
+      "read": "2027-01-02",
+      "kind": "A",
       "quote": null
     }
   ],

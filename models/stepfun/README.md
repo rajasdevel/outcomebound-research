@@ -2,6 +2,8 @@
 last_checked: 2026-10-03
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (read 2027-01-02)
+  - https://platform.stepfun.ai/docs/en/guides/model-migration (read 2027-01-02)
   - https://platform.stepfun.ai/docs/en/guides/models/audio
   - https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime
   - https://platform.stepfun.ai/docs/en/guides/models/stepaudio-2.5-realtime
@@ -45,8 +47,8 @@ StepFun is a Shanghai AI lab. [as-of 2026-12-22] It sells text, multimodal and a
 | --- | --- | --- | --- |
 | Step | 5 | [Step 5](step-5.md) | [as-of 2026-12-22] `step-5`, the flagship model for agentic work; text, image and video in, text out; 1M-token window. The card records it as `ga`. StepFun gives no release date; Artificial Analysis gives 2026-11-30 [step-5-page] [aa-step5] |
 | StepAudio Realtime | 3 | [StepAudio 3 Realtime](stepaudio-3-realtime.md) | [as-of 2026-12-22] `stepaudio-3-realtime`, generally available since 2026-12-18 (UTC+8). Full-duplex, think-while-speaking, voice agent layer [step-release] |
-| StepAudio Realtime | 3 | [StepAudio 3 Realtime (preview)](stepaudio-3-realtime-preview.md) | [as-of 2026-12-22] `stepaudio-3-realtime-preview`, retiring: the id stops on 2026-12-31 (UTC+8) [step-release] |
-| StepAudio Realtime | 2.5 | [StepAudio 2.5 Realtime](stepaudio-2.5-realtime.md) | End-to-end speech-to-speech over WebSocket; billed by token [step-25-realtime] [step-pricing]. [as-of 2026-12-22] Expected to retire on 2026-12-24 [step-lifecycle] |
+| StepAudio Realtime | 3 | [StepAudio 3 Realtime (preview)](stepaudio-3-realtime-preview.md) | [as-of 2027-01-02] `stepaudio-3-realtime-preview`. Its planned last day was 2026-12-31 (UTC+8), and whether it still works is UNVERIFIED [step-release-jan2] |
+| StepAudio Realtime | 2.5 | [StepAudio 2.5 Realtime](stepaudio-2.5-realtime.md) | End-to-end speech-to-speech over WebSocket; billed by token [step-25-realtime] [step-pricing]. [as-of 2027-01-02] Its planned last day was 2026-12-24, and whether it still works is UNVERIFIED [step-lifecycle-jan2] |
 | StepAudio TTS | 3 | [StepAudio 3 TTS](stepaudio-3-tts.md) | [as-of 2026-12-22] `stepaudio-3-tts`, speech synthesis with natural-language and inline direction, a voice actor model. Release date 2026-09-15 by a trade report, 2026-11-19 by Artificial Analysis. StepFun's pricing page calls the family generally available, and the GA list of the release notice does not name TTS [step-release] [step-pricing] [runtimewire-step] [aa-tts] |
 | Step-Audio EditX | none numbered | [Step-Audio-EditX](step-audio-editx.md) | Open weights (3B). Edits the emotion, speaking style and paralinguistic sounds of a speech clip, and clones a voice; closed lists of 14 emotions, 32 styles and 22 sound tags; released 2025-11-12, updated 2026-01-23; a voice actor model [hf-editx] |
 
@@ -64,7 +66,7 @@ Models without a file, with the reason:
 
 - **Text models [as-of 2026-12-22].** Chat Completions (`POST /v1/chat/completions`), Messages (`POST /v1/messages`) and Responses (`POST /v1/responses`) on `https://api.stepfun.ai`. Step Plan uses `/step_plan/v1/...` paths. Step 5 takes effort `low` to `max`, in a different field on each API, and costs US$1.00 input, US$0.10 cached input and US$2.70 output per million tokens pay-as-you-go. The [Step 5 file](step-5.md) has the details [step-chat-api] [step-messages-api] [step-responses-api] [step-plan-reasoning] [step-pricing].
 - **Speech synthesis [as-of 2026-12-22].** `stepaudio-3-tts` takes `POST /v1/audio/speech` and the WebSocket `/v1/realtime/audio`, at US$14.00 per million billable characters [step-speech-api] [step-ws-api] [step-pricing].
-- **Realtime endpoint.** `wss://api.stepfun.ai/v1/realtime?model=<id>`, with `Authorization: Bearer <key>`. [as-of 2026-12-22] The model ids are `stepaudio-3-realtime` and `stepaudio-2.5-realtime`; `stepaudio-3-realtime-preview` is accepted until 2026-12-31 (UTC+8) [step-realtime-api] [step-release].
+- **Realtime endpoint.** `wss://api.stepfun.ai/v1/realtime?model=<id>`, with `Authorization: Bearer <key>`. [as-of 2027-01-02] Use the id `stepaudio-3-realtime` [step-realtime-api]. The planned last days of `stepaudio-2.5-realtime` (2026-12-24) and `stepaudio-3-realtime-preview` (2026-12-31, UTC+8) have passed [step-lifecycle-jan2] [step-release-jan2].
 - **Events.** The event names follow the OpenAI Realtime pattern: `session.update`, `input_audio_buffer.append`, `.commit` and `.clear`, `conversation.item.create` and `.delete`, `response.create` and `response.cancel`, and server events such as `response.audio.delta`. StepFun adds `response.thinking.delta` and `.done`. `modalities` is fixed to text and audio [step-realtime-api].
 - **Realtime audio.** `pcm16` in both directions. The 2.5 page states 24 kHz mono [step-realtime-api] [step-25-realtime].
 - **Open reference client.** StepFun links an open-source console, `Step-Realtime-Console`, on GitHub [step-realtime-api] [step-model-page-3].
@@ -87,8 +89,8 @@ StepFun publishes technical reports on arXiv for the 2.5 family (2026-05-22) and
 - Real-time conversation supports Chinese and English only. StepFun labels other languages as preview for its speech synthesis and recognition models. The 2.5 model page says English only [step-audio-models] [step-realtime-api] [step-25-realtime].
 - The realtime models share seven system voices. The API reference also accepts a cloned voice that the session model supports. [as-of 2026-12-22] For `stepaudio-2.5-realtime` the two pages disagree: the reference says to clone with `stepaudio-2.5-tts`, and the model page says only the seven listed IDs are valid. Whether 2.5 accepts a cloned ID is UNVERIFIED. The voice must be set before the model speaks and cannot change after. A value outside the list gives a 400 error [step-realtime-api] [step-25-realtime].
 - On the realtime API, server VAD is off by default, with a silence setting of 100 ms [step-realtime-api].
-- [as-of 2026-12-22] The preview ids of StepAudio 3 Realtime, Chat, Gen and Music stop working on 2026-12-31 (UTC+8) [step-release].
-- [as-of 2026-12-22] StepFun's lifecycle page lists retirements on 2026-07-08 (text, vision and image models) and 2026-10-10 (image models), and scheduled retirements on 2026-12-24 (`stepaudio-2.5-realtime`, expected) and 2026-12-31 (the four StepAudio 3 preview ids) [step-lifecycle].
+- [as-of 2027-01-02] StepFun's lifecycle page lists retirements on 2026-07-08 (text, vision and image models) and 2026-10-10 (image models). For `stepaudio-2.5-realtime` it planned 2026-12-24, and for the preview ids of StepAudio 3 Realtime, Chat, Gen and Music 2026-12-31 (UTC+8) [step-lifecycle-jan2].
+- [as-of 2027-01-02] The last two days have passed. StepFun's pages still speak of them in the future, and the release notice still says that the API takes both forms of each id. Whether the old ids still work is UNVERIFIED, so use `stepaudio-3-realtime` [step-release-jan2] [step-lifecycle-jan2].
 - Artificial Analysis lists StepAudio 3 Realtime at 99.7% on speech reasoning and 98.9% on conversational dynamics, with 8.83 seconds to first audio [aa-s2s].
 
 ## Open questions
@@ -120,6 +122,8 @@ StepFun publishes technical reports on arXiv for the 2.5 family (2026-05-22) and
 - [step-pricing] https://platform.stepfun.ai/docs/en/guides/pricing/details (kind L, read 2026-12-22)
 - [step-lifecycle] https://platform.stepfun.ai/docs/en/guides/model-migration (kind L, read 2026-12-22)
 - [step-release] https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (kind L, read 2026-12-22)
+- [step-release-jan2] https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (kind L, read 2027-01-02)
+- [step-lifecycle-jan2] https://platform.stepfun.ai/docs/en/guides/model-migration (kind L, read 2027-01-02)
 - [step-paper-3] https://arxiv.org/abs/2609.14005 (kind P, read 2026-10-03)
 - [step-paper-25] https://arxiv.org/abs/2605.23463 (kind P, read 2026-10-03)
 - [runtimewire-step] https://runtimewire.com/article/stepfun-stepaudio-3-five-audio-models (kind A, read 2026-10-03)

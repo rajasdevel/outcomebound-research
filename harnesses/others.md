@@ -2,6 +2,14 @@
 last_checked: 2026-09-25
 volatility: VOLATILE (each of these harnesses changes its loading between releases; several are previews)
 sources:
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.36.1 (read 2027-01-02)
+  - https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0 (read 2027-01-02)
+  - https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/headless.md (read 2027-01-02)
+  - https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/approval-mode.md (read 2027-01-02)
+  - https://github.com/QwenLM/qwen-code/pull/23486 (read 2027-01-02)
+  - https://github.com/QwenLM/qwen-code/pull/23499 (read 2027-01-02)
+  - https://github.com/QwenLM/qwen-code/pull/23195 (read 2027-01-02)
+  - https://github.com/QwenLM/qwen-code/pull/23485 (read 2027-01-02)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1 (read 2026-12-31)
   - https://github.com/QwenLM/qwen-code/releases/tag/v0.35.0 (read 2026-12-31)
   - https://github.com/QwenLM/qwen-code/blob/v0.35.1/docs/users/features/approval-mode.md (read 2026-12-31)
@@ -438,7 +446,8 @@ L [refresh-dec7-8].
 ### Qwen Code 0.31.0 reads outside the workspace [as-of 2026-12-22]
 
 [as-of 2026-12-31] This rule is history. Version 0.35.1 lets Auto mode read outside the workspace with no
-prompt again; see the section for 0.35.0 and 0.35.1 below. [refresh-dec31-9]
+prompt again; see the section for 0.35.0 and 0.35.1 below. [refresh-dec31-9] [as-of 2027-01-02] The default of
+`qwen -p` that this section gives is history too; see the section for 0.36.0. [refresh-jan2-1]
 
 In Auto approval mode, the file read, image zoom, content search, glob and directory list tools now
 need manual approval for a path outside the workspace. An ordinary text run with no person declines
@@ -451,6 +460,9 @@ not cover reads through shell commands. Runtime behavior is UNVERIFIED. L [refre
 ([release notes](https://github.com/QwenLM/qwen-code/releases/tag/v0.31.0) and [tagged source](https://github.com/QwenLM/qwen-code/blob/v0.31.0/packages/core/src/permissions/autoMode.ts), read 2026-12-22).
 
 ### Qwen Code 0.32.0 approvals in runs with no person [as-of 2026-12-27]
+
+[as-of 2027-01-02] Version 0.36.0 changes the default mode of these runs and offers the shell tool with no
+rule. See the section for 0.36.0 below. [refresh-jan2-1]
 
 A one-shot run is `qwen -p` without `--input-format stream-json`. Nobody can answer a question there.
 If a call needs approval, the run declines it, unless a rule (also from `--allowed-tools`), the
@@ -517,7 +529,9 @@ UNVERIFIED. L
 
 - *Auto mode reads more with no check (0.35.1).* Ordinary local file reads, searches, directory lists
   and image crops run outside the workspace with no prompt and no classifier call. The same is true for
-  edits in temporary and scratch folders, and for shell commands that it classifies as read-only. An
+  edits in temporary and scratch folders, and for shell commands that it classifies as read-only
+  ([as-of 2027-01-02] 0.36.0 ends this for shell commands that read outside the workspace
+  [refresh-jan2-4]). An
   ordinary write outside the workspace goes to the classifier. The author warns that more local content
   can enter the conversation. The author also says that network paths, places known to hold credentials,
   and protected writes still have checks. An `ask` or `deny` rule still applies, so add one for a folder
@@ -545,6 +559,52 @@ UNVERIFIED. L
   `hooks` or `allowedTools`. Skills that come with Qwen Code are exempt. A subagent in the background
   has nobody to ask, and its call is denied. Before, a model could write such a definition and start a
   program with no prompt ([22339](https://github.com/QwenLM/qwen-code/pull/22339)). [refresh-dec31-12]
+
+### Qwen Code 0.36.0 one-shot runs and programs of the repository [as-of 2027-01-02]
+
+[0.36.0](https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0) is from 2027-01-01, and its release
+notes list two breaking changes for runs with no person. The first makes these runs stricter. The second
+lets a repository start programs in them. [0.36.1](https://github.com/QwenLM/qwen-code/releases/tag/v0.36.1)
+of 2027-01-02 lists no breaking change, and its approval and headless guides are the same files. Runtime
+behavior is UNVERIFIED. L
+
+- *The default mode is Ask Permissions.* This is for `qwen -p`, a prompt as an argument and piped input, when
+  neither the command nor the settings choose a mode. In a trusted folder, such a run started in Auto
+  before. It now refuses, for example, a web fetch, a web search, a scheduled task or a call to an
+  untrusted MCP server, if no rule and no `PermissionRequest` hook permits it. `--approval-mode auto`, or
+  `auto` in `tools.approvalMode`, brings the old mode back. Interactive sessions in trusted folders still start in Auto, and programs on
+  `stream-json` input keep their default ([guide](https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/approval-mode.md),
+  [23486](https://github.com/QwenLM/qwen-code/pull/23486)). [refresh-jan2-1]
+- *The shell tool needs no rule to appear.* A one-shot run can now execute `git status` and other commands
+  that read only inside the workspace. For all others, a rule or a hook must agree, or the classifier in
+  Auto. YOLO approves them. Under Ask Permissions, writing files from the shell takes two more rules, `Edit`
+  and `WriteFile`. In Auto, edits of files and shell commands that change something still need a rule.
+  Without a rule for it, the model does not see the tool when the folder is not trusted, when
+  `--safe-mode` is set or when the tool sandbox is on. To remove the tool from all runs, deny `Shell` ([guide](https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/headless.md),
+  [23486](https://github.com/QwenLM/qwen-code/pull/23486)). [refresh-jan2-2]
+- *A repository can start programs on the first run.* One-shot runs and `stream-json` input now start
+  the hooks of `.qwen/settings.json`, and the MCP servers of that file and of `.mcp.json`. They ask for no
+  approval, in any mode. Earlier versions skipped each item that nobody had approved, but `--yolo` started
+  the MCP servers, also rejected ones. These hooks can also approve calls, and the repository's settings can
+  choose the approval mode. Folder trust would stop this, but it is off by default. Three things prevent it.
+  One is the user setting `security.folderTrust.enabled`, for folders that are not trusted. One is
+  `--safe-mode` or `--bare`. The last is an earlier rejection of the item, which now also holds under `--yolo`.
+  It counts for that folder only, except that a run with `--worktree` also uses the rejections of the main
+  checkout. Runs inside the Docker and Podman sandboxes for the whole CLI keep the
+  earlier approval rules. A CI job that runs `qwen -p` on code from outside thus needs one of these
+  controls (inference) ([guide](https://github.com/QwenLM/qwen-code/blob/v0.36.0/docs/users/features/headless.md),
+  [23499](https://github.com/QwenLM/qwen-code/pull/23499)). [refresh-jan2-3]
+- *Shell reads outside the workspace ask again.* This is for interactive sessions too. A command that only
+  reads now runs with no prompt only if Qwen Code knows its options and can resolve its paths to the
+  workspace or to its own folders. So `cat ~/.ssh/config` and `cat "$FILE"` ask. In Auto, the classifier
+  decides. An allow rule for the command, for example `Shell(cat *)`, removes the prompt. In the author's sample
+  of one developer's read-only commands, 32% now ask ([23195](https://github.com/QwenLM/qwen-code/pull/23195)).
+  [refresh-jan2-4]
+- *A rule also covers a `cd` to the same folder.* The rule `Shell(npm test)` now also permits
+  `cd <project> && npm test`, if `<project>` is `.` or the absolute path of the current directory. Before,
+  a one-shot run declined it. The two commands must be joined with `&&`. A `cd` to another folder, also to a
+  subfolder, still needs approval, and rules that deny or ask about `cd` keep their effect
+  ([23485](https://github.com/QwenLM/qwen-code/pull/23485)). [refresh-jan2-5]
 
 ## Kimi Code (Moonshot)
 

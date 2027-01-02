@@ -2,6 +2,8 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (a new release whose prices, route limits, reasoning values and serving support differ by route and are still moving)
 sources:
+  - https://www.tencentcloud.com/document/product/1300/78937 (read 2027-01-02)
+  - https://openrouter.ai/api/v1/models/tencent/hy4/endpoints (read 2027-01-02)
   - https://huggingface.co/tencent/Hy4/raw/main/README.md
   - https://huggingface.co/tencent/Hy4/raw/main/chat_template.jinja
   - https://huggingface.co/tencent/Hy4/raw/main/LICENSE
@@ -72,7 +74,7 @@ and office tasks and research [hf-hy4]. It replaces [Hy4 preview](hy4-preview.md
 | Max output | 65,536 tokens |
 | Modalities | input text, image, video; output text |
 | Reasoning control | effort: no_think, high (default high) |
-| Price | $0.834 in / $2.501 out per Mtok; cached input $0.042; Tencent's list price on its international TokenHub pricing page [tc-pricing]. Until 2026-12-31 23:59:59 Beijing time Tencent bills Hy4 model inference at 50% of list [tc-pricing]; the Tencent route on OpenRouter showed 0.417 in, 1.2505 out, 0.021 cached on 2026-12-22. |
+| Price | $0.834 in / $2.501 out per Mtok; cached input $0.042; Tencent's list price on its international TokenHub pricing page [tc-pricing-jan2]. Through 2027-03-31 23:59:59 Beijing time Tencent bills Hy4 model calls at 50% of list; it extended the offer, which first ended on 2026-12-31 [tc-pricing] [tc-pricing-jan2]. The Tencent route on OpenRouter showed 0.417 in, 1.2505 out, 0.021 cached on 2027-01-02 [or-endpoints-jan2]. |
 | Key benchmarks | Terminal-Bench 4.0 (tbench.ai leaderboard): 39.1 (board label max, plus or minus 3.5; the weights take only no_think or high; the board does not name who ran the row, Claude Code, independent) [tbench-4](https://www.tbench.ai/leaderboard/terminal-bench/4.0); Terminal-Bench 4.1 (tbench.ai leaderboard): 37.9 (board label max, plus or minus 3.5; the board does not name who ran the row, Claude Code, independent) [tbench-41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.1 (Artificial Analysis component): 37.9 (high; 66 tasks, pass@1 over 3 repeats [aa-method], mini-swe-agent, independent) [aa-hy4](https://artificialanalysis.ai/models/tencent-hy4); Terminal-Bench 4.0 (Vals run): 39.39 (from the Vals launch note of 2026-11-04; Vals run through OpenRouter at temperature 0.9, top_p 1.0; effort not stated; 66 tasks, pass@1 averaged over 3 runs [vals-tb4], mini-swe-agent, independent) [vals-hy4](https://www.vals.ai/models/tencent_hy4); Terminal-Bench 4.1 (Vals run): 38.38 (plus or minus 0.51; temperature 0.9, top_p 1.0; effort not stated; 66 tasks, average of 3 pass@1 runs; the board says migrated 4.1 scores regrade the 4.0 runs [vals-tb41], mini-swe-agent, independent) [vals-hy4](https://www.vals.ai/models/tencent_hy4); Terminal-Bench 4.0: 44.4 (highest available reasoning setting; Tencent's own run; up to 500 turns, 13-hour timeout, 16 CPUs and 32 GB RAM per trial, Claude Code, maker) [hf-appendix](https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg); Artificial Analysis Intelligence Index v5.1: 32.2 (high, Artificial Analysis, independent) [aa-hy4](https://artificialanalysis.ai/models/tencent-hy4) |
 | Other benchmarks | FrontierCode-AA 2.0: 31.2 (high; 132 tasks, 3 attempts each [aa-method], Stirrup, independent) [aa-hy4](https://artificialanalysis.ai/models/tencent-hy4); AA-Omniscience v1.1 hallucination rate (percent, lower is better): 89.1 (high; 100 minus the published non-hallucination rate of 10.93, Artificial Analysis, independent) [aa-hy4](https://artificialanalysis.ai/models/tencent-hy4); Vals Index v2.2: 59.35 (from the Vals launch note of 2026-11-04; temperature 0.9, top_p 1.0; effort not stated, Vals, independent) [vals-hy4](https://www.vals.ai/models/tencent_hy4); DeepSWE v1.1: 74.9 (highest available reasoning setting; Tencent's own run; 8 CPU cores and 16 GB per sandbox, mini-swe-agent, maker) [hf-appendix](https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg); ProgramBench (almost solved): 30.0 (highest available reasoning setting; Tencent's own run, Claude Code 2.1.220 per the Hy4 appendix; the flash appendix says mini-SWE-agent, maker) [hf-appendix](https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg); APEX-Agents v1.1 (pass@1): 75.2 (highest available reasoning setting; Tencent's own run; at most 250 steps, official reference harness (Loop), maker) [hf-appendix](https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg); OSWorld 2.1 (Full, partial score): 78.9 (highest available reasoning setting; Tencent's own run, not stated, maker) [hf-appendix](https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg); HLE-Full (with tools): 59.1 (highest available reasoning setting; Tencent's own run, not stated, maker) [hf-appendix](https://huggingface.co/tencent/Hy4/resolve/main/assets/benchmark-appendix.jpg); Tencent finance blind evaluation (579 tasks, 213 professionals, average out of 4): 3.04 (run by Tencent with its finance technology unit, not stated, maker) [hf-hy4](https://huggingface.co/tencent/Hy4/raw/main/README.md) |
 | Prompting guides | [huggingface.co/tencent/Hy4](https://huggingface.co/tencent/Hy4) |
@@ -191,8 +193,8 @@ support differs by model [tc-chat].
   1,024,000 context [openclaw] [vercel-models].
 - The vLLM recipe starts at `--max-model-len 131072` with 32 sequences, and says a full 1M request was not validated for that recipe [vllm]. The
   model card's own launch line sets no limit.
-- Prompt caching: the list price of cached input is $0.042 per million tokens against $0.834 uncached [tc-pricing]. Until 2026-12-31 23:59:59
-  Beijing time Tencent bills Hy4 at 50% of list [tc-pricing].
+- Prompt caching: the list price of cached input is $0.042 per million tokens against $0.834 uncached [tc-pricing]. [as-of 2027-01-02]
+  Tencent bills Hy4 at 50% of list through 2027-03-31, Beijing time [tc-pricing-jan2].
 - No Tencent advice on document placement and no retrieval or degradation measurement was found. Artificial Analysis publishes a medical
   long-context score of 32.8% (its MLCR-AA field) [aa-hy4].
 
@@ -393,6 +395,8 @@ the open-weight comparators, in Tencent's own panel [hf-hy4].
 | hn | https://hn.algolia.com/api/v1/search?query=Hy4&tags=comment&hitsPerPage=60 | A | 2026-12-22 |
 | tc-models | https://www.tencentcloud.com/document/product/1300/78934 | L | 2026-12-22 |
 | tc-pricing | https://www.tencentcloud.com/document/product/1300/78937 | L | 2026-12-22 |
+| tc-pricing-jan2 | https://www.tencentcloud.com/document/product/1300/78937 | L | 2027-01-02 |
+| or-endpoints-jan2 | https://openrouter.ai/api/v1/models/tencent/hy4/endpoints | A | 2027-01-02 |
 | tc-hy-api | https://www.tencentcloud.com/document/product/1300/80695 | L | 2026-12-22 |
 | tc-reasoning | https://www.tencentcloud.com/document/product/1300/80637 | L | 2026-12-22 |
 | tc-preserved | https://www.tencentcloud.com/document/product/1300/81572 | L | 2026-12-22 |

@@ -2,6 +2,10 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (a new release whose prices, route limits, reasoning values and serving support differ by route and are still moving)
 sources:
+  - https://www.tencentcloud.com/announce/detail/101657 (read 2027-01-02)
+  - https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md (read 2027-01-02)
+  - https://openrouter.ai/api/v1/models/tencent/hy4-flash/endpoints (read 2027-01-02)
+  - https://openrouter.ai/api/v1/models/tencent/hy4.1-flash/endpoints (read 2027-01-02)
   - https://huggingface.co/tencent/Hy4-flash/raw/main/README.md
   - https://huggingface.co/tencent/Hy4-flash/raw/main/chat_template.jinja
   - https://huggingface.co/tencent/Hy4-flash/raw/main/LICENSE
@@ -50,6 +54,17 @@ tables, about 12B active per token and a 1M-token context [hf-flash]. It takes t
 productivity work and [Hy4](hy4.md) for complex work such as long-horizon software engineering [hf-flash]. It was launched on 2026-11-16, and the weights followed on 2026-11-18 [technode-weights]. It has no earlier flash release in this library; Tencent compares it with
 [Hy4 preview](hy4-preview.md). Maker-level facts are in [the maker README](README.md).
 
+**Tencent's id now gives another model [as-of 2027-01-02].** Since 2026-12-24, 14:00 Beijing time, Tencent Cloud
+answers requests for `hy4-flash` with Hy4.1 flash. The price and the id stay the same, and Tencent says that callers need to
+do nothing [tc-upgrade-jan2]. The notice covers TokenHub and the Agent Development Platform, and the pages read name no way to stay on
+the old model there. The scores and behaviour in this file are for Hy4 flash, so test again if you call Tencent's API. On
+OpenRouter, Tencent serves `tencent/hy4.1-flash` [or-41-jan2], and `tencent/hy4-flash` comes from other hosts [or-jan2]. Lines
+below about Tencent's route on OpenRouter describe 2026-12-22.
+
+Hy4.1 flash has about the same size: 220B total parameters with 64B Engram, 12B active and a 1M context. Its weights carry
+the Tencent Hy License. Tencent claims better slides, documents, spreadsheets and frontend work than Hy4 flash, and 74.9% on OSWorld
+2.1, which is 6.8 points more [hf-41-jan2]. These are vendor figures. This library has no card for Hy4.1 flash yet.
+
 ## At a glance
 
 <!-- card:begin -->
@@ -63,12 +78,12 @@ productivity work and [Hy4](hy4.md) for complex work such as long-horizon softwa
 | Released | 2026-11-16 |
 | Status | ga |
 | Weights | open (Tencent Hy License 1.0) |
-| Access | Hugging Face weights (tencent/Hy4-flash, tencent/Hy4-flash-FP8); ModelScope; AtomGit; Tencent Cloud TokenHub and TokenPlan (hy4-flash); OpenRouter (tencent/hy4-flash); Vercel AI Gateway (tencent/hy4-flash); DeepInfra; Fireworks; Featherless; Pearl Research; WorkBuddy; Yuanbao; vLLM; SGLang; transformers |
+| Access | Hugging Face weights (tencent/Hy4-flash, tencent/Hy4-flash-FP8); ModelScope; AtomGit; Tencent Cloud TokenHub: the id hy4-flash answers with Hy4.1 flash since 2026-12-24 [tc-upgrade-jan2]; Tencent Cloud TokenPlan (hy4-flash); whether Hy4.1 flash answers there too is UNVERIFIED; OpenRouter (tencent/hy4-flash); Vercel AI Gateway (tencent/hy4-flash); DeepInfra; Fireworks; Featherless; Pearl Research; WorkBuddy; Yuanbao; vLLM; SGLang; transformers |
 | Context window | 1,048,576 tokens |
 | Max output | 65,536 tokens |
 | Modalities | input text, image; output text |
 | Reasoning control | effort: no_think, high (default high) |
-| Price | $0.07 in / $0.281 out per Mtok; cached input $0.003; Tencent's list price on its international TokenHub pricing page [tc-pricing]; the same on the Tencent route on OpenRouter and on Vercel. Other hosts differ. TechNode reported half price on TokenHub at launch; the pricing page read on 2026-12-22 names no flash discount. |
+| Price | $0.07 in / $0.281 out per Mtok; cached input $0.003; Tencent's list price on its international TokenHub pricing page [tc-pricing]; the same on Vercel, read 2026-12-22. On 2027-01-02 no Tencent route was left for this model on OpenRouter, and the prices of the other hosts there differ [or-jan2]. TechNode reported half price on TokenHub at launch; the pricing page read on 2026-12-22 names no flash discount. Since 2026-12-24 Tencent's id hy4-flash is served by Hy4.1 flash at the same price [tc-upgrade-jan2]. |
 | Key benchmarks | Terminal-Bench 4.1 (tbench.ai leaderboard): 11.8 (board effort none, plus or minus 2.8; the board does not name who ran the row, mini-swe-agent, independent) [tbench-41](https://www.tbench.ai/leaderboard/terminal-bench/4.1); Terminal-Bench 4.0 (Vals run): 15.15 (effort not shown on the board; 66 tasks, pass@1 averaged over 3 runs [vals-tb4], mini-swe-agent, independent) [vals-tb4](https://www.vals.ai/benchmarks/terminal-bench-4); Terminal-Bench 4.1 (Vals run): 14.14 (plus or minus 3.06; temperature 0.9, top_p 1.0; effort not stated; 66 tasks, average of 3 pass@1 runs; the board says migrated 4.1 scores regrade the 4.0 runs [vals-tb41], mini-swe-agent, independent) [vals-flash](https://www.vals.ai/models/tencent_hy4-flash); Terminal-Bench 4.1 (Artificial Analysis component): 17.2 (high; 66 tasks, pass@1 over 3 repeats [aa-method], mini-swe-agent, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); Terminal-Bench 4.0: 19.2 (highest available reasoning setting; Tencent's own run; up to 500 turns, 13-hour timeout, 16 CPUs and 32 GB RAM per trial, Claude Code, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); Artificial Analysis Intelligence Index v5.1: 22.3 (high, Artificial Analysis, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash) |
 | Other benchmarks | FrontierCode-AA 2.0: 20.0 (high; 132 tasks, 3 attempts each [aa-method], Stirrup, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); AA-Omniscience v1.1 hallucination rate (percent, lower is better): 92.4 (high; 100 minus the published non-hallucination rate of 7.61, Artificial Analysis, independent) [aa-flash](https://artificialanalysis.ai/models/tencent-hy4-flash); Vals Finance Index: 52.69 (plus or minus 1.37; temperature 0.9, top_p 1.0; effort not stated, Vals, independent) [vals-flash](https://www.vals.ai/models/tencent_hy4-flash); DeepSWE v1.1: 64.6 (highest available reasoning setting; Tencent's own run; 8 CPU cores and 16 GB per sandbox, mini-swe-agent, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); ProgramBench (almost solved): 16.0 (highest available reasoning setting; Tencent's own run, mini-swe-agent, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); APEX-Agents v1.1 (pass@1): 63.1 (highest available reasoning setting; Tencent's own run; at most 250 steps, official reference harness (Loop), maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); OSWorld 2.1 (Full, partial score): 68.1 (highest available reasoning setting; Tencent's own run, not stated, maker) [hf-appendix](https://huggingface.co/tencent/Hy4-flash/resolve/main/assets/benchmark.png); WorkIndex (Tencent internal): 42.1 (highest available reasoning setting; Tencent's own run, WorkBuddy CLI, maker) [hf-flash](https://huggingface.co/tencent/Hy4-flash/raw/main/README.md); Tencent blind user evaluation (85 users, 259 tasks, satisfaction out of 4): 2.79 (internal WorkBuddy users, WorkBuddy, maker) [hf-flash](https://huggingface.co/tencent/Hy4-flash/raw/main/README.md) |
 | Prompting guides | [huggingface.co/tencent/Hy4-flash](https://huggingface.co/tencent/Hy4-flash) |
@@ -115,7 +130,7 @@ Tencent publishes no prompting guide for Hy4 flash in the pages read. The chat t
 - `none`, which the OpenClaw client sends, is not in Tencent's list for `hy4-flash`.
 - TokenHub also takes `thinking.type` `enabled` (default) or `disabled` [tc-reasoning], and returns reasoning in `message.reasoning_content`
   [tc-hy-api].
-- The Tencent route on OpenRouter lists `reasoning` and `include_reasoning` but not `reasoning_effort` [or-endpoints].
+- Tencent's former route on OpenRouter listed `reasoning` and `include_reasoning` but not `reasoning_effort` [or-endpoints].
 - For Hy4, vLLM and SGLang return reasoning under different field names ([Hy4 file](hy4.md)); no flash-specific statement was read.
 - In a tool loop, send earlier reasoning back on each assistant message. The template keeps all of it when tools are present and `preserved_thinking`
   is unset [hf-template]. TokenHub has the same default; its switch is `preserved_thinking` (Chat Completions), `reasoning.preserved_thinking`
@@ -125,7 +140,7 @@ Tencent publishes no prompting guide for Hy4 flash in the pages read. The chat t
 
 - No verbosity, format or tone control is published.
 - Tencent says reinforcement learning cut average end-to-end output tokens by 50%; it does not name the baseline in that sentence [hf-flash].
-- Output caps by route: Tencent's model list says 64k [tc-models]; OpenClaw records 65,536 on TokenHub [openclaw]; Tencent on OpenRouter 65,536;
+- Output caps by route: Tencent's model list says 64k [tc-models]; OpenClaw records 65,536 on TokenHub [openclaw]; Tencent's former route on OpenRouter 65,536;
   Featherless 32,768; DeepInfra 131,072; Fireworks 471,859; Pearl Research 943,718 [or-endpoints]; Vercel 64,000 [vercel-models].
 - Prefill: the template variable `raw_last_assistant` leaves the last assistant turn open [hf-template]. No hosted prefill is documented for Hy models [tc-chat].
 
@@ -154,14 +169,14 @@ mini-swe-agent (DeepSWE, ProgramBench) and Claude Code (Terminal-Bench 4.0) [hf-
 
 - Context is 1,048,576 tokens [hf-flash]. Three of every four backbone layers after the first two use a 512-token sliding window; the rest use
   sparse attention that selects up to 2,048 tokens [hf-flash]. No source measures what this does to recall on long inputs.
-- Route contexts differ: 262,144 on Featherless, 524,288 on Fireworks, 1,048,576 on Tencent and DeepInfra [or-endpoints]. OpenClaw records a
+- Route contexts differ: 262,144 on Featherless, 524,288 on Fireworks, 1,048,576 on Tencent's former route and DeepInfra [or-endpoints]. OpenClaw records a
   983,040-token input ceiling on TokenHub [openclaw], while Tencent's model list says 960k [tc-models].
 - **The vLLM recipe starts at `--max-model-len 8192`**, four sequences and one image per prompt. Long-context work needs higher values [vllm].
 - Cached input costs $0.003 per million tokens against $0.07 (output $0.281) [tc-pricing].
 
 ### Structured output
 
-OpenRouter lists `response_format` and `structured_outputs` on the Tencent route [or-endpoints], and Vercel lists them too [vercel-models]. Tencent's
+OpenRouter listed `response_format` and `structured_outputs` on Tencent's former route [or-endpoints], and Vercel lists them too [vercel-models]. Tencent's
 card says nothing. Tencent's model list marks `hy4-flash` for structured output [tc-models], and the generic field page documents
 `response_format.type: "json_schema"` with `json_schema.strict` defaulting to false [tc-chat]. No schema enforcement test was read. For self-hosted SGLang, the Hy4 recipe's rule that DFly2 rejects
 grammar-constrained requests is documented for Hy4, not for flash.
@@ -181,7 +196,7 @@ grammar-constrained requests is documented for Hy4, not for flash.
 ### Sampling and API parameters
 
 Tencent recommends `temperature=0.9` and `top_p=1.0` [hf-flash]; `generation_config.json` holds the same, with `top_k` off [hf-gen]. No restriction for reasoning
-mode is stated. The Tencent route on OpenRouter lists `temperature`, `stop`, `max_tokens` and `max_completion_tokens`, not `top_p` [or-endpoints].
+mode is stated. Tencent's former route on OpenRouter listed `temperature`, `stop`, `max_tokens` and `max_completion_tokens`, not `top_p` [or-endpoints].
 
 **Self-hosting.**
 
@@ -202,7 +217,7 @@ tokens per second on a 64 GB M4 Pro Mac mini with expert weights streamed from S
 
 There is no earlier Hy flash model in this library. Teams moving from [Hy4 preview](hy4-preview.md) or from [Hy4](hy4.md):
 
-- Model id `hy4-flash` on TokenHub [tc-models]; `tencent/hy4-flash` on OpenRouter and Vercel; weights `tencent/Hy4-flash`.
+- Model id `hy4-flash` on TokenHub [tc-models], which gives Hy4.1 flash since 2026-12-24 [tc-upgrade-jan2]; `tencent/hy4-flash` on OpenRouter and Vercel; weights `tencent/Hy4-flash`.
 - The licence is the Tencent Hy License 1.0, not the preview's Apache-2.0 [hf-license].
 - Against the preview, image input is new [hf-flash]. Sampling advice is the same [hf-preview]. The weights take the same reasoning values
   [hf-template] [hf-preview-template]; on TokenHub the preview takes `none` and `high` and flash takes `no_think` and `high` [tc-reasoning].
@@ -308,6 +323,10 @@ turns, 13 hours; Hy4 44.4), ProgramBench almost-solved 16.0, APEX-Agents v1.1 pa
 | hf-preview-template | https://huggingface.co/tencent/Hy4-preview/raw/main/chat_template.jinja | L | 2026-12-22 |
 | tc-models | https://www.tencentcloud.com/document/product/1300/78934 | L | 2026-12-22 |
 | tc-pricing | https://www.tencentcloud.com/document/product/1300/78937 | L | 2026-12-22 |
+| tc-upgrade-jan2 | https://www.tencentcloud.com/announce/detail/101657 | L | 2027-01-02 |
+| hf-41-jan2 | https://huggingface.co/tencent/Hy4.1-flash/raw/main/README.md | L | 2027-01-02 |
+| or-jan2 | https://openrouter.ai/api/v1/models/tencent/hy4-flash/endpoints | A | 2027-01-02 |
+| or-41-jan2 | https://openrouter.ai/api/v1/models/tencent/hy4.1-flash/endpoints | A | 2027-01-02 |
 | tc-hy-api | https://www.tencentcloud.com/document/product/1300/80695 | L | 2026-12-22 |
 | tc-reasoning | https://www.tencentcloud.com/document/product/1300/80637 | L | 2026-12-22 |
 | tc-preserved | https://www.tencentcloud.com/document/product/1300/81572 | L | 2026-12-22 |

@@ -3,6 +3,8 @@ last_checked: 2026-10-04
 volatility: VOLATILE (a provider's catalogue, prices, limits and feature support change often)
 kind: first-party lab API
 sources:
+  - https://docs.typesafe.ai/models (read 2027-01-02)
+  - https://openrouter.ai/api/v1/models/typesafe/jev-1.16/endpoints (read 2027-01-02)
   - https://docs.typesafe.ai/models (read 2026-12-20)
   - https://docs.typesafe.ai/models
   - https://docs.typesafe.ai/api
@@ -44,8 +46,8 @@ category is described in [../practices/decision-models.md](../practices/decision
 | Jev 1.14 (`jev-1.14.0`, alias `jev-latest`, the SDK default) [as-of 2026-12-22] | [../models/typesafe/jev-1.14.0.md](../models/typesafe/jev-1.14.0.md) |
 | Jev 1.13 (`jev-1.13.0`; no alias) | Removed from this library; [archived copy](https://github.com/rajasdevel/outcomebound-research/blob/fbfabe28269ab27de294ebebc4ce5ba6fcf588e8/models/typesafe/jev-1.13.0.md) |
 
-[models-dec22]. **Price [as-of 2026-12-22].** $0.042 per million input tokens and free output;
-`jev-1.16.0` is $0.021 through 2026-12-31 UTC [models-dec22]. **Support [as-of 2026-12-22].** 1.16 is
+[models-dec22]. **Price [as-of 2027-01-02].** $0.042 per million input tokens and free output,
+for `jev-1.16.0` too: its half-price offer of $0.021 ended on 2026-12-31 UTC [models-jan2]. **Support [as-of 2026-12-22].** 1.16 is
 guaranteed through at least 2028-12-16, with 12 months' notice before retirement [models-dec22]. The
 launch post expects deprecation notices for 1.13 and 1.14 within a month of 2026-12-16; the changelog
 says this release deprecates neither [jev116, changelog].
@@ -64,9 +66,9 @@ says this release deprecates neither [jev116, changelog].
   TypeSafe-compatible API) and Pydantic AI Gateway. OpenRouter serves Jev through its own
   decisions endpoint, not chat completions. [gateways, openrouter] **[as-of 2026-10-27]** Netlify's
   AI Gateway also serves `jev-1.14.0`, with usage billed to Netlify credits. [netlify]
-  [as-of 2026-12-22] Netlify also serves `jev-1.16.0`, and OpenRouter serves it as `typesafe/jev-1.16`,
-  listed at US$0.021 per million input tokens during the introductory discount and a context of
-  262,144. [netlify116, openrouter116]
+  [as-of 2026-12-22] Netlify also serves `jev-1.16.0`, and OpenRouter serves it as `typesafe/jev-1.16`
+  with a context of 262,144. [netlify116, openrouter116] [as-of 2027-01-02] OpenRouter's price is US$0.042
+  per million input tokens, with no discount. [openrouter-jan2]
 
 ## Feature parity
 
@@ -135,6 +137,8 @@ whichever comes first, and promotional credits at TypeSafe's discretion. The pri
 
 ## Sources
 
+- [models-jan2] <https://docs.typesafe.ai/models>, read 2027-01-02.
+- [openrouter-jan2] <https://openrouter.ai/api/v1/models/typesafe/jev-1.16/endpoints>, read 2027-01-02.
 - [models-dec22] <https://docs.typesafe.ai/models>, read 2026-12-22.
 - [changelog] <https://docs.typesafe.ai/changelog>, read 2026-12-22.
 - [jev116] <https://typesafe.ai/blog/jev-1-16>, read 2026-12-22.
