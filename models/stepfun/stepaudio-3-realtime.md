@@ -2,6 +2,8 @@
 last_checked: 2026-12-22
 volatility: VOLATILE (newly generally available; price, event protocol, limits and preview-name retirement can change quickly)
 sources:
+  - https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (read 2027-01-02)
+  - https://platform.stepfun.ai/docs/en/guides/model-migration (read 2027-01-02)
   - https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release
   - https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime
   - https://platform.stepfun.ai/docs/en/api-reference/realtime/chat
@@ -147,7 +149,7 @@ The reference lists no temperature or other sampling field [step-realtime-api]. 
 
 ### Migrating from the previous generation
 
-**From the preview.** Change the `model` query parameter to `stepaudio-3-realtime`. Both names work now; the preview name stops on 2026-12-31 (UTC+8) [step-release]. What the pages show as changed:
+**From the preview.** Change the `model` query parameter to `stepaudio-3-realtime`. The planned last day of the preview name was 2026-12-31 (UTC+8) [step-release]. [as-of 2027-01-02] Whether it still works is UNVERIFIED [step-release-jan2]. What the pages show as changed:
 
 | Item | Preview (read 2026-10-03, see its file) | Now |
 | --- | --- | --- |
@@ -157,7 +159,7 @@ The reference lists no temperature or other sampling field [step-realtime-api]. 
 | Limits | none published for sessions or context | still none published |
 | Cloned voices | cloned with the 2.5 TTS API | any voice ID the session model supports [step-realtime-api] |
 
-**From 2.5.** StepFun's lifecycle page says `stepaudio-2.5-realtime` is expected to retire on 2026-12-24. It tells you to update session configuration, audio format, interruption handling and tool calls for the new event protocol [step-lifecycle]. The API reference serves both models under one event list and `pcm16`, and does not spell out those differences [step-realtime-api]. Plan a full test.
+**From 2.5.** [as-of 2027-01-02] The planned last day of `stepaudio-2.5-realtime`, 2026-12-24, has passed, and whether it still works is UNVERIFIED [step-lifecycle-jan2]. StepFun's lifecycle page tells you to update session configuration, audio format, interruption handling and tool calls for the new event protocol [step-lifecycle]. The API reference serves both models under one event list and `pcm16`, and does not spell out those differences [step-realtime-api]. Plan a full test.
 
 - Billing moves from tokens (US$1.50 input, US$10.00 output per million) to session time. User speech and model speech both count; a part second rounds up [step-pricing] [step-lifecycle].
 - Languages: the 2.5 model page lists English only, while the shared endpoint reference says Chinese and English; 3 takes Chinese and English [step-25-realtime] [step-realtime-api].
@@ -203,6 +205,8 @@ StepFun's report (version 3, 2026-10-12) predates general availability. StepFun 
 
 ## Sources
 
+- [step-release-jan2] https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (kind L, read 2027-01-02)
+- [step-lifecycle-jan2] https://platform.stepfun.ai/docs/en/guides/model-migration (kind L, read 2027-01-02)
 - [step-release] https://platform.stepfun.ai/docs/en/announcements/stepaudio-3-release (kind L, read 2026-12-22)
 - [step-model-page] https://platform.stepfun.ai/docs/en/guides/models/stepaudio-3-realtime (kind L, read 2026-12-22)
 - [step-realtime-api] https://platform.stepfun.ai/docs/en/api-reference/realtime/chat (kind L, read 2026-12-22)

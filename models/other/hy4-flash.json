@@ -13,7 +13,8 @@
     "Hugging Face weights (tencent/Hy4-flash, tencent/Hy4-flash-FP8)",
     "ModelScope",
     "AtomGit",
-    "Tencent Cloud TokenHub and TokenPlan (hy4-flash)",
+    "Tencent Cloud TokenHub: the id hy4-flash answers with Hy4.1 flash since 2026-12-24 [tc-upgrade-jan2]",
+    "Tencent Cloud TokenPlan (hy4-flash); whether Hy4.1 flash answers there too is UNVERIFIED",
     "OpenRouter (tencent/hy4-flash)",
     "Vercel AI Gateway (tencent/hy4-flash)",
     "DeepInfra",
@@ -50,7 +51,7 @@
     "input": 0.07,
     "output": 0.281,
     "cached_input": 0.003,
-    "notes": "Tencent's list price on its international TokenHub pricing page [tc-pricing]; the same on the Tencent route on OpenRouter and on Vercel. Other hosts differ. TechNode reported half price on TokenHub at launch; the pricing page read on 2026-12-22 names no flash discount."
+    "notes": "Tencent's list price on its international TokenHub pricing page [tc-pricing]; the same on Vercel, read 2026-12-22. On 2027-01-02 no Tencent route was left for this model on OpenRouter, and the prices of the other hosts there differ [or-jan2]. TechNode reported half price on TokenHub at launch; the pricing page read on 2026-12-22 names no flash discount. Since 2026-12-24 Tencent's id hy4-flash is served by Hy4.1 flash at the same price [tc-upgrade-jan2]."
   },
   "benchmarks": [
     {
@@ -466,6 +467,20 @@
       "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1",
       "read": "2026-12-22",
       "kind": "M",
+      "quote": null
+    },
+    {
+      "id": "tc-upgrade-jan2",
+      "url": "https://www.tencentcloud.com/announce/detail/101657",
+      "read": "2027-01-02",
+      "kind": "L",
+      "quote": null
+    },
+    {
+      "id": "or-jan2",
+      "url": "https://openrouter.ai/api/v1/models/tencent/hy4-flash/endpoints",
+      "read": "2027-01-02",
+      "kind": "A",
       "quote": null
     }
   ],

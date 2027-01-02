@@ -2,6 +2,7 @@
 last_checked: 2026-10-04
 volatility: MONITOR (lineage, guides and API behaviour change at each release)
 sources:
+  - https://docs.typesafe.ai/models (read 2027-01-02)
   - https://docs.typesafe.ai/models (read 2026-12-20)
   - https://typesafe.ai/blog/introducing-system-one-models-and-jev
   - https://docs.typesafe.ai/concepts/system-one
@@ -56,8 +57,8 @@ No smaller or larger Jev is documented.
 `jev-1.14.0` [ts-models-oct27].
 
 **Price [as-of 2026-12-22].** The standard rate is $0.042 per million input tokens for all three
-versions; output is free. `jev-1.16.0` costs $0.021 through 2026-12-31 UTC. The US-only endpoint costs
-1.1 times the model's rate [ts-models-dec22].
+versions; output is free. The US-only endpoint costs 1.1 times the model's rate [ts-models-dec22].
+[as-of 2027-01-02] The half-price offer for `jev-1.16.0` ended on 2026-12-31 UTC [ts-price-jan2].
 
 **Support and deprecation [as-of 2026-12-22].** TypeSafe now publishes a
 [model changelog](https://docs.typesafe.ai/changelog). It guarantees Jev 1.16 through at least 2028-12-16 and gives 12 months'
@@ -213,3 +214,4 @@ measure a best guess that is likely biased towards TypeSafe's models [ts-jev114-
 - [ts-llms-oct27] <https://docs.typesafe.ai/llms.txt>, kind L, read 2026-10-27.
 - [ts-jev114-charts] <https://typesafe.ai/blog/jev-1-14>, the charts and the settings screenshot in the
   release post, kind L, images read 2026-10-28.
+- [ts-price-jan2] <https://docs.typesafe.ai/models>, kind L, read 2027-01-02.

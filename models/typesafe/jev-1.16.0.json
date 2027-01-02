@@ -35,7 +35,7 @@
     "input": 0.042,
     "output": 0.0,
     "cached_input": null,
-    "notes": "Standard rate. Introductory 50% off (US$0.021) through 2026-12-31 UTC; the standard rate applies from 2027-01-01 00:00 UTC. The US-only endpoint costs 1.1 times the rate [ts-models] [ts-regions]"
+    "notes": "Standard rate, in force since 2027-01-01 00:00 UTC [ts-price-jan2]. The introductory rate, which ended on 2026-12-31, was half of it. The US-only endpoint costs 1.1 times the rate [ts-models] [ts-regions]"
   },
   "benchmarks": [
     {
@@ -256,6 +256,13 @@
       "url": "https://tldr.tech/blog/jev-1-16",
       "read": "2026-12-22",
       "kind": "A",
+      "quote": null
+    },
+    {
+      "id": "ts-price-jan2",
+      "url": "https://docs.typesafe.ai/models",
+      "read": "2027-01-02",
+      "kind": "L",
       "quote": null
     }
   ],

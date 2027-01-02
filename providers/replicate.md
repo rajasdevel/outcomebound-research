@@ -3,6 +3,11 @@ last_checked: 2026-10-03
 volatility: VOLATILE (ownership, catalogue, prices and limits change often)
 kind: inference host
 sources:
+  - https://replicate.com/collections/language-models (read 2027-01-02)
+  - https://replicate.com/pricing (read 2027-01-02)
+  - https://replicate.com/docs/topics/billing/prepaid-credit (read 2027-01-02)
+  - https://replicate.com/docs/topics/predictions/data-retention (read 2027-01-02)
+  - https://replicate.com/changelog (read 2027-01-02)
   - https://replicate.com/docs
   - https://replicate.com/docs/reference/http
   - https://replicate.com/pricing
@@ -21,7 +26,9 @@ Replicate is a hosted API for running machine-learning models, mostly image, vid
 
 ## Models offered
 
-Mostly generative image, video and speech models, plus a language-model collection. The collection page read on 2026-10-03 lists, as featured, `google/gemini-3.1-pro`, `anthropic/claude-opus-4.6` and `openai/gpt-5.2`, and among about 40 others `openai/gpt-5.6-luna`, `openai/gpt-5.6-terra` and `openai/gpt-5.6-sol`, `openai/gpt-oss-120b` and `openai/gpt-oss-20b`, `moonshotai/kimi-k2.5`, DeepSeek V3, V3.1 and R1, Claude 4.5 Sonnet and Haiku, and older GPT-4-era, Llama 3 and Gemma models. Model files in scope that it names: [GPT-5.6 Luna](../models/openai/gpt-5.6-luna.md), [GPT-5.6 Terra](../models/openai/gpt-5.6-terra.md), GPT-5.6 Sol, [gpt-oss-120b](../models/openai/gpt-oss-120b.md) and [gpt-oss-20b](../models/openai/gpt-oss-20b.md). The newest Claude and Gemini models in this library (for example [Claude Opus 5.5](../models/anthropic/claude-opus-5-5.md)) are not in the collection. How Replicate serves the closed-lab models (through the maker's API or otherwise) is not stated on the pages read. [lm]
+Mostly generative image, video and speech models, plus a collection of language models.
+
+**Language models [as-of 2027-01-02].** The collection page lists 27 models. The newest are OpenAI's GPT-5.6 Sol, [GPT-5.6 Terra](../models/openai/gpt-5.6-terra.md) and [GPT-5.6 Luna](../models/openai/gpt-5.6-luna.md). It also has GPT-5.4 and 5.2, older GPT models, `google/gemini-3-pro`, [gpt-oss-120b](../models/openai/gpt-oss-120b.md), [gpt-oss-20b](../models/openai/gpt-oss-20b.md), IBM Granite, and old Llama, Gemma and LLaVA models. It has no model from Anthropic, Moonshot or DeepSeek. On 2026-10-03 it did, and about 40 models were listed. The pages of three models from that earlier list now return HTTP 404: `anthropic/claude-opus-4.6`, `google/gemini-3.1-pro` and `moonshotai/kimi-k2.5`. No notice about a removal was found in Replicate's changelog [log-jan2]. How Replicate serves the closed models is not stated on the pages read. [lm-jan2]
 
 ## API surface
 
@@ -39,16 +46,16 @@ Replicate exposes each model's own input schema through the predictions API rath
 - **Prompt caching and batch.** Not described on the pages read. `UNVERIFIED`.
 - **Streaming.** Supported for models that offer it, by server-sent events, and by webhook events for logs and output. [http]
 - **Vision and long context.** Per model. [lm]
-- **Closed-lab models.** Claude, GPT and Gemini models appear in the collection; the pages read do not say whether requests go to the maker's API, so which data terms apply is `UNVERIFIED`. [lm]
+- **Closed-lab models.** [as-of 2027-01-02] GPT and Gemini models appear in the collection, and Claude models no longer do [lm-jan2]. The pages read do not say whether requests go to the maker's API, so which data terms apply is `UNVERIFIED`. [lm]
 
 ## Pricing
 
-Pay per use, in three forms: by execution time for most public models, at rates that depend on the hardware (the pricing page lists CPU Small at $0.000025 a second, about $0.09 an hour, up to 8 Nvidia H100 GPUs at $0.0122 a second, about $43.92 an hour); per input and output token for some language models (the page's DeepSeek R1 example is $3.75 per million input tokens and $0.01 per thousand output tokens); and per image or per second of video for generators (for example $0.04 an image for flux-1.1-pro, and $0.09 to $0.25 a second of video). No free tier was named on the pricing page. Enterprise plans add account management, priority support, higher GPU limits, SLAs and volume discounts. Prices per model are on the model pages. [price]
+Pay per use, in three forms: by execution time for most public models, at rates that depend on the hardware ([as-of 2027-01-02] the pricing page goes from a CPU at $0.0001 a second, or $0.36 an hour, to 8 Nvidia H100 GPUs at $0.0122 a second, or $43.92 an hour; more capacity with several GPUs needs a contract with committed spend [price-jan2]); per input and output token for some language models (the page's DeepSeek R1 example is $3.75 per million input tokens and $0.01 per thousand output tokens); and per image or per second of video for generators (for example $0.04 an image for flux-1.1-pro, and $0.09 to $0.25 a second of video). No free tier was named on the pricing page. Enterprise plans add account management, priority support, higher GPU limits, SLAs and volume discounts. Prices per model are on the model pages. [price] [as-of 2027-01-02] Prepaid credit is valid for one year and is not refunded. [credit-jan2]
 
 ## Limits and data
 
 - **Rate limits.** Creating predictions: 600 requests a minute; other endpoints: 3,000 a minute, with brief bursts allowed. Accounts that were granted credit but have no payment method are held to 1 request a second and 6 a minute. A throttled request returns 429 with a message that the limit resets in about 30 seconds. Limits tighten progressively as a balance falls, and the page suggests automatic reload to keep the balance above $20. [rl]
-- **Retention.** For predictions created through the API, input parameters, output values and logs are removed after an hour by default, so outputs have to be saved by the caller. [http]
+- **Retention.** For predictions created through the API, input parameters, output values and logs are removed after an hour by default, so outputs have to be saved by the caller. [http] [as-of 2027-01-02] Predictions made on the website are kept with no end date. [retention-jan2]
 - **Training and regions.** The pages read do not state a training policy or a region. `UNVERIFIED`.
 
 ## Notes for agents and harnesses
@@ -71,3 +78,8 @@ Pay per use, in three forms: by execution time for most public models, at rates 
 | rblog | https://replicate.com/blog/replicate-cloudflare | L | 2026-10-03 |
 | cf | https://www.cloudflare.com/en-gb/press/press-releases/2025/cloudflare-to-acquire-replicate-to-build-the-most-seamless-ai-cloud-for-developers/ | L | 2026-10-03 |
 | sec | https://www.sec.gov/Archives/edgar/data/1477333/000147733326000016/cloud-20251231.htm | L | 2026-10-03 |
+| lm-jan2 | https://replicate.com/collections/language-models | L | 2027-01-02 |
+| price-jan2 | https://replicate.com/pricing | L | 2027-01-02 |
+| credit-jan2 | https://replicate.com/docs/topics/billing/prepaid-credit | L | 2027-01-02 |
+| retention-jan2 | https://replicate.com/docs/topics/predictions/data-retention | L | 2027-01-02 |
+| log-jan2 | https://replicate.com/changelog | L | 2027-01-02 |
